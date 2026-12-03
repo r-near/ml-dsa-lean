@@ -1,0 +1,4 @@
+# Public functions of src/api.rs that no theorem of the pinned lists states (read by scripts/check-api-theorems.py).
+# One `<name> <TAB> <reason>` per line: the Rust name (`verify_44`, `Type::method`), then why it has no theorem.
+# The gate fails on an entry for a function that does not exist, on one that a listed theorem now states (stale), and on
+# one without a reason. Empty: every public function has a theorem.

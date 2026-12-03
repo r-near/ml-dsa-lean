@@ -88,10 +88,21 @@ their FIPS 202 transcription is of ours, and it is a proof about specs, not the 
 request `scripts/ci.sh` checks the digest of the extraction inputs (`src/`, `Cargo.toml` with the version zeroed,
 `scripts/extract-roots.txt`, the tool pins) against `lean/Impl/extract-report.json`, and the `lean` job of `ci.yml` (free
 `ubuntu-latest` runner; `ci-ok` needs it) re-extracts into an empty directory, requires `diff -r` against `lean/Impl`, and runs
-`scripts/lean-check.sh` (full build, axiom gates, a scan of the Lean environment for `axiom`, `opaque`, `sorry`, `implemented_by`,
-`extern` and `native_decide`, reachability of every verify function, cfg inventory, README counts, feature independence). These catch
-accidental drift and tampering inside generated or cached files; they cannot stop someone who can change the workflows or scripts in a
-commit (that is covered by review of `.github/` and `scripts/`).
+`scripts/lean-check.sh` (the Lake configuration against reviewed values, full build, axiom gates, the statement pin, the API-theorem
+gate, a parse of every Lean source with Lean's own parser against allowlists and a scan of the Lean environment for `axiom`, `opaque`,
+`sorry`, `implemented_by`, `extern` and `native_decide`, reachability of every verify function, cfg inventory, README counts, feature
+independence). The statement pin (`lean/statement-pins.txt`) fixes the kernel type of every theorem in the headline, keccak4 and
+fast-verify lists and of the Spec/Proofs definitions it reaches, so a weakened statement fails even though it still has a proof; the
+API-theorem gate requires every `pub fn` of `src/api.rs` to appear in the kernel type of one of those theorems. The repository checks
+of `ci.yml` add the cfg gates (the hand-written inventory of `cfg` sites, backed by rustc's own macro expansion of the crate under the
+extraction configuration and 72 shipped ones, each pinning every item a shipped build compiles differently) and a policy on
+`Cargo.toml` (no default features, only optional dependencies, no build script, no `[target]` or `[lints]` table), and each gate has a
+self-test on the audit's attack fixtures. The `release` job of `release-plz.yml` publishes only a commit whose own `ci-ok` passed, and
+checks before and after `cargo publish` that the package is the recorded extraction input. A weekly job re-runs the kernel over every
+built workspace module (`scripts/kernel-recheck.sh`, `leanchecker`'s replay). These catch accidental drift and tampering inside
+generated or cached files; they cannot stop someone who can change the workflows, the scripts or a reviewed pin file
+(`lean/statement-pins.txt`, `scripts/cfg-inventory.txt`, `scripts/cfg-expanded-baseline.json`) in a commit (that is covered by review
+of `.github/`, `scripts/` and those files).
 
 ## 2. Pins
 
@@ -116,10 +127,20 @@ Every proved result assumes items 1 to 4, and the hardware that runs the binary.
    `-C target-feature=+avx2`; the proofs are about the Rust text, which is the same under all of them). The theorems are about source
    semantics, not object code. The compiled code differs from the proved code by the barriers of item 2, and `black_box` is trusted to
    be the identity on values.
-4. **The Lean kernel**, with `propext`, `Classical.choice` and `Quot.sound`.
+4. **The Lean kernel**, with `propext`, `Classical.choice` and `Quot.sound`, and the toolchain around it. Pull-request CI trusts that the
+   elaborator handed every declaration to the kernel: the parse scan rejects the constructs known to skip it (`debug.skipKernelTC`,
+   `run_tac`, `#eval`, `elab`, `addDeclCore`, ...) and the Lake check rejects lakefile options such as `moreLeanArgs`, but only the
+   weekly kernel re-check (`scripts/kernel-recheck.sh`) replays the workspace's constants through the kernel. It does not cover the
+   `Proofs.TopWitness*` modules (built only by the witness check), the imported Mathlib and Aeneas `.olean` files (`lake exe cache get`
+   downloads Mathlib's; `KR_DEPS=Aeneas` adds Aeneas), or a bug in the kernel itself, which elaborated the proofs too.
 
 A build with AVX2 target features needs a CPU with AVX2; that is a deployment requirement and no theorem depends on it. The `zeroize`
 feature and the `Drop` wipes are outside the proof.
+
+The gates of 1.8 rest on tools of their own: rustc's pretty-printer and `syn` (the cfg expansion gate, which fails closed on an expansion
+it cannot parse), rustc's lexer, Lean's parser and the allowlists of the parse scan, Cargo's TOML reading, and GitHub's record of check
+runs (the release guard). The cfg expansion gate sees only this crate's source: dependency code, std's own `cfg`s and codegen
+(`target_feature`, `black_box`, overflow checks) are outside it, and a reviewer still reads each pinned difference before re-recording.
 
 ## 4. What is tested, and how strongly
 

@@ -13,6 +13,7 @@
 #   E  a flag inherited from the caller's environment       is ignored: the check runs
 #   F  lean-check.sh with a module argument                 says PARTIAL; without a flag a full run runs the check
 #   G  a copy of ci.sh with the old unconditional flag      case A must fail on it (the self-test catches the bug it is about)
+#   H  a gate of lean-check.sh that exits 0 without its OK line (stubbed statement-pin.sh)   lean-check.sh fails
 # Usage: bash scripts/ci-selftest.sh   (exit 0 and a final "ci-selftest OK" line only if every case behaves)
 set -uo pipefail
 cd "$(dirname "$0")/.."
@@ -29,12 +30,20 @@ mktree() {
   mkdir -p "$d/scripts" "$d/lean" "$d/fuzz/fuzz_targets" "$d/home/.elan/bin" "$d/bin" "$d/tools/bin" "$d/notools"
   cp "$ci" "$d/scripts/ci.sh"
   cp "$REPO/scripts/lean-check.sh" "$d/scripts/lean-check.sh"
-  for n in check-axioms.sh check-no-decls.sh reachable-defs.sh; do
+  for n in check-axioms.sh reachable-defs.sh; do
     printf '#!/usr/bin/env bash\necho "%s $*" >> "$CI_SELFTEST_REC"\nexit 0\n' "$n" > "$d/scripts/$n"
   done
   for n in cfg_inventory.py check-readme-counts.py; do
     printf 'import os\nopen(os.environ["CI_SELFTEST_REC"], "a").write("%s\\n")\n' "$n" > "$d/scripts/$n"
   done
+  # Gates whose final OK line lean-check.sh requires: the stub prints the line the real gate prints on success (NAME, the line
+  # for a plain run, the line for --self-test).
+  stub_sh() { printf '#!/usr/bin/env bash\necho "%s $*" >> "$CI_SELFTEST_REC"\nif [ "${1:-}" = --self-test ]; then echo "%s"; else echo "%s"; fi\n' "$1" "$3" "$2" > "$d/scripts/$1"; }
+  stub_py() { printf 'import os, sys\nopen(os.environ["CI_SELFTEST_REC"], "a").write("%s " + " ".join(sys.argv[1:]) + "\\n")\nprint("%s" if sys.argv[1:] == ["--self-test"] else "%s")\n' "$1" "$3" "$2" > "$d/scripts/$1"; }
+  stub_sh check-no-decls.sh "NO-DECLS GATE OK" "no-decls self-test OK (stub)"
+  stub_sh statement-pin.sh "STATEMENT PIN OK: (stub)" "STATEMENT PIN SELF-TEST OK (stub)"
+  stub_py check-api-theorems.py "API THEOREMS OK: (stub)" "API THEOREMS SELF-TEST OK (stub)"
+  stub_py check-lake-config.py "LAKE CONFIG OK (stub)" "LAKE CONFIG SELF-TEST OK (stub)"
   # The check under test: records each run, and fails when FI_RC says so.
   printf '#!/usr/bin/env bash\necho "FI-RAN" >> "$CI_SELFTEST_REC"\nexit "${FI_RC:-0}"\n' > "$d/scripts/check-feature-independence.sh"
   # lake and timeout stubs (lean-check.sh puts $HOME/.elan/bin first on its PATH; macOS has no timeout).
@@ -107,6 +116,15 @@ rc=0; run_in "$T/real" -- bash scripts/lean-check.sh || rc=$?
 if [ "$rc" -eq 0 ] && [ "$(fi_runs "$T/real")" -eq 1 ] && grep -qx 'LEAN CHECK OK: ' "$T/real/out"; then
   note "F ok: a full lean-check.sh without the flag runs the check"
 else bad "F (full run): rc=$rc, check runs=$(fi_runs "$T/real")"; tail -4 "$T/real/out"; fi
+
+# H: a gate that exits 0 without its OK line (a stale or truncated run) must fail lean-check.sh.
+cp "$T/real/scripts/statement-pin.sh" "$T/real/pin.ok"
+printf '#!/usr/bin/env bash\necho "STATEMENT PIN FAIL: stub"\nexit 0\n' > "$T/real/scripts/statement-pin.sh"
+rc=0; run_in "$T/real" -- bash scripts/lean-check.sh || rc=$?
+if [ "$rc" -ne 0 ] && grep -q "LEAN CHECK FAIL: the last line of scripts/statement-pin.sh" "$T/real/out" && ! grep -q 'LEAN CHECK OK' "$T/real/out"; then
+  note "H ok: lean-check.sh fails on a gate that exits 0 without its OK line"
+else bad "H: rc=$rc"; tail -4 "$T/real/out"; fi
+mv "$T/real/pin.ok" "$T/real/scripts/statement-pin.sh"
 
 # G: the old behaviour (an unconditional flag) must be caught by case A.
 python3 -I - "$REPO/scripts/ci.sh" "$T/old-ci.sh" <<'PY'

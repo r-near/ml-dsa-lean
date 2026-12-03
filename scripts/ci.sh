@@ -21,9 +21,14 @@
 # Steps: test-default, test-zeroize, test-zeroize-release, test-avx2, avx2-inlining, thumbv7em, msrv-1.86, nearcore-build,
 # nearcore-test, nearcore-test-avx2, nearcore-test-zeroize, wasm32, wasm32-zeroize, diff-awslc,
 # fuzz-<target> (one per target in fuzz/fuzz_targets), deny, lockfiles, extract-hash, axiom-gate-selftest, no-decls-text, cfg-inventory,
-# readme-counts, ci-selftest, feature-independence (with --lean), lean.
+# cfg-expanded, cfg-expanded-selftest, manifest-policy, release-path-selftest, lake-config, xspec-sync, readme-counts, ci-selftest,
+# feature-independence (with --lean), lean.
 #
-# lockfiles, extract-hash, axiom-gate-selftest, no-decls-text, cfg-inventory, readme-counts and ci-selftest need no Rust and no Lean:
+# The repository checks below run in the `repo-checks` job of .github/workflows/ci.yml. Each new-style gate prints one final
+# "<GATE> OK: ..." line, and its step passes only when the command exits 0 AND that line is the last one (gate_ok below), so a
+# gate that exits 0 without saying OK fails. cfg-expanded and cfg-expanded-selftest need the extraction's Rust nightly with
+# the riscv32imac/riscv64imac/x86_64-linux targets (the gate prints the exact `rustup` line when they are missing); the others
+# need no Rust and no Lean (python3 >= 3.11 for tomllib):
 #   lockfiles             every separate workspace's Cargo.lock (bench/, crosscheck/, fuzz/, ...) records the root package version
 #                         (scripts/check-lockfiles.py; a release PR fails it until `scripts/check-lockfiles.py --fix` is pushed).
 #   extract-hash          fails if the extraction inputs (every file under src/, Cargo.toml with its package version normalized
@@ -34,22 +39,52 @@
 #                         and comparing every file, is in the `lean` job of .github/workflows/ci.yml).
 #   axiom-gate-selftest   runs scripts/check-axioms.sh on a missing, an empty and a comment-only list and fails unless it
 #                         exits 1 with "AXIOM GATE FAIL", so the gate cannot silently pass on no declarations.
-#   no-decls-text         the text half of scripts/check-no-decls.sh: its self-test (each forbidden construct is found, comments
-#                         and strings are not), then a scan of every .lean file under lean/Impl, lean/Spec and lean/Proofs for
-#                         axiom, opaque, sorry, admit, native_decide, implemented_by and extern. The Lean half (the whole
-#                         environment, with an injected-declaration self-test) runs in the `lean` step via scripts/lean-check.sh.
+#   no-decls-text         a Lean-free pre-filter (scripts/check-no-decls.sh --prefilter): the regex scan of scripts/no_decls_text.py
+#                         over lean/Impl, lean/Spec, lean/Proofs and their roots (comments and strings removed) for axiom, opaque,
+#                         sorry, admit, native_decide, implemented_by, extern, partial, unsafe, initialize, run_cmd, addDecl, and
+#                         its self-test. It is blind to meta code, macros and options; the real checks run in the `lean` step
+#                         via scripts/lean-check.sh: the parse scan (Lean's parser over every source, TopWitness included,
+#                         against allowlists) and the environment scan.
 #   cfg-inventory         every #[cfg(..)], #[cfg_attr(..)] and cfg!(..) site in src/ against the justified whitelist
 #                         scripts/cfg-inventory.txt (scripts/cfg_inventory.py): a new, removed or re-counted site fails, and so
 #                         does a change to the text a cfg selects (the whitelist records a SHA-256 of each selected body with
 #                         comments and whitespace dropped, so editing a `cfg(not(miri))` body, which the extraction never
 #                         sees, fails) until a reviewer writes the new digest into the whitelist. Its self-test includes the
 #                         audited mutation of the RISC-V `barrier_u64`. It binds the cfg-selected text only, not its callees.
+#                         It is a hand-written lexer, so cfg-expanded below backs it with rustc's own expansion.
+#   cfg-expanded          scripts/cfg_expanded_gate.py: rustc (the extraction nightly) macro-expands the crate under the extraction
+#                         configuration (`--cfg miri`, no features, dev) and 72 shipped ones (host, host+avx/avx2, riscv32,
+#                         riscv64 x dev/release x Cargo's default features and every feature subset); every item whose
+#                         expanded text differs from the extraction's is pinned in scripts/cfg-expanded-baseline.json, and a
+#                         census with rustc's lexer requires every cfg src/ can test to be set both ways by the matrix or never
+#                         shipped. A new, changed or vanished difference fails and prints both texts (`--record` after review).
+#   cfg-expanded-selftest the attack trees of scripts/cfg-expanded/fixtures.py (the audit's lexer, item-end and macro holes,
+#                         debug_assert!, an out-of-line `#[cfg] mod`, `default = [..]` changes, custom cfgs, ...): each must
+#                         fail for its own reason and the clean trees must pass.
+#   manifest-policy       scripts/check_package.py --manifest: Cargo.toml has `default = []`, only optional dependencies, no
+#                         [target]/[build-dependencies]/[lints] tables, no build script or `links`, the default [lib], and no
+#                         key outside an allowlist (the extraction uses no features, so a default feature would ship
+#                         unextracted code; `default = ["avx2"]` changes no item, so only this check sees it).
+#   release-path-selftest the self-tests of scripts/check_package.py (the package gate the release job runs before and after
+#                         `cargo publish`) and scripts/require-ci-ok.sh (the release guard: nothing is published unless ci-ok
+#                         passed on exactly that commit), against fixtures and a stubbed `gh`.
+#   lake-config           scripts/check-lake-config.py and its self-test: lean/lakefile.toml keys against an allowlist
+#                         (moreLeanArgs, weakLeanArgs, leanOptions, ... fail), no lean/lakefile.lean (Lake would prefer it),
+#                         lean/lean-toolchain and every lake-manifest.json package against reviewed values, no toolchain
+#                         override in .github/ or scripts/.
+#   xspec-sync            scripts/xspec/sync-ours.sh: the vendored copy of the spec under xspec/ (the independent
+#                         transcription's comparison input, assurance 1.7) is byte-identical to lean/Spec.
 #   readme-counts         the theorem counts in README.md against the theorem lists (scripts/check-readme-counts.py).
 #   ci-selftest           scripts/ci-selftest.sh: runs this script and scripts/lean-check.sh against stub gates and fails unless the
 #                         feature-independence check ran exactly when it should have (never skipped by `--only lean`, a SKIP or a
 #                         failure; not repeated after a pass), and unless the old unconditional flag is caught; then
 #                         `checkct/compare_code.py --self-test` (a header-only or truncated disassembly, or one without the driver's
 #                         entry points and probes, must be an error and never "COMPARE OK").
+# lean (--lean only) runs scripts/lean-check.sh: besides the build, the axiom gates, the no-decls scans and the feature-independence
+# gate, it runs the Lake config check, the statement pin (lean/statement-pins.txt: the kernel types of the listed theorems and the
+# Spec/Proofs definitions they reach), the API-theorem gate (every pub fn of src/api.rs appears in the kernel type of a listed
+# theorem) and their self-tests. The kernel re-check (scripts/kernel-recheck.sh) is not a step here: it runs weekly in
+# .github/workflows/lean.yml.
 # feature-independence (--lean only; needs the extraction tools of scripts/setup-tools.sh, no Lean) extracts the crate a second
 # time under `-C target-feature=+avx,+avx2` and diffs the generated Lean against lean/Impl, failing on any difference outside
 # a whitelist that is empty (scripts/check-feature-independence.sh). SKIP when the tools are missing.
@@ -91,7 +126,8 @@ done
 # Known step names; --only must name only these (a typo must not turn the run into a silent no-op).
 KNOWN_STEPS=(test-default test-zeroize test-zeroize-release test-avx2 avx2-inlining thumbv7em msrv-1.86 nearcore-build nearcore-test
              nearcore-test-avx2 nearcore-test-zeroize wasm32 wasm32-zeroize diff-awslc deny lockfiles extract-hash axiom-gate-selftest no-decls-text
-             cfg-inventory readme-counts ci-selftest feature-independence lean)
+             cfg-inventory cfg-expanded cfg-expanded-selftest manifest-policy release-path-selftest lake-config xspec-sync readme-counts
+             ci-selftest feature-independence lean)
 for f in fuzz/fuzz_targets/*.rs; do KNOWN_STEPS+=("fuzz-$(basename "$f" .rs)"); done
 if [ -n "$ONLY" ]; then
   IFS=',' read -r -a _only <<< "${ONLY#,}"
@@ -116,6 +152,17 @@ NAMES=(); RESULTS=(); TIMES=(); ZEROIZE_SKIPPED=0
 FI_PASSED=0
 want() { [ -z "$ONLY" ] || [[ "$ONLY" == *",$1,"* ]]; }
 record() { NAMES+=("$1"); RESULTS+=("$2"); TIMES+=("$3"); echo "STEP-RESULT $1 $2 (${3}s)"; }
+
+# gate_ok PREFIX CMD...: runs CMD and returns its exit status, except that an exit 0 whose last non-blank output line does not
+# start with PREFIX is a failure (a gate must say OK, not only exit 0). Exit 77 (SKIP) passes through, so --strict fails it.
+gate_ok() {
+  local want="$1" log rc last; shift
+  log="$(mktemp)"
+  "$@" 2>&1 | tee "$log"; rc=${PIPESTATUS[0]}
+  last="$(grep -v '^[[:space:]]*$' "$log" | tail -n 1)"; rm -f "$log"
+  if [ "$rc" -eq 0 ] && [[ "$last" != "$want"* ]]; then echo "exit 0 without a final '$want' line"; return 1; fi
+  return "$rc"
+}
 
 # run_step NAME CMD...  : runs CMD (a function or command), PASS iff it exits 0.
 run_step() {
@@ -347,8 +394,21 @@ expect_gate_fail() {
   printf '%s\n' "$out"
   return 1
 }
-step_no_decls_text() { scripts/check-no-decls.sh --text-only && python3 -I scripts/no_decls_text.py --self-test; }
+step_no_decls_text() { gate_ok "NO-DECLS PREFILTER OK" scripts/check-no-decls.sh --prefilter; }
 step_cfg_inventory() { python3 -I scripts/cfg_inventory.py; }
+# CFG_GATE_SKIP would leave targets out (the gate then exits 77, never OK); a CI step never inherits it.
+step_cfg_expanded() { (unset CFG_GATE_SKIP; gate_ok "CFG EXPANDED OK:" python3 -I scripts/cfg_expanded_gate.py); }
+step_cfg_expanded_selftest() { (unset CFG_GATE_SKIP; gate_ok "CFG EXPANDED SELF-TEST OK:" python3 -I scripts/cfg_expanded_gate.py --self-test); }
+step_manifest_policy() { gate_ok "MANIFEST POLICY OK:" python3 -I scripts/check_package.py --manifest; }
+step_release_path_selftest() {
+  gate_ok "PACKAGE GATE SELF-TEST OK" python3 -I scripts/check_package.py --self-test && \
+    gate_ok "RELEASE GUARD SELF-TEST OK" bash scripts/require-ci-ok.sh --self-test
+}
+step_lake_config() {
+  gate_ok "LAKE CONFIG OK:" python3 -I scripts/check-lake-config.py && \
+    gate_ok "LAKE CONFIG SELF-TEST OK" python3 -I scripts/check-lake-config.py --self-test
+}
+step_xspec_sync() { gate_ok "vendored Spec is identical to lean/Spec" bash scripts/xspec/sync-ours.sh; }
 step_readme_counts() { python3 -I scripts/check-readme-counts.py; }
 step_feature_independence() {
   if [ ! -x "${ML_DSA_TOOLS:-$HOME/hax-tools}/bin/cargo-hax" ]; then echo "SKIP: the extraction tools are not installed (scripts/setup-tools.sh)"; return 77; fi
@@ -391,6 +451,12 @@ run_step extract-hash step_extract_hash
 run_step axiom-gate-selftest step_axiom_gate_selftest
 run_step no-decls-text step_no_decls_text
 run_step cfg-inventory step_cfg_inventory
+run_step cfg-expanded step_cfg_expanded
+run_step cfg-expanded-selftest step_cfg_expanded_selftest
+run_step manifest-policy step_manifest_policy
+run_step release-path-selftest step_release_path_selftest
+run_step lake-config step_lake_config
+run_step xspec-sync step_xspec_sync
 run_step readme-counts step_readme_counts
 run_step ci-selftest step_ci_selftest
 if [ "$LEAN" -eq 1 ] || [[ "$ONLY" == *",feature-independence,"* ]]; then run_step feature-independence step_feature_independence; fi

@@ -6,6 +6,19 @@ name: Release-plz
 #   - release     after that pull request is merged, publishes the unpublished version to crates.io, then pushes the
 #                 v<version> git tag and creates the GitHub release.
 #
+# NOTHING IS PUBLISHED BEFORE CI HAS PASSED ON THE SAME COMMIT
+#   The release job starts on the same push to main as ci.yml, so it cannot simply require CI. Its first step,
+#   scripts/require-ci-ok.sh, decides as release-plz does (`release_always = false`) whether the pushed commit comes from a
+#   merged release pull request. If not, every later step is skipped (release-plz included, so a disagreement between
+#   the two can only end in nothing being published). If it does, the guard waits until the check run `ci-ok` of the push
+#   run of ci.yml on exactly this commit has completed (ci-ok needs the `lean` proof job, 30-45 min), and fails the job,
+#   before any crates.io token exists, unless the latest such run succeeded. It also refuses a release pull request merged
+#   with a merge commit whose earlier commits have another tree (release-plz could then publish one of them). Then
+#   scripts/check_package.py --build packages the clean checkout and checks that the package is the extraction input
+#   recorded in lean/Impl/extract-report.json and obeys the manifest policy, and after publishing the same check runs on
+#   the crate downloaded from static.crates.io. If the guard times out or CI failed, re-run this job once CI has passed
+#   on the commit: the guard then passes on its first poll.
+#
 # NO LONG-LIVED REGISTRY TOKEN
 #   Publishing uses crates.io trusted publishing (OIDC). The `release` job runs in the GitHub environment `release` and
 #   asks rust-lang/crates-io-auth-action for a short-lived crates.io token, which the action revokes when the job ends.
@@ -18,7 +31,8 @@ name: Release-plz
 # THE RELEASE PULL REQUEST DOES NOT RUN CI AUTOMATICALLY
 #   Both jobs use the repository's GITHUB_TOKEN. GitHub does not start workflows for events caused by GITHUB_TOKEN, so
 #   ci.yml (and its required status check `ci-ok`) does not run on the release pull request. A maintainer has to push an
-#   empty commit to the release branch, or merge with an administrator bypass of the required check. No personal access
+#   empty commit to the release branch, or merge with an administrator bypass of the required check (the release guard
+#   still waits for CI on the merged commit, which the push to main starts as usual). No personal access
 #   token or GitHub App is used on purpose. The release pull request only changes the version string in Cargo.toml and
 #   Cargo.lock and CHANGELOG.md; scripts/extract_hash.py normalizes the version, so the extraction digest does not move.
 #
@@ -77,7 +91,8 @@ jobs:
 
   # Publishes to crates.io, tags the release commit and creates the GitHub release. With `release_always = false` in
   # release-plz.toml it only publishes when the pushed commit comes from a merged release pull request (found through the
-  # GitHub API, hence `pull-requests: read`), so it is a no-op on every other push.
+  # GitHub API, hence `pull-requests: read`), so it is a no-op on every other push; the release guard makes the same
+  # decision first and skips every later step on such a push.
   # Deliberately without a `concurrency` block: GitHub cancels a pending run when a newer one arrives, and a cancelled run
   # could be the one that was due to release. Parallel runs are harmless because only the run for the release pull
   # request's merge commit publishes, and crates.io refuses a second upload of the same version.
@@ -85,12 +100,17 @@ jobs:
     name: release
     if: github.repository == 'r-near/ml-dsa-lean'
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    # The release guard waits at most 180 min (GUARD_TIMEOUT_SECS) for ci-ok: CI on main takes 30-45 min, but its jobs can
+    # queue for runners, and `lean` alone may take up to its 170 min timeout. Packaging, publishing and the check of the
+    # published crate take a few minutes more.
+    timeout-minutes: 200
     # The environment the crates.io trusted publisher is bound to. Only this job uses it.
     environment: release
     permissions:
       contents: write # push the git tag and create the GitHub release
-      pull-requests: read # let release-plz find the release pull request and its commits (upstream's setting)
+      pull-requests: read # let release-plz (and the release guard) find the release pull request and its commits
+      checks: read # the release guard reads the ci-ok check runs of the pushed commit
+      actions: read # the release guard reads which workflow run created each ci-ok check run
       id-token: write # request the OIDC token that crates-io-auth-action exchanges for a crates.io token
     steps:
       - name: Check out the repository
@@ -100,19 +120,74 @@ jobs:
           fetch-depth: 0
           persist-credentials: false
 
+      # Prints RELEASE GUARD SKIP and sets release=false when the commit is not a release; fails unless ci-ok succeeded
+      # on exactly this commit; sets release=true and commit=<the commit release-plz publishes> only together with
+      # RELEASE GUARD OK. Every later step runs only with release=true.
+      - name: Release guard (wait for ci-ok on this commit)
+        id: guard
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GUARD_TIMEOUT_SECS: "10800"
+        run: bash scripts/require-ci-ok.sh "$GITHUB_REPOSITORY" "$GITHUB_SHA"
+
       - name: Install the stable Rust toolchain
+        if: steps.guard.outputs.release == 'true'
         run: rustup toolchain install stable --profile minimal --no-self-update && rustup default stable
+
+      # `cargo package --no-verify` of this clean checkout (no --allow-dirty), then: the package stages to the digest that
+      # lean/Impl/extract-report.json records, its normalized manifest selects the same code as Cargo.toml.orig, both
+      # obey the manifest policy (no default features, only optional dependencies, no build script ...), and the tree is
+      # still clean for release-plz's `cargo publish`.
+      - name: Check that the package is the extraction input
+        if: steps.guard.outputs.release == 'true'
+        run: |
+          set -euo pipefail
+          python3 -I scripts/check_package.py --build | tee "$RUNNER_TEMP/package-gate.txt"
+          tail -n 1 "$RUNNER_TEMP/package-gate.txt" | grep -q '^PACKAGE GATE OK: '
 
       # Exchanges the job's OIDC token for a short-lived crates.io token (trusted publishing). The action revokes the
       # token in its post step when the job finishes.
       - name: Authenticate to crates.io
+        if: steps.guard.outputs.release == 'true'
         id: crates-io-auth
         uses: rust-lang/crates-io-auth-action@3268eb413133e2960fa4ae0e963ca76380c54cd9 # v1.0.6
 
       - name: Run release-plz release
+        if: steps.guard.outputs.release == 'true'
+        id: release-plz
         uses: release-plz/action@66b324fd6c72d05d2a08568492ecdd62bfb8a62b # v0.5.148
         with:
           command: release
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           CARGO_REGISTRY_TOKEN: ${{ steps.crates-io-auth.outputs.token }}
+
+      # The same package check on what crates.io now serves, against the commit release-plz published. It runs after the
+      # upload and cannot undo it: if it fails, yank the version (`cargo yank --version <version> ml-dsa-lean`) and find
+      # out why. release-plz's `releases` output lists what it released (package_name, version, tag).
+      - name: Check the published crate
+        if: steps.guard.outputs.release == 'true' && steps.release-plz.outputs.releases_created == 'true'
+        env:
+          RELEASES: ${{ steps.release-plz.outputs.releases }}
+          RELEASE_COMMIT: ${{ steps.guard.outputs.commit }}
+        run: |
+          set -euo pipefail
+          echo "release-plz released: $RELEASES"
+          version="$(python3 -I -c '
+          import json, os, re, sys, tomllib
+          rel = [r for r in json.loads(os.environ["RELEASES"]) if r.get("package_name") == "ml-dsa-lean"]
+          want = tomllib.load(open("Cargo.toml", "rb"))["package"]["version"]
+          if len(rel) != 1 or rel[0].get("version") != want or not re.fullmatch(r"[0-9]+\.[0-9]+\.[0-9]+", want):
+              sys.exit(f"releases output {rel} does not name exactly ml-dsa-lean {want}")
+          print(want)
+          ')"
+          dir="$RUNNER_TEMP/published-crate"
+          rm -rf "$dir" && mkdir -p "$dir"
+          # The CDN can lag the upload by a few seconds: retry, also on 404, for up to about 5 min.
+          curl --fail --silent --show-error --location --retry 20 --retry-delay 15 --retry-all-errors --retry-max-time 300 \
+            --max-time 120 \
+            --output "$dir/ml-dsa-lean-$version.crate" "https://static.crates.io/crates/ml-dsa-lean/ml-dsa-lean-$version.crate"
+          sha256sum "$dir/ml-dsa-lean-$version.crate"
+          python3 -I scripts/check_package.py --crate "$dir/ml-dsa-lean-$version.crate" --expect-commit "$RELEASE_COMMIT" \
+            | tee "$RUNNER_TEMP/published-gate.txt"
+          tail -n 1 "$RUNNER_TEMP/published-gate.txt" | grep -q '^PACKAGE GATE OK: '

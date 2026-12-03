@@ -7,7 +7,8 @@ set -euo pipefail
 here="$(cd "$(dirname "$0")" && pwd)"
 . "$here/env.sh"      # cd's to xspec/
 # Text scan of every .lean file under XSpec/ (recursively), comments, strings and character literals blanked by the same
-# lexer as the main gate (scripts/no_decls_text.py), plus the macro-defining commands.
+# lexer as the Lean-free pre-filter of the main gate (scripts/no_decls_text.py), plus the macro-defining commands. The main
+# gate's parse scan (scripts/lean/ParseScan.lean) does not run on XSpec/.
 python3 -I "$here/../no_decls_text.py" --self-test --also macro,elab,syntax XSpec || { echo "BANNED TOKEN in xspec/XSpec"; exit 1; }
 lake build XSpec 2>&1 | tail -5
 F=.lake/axioms-check.lean

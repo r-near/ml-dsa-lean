@@ -1,0 +1,18 @@
+# Hole 7 of the Lean gate audit: the fixture lakefile with `-Ddebug.skipKernelTC=true` passed to every Proofs module, so
+# the source (Proofs/ZZHole7.lean) sets no option at all. Replaces the fixture lakefile in this case only.
+name = "KernelRecheckFixture"
+version = "0.1.0"
+defaultTargets = ["Impl", "Spec", "Proofs"]
+
+[[lean_lib]]
+name = "Impl"
+
+[[lean_lib]]
+name = "Spec"
+
+[[lean_lib]]
+name = "Proofs"
+moreLeanArgs = ["-Ddebug.skipKernelTC=true"]
+
+[[lean_lib]]
+name = "SpecTests"

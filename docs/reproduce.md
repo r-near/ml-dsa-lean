@@ -63,10 +63,23 @@ package version; `checkct/` compiles the sources directly and is skipped. A vers
 a release pull request included, fails it until `python3 -I scripts/check-lockfiles.py --fix`, which needs no network or Rust
 toolchain, has refreshed them and the result is committed), `extract-hash` (the digests of the extraction inputs and of
 `lean/Impl` against `lean/Impl/extract-report.json`, section 2.2), `axiom-gate-selftest` (`scripts/check-axioms.sh` must fail on a missing
-or empty list), `no-decls-text` (the text half of `scripts/check-no-decls.sh`), `cfg-inventory` (`scripts/cfg_inventory.py`: every
+or empty list), `no-decls-text` (the Lean-free regex pre-filter, `scripts/check-no-decls.sh --prefilter`; the parse scan and the
+environment scan run in `lean-check.sh`), `cfg-inventory` (`scripts/cfg_inventory.py`: every
 `#[cfg(..)]`, `#[cfg_attr(..)]`, `cfg!`, `cfg_if!`, `env!`, `include!`, `is_*_feature_detected!` and `#[path]` site in `src/`, and any build
 script, against the justified whitelist `scripts/cfg-inventory.txt`; a new or changed site fails until it is listed with a reason, and so
-does a scan that finds no site), `readme-counts` (`scripts/check-readme-counts.py`: the theorem counts the README
+does a scan that finds no site), `cfg-expanded` (`scripts/cfg_expanded_gate.py`: rustc's own macro expansion of the crate, on the
+extraction's pinned nightly, under the extraction configuration and 72 shipped ones, host, host with `+avx,+avx2`, riscv32 and riscv64,
+each in dev and release with Cargo's default features and every feature subset; every item a shipped configuration compiles differently
+is pinned in `scripts/cfg-expanded-baseline.json`, a census with rustc's lexer requires every cfg in `src/` to be set both ways by that
+matrix or never shipped, and a difference fails and prints both texts until a reviewer runs `--record`; it needs
+`rustup toolchain install nightly-2026-08-18 --profile minimal --target riscv32imac-unknown-none-elf,riscv64imac-unknown-none-elf,x86_64-unknown-linux-gnu`
+and takes about 10 s warm), `cfg-expanded-selftest` (its attack trees, `scripts/cfg-expanded/fixtures.py`, about 2 min on 4 cores),
+`manifest-policy` (`scripts/check_package.py --manifest`: `default = []`, only optional dependencies, no `[target]`,
+`[build-dependencies]` or `[lints]` table, no build script, only allowlisted keys), `release-path-selftest` (the self-tests of the
+package gate `scripts/check_package.py` and of the release guard `scripts/require-ci-ok.sh`, which the `release` job of
+`release-plz.yml` runs), `lake-config` (`scripts/check-lake-config.py`: the Lake configuration, toolchain and manifest against reviewed
+values, and its self-test), `xspec-sync` (`scripts/xspec/sync-ours.sh`: the vendored copy under `xspec/` is `lean/Spec`),
+`readme-counts` (`scripts/check-readme-counts.py`: the theorem counts the README
 states against `lean/*-theorems.txt`) and `ci-selftest` (`scripts/ci-selftest.sh`: the `--only lean` path of `ci.sh` and `lean-check.sh`
 against stub gates, so the feature-independence check cannot be skipped silently; and `checkct/compare_code.py --self-test`). With `--lean` it also runs `feature-independence` (`scripts/check-feature-independence.sh`, section 2.2).
 Last recorded result: see assurance-history.md, section 0 (the Round 13 and Round 14 entries).
@@ -121,7 +134,7 @@ on a nonzero Lake exit, on any `error:` or `declaration uses 'sorry'` in the ful
 `lean/headline-theorems.txt` and fails if any is not one of `propext`, `Classical.choice`, `Quot.sound`. `lean-check.sh` then runs
 the same gate over `lean/keccak4-theorems.txt` and `lean/fast-verify-theorems.txt` (the 4-way Keccak, sampler, ExpandA and verify
 theorems, assurance.md section 1.5; `scripts/check-axioms.sh --list FILE --no-impl` runs one list). A `sorry` would
-show up as `sorryAx` and `native_decide` as an extra axiom, so both fail the check. That gate looks only at the dependencies of the names it is given, so `lean-check.sh` also runs `scripts/check-no-decls.sh`, which fails on any `axiom`, `opaque`, `sorry`, `admit`, `native_decide`, `implemented_by` or `extern` declared anywhere in `lean/Impl`, `lean/Spec` or `lean/Proofs` (a scan of the source text and a walk over the Lean environment's constants of those modules), and `scripts/check-no-decls.sh --self-test`, which injects each of them into an `Impl` module and requires the scan to report it. `witness-check.sh` repeats the scan with the `TopWitness` modules built (`--all-built`). The axiom gate prints the declaration count
+show up as `sorryAx` and `native_decide` as an extra axiom, so both fail the check. That gate looks only at the dependencies of the names it is given, so `lean-check.sh` also runs `scripts/check-no-decls.sh`, which fails on any `axiom`, `opaque`, `sorry`, `admit`, `native_decide`, `implemented_by` or `extern` declared anywhere in `lean/Impl`, `lean/Spec` or `lean/Proofs` (a parse of every source file with Lean's own parser against allowlists, `TopWitness` included, which also rejects the kernel-bypass constructs such as `set_option debug.skipKernelTC`, `run_tac`, `#eval` and `elab`, and a walk over the Lean environment's constants of those modules), and `scripts/check-no-decls.sh --self-test`, which injects each of them into an `Impl` module and requires the scan to report it. `witness-check.sh` repeats the scan with the `TopWitness` modules built (`--all-built`). `lean-check.sh` also runs `scripts/check-lake-config.py` before the build, then after the axiom gates `scripts/statement-pin.sh`, which compares the kernel type of every theorem in the headline, keccak4 and fast-verify lists, and of the Spec/Proofs definitions it reaches, with `lean/statement-pins.txt` (a change fails and prints the new statement; after review, `scripts/statement-pin.sh --update` rewrites the pins), and `scripts/check-api-theorems.py`, which requires every `pub fn` of `src/api.rs` to appear in the kernel type of one of those theorems (exceptions, with a reason each, in `scripts/api-theorems-exceptions.txt`; none today). Each of these gates has a self-test that `lean-check.sh` runs too, and every gate must end with its OK line, not only exit 0. The axiom gate prints the declaration count
 on its `defs/theorems to check:` and `checked:` lines (the count depends on the tree; assurance-history.md section 0 has the recorded one); success ends with `LEAN CHECK OK` and does not
 repeat it. Pass module names to build less, for example
 `bash scripts/lean-check.sh Proofs.PartialAPI`. Dependencies (Mathlib and Aeneas) are fetched with `lake exe cache get`
@@ -202,6 +215,26 @@ because the page cache fills it, and the kernel reclaims that cache without kill
 with `WITNESS CHECK OK: Proofs.TopWitnessCorrect`. If the kernel is killed (exit 137), the machine ran out of memory; rerun with
 `LEAN_NUM_THREADS=1`. This script does not run on pull requests: it is manual or weekly (`.github/workflows/lean.yml`, on the free
 `ubuntu-latest` runner), because it takes over two hours.
+
+### 2.3a The kernel re-check: `scripts/kernel-recheck.sh`
+
+```sh
+bash scripts/lean-check.sh                   # or (cd lean && lake build Impl Spec Proofs)
+KR_JOBS=1 bash scripts/kernel-recheck.sh     # Linux: needs GNU time and git
+bash scripts/kernel-recheck.sh --self-test   # small fixture workspace; needs only the toolchain
+```
+
+The other Lean gates read the environment the elaborator produced and trust that the kernel checked every constant in it. This
+script replays every constant of every built workspace module through the kernel (`leanchecker`'s replay, one `lean` process per
+module, `scripts/lean/Replay.lean`); the targets are the import closure of `Impl`, `Spec` and `Proofs` read from the `.olean` files, so a
+`SpecTests` module that a proof imports is checked too, and any other built workspace module is checked and named. It fails on an empty
+or incomplete module list, a build that is not up to date with the sources, and any module without its `REPLAY OK` line, and ends with
+`KERNEL RECHECK OK: <n> modules`. The self-test builds small modules that close `False` with `debug.skipKernelTC` (by `set_option`, a
+macro, or a lakefile `-D`), with `addDeclCore (doCheck := false)` and with a `command_elab` attribute, and an unchecked theorem in a
+`SpecTests` module used by a `Proofs` module, and requires each to fail. Measured in a container with 16 GB and 4 cores at `KR_JOBS=1`:
+1453 s for 79 modules, largest process 10.3 GB (`Proofs.Witnesses`, 846 s). It does not cover the `TopWitness` modules (not built by
+the default targets), the imported Mathlib and Aeneas `.olean` files (`KR_DEPS=Aeneas` adds Aeneas's 225 modules), or the kernel itself.
+It runs weekly and on dispatch (`.github/workflows/lean.yml`, job `kernel-recheck`), not on pull requests.
 
 ### 2.4 Cross-checks of the specification
 

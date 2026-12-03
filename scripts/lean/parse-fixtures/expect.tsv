@@ -1,0 +1,18 @@
+# Expected findings of the parse scan on each fixture of this directory (scripts/check-no-decls.sh --self-test): file, TAB,
+# a text that must appear in at least one finding for that file; an empty needle means the file must scan clean.
+# h* are the kernel-bypass and text-scan holes of the Lean gate audit, l* its leads; i1 makes the identifier rule fire alone.
+h1_skipkernel_runtac.lean	set_option debug.skipKernelTC
+h1_skipkernel_runtac.lean	forbidden syntax Lean.Parser.Tactic.runTac
+h2_eval_adddecl_nocheck.lean	forbidden syntax Lean.Parser.Command.eval
+h3_macro_option.lean	forbidden syntax Lean.Parser.Command.macro
+h4_string_axiom.lean	forbidden syntax Lean.Parser.Command.elab
+h5_sorryax.lean	identifier sorryAx
+h6_command_elab_attr.lean	attribute simple:command_elab
+h7_lake_option.lean	forbidden syntax Lean.Parser.Tactic.runTac
+l2_renaming.lean	identifier admitGoal
+l2_renaming.lean	forbidden syntax Lean.Parser.Command.export
+l3_admitgoal.lean	identifier Lean.Elab.admitGoal
+l8_string_implby.lean	forbidden syntax Lean.Parser.Command.elab
+i1_env_api.lean	identifier Lean.modifyEnv
+x_excused.lean	
+x_stale.lean	stale exception
