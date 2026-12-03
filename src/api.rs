@@ -65,11 +65,11 @@
 //! (the whole value for a seed), so a copy that is partly overwritten is still found. The stack-residue results hold for optimized builds on the measured toolchain (release;
 //! also under nearcore's release profile, `scripts/ci.sh` step `nearcore-test-zeroize`). At opt-level 0 most of them
 //! fail: 21 of the 24 stack-residue scan tests find copies in dead frames (everything except `signing_key_*`, which
-//! passes for all three sets). The exact counts are for one Linux x86_64 machine and one aarch64 macOS machine (Linux
-//! rerun after the KeyGen `_into` change, macOS not). At dev opt-level 1 (the whole crate and test built at opt-level 1,
-//! not the per-package override of a downstream workspace) all 28 tests of `tests/zeroize.rs` pass on Linux since that
-//! change (26 of 28 before it, `keygen_44` and `keygen_65` failing); on macOS 28 of 28 passed before it and have not
-//! been rerun. The drop wipe and the explicit wipes are not affected: their
+//! passes for all three sets). The exact counts are for one Linux x86_64 machine and one aarch64 macOS machine (both
+//! rerun after the KeyGen `_into` change). At dev opt-level 1 (the whole crate and test built at opt-level 1, not the
+//! per-package override of a downstream workspace) all 28 tests of `tests/zeroize.rs` pass on both machines since that
+//! change (on Linux 26 of 28 before it, `keygen_44` and `keygen_65` failing; with the new needles, 22 of 28 on both
+//! before it). The drop wipe and the explicit wipes are not affected: their
 //! tests (`signing_key_drop_wipes`, `shake_wipe_zeroes_the_sponge`) pass at opt-level 0 and in release. What remains:
 //!
 //! - Copies the compiler makes when it moves a returned value are in the caller's frame and are the caller's concern:

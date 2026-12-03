@@ -188,7 +188,7 @@ already on the stack when verification starts. For `ml_dsa_verify` those include
   the 24 (everything except `signing_key_*`), finding copies of secrets in dead stack frames (Z-1 in `docs/assurance.md` §6).
   Run with `CARGO_PROFILE_DEV_OPT_LEVEL=1` (the whole crate and test at opt-level 1, which approximates case 1) all 28 tests
   of the file passed on a Linux x86_64 machine on the tree with the extended KeyGen wipes (before them, 26 of 28: `keygen_44` and
-  `keygen_65` failed), and all 28 on an aarch64 macOS machine before that change (not rerun since). `scripts/ci.sh` runs the 3 scans
+  `keygen_65` failed), and all 28 on an aarch64 macOS machine (before and after that change). `scripts/ci.sh` runs the 3 scans
   that pass at opt-level 0 in `test-zeroize` and all 24 in release (`test-zeroize-release`, and `nearcore-test-zeroize` under
   nearcore's profile). So the wipe behavior documented in `src/api.rs` should be read as a property of optimized builds on
   the measured toolchain; drop and the explicit wipes (`signing_key_*` drop, `Shake::wipe`, the decoded-key wipes) are not

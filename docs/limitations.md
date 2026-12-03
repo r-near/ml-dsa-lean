@@ -107,8 +107,8 @@ Tests are evidence, not proofs.
 The full list is [assurance.md](assurance.md) section 6; the full text of each entry is in [assurance-history.md](assurance-history.md) sections 6 and 7.
 
 - **`zeroize`:** stack-residue wiping holds for optimized builds (release). The stack-residue scans fail at opt-level 0, except
-  `signing_key_*` (Z-1, open). At opt-level 1 all 28 tests of `../tests/zeroize.rs` pass on Linux x86_64 since the KeyGen
-  wipes were extended (`keygen_44`/`keygen_65` failed there before) and passed on aarch64 macOS before that change. Sign wipes the mask y and the other
+  `signing_key_*` (Z-1, open). At opt-level 1 all 28 tests of `../tests/zeroize.rs` pass on Linux x86_64 and aarch64 macOS since the KeyGen
+  wipes were extended (`keygen_44`/`keygen_65` failed on Linux before). Sign wipes the mask y and the other
   per-attempt secrets on every exit of an attempt. KeyGen and `pk_from_sk_NN` wipe s1, s2, t, t0, NTT(s1), Â ∘ NTT(s1) and
   NTT⁻¹(Â ∘ NTT(s1)), and KeyGen also the packed η − s1, η − s2 and 2¹² − t0 that skEncode writes (`src/api.rs` module
   docs). The stack scan in `../tests/zeroize.rs` still finds one copy of K after KeyGen (`KEYGEN_KNOWN`) and nothing after
