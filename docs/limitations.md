@@ -63,15 +63,20 @@ found and fixed. The limits:
 
 - Verify, including the 4-way verify, handles only public data (public key, message, signature), so it has no probes and
   needs none. Sign and KeyGen do not call the 4-way body or the verify-only `poly_use_hint_pub` and `bit_unpack_pub`. The
-  full sweep was rerun on this tree in round 13 (assurance-history.md section 4, "Round 13 BINSEC sweep"): the default-build code of the checkct driver is identical to fv-p11's in every
+  full sweep was last rerun in round 13, at 1d8b5c5 (assurance-history.md section 4, "Round 13 BINSEC sweep"). Since then `src/` has changed beyond comments only in `zeroize`-gated code. At 7b5485d the
+  driver of each of that sweep's ten default-build cells is identical, function by function, to the rebuilt 1d8b5c5 driver, and every rebuilt driver has the hash of the ELF the sweep analyzed
+  (`../checkct/results/sweep-7b5485d/`; an address-masked comparison, not a verdict). In that sweep, the default-build code of the checkct driver is identical to fv-p11's in every
   function (`ntt::dispatch` was restored; an address-masked comparison, not a verdict), and every probe of the nine cells that have a counterpart in the earlier sweep has the verdict it had
   there (`default`, `nearcore`, `nearcore-exact`, `nearcore-exact-novec`, the two `zeroize` builds, thumbv7em, riscv32imac, AArch64 without NEON; `nearcore-novec` and the
   NTT probes of `avx2` and `nearcore-avx2` are new cells). The `unknown` cells are the known ones (cut paths at VEX instructions in `nearcore-exact` and the `avx2` profiles, solver stalls on riscv32imac and
   AArch64), and the whole-Sign censuses that did not finish or were not run are listed in that section. The `avx2` profiles are covered by their NTT probes only, and BINSEC cannot lift most of the vector code.
-- The two `zeroize` cells of that sweep are for the zeroize build at 1d8b5c5. The zeroize-only code added since
-  (`keygen::compute_t_into`, `keygen::vec_power2round_into`, `sampling::expand_s_into`, and the wipes in
-  `encode::pack_signed` and `sampling::sample_in_ball`) has not been swept, and the `_into` variants have no probe of their
-  own: the `compute_t` and `vec_power2round` probes run copies of the default-build functions (`../checkct/driver/src/extra.rs`).
+- The two `zeroize` cells (x86_64 `default` and `nearcore-exact-novec` with `ZEROIZE=1`) were rerun in full at 7b5485d, with
+  the same verdicts as at 1d8b5c5 (`../checkct/results/sweep-7b5485d/`). Of the zeroize-only code added in between, their
+  probes run (from the source) only the wipe in `encode::pack_signed`, through the `sk_encode_*` probes. Three pieces have no probe of their own:
+  `keygen::compute_t_into`, `keygen::vec_power2round_into` and `sampling::expand_s_into`. The `compute_t` and
+  `vec_power2round` probes run copies of the default-build functions (`../checkct/driver/src/extra.rs`). The wipe in
+  `sampling::sample_in_ball` has no verdict either. Nor do the other changed functions of the zeroize driver that only the
+  whole-Sign censuses reach (`encode::sig_encode`, `sign::sign_prepared_internal`): the zeroize cells exclude the censuses.
 - The whole KeyGen, Sign and `pk_from_sk` functions have no verdict, and the glue between steps is covered by code reading
   only. ExpandS is covered only through its per-nibble helper; its sampler loop branches on its public accept/reject
   outcome.

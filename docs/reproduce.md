@@ -7,7 +7,8 @@ This page gives the commands. What cannot be re-run from here:
   not committed. Only the regression tests it led to (`tests/mutants.rs`, the `prefix_eq` unit test in `src/verify.rs`) are.
 - The notes of the third internal review of `lean/Spec` against the FIPS PDFs (assurance.md, section 3, item 1): they are not committed.
   The Lean tests, the VCVio differential and the other cross-checks it relied on can be re-run (section 2.4).
-- Earlier logs and notes. The raw results of the latest constant-time sweep (`checkct/results/sweep-1d8b5c5/`), of the two before it
+- Earlier logs and notes. The raw results of the latest constant-time sweep (`checkct/results/sweep-1d8b5c5/`), of its follow-up
+  at 7b5485d (`sweep-7b5485d/`: the default-build object-code comparison and the rerun `ZEROIZE=1` cells), of the two before it
   (`sweep-1a72d9e/`, and `sweep-15b4ce2/`, the baseline of the comparison in `checkct/README.md`) and the
   `nearcore-exact` stage logs that assurance-history.md cites are kept. The raw logs of older sweeps (for example e9a1c74, whose results
   fill the cells marked "not rerun"), the progress trackers, the benchmark baseline notes and the experiment directories
@@ -178,8 +179,14 @@ do the same by hand. Extraction runs the verified cargo-hax by absolute path (no
 fresh `CARGO_HOME`; the fast check also rejects a build script, `env!`/`include!`-style macros in `src/`, a root `.cargo`
 directory or toolchain file, and file names with control characters, since those would change the shipped build or the
 manifests without changing the extraction. What is not isolated is listed in the header of `scripts/extract.py` (PATH, HOME,
-RUSTUP_HOME). `bash scripts/extract-and-build.sh` runs extraction, the check, `lake build` and the axiom check in one go; it
-leaves `extract-report.json` alone and writes its build and axiom results to `lean/.lake/pipeline-result.json`.
+RUSTUP_HOME). `bash scripts/extract-and-build.sh` runs extraction, then the tree check (`scripts/extract_hash.py check`), then
+the whole Lean done-gate, `scripts/lean-check.sh`: `lake build`, the cfg inventory, the README counts, every axiom list, the
+no-decls gate, the reachable-defs walk and feature independence. It does not repeat any of those steps itself. It passes only if
+`lean-check.sh` exits 0 and the last line of its log (`lean/.lake/pipeline-check.log`) is exactly `LEAN CHECK OK: `. It then
+prints `PIPELINE OK`. With `extract.py` options (`--src DIR`), the tree check is skipped and it prints `PIPELINE OK (PARTIAL: ...)`
+instead, so only a run without options is a full check. It leaves `extract-report.json` alone. It writes
+`lean/.lake/pipeline-result.json` (untracked) with the keys `lean_check` (`"ok"`), `extract_options` (whether options were
+given) and `axioms_summary` (the `checked ...` lines of the gate log).
 
 ### 2.3 The witness check: `scripts/witness-check.sh`
 
@@ -214,14 +221,16 @@ with `WITNESS CHECK OK: Proofs.TopWitnessCorrect`. If the kernel is killed (exit
 
 ## 3. Constant-time checks (BINSEC)
 
-These need Linux and Docker. The sweep of round 13 (`checkct/results/sweep-1d8b5c5/`, assurance-history.md section 4, "Round 13 BINSEC sweep") is the current one. The
+These need Linux and Docker. The sweep of round 13 (`checkct/results/sweep-1d8b5c5/`, assurance-history.md section 4, "Round 13 BINSEC sweep") is the current one. For
+7b5485d, `checkct/results/sweep-7b5485d/` shows that the default-build drivers of all its cells have unchanged code and reruns its two `ZEROIZE=1` cells. Its `job.sh`
+rebuilds each cell's driver on both trees, checks the 1d8b5c5 drivers against the sweep's recorded SHA-256, and runs `cmp-cells.py` (per-cell `compare_code.py`). The
 harness (`checkct/driver`, which includes the `src/` files by `#[path]`) builds on this tree. `bash checkct/compare-code.sh build NAME` and `compare A B` compare the driver's machine code between two checkouts; `checkct/sweep-post.sh CELL` and `checkct/sweep-compare.py OLD NEW` turn a cell's log into its files and compare two cells. The image builds BINSEC and the Rust toolchains (about 10 minutes):
 
 ```sh
 docker build -t ct-binsec checkct
 ```
 
-The recorded sweeps (the current `checkct/results/sweep-1d8b5c5/` and the one before it, `sweep-1a72d9e/`) were not produced with
+The recorded sweeps (the current `checkct/results/sweep-1d8b5c5/`, whose two `ZEROIZE=1` cells were rerun the same way in `sweep-7b5485d/`, and the one before it, `sweep-1a72d9e/`) were not produced with
 `checkct/run.sh`: `run.sh` starts one BINSEC job per CPU, which does not fit in a 64 GB container. They used `checkct/run-select.sh`
 with `ONLY=.`, one container per target and profile (the settings are in assurance-history.md section 4, "Round 13 BINSEC sweep", and
 in `checkct/README.md`, "Full sweep at 1a72d9e"). For example, the x86_64 default profile:

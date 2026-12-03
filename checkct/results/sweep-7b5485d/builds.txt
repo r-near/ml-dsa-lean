@@ -1,0 +1,472 @@
+==== build-new-aarch64-noneon
+
+warning: `driver` (bin "driver") generated 25 warnings
+    Finished `release` profile [optimized + debuginfo] target(s) in 17.96s
+sections: .rodata, .eh_frame_hdr, .eh_frame, .text
+selected 1 probes
+done ct_select secure
+Summary:
+  driver  aarch64-unknown-linux-gnu  driver::ct_select  secure
+      stat: pending paths                    0
+      stat: branching points                 0
+      stat: visited instructions (unrolled)  73
+      stat: [checkct:info] 17 / 17 control flow checks pass
+      stat: [checkct:info] 14 / 14 memory access checks pass
+      stat: [checkct:info] 0 / 0 division checks pass
+==== build-new-avx2
+toolchain for PROFILE=avx2 (checkct/rust-toolchain.toml: channel = "nightly-2026-10-06", RUSTC_BOOTSTRAP=unset):
+  rustc 1.101.0-nightly (ea137335b 2026-10-05)
+  binary: rustc
+  commit-hash: ea137335b78829b4514bf1b4c16302f74fab8581
+  commit-date: 2026-10-05
+  host: x86_64-unknown-linux-gnu
+  release: 1.101.0-nightly
+  LLVM version: 23.1.3
+x86_64 rustflags: -C linker=rust-lld -C linker-flavor=ld.lld -C relocation-model=static -C target-feature=+avx2; CARGO_PROFILE_RELEASE_*: 
+driver .comment (x86_64-unknown-linux-gnu): rustc version 1.101.0-nightly (ea137335b 2026-10-05)|Linker: LLD 23.1.3 (/checkout/src/llvm-project/llvm aab11ee0ea5ea9a1d462ad0bc1fae9d9bb643019)|
+selected 1 probes
+done x86_64-unknown-linux-gnu driver::probes::ct_select secure
+Summary:
+  driver  x86_64-unknown-linux-gnu  driver::probes::ct_select  secure
+      sha256: elf a1182efbc0f6f86dd1e9d96defee7ee2d05c61e2fcaec959a1fdcf466d8d2dde script be3c4b187dd4e4f9dc7048699d0abb45298eb800c726fc2dc914381c97ec2428
+      stat: pending paths                    0
+      stat: branching points                 0
+      stat: visited instructions (unrolled)  77
+      stat: [checkct:info] 17 / 17 control flow checks pass
+      stat: [checkct:info] 44 / 44 memory access checks pass
+      stat: [checkct:info] 0 / 0 division checks pass
+==== build-new-default-zeroize
+toolchain for PROFILE=default (checkct/rust-toolchain.toml: channel = "nightly-2026-10-06", RUSTC_BOOTSTRAP=unset):
+  rustc 1.101.0-nightly (ea137335b 2026-10-05)
+  binary: rustc
+  commit-hash: ea137335b78829b4514bf1b4c16302f74fab8581
+  commit-date: 2026-10-05
+  host: x86_64-unknown-linux-gnu
+  release: 1.101.0-nightly
+  LLVM version: 23.1.3
+x86_64 rustflags: (checkct/.cargo/config.toml); CARGO_PROFILE_RELEASE_*: 
+zeroize feature enabled (zeroize =1.9.1); driver manifest: zeroize = { version = "=1.9.1", default-features = false, optional = true } zeroize = ["dep:zeroize"] default = ["zeroize"] 
+driver .comment (x86_64-unknown-linux-gnu): rustc version 1.101.0-nightly (ea137335b 2026-10-05)|Linker: LLD 23.1.3 (/checkout/src/llvm-project/llvm aab11ee0ea5ea9a1d462ad0bc1fae9d9bb643019)|
+selected 1 probes
+done x86_64-unknown-linux-gnu driver::probes::ct_select secure
+Summary:
+  driver  x86_64-unknown-linux-gnu  driver::probes::ct_select  secure
+      sha256: elf 8e475db541788816b810fb49bb93f1d9508d06318ccdc7d95cc035d97294c5ce script 07bcd2c925fda4aa8373a722a34d0dd030788d081c450c389ad8835df80ca0dd
+      stat: pending paths                    0
+      stat: branching points                 0
+      stat: visited instructions (unrolled)  92
+      stat: [checkct:info] 17 / 17 control flow checks pass
+      stat: [checkct:info] 44 / 44 memory access checks pass
+      stat: [checkct:info] 0 / 0 division checks pass
+==== build-new-default
+toolchain for PROFILE=default (checkct/rust-toolchain.toml: channel = "nightly-2026-10-06", RUSTC_BOOTSTRAP=unset):
+  rustc 1.101.0-nightly (ea137335b 2026-10-05)
+  binary: rustc
+  commit-hash: ea137335b78829b4514bf1b4c16302f74fab8581
+  commit-date: 2026-10-05
+  host: x86_64-unknown-linux-gnu
+  release: 1.101.0-nightly
+  LLVM version: 23.1.3
+x86_64 rustflags: (checkct/.cargo/config.toml); CARGO_PROFILE_RELEASE_*: 
+driver .comment (x86_64-unknown-linux-gnu): rustc version 1.101.0-nightly (ea137335b 2026-10-05)|Linker: LLD 23.1.3 (/checkout/src/llvm-project/llvm aab11ee0ea5ea9a1d462ad0bc1fae9d9bb643019)|
+selected 3 probes
+done riscv32imac-unknown-none-elf driver::probes::ct_select secure
+done thumbv7em-none-eabihf driver::probes::ct_select secure
+done x86_64-unknown-linux-gnu driver::probes::ct_select secure
+Summary:
+  driver  riscv32imac-unknown-none-elf  driver::probes::ct_select  secure
+      sha256: elf 8a594c7d89f9c9e7202d456c0bd1472c58f434108b2929faa460579e9c1092a3 script 62ddbefc7ecc513e745e13763132486f10d4319d461f72e51b4819c4756d00b6
+      stat: pending paths                    0
+      stat: branching points                 0
+      stat: visited instructions (unrolled)  110
+      stat: [checkct:info] 33 / 33 control flow checks pass
+      stat: [checkct:info] 14 / 14 memory access checks pass
+      stat: [checkct:info] 0 / 0 division checks pass
+  driver  thumbv7em-none-eabihf  driver::probes::ct_select  secure
+      sha256: elf ce9182078d66a9c07c19aa122c3073d14481449fa79ef0771c9007fb6d3d3cb1 script 696ab8f29444bd81b1fedcd080c20a07903124c98373dcefe9899cc6e31ba15d
+      stat: pending paths                    0
+      stat: branching points                 0
+      stat: visited instructions (unrolled)  75
+      stat: [checkct:info] 17 / 17 control flow checks pass
+      stat: [checkct:info] 14 / 14 memory access checks pass
+      stat: [checkct:info] 0 / 0 division checks pass
+  driver  x86_64-unknown-linux-gnu  driver::probes::ct_select  secure
+      sha256: elf f1284ebf9c02aa9fe5e54f7e72f1babfe655201b7fb1a8d2f96ed2fca90bd41e script be3c4b187dd4e4f9dc7048699d0abb45298eb800c726fc2dc914381c97ec2428
+      stat: pending paths                    0
+      stat: branching points                 0
+      stat: visited instructions (unrolled)  92
+      stat: [checkct:info] 17 / 17 control flow checks pass
+      stat: [checkct:info] 44 / 44 memory access checks pass
+      stat: [checkct:info] 0 / 0 division checks pass
+==== build-new-nearcore-avx2
+toolchain for PROFILE=nearcore-avx2 (checkct/rust-toolchain.toml: channel = "nightly-2026-10-06", RUSTC_BOOTSTRAP=unset):
+  rustc 1.101.0-nightly (ea137335b 2026-10-05)
+  binary: rustc
+  commit-hash: ea137335b78829b4514bf1b4c16302f74fab8581
+  commit-date: 2026-10-05
+  host: x86_64-unknown-linux-gnu
+  release: 1.101.0-nightly
+  LLVM version: 23.1.3
+x86_64 rustflags: -C linker=rust-lld -C linker-flavor=ld.lld -C relocation-model=static -C target-feature=+avx2; CARGO_PROFILE_RELEASE_*: CARGO_PROFILE_RELEASE_PANIC=abort CARGO_PROFILE_RELEASE_OPT_LEVEL=3 CARGO_PROFILE_RELEASE_LTO=fat CARGO_PROFILE_RELEASE_CODEGEN_UNITS=1 
+driver .comment (x86_64-unknown-linux-gnu): rustc version 1.101.0-nightly (ea137335b 2026-10-05)|Linker: LLD 23.1.3 (/checkout/src/llvm-project/llvm aab11ee0ea5ea9a1d462ad0bc1fae9d9bb643019)|
+selected 1 probes
+done x86_64-unknown-linux-gnu driver::probes::ct_select secure
+Summary:
+  driver  x86_64-unknown-linux-gnu  driver::probes::ct_select  secure
+      sha256: elf fa5a0269d1ba3dd6cdcd8fc7d69965ce8dac12b2568cfbc83d2f0a53b57269fd script 346240d14c998bd1b9c5f97777946a85632bfb3156a22eaabbd7be510b8d4dba
+      stat: pending paths                    0
+      stat: branching points                 0
+      stat: visited instructions (unrolled)  81
+      stat: [checkct:info] 17 / 17 control flow checks pass
+      stat: [checkct:info] 44 / 44 memory access checks pass
+      stat: [checkct:info] 0 / 0 division checks pass
+==== build-new-nearcore-exact-novec-zeroize
+driver package override appended to checkct/.cargo/config.toml: [profile.release.package.driver] overflow-checks = true 
+toolchain for PROFILE=nearcore-exact-novec (checkct/rust-toolchain.toml: channel = "1.95.0", RUSTC_BOOTSTRAP=1):
+  rustc 1.95.0 (59807616e 2026-04-14)
+  binary: rustc
+  commit-hash: 59807616e1fa2540724bfbac14d7976d7e4a3860
+  commit-date: 2026-04-14
+  host: x86_64-unknown-linux-gnu
+  release: 1.95.0
+  LLVM version: 22.1.2
+x86_64 rustflags: -C linker=rust-lld -C linker-flavor=ld.lld -C relocation-model=static -C target-feature=+sse2,+ssse3,+sse4.1,+sse4.2,+popcnt,+fma,+bmi1,+bmi2,+lzcnt,+movbe,+pclmulqdq -C force-unwind-tables=y -C llvm-args=-vectorize-loops=false -C llvm-args=-vectorize-slp=false; CARGO_PROFILE_RELEASE_*: CARGO_PROFILE_RELEASE_PANIC=abort CARGO_PROFILE_RELEASE_DEBUG_ASSERTIONS=false CARGO_PROFILE_RELEASE_OPT_LEVEL=3 CARGO_PROFILE_RELEASE_LTO=fat CARGO_PROFILE_RELEASE_CODEGEN_UNITS=1 
+zeroize feature enabled (zeroize =1.9.1); driver manifest: zeroize = { version = "=1.9.1", default-features = false, optional = true } zeroize = ["dep:zeroize"] default = ["zeroize"] 
+driver .comment (x86_64-unknown-linux-gnu): rustc version 1.95.0 (59807616e 2026-04-14)|Linker: LLD 22.1.2 (/checkout/src/llvm-project/llvm 1cb4e3833c1919c2e6fb579a23ac0e2b22587b7e)|
+selected 1 probes
+done x86_64-unknown-linux-gnu driver::probes::ct_select secure
+Summary:
+  driver  x86_64-unknown-linux-gnu  driver::probes::ct_select  secure
+      sha256: elf 5685dc1a9a4d388762206e8829e640ad089a38de7d9bdd00f5651dca7aa5e29e script 6c215383aee1e77b62cd8b9cf8d0507de54abe69d2132322c2adda1f86f10c9f
+      stat: pending paths                    0
+      stat: branching points                 0
+      stat: visited instructions (unrolled)  97
+      stat: [checkct:info] 17 / 17 control flow checks pass
+      stat: [checkct:info] 44 / 44 memory access checks pass
+      stat: [checkct:info] 0 / 0 division checks pass
+==== build-new-nearcore-exact-novec
+driver package override appended to checkct/.cargo/config.toml: [profile.release.package.driver] overflow-checks = true 
+toolchain for PROFILE=nearcore-exact-novec (checkct/rust-toolchain.toml: channel = "1.95.0", RUSTC_BOOTSTRAP=1):
+  rustc 1.95.0 (59807616e 2026-04-14)
+  binary: rustc
+  commit-hash: 59807616e1fa2540724bfbac14d7976d7e4a3860
+  commit-date: 2026-04-14
+  host: x86_64-unknown-linux-gnu
+  release: 1.95.0
+  LLVM version: 22.1.2
+x86_64 rustflags: -C linker=rust-lld -C linker-flavor=ld.lld -C relocation-model=static -C target-feature=+sse2,+ssse3,+sse4.1,+sse4.2,+popcnt,+fma,+bmi1,+bmi2,+lzcnt,+movbe,+pclmulqdq -C force-unwind-tables=y -C llvm-args=-vectorize-loops=false -C llvm-args=-vectorize-slp=false; CARGO_PROFILE_RELEASE_*: CARGO_PROFILE_RELEASE_PANIC=abort CARGO_PROFILE_RELEASE_DEBUG_ASSERTIONS=false CARGO_PROFILE_RELEASE_OPT_LEVEL=3 CARGO_PROFILE_RELEASE_LTO=fat CARGO_PROFILE_RELEASE_CODEGEN_UNITS=1 
+driver .comment (x86_64-unknown-linux-gnu): rustc version 1.95.0 (59807616e 2026-04-14)|Linker: LLD 22.1.2 (/checkout/src/llvm-project/llvm 1cb4e3833c1919c2e6fb579a23ac0e2b22587b7e)|
+selected 1 probes
+done x86_64-unknown-linux-gnu driver::probes::ct_select secure
+Summary:
+  driver  x86_64-unknown-linux-gnu  driver::probes::ct_select  secure
+      sha256: elf 6bdb6ce3496dc0fdb0d6caba77b65d27cbc25800d44a45a662555dbe41f5b50d script 66b319a7825ebfa18e76ae65697b736b4dd503377afcfb5534c76d33d77acf5c
+      stat: pending paths                    0
+      stat: branching points                 0
+      stat: visited instructions (unrolled)  97
+      stat: [checkct:info] 17 / 17 control flow checks pass
+      stat: [checkct:info] 44 / 44 memory access checks pass
+      stat: [checkct:info] 0 / 0 division checks pass
+==== build-new-nearcore-exact
+driver package override appended to checkct/.cargo/config.toml: [profile.release.package.driver] overflow-checks = true 
+toolchain for PROFILE=nearcore-exact (checkct/rust-toolchain.toml: channel = "1.95.0", RUSTC_BOOTSTRAP=1):
+  rustc 1.95.0 (59807616e 2026-04-14)
+  binary: rustc
+  commit-hash: 59807616e1fa2540724bfbac14d7976d7e4a3860
+  commit-date: 2026-04-14
+  host: x86_64-unknown-linux-gnu
+  release: 1.95.0
+  LLVM version: 22.1.2
+x86_64 rustflags: -C linker=rust-lld -C linker-flavor=ld.lld -C relocation-model=static -C target-feature=+sse2,+ssse3,+sse4.1,+sse4.2,+popcnt,+fma,+bmi1,+bmi2,+lzcnt,+movbe,+pclmulqdq -C force-unwind-tables=y; CARGO_PROFILE_RELEASE_*: CARGO_PROFILE_RELEASE_PANIC=abort CARGO_PROFILE_RELEASE_DEBUG_ASSERTIONS=false CARGO_PROFILE_RELEASE_OPT_LEVEL=3 CARGO_PROFILE_RELEASE_LTO=fat CARGO_PROFILE_RELEASE_CODEGEN_UNITS=1 
+driver .comment (x86_64-unknown-linux-gnu): rustc version 1.95.0 (59807616e 2026-04-14)|Linker: LLD 22.1.2 (/checkout/src/llvm-project/llvm 1cb4e3833c1919c2e6fb579a23ac0e2b22587b7e)|
+selected 1 probes
+done x86_64-unknown-linux-gnu driver::probes::ct_select secure
+Summary:
+  driver  x86_64-unknown-linux-gnu  driver::probes::ct_select  secure
+      sha256: elf 4a30cc029c9d80dd57374ed2bce61766ef2ce8b6d909b84cf3ac071c0ab6b5ec script 66b319a7825ebfa18e76ae65697b736b4dd503377afcfb5534c76d33d77acf5c
+      stat: pending paths                    0
+      stat: branching points                 0
+      stat: visited instructions (unrolled)  97
+      stat: [checkct:info] 17 / 17 control flow checks pass
+      stat: [checkct:info] 44 / 44 memory access checks pass
+      stat: [checkct:info] 0 / 0 division checks pass
+==== build-new-nearcore-novec
+toolchain for PROFILE=nearcore-novec (checkct/rust-toolchain.toml: channel = "nightly-2026-10-06", RUSTC_BOOTSTRAP=unset):
+  rustc 1.101.0-nightly (ea137335b 2026-10-05)
+  binary: rustc
+  commit-hash: ea137335b78829b4514bf1b4c16302f74fab8581
+  commit-date: 2026-10-05
+  host: x86_64-unknown-linux-gnu
+  release: 1.101.0-nightly
+  LLVM version: 23.1.3
+x86_64 rustflags: -C linker=rust-lld -C linker-flavor=ld.lld -C relocation-model=static -C llvm-args=-vectorize-loops=false -C llvm-args=-vectorize-slp=false; CARGO_PROFILE_RELEASE_*: CARGO_PROFILE_RELEASE_PANIC=abort CARGO_PROFILE_RELEASE_OPT_LEVEL=3 CARGO_PROFILE_RELEASE_LTO=fat CARGO_PROFILE_RELEASE_CODEGEN_UNITS=1 
+driver .comment (x86_64-unknown-linux-gnu): rustc version 1.101.0-nightly (ea137335b 2026-10-05)|Linker: LLD 23.1.3 (/checkout/src/llvm-project/llvm aab11ee0ea5ea9a1d462ad0bc1fae9d9bb643019)|
+selected 1 probes
+done x86_64-unknown-linux-gnu driver::probes::ct_select secure
+Summary:
+  driver  x86_64-unknown-linux-gnu  driver::probes::ct_select  secure
+      sha256: elf 68ed93ae2be8997a843df91be640b2e9e943f8b82f52d91e0bd37c40cd74b7e8 script 346240d14c998bd1b9c5f97777946a85632bfb3156a22eaabbd7be510b8d4dba
+      stat: pending paths                    0
+      stat: branching points                 0
+      stat: visited instructions (unrolled)  96
+      stat: [checkct:info] 17 / 17 control flow checks pass
+      stat: [checkct:info] 44 / 44 memory access checks pass
+      stat: [checkct:info] 0 / 0 division checks pass
+==== build-new-nearcore
+toolchain for PROFILE=nearcore (checkct/rust-toolchain.toml: channel = "nightly-2026-10-06", RUSTC_BOOTSTRAP=unset):
+  rustc 1.101.0-nightly (ea137335b 2026-10-05)
+  binary: rustc
+  commit-hash: ea137335b78829b4514bf1b4c16302f74fab8581
+  commit-date: 2026-10-05
+  host: x86_64-unknown-linux-gnu
+  release: 1.101.0-nightly
+  LLVM version: 23.1.3
+x86_64 rustflags: (checkct/.cargo/config.toml); CARGO_PROFILE_RELEASE_*: CARGO_PROFILE_RELEASE_PANIC=abort CARGO_PROFILE_RELEASE_OPT_LEVEL=3 CARGO_PROFILE_RELEASE_LTO=fat CARGO_PROFILE_RELEASE_CODEGEN_UNITS=1 
+driver .comment (x86_64-unknown-linux-gnu): rustc version 1.101.0-nightly (ea137335b 2026-10-05)|Linker: LLD 23.1.3 (/checkout/src/llvm-project/llvm aab11ee0ea5ea9a1d462ad0bc1fae9d9bb643019)|
+selected 1 probes
+done x86_64-unknown-linux-gnu driver::probes::ct_select secure
+Summary:
+  driver  x86_64-unknown-linux-gnu  driver::probes::ct_select  secure
+      sha256: elf 4a768a6221886669706b39413dba03cf37c7ec14360145b8d5f6418174856e59 script 346240d14c998bd1b9c5f97777946a85632bfb3156a22eaabbd7be510b8d4dba
+      stat: pending paths                    0
+      stat: branching points                 0
+      stat: visited instructions (unrolled)  96
+      stat: [checkct:info] 17 / 17 control flow checks pass
+      stat: [checkct:info] 44 / 44 memory access checks pass
+      stat: [checkct:info] 0 / 0 division checks pass
+==== build-old-aarch64-noneon
+
+warning: `driver` (bin "driver") generated 20 warnings
+    Finished `release` profile [optimized + debuginfo] target(s) in 19.72s
+sections: .rodata, .eh_frame_hdr, .eh_frame, .text
+selected 1 probes
+done ct_select secure
+Summary:
+  driver  aarch64-unknown-linux-gnu  driver::ct_select  secure
+      stat: pending paths                    0
+      stat: branching points                 0
+      stat: visited instructions (unrolled)  73
+      stat: [checkct:info] 17 / 17 control flow checks pass
+      stat: [checkct:info] 14 / 14 memory access checks pass
+      stat: [checkct:info] 0 / 0 division checks pass
+==== build-old-avx2
+toolchain for PROFILE=avx2 (checkct/rust-toolchain.toml: channel = "nightly-2026-10-06", RUSTC_BOOTSTRAP=unset):
+  rustc 1.101.0-nightly (ea137335b 2026-10-05)
+  binary: rustc
+  commit-hash: ea137335b78829b4514bf1b4c16302f74fab8581
+  commit-date: 2026-10-05
+  host: x86_64-unknown-linux-gnu
+  release: 1.101.0-nightly
+  LLVM version: 23.1.3
+x86_64 rustflags: -C linker=rust-lld -C linker-flavor=ld.lld -C relocation-model=static -C target-feature=+avx2; CARGO_PROFILE_RELEASE_*: 
+driver .comment (x86_64-unknown-linux-gnu): rustc version 1.101.0-nightly (ea137335b 2026-10-05)|Linker: LLD 23.1.3 (/checkout/src/llvm-project/llvm aab11ee0ea5ea9a1d462ad0bc1fae9d9bb643019)|
+selected 1 probes
+done x86_64-unknown-linux-gnu driver::probes::ct_select secure
+Summary:
+  driver  x86_64-unknown-linux-gnu  driver::probes::ct_select  secure
+      sha256: elf 77aedf7c5042bfac26fe6f5934b3bab5dff7b46c4a3f956fae6eda6f07d4a446 script be3c4b187dd4e4f9dc7048699d0abb45298eb800c726fc2dc914381c97ec2428
+      stat: pending paths                    0
+      stat: branching points                 0
+      stat: visited instructions (unrolled)  77
+      stat: [checkct:info] 17 / 17 control flow checks pass
+      stat: [checkct:info] 44 / 44 memory access checks pass
+      stat: [checkct:info] 0 / 0 division checks pass
+==== build-old-default-zeroize
+toolchain for PROFILE=default (checkct/rust-toolchain.toml: channel = "nightly-2026-10-06", RUSTC_BOOTSTRAP=unset):
+  rustc 1.101.0-nightly (ea137335b 2026-10-05)
+  binary: rustc
+  commit-hash: ea137335b78829b4514bf1b4c16302f74fab8581
+  commit-date: 2026-10-05
+  host: x86_64-unknown-linux-gnu
+  release: 1.101.0-nightly
+  LLVM version: 23.1.3
+x86_64 rustflags: (checkct/.cargo/config.toml); CARGO_PROFILE_RELEASE_*: 
+zeroize feature enabled (zeroize =1.9.1); driver manifest: zeroize = { version = "=1.9.1", default-features = false, optional = true } zeroize = ["dep:zeroize"] default = ["zeroize"] 
+driver .comment (x86_64-unknown-linux-gnu): rustc version 1.101.0-nightly (ea137335b 2026-10-05)|Linker: LLD 23.1.3 (/checkout/src/llvm-project/llvm aab11ee0ea5ea9a1d462ad0bc1fae9d9bb643019)|
+selected 1 probes
+done x86_64-unknown-linux-gnu driver::probes::ct_select secure
+Summary:
+  driver  x86_64-unknown-linux-gnu  driver::probes::ct_select  secure
+      sha256: elf 7b0d03ddf5f40a49635322137eacef6c79556b643f6ef84a5dc6fee6f636afdf script 07bcd2c925fda4aa8373a722a34d0dd030788d081c450c389ad8835df80ca0dd
+      stat: pending paths                    0
+      stat: branching points                 0
+      stat: visited instructions (unrolled)  92
+      stat: [checkct:info] 17 / 17 control flow checks pass
+      stat: [checkct:info] 44 / 44 memory access checks pass
+      stat: [checkct:info] 0 / 0 division checks pass
+==== build-old-default
+toolchain for PROFILE=default (checkct/rust-toolchain.toml: channel = "nightly-2026-10-06", RUSTC_BOOTSTRAP=unset):
+  rustc 1.101.0-nightly (ea137335b 2026-10-05)
+  binary: rustc
+  commit-hash: ea137335b78829b4514bf1b4c16302f74fab8581
+  commit-date: 2026-10-05
+  host: x86_64-unknown-linux-gnu
+  release: 1.101.0-nightly
+  LLVM version: 23.1.3
+x86_64 rustflags: (checkct/.cargo/config.toml); CARGO_PROFILE_RELEASE_*: 
+driver .comment (x86_64-unknown-linux-gnu): rustc version 1.101.0-nightly (ea137335b 2026-10-05)|Linker: LLD 23.1.3 (/checkout/src/llvm-project/llvm aab11ee0ea5ea9a1d462ad0bc1fae9d9bb643019)|
+selected 3 probes
+done riscv32imac-unknown-none-elf driver::probes::ct_select secure
+done thumbv7em-none-eabihf driver::probes::ct_select secure
+done x86_64-unknown-linux-gnu driver::probes::ct_select secure
+Summary:
+  driver  riscv32imac-unknown-none-elf  driver::probes::ct_select  secure
+      sha256: elf a515f514945da502270861feed924e9a1c78ed8577d9adf43685ab5158aaadc7 script 62ddbefc7ecc513e745e13763132486f10d4319d461f72e51b4819c4756d00b6
+      stat: pending paths                    0
+      stat: branching points                 0
+      stat: visited instructions (unrolled)  110
+      stat: [checkct:info] 33 / 33 control flow checks pass
+      stat: [checkct:info] 14 / 14 memory access checks pass
+      stat: [checkct:info] 0 / 0 division checks pass
+  driver  thumbv7em-none-eabihf  driver::probes::ct_select  secure
+      sha256: elf 5534285cc3e85fd3b1cdf12ce39d324b310faa52d09e77990950e0681f56b632 script 696ab8f29444bd81b1fedcd080c20a07903124c98373dcefe9899cc6e31ba15d
+      stat: pending paths                    0
+      stat: branching points                 0
+      stat: visited instructions (unrolled)  75
+      stat: [checkct:info] 17 / 17 control flow checks pass
+      stat: [checkct:info] 14 / 14 memory access checks pass
+      stat: [checkct:info] 0 / 0 division checks pass
+  driver  x86_64-unknown-linux-gnu  driver::probes::ct_select  secure
+      sha256: elf 425f8ac97c222f8268752152384f56d6be56b73f11e2edc76944cca39f6dcdd8 script be3c4b187dd4e4f9dc7048699d0abb45298eb800c726fc2dc914381c97ec2428
+      stat: pending paths                    0
+      stat: branching points                 0
+      stat: visited instructions (unrolled)  92
+      stat: [checkct:info] 17 / 17 control flow checks pass
+      stat: [checkct:info] 44 / 44 memory access checks pass
+      stat: [checkct:info] 0 / 0 division checks pass
+==== build-old-nearcore-avx2
+toolchain for PROFILE=nearcore-avx2 (checkct/rust-toolchain.toml: channel = "nightly-2026-10-06", RUSTC_BOOTSTRAP=unset):
+  rustc 1.101.0-nightly (ea137335b 2026-10-05)
+  binary: rustc
+  commit-hash: ea137335b78829b4514bf1b4c16302f74fab8581
+  commit-date: 2026-10-05
+  host: x86_64-unknown-linux-gnu
+  release: 1.101.0-nightly
+  LLVM version: 23.1.3
+x86_64 rustflags: -C linker=rust-lld -C linker-flavor=ld.lld -C relocation-model=static -C target-feature=+avx2; CARGO_PROFILE_RELEASE_*: CARGO_PROFILE_RELEASE_PANIC=abort CARGO_PROFILE_RELEASE_OPT_LEVEL=3 CARGO_PROFILE_RELEASE_LTO=fat CARGO_PROFILE_RELEASE_CODEGEN_UNITS=1 
+driver .comment (x86_64-unknown-linux-gnu): rustc version 1.101.0-nightly (ea137335b 2026-10-05)|Linker: LLD 23.1.3 (/checkout/src/llvm-project/llvm aab11ee0ea5ea9a1d462ad0bc1fae9d9bb643019)|
+selected 1 probes
+done x86_64-unknown-linux-gnu driver::probes::ct_select secure
+Summary:
+  driver  x86_64-unknown-linux-gnu  driver::probes::ct_select  secure
+      sha256: elf 52c5111100f32dff1a2800fd549f029a07f4bbbd65a7ace9a6a33eaf4bf87f50 script 346240d14c998bd1b9c5f97777946a85632bfb3156a22eaabbd7be510b8d4dba
+      stat: pending paths                    0
+      stat: branching points                 0
+      stat: visited instructions (unrolled)  81
+      stat: [checkct:info] 17 / 17 control flow checks pass
+      stat: [checkct:info] 44 / 44 memory access checks pass
+      stat: [checkct:info] 0 / 0 division checks pass
+==== build-old-nearcore-exact-novec-zeroize
+driver package override appended to checkct/.cargo/config.toml: [profile.release.package.driver] overflow-checks = true 
+toolchain for PROFILE=nearcore-exact-novec (checkct/rust-toolchain.toml: channel = "1.95.0", RUSTC_BOOTSTRAP=1):
+  rustc 1.95.0 (59807616e 2026-04-14)
+  binary: rustc
+  commit-hash: 59807616e1fa2540724bfbac14d7976d7e4a3860
+  commit-date: 2026-04-14
+  host: x86_64-unknown-linux-gnu
+  release: 1.95.0
+  LLVM version: 22.1.2
+x86_64 rustflags: -C linker=rust-lld -C linker-flavor=ld.lld -C relocation-model=static -C target-feature=+sse2,+ssse3,+sse4.1,+sse4.2,+popcnt,+fma,+bmi1,+bmi2,+lzcnt,+movbe,+pclmulqdq -C force-unwind-tables=y -C llvm-args=-vectorize-loops=false -C llvm-args=-vectorize-slp=false; CARGO_PROFILE_RELEASE_*: CARGO_PROFILE_RELEASE_PANIC=abort CARGO_PROFILE_RELEASE_DEBUG_ASSERTIONS=false CARGO_PROFILE_RELEASE_OPT_LEVEL=3 CARGO_PROFILE_RELEASE_LTO=fat CARGO_PROFILE_RELEASE_CODEGEN_UNITS=1 
+zeroize feature enabled (zeroize =1.9.1); driver manifest: zeroize = { version = "=1.9.1", default-features = false, optional = true } zeroize = ["dep:zeroize"] default = ["zeroize"] 
+driver .comment (x86_64-unknown-linux-gnu): rustc version 1.95.0 (59807616e 2026-04-14)|Linker: LLD 22.1.2 (/checkout/src/llvm-project/llvm 1cb4e3833c1919c2e6fb579a23ac0e2b22587b7e)|
+selected 1 probes
+done x86_64-unknown-linux-gnu driver::probes::ct_select secure
+Summary:
+  driver  x86_64-unknown-linux-gnu  driver::probes::ct_select  secure
+      sha256: elf ecdebe3ee58df517f4b1ab26512ea35bd2b2198c1e499a8ad2d79baf5ef815c2 script 6c215383aee1e77b62cd8b9cf8d0507de54abe69d2132322c2adda1f86f10c9f
+      stat: pending paths                    0
+      stat: branching points                 0
+      stat: visited instructions (unrolled)  97
+      stat: [checkct:info] 17 / 17 control flow checks pass
+      stat: [checkct:info] 44 / 44 memory access checks pass
+      stat: [checkct:info] 0 / 0 division checks pass
+==== build-old-nearcore-exact-novec
+driver package override appended to checkct/.cargo/config.toml: [profile.release.package.driver] overflow-checks = true 
+toolchain for PROFILE=nearcore-exact-novec (checkct/rust-toolchain.toml: channel = "1.95.0", RUSTC_BOOTSTRAP=1):
+  rustc 1.95.0 (59807616e 2026-04-14)
+  binary: rustc
+  commit-hash: 59807616e1fa2540724bfbac14d7976d7e4a3860
+  commit-date: 2026-04-14
+  host: x86_64-unknown-linux-gnu
+  release: 1.95.0
+  LLVM version: 22.1.2
+x86_64 rustflags: -C linker=rust-lld -C linker-flavor=ld.lld -C relocation-model=static -C target-feature=+sse2,+ssse3,+sse4.1,+sse4.2,+popcnt,+fma,+bmi1,+bmi2,+lzcnt,+movbe,+pclmulqdq -C force-unwind-tables=y -C llvm-args=-vectorize-loops=false -C llvm-args=-vectorize-slp=false; CARGO_PROFILE_RELEASE_*: CARGO_PROFILE_RELEASE_PANIC=abort CARGO_PROFILE_RELEASE_DEBUG_ASSERTIONS=false CARGO_PROFILE_RELEASE_OPT_LEVEL=3 CARGO_PROFILE_RELEASE_LTO=fat CARGO_PROFILE_RELEASE_CODEGEN_UNITS=1 
+driver .comment (x86_64-unknown-linux-gnu): rustc version 1.95.0 (59807616e 2026-04-14)|Linker: LLD 22.1.2 (/checkout/src/llvm-project/llvm 1cb4e3833c1919c2e6fb579a23ac0e2b22587b7e)|
+selected 1 probes
+done x86_64-unknown-linux-gnu driver::probes::ct_select secure
+Summary:
+  driver  x86_64-unknown-linux-gnu  driver::probes::ct_select  secure
+      sha256: elf d245862d28117d6c03721f08656712ef49bb2157aa7864621fdff1e2d2b2aaad script 66b319a7825ebfa18e76ae65697b736b4dd503377afcfb5534c76d33d77acf5c
+      stat: pending paths                    0
+      stat: branching points                 0
+      stat: visited instructions (unrolled)  97
+      stat: [checkct:info] 17 / 17 control flow checks pass
+      stat: [checkct:info] 44 / 44 memory access checks pass
+      stat: [checkct:info] 0 / 0 division checks pass
+==== build-old-nearcore-exact
+driver package override appended to checkct/.cargo/config.toml: [profile.release.package.driver] overflow-checks = true 
+toolchain for PROFILE=nearcore-exact (checkct/rust-toolchain.toml: channel = "1.95.0", RUSTC_BOOTSTRAP=1):
+  rustc 1.95.0 (59807616e 2026-04-14)
+  binary: rustc
+  commit-hash: 59807616e1fa2540724bfbac14d7976d7e4a3860
+  commit-date: 2026-04-14
+  host: x86_64-unknown-linux-gnu
+  release: 1.95.0
+  LLVM version: 22.1.2
+x86_64 rustflags: -C linker=rust-lld -C linker-flavor=ld.lld -C relocation-model=static -C target-feature=+sse2,+ssse3,+sse4.1,+sse4.2,+popcnt,+fma,+bmi1,+bmi2,+lzcnt,+movbe,+pclmulqdq -C force-unwind-tables=y; CARGO_PROFILE_RELEASE_*: CARGO_PROFILE_RELEASE_PANIC=abort CARGO_PROFILE_RELEASE_DEBUG_ASSERTIONS=false CARGO_PROFILE_RELEASE_OPT_LEVEL=3 CARGO_PROFILE_RELEASE_LTO=fat CARGO_PROFILE_RELEASE_CODEGEN_UNITS=1 
+driver .comment (x86_64-unknown-linux-gnu): rustc version 1.95.0 (59807616e 2026-04-14)|Linker: LLD 22.1.2 (/checkout/src/llvm-project/llvm 1cb4e3833c1919c2e6fb579a23ac0e2b22587b7e)|
+selected 1 probes
+done x86_64-unknown-linux-gnu driver::probes::ct_select secure
+Summary:
+  driver  x86_64-unknown-linux-gnu  driver::probes::ct_select  secure
+      sha256: elf ad603049a24b1d2d502080341b45d5fd5dc845f3f6465e9c4f09e270dd0ffa8e script 66b319a7825ebfa18e76ae65697b736b4dd503377afcfb5534c76d33d77acf5c
+      stat: pending paths                    0
+      stat: branching points                 0
+      stat: visited instructions (unrolled)  97
+      stat: [checkct:info] 17 / 17 control flow checks pass
+      stat: [checkct:info] 44 / 44 memory access checks pass
+      stat: [checkct:info] 0 / 0 division checks pass
+==== build-old-nearcore-novec
+toolchain for PROFILE=nearcore-novec (checkct/rust-toolchain.toml: channel = "nightly-2026-10-06", RUSTC_BOOTSTRAP=unset):
+  rustc 1.101.0-nightly (ea137335b 2026-10-05)
+  binary: rustc
+  commit-hash: ea137335b78829b4514bf1b4c16302f74fab8581
+  commit-date: 2026-10-05
+  host: x86_64-unknown-linux-gnu
+  release: 1.101.0-nightly
+  LLVM version: 23.1.3
+x86_64 rustflags: -C linker=rust-lld -C linker-flavor=ld.lld -C relocation-model=static -C llvm-args=-vectorize-loops=false -C llvm-args=-vectorize-slp=false; CARGO_PROFILE_RELEASE_*: CARGO_PROFILE_RELEASE_PANIC=abort CARGO_PROFILE_RELEASE_OPT_LEVEL=3 CARGO_PROFILE_RELEASE_LTO=fat CARGO_PROFILE_RELEASE_CODEGEN_UNITS=1 
+driver .comment (x86_64-unknown-linux-gnu): rustc version 1.101.0-nightly (ea137335b 2026-10-05)|Linker: LLD 23.1.3 (/checkout/src/llvm-project/llvm aab11ee0ea5ea9a1d462ad0bc1fae9d9bb643019)|
+selected 1 probes
+done x86_64-unknown-linux-gnu driver::probes::ct_select secure
+Summary:
+  driver  x86_64-unknown-linux-gnu  driver::probes::ct_select  secure
+      sha256: elf 1c8e66ada71bf7f3457c9a3aa373721c38f81db04af902c83aa61e6616dc090c script 346240d14c998bd1b9c5f97777946a85632bfb3156a22eaabbd7be510b8d4dba
+      stat: pending paths                    0
+      stat: branching points                 0
+      stat: visited instructions (unrolled)  96
+      stat: [checkct:info] 17 / 17 control flow checks pass
+      stat: [checkct:info] 44 / 44 memory access checks pass
+      stat: [checkct:info] 0 / 0 division checks pass
+==== build-old-nearcore
+toolchain for PROFILE=nearcore (checkct/rust-toolchain.toml: channel = "nightly-2026-10-06", RUSTC_BOOTSTRAP=unset):
+  rustc 1.101.0-nightly (ea137335b 2026-10-05)
+  binary: rustc
+  commit-hash: ea137335b78829b4514bf1b4c16302f74fab8581
+  commit-date: 2026-10-05
+  host: x86_64-unknown-linux-gnu
+  release: 1.101.0-nightly
+  LLVM version: 23.1.3
+x86_64 rustflags: (checkct/.cargo/config.toml); CARGO_PROFILE_RELEASE_*: CARGO_PROFILE_RELEASE_PANIC=abort CARGO_PROFILE_RELEASE_OPT_LEVEL=3 CARGO_PROFILE_RELEASE_LTO=fat CARGO_PROFILE_RELEASE_CODEGEN_UNITS=1 
+driver .comment (x86_64-unknown-linux-gnu): rustc version 1.101.0-nightly (ea137335b 2026-10-05)|Linker: LLD 23.1.3 (/checkout/src/llvm-project/llvm aab11ee0ea5ea9a1d462ad0bc1fae9d9bb643019)|
+selected 1 probes
+done x86_64-unknown-linux-gnu driver::probes::ct_select secure
+Summary:
+  driver  x86_64-unknown-linux-gnu  driver::probes::ct_select  secure
+      sha256: elf 6e3d8e5c50b7e74c3e063788349524e9b2eb0a52d59861fa2d7677186ef4c4d0 script 346240d14c998bd1b9c5f97777946a85632bfb3156a22eaabbd7be510b8d4dba
+      stat: pending paths                    0
+      stat: branching points                 0
+      stat: visited instructions (unrolled)  96
+      stat: [checkct:info] 17 / 17 control flow checks pass
+      stat: [checkct:info] 44 / 44 memory access checks pass
+      stat: [checkct:info] 0 / 0 division checks pass
