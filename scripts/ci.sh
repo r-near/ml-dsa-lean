@@ -21,8 +21,8 @@
 # Steps: test-default, test-zeroize, test-zeroize-release, test-avx2, avx2-inlining, thumbv7em, msrv-1.86, nearcore-build,
 # nearcore-test, nearcore-test-avx2, nearcore-test-zeroize, wasm32, wasm32-zeroize, diff-awslc,
 # fuzz-<target> (one per target in fuzz/fuzz_targets), deny, lockfiles, extract-hash, axiom-gate-selftest, no-decls-text, cfg-inventory,
-# cfg-expanded, cfg-expanded-selftest, manifest-policy, release-path-selftest, lake-config, xspec-sync, readme-counts, ci-selftest,
-# feature-independence (with --lean), lean.
+# cfg-expanded, cfg-expanded-selftest, manifest-policy, release-path-selftest, lake-config, xspec-sync, readme-counts, assurance-counts,
+# ct-sweep-claim, ci-selftest, feature-independence (with --lean), lean.
 #
 # The repository checks below run in the `repo-checks` job of .github/workflows/ci.yml. Each new-style gate prints one final
 # "<GATE> OK: ..." line, and its step passes only when the command exits 0 AND that line is the last one (gate_ok below), so a
@@ -75,11 +75,24 @@
 #   xspec-sync            scripts/xspec/sync-ours.sh: the vendored copy of the spec under xspec/ (the independent
 #                         transcription's comparison input, assurance 1.7) is byte-identical to lean/Spec.
 #   readme-counts         the theorem counts in README.md against the theorem lists (scripts/check-readme-counts.py).
+#   assurance-counts      the counts of section 1 of docs/assurance.md (the size of each theorem list in its table, and the
+#                         per-kind counts of the headline list "by name") against the lists (scripts/check-readme-counts.py
+#                         --assurance, with its self-test).
+#   ct-sweep-claim        docs/assurance.md and docs/limitations.md say that src/ has changed only in comments since the
+#                         constant-time evidence at 7b5485d: scripts/check-ct-sweep-claim.py compares src/ (comments and
+#                         whitespace dropped) with the record checkct/results/sweep-7b5485d/src-code.json and requires the
+#                         `<!-- ct-sweep-claim: COMMIT -->` marker of that record next to the sentence; then its self-test. A
+#                         pull request that changes code in src/ fails it until the sweep evidence is redone (a new record)
+#                         or the sentence is reworded.
 #   ci-selftest           scripts/ci-selftest.sh: runs this script and scripts/lean-check.sh against stub gates and fails unless the
 #                         feature-independence check ran exactly when it should have (never skipped by `--only lean`, a SKIP or a
 #                         failure; not repeated after a pass), and unless the old unconditional flag is caught; then
 #                         `checkct/compare_code.py --self-test` (a header-only or truncated disassembly, or one without the driver's
-#                         entry points and probes, must be an error and never "COMPARE OK").
+#                         entry points and probes, must be an error and never "COMPARE OK"), then the self-test of
+#                         scripts/selftest_scope.py (which PR CI uses to decide whether the slow gate self-tests run).
+# In PR CI, cfg-expanded-selftest and the statement-pin and no-decls self-tests inside scripts/lean-check.sh run only when the pull
+# request changes a file they depend on (scripts/selftest_scope.py; scripts/lean-check.sh reads LEAN_CHECK_SKIP_SELFTESTS=1 and
+# then says so in its final line); on pushes to main, in the weekly .github/workflows/lean.yml and in every local run they always run.
 # lean (--lean only) runs scripts/lean-check.sh: besides the build, the axiom gates, the no-decls scans and the feature-independence
 # gate, it runs the Lake config check, the statement pin (lean/statement-pins.txt: the kernel types of the listed theorems and the
 # Spec/Proofs definitions they reach), the API-theorem gate (every pub fn of src/api.rs appears in the kernel type of a listed
@@ -127,7 +140,7 @@ done
 KNOWN_STEPS=(test-default test-zeroize test-zeroize-release test-avx2 avx2-inlining thumbv7em msrv-1.86 nearcore-build nearcore-test
              nearcore-test-avx2 nearcore-test-zeroize wasm32 wasm32-zeroize diff-awslc deny lockfiles extract-hash axiom-gate-selftest no-decls-text
              cfg-inventory cfg-expanded cfg-expanded-selftest manifest-policy release-path-selftest lake-config xspec-sync readme-counts
-             ci-selftest feature-independence lean)
+             assurance-counts ct-sweep-claim ci-selftest feature-independence lean)
 for f in fuzz/fuzz_targets/*.rs; do KNOWN_STEPS+=("fuzz-$(basename "$f" .rs)"); done
 if [ -n "$ONLY" ]; then
   IFS=',' read -r -a _only <<< "${ONLY#,}"
@@ -410,6 +423,14 @@ step_lake_config() {
 }
 step_xspec_sync() { gate_ok "vendored Spec is identical to lean/Spec" bash scripts/xspec/sync-ours.sh; }
 step_readme_counts() { python3 -I scripts/check-readme-counts.py; }
+step_assurance_counts() { gate_ok "ASSURANCE COUNTS OK:" python3 -I scripts/check-readme-counts.py --assurance; }
+# The record of the latest constant-time evidence and the documents whose sentence it backs (see the header).
+CT_SWEEP_RECORD=checkct/results/sweep-7b5485d/src-code.json
+step_ct_sweep_claim() {
+  gate_ok "CT SWEEP CLAIM OK:" python3 -I scripts/check-ct-sweep-claim.py --check --record-file "$CT_SWEEP_RECORD" \
+      --docs docs/assurance.md docs/limitations.md && \
+    gate_ok "CT SWEEP CLAIM SELF-TEST OK" python3 -I scripts/check-ct-sweep-claim.py --self-test
+}
 step_feature_independence() {
   if [ ! -x "${ML_DSA_TOOLS:-$HOME/hax-tools}/bin/cargo-hax" ]; then echo "SKIP: the extraction tools are not installed (scripts/setup-tools.sh)"; return 77; fi
   scripts/check-feature-independence.sh
@@ -425,7 +446,10 @@ step_lean() {
     env -u ML_DSA_FEATURE_INDEPENDENCE_DONE scripts/lean-check.sh
   fi
 }
-step_ci_selftest() { bash scripts/ci-selftest.sh && python3 -I checkct/compare_code.py --self-test; }
+step_ci_selftest() {
+  bash scripts/ci-selftest.sh && python3 -I checkct/compare_code.py --self-test && \
+    gate_ok "SELFTEST SCOPE SELF-TEST OK" python3 -I scripts/selftest_scope.py --self-test
+}
 
 run_step test-default step_test_default
 run_step test-zeroize step_test_zeroize
@@ -458,6 +482,8 @@ run_step release-path-selftest step_release_path_selftest
 run_step lake-config step_lake_config
 run_step xspec-sync step_xspec_sync
 run_step readme-counts step_readme_counts
+run_step assurance-counts step_assurance_counts
+run_step ct-sweep-claim step_ct_sweep_claim
 run_step ci-selftest step_ci_selftest
 if [ "$LEAN" -eq 1 ] || [[ "$ONLY" == *",feature-independence,"* ]]; then run_step feature-independence step_feature_independence; fi
 if [ "$LEAN" -eq 1 ] || [[ "$ONLY" == *",lean,"* ]]; then run_step lean step_lean; fi

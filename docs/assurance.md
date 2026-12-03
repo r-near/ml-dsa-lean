@@ -29,8 +29,11 @@ into `lean/Impl` and modeled there (`RustM` = `ok`, `fail` or `div`).
 
 The README states 412 and 85 (79 + 6); `scripts/check-readme-counts.py` fails if they drift from the lists. By name, the 412 include
 30 `*_exact` (18 for the one-shot functions, 12 for prepared keys), 37 `*_div_iff`, 37 `*_partial`, 40 containing `prepared`, 38
-containing `correct`, 33 `Corr.*` and 32 SkWellFormed or PkFromSk names (a name can be in several rows); the rest are leaf and step
-specifications (history §1.6 maps modules to content).
+containing `correct`, 33 `Corr.*` and 27 containing `well_formed`, `WellFormed` or `pk_from_sk` (the optional checks of 1.4; the
+`Proofs.SkWellFormed` and `Proofs.PkFromSk` sections of the list hold 35 names, helper lemmas included). A name can be in several of
+these counts, and each is of the name without its `Proofs.` prefix; the rest are leaf and step specifications (history §1.6 maps
+modules to content). The `assurance-counts` repository check (`scripts/check-readme-counts.py --assurance`) fails if a number in
+this paragraph or in the table drifts from the lists.
 
 **1.1 The `*_exact` theorems.** For NN ∈ {44, 65, 87}, every value of the argument types and no unproved premise, `verify_NN`,
 `verify_internal_NN`, `keygen_NN`, `sign_NN`, `sign_internal_NN` and `pk_from_sk_NN` each have a three-part theorem: (a) the Rust never
@@ -97,7 +100,8 @@ API-theorem gate requires every `pub fn` of `src/api.rs` to appear in the kernel
 of `ci.yml` add the cfg gates (the hand-written inventory of `cfg` sites, backed by rustc's own macro expansion of the crate under the
 extraction configuration and 72 shipped ones, each pinning every item a shipped build compiles differently) and a policy on
 `Cargo.toml` (no default features, only optional dependencies, no build script, no `[target]` or `[lints]` table), and each gate has a
-self-test on the audit's attack fixtures. The `release` job of `release-plz.yml` publishes only a commit whose own `ci-ok` passed, and
+self-test on the audit's attack fixtures (the slow ones, cfg-expanded's and the statement pin's and no-decls scan's, run on a pull
+request only when it changes their inputs, and always on pushes to main and weekly; `scripts/selftest_scope.py`). The `release` job of `release-plz.yml` publishes only a commit whose own `ci-ok` passed, and
 checks before and after `cargo publish` that the package is the recorded extraction input. A weekly job re-runs the kernel over every
 built workspace module (`scripts/kernel-recheck.sh`, `leanchecker`'s replay). These catch accidental drift and tampering inside
 generated or cached files; they cannot stop someone who can change the workflows, the scripts or a reviewed pin file
@@ -177,7 +181,10 @@ The latest full sweep is at tree 1d8b5c5. Since then, `src/` has changed beyond 
 7b5485d the driver of every default-build cell of that sweep is identical, function by function, to the 1d8b5c5 driver. This is an
 address-masked comparison, not a verdict. The rebuilt 1d8b5c5 drivers have the SHA-256 of the ELFs the sweep analyzed. The two
 `ZEROIZE=1` cells were rerun at 7b5485d (`checkct/results/sweep-7b5485d/`), and again at 40a875f with probes of the zeroize-only
-code (`checkct/results/zeroize-probes-40a875f/`; the default-build drivers with those probes added are still identical). The sweep's probes are the secret-touching steps of KeyGen
+code (`checkct/results/zeroize-probes-40a875f/`; the default-build drivers with those probes added are still identical). Since 7b5485d, `src/` has changed only in comments <!-- ct-sweep-claim: 7b5485d75acb3d57306f5693e36245120748d9f9 -->
+(the `ct-sweep-claim` repository check compares it with `checkct/results/sweep-7b5485d/src-code.json` on every pull request; it
+covers `src/` only, and of the other inputs that comparison hashed only the package version in `Cargo.toml` and `Cargo.lock` has
+changed). The sweep's probes are the secret-touching steps of KeyGen
 and Sign (`checkct/README.md`) on x86_64 (`default`, `nearcore`, `nearcore-novec`, `nearcore-exact`, `nearcore-exact-novec`, and
 `ZEROIZE=1` builds), thumbv7em, riscv32imac and AArch64 without NEON. Secure / expected insecure: 109/5 of 114 probes on x86_64
 `default`, 108/5 of 113 on `nearcore`, `nearcore-novec` and `nearcore-exact-novec`, 110/4 of 114 on thumbv7em; riscv32imac 101/6 with 7
