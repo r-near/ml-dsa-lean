@@ -1,7 +1,9 @@
 name: Lean
 
 # The kernel witnesses (scripts/witness-check.sh) and the kernel re-check of the build (scripts/kernel-recheck.sh), as two
-# independent jobs. Manual or weekly, on the free ubuntu-latest runner.
+# independent jobs, and the slow gate self-tests that PR CI runs only when a pull request changes their inputs (the statement-pin
+# and no-decls self-tests, in the kernel-recheck job after its build; the cfg-expanded attack self-test, as its own job). Manual or
+# weekly, on the free ubuntu-latest runner.
 #
 # WHERE THE LEAN PROOFS RUN
 #   The proof gate (scripts/lean-check.sh), with the extraction tools, the re-extraction compared with lean/Impl and the
@@ -182,6 +184,7 @@ jobs:
 
       # The default targets only. A full scripts/lean-check.sh run also needs the extraction tools.
       - name: Build Impl Spec Proofs
+        id: build
         working-directory: lean
         env:
           LEAN_NUM_THREADS: "2"
@@ -202,9 +205,49 @@ jobs:
           scripts/kernel-recheck.sh 2>&1 | tee "$RUNNER_TEMP/kernel-recheck.log"
           tail -n 1 "$RUNNER_TEMP/kernel-recheck.log" | grep -qE '^KERNEL RECHECK OK: [0-9]+ modules$'
 
+      # The gate self-tests that the `lean` job of ci.yml runs on a pull request only when it changes their inputs
+      # (scripts/selftest_scope.py), here every week, so a toolchain or dependency drift that stops a gate from catching its
+      # attacks shows up without a push. They need the build above. They run after the re-check (the no-decls self-test compiles
+      # an injected module into the build directory and removes it again), and also when the re-check failed. About 55 s.
+      - name: scripts/statement-pin.sh --self-test
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+        run: |
+          set -euo pipefail
+          scripts/statement-pin.sh --self-test 2>&1 | tee "$RUNNER_TEMP/pin-selftest.log"
+          tail -n 1 "$RUNNER_TEMP/pin-selftest.log" | grep -q '^STATEMENT PIN SELF-TEST OK'
+
+      - name: scripts/check-no-decls.sh --self-test
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+        run: |
+          set -euo pipefail
+          scripts/check-no-decls.sh --self-test 2>&1 | tee "$RUNNER_TEMP/no-decls-selftest.log"
+          tail -n 1 "$RUNNER_TEMP/no-decls-selftest.log" | grep -q '^no-decls self-test OK'
+
       - name: Report disk and memory at the end
         if: always()
         run: |
           df -h /
           free -g
           du -sh lean/.lake "$HOME/.elan" 2>/dev/null || true
+
+  # The cfg-expanded attack self-test (scripts/cfg_expanded_gate.py --self-test, about 140 s), which the repo-checks job of
+  # ci.yml runs on a pull request only when it changes scripts/, .github/, src/ or the manifests (scripts/selftest_scope.py).
+  # Same toolchain as there: the extraction nightly with the expansion targets.
+  cfg-expanded-selftest:
+    name: cfg-expanded-selftest
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      # NIGHTLY of scripts/setup-tools.sh, as FUZZ_NIGHTLY in ci.yml.
+      EXTRACTION_NIGHTLY: nightly-2026-08-18
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Install the extraction nightly and the expansion targets
+        run: rustup toolchain install "$EXTRACTION_NIGHTLY" --profile minimal --target riscv32imac-unknown-none-elf,riscv64imac-unknown-none-elf,x86_64-unknown-linux-gnu
+
+      - name: Run scripts/ci.sh --only cfg-expanded-selftest
+        run: bash scripts/ci.sh --strict --only cfg-expanded-selftest

@@ -14,6 +14,8 @@
 #   F  lean-check.sh with a module argument                 says PARTIAL; without a flag a full run runs the check
 #   G  a copy of ci.sh with the old unconditional flag      case A must fail on it (the self-test catches the bug it is about)
 #   H  a gate of lean-check.sh that exits 0 without its OK line (stubbed statement-pin.sh)   lean-check.sh fails
+#   I  LEAN_CHECK_SKIP_SELFTESTS: without it (or with any value but 1) the statement-pin and no-decls self-tests run; with 1
+#      they do not, every gate still runs, and the final line is not the done-gate's plain "LEAN CHECK OK: "
 # Usage: bash scripts/ci-selftest.sh   (exit 0 and a final "ci-selftest OK" line only if every case behaves)
 set -uo pipefail
 cd "$(dirname "$0")/.."
@@ -60,7 +62,8 @@ run_in() {
   while [ "$1" != "--" ]; do envs+=("$1"); shift; done
   shift
   : > "$d/rec"
-  (cd "$d" && env "CI_SELFTEST_REC=$d/rec" "HOME=$d/home" "PATH=$d/bin:$PATH" "ML_DSA_TOOLS=$d/tools" ${envs[@]+"${envs[@]}"} "$@") > "$d/out" 2>&1
+  # The self-test switch of lean-check.sh is never inherited from the caller (case I sets it explicitly).
+  (cd "$d" && env -u LEAN_CHECK_SKIP_SELFTESTS "CI_SELFTEST_REC=$d/rec" "HOME=$d/home" "PATH=$d/bin:$PATH" "ML_DSA_TOOLS=$d/tools" ${envs[@]+"${envs[@]}"} "$@") > "$d/out" 2>&1
   return $?
 }
 fi_runs() { grep -c '^FI-RAN$' "$1/rec" || true; }
@@ -125,6 +128,23 @@ if [ "$rc" -ne 0 ] && grep -q "LEAN CHECK FAIL: the last line of scripts/stateme
   note "H ok: lean-check.sh fails on a gate that exits 0 without its OK line"
 else bad "H: rc=$rc"; tail -4 "$T/real/out"; fi
 mv "$T/real/pin.ok" "$T/real/scripts/statement-pin.sh"
+
+# I: the self-test switch of lean-check.sh (PR CI sets it when scripts/selftest_scope.py finds no relevant change).
+selftests_run() { grep -cE '^(statement-pin\.sh|check-no-decls\.sh) --self-test$' "$1/rec" || true; }
+gates_run() { grep -cE '^(statement-pin\.sh|check-no-decls\.sh) $' "$1/rec" || true; }
+rc=0; run_in "$T/real" -- bash scripts/lean-check.sh || rc=$?
+if [ "$rc" -eq 0 ] && [ "$(selftests_run "$T/real")" -eq 2 ] && grep -qx 'LEAN CHECK OK: ' "$T/real/out"; then
+  note "I ok: without LEAN_CHECK_SKIP_SELFTESTS both self-tests run"
+else bad "I (unset): rc=$rc, self-tests run=$(selftests_run "$T/real")"; tail -4 "$T/real/out"; fi
+rc=0; run_in "$T/real" LEAN_CHECK_SKIP_SELFTESTS=true -- bash scripts/lean-check.sh || rc=$?
+if [ "$rc" -eq 0 ] && [ "$(selftests_run "$T/real")" -eq 2 ] && grep -qx 'LEAN CHECK OK: ' "$T/real/out"; then
+  note "I ok: LEAN_CHECK_SKIP_SELFTESTS=true (not 1) does not skip them"
+else bad "I (true): rc=$rc, self-tests run=$(selftests_run "$T/real")"; tail -4 "$T/real/out"; fi
+rc=0; run_in "$T/real" LEAN_CHECK_SKIP_SELFTESTS=1 -- bash scripts/lean-check.sh || rc=$?
+if [ "$rc" -eq 0 ] && [ "$(selftests_run "$T/real")" -eq 0 ] && [ "$(gates_run "$T/real")" -eq 2 ] \
+   && grep -q '^LEAN CHECK OK (SELF-TESTS NOT RUN: statement pin, no-decls;' "$T/real/out" && ! grep -qx 'LEAN CHECK OK: ' "$T/real/out"; then
+  note "I ok: LEAN_CHECK_SKIP_SELFTESTS=1 skips both self-tests, runs both gates and says so in the final line"
+else bad "I (1): rc=$rc, self-tests run=$(selftests_run "$T/real"), gates run=$(gates_run "$T/real")"; tail -4 "$T/real/out"; fi
 
 # G: the old behaviour (an unconditional flag) must be caught by case A.
 python3 -I - "$REPO/scripts/ci.sh" "$T/old-ci.sh" <<'PY'
