@@ -57,7 +57,7 @@ structure sign.PreparedSk (K : Std.Usize) (L : Std.Usize) where
   tr : Array Std.U8 64#usize
 
 /-- [ml_dsa_lean::encode::SecretKey]
-    Source: 'src/encode.rs', lines 240:0-247:1
+    Source: 'src/encode.rs', lines 246:0-253:1
     Visibility: public -/
 structure encode.SecretKey (K : Std.Usize) (L : Std.Usize) where
   rho : Array Std.U8 32#usize
@@ -82,37 +82,37 @@ structure verify.PreparedVk (K : Std.Usize) (L : Std.Usize) where
   tr : Array Std.U8 64#usize
 
 /-- [ml_dsa_lean::api::VerifyingKey44]
-    Source: 'src/api.rs', lines 167:0-169:1
+    Source: 'src/api.rs', lines 175:0-177:1
     Visibility: public -/
 structure api.VerifyingKey44 where
   inner : verify.PreparedVk 4#usize 4#usize
 
 /-- [ml_dsa_lean::api::SigningKey44]
-    Source: 'src/api.rs', lines 209:0-211:1
+    Source: 'src/api.rs', lines 217:0-219:1
     Visibility: public -/
 structure api.SigningKey44 where
   inner : sign.PreparedSk 4#usize 4#usize
 
 /-- [ml_dsa_lean::api::VerifyingKey65]
-    Source: 'src/api.rs', lines 355:0-357:1
+    Source: 'src/api.rs', lines 363:0-365:1
     Visibility: public -/
 structure api.VerifyingKey65 where
   inner : verify.PreparedVk 6#usize 5#usize
 
 /-- [ml_dsa_lean::api::SigningKey65]
-    Source: 'src/api.rs', lines 397:0-399:1
+    Source: 'src/api.rs', lines 405:0-407:1
     Visibility: public -/
 structure api.SigningKey65 where
   inner : sign.PreparedSk 6#usize 5#usize
 
 /-- [ml_dsa_lean::api::VerifyingKey87]
-    Source: 'src/api.rs', lines 543:0-545:1
+    Source: 'src/api.rs', lines 551:0-553:1
     Visibility: public -/
 structure api.VerifyingKey87 where
   inner : verify.PreparedVk 8#usize 7#usize
 
 /-- [ml_dsa_lean::api::SigningKey87]
-    Source: 'src/api.rs', lines 585:0-587:1
+    Source: 'src/api.rs', lines 593:0-595:1
     Visibility: public -/
 structure api.SigningKey87 where
   inner : sign.PreparedSk 8#usize 7#usize
