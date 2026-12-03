@@ -56,7 +56,11 @@ and `avx2` (the no-op feature, and AVX2 target features); thumbv7em and wasm32 b
 `cargo deny`. It installs missing toolchains and targets with rustup, and `cargo-deny` into `$HOME/.cache/ml-dsa-lean-ci/tools`
 (`CI_TOOLS` overrides that). It needs `cargo-fuzz` and a nightly toolchain for the fuzz steps and reports a SKIP if they are
 missing; `--strict` turns a SKIP into a failure. Run `bash scripts/ci.sh --help` for options such as `--only`. A cold run
-takes tens of minutes. It also runs checks that need no Rust or Lean: `extract-hash` (the digests of the extraction inputs and of
+takes tens of minutes. It also runs checks that need no Rust or Lean: `lockfiles` (`scripts/check-lockfiles.py`: every
+separate workspace's `Cargo.lock` that records this crate, `bench/`, `crosscheck/`, `crosscheck/fuzz/` and `fuzz/`, records the root
+package version; `checkct/` compiles the sources directly and is skipped. A version bump,
+a release pull request included, fails it until `python3 -I scripts/check-lockfiles.py --fix`, which needs no network or Rust
+toolchain, has refreshed them and the result is committed), `extract-hash` (the digests of the extraction inputs and of
 `lean/Impl` against `lean/Impl/extract-report.json`, section 2.2), `axiom-gate-selftest` (`scripts/check-axioms.sh` must fail on a missing
 or empty list), `no-decls-text` (the text half of `scripts/check-no-decls.sh`), `cfg-inventory` (`scripts/cfg_inventory.py`: every
 `#[cfg(..)]`, `#[cfg_attr(..)]`, `cfg!`, `cfg_if!`, `env!`, `include!`, `is_*_feature_detected!` and `#[path]` site in `src/`, and any build
@@ -217,20 +221,22 @@ harness (`checkct/driver`, which includes the `src/` files by `#[path]`) builds 
 docker build -t ct-binsec checkct
 ```
 
-The recorded sweep (`checkct/results/sweep-1a72d9e/`) was not produced with `checkct/run.sh`: `run.sh` starts one BINSEC job per
-CPU, which does not fit in a 64 GB container. It used `checkct/run-select.sh` with `ONLY=.`, one container per target and
-profile (the settings are in `checkct/README.md`, "Full sweep at 1a72d9e"). For example, the x86_64 default profile:
+The recorded sweeps (the current `checkct/results/sweep-1d8b5c5/` and the one before it, `sweep-1a72d9e/`) were not produced with
+`checkct/run.sh`: `run.sh` starts one BINSEC job per CPU, which does not fit in a 64 GB container. They used `checkct/run-select.sh`
+with `ONLY=.`, one container per target and profile (the settings are in assurance-history.md section 4, "Round 13 BINSEC sweep", and
+in `checkct/README.md`, "Full sweep at 1a72d9e"). For example, the x86_64 default profile:
 
 ```sh
 ONLY=. EXCLUDE=census_sign TARGETS=x86_64-unknown-linux-gnu JOBS=4 TIMEOUT=3600 CT_MEMORY=32g \
   NAME=ct-x86-default bash checkct/run-select.sh 2>&1 | tee sweep-x86-default.log
 ```
 
-For other profiles set `PROFILE=nearcore`, `nearcore-novec`, `avx2`, `nearcore-avx2`, `nearcore-exact` or
-`nearcore-exact-novec` (the `nearcore-exact*` profiles are x86_64 only and used `TIMEOUT=600`, `JOBS=8`, `CT_MEMORY=8g`); for thumbv7em and riscv32imac
+For other profiles set `PROFILE=nearcore`, `nearcore-novec`, `nearcore-exact` or
+`nearcore-exact-novec` (the `nearcore-exact*` profiles are x86_64 only and used `TIMEOUT=600`, `JOBS=8`, `CT_MEMORY=8g`); at 1d8b5c5 the `avx2` and
+`nearcore-avx2` profiles ran only the NTT probes, `bash checkct/select-ntt.sh avx2` (or `nearcore-avx2`) with `TIMEOUT=3600 JOBS=4`; for thumbv7em and riscv32imac
 change `TARGETS`; AArch64 is `NONEON=1 ONLY=. EXCLUDE=census_sign TIMEOUT=3600 JOBS=4 CT_MEMORY=32g bash checkct/aarch64.sh`. The two whole-Sign censuses ran
-separately, one container each, because they need far more memory (`ONLY=census_sign JOBS=1 TIMEOUT=3600 CT_MEMORY=110g`, or
-`120g`; several do not finish even then). Memory guidance: about 32 GB per container with `JOBS=4` for the sweep probes (the earlier sweep used 64 GB with `JOBS=8`; 16 jobs
+separately, one container each, because they need far more memory (`ONLY=census_sign JOBS=1 TIMEOUT=3600`; at 1d8b5c5
+`CT_MEMORY=125g` (`12g` for `nearcore-exact`), or `160g` alone where a smaller cap had killed them; several are killed even at 160 GB). Memory guidance: about 32 GB per container with `JOBS=4` for the sweep probes (sweeps before 1a72d9e used 64 GB with `JOBS=8`; 16 jobs
 in 64 GB got large probes killed); a probe killed at the cap shows only `error`, so check `journalctl -k -g 'Killed process'`;
 the sweep ran up to eight containers at once on one machine, so budget the host memory for the sum of the caps. Stopping a
 script does not stop its container (`docker kill NAME`). A quick check of a few probes is
