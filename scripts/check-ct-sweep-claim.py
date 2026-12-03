@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Gate for the documentation claim that `src/` has changed only in comments since the latest full BINSEC sweep.
 
-DESIGN (not wired into ci.sh or any workflow yet; see "Wiring" below).
+Wired as the `ct-sweep-claim` step of scripts/ci.sh (a repository check of .github/workflows/ci.yml), with the record
+checkct/results/sweep-7b5485d/src-code.json and the markers in docs/assurance.md (section 4.1) and docs/limitations.md.
 
 The claim. docs/assurance.md (section 4.1) and docs/limitations.md state the constant-time verdicts of the latest full sweep
 (checkct/results/sweep-<commit>/) and say that src/ has changed since only in comments, so the verdicts still describe the
@@ -33,15 +34,16 @@ the record's commit (a doc that names another sweep, or no marker in any named d
 vacuous when the sentence is reworded). `--verify-record` recomputes the record from git at its commit (needs full
 history; run it when the record changes).
 
-Wiring once the sentence is settled (exact commands for the orchestrator):
+Wiring (done for the evidence at 7b5485d; repeat it for the next sweep):
   1. after the next sweep (or now, for the sweep at the commit the docs name), write the record with --record as above
      and commit it next to the sweep's other results;
-  2. put the marker `<!-- ct-sweep-claim: <full commit> -->` on the line before each sentence that makes the claim
-     (assurance.md section 4.1, limitations.md), and point the sentence at the record file;
-  3. add a repo-checks step `ct-sweep-claim` running
+  2. put the marker `<!-- ct-sweep-claim: <full commit> -->` next to each sentence that makes the claim (assurance.md
+     section 4.1, limitations.md; mid-line, since a Markdown line that starts with `<!--` ends the paragraph), and point the
+     sentence at the record file;
+  3. point CT_SWEEP_RECORD in scripts/ci.sh at the new record; its step `ct-sweep-claim` runs
        python3 -I scripts/check-ct-sweep-claim.py --check --record-file checkct/results/sweep-<id>/src-code.json \
            --docs docs/assurance.md docs/limitations.md
-     and a step `ct-sweep-claim-selftest` running `--self-test`;
+     and then `--self-test`;
   4. a pull request that changes code in src/ then fails `ct-sweep-claim` until it reruns the sweep (new record), or
      drops or rewords the sentence (and with it the marker and the step).
 

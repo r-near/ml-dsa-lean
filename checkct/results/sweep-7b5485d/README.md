@@ -65,3 +65,17 @@ There is no probe of `compute_t_into`, `vec_power2round_into` or `expand_s_into`
 run copies of the default-build functions (`checkct/driver/src/extra.rs`). There is none of whole KeyGen or `pk_from_sk`
 either. A `ZEROIZE=1` census would reach `sample_in_ball`. It was not run: the censuses need 125 to 160 GB, and several were
 killed even at 160 GB at 1d8b5c5.
+
+## 3. The source record (`src-code.json`)
+
+`src-code.json` is the record `scripts/check-ct-sweep-claim.py` reads (repository check `ct-sweep-claim`): one SHA-256 per file of
+`src/` at 7b5485d75acb3d57306f5693e36245120748d9f9 after its `rust-comments-v1` normalization (comments dropped, whitespace
+outside literals collapsed), and their combined digest. It was written after the job above, from git, with
+
+    python3 -I scripts/check-ct-sweep-claim.py --record 7b5485d75acb3d57306f5693e36245120748d9f9 --out checkct/results/sweep-7b5485d/src-code.json
+
+and `--verify-record` recomputes it. It describes the tree this job built: the raw SHA-256 of each of the 14 files of `src/` at
+that commit equals the line for it in `inputs-7b5485d.sha256`, and the record has exactly those 14 files. The check then fails a
+pull request whose `src/` differs from that tree in anything but comments and whitespace. It covers `src/` only: of the other
+inputs in `inputs-7b5485d.sha256`, `Cargo.toml` and `Cargo.lock` differed at 0.2.2 only in the package version (which no code
+reads), and the toolchain, the BINSEC image and `checkct/` are not checked by it.
