@@ -1,7 +1,7 @@
 //! The verify-only arithmetic (`verify_arith`, `rounding::vec_norm_lt_pub`, `encode::bit_pack_pub`) against the shared
-//! constant-time functions it replaces on verify's path, on random and extreme inputs. These are compiled as ordinary
-//! code here (not inside the AVX2 wrapper); the dispatched verify is compared with the scalar verify end to end in
-//! `tests/fast_verify.rs`, and the equalities are proved in `Proofs/VerifyArith.lean`.
+//! constant-time functions it replaces on verify's path, on random and extreme inputs. The 4-way verify that
+//! `api::verify_*` run is compared with the scalar verify end to end in `tests/fast_verify.rs`, and the equalities are
+//! proved in `Proofs/VerifyArith.lean`.
 use ml_dsa_lean::encode::{bit_pack, bit_pack_pub};
 use ml_dsa_lean::field::Q;
 use ml_dsa_lean::ntt::{add_poly, multiply_ntt, ntt, ntt_inverse, sub_poly};

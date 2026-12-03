@@ -1,8 +1,10 @@
 //! NIST ACVP ML-DSA (FIPS 204) vectors, vendored under tests/data/acvp (see the README there).
 //!
 //! - sigGen: pure (not preHash), not externalMu, internal + external, deterministic + hedged. Exact signature bytes.
-//! - keyGen / sigVer: parsing is tested now; the runners are `#[ignore]`d until `keygen::keygen_internal` and
-//!   `verify::verify_internal` exist (see the TODO markers below).
+//! - keyGen: `keygen::keygen_internal`, exact pk and sk bytes.
+//! - sigVer: pure (not preHash), not externalMu, internal + external, through `verify::verify_internal`; the verdict must
+//!   match `testPassed`.
+//! All runners and the parsing test run by default.
 use flate2::read::GzDecoder;
 use ml_dsa_lean::params::{self, Params, ML_DSA_44, ML_DSA_65, ML_DSA_87};
 use serde::Deserialize;
@@ -186,7 +188,7 @@ fn sig_gen() {
 }
 
 // ---------------------------------------------------------------------------------------------------------------
-// Parsing tests (run now) and runners for keyGen / sigVer (ignored until the functions exist)
+// Parsing tests and runners for keyGen / sigVer
 // ---------------------------------------------------------------------------------------------------------------
 
 #[test]

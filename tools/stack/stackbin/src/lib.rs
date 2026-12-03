@@ -34,7 +34,7 @@ fn panic(_: &core::panic::PanicInfo) -> ! {
 
 macro_rules! exports {
     ($($n:literal, $m:ident, $keygen:ident, $sign:ident, $verify:ident, $sign_i:ident, $verify_i:ident, $wf:ident,
-       $skl:literal, $pkl:literal, $sigl:literal,
+       $pfs:ident, $skl:literal, $pkl:literal, $sigl:literal,
        $vkey:ident, $vprep:ident, $vprep_i:ident, $skey:ident, $sprep:ident, $sprep_i:ident,
        $vk_static:ident, $vk_ty:ident, $ssk_static:ident, $ssk_ty:ident;)*) => {$(
         pub mod $m {
@@ -100,18 +100,26 @@ macro_rules! exports {
                 let sk = &*(black_box(addr_of!(SK)) as *const [u8; $skl]);
                 black_box(api::$wf(sk));
             } }
+            #[unsafe(export_name = concat!("stk_pk_from_sk_", $n))] #[inline(never)]
+            pub extern "C" fn pk_from_sk() { unsafe {
+                let sk = &*(black_box(addr_of!(SK)) as *const [u8; $skl]);
+                black_box(api::$pfs(sk));
+            } }
         }
     )*};
 }
 
 exports! {
-    "44", w44, keygen_44, sign_44, verify_44, sign_internal_44, verify_internal_44, sk_is_well_formed_44, 2560, 1312, 2420,
+    "44", w44, keygen_44, sign_44, verify_44, sign_internal_44, verify_internal_44, sk_is_well_formed_44,
+        pk_from_sk_44, 2560, 1312, 2420,
         verifying_key_44, verify_prepared_44, verify_internal_prepared_44, signing_key_44, sign_prepared_44,
         sign_internal_prepared_44, VK44, VerifyingKey44, SSK44, SigningKey44;
-    "65", w65, keygen_65, sign_65, verify_65, sign_internal_65, verify_internal_65, sk_is_well_formed_65, 4032, 1952, 3309,
+    "65", w65, keygen_65, sign_65, verify_65, sign_internal_65, verify_internal_65, sk_is_well_formed_65,
+        pk_from_sk_65, 4032, 1952, 3309,
         verifying_key_65, verify_prepared_65, verify_internal_prepared_65, signing_key_65, sign_prepared_65,
         sign_internal_prepared_65, VK65, VerifyingKey65, SSK65, SigningKey65;
-    "87", w87, keygen_87, sign_87, verify_87, sign_internal_87, verify_internal_87, sk_is_well_formed_87, 4896, 2592, 4627,
+    "87", w87, keygen_87, sign_87, verify_87, sign_internal_87, verify_internal_87, sk_is_well_formed_87,
+        pk_from_sk_87, 4896, 2592, 4627,
         verifying_key_87, verify_prepared_87, verify_internal_prepared_87, signing_key_87, sign_prepared_87,
         sign_internal_prepared_87, VK87, VerifyingKey87, SSK87, SigningKey87;
 }
@@ -119,8 +127,11 @@ exports! {
 /// Calls every wrapper once (used by the bare-metal `main.rs` so that nothing is garbage collected).
 pub fn call_all() {
     w44::keygen(); w44::sign(); w44::verify(); w44::sign_internal(); w44::verify_internal(); w44::sk_is_well_formed();
+    w44::pk_from_sk();
     w65::keygen(); w65::sign(); w65::verify(); w65::sign_internal(); w65::verify_internal(); w65::sk_is_well_formed();
+    w65::pk_from_sk();
     w87::keygen(); w87::sign(); w87::verify(); w87::sign_internal(); w87::verify_internal(); w87::sk_is_well_formed();
+    w87::pk_from_sk();
     w44::verifying_key(); w44::verify_prepared(); w44::verify_internal_prepared();
     w44::signing_key(); w44::sign_prepared(); w44::sign_internal_prepared();
     w65::verifying_key(); w65::verify_prepared(); w65::verify_internal_prepared();

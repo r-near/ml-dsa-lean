@@ -374,10 +374,12 @@ struct WCase {
 #[test]
 fn wycheproof_verify_through_every_path() {
     let mut st = Stats::default();
+    let mut long_ctx = 0usize;
     let mut per_set = Vec::new();
     for (num, name) in [("44", "ML-DSA-44"), ("65", "ML-DSA-65"), ("87", "ML-DSA-87")] {
         let s = set_by_name(name);
         let before = st.cases;
+        let before_long = long_ctx;
         let file: WFile = serde_json::from_str(&read_gz(&format!("wycheproof/mldsa_{num}_verify_test.json.gz"))).unwrap();
         for g in &file.groups {
             let pk = unhex(&g.public_key);
@@ -390,17 +392,33 @@ fn wycheproof_verify_through_every_path() {
                     "invalid" => false,
                     other => panic!("unexpected result {other}"),
                 };
-                // Contexts longer than 255 bytes cannot form M' (the external interface rejects them): not a verify input.
+                // Contexts longer than 255 bytes cannot form M': verify_NN and verify_prepared_NN must reject them
+                // (there is no prefix to give the slice and internal paths).
                 if ctx.len() > 255 {
                     assert!(!want);
+                    assert_eq!(pk.len(), params::pk_len(&s.p), "Wycheproof {name}: long-context case with a wrong pk length");
+                    assert_eq!(sig.len(), params::sig_len(&s.p), "Wycheproof {name}: long-context case with a wrong sig length");
+                    assert!(!(s.verify)(&pk, &msg, &ctx, &sig), "Wycheproof {name}: verify_NN accepted a {}-byte context", ctx.len());
+                    assert!(
+                        !(s.prepared)(&pk, &msg, &ctx, &sig),
+                        "Wycheproof {name}: verify_prepared_NN accepted a {}-byte context",
+                        ctx.len()
+                    );
+                    long_ctx += 1;
                     continue;
                 }
                 let got = check_slices(&s, &mut st, &format!("Wycheproof {name}"), &pk, &ext_prefix(&ctx), &msg, &sig);
                 assert_eq!(got, want, "Wycheproof {name}: expected {}", c.result);
             }
         }
-        per_set.push(format!("{name}: {}", st.cases - before));
+        assert!(long_ctx > before_long, "Wycheproof {name}: no context-too-long cases found");
+        per_set.push(format!("{name}: {} + {} long-context", st.cases - before, long_ctx - before_long));
     }
-    eprintln!("Wycheproof verify: {} cases ({}) through every path", st.cases, per_set.join(", "));
+    eprintln!(
+        "Wycheproof verify: {} cases through every path and {long_ctx} long-context cases rejected by verify_NN and \
+         verify_prepared_NN ({})",
+        st.cases,
+        per_set.join(", ")
+    );
     assert!(st.cases > 300);
 }

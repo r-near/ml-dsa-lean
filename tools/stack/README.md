@@ -2,8 +2,8 @@
 
 An earlier estimate said Sign for ML-DSA-87 "keeps roughly 60 KB of arrays on the stack". Measured: **about 209 KB** in a
 release build (the 60 KB figure is just the expanded matrix Â; see "Biggest frames"). This directory measures every
-public `api` function (keygen / sign / verify / sign_internal / verify_internal / sk_is_well_formed and the prepared-key
-constructors and calls for 44, 65, 87) two independent ways and checks that they agree.
+public `api` function, all 39 of them (keygen / sign / verify / sign_internal / verify_internal / sk_is_well_formed /
+pk_from_sk and the prepared-key constructors and calls for 44, 65, 87) two independent ways and checks that they agree.
 
 It is its own workspace (`[workspace]` in `Cargo.toml`), not a member of the main crate's. `src/` is not edited.
 
@@ -36,7 +36,7 @@ number is measured from the stack pointer at the call instruction, so it include
 the function calls, but not the caller's frame or the caller's result slot. Valid inputs are used (real key from
 `keygen`, real signature), so Sign and Verify run the full path. Best of three runs.
 
-**Agreement.** For the same binary, static and painted agree to within 40 bytes for the 18 one-shot functions and to within 120 bytes (panic-path frames)
+**Agreement.** For the same binary, static and painted agree to within 40 bytes for the 21 one-shot functions and to within 120 bytes (panic-path frames)
 for the 18 prepared-key ones (for example
 `sign_87`: 209,112 static from the std harness's own `.stack_sizes`, 209,272 painted; the no_std harness gives 209,120).
 The static walk of the std harness binary treats its calls through the GOT as libc leaf functions (`memcpy`, `memset`,
@@ -66,6 +66,14 @@ was 240): that table predates the Sign changes of 2026-11-05 (`73ae026`, `d474a0
 `sk_is_well_formed_*` are unchanged within 50 bytes. The painted dev-profile figures for `verify_*` (259 / 313 / 399 KB) are the
 opt-level 0 numbers; the same function in a release build with fat LTO takes 63.0 / 89.7 / 130.6 KB (second table).
 
+The `pk_from_sk_*` rows were added on 2026-12-03 (`src/` of `1d104f4`, same nightly and `run.sh`); that run reproduced
+every other row of the first table to the byte, and the LTO table below is from that run. **Under fat LTO the figures depend
+on which api functions the binary links:** with the `pk_from_sk` wrappers added, LTO inlines KeyGen differently and
+`keygen_44` / `65` / `87` went from 59,960 / 83,576 / 134,688 to 55,096 / 96,120 / 144,504 (x86_64; +15% for ML-DSA-65),
+with smaller moves in `sk_is_well_formed` and `signing_key`; the same run with the harness of `1d104f4` (no `pk_from_sk`)
+gives the old figures to the byte. The ±5% below holds for the default profile, not across LTO binaries that link different
+sets of functions.
+
 History, not current: before round 12 the prepared-key refactor had made `verify_87` grow from 131 KB to 159 KB, and building the
 key in place (`prepare_vk_into`, `#[inline(never)]`) brought it to 115 KB, with `verifying_key_87` at 26 KB because the compiler
 built Â in the result slot. Those frames (`api::verify_87` 75 KB, `verify_decoded` 29 KB, `prepare_vk_into` 25 KB) no longer exist
@@ -91,6 +99,9 @@ as separate frames in the 4-way verify; the tables below are the current ones.
 | `sk_is_well_formed_44` | 2,320 | 2,200 | 2,224 | 2,224 | 2,112 | 3,704 |
 | `sk_is_well_formed_65` | 2,320 | 2,200 | 2,224 | 2,240 | 2,112 | 4,056 |
 | `sk_is_well_formed_87` | 2,320 | 2,200 | 2,224 | 2,256 | 2,112 | 4,920 |
+| `pk_from_sk_44` | 61,496 | 61,512 | 65,288 | 67,280 | 64,928 | 99,440 |
+| `pk_from_sk_65` | 93,992 | 94,008 | 99,736 | 101,712 | 99,360 | 144,752 |
+| `pk_from_sk_87` | 142,600 | 142,600 | 137,432 | 138,144 | 137,136 | 205,424 |
 | `verifying_key_44` | 49,688 | 49,640 | 49,680 | 49,488 | 48,672 | 172,424 |
 | `verifying_key_65` | 74,296 | 74,216 | 74,304 | 74,064 | 73,248 | 232,872 |
 | `verifying_key_87` | 111,032 | 110,952 | 110,984 | 110,960 | 109,952 | 331,176 |
@@ -115,20 +126,22 @@ array, up to 4.6 KB for sign; for the key constructors the wrapper also holds th
 
 | function | x86_64 static | thumbv7em | riscv32imac | wasm32 |
 |---|---|---|---|---|
-| `keygen_44` / `65` / `87` | 59,960 / 83,576 / 134,688 | 60,028 / 83,644 / 134,856 | 60,000 / 83,632 / 134,848 | 59,792 / 83,408 / 134,320 |
+| `keygen_44` / `65` / `87` | 55,096 / 96,120 / 144,504 | 55,140 / 96,164 / 144,552 | 63,088 / 96,144 / 141,488 | 54,944 / 92,624 / 144,304 |
 | `sign_44` / `65` / `87` | 86,760 / 126,504 / 183,112 | 86,852 / 126,652 / 181,800 | 86,800 / 126,640 / 190,048 | 86,448 / 126,176 / 188,144 |
 | `sign_internal_44` / `65` / `87` | 86,232 / 125,976 / 182,600 | 86,332 / 126,124 / 181,272 | 86,288 / 126,128 / 189,536 | 85,920 / 125,664 / 187,616 |
 | `verify_44` / `65` / `87` | 63,016 / 89,672 / 130,568 | 61,980 / 88,628 / 130,484 | 61,632 / 88,288 / 130,224 | 60,960 / 87,584 / 129,504 |
 | `verify_internal_44` / `65` / `87` | 62,728 / 89,384 / 130,280 | 61,724 / 88,372 / 130,228 | 61,376 / 88,032 / 129,968 | 60,672 / 87,296 / 129,216 |
-| `sk_is_well_formed_44` / `65` / `87` | 2,136 / 2,136 / 2,136 | 2,128 / 2,120 / 2,128 | 2,112 / 2,128 / 2,144 | 2,048 / 2,048 / 2,064 |
+| `sk_is_well_formed_44` / `65` / `87` | 2,136 / 2,136 / 2,136 | 2,128 / 2,120 / 2,128 | 2,128 / 2,144 / 2,160 | 2,064 / 2,064 / 2,064 |
+| `pk_from_sk_44` / `65` / `87` | 56,232 / 86,952 / 138,840 | 56,012 / 86,356 / 138,160 | 59,968 / 91,328 / 137,024 | 55,776 / 94,240 / 137,904 |
 | `verifying_key_44` / `65` / `87` | 49,592 / 74,200 / 101,736 | 49,660 / 74,236 / 110,812 | 49,296 / 73,872 / 102,560 | 48,608 / 73,184 / 101,664 |
 | `verify_prepared_44` / `65` / `87` | 29,896 / 37,064 / 48,328 | 29,980 / 37,172 / 48,436 | 30,048 / 37,216 / 48,464 | 29,728 / 36,896 / 48,096 |
 | `verify_internal_prepared_44` / `65` / `87` | 29,608 / 36,776 / 48,040 | 29,724 / 36,916 / 48,180 | 29,760 / 36,960 / 48,176 | 29,472 / 36,640 / 47,840 |
-| `signing_key_44` / `65` / `87` | 59,200 / 98,112 / 163,664 | 59,440 / 98,376 / 163,896 | 59,360 / 98,288 / 163,824 | 58,848 / 97,760 / 163,312 |
+| `signing_key_44` / `65` / `87` | 59,200 / 98,112 / 163,664 | 59,368 / 98,280 / 163,824 | 59,328 / 98,256 / 163,776 | 58,848 / 97,760 / 163,312 |
 | `sign_prepared_44` / `65` / `87` | 60,408 / 81,576 / 106,744 | 60,508 / 81,740 / 105,432 | 60,464 / 81,728 / 113,696 | 60,096 / 81,264 / 111,776 |
 | `sign_internal_prepared_44` / `65` / `87` | 59,880 / 81,048 / 106,216 | 59,988 / 81,212 / 104,904 | 59,936 / 81,200 / 113,168 | 59,584 / 80,752 / 111,248 |
 
-Read: Sign ≈ 99 / 140 / 209 KB, Verify ≈ 64 / 90 / 132 KB, KeyGen ≈ 64 / 98 / 143 KB for 44 / 65 / 87. `sign_*` and
+Read: Sign ≈ 99 / 140 / 209 KB, Verify ≈ 64 / 90 / 132 KB, KeyGen ≈ 64 / 98 / 143 KB, `pk_from_sk` ≈ 61 / 94 / 143 KB
+for 44 / 65 / 87. `sign_*` and
 `sign_internal_*` differ by the 257-byte context prefix plus the result slot. Inlining moves the totals by a few percent
 between toolchains, targets and profiles; treat each number as ±5%. None of the paths has recursion, function pointers
 or indirect calls. The caller additionally holds the inputs and outputs (for `sign_87`: sk 4,896 B, signature 4,627 B,
@@ -162,6 +175,7 @@ measurement, the "Frames of at least 1024 bytes" list of `out/default/x86_64.rep
 
 | function | frame | what is in it |
 |---|---|---|
+| `keygen::pk_from_sk::<8, 7>` (2026-12-03 run) | 119,400 | from the source, not the alloca list: Â 57,344, the decoded secret key (s1, s2, t0: 23,552) and the inlined `pk_check` (t, t1 and the recomputed t0, the NTT of s1); `vec_power2round::<8>` 20,536 below |
 | `keygen_internal::<8, 7>` | 114,472 | Â 57,344 and the vectors s1, s2, t, t0, t1, the NTT product and the by-value results of `expand_s` and `vec_power2round` |
 | `api::verify_87` (the whole 4-way verify chain is inlined into it, as `#[inline(always)]`, and the frame is 32-byte aligned) | 114,008 | the prepared key (`VerifyingKey87`, 65,600: Â 57,344, NTT(t1·2^d) 8,192, tr) plus the inlined decode, 4-way ExpandA and verify temporaries; below it `sig_decode::<8, 7>` 16,616 gives the deepest chain, 131,848 with return address and `unpack_signed` |
 | `sign_internal::<8, 7>` | 105,800 | called from `api::sign_87` (5,208); below it `sign_prepared_internal::<8, 7>` 95,864 |
