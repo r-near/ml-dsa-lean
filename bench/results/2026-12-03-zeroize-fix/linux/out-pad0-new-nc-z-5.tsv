@@ -1,0 +1,44 @@
+# bench label: zab-new-nc-z
+# build: opt-level=3 debug_assertions=false target_cpu_native_flag=[-Ctarget-feature=+sse2,+ssse3,+sse4.1,+sse4.2,+popcnt,+fma,+bmi1,+bmi2,+lzcnt,+movbe,+pclmulqdq -Cforce-unwind-tables=y]
+# cpu: AMD EPYC 9B14 (reported 2599.994 MHz)
+# cpus_allowed: 25
+# running on cpu: 25
+# loadavg: 9.35 10.98 13.63 8/1241 1018375
+# steal jiffies: 0 of 70123876
+# measured core clock: 3.40 GHz (dependent add chain)
+# avx2: true
+# inputs: 256 messages of 64 bytes, empty ctx, 64 keygen seeds, one key pair per set; rounds=7 lat_passes=3
+ROW	label	set	op	impl	median_ns	mean_ns	min_ns	max_ns	call_p10	call_p50	call_p90	call_p99	rounds	reps	n
+ROW	zab-new-nc-z	44	keygen	ours	71062.9	71030.8	70906.3	71130.9	69082.0	70060.0	74277.0	81317.2	7	27	64
+ROW	zab-new-nc-z	44	keygen	aws-lc-rs	24385.8	24381.4	24339.9	24428.0	23045.0	24130.0	24480.0	38397.2	7	78	64
+ROW	zab-new-nc-z	44	sign-det	ours	287067.4	287160.9	286702.9	287874.0	115800.0	220670.0	551765.0	1014800.7	7	2	256
+ROW	zab-new-nc-z	44	sign-hedged	ours	273533.1	273522.4	273036.5	273935.9	115834.0	213735.0	454611.0	1012861.5	7	2	256
+ROW	zab-new-nc-z	44	sign-hedged	aws-lc-rs	101090.7	101287.6	100039.1	102460.5	53227.0	87675.0	168003.0	314534.2	7	5	256
+ROW	zab-new-nc-z	44	verify	ours	38858.0	38857.2	38834.9	38883.3	38140.0	38200.0	39446.0	52829.2	7	13	256
+ROW	zab-new-nc-z	44	verify	ours+prepared-vk	12250.0	12266.8	12242.2	12315.9	12030.0	12070.0	12140.0	20583.3	7	39	256
+ROW	zab-new-nc-z	44	verify	aws-lc-rs	23115.3	23101.3	23056.4	23139.2	22640.0	22690.0	22876.0	32166.6	7	21	256
+ROW	zab-new-nc-z	44	verifying-key	ours+verifying-key	26607.4	26615.2	26593.0	26651.2	26180.0	26210.0	26360.0	37277.9	7	18	256
+ROW	zab-new-nc-z	65	keygen	ours	150116.0	150043.8	149722.5	150389.5	146910.0	147665.0	159639.0	173578.4	7	13	64
+ROW	zab-new-nc-z	65	keygen	aws-lc-rs	41780.2	41766.5	41647.8	41829.1	40890.0	40990.0	43037.0	56385.9	7	45	64
+ROW	zab-new-nc-z	65	sign-det	ours	454877.1	456922.7	454696.4	462928.3	178560.0	370470.0	833837.0	1663770.4	7	2	256
+ROW	zab-new-nc-z	65	sign-hedged	ours	439968.8	461628.3	439689.7	523241.5	179136.0	317865.0	836921.0	1555035.5	7	2	256
+ROW	zab-new-nc-z	65	sign-hedged	aws-lc-rs	154329.2	154398.4	151647.2	157504.4	83240.0	121700.0	250160.0	412073.8	7	4	256
+ROW	zab-new-nc-z	65	verify	ours	58330.2	58336.8	58284.8	58408.2	57290.0	57400.0	61293.0	68829.9	7	9	256
+ROW	zab-new-nc-z	65	verify	ours+prepared-vk	14864.1	14863.6	14847.3	14880.0	14600.0	14640.0	14760.0	25294.3	7	32	256
+ROW	zab-new-nc-z	65	verify	aws-lc-rs	37415.9	38733.2	37347.1	41481.5	36660.0	36730.0	37646.0	48226.6	7	12	256
+ROW	zab-new-nc-z	65	verifying-key	ours+verifying-key	43863.6	43869.3	43825.8	43955.9	43100.0	43160.0	44021.0	54335.8	7	11	256
+ROW	zab-new-nc-z	87	keygen	ours	198383.6	198383.8	198347.2	198424.8	194430.0	196060.0	207156.0	212287.0	7	10	64
+ROW	zab-new-nc-z	87	keygen	aws-lc-rs	65491.1	65496.6	65459.3	65533.6	63460.0	64640.0	68832.0	76098.9	7	29	64
+ROW	zab-new-nc-z	87	sign-det	ours	570169.3	570216.0	570038.4	570404.1	276215.0	463095.5	933645.0	1952359.4	7	1	256
+ROW	zab-new-nc-z	87	sign-hedged	ours	516120.4	516144.4	515674.8	516592.2	276414.0	384295.0	850500.0	1685629.1	7	1	256
+ROW	zab-new-nc-z	87	sign-hedged	aws-lc-rs	204819.3	204498.3	200040.3	208532.2	131814.0	183320.0	304826.0	511374.9	7	3	256
+ROW	zab-new-nc-z	87	verify	ours	95649.6	95644.6	95580.5	95685.6	94000.0	94180.0	100373.0	105594.3	7	5	256
+ROW	zab-new-nc-z	87	verify	ours+prepared-vk	20173.0	20168.0	20149.9	20187.9	19810.0	19860.0	20020.0	28649.8	7	24	256
+ROW	zab-new-nc-z	87	verify	aws-lc-rs	57474.4	57468.0	57438.5	57486.6	56410.0	56555.0	60880.0	68053.3	7	9	256
+ROW	zab-new-nc-z	87	verifying-key	ours+verifying-key	76120.3	76116.8	76028.9	76215.8	74800.0	74920.0	79596.0	85946.6	7	7	256
+# steal jiffies during run: 0 of 233746
+# loadavg at end: 10.03 10.93 13.49 8/1230 1025265
+# measured core clock at end: 3.40 GHz
+ROW	zab-new-nc-z	44	pk-from-sk	ours	63645.1	63720.5	63595.7	63899.0	62187.0	62605.0	66471.0	72164.5	7	118	16
+ROW	zab-new-nc-z	65	pk-from-sk	ours	108905.3	108878.9	108658.1	109120.5	106924.0	107459.5	114604.0	118059.7	7	69	16
+ROW	zab-new-nc-z	87	pk-from-sk	ours	185233.8	185324.6	185000.9	185814.9	181541.0	182990.0	192291.0	196106.9	7	41	16

@@ -1,0 +1,491 @@
+# Linux x86_64 rustc rustc 1.99.1 (58cf8f9c3 2026-10-13) tree=new
+R new opt0 1 shake_wipe_zeroes_the_sponge ok
+R new opt0 1 ml_dsa_44::signing_key_drop_wipes ok
+R new opt0 1 ml_dsa_65::signing_key_drop_wipes ok
+R new opt0 1 ml_dsa_87::signing_key_drop_wipes ok
+R new opt0 1 ml_dsa_44::stack_residue_signing_key ok
+R new opt0 1 ml_dsa_44::stack_residue_pk_from_sk FAILED
+R new opt0 1 ml_dsa_44::stack_residue_keygen FAILED
+R new opt0 1 ml_dsa_65::stack_residue_signing_key ok
+R new opt0 1 ml_dsa_65::stack_residue_pk_from_sk FAILED
+R new opt0 1 ml_dsa_65::stack_residue_keygen FAILED
+R new opt0 1 ml_dsa_87::stack_residue_pk_from_sk FAILED
+R new opt0 1 ml_dsa_87::stack_residue_signing_key ok
+R new opt0 1 ml_dsa_87::stack_residue_keygen FAILED
+R new opt0 1 ml_dsa_44::stack_residue_attempt_rejected_early FAILED
+R new opt0 1 ml_dsa_44::stack_residue_attempt_accepted FAILED
+R new opt0 1 ml_dsa_65::stack_residue_attempt_rejected_early FAILED
+R new opt0 1 ml_dsa_44::stack_residue_attempt_rejected_late FAILED
+R new opt0 1 ml_dsa_65::stack_residue_attempt_accepted FAILED
+R new opt0 1 ml_dsa_44::stack_residue_sign_prepared FAILED
+R new opt0 1 ml_dsa_87::stack_residue_attempt_rejected_early FAILED
+R new opt0 1 ml_dsa_87::stack_residue_attempt_accepted FAILED
+R new opt0 1 ml_dsa_44::stack_residue_sign FAILED
+R new opt0 1 ml_dsa_65::stack_residue_sign_prepared FAILED
+R new opt0 1 ml_dsa_87::stack_residue_sign FAILED
+R new opt0 1 ml_dsa_65::stack_residue_sign FAILED
+R new opt0 1 ml_dsa_87::stack_residue_attempt_rejected_late FAILED
+R new opt0 1 ml_dsa_65::stack_residue_attempt_rejected_late FAILED
+R new opt0 1 ml_dsa_87::stack_residue_sign_prepared FAILED
+S new opt0 1 test result: FAILED. 7 passed; 21 failed; 0 ignored; 0 measured; 0 filtered out; finished in 40.90s
+L new opt0 1 error: test failed, to rerun pass `--test zeroize`
+R new opt0 2 shake_wipe_zeroes_the_sponge ok
+R new opt0 2 ml_dsa_44::signing_key_drop_wipes ok
+R new opt0 2 ml_dsa_65::signing_key_drop_wipes ok
+R new opt0 2 ml_dsa_87::signing_key_drop_wipes ok
+R new opt0 2 ml_dsa_44::stack_residue_signing_key ok
+R new opt0 2 ml_dsa_44::stack_residue_pk_from_sk FAILED
+R new opt0 2 ml_dsa_44::stack_residue_keygen FAILED
+R new opt0 2 ml_dsa_65::stack_residue_signing_key ok
+R new opt0 2 ml_dsa_65::stack_residue_pk_from_sk FAILED
+R new opt0 2 ml_dsa_65::stack_residue_keygen FAILED
+R new opt0 2 ml_dsa_87::stack_residue_pk_from_sk FAILED
+R new opt0 2 ml_dsa_87::stack_residue_signing_key ok
+R new opt0 2 ml_dsa_87::stack_residue_keygen FAILED
+R new opt0 2 ml_dsa_44::stack_residue_attempt_accepted FAILED
+R new opt0 2 ml_dsa_44::stack_residue_attempt_rejected_early FAILED
+R new opt0 2 ml_dsa_65::stack_residue_attempt_rejected_early FAILED
+R new opt0 2 ml_dsa_65::stack_residue_attempt_accepted FAILED
+R new opt0 2 ml_dsa_44::stack_residue_attempt_rejected_late FAILED
+R new opt0 2 ml_dsa_44::stack_residue_sign_prepared FAILED
+R new opt0 2 ml_dsa_87::stack_residue_attempt_rejected_early FAILED
+R new opt0 2 ml_dsa_87::stack_residue_attempt_accepted FAILED
+R new opt0 2 ml_dsa_44::stack_residue_sign FAILED
+R new opt0 2 ml_dsa_65::stack_residue_sign_prepared FAILED
+R new opt0 2 ml_dsa_87::stack_residue_sign FAILED
+R new opt0 2 ml_dsa_65::stack_residue_sign FAILED
+R new opt0 2 ml_dsa_87::stack_residue_attempt_rejected_late FAILED
+R new opt0 2 ml_dsa_65::stack_residue_attempt_rejected_late FAILED
+R new opt0 2 ml_dsa_87::stack_residue_sign_prepared FAILED
+S new opt0 2 test result: FAILED. 7 passed; 21 failed; 0 ignored; 0 measured; 0 filtered out; finished in 40.91s
+L new opt0 2 error: test failed, to rerun pass `--test zeroize`
+R new opt0 3 shake_wipe_zeroes_the_sponge ok
+R new opt0 3 ml_dsa_44::signing_key_drop_wipes ok
+R new opt0 3 ml_dsa_65::signing_key_drop_wipes ok
+R new opt0 3 ml_dsa_87::signing_key_drop_wipes ok
+R new opt0 3 ml_dsa_44::stack_residue_pk_from_sk FAILED
+R new opt0 3 ml_dsa_44::stack_residue_keygen FAILED
+R new opt0 3 ml_dsa_44::stack_residue_signing_key ok
+R new opt0 3 ml_dsa_65::stack_residue_signing_key ok
+R new opt0 3 ml_dsa_65::stack_residue_pk_from_sk FAILED
+R new opt0 3 ml_dsa_65::stack_residue_keygen FAILED
+R new opt0 3 ml_dsa_87::stack_residue_signing_key ok
+R new opt0 3 ml_dsa_87::stack_residue_pk_from_sk FAILED
+R new opt0 3 ml_dsa_87::stack_residue_keygen FAILED
+R new opt0 3 ml_dsa_44::stack_residue_attempt_rejected_early FAILED
+R new opt0 3 ml_dsa_44::stack_residue_attempt_accepted FAILED
+R new opt0 3 ml_dsa_65::stack_residue_attempt_rejected_early FAILED
+R new opt0 3 ml_dsa_44::stack_residue_attempt_rejected_late FAILED
+R new opt0 3 ml_dsa_65::stack_residue_attempt_accepted FAILED
+R new opt0 3 ml_dsa_44::stack_residue_sign_prepared FAILED
+R new opt0 3 ml_dsa_87::stack_residue_attempt_rejected_early FAILED
+R new opt0 3 ml_dsa_87::stack_residue_attempt_accepted FAILED
+R new opt0 3 ml_dsa_44::stack_residue_sign FAILED
+R new opt0 3 ml_dsa_65::stack_residue_sign_prepared FAILED
+R new opt0 3 ml_dsa_87::stack_residue_sign FAILED
+R new opt0 3 ml_dsa_65::stack_residue_sign FAILED
+R new opt0 3 ml_dsa_87::stack_residue_attempt_rejected_late FAILED
+R new opt0 3 ml_dsa_65::stack_residue_attempt_rejected_late FAILED
+R new opt0 3 ml_dsa_87::stack_residue_sign_prepared FAILED
+S new opt0 3 test result: FAILED. 7 passed; 21 failed; 0 ignored; 0 measured; 0 filtered out; finished in 41.05s
+L new opt0 3 error: test failed, to rerun pass `--test zeroize`
+R new opt1 1 ml_dsa_44::signing_key_drop_wipes ok
+R new opt1 1 ml_dsa_65::signing_key_drop_wipes ok
+R new opt1 1 shake_wipe_zeroes_the_sponge ok
+R new opt1 1 ml_dsa_87::signing_key_drop_wipes ok
+R new opt1 1 ml_dsa_44::stack_residue_signing_key ok
+R new opt1 1 ml_dsa_44::stack_residue_pk_from_sk ok
+R new opt1 1 ml_dsa_44::stack_residue_keygen ok
+R new opt1 1 ml_dsa_65::stack_residue_signing_key ok
+R new opt1 1 ml_dsa_65::stack_residue_keygen ok
+R new opt1 1 ml_dsa_65::stack_residue_pk_from_sk ok
+R new opt1 1 ml_dsa_44::stack_residue_attempt_rejected_early ok
+R new opt1 1 ml_dsa_87::stack_residue_keygen ok
+R new opt1 1 ml_dsa_87::stack_residue_pk_from_sk ok
+R new opt1 1 ml_dsa_87::stack_residue_signing_key ok
+R new opt1 1 ml_dsa_44::stack_residue_attempt_accepted ok
+R new opt1 1 ml_dsa_44::stack_residue_attempt_rejected_late ok
+R new opt1 1 ml_dsa_44::stack_residue_sign_prepared ok
+R new opt1 1 ml_dsa_65::stack_residue_attempt_accepted ok
+R new opt1 1 ml_dsa_65::stack_residue_attempt_rejected_early ok
+R new opt1 1 ml_dsa_87::stack_residue_attempt_rejected_early ok
+R new opt1 1 ml_dsa_87::stack_residue_attempt_accepted ok
+R new opt1 1 ml_dsa_44::stack_residue_sign ok
+R new opt1 1 ml_dsa_65::stack_residue_sign_prepared ok
+R new opt1 1 ml_dsa_87::stack_residue_sign ok
+R new opt1 1 ml_dsa_65::stack_residue_sign ok
+R new opt1 1 ml_dsa_87::stack_residue_attempt_rejected_late ok
+R new opt1 1 ml_dsa_65::stack_residue_attempt_rejected_late ok
+R new opt1 1 ml_dsa_87::stack_residue_sign_prepared ok
+S new opt1 1 test result: ok. 28 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 5.74s
+R new opt1 2 ml_dsa_44::signing_key_drop_wipes ok
+R new opt1 2 ml_dsa_65::signing_key_drop_wipes ok
+R new opt1 2 shake_wipe_zeroes_the_sponge ok
+R new opt1 2 ml_dsa_87::signing_key_drop_wipes ok
+R new opt1 2 ml_dsa_44::stack_residue_signing_key ok
+R new opt1 2 ml_dsa_44::stack_residue_pk_from_sk ok
+R new opt1 2 ml_dsa_44::stack_residue_keygen ok
+R new opt1 2 ml_dsa_65::stack_residue_keygen ok
+R new opt1 2 ml_dsa_65::stack_residue_signing_key ok
+R new opt1 2 ml_dsa_65::stack_residue_pk_from_sk ok
+R new opt1 2 ml_dsa_44::stack_residue_attempt_rejected_early ok
+R new opt1 2 ml_dsa_87::stack_residue_pk_from_sk ok
+R new opt1 2 ml_dsa_87::stack_residue_signing_key ok
+R new opt1 2 ml_dsa_87::stack_residue_keygen ok
+R new opt1 2 ml_dsa_44::stack_residue_attempt_rejected_late ok
+R new opt1 2 ml_dsa_44::stack_residue_attempt_accepted ok
+R new opt1 2 ml_dsa_65::stack_residue_attempt_rejected_early ok
+R new opt1 2 ml_dsa_65::stack_residue_attempt_accepted ok
+R new opt1 2 ml_dsa_44::stack_residue_sign_prepared ok
+R new opt1 2 ml_dsa_87::stack_residue_attempt_rejected_early ok
+R new opt1 2 ml_dsa_87::stack_residue_attempt_accepted ok
+R new opt1 2 ml_dsa_44::stack_residue_sign ok
+R new opt1 2 ml_dsa_65::stack_residue_sign_prepared ok
+R new opt1 2 ml_dsa_87::stack_residue_sign ok
+R new opt1 2 ml_dsa_65::stack_residue_sign ok
+R new opt1 2 ml_dsa_87::stack_residue_attempt_rejected_late ok
+R new opt1 2 ml_dsa_65::stack_residue_attempt_rejected_late ok
+R new opt1 2 ml_dsa_87::stack_residue_sign_prepared ok
+S new opt1 2 test result: ok. 28 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 5.49s
+R new opt1 3 ml_dsa_44::signing_key_drop_wipes ok
+R new opt1 3 ml_dsa_65::signing_key_drop_wipes ok
+R new opt1 3 shake_wipe_zeroes_the_sponge ok
+R new opt1 3 ml_dsa_87::signing_key_drop_wipes ok
+R new opt1 3 ml_dsa_44::stack_residue_signing_key ok
+R new opt1 3 ml_dsa_44::stack_residue_keygen ok
+R new opt1 3 ml_dsa_44::stack_residue_pk_from_sk ok
+R new opt1 3 ml_dsa_65::stack_residue_pk_from_sk ok
+R new opt1 3 ml_dsa_65::stack_residue_keygen ok
+R new opt1 3 ml_dsa_87::stack_residue_pk_from_sk ok
+R new opt1 3 ml_dsa_87::stack_residue_keygen ok
+R new opt1 3 ml_dsa_65::stack_residue_signing_key ok
+R new opt1 3 ml_dsa_44::stack_residue_attempt_rejected_early ok
+R new opt1 3 ml_dsa_87::stack_residue_signing_key ok
+R new opt1 3 ml_dsa_44::stack_residue_attempt_accepted ok
+R new opt1 3 ml_dsa_65::stack_residue_attempt_rejected_early ok
+R new opt1 3 ml_dsa_44::stack_residue_attempt_rejected_late ok
+R new opt1 3 ml_dsa_44::stack_residue_sign_prepared ok
+R new opt1 3 ml_dsa_65::stack_residue_attempt_accepted ok
+R new opt1 3 ml_dsa_87::stack_residue_attempt_rejected_early ok
+R new opt1 3 ml_dsa_87::stack_residue_attempt_accepted ok
+R new opt1 3 ml_dsa_44::stack_residue_sign ok
+R new opt1 3 ml_dsa_65::stack_residue_sign_prepared ok
+R new opt1 3 ml_dsa_65::stack_residue_sign ok
+R new opt1 3 ml_dsa_87::stack_residue_sign ok
+R new opt1 3 ml_dsa_87::stack_residue_attempt_rejected_late ok
+R new opt1 3 ml_dsa_65::stack_residue_attempt_rejected_late ok
+R new opt1 3 ml_dsa_87::stack_residue_sign_prepared ok
+S new opt1 3 test result: ok. 28 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 5.24s
+R new release 1 shake_wipe_zeroes_the_sponge ok
+R new release 1 ml_dsa_44::signing_key_drop_wipes ok
+R new release 1 ml_dsa_65::signing_key_drop_wipes ok
+R new release 1 ml_dsa_87::signing_key_drop_wipes ok
+R new release 1 ml_dsa_44::stack_residue_pk_from_sk ok
+R new release 1 ml_dsa_44::stack_residue_keygen ok
+R new release 1 ml_dsa_44::stack_residue_signing_key ok
+R new release 1 ml_dsa_65::stack_residue_keygen ok
+R new release 1 ml_dsa_65::stack_residue_pk_from_sk ok
+R new release 1 ml_dsa_65::stack_residue_signing_key ok
+R new release 1 ml_dsa_87::stack_residue_pk_from_sk ok
+R new release 1 ml_dsa_87::stack_residue_keygen ok
+R new release 1 ml_dsa_44::stack_residue_attempt_accepted ok
+R new release 1 ml_dsa_87::stack_residue_signing_key ok
+R new release 1 ml_dsa_44::stack_residue_attempt_rejected_early ok
+R new release 1 ml_dsa_44::stack_residue_attempt_rejected_late ok
+R new release 1 ml_dsa_65::stack_residue_attempt_accepted ok
+R new release 1 ml_dsa_65::stack_residue_attempt_rejected_early ok
+R new release 1 ml_dsa_44::stack_residue_sign_prepared ok
+R new release 1 ml_dsa_87::stack_residue_attempt_accepted ok
+R new release 1 ml_dsa_87::stack_residue_attempt_rejected_early ok
+R new release 1 ml_dsa_44::stack_residue_sign ok
+R new release 1 ml_dsa_65::stack_residue_sign_prepared ok
+R new release 1 ml_dsa_65::stack_residue_sign ok
+R new release 1 ml_dsa_87::stack_residue_sign ok
+R new release 1 ml_dsa_87::stack_residue_attempt_rejected_late ok
+R new release 1 ml_dsa_65::stack_residue_attempt_rejected_late ok
+R new release 1 ml_dsa_87::stack_residue_sign_prepared ok
+S new release 1 test result: ok. 28 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 4.67s
+R new release 2 ml_dsa_44::signing_key_drop_wipes ok
+R new release 2 ml_dsa_65::signing_key_drop_wipes ok
+R new release 2 ml_dsa_87::signing_key_drop_wipes ok
+R new release 2 shake_wipe_zeroes_the_sponge ok
+R new release 2 ml_dsa_44::stack_residue_pk_from_sk ok
+R new release 2 ml_dsa_44::stack_residue_keygen ok
+R new release 2 ml_dsa_44::stack_residue_signing_key ok
+R new release 2 ml_dsa_65::stack_residue_pk_from_sk ok
+R new release 2 ml_dsa_65::stack_residue_keygen ok
+R new release 2 ml_dsa_65::stack_residue_signing_key ok
+R new release 2 ml_dsa_87::stack_residue_signing_key ok
+R new release 2 ml_dsa_87::stack_residue_pk_from_sk ok
+R new release 2 ml_dsa_87::stack_residue_keygen ok
+R new release 2 ml_dsa_44::stack_residue_attempt_rejected_early ok
+R new release 2 ml_dsa_44::stack_residue_attempt_accepted ok
+R new release 2 ml_dsa_44::stack_residue_attempt_rejected_late ok
+R new release 2 ml_dsa_65::stack_residue_attempt_accepted ok
+R new release 2 ml_dsa_44::stack_residue_sign_prepared ok
+R new release 2 ml_dsa_65::stack_residue_attempt_rejected_early ok
+R new release 2 ml_dsa_87::stack_residue_attempt_rejected_early ok
+R new release 2 ml_dsa_87::stack_residue_attempt_accepted ok
+R new release 2 ml_dsa_44::stack_residue_sign ok
+R new release 2 ml_dsa_87::stack_residue_sign ok
+R new release 2 ml_dsa_65::stack_residue_sign ok
+R new release 2 ml_dsa_65::stack_residue_sign_prepared ok
+R new release 2 ml_dsa_87::stack_residue_attempt_rejected_late ok
+R new release 2 ml_dsa_65::stack_residue_attempt_rejected_late ok
+R new release 2 ml_dsa_87::stack_residue_sign_prepared ok
+S new release 2 test result: ok. 28 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 5.27s
+R new release 3 ml_dsa_44::signing_key_drop_wipes ok
+R new release 3 ml_dsa_65::signing_key_drop_wipes ok
+R new release 3 shake_wipe_zeroes_the_sponge ok
+R new release 3 ml_dsa_87::signing_key_drop_wipes ok
+R new release 3 ml_dsa_44::stack_residue_keygen ok
+R new release 3 ml_dsa_44::stack_residue_pk_from_sk ok
+R new release 3 ml_dsa_44::stack_residue_signing_key ok
+R new release 3 ml_dsa_65::stack_residue_pk_from_sk ok
+R new release 3 ml_dsa_65::stack_residue_keygen ok
+R new release 3 ml_dsa_65::stack_residue_signing_key ok
+R new release 3 ml_dsa_87::stack_residue_signing_key ok
+R new release 3 ml_dsa_87::stack_residue_pk_from_sk ok
+R new release 3 ml_dsa_44::stack_residue_attempt_rejected_early ok
+R new release 3 ml_dsa_44::stack_residue_attempt_accepted ok
+R new release 3 ml_dsa_87::stack_residue_keygen ok
+R new release 3 ml_dsa_44::stack_residue_attempt_rejected_late ok
+R new release 3 ml_dsa_65::stack_residue_attempt_rejected_early ok
+R new release 3 ml_dsa_44::stack_residue_sign_prepared ok
+R new release 3 ml_dsa_65::stack_residue_attempt_accepted ok
+R new release 3 ml_dsa_87::stack_residue_attempt_rejected_early ok
+R new release 3 ml_dsa_87::stack_residue_attempt_accepted ok
+R new release 3 ml_dsa_44::stack_residue_sign ok
+R new release 3 ml_dsa_65::stack_residue_sign_prepared ok
+R new release 3 ml_dsa_87::stack_residue_sign ok
+R new release 3 ml_dsa_65::stack_residue_sign ok
+R new release 3 ml_dsa_87::stack_residue_attempt_rejected_late ok
+R new release 3 ml_dsa_65::stack_residue_attempt_rejected_late ok
+R new release 3 ml_dsa_87::stack_residue_sign_prepared ok
+S new release 3 test result: ok. 28 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 4.78s
+R new nearcore 1 shake_wipe_zeroes_the_sponge ok
+R new nearcore 1 ml_dsa_44::signing_key_drop_wipes ok
+R new nearcore 1 ml_dsa_65::signing_key_drop_wipes ok
+R new nearcore 1 ml_dsa_87::signing_key_drop_wipes ok
+R new nearcore 1 ml_dsa_44::stack_residue_pk_from_sk ok
+R new nearcore 1 ml_dsa_44::stack_residue_signing_key ok
+R new nearcore 1 ml_dsa_65::stack_residue_pk_from_sk ok
+R new nearcore 1 ml_dsa_44::stack_residue_keygen ok
+R new nearcore 1 ml_dsa_65::stack_residue_keygen ok
+R new nearcore 1 ml_dsa_65::stack_residue_signing_key ok
+R new nearcore 1 ml_dsa_87::stack_residue_pk_from_sk ok
+R new nearcore 1 ml_dsa_87::stack_residue_signing_key ok
+R new nearcore 1 ml_dsa_87::stack_residue_keygen ok
+R new nearcore 1 ml_dsa_44::stack_residue_attempt_rejected_early ok
+R new nearcore 1 ml_dsa_44::stack_residue_attempt_accepted ok
+R new nearcore 1 ml_dsa_44::stack_residue_attempt_rejected_late ok
+R new nearcore 1 ml_dsa_44::stack_residue_sign_prepared ok
+R new nearcore 1 ml_dsa_65::stack_residue_attempt_rejected_early ok
+R new nearcore 1 ml_dsa_65::stack_residue_attempt_accepted ok
+R new nearcore 1 ml_dsa_87::stack_residue_attempt_rejected_early ok
+R new nearcore 1 ml_dsa_87::stack_residue_attempt_accepted ok
+R new nearcore 1 ml_dsa_44::stack_residue_sign ok
+R new nearcore 1 ml_dsa_65::stack_residue_sign_prepared ok
+R new nearcore 1 ml_dsa_87::stack_residue_sign ok
+R new nearcore 1 ml_dsa_87::stack_residue_attempt_rejected_late ok
+R new nearcore 1 ml_dsa_65::stack_residue_sign ok
+R new nearcore 1 ml_dsa_65::stack_residue_attempt_rejected_late ok
+R new nearcore 1 ml_dsa_87::stack_residue_sign_prepared ok
+S new nearcore 1 test result: ok. 28 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 5.29s
+R new nearcore 2 ml_dsa_44::signing_key_drop_wipes ok
+R new nearcore 2 ml_dsa_65::signing_key_drop_wipes ok
+R new nearcore 2 ml_dsa_87::signing_key_drop_wipes ok
+R new nearcore 2 shake_wipe_zeroes_the_sponge ok
+R new nearcore 2 ml_dsa_44::stack_residue_pk_from_sk ok
+R new nearcore 2 ml_dsa_44::stack_residue_signing_key ok
+R new nearcore 2 ml_dsa_65::stack_residue_pk_from_sk ok
+R new nearcore 2 ml_dsa_44::stack_residue_keygen ok
+R new nearcore 2 ml_dsa_65::stack_residue_keygen ok
+R new nearcore 2 ml_dsa_65::stack_residue_signing_key ok
+R new nearcore 2 ml_dsa_44::stack_residue_attempt_rejected_early ok
+R new nearcore 2 ml_dsa_44::stack_residue_attempt_accepted ok
+R new nearcore 2 ml_dsa_87::stack_residue_keygen ok
+R new nearcore 2 ml_dsa_87::stack_residue_signing_key ok
+R new nearcore 2 ml_dsa_87::stack_residue_pk_from_sk ok
+R new nearcore 2 ml_dsa_44::stack_residue_attempt_rejected_late ok
+R new nearcore 2 ml_dsa_65::stack_residue_attempt_accepted ok
+R new nearcore 2 ml_dsa_65::stack_residue_attempt_rejected_early ok
+R new nearcore 2 ml_dsa_44::stack_residue_sign_prepared ok
+R new nearcore 2 ml_dsa_87::stack_residue_attempt_accepted ok
+R new nearcore 2 ml_dsa_87::stack_residue_attempt_rejected_early ok
+R new nearcore 2 ml_dsa_44::stack_residue_sign ok
+R new nearcore 2 ml_dsa_65::stack_residue_sign_prepared ok
+R new nearcore 2 ml_dsa_87::stack_residue_sign ok
+R new nearcore 2 ml_dsa_87::stack_residue_attempt_rejected_late ok
+R new nearcore 2 ml_dsa_65::stack_residue_sign ok
+R new nearcore 2 ml_dsa_65::stack_residue_attempt_rejected_late ok
+R new nearcore 2 ml_dsa_87::stack_residue_sign_prepared ok
+S new nearcore 2 test result: ok. 28 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 5.19s
+R new nearcore 3 ml_dsa_44::signing_key_drop_wipes ok
+R new nearcore 3 ml_dsa_65::signing_key_drop_wipes ok
+R new nearcore 3 ml_dsa_87::signing_key_drop_wipes ok
+R new nearcore 3 shake_wipe_zeroes_the_sponge ok
+R new nearcore 3 ml_dsa_44::stack_residue_pk_from_sk ok
+R new nearcore 3 ml_dsa_44::stack_residue_keygen ok
+R new nearcore 3 ml_dsa_44::stack_residue_signing_key ok
+R new nearcore 3 ml_dsa_65::stack_residue_signing_key ok
+R new nearcore 3 ml_dsa_65::stack_residue_keygen ok
+R new nearcore 3 ml_dsa_87::stack_residue_signing_key ok
+R new nearcore 3 ml_dsa_65::stack_residue_pk_from_sk ok
+R new nearcore 3 ml_dsa_44::stack_residue_attempt_rejected_early ok
+R new nearcore 3 ml_dsa_44::stack_residue_attempt_accepted ok
+R new nearcore 3 ml_dsa_87::stack_residue_keygen ok
+R new nearcore 3 ml_dsa_87::stack_residue_pk_from_sk ok
+R new nearcore 3 ml_dsa_44::stack_residue_attempt_rejected_late ok
+R new nearcore 3 ml_dsa_65::stack_residue_attempt_rejected_early ok
+R new nearcore 3 ml_dsa_65::stack_residue_attempt_accepted ok
+R new nearcore 3 ml_dsa_44::stack_residue_sign_prepared ok
+R new nearcore 3 ml_dsa_87::stack_residue_attempt_rejected_early ok
+R new nearcore 3 ml_dsa_87::stack_residue_attempt_accepted ok
+R new nearcore 3 ml_dsa_44::stack_residue_sign ok
+R new nearcore 3 ml_dsa_65::stack_residue_sign_prepared ok
+R new nearcore 3 ml_dsa_87::stack_residue_sign ok
+R new nearcore 3 ml_dsa_65::stack_residue_sign ok
+R new nearcore 3 ml_dsa_87::stack_residue_attempt_rejected_late ok
+R new nearcore 3 ml_dsa_65::stack_residue_attempt_rejected_late ok
+R new nearcore 3 ml_dsa_87::stack_residue_sign_prepared ok
+S new nearcore 3 test result: ok. 28 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 5.21s
+L new repro-release 1 test blind_full_s1_s2_t0_recovery_from_keygen_87_dead_stack ...   diag: t_found=0/8 indices=[]
+L new repro-release 1 BLIND RECOVERY keygen_87: t0=false s2=false s1=false
+L new repro-release 1 test blind_full_s1_s2_t0_recovery_from_pk_from_sk_87_dead_stack ...   diag: t_found=0/8 indices=[]
+L new repro-release 1 BLIND RECOVERY pk_from_sk_87: t0=false s2=false s1=false
+L new repro-release 1 test ml_dsa_44::probe_keygen_extra_residue ... REPRO ml_dsa_44 keygen: NONE
+L new repro-release 1 test ml_dsa_44::probe_pk_from_sk_extra_residue ... REPRO ml_dsa_44 pk_from_sk: NONE
+L new repro-release 1 test ml_dsa_44::probe_rejected_attempt_extra_residue ... REPRO ml_dsa_44 attempt RejectedEarly (att 0): NONE
+L new repro-release 1 REPRO ml_dsa_44 attempt RejectedLate (att 179): NONE
+L new repro-release 1 test ml_dsa_44::probe_sign_rejected_residue ... REPRO ml_dsa_44 sign (att0 rejected): NONE
+L new repro-release 1 test ml_dsa_44::probe_sk_is_well_formed_residue ... REPRO ml_dsa_44 sk_is_well_formed: NONE
+L new repro-release 1 test ml_dsa_65::probe_keygen_extra_residue ... REPRO ml_dsa_65 keygen: NONE
+L new repro-release 1 test ml_dsa_65::probe_pk_from_sk_extra_residue ... REPRO ml_dsa_65 pk_from_sk: NONE
+L new repro-release 1 test ml_dsa_65::probe_rejected_attempt_extra_residue ... REPRO ml_dsa_65 attempt RejectedEarly (att 0): NONE
+L new repro-release 1 REPRO ml_dsa_65 attempt RejectedLate (att 2633): NONE
+L new repro-release 1 test ml_dsa_65::probe_sign_rejected_residue ... REPRO ml_dsa_65 sign (att0 rejected): NONE
+L new repro-release 1 test ml_dsa_65::probe_sk_is_well_formed_residue ... REPRO ml_dsa_65 sk_is_well_formed: NONE
+L new repro-release 1 test ml_dsa_87::probe_keygen_extra_residue ... REPRO ml_dsa_87 keygen: NONE
+L new repro-release 1 test ml_dsa_87::probe_pk_from_sk_extra_residue ... REPRO ml_dsa_87 pk_from_sk: NONE
+L new repro-release 1 test ml_dsa_87::probe_rejected_attempt_extra_residue ... REPRO ml_dsa_87 attempt RejectedEarly (att 0): NONE
+L new repro-release 1 REPRO ml_dsa_87 attempt RejectedLate (att 747): NONE
+L new repro-release 1 test ml_dsa_87::probe_sign_rejected_residue ... REPRO ml_dsa_87 sign (att0 rejected): NONE
+L new repro-release 1 test ml_dsa_87::probe_sk_is_well_formed_residue ... REPRO ml_dsa_87 sk_is_well_formed: NONE
+S new repro-release 1 test result: ok. 17 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.72s
+L new repro-release 2 test blind_full_s1_s2_t0_recovery_from_keygen_87_dead_stack ...   diag: t_found=0/8 indices=[]
+L new repro-release 2 BLIND RECOVERY keygen_87: t0=false s2=false s1=false
+L new repro-release 2 test blind_full_s1_s2_t0_recovery_from_pk_from_sk_87_dead_stack ...   diag: t_found=0/8 indices=[]
+L new repro-release 2 BLIND RECOVERY pk_from_sk_87: t0=false s2=false s1=false
+L new repro-release 2 test ml_dsa_44::probe_keygen_extra_residue ... REPRO ml_dsa_44 keygen: NONE
+L new repro-release 2 test ml_dsa_44::probe_pk_from_sk_extra_residue ... REPRO ml_dsa_44 pk_from_sk: NONE
+L new repro-release 2 test ml_dsa_44::probe_rejected_attempt_extra_residue ... REPRO ml_dsa_44 attempt RejectedEarly (att 0): NONE
+L new repro-release 2 REPRO ml_dsa_44 attempt RejectedLate (att 179): NONE
+L new repro-release 2 test ml_dsa_44::probe_sign_rejected_residue ... REPRO ml_dsa_44 sign (att0 rejected): NONE
+L new repro-release 2 test ml_dsa_44::probe_sk_is_well_formed_residue ... REPRO ml_dsa_44 sk_is_well_formed: NONE
+L new repro-release 2 test ml_dsa_65::probe_keygen_extra_residue ... REPRO ml_dsa_65 keygen: NONE
+L new repro-release 2 test ml_dsa_65::probe_pk_from_sk_extra_residue ... REPRO ml_dsa_65 pk_from_sk: NONE
+L new repro-release 2 test ml_dsa_65::probe_rejected_attempt_extra_residue ... REPRO ml_dsa_65 attempt RejectedEarly (att 0): NONE
+L new repro-release 2 REPRO ml_dsa_65 attempt RejectedLate (att 2633): NONE
+L new repro-release 2 test ml_dsa_65::probe_sign_rejected_residue ... REPRO ml_dsa_65 sign (att0 rejected): NONE
+L new repro-release 2 test ml_dsa_65::probe_sk_is_well_formed_residue ... REPRO ml_dsa_65 sk_is_well_formed: NONE
+L new repro-release 2 test ml_dsa_87::probe_keygen_extra_residue ... REPRO ml_dsa_87 keygen: NONE
+L new repro-release 2 test ml_dsa_87::probe_pk_from_sk_extra_residue ... REPRO ml_dsa_87 pk_from_sk: NONE
+L new repro-release 2 test ml_dsa_87::probe_rejected_attempt_extra_residue ... REPRO ml_dsa_87 attempt RejectedEarly (att 0): NONE
+L new repro-release 2 REPRO ml_dsa_87 attempt RejectedLate (att 747): NONE
+L new repro-release 2 test ml_dsa_87::probe_sign_rejected_residue ... REPRO ml_dsa_87 sign (att0 rejected): NONE
+L new repro-release 2 test ml_dsa_87::probe_sk_is_well_formed_residue ... REPRO ml_dsa_87 sk_is_well_formed: NONE
+S new repro-release 2 test result: ok. 17 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.72s
+L new repro-release 3 test blind_full_s1_s2_t0_recovery_from_keygen_87_dead_stack ...   diag: t_found=0/8 indices=[]
+L new repro-release 3 BLIND RECOVERY keygen_87: t0=false s2=false s1=false
+L new repro-release 3 test blind_full_s1_s2_t0_recovery_from_pk_from_sk_87_dead_stack ...   diag: t_found=0/8 indices=[]
+L new repro-release 3 BLIND RECOVERY pk_from_sk_87: t0=false s2=false s1=false
+L new repro-release 3 test ml_dsa_44::probe_keygen_extra_residue ... REPRO ml_dsa_44 keygen: NONE
+L new repro-release 3 test ml_dsa_44::probe_pk_from_sk_extra_residue ... REPRO ml_dsa_44 pk_from_sk: NONE
+L new repro-release 3 test ml_dsa_44::probe_rejected_attempt_extra_residue ... REPRO ml_dsa_44 attempt RejectedEarly (att 0): NONE
+L new repro-release 3 REPRO ml_dsa_44 attempt RejectedLate (att 179): NONE
+L new repro-release 3 test ml_dsa_44::probe_sign_rejected_residue ... REPRO ml_dsa_44 sign (att0 rejected): NONE
+L new repro-release 3 test ml_dsa_44::probe_sk_is_well_formed_residue ... REPRO ml_dsa_44 sk_is_well_formed: NONE
+L new repro-release 3 test ml_dsa_65::probe_keygen_extra_residue ... REPRO ml_dsa_65 keygen: NONE
+L new repro-release 3 test ml_dsa_65::probe_pk_from_sk_extra_residue ... REPRO ml_dsa_65 pk_from_sk: NONE
+L new repro-release 3 test ml_dsa_65::probe_rejected_attempt_extra_residue ... REPRO ml_dsa_65 attempt RejectedEarly (att 0): NONE
+L new repro-release 3 REPRO ml_dsa_65 attempt RejectedLate (att 2633): NONE
+L new repro-release 3 test ml_dsa_65::probe_sign_rejected_residue ... REPRO ml_dsa_65 sign (att0 rejected): NONE
+L new repro-release 3 test ml_dsa_65::probe_sk_is_well_formed_residue ... REPRO ml_dsa_65 sk_is_well_formed: NONE
+L new repro-release 3 test ml_dsa_87::probe_keygen_extra_residue ... REPRO ml_dsa_87 keygen: NONE
+L new repro-release 3 test ml_dsa_87::probe_pk_from_sk_extra_residue ... REPRO ml_dsa_87 pk_from_sk: NONE
+L new repro-release 3 test ml_dsa_87::probe_rejected_attempt_extra_residue ... REPRO ml_dsa_87 attempt RejectedEarly (att 0): NONE
+L new repro-release 3 REPRO ml_dsa_87 attempt RejectedLate (att 747): NONE
+L new repro-release 3 test ml_dsa_87::probe_sign_rejected_residue ... REPRO ml_dsa_87 sign (att0 rejected): NONE
+L new repro-release 3 test ml_dsa_87::probe_sk_is_well_formed_residue ... REPRO ml_dsa_87 sk_is_well_formed: NONE
+S new repro-release 3 test result: ok. 17 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.72s
+L new repro-nearcore 1 test blind_full_s1_s2_t0_recovery_from_keygen_87_dead_stack ...   diag: t_found=0/8 indices=[]
+L new repro-nearcore 1 BLIND RECOVERY keygen_87: t0=false s2=false s1=false
+L new repro-nearcore 1 test blind_full_s1_s2_t0_recovery_from_pk_from_sk_87_dead_stack ...   diag: t_found=0/8 indices=[]
+L new repro-nearcore 1 BLIND RECOVERY pk_from_sk_87: t0=false s2=false s1=false
+L new repro-nearcore 1 test ml_dsa_44::probe_keygen_extra_residue ... REPRO ml_dsa_44 keygen: NONE
+L new repro-nearcore 1 test ml_dsa_44::probe_pk_from_sk_extra_residue ... REPRO ml_dsa_44 pk_from_sk: NONE
+L new repro-nearcore 1 test ml_dsa_44::probe_rejected_attempt_extra_residue ... REPRO ml_dsa_44 attempt RejectedEarly (att 0): NONE
+L new repro-nearcore 1 REPRO ml_dsa_44 attempt RejectedLate (att 179): NONE
+L new repro-nearcore 1 test ml_dsa_44::probe_sign_rejected_residue ... REPRO ml_dsa_44 sign (att0 rejected): NONE
+L new repro-nearcore 1 test ml_dsa_44::probe_sk_is_well_formed_residue ... REPRO ml_dsa_44 sk_is_well_formed: NONE
+L new repro-nearcore 1 test ml_dsa_65::probe_keygen_extra_residue ... REPRO ml_dsa_65 keygen: NONE
+L new repro-nearcore 1 test ml_dsa_65::probe_pk_from_sk_extra_residue ... REPRO ml_dsa_65 pk_from_sk: NONE
+L new repro-nearcore 1 test ml_dsa_65::probe_rejected_attempt_extra_residue ... REPRO ml_dsa_65 attempt RejectedEarly (att 0): NONE
+L new repro-nearcore 1 REPRO ml_dsa_65 attempt RejectedLate (att 2633): NONE
+L new repro-nearcore 1 test ml_dsa_65::probe_sign_rejected_residue ... REPRO ml_dsa_65 sign (att0 rejected): NONE
+L new repro-nearcore 1 test ml_dsa_65::probe_sk_is_well_formed_residue ... REPRO ml_dsa_65 sk_is_well_formed: NONE
+L new repro-nearcore 1 test ml_dsa_87::probe_keygen_extra_residue ... REPRO ml_dsa_87 keygen: NONE
+L new repro-nearcore 1 test ml_dsa_87::probe_pk_from_sk_extra_residue ... REPRO ml_dsa_87 pk_from_sk: NONE
+L new repro-nearcore 1 test ml_dsa_87::probe_rejected_attempt_extra_residue ... REPRO ml_dsa_87 attempt RejectedEarly (att 0): NONE
+L new repro-nearcore 1 REPRO ml_dsa_87 attempt RejectedLate (att 747): NONE
+L new repro-nearcore 1 test ml_dsa_87::probe_sign_rejected_residue ... REPRO ml_dsa_87 sign (att0 rejected): NONE
+L new repro-nearcore 1 test ml_dsa_87::probe_sk_is_well_formed_residue ... REPRO ml_dsa_87 sk_is_well_formed: NONE
+S new repro-nearcore 1 test result: ok. 17 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.87s
+L new repro-nearcore 2 test blind_full_s1_s2_t0_recovery_from_keygen_87_dead_stack ...   diag: t_found=0/8 indices=[]
+L new repro-nearcore 2 BLIND RECOVERY keygen_87: t0=false s2=false s1=false
+L new repro-nearcore 2 test blind_full_s1_s2_t0_recovery_from_pk_from_sk_87_dead_stack ...   diag: t_found=0/8 indices=[]
+L new repro-nearcore 2 BLIND RECOVERY pk_from_sk_87: t0=false s2=false s1=false
+L new repro-nearcore 2 test ml_dsa_44::probe_keygen_extra_residue ... REPRO ml_dsa_44 keygen: NONE
+L new repro-nearcore 2 test ml_dsa_44::probe_pk_from_sk_extra_residue ... REPRO ml_dsa_44 pk_from_sk: NONE
+L new repro-nearcore 2 test ml_dsa_44::probe_rejected_attempt_extra_residue ... REPRO ml_dsa_44 attempt RejectedEarly (att 0): NONE
+L new repro-nearcore 2 REPRO ml_dsa_44 attempt RejectedLate (att 179): NONE
+L new repro-nearcore 2 test ml_dsa_44::probe_sign_rejected_residue ... REPRO ml_dsa_44 sign (att0 rejected): NONE
+L new repro-nearcore 2 test ml_dsa_44::probe_sk_is_well_formed_residue ... REPRO ml_dsa_44 sk_is_well_formed: NONE
+L new repro-nearcore 2 test ml_dsa_65::probe_keygen_extra_residue ... REPRO ml_dsa_65 keygen: NONE
+L new repro-nearcore 2 test ml_dsa_65::probe_pk_from_sk_extra_residue ... REPRO ml_dsa_65 pk_from_sk: NONE
+L new repro-nearcore 2 test ml_dsa_65::probe_rejected_attempt_extra_residue ... REPRO ml_dsa_65 attempt RejectedEarly (att 0): NONE
+L new repro-nearcore 2 REPRO ml_dsa_65 attempt RejectedLate (att 2633): NONE
+L new repro-nearcore 2 test ml_dsa_65::probe_sign_rejected_residue ... REPRO ml_dsa_65 sign (att0 rejected): NONE
+L new repro-nearcore 2 test ml_dsa_65::probe_sk_is_well_formed_residue ... REPRO ml_dsa_65 sk_is_well_formed: NONE
+L new repro-nearcore 2 test ml_dsa_87::probe_keygen_extra_residue ... REPRO ml_dsa_87 keygen: NONE
+L new repro-nearcore 2 test ml_dsa_87::probe_pk_from_sk_extra_residue ... REPRO ml_dsa_87 pk_from_sk: NONE
+L new repro-nearcore 2 test ml_dsa_87::probe_rejected_attempt_extra_residue ... REPRO ml_dsa_87 attempt RejectedEarly (att 0): NONE
+L new repro-nearcore 2 REPRO ml_dsa_87 attempt RejectedLate (att 747): NONE
+L new repro-nearcore 2 test ml_dsa_87::probe_sign_rejected_residue ... REPRO ml_dsa_87 sign (att0 rejected): NONE
+L new repro-nearcore 2 test ml_dsa_87::probe_sk_is_well_formed_residue ... REPRO ml_dsa_87 sk_is_well_formed: NONE
+S new repro-nearcore 2 test result: ok. 17 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.87s
+L new repro-nearcore 3 test blind_full_s1_s2_t0_recovery_from_keygen_87_dead_stack ...   diag: t_found=0/8 indices=[]
+L new repro-nearcore 3 BLIND RECOVERY keygen_87: t0=false s2=false s1=false
+L new repro-nearcore 3 test blind_full_s1_s2_t0_recovery_from_pk_from_sk_87_dead_stack ...   diag: t_found=0/8 indices=[]
+L new repro-nearcore 3 BLIND RECOVERY pk_from_sk_87: t0=false s2=false s1=false
+L new repro-nearcore 3 test ml_dsa_44::probe_keygen_extra_residue ... REPRO ml_dsa_44 keygen: NONE
+L new repro-nearcore 3 test ml_dsa_44::probe_pk_from_sk_extra_residue ... REPRO ml_dsa_44 pk_from_sk: NONE
+L new repro-nearcore 3 test ml_dsa_44::probe_rejected_attempt_extra_residue ... REPRO ml_dsa_44 attempt RejectedEarly (att 0): NONE
+L new repro-nearcore 3 REPRO ml_dsa_44 attempt RejectedLate (att 179): NONE
+L new repro-nearcore 3 test ml_dsa_44::probe_sign_rejected_residue ... REPRO ml_dsa_44 sign (att0 rejected): NONE
+L new repro-nearcore 3 test ml_dsa_44::probe_sk_is_well_formed_residue ... REPRO ml_dsa_44 sk_is_well_formed: NONE
+L new repro-nearcore 3 test ml_dsa_65::probe_keygen_extra_residue ... REPRO ml_dsa_65 keygen: NONE
+L new repro-nearcore 3 test ml_dsa_65::probe_pk_from_sk_extra_residue ... REPRO ml_dsa_65 pk_from_sk: NONE
+L new repro-nearcore 3 test ml_dsa_65::probe_rejected_attempt_extra_residue ... REPRO ml_dsa_65 attempt RejectedEarly (att 0): NONE
+L new repro-nearcore 3 REPRO ml_dsa_65 attempt RejectedLate (att 2633): NONE
+L new repro-nearcore 3 test ml_dsa_65::probe_sign_rejected_residue ... REPRO ml_dsa_65 sign (att0 rejected): NONE
+L new repro-nearcore 3 test ml_dsa_65::probe_sk_is_well_formed_residue ... REPRO ml_dsa_65 sk_is_well_formed: NONE
+L new repro-nearcore 3 test ml_dsa_87::probe_keygen_extra_residue ... REPRO ml_dsa_87 keygen: NONE
+L new repro-nearcore 3 test ml_dsa_87::probe_pk_from_sk_extra_residue ... REPRO ml_dsa_87 pk_from_sk: NONE
+L new repro-nearcore 3 test ml_dsa_87::probe_rejected_attempt_extra_residue ... REPRO ml_dsa_87 attempt RejectedEarly (att 0): NONE
+L new repro-nearcore 3 REPRO ml_dsa_87 attempt RejectedLate (att 747): NONE
+L new repro-nearcore 3 test ml_dsa_87::probe_sign_rejected_residue ... REPRO ml_dsa_87 sign (att0 rejected): NONE
+L new repro-nearcore 3 test ml_dsa_87::probe_sk_is_well_formed_residue ... REPRO ml_dsa_87 sk_is_well_formed: NONE
+S new repro-nearcore 3 test result: ok. 17 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.87s
+ZMEAS DONE new

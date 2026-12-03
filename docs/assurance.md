@@ -136,8 +136,7 @@ None of this is proof. "Differential" means two implementations agreed on the sa
 | Extracted Lean against native Rust (`scripts/impl-eval.sh`) | 345,360 cases, 100% agreement, 4 injected bugs detected (section 3, item 2) |
 | Proof mutation testing | 29 semantic mutants of `src`: each breaks the Lean build at the spec theorem of the mutated function. `cargo test` missed 5; regression tests now kill four. **The harness is not committed; this cannot be re-run** |
 | 4-way verify against the scalar functions (`tests/keccak4_long.rs`, `fast_verify*.rs`, `verify_arith.rs`) | more than 150,000 whole permutation states; ACVP sigVer, Wycheproof and random valid, corrupted and wrong-length inputs, all sets; run in the default build and with `-C target-feature=+avx2`. Tests the compilation of the proved source (section 3, item 3); not part of the proof |
-| zeroize (`tests/zeroize.rs`) | stack scans below `keygen`, `pk_from_sk`, `signing_key`, `sign`, `sign_prepared` and single Sign attempts for residue of secrets. Release builds pass 28 of 28 on the recorded x86_64 Linux and aarch64 macOS machines;
-opt-level 0 and opt-level 1 do not (Z-1) |
+| zeroize (`tests/zeroize.rs`) | stack scans below `keygen`, `pk_from_sk`, `signing_key`, `sign`, `sign_prepared` and single Sign attempts for residue of secrets. Release and dev opt-level 1 builds pass 28 of 28 on the recorded x86_64 Linux and aarch64 macOS machines; opt-level 0 does not (Z-1) |
 | Rust CI (`scripts/ci.sh`) | default, `zeroize` and AVX2-target-feature runs; thumbv7em; wasm32; MSRV 1.86; nearcore's release profile on 1.95.0; `cargo deny`; macOS arm64 default and release-zeroize suites. Last green on GitHub at `d28ede8` (2026-11-11), `lean` job included |
 
 The harnesses were not themselves reviewed; their sensitivity was checked by planting bugs, as the rows say. Performance is a
@@ -153,7 +152,10 @@ to completion and found no secret-dependent branch, memory address or division o
 "instructions take operand-independent time" are trusted; hardware timing (variable latency, speculation, power) is outside the model.
 Verify handles only public data, so it has no probes; the property matters for KeyGen and Sign.
 
-The latest full sweep is at tree 1d8b5c5; `src/` has changed since only in comments. Its probes are the secret-touching steps of KeyGen
+The latest full sweep is at tree 1d8b5c5. Since then, `src/` has changed beyond comments only in `zeroize`-gated code (1d104f4). At
+7b5485d the driver of every default-build cell of that sweep is identical, function by function, to the 1d8b5c5 driver. This is an
+address-masked comparison, not a verdict. The rebuilt 1d8b5c5 drivers have the SHA-256 of the ELFs the sweep analyzed. The two
+`ZEROIZE=1` cells were rerun at 7b5485d (`checkct/results/sweep-7b5485d/`). The sweep's probes are the secret-touching steps of KeyGen
 and Sign (`checkct/README.md`) on x86_64 (`default`, `nearcore`, `nearcore-novec`, `nearcore-exact`, `nearcore-exact-novec`, and
 `ZEROIZE=1` builds), thumbv7em, riscv32imac and AArch64 without NEON. Secure / expected insecure: 109/5 of 114 probes on x86_64
 `default`, 108/5 of 113 on `nearcore`, `nearcore-novec` and `nearcore-exact-novec`, 110/4 of 114 on thumbv7em; riscv32imac 101/6 with 7
@@ -170,8 +172,12 @@ controls. Limits:
   `hint_step` and `response` in that build, and the `-novec` result is about a different binary. In builds with AVX2 target features, and in
   AArch64 builds with NEON, the probes that contain vector code cannot be lifted (so macOS and Apple Silicon builds have no coverage). A
   few riscv32imac and AArch64 probes are solver stalls.
-- ExpandS is covered only through its per-nibble helper. Verdicts hold for the builds measured; the sweep binaries are built without
-  `zeroize`, and a separate `ZEROIZE=1` x86_64 run gave the same verdicts.
+- ExpandS is covered only through its per-nibble helper. Verdicts hold for the builds measured. The sweep binaries are built without
+  `zeroize`. The two `ZEROIZE=1` x86_64 cells (`default`, `nearcore-exact-novec`), rerun at 7b5485d, gave the same verdicts as at
+  1d8b5c5 (109/5 of 114 and 108/5 of 113). Of the zeroize-only code of 1d104f4, from the source, their probes run only the
+  `pack_signed` wipe (through `sk_encode_*`). None of these has a zeroize probe: `compute_t_into`, `vec_power2round_into`,
+  `expand_s_into`, whole KeyGen and `pk_from_sk`, and the functions only the excluded whole-Sign censuses reach (`sample_in_ball`
+  with its wipe, `sig_encode`, `sign_prepared_internal`).
 
 Three real leaks were found and fixed (CT-1, CT-2, CT-3). The sweep tables, reruns and stop sites: history §4 and `checkct/README.md`.
 
@@ -186,7 +192,7 @@ Three real leaks were found and fixed (CT-1, CT-2, CT-3). The sweep tables, reru
 - **That the spec returns a result.** Only the ML-DSA-44 instance of 1.6 has a witness. **Termination** is probabilistic (1.2).
 - **Crate-private internals** exposed by the `internals` feature can panic (E-1); without it the public surface is `api` only and every
   `api` function has a theorem. Cargo unifies features, so enabling `internals` anywhere in a dependency graph exposes them.
-- **The `zeroize` feature** (wiping, `Drop`) is outside the proof; stack-residue claims hold for the recorded release builds only, not at opt-level 0 or 1 (Z-1).
+- **The `zeroize` feature** (wiping, `Drop`) is outside the proof; stack-residue claims hold for the recorded release and opt-level 1 builds only, not at opt-level 0 (Z-1).
 - **Randomness** is the caller's (`keygen_NN` takes ξ, `sign_NN` takes `rnd`). **HashML-DSA and external μ** are out of scope.
 - **Constant time** for whole Sign, for verify, and for builds with AVX2 target features or NEON (4.1).
 - **No third-party audit, no FIPS or CMVP validation.**
@@ -197,7 +203,7 @@ Three real leaks were found and fixed (CT-1, CT-2, CT-3). The sweep tables, reru
 |---|---|---|
 | E-4 | open, accepted | Out-of-range secret keys are accepted: six Wycheproof sign vectors (two per set) use an expanded secret key with an s1 or s2 coefficient outside [−η, η] and expect signing to fail. This crate and the Lean spec both sign with them (FIPS 204 Algorithm 25 allows such coefficients "if input is malformed"; Section 7.2 says skDecode should run only on trusted input); RustCrypto panics. A hardening gap for callers who load untrusted expanded keys; `api::sk_is_well_formed_NN` is a separate proved check |
 | E-1 | open | `sign_internal` and `keygen_internal` panic on wrong-length slices, and `verify_internal` on a `Params` inconsistent with its `K`/`L`. Reachable only with the `internals` feature |
-| Z-1 | open | At opt-level 0, 21 of the 24 stack-residue scans in `tests/zeroize.rs` find copies of secrets in dead stack frames (`signing_key` passes for all sets); at dev opt-level 1, `keygen_44` and `keygen_65` fail on the recorded x86_64 Linux machine (26 of 28; 28 of 28 on aarch64 macOS); in release, 28 of 28 tests pass on the recorded x86_64 Linux and aarch64 macOS machines |
+| Z-1 | open | At opt-level 0, 21 of the 24 stack-residue scans in `tests/zeroize.rs` find copies of secrets in dead stack frames (`signing_key` passes for all sets); at dev opt-level 1 and in release, 28 of 28 tests pass on the recorded x86_64 Linux (rustc 1.99.1, and nearcore's release profile on 1.95.0) and aarch64 macOS (rustc 1.98.0) machines, three runs each, at 7b5485d. v0.2.1 with the same test file passes 22 of 28 in release and at opt-level 1 on both machines (and in nearcore's profile): `keygen` and `pk_from_sk` fail for all three sets |
 | T-8, T-9 | tool limits | A BINSEC probe killed at the container's memory cap shows only `error` (presumed out of memory unless the kernel log shows no kill); BINSEC 0.11.3 cannot lift AVX/VEX instructions, and overflow-check guards on secret values stalled it |
 | CT-1 | fixed | riscv32imac: the mask-select idiom was turned back into branches on secret data; fixed with a RISC-V-only `black_box` barrier (identity under `cfg(miri)`) |
 | CT-2 | fixed | x86_64: LLVM turned the `diff == q − 1` select in `rounding::decompose` into a branch; fixed by `field::opaque_u32` (about 2–3% in Sign) |

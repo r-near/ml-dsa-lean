@@ -58,9 +58,10 @@
 # the dev profile (opt-level 0) without the 21 failing stack-residue scans (keygen, pk_from_sk, sign, sign_prepared and the
 # three attempt scans, for 44/65/87) and with the 3 that pass (signing_key for 44/65/87); the drop and SHAKE wipe tests run
 # too. test-zeroize-release and nearcore-test-zeroize run the full suite, all 24 scans, in release. Counts reproduced on
-# a Linux x86_64 machine and an aarch64 macOS machine: of the 24 stack-residue scan tests in tests/zeroize.rs, 21 find copies
-# of secrets in dead stack frames at opt-level 0; all 24 pass in release; at dev opt-level 1 macOS passes all 28 tests and Linux 26
-# (keygen 44/65 fail). The wipe claims in src/api.rs are therefore about optimized builds. Reproducer:
+# a Linux x86_64 machine (rustc 1.99.1) and an aarch64 macOS machine (rustc 1.98.0), three runs each: of the 24
+# stack-residue scan tests in tests/zeroize.rs, the same 21 find copies of secrets in dead stack frames at opt-level 0; all
+# 28 tests pass at dev opt-level 1 and in release on both, and in nearcore's release profile (1.95.0) on Linux. The wipe
+# claims in src/api.rs are therefore about optimized builds. Reproducer:
 # cargo test --features zeroize --test zeroize stack_residue
 #
 # "nearcore-*" steps reproduce nearcore's release build as read at nearcore cd5a94457: toolchain 1.95.0
