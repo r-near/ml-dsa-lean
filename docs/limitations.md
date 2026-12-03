@@ -34,7 +34,12 @@ input.
   has been cross-checked against test vectors and against ocaml-pq's independent transcription (proved equal in `xspec/`,
   with the qualifiers in [assurance.md](assurance.md) section 1.7: their Sign loop stops after 821 attempts, their key import
   rejects inconsistent keys that FIPS 204 accepts, and some directions assume their rejection samplers terminate).
-- **The `zeroize` feature is outside the proof.**
+- **The `zeroize` feature is outside the proof.** The wipes are not modeled (Aeneas has no `Drop` and no volatile writes),
+  and with the feature on, KeyGen and `pk_from_sk_NN` compute t, t1 and t0 (KeyGen also s1 and s2) through `_into` variants
+  that only that build compiles (`keygen::compute_t_into`, `keygen::vec_power2round_into`, `sampling::expand_s_into`). The
+  theorems are about the default build, which runs the proved `compute_t`, `vec_power2round` and `expand_s`. The `zeroize`
+  build is checked by tests only: `scripts/ci.sh` steps `test-zeroize` and `test-zeroize-release` run the test suite, ACVP
+  and Wycheproof vectors included, with the feature on.
 - **Verify runs a 4-way body in every build, and rustc/LLVM compile it.** `verify_NN`, `verify_internal_NN` and `verifying_key_NN` call a 4-way body (4-way
   Keccak-f[1600], SHAKE128 and ExpandA, with `tr = H(pk, 64)` hashed in a spare lane); the prepared-key verify runs the scalar function. Lean proves the 4-way body equal to the
   scalar verify on every input, divergence included, and the public functions call it directly
@@ -58,11 +63,20 @@ found and fixed. The limits:
 
 - Verify, including the 4-way verify, handles only public data (public key, message, signature), so it has no probes and
   needs none. Sign and KeyGen do not call the 4-way body or the verify-only `poly_use_hint_pub` and `bit_unpack_pub`. The
-  full sweep was rerun on this tree in round 13 (assurance-history.md section 4, "Round 13 BINSEC sweep"): the default-build code of the checkct driver is identical to fv-p11's in every
+  full sweep was last rerun in round 13, at 1d8b5c5 (assurance-history.md section 4, "Round 13 BINSEC sweep"). Since then `src/` has changed beyond comments only in `zeroize`-gated code. At 7b5485d the
+  driver of each of that sweep's ten default-build cells is identical, function by function, to the rebuilt 1d8b5c5 driver, and every rebuilt driver has the hash of the ELF the sweep analyzed
+  (`../checkct/results/sweep-7b5485d/`; an address-masked comparison, not a verdict). In that sweep, the default-build code of the checkct driver is identical to fv-p11's in every
   function (`ntt::dispatch` was restored; an address-masked comparison, not a verdict), and every probe of the nine cells that have a counterpart in the earlier sweep has the verdict it had
   there (`default`, `nearcore`, `nearcore-exact`, `nearcore-exact-novec`, the two `zeroize` builds, thumbv7em, riscv32imac, AArch64 without NEON; `nearcore-novec` and the
   NTT probes of `avx2` and `nearcore-avx2` are new cells). The `unknown` cells are the known ones (cut paths at VEX instructions in `nearcore-exact` and the `avx2` profiles, solver stalls on riscv32imac and
   AArch64), and the whole-Sign censuses that did not finish or were not run are listed in that section. The `avx2` profiles are covered by their NTT probes only, and BINSEC cannot lift most of the vector code.
+- The two `zeroize` cells (x86_64 `default` and `nearcore-exact-novec` with `ZEROIZE=1`) were rerun in full at 7b5485d, with
+  the same verdicts as at 1d8b5c5 (`../checkct/results/sweep-7b5485d/`). Of the zeroize-only code added in between, their
+  probes run (from the source) only the wipe in `encode::pack_signed`, through the `sk_encode_*` probes. Three pieces have no probe of their own:
+  `keygen::compute_t_into`, `keygen::vec_power2round_into` and `sampling::expand_s_into`. The `compute_t` and
+  `vec_power2round` probes run copies of the default-build functions (`../checkct/driver/src/extra.rs`). The wipe in
+  `sampling::sample_in_ball` has no verdict either. Nor do the other changed functions of the zeroize driver that only the
+  whole-Sign censuses reach (`encode::sig_encode`, `sign::sign_prepared_internal`): the zeroize cells exclude the censuses.
 - The whole KeyGen, Sign and `pk_from_sk` functions have no verdict, and the glue between steps is covered by code reading
   only. ExpandS is covered only through its per-nibble helper; its sampler loop branches on its public accept/reject
   outcome.
@@ -93,10 +107,13 @@ Tests are evidence, not proofs.
 The full list is [assurance.md](assurance.md) section 6; the full text of each entry is in [assurance-history.md](assurance-history.md) sections 6 and 7.
 
 - **`zeroize`:** stack-residue wiping holds for optimized builds (release). The stack-residue scans fail at opt-level 0, except
-  `signing_key_*`, and `keygen_44`/`keygen_65` fail at opt-level 1 on Linux (Z-1, open). Sign wipes the mask y and the other
-  per-attempt secrets on every exit of an attempt (`src/api.rs` module docs). Not wiped by design: moves of returned
-  structs, the signature (z, c̃, h of the accepted attempt), one copy of K and t0 in KeyGen, and anything skipped by a panic
-  or `mem::forget`.
+  `signing_key_*` (Z-1, open). At opt-level 1 all 28 tests of `../tests/zeroize.rs` pass on Linux x86_64 and aarch64 macOS since the KeyGen
+  wipes were extended (`keygen_44`/`keygen_65` failed on Linux before). Sign wipes the mask y and the other
+  per-attempt secrets on every exit of an attempt. KeyGen and `pk_from_sk_NN` wipe s1, s2, t, t0, NTT(s1), Â ∘ NTT(s1) and
+  NTT⁻¹(Â ∘ NTT(s1)), and KeyGen also the packed η − s1, η − s2 and 2¹² − t0 that skEncode writes (`src/api.rs` module
+  docs). The stack scan in `../tests/zeroize.rs` still finds one copy of K after KeyGen (`KEYGEN_KNOWN`) and nothing after
+  `pk_from_sk_NN`. Not wiped by design: moves of returned structs (including the secret-key array `keygen_NN` returns), the
+  signature (z, c̃, h of the accepted attempt), and anything skipped by a panic or `mem::forget`.
 - **Malformed secret keys:** expanded secret keys with out-of-range coefficients are accepted by `sign_NN`, as FIPS 204
   specifies. Use `sk_is_well_formed_NN` (or `pk_from_sk_NN`) on untrusted keys (E-4).
 - **`internals` feature:** the crate-private internals it exposes are meant for tests and can panic on wrong-length slices.

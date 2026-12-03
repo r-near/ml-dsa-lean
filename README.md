@@ -49,7 +49,8 @@ cover the rest.
 
 Optional features:
 
-- `zeroize` wipes dropped signing keys and, best effort, secret intermediates.
+- `zeroize` wipes dropped signing keys and, best effort, secret intermediates. It is outside the proof: with it, KeyGen and
+  `pk_from_sk_NN` compute through unproved variants of three proved functions (see docs/limitations.md).
 - `avx2` is a deprecated no-op, kept so that `features = ["avx2"]` still resolves. The crate has no `unsafe` and detects nothing at run time. See
   "Speed and build flags" below for how to get AVX2 code.
 

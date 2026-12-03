@@ -82,7 +82,7 @@ jobs:
         # --strict: a SKIP (missing tool or toolchain) fails the job instead of passing silently.
         run: bash scripts/ci.sh --strict --only "$STEP"
 
-  # No Rust and no Lean: scripts/extract_hash.py, the axiom-gate self-test, the text half of the no-declarations scan, the cfg inventory of src/, the README theorem counts and the self-test of the ci.sh/lean-check.sh feature-independence flag (see the header of scripts/ci.sh).
+  # No Rust and no Lean: scripts/extract_hash.py, the lockfile versions of the separate workspaces, the axiom-gate self-test, the text half of the no-declarations scan, the cfg inventory of src/, the README theorem counts and the self-test of the ci.sh/lean-check.sh feature-independence flag (see the header of scripts/ci.sh).
   repo-checks:
     name: ${{ matrix.step }}
     runs-on: ubuntu-latest
@@ -91,6 +91,7 @@ jobs:
       fail-fast: false
       matrix:
         step:
+          - lockfiles
           - extract-hash
           - axiom-gate-selftest
           - no-decls-text

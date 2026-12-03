@@ -64,7 +64,7 @@ fn on_thread(body: impl FnOnce() + Send + 'static) -> usize {
 }
 
 macro_rules! set {
-    ($tag:literal, $keygen:ident, $sign:ident, $verify:ident, $sign_i:ident, $verify_i:ident, $wf:ident,
+    ($tag:literal, $keygen:ident, $sign:ident, $verify:ident, $sign_i:ident, $verify_i:ident, $wf:ident, $pfs:ident,
      $vkey:ident, $vprep:ident, $vprep_i:ident, $skey:ident, $sprep:ident, $sprep_i:ident, $out:ident) => {{
         let xi = [0x42u8; 32];
         let (pk, sk) = api::$keygen(&xi);
@@ -74,6 +74,7 @@ macro_rules! set {
         let sig = api::$sign(&sk, &msg, &ctx, &rnd).unwrap();
         assert!(api::$verify(&pk, &msg, &ctx, &sig));
         assert!(api::$wf(&sk));
+        assert_eq!(api::$pfs(&sk), Some(pk));
         let sig_i = api::$sign_i(&sk, &msg, &rnd).unwrap();
         assert!(api::$verify_i(&pk, &msg, &sig_i));
         // Three runs each; report the maximum (the paths are deterministic, so they should agree).
@@ -84,6 +85,7 @@ macro_rules! set {
         $out.push((concat!("sign_internal_", $tag), rep(&|| { let (sk, msg) = (sk, msg.clone()); on_thread(move || { mark(); black_box(api::$sign_i(black_box(&sk), &msg, &rnd)); }) })));
         $out.push((concat!("verify_internal_", $tag), rep(&|| { let (pk, sig_i, msg) = (pk, sig_i, msg.clone()); on_thread(move || { mark(); black_box(api::$verify_i(black_box(&pk), &msg, &sig_i)); }) })));
         $out.push((concat!("sk_is_well_formed_", $tag), rep(&|| { let sk = sk; on_thread(move || { mark(); black_box(api::$wf(black_box(&sk))); }) })));
+        $out.push((concat!("pk_from_sk_", $tag), rep(&|| { let sk = sk; on_thread(move || { mark(); black_box(api::$pfs(black_box(&sk))); }) })));
         // Prepared keys. The constructors return 20-81 KB by value; the result slot is in the caller's frame, above
         // the mark, so these numbers are the callee's stack only (the README adds the result slot).
         let vk = api::$vkey(&pk);
@@ -107,13 +109,13 @@ fn main() {
     // Baseline: a thread that does nothing between mark and return.
     let base = (0..3).map(|_| on_thread(|| { mark(); black_box(0u8); })).max().unwrap();
     println!("dyn baseline {base}");
-    set!("44", keygen_44, sign_44, verify_44, sign_internal_44, verify_internal_44, sk_is_well_formed_44,
+    set!("44", keygen_44, sign_44, verify_44, sign_internal_44, verify_internal_44, sk_is_well_formed_44, pk_from_sk_44,
         verifying_key_44, verify_prepared_44, verify_internal_prepared_44, signing_key_44, sign_prepared_44,
         sign_internal_prepared_44, out);
-    set!("65", keygen_65, sign_65, verify_65, sign_internal_65, verify_internal_65, sk_is_well_formed_65,
+    set!("65", keygen_65, sign_65, verify_65, sign_internal_65, verify_internal_65, sk_is_well_formed_65, pk_from_sk_65,
         verifying_key_65, verify_prepared_65, verify_internal_prepared_65, signing_key_65, sign_prepared_65,
         sign_internal_prepared_65, out);
-    set!("87", keygen_87, sign_87, verify_87, sign_internal_87, verify_internal_87, sk_is_well_formed_87,
+    set!("87", keygen_87, sign_87, verify_87, sign_internal_87, verify_internal_87, sk_is_well_formed_87, pk_from_sk_87,
         verifying_key_87, verify_prepared_87, verify_internal_prepared_87, signing_key_87, sign_prepared_87,
         sign_internal_prepared_87, out);
     for (name, bytes) in out {

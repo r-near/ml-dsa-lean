@@ -7,7 +7,8 @@ This page gives the commands. What cannot be re-run from here:
   not committed. Only the regression tests it led to (`tests/mutants.rs`, the `prefix_eq` unit test in `src/verify.rs`) are.
 - The notes of the third internal review of `lean/Spec` against the FIPS PDFs (assurance.md, section 3, item 1): they are not committed.
   The Lean tests, the VCVio differential and the other cross-checks it relied on can be re-run (section 2.4).
-- Earlier logs and notes. The raw results of the latest constant-time sweep (`checkct/results/sweep-1d8b5c5/`), of the two before it
+- Earlier logs and notes. The raw results of the latest constant-time sweep (`checkct/results/sweep-1d8b5c5/`), of its follow-up
+  at 7b5485d (`sweep-7b5485d/`: the default-build object-code comparison and the rerun `ZEROIZE=1` cells), of the two before it
   (`sweep-1a72d9e/`, and `sweep-15b4ce2/`, the baseline of the comparison in `checkct/README.md`) and the
   `nearcore-exact` stage logs that assurance-history.md cites are kept. The raw logs of older sweeps (for example e9a1c74, whose results
   fill the cells marked "not rerun"), the progress trackers, the benchmark baseline notes and the experiment directories
@@ -56,7 +57,11 @@ and `avx2` (the no-op feature, and AVX2 target features); thumbv7em and wasm32 b
 `cargo deny`. It installs missing toolchains and targets with rustup, and `cargo-deny` into `$HOME/.cache/ml-dsa-lean-ci/tools`
 (`CI_TOOLS` overrides that). It needs `cargo-fuzz` and a nightly toolchain for the fuzz steps and reports a SKIP if they are
 missing; `--strict` turns a SKIP into a failure. Run `bash scripts/ci.sh --help` for options such as `--only`. A cold run
-takes tens of minutes. It also runs checks that need no Rust or Lean: `extract-hash` (the digests of the extraction inputs and of
+takes tens of minutes. It also runs checks that need no Rust or Lean: `lockfiles` (`scripts/check-lockfiles.py`: every
+separate workspace's `Cargo.lock` that records this crate, `bench/`, `crosscheck/`, `crosscheck/fuzz/` and `fuzz/`, records the root
+package version; `checkct/` compiles the sources directly and is skipped. A version bump,
+a release pull request included, fails it until `python3 -I scripts/check-lockfiles.py --fix`, which needs no network or Rust
+toolchain, has refreshed them and the result is committed), `extract-hash` (the digests of the extraction inputs and of
 `lean/Impl` against `lean/Impl/extract-report.json`, section 2.2), `axiom-gate-selftest` (`scripts/check-axioms.sh` must fail on a missing
 or empty list), `no-decls-text` (the text half of `scripts/check-no-decls.sh`), `cfg-inventory` (`scripts/cfg_inventory.py`: every
 `#[cfg(..)]`, `#[cfg_attr(..)]`, `cfg!`, `cfg_if!`, `env!`, `include!`, `is_*_feature_detected!` and `#[path]` site in `src/`, and any build
@@ -174,8 +179,14 @@ do the same by hand. Extraction runs the verified cargo-hax by absolute path (no
 fresh `CARGO_HOME`; the fast check also rejects a build script, `env!`/`include!`-style macros in `src/`, a root `.cargo`
 directory or toolchain file, and file names with control characters, since those would change the shipped build or the
 manifests without changing the extraction. What is not isolated is listed in the header of `scripts/extract.py` (PATH, HOME,
-RUSTUP_HOME). `bash scripts/extract-and-build.sh` runs extraction, the check, `lake build` and the axiom check in one go; it
-leaves `extract-report.json` alone and writes its build and axiom results to `lean/.lake/pipeline-result.json`.
+RUSTUP_HOME). `bash scripts/extract-and-build.sh` runs extraction, then the tree check (`scripts/extract_hash.py check`), then
+the whole Lean done-gate, `scripts/lean-check.sh`: `lake build`, the cfg inventory, the README counts, every axiom list, the
+no-decls gate, the reachable-defs walk and feature independence. It does not repeat any of those steps itself. It passes only if
+`lean-check.sh` exits 0 and the last line of its log (`lean/.lake/pipeline-check.log`) is exactly `LEAN CHECK OK: `. It then
+prints `PIPELINE OK`. With `extract.py` options (`--src DIR`), the tree check is skipped and it prints `PIPELINE OK (PARTIAL: ...)`
+instead, so only a run without options is a full check. It leaves `extract-report.json` alone. It writes
+`lean/.lake/pipeline-result.json` (untracked) with the keys `lean_check` (`"ok"`), `extract_options` (whether options were
+given) and `axioms_summary` (the `checked ...` lines of the gate log).
 
 ### 2.3 The witness check: `scripts/witness-check.sh`
 
@@ -210,27 +221,31 @@ with `WITNESS CHECK OK: Proofs.TopWitnessCorrect`. If the kernel is killed (exit
 
 ## 3. Constant-time checks (BINSEC)
 
-These need Linux and Docker. The sweep of round 13 (`checkct/results/sweep-1d8b5c5/`, assurance-history.md section 4, "Round 13 BINSEC sweep") is the current one. The
+These need Linux and Docker. The sweep of round 13 (`checkct/results/sweep-1d8b5c5/`, assurance-history.md section 4, "Round 13 BINSEC sweep") is the current one. For
+7b5485d, `checkct/results/sweep-7b5485d/` shows that the default-build drivers of all its cells have unchanged code and reruns its two `ZEROIZE=1` cells. Its `job.sh`
+rebuilds each cell's driver on both trees, checks the 1d8b5c5 drivers against the sweep's recorded SHA-256, and runs `cmp-cells.py` (per-cell `compare_code.py`). The
 harness (`checkct/driver`, which includes the `src/` files by `#[path]`) builds on this tree. `bash checkct/compare-code.sh build NAME` and `compare A B` compare the driver's machine code between two checkouts; `checkct/sweep-post.sh CELL` and `checkct/sweep-compare.py OLD NEW` turn a cell's log into its files and compare two cells. The image builds BINSEC and the Rust toolchains (about 10 minutes):
 
 ```sh
 docker build -t ct-binsec checkct
 ```
 
-The recorded sweep (`checkct/results/sweep-1a72d9e/`) was not produced with `checkct/run.sh`: `run.sh` starts one BINSEC job per
-CPU, which does not fit in a 64 GB container. It used `checkct/run-select.sh` with `ONLY=.`, one container per target and
-profile (the settings are in `checkct/README.md`, "Full sweep at 1a72d9e"). For example, the x86_64 default profile:
+The recorded sweeps (the current `checkct/results/sweep-1d8b5c5/`, whose two `ZEROIZE=1` cells were rerun the same way in `sweep-7b5485d/`, and the one before it, `sweep-1a72d9e/`) were not produced with
+`checkct/run.sh`: `run.sh` starts one BINSEC job per CPU, which does not fit in a 64 GB container. They used `checkct/run-select.sh`
+with `ONLY=.`, one container per target and profile (the settings are in assurance-history.md section 4, "Round 13 BINSEC sweep", and
+in `checkct/README.md`, "Full sweep at 1a72d9e"). For example, the x86_64 default profile:
 
 ```sh
 ONLY=. EXCLUDE=census_sign TARGETS=x86_64-unknown-linux-gnu JOBS=4 TIMEOUT=3600 CT_MEMORY=32g \
   NAME=ct-x86-default bash checkct/run-select.sh 2>&1 | tee sweep-x86-default.log
 ```
 
-For other profiles set `PROFILE=nearcore`, `nearcore-novec`, `avx2`, `nearcore-avx2`, `nearcore-exact` or
-`nearcore-exact-novec` (the `nearcore-exact*` profiles are x86_64 only and used `TIMEOUT=600`, `JOBS=8`, `CT_MEMORY=8g`); for thumbv7em and riscv32imac
+For other profiles set `PROFILE=nearcore`, `nearcore-novec`, `nearcore-exact` or
+`nearcore-exact-novec` (the `nearcore-exact*` profiles are x86_64 only and used `TIMEOUT=600`, `JOBS=8`, `CT_MEMORY=8g`); at 1d8b5c5 the `avx2` and
+`nearcore-avx2` profiles ran only the NTT probes, `bash checkct/select-ntt.sh avx2` (or `nearcore-avx2`) with `TIMEOUT=3600 JOBS=4`; for thumbv7em and riscv32imac
 change `TARGETS`; AArch64 is `NONEON=1 ONLY=. EXCLUDE=census_sign TIMEOUT=3600 JOBS=4 CT_MEMORY=32g bash checkct/aarch64.sh`. The two whole-Sign censuses ran
-separately, one container each, because they need far more memory (`ONLY=census_sign JOBS=1 TIMEOUT=3600 CT_MEMORY=110g`, or
-`120g`; several do not finish even then). Memory guidance: about 32 GB per container with `JOBS=4` for the sweep probes (the earlier sweep used 64 GB with `JOBS=8`; 16 jobs
+separately, one container each, because they need far more memory (`ONLY=census_sign JOBS=1 TIMEOUT=3600`; at 1d8b5c5
+`CT_MEMORY=125g` (`12g` for `nearcore-exact`), or `160g` alone where a smaller cap had killed them; several are killed even at 160 GB). Memory guidance: about 32 GB per container with `JOBS=4` for the sweep probes (sweeps before 1a72d9e used 64 GB with `JOBS=8`; 16 jobs
 in 64 GB got large probes killed); a probe killed at the cap shows only `error`, so check `journalctl -k -g 'Killed process'`;
 the sweep ran up to eight containers at once on one machine, so budget the host memory for the sum of the caps. Stopping a
 script does not stop its container (`docker kill NAME`). A quick check of a few probes is

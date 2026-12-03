@@ -43,7 +43,12 @@
 //! theorems are about the code without it). What it wipes: dropping a `SigningKey*`; in `keygen_*`, `sign_*`,
 //! `sign_prepared_*`, `signing_key_*` and `pk_from_sk_*`, the decoded or derived secrets held in locals (the decoded
 //! key, ρ′, K, ρ″, the raw bit fields behind y, s1 and s2) and the SHAKE states that absorbed a secret (ξ, ρ′, ρ″,
-//! K ‖ rnd ‖ μ, w1; `Shake::wipe`). `signing_key_*` and `sign_*` build ŝ1, ŝ2, t̂0 and K directly in the key object
+//! K ‖ rnd ‖ μ, w1, c̃; `Shake::wipe`). `keygen_*` and `pk_from_sk_*` also wipe s1, s2, t, t0 and the NTT
+//! intermediates NTT(s1), Â ∘ NTT(s1) and NTT⁻¹(Â ∘ NTT(s1)), and `keygen_*` wipes the buffers of η − s1, η − s2 and
+//! 2¹² − t0 that skEncode packs (`encode::pack_signed`). To reach them, with `zeroize` these two compute t, t1 and t0
+//! (and `keygen_*` s1 and s2) through `_into` variants that write into buffers the caller owns and wipes
+//! (`keygen::compute_t_into`, `keygen::vec_power2round_into`, `sampling::expand_s_into`). Those variants are outside the
+//! Lean proof: the default build runs the proved `compute_t`, `vec_power2round` and `expand_s`. `signing_key_*` and `sign_*` build ŝ1, ŝ2, t̂0 and K directly in the key object
 //! (`sign::prepare_sk_into`, `encode::sk_decode_into`, `ntt::ntt_vec_into`: the secret vectors are decoded and
 //! transformed where they lie) and `signing_key_*` returns the object through `mem::replace`, so that no copy is left
 //! in the dead stack frames below the call. Each Sign attempt (`sign::attempt`) wipes, on every exit (accepted,
@@ -52,16 +57,19 @@
 //! does so by having the secrets live in buffers `attempt` owns (`response_into`, `hint_step_into`,
 //! `ntt::scalar_vector_ntt_inverse_into`, `ntt::matrix_vector_ntt_into`, `ntt::ntt_in_place`,
 //! `ntt::ntt_inverse_in_place`) rather than in values returned from callees, whose dead frames keep a copy.
-//! `tests/zeroize.rs` checks this: it scans the stack below each call for K, s1, s2, t0, their NTT forms and ρ″, and,
+//! `tests/zeroize.rs` checks this: it scans the stack below each call for K, s1, s2, t0, their NTT forms, ρ″, KeyGen's
+//! intermediates t, Â ∘ NTT(s1) and NTT⁻¹(Â ∘ NTT(s1)), and the packed η − s1, η − s2 and 2¹² − t0, and,
 //! for every attempt of a `sign_*` / `sign_prepared_*` call (accepted and rejected) and for one call of `attempt` that
 //! ends in each of the three ways, for y, ŷ, Â ∘ ŷ, w, ĉ ∘ ŝ1, ĉ ∘ ŝ2, ĉ ∘ t̂0, ⟨⟨cs1⟩⟩, ⟨⟨cs2⟩⟩, w − ⟨⟨cs2⟩⟩, r0, ⟨⟨ct0⟩⟩ and,
 //! for a rejected attempt, z and c̃. It also reads a dropped key back. A needle is the first 16 coefficients of a vector
 //! (the whole value for a seed), so a copy that is partly overwritten is still found. The stack-residue results hold for optimized builds on the measured toolchain (release;
 //! also under nearcore's release profile, `scripts/ci.sh` step `nearcore-test-zeroize`). At opt-level 0 most of them
 //! fail: 21 of the 24 stack-residue scan tests find copies in dead frames (everything except `signing_key_*`, which
-//! passes for all three sets). The exact counts are for one Linux x86_64 machine and one aarch64 macOS machine. At dev
-//! opt-level 1 (the whole crate and test built at opt-level 1, not the per-package override of a downstream workspace)
-//! 28 of 28 tests of `tests/zeroize.rs` passed on macOS and 26 of 28 on Linux (`keygen_44`, `keygen_65` fail). The drop wipe and the explicit wipes are not affected: their
+//! passes for all three sets). The exact counts are for one Linux x86_64 machine and one aarch64 macOS machine (both
+//! rerun after the KeyGen `_into` change). At dev opt-level 1 (the whole crate and test built at opt-level 1, not the
+//! per-package override of a downstream workspace) all 28 tests of `tests/zeroize.rs` pass on both machines since that
+//! change (on Linux 26 of 28 before it, `keygen_44` and `keygen_65` failing; with the new needles, 22 of 28 on both
+//! before it). The drop wipe and the explicit wipes are not affected: their
 //! tests (`signing_key_drop_wipes`, `shake_wipe_zeroes_the_sponge`) pass at opt-level 0 and in release. What remains:
 //!
 //! - Copies the compiler makes when it moves a returned value are in the caller's frame and are the caller's concern:
@@ -70,9 +78,9 @@
 //! - `sign_*`: z, c̃ and h of the accepted attempt are the signature and are not wiped; the intermediate values the
 //!   scan does not look for (a needle is a prefix of a vector, so a copy of a vector shorter than 16 coefficients, or
 //!   one the compiler stores in pieces, would be missed); registers and unnamed spills.
-//! - `keygen_*` and `pk_from_sk_*`: t0 survives in the tuple `vec_power2round` returns by value, and `keygen_*` leaves
-//!   one copy of K (the scan finds both, `tests/zeroize.rs`, `KEYGEN_KNOWN`). s1, s2, ξ, ρ′ and the expanded seed are
-//!   wiped.
+//! - `keygen_*` leaves one copy of K (the scan finds it, `tests/zeroize.rs`, `KEYGEN_KNOWN`); the scan finds nothing
+//!   else after `keygen_*` and nothing at all after `pk_from_sk_*` (`PK_FROM_SK_KNOWN` is empty). The secret-key array
+//!   `keygen_*` returns is the caller's (above).
 //! - A panic or `mem::forget` skips the wipes. Registers, spills the compiler placed in unnamed temporaries, and
 //!   anything the operating system copied (swap, core dumps) are out of reach.
 //!
@@ -262,7 +270,7 @@ pub fn sign_internal_prepared_44(ssk: &SigningKey44, m_prime: &[u8], rnd: &[u8; 
 /// the result is compared with zero once (`encode::sk_is_well_formed`), with wrapping arithmetic, so the same holds
 /// in builds with overflow checks. BINSEC reports it secure on x86_64 in every profile measured (including nearcore's
 /// release settings: overflow checks, its target features, Rust 1.95.0), on thumbv7em, on riscv32imac and on AArch64
-/// without NEON (`checkct/README.md`, sweep at 1a72d9e).
+/// without NEON (sweep at 1d8b5c5, `checkct/results/sweep-1d8b5c5/`).
 pub fn sk_is_well_formed_44(sk: &[u8; 2560]) -> bool {
     sk_is_well_formed::<4, 4>(&ML_DSA_44, sk)
 }
@@ -450,7 +458,7 @@ pub fn sign_internal_prepared_65(ssk: &SigningKey65, m_prime: &[u8], rnd: &[u8; 
 /// the result is compared with zero once (`encode::sk_is_well_formed`), with wrapping arithmetic, so the same holds
 /// in builds with overflow checks. BINSEC reports it secure on x86_64 in every profile measured (including nearcore's
 /// release settings: overflow checks, its target features, Rust 1.95.0), on thumbv7em, on riscv32imac and on AArch64
-/// without NEON (`checkct/README.md`, sweep at 1a72d9e).
+/// without NEON (sweep at 1d8b5c5, `checkct/results/sweep-1d8b5c5/`).
 pub fn sk_is_well_formed_65(sk: &[u8; 4032]) -> bool {
     sk_is_well_formed::<6, 5>(&ML_DSA_65, sk)
 }
@@ -638,7 +646,7 @@ pub fn sign_internal_prepared_87(ssk: &SigningKey87, m_prime: &[u8], rnd: &[u8; 
 /// the result is compared with zero once (`encode::sk_is_well_formed`), with wrapping arithmetic, so the same holds
 /// in builds with overflow checks. BINSEC reports it secure on x86_64 in every profile measured (including nearcore's
 /// release settings: overflow checks, its target features, Rust 1.95.0), on thumbv7em, on riscv32imac and on AArch64
-/// without NEON (`checkct/README.md`, sweep at 1a72d9e).
+/// without NEON (sweep at 1d8b5c5, `checkct/results/sweep-1d8b5c5/`).
 pub fn sk_is_well_formed_87(sk: &[u8; 4896]) -> bool {
     sk_is_well_formed::<8, 7>(&ML_DSA_87, sk)
 }

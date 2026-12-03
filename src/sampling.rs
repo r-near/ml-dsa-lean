@@ -42,6 +42,14 @@ pub fn sample_in_ball(p: &Params, rho: &[u8]) -> [u32; 256] {
         c[jj] = if bit == 1 { Q - 1 } else { 1 };
         i += 1;
     }
+    // In Sign, ρ is the c̃ of an attempt that may be rejected (and then never published): the sponge that absorbed it and
+    // the sign bits are wiped. Outside the Lean proof, like every `zeroize` wipe.
+    #[cfg(feature = "zeroize")]
+    {
+        use zeroize::Zeroize;
+        ctx.wipe();
+        s.zeroize();
+    }
     c
 }
 
@@ -546,7 +554,9 @@ pub fn rej_bounded_poly(p: &Params, rho: &[u8; 66]) -> [u32; 256] {
 }
 
 /// Algorithm 33 ExpandS(ρ): returns (s1, s2). Nonces r (for s1) and r + L (for s2) are
-/// IntegerToBytes(·, 2), little-endian; r + L < 256 so the high byte is 0.
+/// IntegerToBytes(·, 2), little-endian; r + L < 256 so the high byte is 0. With the `zeroize` feature KeyGen calls
+/// `expand_s_into` instead.
+#[cfg_attr(feature = "zeroize", allow(dead_code))]
 pub fn expand_s<const K: usize, const L: usize>(
     p: &Params,
     rho: &[u8; 64],
@@ -586,6 +596,41 @@ pub fn expand_s<const K: usize, const L: usize>(
         s2.zeroize();
     }
     out
+}
+
+/// `expand_s` writing s1 and s2 into the caller's buffers (every entry is overwritten), for the `zeroize` build of
+/// KeyGen: a returned tuple is built in this frame and copied out, which leaves a copy of s2 in the dead frame that the
+/// wipes above cannot reach. The same nonces and samples as `expand_s`. Outside the Lean proof, like every `zeroize`
+/// wipe.
+#[cfg(feature = "zeroize")]
+pub fn expand_s_into<const K: usize, const L: usize>(
+    p: &Params,
+    rho: &[u8; 64],
+    s1: &mut [[u32; 256]; L],
+    s2: &mut [[u32; 256]; K],
+) {
+    use zeroize::Zeroize;
+    let mut seed = [0u8; 66];
+    let mut b = 0;
+    while b < 64 {
+        seed[b] = rho[b];
+        b += 1;
+    }
+    let mut r = 0;
+    while r < L {
+        seed[64] = r as u8;
+        seed[65] = 0;
+        s1[r] = rej_bounded_poly(p, &seed);
+        r += 1;
+    }
+    let mut r = 0;
+    while r < K {
+        seed[64] = (r + L) as u8;
+        seed[65] = 0;
+        s2[r] = rej_bounded_poly(p, &seed);
+        r += 1;
+    }
+    seed.zeroize();
 }
 
 #[cfg(test)]

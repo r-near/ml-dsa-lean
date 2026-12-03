@@ -116,7 +116,8 @@ pub fn bit_unpack_pub(v: &[u8], c: usize) -> [u32; 256] {
     }
 }
 
-/// Algorithm 17/19 with a = b − 1 or a = b: coefficients w ∈ [−a, b] are stored as b − w.
+/// Algorithm 17/19 with a = b − 1 or a = b: coefficients w ∈ [−a, b] are stored as b − w. `sk_encode` packs s1, s2 and
+/// t0 with it, so with the `zeroize` feature the buffer of b − w is wiped before returning.
 fn pack_signed(w: &[u32; 256], b: u32, c: usize, out: &mut [u8]) {
     let mut t = [0u32; 256];
     let mut i = 0;
@@ -125,6 +126,11 @@ fn pack_signed(w: &[u32; 256], b: u32, c: usize, out: &mut [u8]) {
         i += 1;
     }
     bit_pack(&t, c, out);
+    #[cfg(feature = "zeroize")]
+    {
+        use zeroize::Zeroize;
+        t.zeroize();
+    }
 }
 /// Algorithm 19 BitUnpack with a = b − 1 or a = b, written into `w` (every entry is overwritten): w[i] = b − z[i]
 /// for the c-bit fields z of `v`. The secret-key decoder passes the destination polynomial itself, so a decoded

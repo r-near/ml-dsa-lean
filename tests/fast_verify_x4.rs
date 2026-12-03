@@ -13,7 +13,7 @@
 //!   signatures, bit-flipped signatures, wrong messages, wrong public keys, random signatures and wrong lengths.
 use ml_dsa_lean::params::{ML_DSA_44, ML_DSA_65, ML_DSA_87, Params};
 use ml_dsa_lean::sampling::{expand_a, expand_a_into_x4, expand_a_x4, rej_ntt_poly, rej_ntt_poly_x4};
-use ml_dsa_lean::verify::{PreparedVk, prepare_vk_x4, verify_internal, verify_internal_x4, verify_prepared_internal};
+use ml_dsa_lean::verify::{prepare_vk_x4, verify_internal, verify_internal_x4, verify_prepared_internal};
 
 const SCALE: usize = if cfg!(debug_assertions) { 4 } else { 1 };
 
@@ -42,46 +42,8 @@ impl Rng {
     }
 }
 
-/// The compilation under test (the one this build has).
-trait Backend {
-    const NAME: &'static str;
-    fn available() -> bool;
-    fn rej4(rho: &[u8; 32], s: [u8; 4], r: [u8; 4]) -> [[u32; 256]; 4];
-    fn expand<const K: usize, const L: usize>(rho: &[u8; 32]) -> [[[u32; 256]; L]; K];
-    fn expand_into<const K: usize, const L: usize>(rho: &[u8; 32], a: &mut [[[u32; 256]; L]; K]);
-    fn prepare<const K: usize, const L: usize>(pk: &[u8]) -> PreparedVk<K, L>;
-    fn verify<const K: usize, const L: usize>(p: &Params, pk: &[u8], pre: &[u8], m: &[u8], sig: &[u8]) -> bool;
-}
-
-struct PortableB;
-impl Backend for PortableB {
-    const NAME: &'static str = "portable";
-    fn available() -> bool {
-        true
-    }
-    fn rej4(rho: &[u8; 32], s: [u8; 4], r: [u8; 4]) -> [[u32; 256]; 4] {
-        rej_ntt_poly_x4(rho, s, r)
-    }
-    fn expand<const K: usize, const L: usize>(rho: &[u8; 32]) -> [[[u32; 256]; L]; K] {
-        expand_a_x4::<K, L>(rho)
-    }
-    fn expand_into<const K: usize, const L: usize>(rho: &[u8; 32], a: &mut [[[u32; 256]; L]; K]) {
-        expand_a_into_x4::<K, L>(rho, a)
-    }
-    fn prepare<const K: usize, const L: usize>(pk: &[u8]) -> PreparedVk<K, L> {
-        prepare_vk_x4::<K, L>(pk)
-    }
-    fn verify<const K: usize, const L: usize>(p: &Params, pk: &[u8], pre: &[u8], m: &[u8], sig: &[u8]) -> bool {
-        verify_internal_x4::<K, L>(p, pk, pre, m, sig)
-    }
-}
-
 /// `rej_ntt_poly_x4` lane by lane against `rej_ntt_poly`.
-fn check_rej4<B: Backend>() {
-    if !B::available() {
-        eprintln!("{}: not available on this CPU, skipped", B::NAME);
-        return;
-    }
+fn check_rej4() {
     let mut rng = Rng(0x7265_6a34_7834_0001);
     let mut cases = 0;
     for it in 0..(60 / SCALE) {
@@ -97,59 +59,53 @@ fn check_rej4<B: Backend>() {
         sets.push(([0, 1, 2, 2], [0, 0, 0, 0]));
         sets.push(([255, 0, 255, 0], [255, 255, 0, 0]));
         for (s, r) in sets {
-            let out = B::rej4(&rho, s, r);
+            let out = rej_ntt_poly_x4(&rho, s, r);
             for i in 0..4 {
                 let mut seed = [0u8; 34];
                 seed[..32].copy_from_slice(&rho);
                 seed[32] = s[i];
                 seed[33] = r[i];
-                assert_eq!(out[i], rej_ntt_poly(&seed), "{}: rho {rho:?} lane {i} s {} r {}", B::NAME, s[i], r[i]);
+                assert_eq!(out[i], rej_ntt_poly(&seed), "rho {rho:?} lane {i} s {} r {}", s[i], r[i]);
             }
             cases += 1;
         }
     }
-    eprintln!("{}: rej_ntt_poly_x4: {cases} groups of four, 0 mismatches", B::NAME);
+    eprintln!("rej_ntt_poly_x4: {cases} groups of four, 0 mismatches");
 }
 
 /// `expand_a_x4` and `expand_a_into_x4` (on a garbage matrix: every entry must be overwritten) against `expand_a`.
-fn check_expand<B: Backend, const K: usize, const L: usize>() {
-    if !B::available() {
-        return;
-    }
+fn check_expand<const K: usize, const L: usize>() {
     let mut rng = Rng(0x6578_7034_0000_0000 ^ (K * 16 + L) as u64);
     let mut n = 0;
     for it in 0..(40 / SCALE) {
         let rho = if it == 0 { [0u8; 32] } else if it == 1 { [0xa5u8; 32] } else { rng.arr32() };
         let want = expand_a::<K, L>(&rho);
-        assert!(B::expand::<K, L>(&rho) == want, "{}: expand_a_x4 K={K} L={L} rho {rho:?}", B::NAME);
+        assert!(expand_a_x4::<K, L>(&rho) == want, "expand_a_x4 K={K} L={L} rho {rho:?}");
         let mut a = [[[0xdead_beefu32; 256]; L]; K];
-        B::expand_into::<K, L>(&rho, &mut a);
-        assert!(a == want, "{}: expand_a_into_x4 K={K} L={L} rho {rho:?}", B::NAME);
+        expand_a_into_x4::<K, L>(&rho, &mut a);
+        assert!(a == want, "expand_a_into_x4 K={K} L={L} rho {rho:?}");
         n += 1;
     }
-    eprintln!("{}: expand_a K={K} L={L}: {n} seeds, 0 mismatches", B::NAME);
+    eprintln!("expand_a K={K} L={L}: {n} seeds, 0 mismatches");
 }
 
 /// Valid and invalid verifications: the 4-way body, and the prepared key built by the 4-way constructor, must give the
 /// scalar verdict on every input.
-fn check_verify<B: Backend, const K: usize, const L: usize>(
+fn check_verify<const K: usize, const L: usize>(
     p: &Params,
     keygen: impl Fn(&[u8; 32]) -> (Vec<u8>, Vec<u8>),
     sign: impl Fn(&[u8], &[u8], &[u8; 32]) -> Option<Vec<u8>>,
 ) {
-    if !B::available() {
-        return;
-    }
     let mut rng = Rng(0x7665_7269_6679_0000 ^ (K * 16 + L) as u64);
     let (mut valid, mut invalid, mut calls) = (0, 0, 0);
     let mut check = |pk: &[u8], pre: &[u8], m: &[u8], sig: &[u8], expect_valid: Option<bool>| {
         let want = verify_internal::<K, L>(p, pk, pre, m, sig);
-        let got = B::verify::<K, L>(p, pk, pre, m, sig);
-        assert_eq!(got, want, "{}: verify_internal_x4 K={K} L={L}", B::NAME);
+        let got = verify_internal_x4::<K, L>(p, pk, pre, m, sig);
+        assert_eq!(got, want, "verify_internal_x4 K={K} L={L}");
         if pk.len() == ml_dsa_lean::params::pk_len(p) && sig.len() == ml_dsa_lean::params::sig_len(p) {
-            let vk_x4 = B::prepare::<K, L>(pk);
+            let vk_x4 = prepare_vk_x4::<K, L>(pk);
             let a = verify_prepared_internal::<K, L>(p, &vk_x4, pre, m, sig);
-            assert_eq!(a, want, "{}: prepare_vk_x4 then verify_prepared_internal vs one-shot K={K} L={L}", B::NAME);
+            assert_eq!(a, want, "prepare_vk_x4 then verify_prepared_internal vs one-shot K={K} L={L}");
         }
         if let Some(e) = expect_valid {
             assert_eq!(want, e);
@@ -201,20 +157,20 @@ fn check_verify<B: Backend, const K: usize, const L: usize>(
         let sig = rng.bytes(ml_dsa_lean::params::sig_len(p));
         check(&pk, &[], b"msg", &sig, None);
     }
-    eprintln!("{}: verify K={K} L={L}: {calls} calls ({valid} valid, {invalid} invalid), 0 mismatches", B::NAME);
+    eprintln!("verify K={K} L={L}: {calls} calls ({valid} valid, {invalid} invalid), 0 mismatches");
 }
 
 fn p_ctilde_len(p: &Params) -> usize {
     p.c_tilde_len
 }
 
-fn run_all<B: Backend>() {
-    check_rej4::<B>();
-    check_expand::<B, 4, 4>();
-    check_expand::<B, 6, 5>();
-    check_expand::<B, 8, 7>();
+fn run_all() {
+    check_rej4();
+    check_expand::<4, 4>();
+    check_expand::<6, 5>();
+    check_expand::<8, 7>();
     use ml_dsa_lean::api::*;
-    check_verify::<B, 4, 4>(
+    check_verify::<4, 4>(
         &ML_DSA_44,
         |xi| {
             let (pk, sk) = keygen_44(xi);
@@ -222,7 +178,7 @@ fn run_all<B: Backend>() {
         },
         |sk, m, rnd| sign_internal_44(sk.try_into().unwrap(), m, rnd).map(|s| s.to_vec()),
     );
-    check_verify::<B, 6, 5>(
+    check_verify::<6, 5>(
         &ML_DSA_65,
         |xi| {
             let (pk, sk) = keygen_65(xi);
@@ -230,7 +186,7 @@ fn run_all<B: Backend>() {
         },
         |sk, m, rnd| sign_internal_65(sk.try_into().unwrap(), m, rnd).map(|s| s.to_vec()),
     );
-    check_verify::<B, 8, 7>(
+    check_verify::<8, 7>(
         &ML_DSA_87,
         |xi| {
             let (pk, sk) = keygen_87(xi);
@@ -242,5 +198,5 @@ fn run_all<B: Backend>() {
 
 #[test]
 fn x4_matches_scalar() {
-    run_all::<PortableB>();
+    run_all();
 }

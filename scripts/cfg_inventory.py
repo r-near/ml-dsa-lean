@@ -2,12 +2,12 @@
 """The cfg inventory gate: every construct in src/ that can select what gets compiled or read at compile time, against a
 checked-in, justified whitelist (scripts/cfg-inventory.txt).
 
-Why. The Lean proofs are about the code the extraction sees: feature `avx2` on and `--cfg miri` (scripts/extract.py). A
+Why. The Lean proofs are about the code the extraction sees: no cargo feature and `--cfg miri` (scripts/extract.py). A
 `cfg` that selects between two computations makes some build run a body that the extraction did not see, unless the other
-body is the one extracted. The feature-independence gate (scripts/check-feature-independence.sh) compares the extractions
-of the two configurations that matter for the dispatch; this gate is the Rust-side census that makes sure nobody adds
-another construct that selects a computation, on the verify path or anywhere else, without a reviewer seeing it: the build
-fails until the new site is written into the whitelist with a justification.
+body is the one extracted. The feature-independence gate (scripts/check-feature-independence.sh) compares that extraction
+with a second one under the target features of an AVX2 build (`-C target-feature=+avx,+avx2`); this gate is the Rust-side
+census that makes sure nobody adds another construct that selects a computation, on the verify path or anywhere else,
+without a reviewer seeing it: the build fails until the new site is written into the whitelist with a justification.
 
 How it reads the source. The scan blanks comments and string, byte-string, C-string and character literals (nested block
 comments, raw strings with any number of `#`, `br"` and `cr"` prefixes, lifetimes versus character literals), keeping every
@@ -78,7 +78,13 @@ ATTR_ONLY = {'inline', 'allow', 'warn', 'deny', 'forbid', 'expect', 'target_feat
              'doc', 'deprecated'}
 
 
-CHAR_LIT = re.compile(r"'(?:\\\\.[^']*|[^\\\\'])'")
+# A character or byte literal: one escape (`\n`, `\'`, `\"`, `\\`, `\x41`, `\u{1F600}`) or one character other than a
+# backslash, quote or newline. Anything else at a `'` is a lifetime or a label.
+CHAR_LIT = re.compile(r"'(?:\\(?:x[0-9a-fA-F]{2}|u\{[0-9a-fA-F_]{1,6}\}|[^\n])|[^\\'\n])'")
+
+
+class LexError(ValueError):
+    """A comment or literal that never ends: the rest of the file would be blanked and its sites hidden."""
 RAW_OPEN = re.compile(r'(?:br|cr|r)(#*)"')
 
 
@@ -98,18 +104,24 @@ def lex_spans(text):
                 if text.startswith('/*', j): depth += 1; j += 2
                 elif text.startswith('*/', j): depth -= 1; j += 2
                 else: j += 1
+            if depth:
+                raise LexError(f'unterminated block comment at offset {i}')
             spans.append((i, j, 'comment')); i = j
         elif c in 'rbc' and (i == 0 or not (text[i - 1].isalnum() or text[i - 1] == '_')) and RAW_OPEN.match(text, i):
             m = RAW_OPEN.match(text, i)
             end = '"' + m.group(1)
             j = text.find(end, m.end())
-            j = n if j < 0 else j + len(end)
+            if j < 0:
+                raise LexError(f'unterminated raw string at offset {i}')
+            j += len(end)
             spans.append((i, j, 'lit')); i = j
         elif c == '"':
             j = i + 1
             while j < n and text[j] != '"':
                 j += 2 if text[j] == '\\' else 1
-            j = min(j + 1, n)
+            if j >= n:
+                raise LexError(f'unterminated string literal at offset {i}')
+            j += 1
             spans.append((i, j, 'lit')); i = j
         elif c == "'":
             m = CHAR_LIT.match(text, i)
@@ -410,7 +422,11 @@ def scan(root):
     root = Path(root)
     found = []
     for p in sorted(root.rglob('*.rs')):
-        found += sites(p.read_text(encoding='utf-8'), p.relative_to(root.parent).as_posix())
+        rel = p.relative_to(root.parent).as_posix()
+        try:
+            found += sites(p.read_text(encoding='utf-8'), rel)
+        except LexError as e:
+            raise LexError(f'{rel}: {e}') from None
     return found + build_sites(root.parent)
 
 
@@ -487,7 +503,10 @@ def check(root, whitelist_text):
     root = Path(root)
     if not root.is_dir() or not any(root.rglob('*.rs')):
         return [f'no Rust source under {root.name}/ to scan: a gate that scans nothing passes vacuously']
-    have = inventory(scan(root))
+    try:
+        have = inventory(scan(root))
+    except LexError as e:
+        return [f'cannot lex the source ({e}): the scan would hide every site after it']
     if not have:
         errors.append(f'the scan found no cfg site at all in {root.name}/: the scanner is broken or the path is wrong '
                       f'(a gate that parses zero sites passes vacuously)')
@@ -626,6 +645,14 @@ fn barrier_u64(x: u64) -> u64 {
         'after a raw string with three hashes': 'fn h() -> bool { let _s = r###"a"##b"###; if cfg!(not(miri)) { return false; } true }\n',
         'after a raw C string': 'fn h() -> bool { let _s = cr#"\\"#; if cfg!(not(miri)) { return false; } true }\n',
         'after a char literal quote': "fn h() -> bool { let _q = '\"'; if cfg!(not(miri)) { return false; } true }\n",
+        # Escaped quotes and backslashes in char and byte literals (an earlier CHAR_LIT wanted two backslashes, so `'\\"'` opened
+        # a string that ran to the end of the file and `'\\\\'` ran to the next quote, hiding every site after them).
+        'after an escaped double quote char': "fn h() -> bool { let _q = '\\\"'; if cfg!(not(miri)) { return false; } true }\n",
+        'after an escaped backslash char': "fn h() -> bool { let _b = '\\\\'; if cfg!(not(miri)) { return false; } let _e = 'a'; true }\n",
+        'after an escaped single quote char': "fn h() -> bool { let _s = '\\''; if cfg!(not(miri)) { return false; } true }\n",
+        'after an escaped backslash byte': "fn h() -> bool { let _b = b'\\\\'; if cfg!(not(miri)) { return false; } let _e = b'a'; true }\n",
+        'after a unicode escape char': "fn h() -> bool { let _u = '\\u{1F600}'; if cfg!(not(miri)) { return false; } true }\n",
+        'after a hex escape char': "fn h() -> bool { let _x = '\\x27'; if cfg!(not(miri)) { return false; } true }\n",
         'after a lifetime': "fn h<'a>(x: &'a u8) -> bool { if cfg!(not(miri)) { return false; } *x > 0 }\n",
         'after a nested block comment': 'fn h() -> bool { /* a /* b */ c */ if cfg!(not(miri)) { return false; } true }\n',
     }
@@ -640,9 +667,15 @@ fn barrier_u64(x: u64) -> u64 {
         'cfg in a string with an escaped quote': 'const S: &str = "a\\" cfg!(x)";\n',
         'a longer identifier': 'fn h(cfg_len: u8, my_cfg: u8, cfgx: u8) -> u8 { cfg_len + my_cfg + cfgx }\n',
         'a character literal': "fn h() -> char { '\"' }\n",
+        'escaped character literals': "fn h() -> [char; 4] { ['\\\"', '\\\\', '\\'', '\\n'] }\n",
     }
     for label, extra in inert.items():
         run(label, base + '\n' + extra, True)
+    # A literal or comment that never ends would blank the rest of the file: the scan refuses it instead.
+    for label, extra in {'an unterminated string': 'fn h() { let _s = "abc; }\n#[cfg(miri)]\nfn g() {}\n',
+                         'an unterminated raw string': 'fn h() { let _s = r#"abc"; }\n#[cfg(miri)]\nfn g() {}\n',
+                         'an unterminated block comment': '/* a /* b */\n#[cfg(miri)]\nfn g() {}\n'}.items():
+        run(label, base + '\n' + extra, False, 'cannot lex')
     # A build script, by file and by Cargo.toml key.
     run('a build.rs', base, False, 'new cfg site', extra={'build.rs': 'fn main() { println!("cargo:rustc-cfg=foo"); }\n'})
     run('a build key in Cargo.toml', base, False, 'new cfg site',

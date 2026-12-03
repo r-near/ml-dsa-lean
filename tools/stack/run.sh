@@ -16,15 +16,18 @@ test -x "$BIN/llvm-objdump" || { echo "llvm-objdump not found in $BIN"; exit 1; 
 
 COMMON="-Zemit-stack-sizes -Cdebuginfo=1"
 EXCL="core::panicking,core::slice::index,core::option::,core::result::,core::fmt::,rust_begin_unwind,panic_bounds,core::panic::"
+# The target directory as cargo reports it (a build cache may place it outside this directory).
+TGT=$(cargo +$TC metadata --no-deps --format-version 1 | python3 -I -c 'import json, sys; print(json.load(sys.stdin)["target_directory"])')
+test -n "$TGT" || { echo "cargo metadata gave no target directory"; exit 1; }
 cargo +$TC build --release -p walker 2>&1 | tail -1
-WALKER=$PWD/target/release/walker
+WALKER=$TGT/release/walker
 
 elf_target() { # name triple extra-rustflags
   local name=$1 triple=$2 extra=$3
   echo "=== building $triple ($VARIANT)"
   RUSTFLAGS="$COMMON $extra" cargo +$TC build --release -p stackbin --bin stackbin --target "$triple" \
     -Zbuild-std=core,compiler_builtins -Zbuild-std-features=compiler-builtins-mem 2>&1 | grep -E "^error|warning: unused|Finished" || return 1
-  local exe=target/$triple/release/stackbin
+  local exe=$TGT/$triple/release/stackbin
   "$BIN/llvm-readobj" --stack-sizes "$exe" > $OUT/$name.sizes.txt
   "$BIN/llvm-objdump" -d --no-show-raw-insn "$exe" > $OUT/$name.dis.txt
 }
@@ -40,15 +43,15 @@ run_variant() {
   echo "=== building wasm32-unknown-unknown ($VARIANT)"
   RUSTFLAGS="$COMMON" cargo +$TC rustc --release -p stackbin --lib --crate-type cdylib --target wasm32-unknown-unknown \
     -Zbuild-std=core,compiler_builtins 2>&1 | grep -E "^error|Finished"
-  "$BIN/llvm-objdump" -d --no-show-raw-insn target/wasm32-unknown-unknown/release/stackbin.wasm > $OUT/wasm32.dis.txt
+  "$BIN/llvm-objdump" -d --no-show-raw-insn $TGT/wasm32-unknown-unknown/release/stackbin.wasm > $OUT/wasm32.dis.txt
 
   echo "=== building the dynamic harness with stack sizes ($VARIANT)"
   RUSTFLAGS="-Zemit-stack-sizes" cargo +$TC build --release -p dynamic 2>&1 | grep -E "^error|Finished"
-  "$BIN/llvm-readobj" --stack-sizes target/release/dynamic > $OUT/dynamic.sizes.txt
-  "$BIN/llvm-objdump" -d --no-show-raw-insn target/release/dynamic > $OUT/dynamic.dis.txt
+  "$BIN/llvm-readobj" --stack-sizes $TGT/release/dynamic > $OUT/dynamic.sizes.txt
+  "$BIN/llvm-objdump" -d --no-show-raw-insn $TGT/release/dynamic > $OUT/dynamic.dis.txt
 
   echo "--- dynamic symbols bound by the std harness (GOT calls in its disassembly go to these)"
-  "$BIN/llvm-readobj" --dyn-relocations target/release/dynamic | grep -E "GLOB_DAT|JUMP_SLOT" | awk '{print $3}' | sort | uniq -c | tr '\n' ' '; echo
+  "$BIN/llvm-readobj" --dyn-relocations $TGT/release/dynamic | grep -E "GLOB_DAT|JUMP_SLOT" | awk '{print $3}' | sort | uniq -c | tr '\n' ' '; echo
   echo; echo "################ [$VARIANT] x86_64-unknown-linux-gnu"
   $WALKER elf --arch x86 --sizes $OUT/x86_64.sizes.txt --dis $OUT/x86_64.dis.txt --exclude "$EXCL" | tee $OUT/x86_64.report.md
   echo "################ [$VARIANT] thumbv7em-none-eabi"
@@ -61,12 +64,12 @@ run_variant() {
   $WALKER elf --arch x86 --sizes $OUT/dynamic.sizes.txt --dis $OUT/dynamic.dis.txt --exclude "$EXCL" | tee $OUT/dynamic-static.report.md
 
   echo "################ [$VARIANT] dynamic (x86_64 stack painting, only -Zemit-stack-sizes, so the same code as the static walk above)"
-  target/release/dynamic | tee $OUT/dynamic.txt
+  $TGT/release/dynamic | tee $OUT/dynamic.txt
 
   echo "=== building the dynamic harness with no extra compiler flags ($VARIANT)"
   RUSTFLAGS="" cargo +$TC build --release -p dynamic 2>&1 | grep -E "^error|Finished"
   echo "################ [$VARIANT] dynamic (x86_64 stack painting, plain release build)"
-  target/release/dynamic | tee $OUT/dynamic-plain.txt
+  $TGT/release/dynamic | tee $OUT/dynamic-plain.txt
 }
 
 run_variant default
@@ -78,7 +81,7 @@ run_variant default
 echo "################ dynamic (x86_64 stack painting), dev profile (opt-level 0, debug assertions): cargo test and debug builds"
 mkdir -p out
 RUSTFLAGS="" cargo +$TC build -p dynamic 2>&1 | grep -E "^error|Finished"
-target/debug/dynamic | tee out/dynamic-debug.txt
+$TGT/debug/dynamic | tee out/dynamic-debug.txt
 
 echo "################ allocas (x86_64 optimized IR of the library, codegen-units = 1)"
 mkdir -p out

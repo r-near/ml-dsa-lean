@@ -1,0 +1,489 @@
+diff --git a/Cargo.lock b/Cargo.lock
+index 29509c0..b187b0f 100644
+--- a/Cargo.lock
++++ b/Cargo.lock
+@@ -252,7 +252,7 @@ dependencies = [
+ 
+ [[package]]
+ name = "ml-dsa-lean"
+-version = "0.2.1"
++version = "0.1.0"
+ dependencies = [
+  "aws-lc-rs",
+  "flate2",
+diff --git a/Cargo.toml b/Cargo.toml
+index 630413b..f1352bf 100644
+--- a/Cargo.toml
++++ b/Cargo.toml
+@@ -1,6 +1,6 @@
+ [package]
+ name = "ml-dsa-lean"
+-version = "0.2.1"
++version = "0.1.0"
+ edition = "2024"
+ # 1.86 was set by the safe `#[target_feature]` functions of the old `avx2` feature; the crate no longer uses them, and 1.86 is kept
+ # because it is what the CI builds with.
+diff --git a/src/api.rs b/src/api.rs
+index c2d8e57..21436ce 100644
+--- a/src/api.rs
++++ b/src/api.rs
+@@ -29,26 +29,21 @@
+ //! are 28,768 / 48,224 / 80,992 bytes and contain secrets: keep them in a `Box`, do not copy them. With the
+ //! `zeroize` feature, dropping one wipes ŝ1, ŝ2, t̂0 and K (the `Drop` impl is not part of the Lean model).
+ //!
+-//! Stack, worst case below the caller's frame in a release build (`tools/stack/run.sh`, painted stack and static walk, x86_64;
++//! Stack, worst case below the caller's frame in a release build (`tools/stack/`, painted stack and static walk, x86_64,
+ //! thumbv7em and riscv32imac agree within 4%; ML-DSA-44 / 65 / 87, in KB): the one-shot `verify_*` take 64 / 90 / 132
+ //! (the key is built in place, `verify::prepare_vk_into_x4`, and verify always runs the 4-way ExpandA) and `verifying_key_*`
+-//! 50 / 74 / 111, plus the returned key in the caller's frame (20.5 / 36.9 / 65.6); the 87 figure of `verifying_key_*` includes
+-//! a second copy of the key that the compiler does not elide (it was 26 KB before the 4-way verify).
+-//! `signing_key_*` 59 / 98 / 164, plus the returned key (28.8 / 48.2 / 81.0); `verify_prepared_*` 31 / 38 / 50 and
+-//! `sign_prepared_*` 57 / 73 / 103 (their `_internal_` variants are 0.3 to 0.5 KB smaller); `sign_*` 99 / 140 / 209.
+-//! Results vary by about 5% with the toolchain and inlining, and by more for `verifying_key_*` and `verify_*` under LTO;
+-//! `tools/stack/README.md` and `bench/results/2026-11-09-p13.md` have the full tables.
++//! 50 / 74 / 111, plus the returned key in the caller's frame (20.5 / 36.9 / 65.6); the 87 figure of `verifying_key_*` is
++//! the compiler keeping an extra copy of the key (the build-in-place figure is about 26 KB, which an older toolchain reached).
++//! `signing_key_*` 60 / 99 / 164, plus the returned key (28.8 / 48.2 / 81.0); `verify_prepared_*` and
++//! `verify_internal_prepared_*` 34 / 45 / 59; `sign_prepared_*` and `sign_internal_prepared_*` 73 / 101 / 134; `sign_*`
++//! 116 / 168 / 240. Results vary by about 5% with the toolchain and inlining, and by more for `verifying_key_*` and
++//! `verify_*` under LTO; `tools/stack/README.md` and `bench/results/2026-11-09-p12.md` have the full tables.
+ //!
+ //! Zeroize coverage (feature `zeroize`; outside the Lean model, which has no `Drop` and no volatile writes, so the
+ //! theorems are about the code without it). What it wipes: dropping a `SigningKey*`; in `keygen_*`, `sign_*`,
+ //! `sign_prepared_*`, `signing_key_*` and `pk_from_sk_*`, the decoded or derived secrets held in locals (the decoded
+ //! key, ρ′, K, ρ″, the raw bit fields behind y, s1 and s2) and the SHAKE states that absorbed a secret (ξ, ρ′, ρ″,
+-//! K ‖ rnd ‖ μ, w1, c̃; `Shake::wipe`). `keygen_*` and `pk_from_sk_*` also wipe s1, s2, t, t0 and the NTT
+-//! intermediates NTT(s1), Â ∘ NTT(s1) and NTT⁻¹(Â ∘ NTT(s1)), and `keygen_*` wipes the buffers of η − s1, η − s2 and
+-//! 2¹² − t0 that skEncode packs (`encode::pack_signed`). To reach them, with `zeroize` these two compute t, t1 and t0
+-//! (and `keygen_*` s1 and s2) through `_into` variants that write into buffers the caller owns and wipes
+-//! (`keygen::compute_t_into`, `keygen::vec_power2round_into`, `sampling::expand_s_into`). Those variants are outside the
+-//! Lean proof: the default build runs the proved `compute_t`, `vec_power2round` and `expand_s`. `signing_key_*` and `sign_*` build ŝ1, ŝ2, t̂0 and K directly in the key object
++//! K ‖ rnd ‖ μ, w1; `Shake::wipe`). `signing_key_*` and `sign_*` build ŝ1, ŝ2, t̂0 and K directly in the key object
+ //! (`sign::prepare_sk_into`, `encode::sk_decode_into`, `ntt::ntt_vec_into`: the secret vectors are decoded and
+ //! transformed where they lie) and `signing_key_*` returns the object through `mem::replace`, so that no copy is left
+ //! in the dead stack frames below the call. Each Sign attempt (`sign::attempt`) wipes, on every exit (accepted,
+@@ -57,19 +52,16 @@
+ //! does so by having the secrets live in buffers `attempt` owns (`response_into`, `hint_step_into`,
+ //! `ntt::scalar_vector_ntt_inverse_into`, `ntt::matrix_vector_ntt_into`, `ntt::ntt_in_place`,
+ //! `ntt::ntt_inverse_in_place`) rather than in values returned from callees, whose dead frames keep a copy.
+-//! `tests/zeroize.rs` checks this: it scans the stack below each call for K, s1, s2, t0, their NTT forms, ρ″, KeyGen's
+-//! intermediates t, Â ∘ NTT(s1) and NTT⁻¹(Â ∘ NTT(s1)), and the packed η − s1, η − s2 and 2¹² − t0, and,
++//! `tests/zeroize.rs` checks this: it scans the stack below each call for K, s1, s2, t0, their NTT forms and ρ″, and,
+ //! for every attempt of a `sign_*` / `sign_prepared_*` call (accepted and rejected) and for one call of `attempt` that
+ //! ends in each of the three ways, for y, ŷ, Â ∘ ŷ, w, ĉ ∘ ŝ1, ĉ ∘ ŝ2, ĉ ∘ t̂0, ⟨⟨cs1⟩⟩, ⟨⟨cs2⟩⟩, w − ⟨⟨cs2⟩⟩, r0, ⟨⟨ct0⟩⟩ and,
+ //! for a rejected attempt, z and c̃. It also reads a dropped key back. A needle is the first 16 coefficients of a vector
+ //! (the whole value for a seed), so a copy that is partly overwritten is still found. The stack-residue results hold for optimized builds on the measured toolchain (release;
+ //! also under nearcore's release profile, `scripts/ci.sh` step `nearcore-test-zeroize`). At opt-level 0 most of them
+ //! fail: 21 of the 24 stack-residue scan tests find copies in dead frames (everything except `signing_key_*`, which
+-//! passes for all three sets). The exact counts are for one Linux x86_64 machine and one aarch64 macOS machine (Linux
+-//! rerun after the KeyGen `_into` change, macOS not). At dev opt-level 1 (the whole crate and test built at opt-level 1,
+-//! not the per-package override of a downstream workspace) all 28 tests of `tests/zeroize.rs` pass on Linux since that
+-//! change (26 of 28 before it, `keygen_44` and `keygen_65` failing); on macOS 28 of 28 passed before it and have not
+-//! been rerun. The drop wipe and the explicit wipes are not affected: their
++//! passes for all three sets). The exact counts are for one Linux x86_64 machine and one aarch64 macOS machine. At dev
++//! opt-level 1 (the whole crate and test built at opt-level 1, not the per-package override of a downstream workspace)
++//! 28 of 28 tests of `tests/zeroize.rs` passed on macOS and 26 of 28 on Linux (`keygen_44`, `keygen_65` fail). The drop wipe and the explicit wipes are not affected: their
+ //! tests (`signing_key_drop_wipes`, `shake_wipe_zeroes_the_sponge`) pass at opt-level 0 and in release. What remains:
+ //!
+ //! - Copies the compiler makes when it moves a returned value are in the caller's frame and are the caller's concern:
+@@ -78,9 +70,9 @@
+ //! - `sign_*`: z, c̃ and h of the accepted attempt are the signature and are not wiped; the intermediate values the
+ //!   scan does not look for (a needle is a prefix of a vector, so a copy of a vector shorter than 16 coefficients, or
+ //!   one the compiler stores in pieces, would be missed); registers and unnamed spills.
+-//! - `keygen_*` leaves one copy of K (the scan finds it, `tests/zeroize.rs`, `KEYGEN_KNOWN`); the scan finds nothing
+-//!   else after `keygen_*` and nothing at all after `pk_from_sk_*` (`PK_FROM_SK_KNOWN` is empty). The secret-key array
+-//!   `keygen_*` returns is the caller's (above).
++//! - `keygen_*` and `pk_from_sk_*`: t0 survives in the tuple `vec_power2round` returns by value, and `keygen_*` leaves
++//!   one copy of K (the scan finds both, `tests/zeroize.rs`, `KEYGEN_KNOWN`). s1, s2, ξ, ρ′ and the expanded seed are
++//!   wiped.
+ //! - A panic or `mem::forget` skips the wipes. Registers, spills the compiler placed in unnamed temporaries, and
+ //!   anything the operating system copied (swap, core dumps) are out of reach.
+ //!
+@@ -263,14 +255,13 @@ pub fn sign_internal_prepared_44(ssk: &SigningKey44, m_prime: &[u8], rnd: &[u8;
+ ///
+ /// FIPS 204 Algorithm 25 notes that s₁ and s₂ "may lie outside [−η, η] if input is malformed" and leaves
+ /// Sign's behavior there undefined. `sign_44` does not call this and follows the algorithm literally (it signs
+-/// with such a key). This checks ranges only: a key with a corrupted ρ, tr or t₀ passes. To validate a key
+-/// loaded from untrusted storage, use `pk_from_sk_44`, which also rechecks t₀ and tr. Keys from `keygen_44` pass.
++/// with such a key); callers that load untrusted keys can call this first. Keys from `keygen_44` pass.
+ ///
+ /// Constant time: no branch depends on a coefficient. Each one contributes a mask bit, the bits are OR-ed, and
+ /// the result is compared with zero once (`encode::sk_is_well_formed`), with wrapping arithmetic, so the same holds
+ /// in builds with overflow checks. BINSEC reports it secure on x86_64 in every profile measured (including nearcore's
+ /// release settings: overflow checks, its target features, Rust 1.95.0), on thumbv7em, on riscv32imac and on AArch64
+-/// without NEON (sweep at 1d8b5c5, `checkct/results/sweep-1d8b5c5/`).
++/// without NEON (`checkct/README.md`, sweep at 1a72d9e).
+ pub fn sk_is_well_formed_44(sk: &[u8; 2560]) -> bool {
+     sk_is_well_formed::<4, 4>(&ML_DSA_44, sk)
+ }
+@@ -451,14 +442,13 @@ pub fn sign_internal_prepared_65(ssk: &SigningKey65, m_prime: &[u8], rnd: &[u8;
+ ///
+ /// FIPS 204 Algorithm 25 notes that s₁ and s₂ "may lie outside [−η, η] if input is malformed" and leaves
+ /// Sign's behavior there undefined. `sign_65` does not call this and follows the algorithm literally (it signs
+-/// with such a key). This checks ranges only: a key with a corrupted ρ, tr or t₀ passes. To validate a key
+-/// loaded from untrusted storage, use `pk_from_sk_65`, which also rechecks t₀ and tr. Keys from `keygen_65` pass.
++/// with such a key); callers that load untrusted keys can call this first. Keys from `keygen_65` pass.
+ ///
+ /// Constant time: no branch depends on a coefficient. Each one contributes a mask bit, the bits are OR-ed, and
+ /// the result is compared with zero once (`encode::sk_is_well_formed`), with wrapping arithmetic, so the same holds
+ /// in builds with overflow checks. BINSEC reports it secure on x86_64 in every profile measured (including nearcore's
+ /// release settings: overflow checks, its target features, Rust 1.95.0), on thumbv7em, on riscv32imac and on AArch64
+-/// without NEON (sweep at 1d8b5c5, `checkct/results/sweep-1d8b5c5/`).
++/// without NEON (`checkct/README.md`, sweep at 1a72d9e).
+ pub fn sk_is_well_formed_65(sk: &[u8; 4032]) -> bool {
+     sk_is_well_formed::<6, 5>(&ML_DSA_65, sk)
+ }
+@@ -639,14 +629,13 @@ pub fn sign_internal_prepared_87(ssk: &SigningKey87, m_prime: &[u8], rnd: &[u8;
+ ///
+ /// FIPS 204 Algorithm 25 notes that s₁ and s₂ "may lie outside [−η, η] if input is malformed" and leaves
+ /// Sign's behavior there undefined. `sign_87` does not call this and follows the algorithm literally (it signs
+-/// with such a key). This checks ranges only: a key with a corrupted ρ, tr or t₀ passes. To validate a key
+-/// loaded from untrusted storage, use `pk_from_sk_87`, which also rechecks t₀ and tr. Keys from `keygen_87` pass.
++/// with such a key); callers that load untrusted keys can call this first. Keys from `keygen_87` pass.
+ ///
+ /// Constant time: no branch depends on a coefficient. Each one contributes a mask bit, the bits are OR-ed, and
+ /// the result is compared with zero once (`encode::sk_is_well_formed`), with wrapping arithmetic, so the same holds
+ /// in builds with overflow checks. BINSEC reports it secure on x86_64 in every profile measured (including nearcore's
+ /// release settings: overflow checks, its target features, Rust 1.95.0), on thumbv7em, on riscv32imac and on AArch64
+-/// without NEON (sweep at 1d8b5c5, `checkct/results/sweep-1d8b5c5/`).
++/// without NEON (`checkct/README.md`, sweep at 1a72d9e).
+ pub fn sk_is_well_formed_87(sk: &[u8; 4896]) -> bool {
+     sk_is_well_formed::<8, 7>(&ML_DSA_87, sk)
+ }
+diff --git a/src/encode.rs b/src/encode.rs
+index 6f89a8c..437a14c 100644
+--- a/src/encode.rs
++++ b/src/encode.rs
+@@ -116,8 +116,7 @@ pub fn bit_unpack_pub(v: &[u8], c: usize) -> [u32; 256] {
+     }
+ }
+ 
+-/// Algorithm 17/19 with a = b − 1 or a = b: coefficients w ∈ [−a, b] are stored as b − w. `sk_encode` packs s1, s2 and
+-/// t0 with it, so with the `zeroize` feature the buffer of b − w is wiped before returning.
++/// Algorithm 17/19 with a = b − 1 or a = b: coefficients w ∈ [−a, b] are stored as b − w.
+ fn pack_signed(w: &[u32; 256], b: u32, c: usize, out: &mut [u8]) {
+     let mut t = [0u32; 256];
+     let mut i = 0;
+@@ -126,11 +125,6 @@ fn pack_signed(w: &[u32; 256], b: u32, c: usize, out: &mut [u8]) {
+         i += 1;
+     }
+     bit_pack(&t, c, out);
+-    #[cfg(feature = "zeroize")]
+-    {
+-        use zeroize::Zeroize;
+-        t.zeroize();
+-    }
+ }
+ /// Algorithm 19 BitUnpack with a = b − 1 or a = b, written into `w` (every entry is overwritten): w[i] = b − z[i]
+ /// for the c-bit fields z of `v`. The secret-key decoder passes the destination polynomial itself, so a decoded
+diff --git a/src/keygen.rs b/src/keygen.rs
+index deaf958..aa05b3a 100644
+--- a/src/keygen.rs
++++ b/src/keygen.rs
+@@ -1,27 +1,15 @@
+ //! Algorithm 6 ML-DSA.KeyGen_internal(ξ). Step numbers refer to FIPS 204.
+ 
+ use crate::encode::{SecretKey, pk_encode, sk_decode_into, sk_encode, sk_is_well_formed};
+-#[cfg(feature = "zeroize")]
+-use crate::field::add;
+ use crate::keccak::Shake;
+-use crate::ntt::{add_poly, matrix_vector_ntt, ntt_inverse};
+-#[cfg(not(feature = "zeroize"))]
+-use crate::ntt::ntt_vec;
+-#[cfg(feature = "zeroize")]
+-use crate::ntt::{matrix_vector_ntt_into, ntt_inverse_in_place, ntt_vec_into};
++use crate::ntt::{add_poly, matrix_vector_ntt, ntt_inverse, ntt_vec};
+ use crate::params::Params;
+ use crate::rounding::poly_power2round;
+-use crate::sampling::expand_a;
+-#[cfg(not(feature = "zeroize"))]
+-use crate::sampling::expand_s;
+-#[cfg(feature = "zeroize")]
+-use crate::sampling::expand_s_into;
++use crate::sampling::{expand_a, expand_s};
+ use crate::verify::prefix_eq;
+ 
+-/// Power2Round applied to every entry of t: returns (t1, t0). With the `zeroize` feature the callers use
+-/// `vec_power2round_into` instead, so that t0 is never returned by value.
++/// Power2Round applied to every entry of t: returns (t1, t0).
+ #[allow(clippy::type_complexity)]
+-#[cfg_attr(feature = "zeroize", allow(dead_code))]
+ fn vec_power2round<const K: usize>(t: &[[u32; 256]; K]) -> ([[u32; 256]; K], [[u32; 256]; K]) {
+     let mut t1 = [[0u32; 256]; K];
+     let mut t0 = [[0u32; 256]; K];
+@@ -35,24 +23,7 @@ fn vec_power2round<const K: usize>(t: &[[u32; 256]; K]) -> ([[u32; 256]; K], [[u
+     (t1, t0)
+ }
+ 
+-/// `vec_power2round` writing into `t1` and `t0` (every entry is overwritten). Only compiled with the `zeroize` feature.
+-#[cfg(feature = "zeroize")]
+-fn vec_power2round_into<const K: usize>(t: &[[u32; 256]; K], t1: &mut [[u32; 256]; K], t0: &mut [[u32; 256]; K]) {
+-    let mut i = 0;
+-    while i < K {
+-        let mut j = 0;
+-        while j < 256 {
+-            let (a, b) = crate::rounding::power2round(t[i][j]);
+-            t1[i][j] = a;
+-            t0[i][j] = b;
+-            j += 1;
+-        }
+-        i += 1;
+-    }
+-}
+-
+-/// t ← NTT⁻¹(Â ∘ ŝ1) + s2, entry-wise. With the `zeroize` feature the callers use `compute_t_into` instead.
+-#[cfg_attr(feature = "zeroize", allow(dead_code))]
++/// t ← NTT⁻¹(Â ∘ ŝ1) + s2, entry-wise.
+ fn compute_t<const K: usize, const L: usize>(
+     a_hat: &[[[u32; 256]; L]; K],
+     s1_hat: &[[u32; 256]; L],
+@@ -68,44 +39,13 @@ fn compute_t<const K: usize, const L: usize>(
+     t
+ }
+ 
+-/// t ← NTT⁻¹(Â ∘ NTT(s1)) + s2 written into `t` (every entry is overwritten), for the `zeroize` build. The same
+-/// computation as `compute_t` on `NTT(s1)`, but no secret intermediate is a by-value result: NTT(s1) and Â ∘ NTT(s1)
+-/// are built in locals of this frame by the `_into` variants, NTT⁻¹ runs in place on Â ∘ NTT(s1) and the sum is
+-/// written into `t` coefficient by coefficient, and both locals are wiped before returning. Â ∘ NTT(s1) left on a dead
+-/// stack gives s1 to anyone with the public Â, so this matters. Outside the Lean proof, like `wipe_keygen`.
+-#[cfg(feature = "zeroize")]
+-fn compute_t_into<const K: usize, const L: usize>(
+-    a_hat: &[[[u32; 256]; L]; K],
+-    s1: &[[u32; 256]; L],
+-    s2: &[[u32; 256]; K],
+-    t: &mut [[u32; 256]; K],
+-) {
+-    use zeroize::Zeroize;
+-    let mut s1_hat = [[0u32; 256]; L];
+-    ntt_vec_into::<L>(s1, &mut s1_hat);
+-    let mut prod = [[0u32; 256]; K];
+-    matrix_vector_ntt_into::<K, L>(a_hat, &s1_hat, &mut prod);
+-    s1_hat.zeroize();
+-    let mut i = 0;
+-    while i < K {
+-        ntt_inverse_in_place(&mut prod[i]);
+-        let mut j = 0;
+-        while j < 256 {
+-            t[i][j] = add(prod[i][j], s2[i][j]);
+-            j += 1;
+-        }
+-        i += 1;
+-    }
+-    prod.zeroize();
+-}
+-
+ /// Zeroizes the secret temporaries of `keygen_internal`: the SHAKE output holding ρ′ and K, ρ′, K, s1, s2
+-/// t0 and t. Only compiled with the `zeroize` feature. This is outside the Lean proof (Aeneas models neither `Drop` nor
+-/// volatile writes); the feature-on build differs from the proved code by the call to this function, which runs after
+-/// pk and sk are written, by `Shake::wipe` on the sponge that absorbed ξ, by the wipes inside `sk_encode`, and by computing
+-/// s1, s2, t, t1 and t0 with `expand_s_into`, `compute_t_into` and `vec_power2round_into` (the same arithmetic, with no secret
+-/// by-value result). Not wiped: one copy of K and other copies the compiler makes (`tests/zeroize.rs` finds K; the
+-/// secret-key array returned by `api::keygen_*` is the caller's).
++/// and t0. Only compiled with the `zeroize` feature. This is outside the Lean proof (Aeneas models
++/// neither `Drop` nor volatile writes); the feature-on build differs from the proved code only by the call
++/// to this function, which runs after pk and sk are written, plus `Shake::wipe` on the sponge that absorbed ξ and the
++/// wipes inside `expand_s`. Not wiped: t0 in the tuple `vec_power2round` returns by value, one copy of K, and other
++/// copies the compiler makes (`tests/zeroize.rs` finds both; the secret-key array returned by `api::keygen_*` is the
++/// caller's).
+ #[cfg(feature = "zeroize")]
+ fn wipe_keygen<const K: usize, const L: usize>(
+     expanded: &mut [u8; 128],
+@@ -114,7 +54,6 @@ fn wipe_keygen<const K: usize, const L: usize>(
+     s1: &mut [[u32; 256]; L],
+     s2: &mut [[u32; 256]; K],
+     t0: &mut [[u32; 256]; K],
+-    t: &mut [[u32; 256]; K],
+ ) {
+     use zeroize::Zeroize;
+     expanded.zeroize();
+@@ -123,7 +62,6 @@ fn wipe_keygen<const K: usize, const L: usize>(
+     s1.zeroize();
+     s2.zeroize();
+     t0.zeroize();
+-    t.zeroize();
+ }
+ 
+ /// Algorithm 6 ML-DSA.KeyGen_internal(ξ). Writes pk (32 + 320·K bytes) and sk (`sk_len(p)` bytes).
+@@ -156,30 +94,13 @@ pub fn keygen_internal<const K: usize, const L: usize>(p: &Params, xi: &[u8; 32]
+     // 3: Â ← ExpandA(ρ)
+     let a_hat = expand_a::<K, L>(&rho);
+     // 4: (s1, s2) ← ExpandS(ρ′)
+-    #[cfg(not(feature = "zeroize"))]
+-    let (s1, s2) = expand_s::<K, L>(p, &rho_prime);
+-    #[cfg(feature = "zeroize")]
+-    let mut s1 = [[0u32; 256]; L];
+-    #[cfg(feature = "zeroize")]
+-    let mut s2 = [[0u32; 256]; K];
+-    #[cfg(feature = "zeroize")]
+-    expand_s_into::<K, L>(p, &rho_prime, &mut s1, &mut s2);
++    #[cfg_attr(not(feature = "zeroize"), allow(unused_mut))]
++    let (mut s1, mut s2) = expand_s::<K, L>(p, &rho_prime);
+     // 5: t ← NTT⁻¹(Â ∘ NTT(s1)) + s2
+-    #[cfg(not(feature = "zeroize"))]
+     let t = compute_t::<K, L>(&a_hat, &ntt_vec::<L>(&s1), &s2);
+-    #[cfg(feature = "zeroize")]
+-    let mut t = [[0u32; 256]; K];
+-    #[cfg(feature = "zeroize")]
+-    compute_t_into::<K, L>(&a_hat, &s1, &s2, &mut t);
+     // 6: (t1, t0) ← Power2Round(t)
+-    #[cfg(not(feature = "zeroize"))]
+-    let (t1, t0) = vec_power2round::<K>(&t);
+-    #[cfg(feature = "zeroize")]
+-    let mut t1 = [[0u32; 256]; K];
+-    #[cfg(feature = "zeroize")]
+-    let mut t0 = [[0u32; 256]; K];
+-    #[cfg(feature = "zeroize")]
+-    vec_power2round_into::<K>(&t, &mut t1, &mut t0);
++    #[cfg_attr(not(feature = "zeroize"), allow(unused_mut))]
++    let (t1, mut t0) = vec_power2round::<K>(&t);
+     // 8: pk ← pkEncode(ρ, t1)
+     pk_encode::<K>(&rho, &t1, pk);
+     // 9: tr ← H(pk, 64)
+@@ -191,7 +112,7 @@ pub fn keygen_internal<const K: usize, const L: usize>(p: &Params, xi: &[u8; 32]
+     // 10: sk ← skEncode(ρ, K, tr, s1, s2, t0)
+     sk_encode::<K, L>(p, &rho, &key, &tr, &s1, &s2, &t0, sk);
+     #[cfg(feature = "zeroize")]
+-    wipe_keygen::<K, L>(&mut expanded, &mut rho_prime, &mut key, &mut s1, &mut s2, &mut t0, &mut t);
++    wipe_keygen::<K, L>(&mut expanded, &mut rho_prime, &mut key, &mut s1, &mut s2, &mut t0);
+ }
+ 
+ /// OR of `a[i] ^ b[i]` over the 256 coefficients: zero iff the polynomials are equal. No data-dependent branch.
+@@ -237,21 +158,10 @@ fn pk_check<const K: usize, const L: usize>(
+     pk: &mut [u8],
+ ) -> bool {
+     // 5: t ← NTT⁻¹(Â ∘ NTT(s1)) + s2
+-    #[cfg(not(feature = "zeroize"))]
+     let t = compute_t::<K, L>(a_hat, &ntt_vec::<L>(&dec.s1), &dec.s2);
+-    #[cfg(feature = "zeroize")]
+-    let mut t = [[0u32; 256]; K];
+-    #[cfg(feature = "zeroize")]
+-    compute_t_into::<K, L>(a_hat, &dec.s1, &dec.s2, &mut t);
+     // 6: (t1, t0) ← Power2Round(t)
+-    #[cfg(not(feature = "zeroize"))]
+-    let (t1, t0_new) = vec_power2round::<K>(&t);
+-    #[cfg(feature = "zeroize")]
+-    let mut t1 = [[0u32; 256]; K];
+-    #[cfg(feature = "zeroize")]
+-    let mut t0_new = [[0u32; 256]; K];
+-    #[cfg(feature = "zeroize")]
+-    vec_power2round_into::<K>(&t, &mut t1, &mut t0_new);
++    #[cfg_attr(not(feature = "zeroize"), allow(unused_mut))]
++    let (t1, mut t0_new) = vec_power2round::<K>(&t);
+     // 8: pk ← pkEncode(ρ, t1)
+     pk_encode::<K>(&dec.rho, &t1, pk);
+     // 9: tr ← H(pk, 64)
+@@ -267,7 +177,6 @@ fn pk_check<const K: usize, const L: usize>(
+     {
+         use zeroize::Zeroize;
+         t0_new.zeroize();
+-        t.zeroize();
+     }
+     t0_same && tr_same
+ }
+diff --git a/src/ntt.rs b/src/ntt.rs
+index d39bf29..cece94c 100644
+--- a/src/ntt.rs
++++ b/src/ntt.rs
+@@ -196,7 +196,7 @@ fn multiply_ntt_body(a: &[u32; 256], b: &[u32; 256]) -> [u32; 256] {
+ // call structure decides how rustc/LLVM inline the bodies into the callers on Sign's and KeyGen's secret-dependent path,
+ // and with it the machine code that the BINSEC runs analyzed: with the module the default-build object code is identical
+ // to round 11's (`checkct/compare-code.sh`); without it 185 of 233 functions on riscv32imac, 107 of 236 on thumbv7em and
+-// 39 of 233 on x86_64 differed (docs/assurance-history.md, "Round 13").
++// 39 of 233 on x86_64 differed (docs/assurance.md, "Round 13").
+ mod dispatch {
+     use super::{multiply_ntt_body, ntt_body, ntt_body_mut, ntt_inverse_body, ntt_inverse_body_mut};
+     pub fn ntt(w: &[u32; 256]) -> [u32; 256] {
+@@ -338,8 +338,6 @@ pub fn matrix_vector_ntt<const K: usize, const L: usize>(
+ }
+ 
+ /// NTT applied to every entry of a vector.
+-// With the `zeroize` feature KeyGen uses `ntt_vec_into`, so no caller is left outside `internals`.
+-#[cfg_attr(feature = "zeroize", allow(dead_code))]
+ pub fn ntt_vec<const N: usize>(v: &[[u32; 256]; N]) -> [[u32; 256]; N] {
+     let mut out = [[0u32; 256]; N];
+     let mut i = 0;
+diff --git a/src/sampling.rs b/src/sampling.rs
+index 132b595..5455f6a 100644
+--- a/src/sampling.rs
++++ b/src/sampling.rs
+@@ -42,14 +42,6 @@ pub fn sample_in_ball(p: &Params, rho: &[u8]) -> [u32; 256] {
+         c[jj] = if bit == 1 { Q - 1 } else { 1 };
+         i += 1;
+     }
+-    // In Sign, ρ is the c̃ of an attempt that may be rejected (and then never published): the sponge that absorbed it and
+-    // the sign bits are wiped. Outside the Lean proof, like every `zeroize` wipe.
+-    #[cfg(feature = "zeroize")]
+-    {
+-        use zeroize::Zeroize;
+-        ctx.wipe();
+-        s.zeroize();
+-    }
+     c
+ }
+ 
+@@ -554,9 +546,7 @@ pub fn rej_bounded_poly(p: &Params, rho: &[u8; 66]) -> [u32; 256] {
+ }
+ 
+ /// Algorithm 33 ExpandS(ρ): returns (s1, s2). Nonces r (for s1) and r + L (for s2) are
+-/// IntegerToBytes(·, 2), little-endian; r + L < 256 so the high byte is 0. With the `zeroize` feature KeyGen calls
+-/// `expand_s_into` instead.
+-#[cfg_attr(feature = "zeroize", allow(dead_code))]
++/// IntegerToBytes(·, 2), little-endian; r + L < 256 so the high byte is 0.
+ pub fn expand_s<const K: usize, const L: usize>(
+     p: &Params,
+     rho: &[u8; 64],
+@@ -598,41 +588,6 @@ pub fn expand_s<const K: usize, const L: usize>(
+     out
+ }
+ 
+-/// `expand_s` writing s1 and s2 into the caller's buffers (every entry is overwritten), for the `zeroize` build of
+-/// KeyGen: a returned tuple is built in this frame and copied out, which leaves a copy of s2 in the dead frame that the
+-/// wipes above cannot reach. The same nonces and samples as `expand_s`. Outside the Lean proof, like every `zeroize`
+-/// wipe.
+-#[cfg(feature = "zeroize")]
+-pub fn expand_s_into<const K: usize, const L: usize>(
+-    p: &Params,
+-    rho: &[u8; 64],
+-    s1: &mut [[u32; 256]; L],
+-    s2: &mut [[u32; 256]; K],
+-) {
+-    use zeroize::Zeroize;
+-    let mut seed = [0u8; 66];
+-    let mut b = 0;
+-    while b < 64 {
+-        seed[b] = rho[b];
+-        b += 1;
+-    }
+-    let mut r = 0;
+-    while r < L {
+-        seed[64] = r as u8;
+-        seed[65] = 0;
+-        s1[r] = rej_bounded_poly(p, &seed);
+-        r += 1;
+-    }
+-    let mut r = 0;
+-    while r < K {
+-        seed[64] = (r + L) as u8;
+-        seed[65] = 0;
+-        s2[r] = rej_bounded_poly(p, &seed);
+-        r += 1;
+-    }
+-    seed.zeroize();
+-}
+-
+ #[cfg(test)]
+ mod boundary_tests {
+     //! Deterministic boundary tests of the branchless 4-way rejection parse, on rate bytes chosen to sit on the edges of
+diff --git a/src/verify.rs b/src/verify.rs
+index 89404fd..d8df777 100644
+--- a/src/verify.rs
++++ b/src/verify.rs
+@@ -150,7 +150,7 @@ pub fn prepare_vk_into<const K: usize, const L: usize>(pk: &[u8], out: &mut Prep
+ ///
+ /// Both scalar `prepare_vk*` functions are `#[inline(never)]`, so that the scalar reference keeps its own frame (its
+ /// temporaries: t1, the scaled copy, the NTT result, and for `prepare_vk` the 57 KB Â temporary). The 4-way chain that
+-/// `api` runs is the opposite: one frame, `#[inline(always)]` (docs/assurance-history.md, Round 13).
++/// `api` runs is the opposite: one frame, `#[inline(always)]` (docs/assurance.md, Round 13).
+ #[inline(never)]
+ #[allow(dead_code)]
+ pub fn prepare_vk<const K: usize, const L: usize>(pk: &[u8]) -> PreparedVk<K, L> {

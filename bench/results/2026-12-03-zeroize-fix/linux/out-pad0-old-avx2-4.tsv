@@ -1,0 +1,44 @@
+# bench label: zab-old-avx2
+# build: opt-level=3 debug_assertions=false target_cpu_native_flag=[-Ctarget-feature=+sse2,+ssse3,+sse4.1,+sse4.2,+popcnt,+fma,+bmi1,+bmi2,+lzcnt,+movbe,+pclmulqdq -Cforce-unwind-tables=y -Ctarget-feature=+avx,+avx2]
+# cpu: AMD EPYC 9B14 (reported 2599.994 MHz)
+# cpus_allowed: 25
+# running on cpu: 25
+# loadavg: 11.17 14.34 16.61 14/1320 926774
+# steal jiffies: 0 of 66138953
+# measured core clock: 3.40 GHz (dependent add chain)
+# avx2: true
+# inputs: 256 messages of 64 bytes, empty ctx, 64 keygen seeds, one key pair per set; rounds=7 lat_passes=3
+ROW	label	set	op	impl	median_ns	mean_ns	min_ns	max_ns	call_p10	call_p50	call_p90	call_p99	rounds	reps	n
+ROW	zab-old-avx2	44	keygen	ours	63011.0	65866.2	62989.0	78594.5	61331.0	62265.0	65349.0	74250.8	7	29	64
+ROW	zab-old-avx2	44	keygen	aws-lc-rs	24219.8	24222.6	24211.6	24255.0	23020.0	24030.0	24160.0	33020.9	7	78	64
+ROW	zab-old-avx2	44	sign-det	ours	223571.7	223571.8	223509.3	223632.3	95180.0	173815.0	423254.0	774979.6	7	3	256
+ROW	zab-old-avx2	44	sign-hedged	ours	212389.5	212395.9	212039.8	212783.7	94907.0	171085.0	350185.0	759609.4	7	3	256
+ROW	zab-old-avx2	44	sign-hedged	aws-lc-rs	100254.1	100261.8	98207.7	102313.0	52650.0	85980.0	178515.0	301260.4	7	5	256
+ROW	zab-old-avx2	44	verify	ours	25668.4	25672.2	25656.3	25699.4	25270.0	25320.0	25430.0	34182.9	7	19	256
+ROW	zab-old-avx2	44	verify	ours+prepared-vk	9547.9	9549.2	9543.7	9557.6	9370.0	9410.0	9460.0	13845.4	7	50	256
+ROW	zab-old-avx2	44	verify	aws-lc-rs	22629.6	22631.6	22627.0	22639.3	22240.0	22310.0	22500.0	31440.0	7	21	256
+ROW	zab-old-avx2	44	verifying-key	ours+verifying-key	16406.7	16408.4	16402.7	16418.6	16140.0	16170.0	16240.0	24466.2	7	29	256
+ROW	zab-old-avx2	65	keygen	ours	139559.9	139598.7	139529.0	139724.4	137081.0	138135.0	145341.0	152142.1	7	14	64
+ROW	zab-old-avx2	65	keygen	aws-lc-rs	41755.4	41761.3	41730.8	41792.1	41040.0	41140.0	41989.0	52672.4	7	45	64
+ROW	zab-old-avx2	65	sign-det	ours	358274.3	358261.3	358066.7	358449.4	154640.0	296405.0	630702.0	1170643.2	7	2	256
+ROW	zab-old-avx2	65	sign-hedged	ours	348384.6	348425.6	348289.4	348636.3	155291.0	256380.0	645363.0	1175915.2	7	2	256
+ROW	zab-old-avx2	65	sign-hedged	aws-lc-rs	153212.1	153431.9	150248.3	157303.3	82010.0	126575.0	245552.0	401162.1	7	3	256
+ROW	zab-old-avx2	65	verify	ours	38237.3	38231.3	38215.4	38247.8	37580.0	37665.0	38530.0	47976.4	7	13	256
+ROW	zab-old-avx2	65	verify	ours+prepared-vk	11097.3	11096.9	11088.9	11104.2	10900.0	10940.0	11023.0	19128.5	7	43	256
+ROW	zab-old-avx2	65	verify	aws-lc-rs	37055.7	37053.0	37040.1	37065.9	36407.0	36495.0	37426.0	45579.5	7	13	256
+ROW	zab-old-avx2	65	verifying-key	ours+verifying-key	27813.0	27815.0	27805.7	27830.2	27340.0	27390.0	28193.0	37723.3	7	17	256
+ROW	zab-old-avx2	87	keygen	ours	181053.7	181079.2	180927.7	181446.6	177584.0	178960.0	188443.0	194048.1	7	11	64
+ROW	zab-old-avx2	87	keygen	aws-lc-rs	64002.9	63998.4	63921.3	64064.1	62042.0	63190.0	67226.0	74434.3	7	30	64
+ROW	zab-old-avx2	87	sign-det	ours	446800.7	446764.9	446391.2	447139.9	237032.0	372345.0	707706.0	1425572.7	7	2	256
+ROW	zab-old-avx2	87	sign-hedged	ours	404624.0	404625.2	404530.6	404698.4	236000.0	314375.0	643535.0	1215969.3	7	2	256
+ROW	zab-old-avx2	87	sign-hedged	aws-lc-rs	206632.9	206330.9	201754.6	210992.9	130250.0	182030.0	314818.0	497053.7	7	3	256
+ROW	zab-old-avx2	87	verify	ours	60435.3	60429.3	60410.8	60442.0	59360.0	59495.0	63659.0	70589.3	7	8	256
+ROW	zab-old-avx2	87	verify	ours+prepared-vk	14864.2	14861.1	14852.4	14867.5	14610.0	14660.0	14750.0	23113.0	7	32	256
+ROW	zab-old-avx2	87	verify	aws-lc-rs	57143.1	57137.7	57115.0	57160.2	56090.0	56250.0	60353.0	67542.7	7	9	256
+ROW	zab-old-avx2	87	verifying-key	ours+verifying-key	46264.1	46257.3	46227.8	46285.5	45520.0	45590.0	48964.0	56599.9	7	11	256
+# steal jiffies during run: 0 of 228738
+# loadavg at end: 10.72 13.82 16.34 10/1282 931517
+# measured core clock at end: 3.40 GHz
+ROW	zab-old-avx2	44	pk-from-sk	ours	54802.9	54728.4	54552.1	54854.3	53636.3	54105.0	58684.0	64259.8	7	138	16
+ROW	zab-old-avx2	65	pk-from-sk	ours	95089.8	95055.3	94814.1	95212.6	92875.0	93285.0	97458.0	107386.2	7	80	16
+ROW	zab-old-avx2	87	pk-from-sk	ours	160650.3	160640.7	160447.0	160722.2	157534.0	158520.0	167512.0	177481.4	7	47	16

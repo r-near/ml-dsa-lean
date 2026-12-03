@@ -272,7 +272,13 @@ What the runs cannot cover:
   not covered at all.
 - **Other builds:** other rustc versions, flags and inlining contexts. Verdicts depend on code shape (CT-1 and CT-2 in
   `docs/assurance.md` section 6), so they hold for the builds measured.
-- **zeroize builds:** not probed (the wipes run after the outputs are written).
+- **zeroize builds:** two x86_64 `ZEROIZE=1` cells (`default`, `nearcore-exact-novec`), last run in full at 7b5485d
+  (`checkct/results/sweep-7b5485d/`). Both have the 1d8b5c5 verdicts: 109/5 of 114 and 108/5 of 113 secure/expected-insecure, no
+  verdict changed. Only `sk_encode_*` changed counts. From the source, these are the only probes that run zeroize-only code
+  (the `pack_signed` wipe). Not probed: `compute_t_into`, `vec_power2round_into` and `expand_s_into` (the `compute_t` and
+  `vec_power2round` probes run copies of the default-build functions), and whole KeyGen and `pk_from_sk`. Also not probed are the
+  changed functions that only the whole-Sign censuses reach (`sample_in_ball` with its wipe, `sig_encode`,
+  `sign_prepared_internal`), since the zeroize cells exclude the censuses.
 
 ### 3.4 How to state the result
 
@@ -296,7 +302,9 @@ sweep tables in `checkct/README.md` that name those profiles are marked as histo
 
 **What BINSEC covers.**
 - The default build, the `nearcore` build (opt-level 3, fat LTO, one codegen unit; no AVX2) and `nearcore-novec` are the builds with verdicts in the sweep of 1a72d9e (section 3.2 and `checkct/README.md`).
-  **On the final tree the full sweep was rerun in round 13** (tree 1d8b5c5, whose `src/` is the final tree's; `checkct/results/sweep-1d8b5c5/`, `docs/assurance-history.md` section 4, "Round 13 BINSEC sweep"): every profile except the removed dispatch ones, on x86_64,
+  **The latest full sweep is round 13's** (tree 1d8b5c5; `checkct/results/sweep-1d8b5c5/`, `docs/assurance-history.md` section 4, "Round 13 BINSEC sweep"). Since then, `src/` has changed beyond comments only in
+  `zeroize`-gated code (1d104f4). At 7b5485d the driver of each of the sweep's ten default-build cells is identical, function by function, to the rebuilt 1d8b5c5 driver, and every rebuilt 1d8b5c5 driver has
+  the SHA-256 of the ELF the sweep analyzed. The two `ZEROIZE=1` cells were rerun (`checkct/results/sweep-7b5485d/`). The sweep covered every profile except the removed dispatch ones, on x86_64,
   thumbv7em, riscv32imac and AArch64 without NEON. The default-build code of the driver is identical to fv-p11's in every function on all three targets (`checkct/compare-code.sh`, an address-masked comparison, not a verdict; `ntt::dispatch` was restored in round 13),
   and 1,018 of the 1,024 probes of the nine cells that have a counterpart in the sweep of 1a72d9e are equal in verdict and counts, the other six being listed, with the reruns, in that section. The `avx2` and `nearcore-avx2` profiles ran only their 26 NTT probes.
   The smaller rerun of round 12 and the 39 of 233 differing x86_64 functions that came with it describe the tree before the wrapper module was restored; they are superseded.
