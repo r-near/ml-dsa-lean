@@ -4,14 +4,15 @@
 //!    secret fields (ŝ1, ŝ2, t̂0, K) back with volatile reads: all zero; and the struct's bytes hold no copy of K.
 //! 2. `stack_residue_*`: paint the stack below the test frame, run one library call from a frame that holds the
 //!    result, then read the painted region back (the library's own dead frames) and search it for copies of the
-//!    secrets: K, the decoded s1/s2/t0, their NTT forms, and the derived seeds ρ′ and ρ″. A copy in the caller's own
+//!    secrets: K, the decoded s1/s2/t0, their NTT forms, KeyGen's intermediates t = Â·s1 + s2, Â ∘ NTT(s1) and
+//!    NTT⁻¹(Â ∘ NTT(s1)) (with the public Â, either gives s1), the packed forms η − s1, η − s2 and 2¹² − t0 that
+//!    skEncode writes, and the derived seeds ρ′ and ρ″. A copy in the caller's own
 //!    frame (the returned struct, which is moved around by the compiler) is outside the scanned region and is the
 //!    caller's concern, as `PreparedSk`'s documentation says.
 //! 3. `shake_wipe_zeroes_the_sponge`: `Shake::wipe` zeroes the sponge.
 //!
-//! What the stack scan still finds is listed in `KEYGEN_KNOWN` and `PK_FROM_SK_KNOWN` and in the documentation of
-//! `keygen_internal` and `pk_from_sk`: t0 survives in a by-value temporary (`vec_power2round`'s tuple), and in KeyGen
-//! one copy of K. The scan asserts everything else, including all of Sign and `signing_key_*`.
+//! What the stack scan still finds is listed in `KEYGEN_KNOWN` and in the documentation of `keygen_internal`: in
+//! KeyGen one copy of K. The scan asserts everything else, including all of `pk_from_sk`, Sign and `signing_key_*`.
 //!
 //! Needs `--features zeroize` (and `internals`, which the crate's self dev-dependency turns on). The stack scan
 //! reads memory the abstract machine considers uninitialized, with volatile loads; it is a test of what the machine
@@ -21,7 +22,7 @@
 
 use ml_dsa_lean::api::*;
 use ml_dsa_lean::encode::{sk_decode, w1_encode};
-use ml_dsa_lean::field::{add, neg};
+use ml_dsa_lean::field::{add, neg, sub};
 use ml_dsa_lean::keccak::Shake;
 use ml_dsa_lean::ntt::{matrix_vector_ntt, multiply_ntt, ntt, ntt_inverse, ntt_vec, scalar_vector_ntt_inverse, sub_poly};
 use ml_dsa_lean::params::{ML_DSA_44, ML_DSA_65, ML_DSA_87, Params};
@@ -33,9 +34,9 @@ use std::mem::{size_of, ManuallyDrop, MaybeUninit};
 use std::ptr;
 
 /// Labels the KeyGen stack scan is known to find (not wiped, see the module comment).
-const KEYGEN_KNOWN: &[&str] = &["K", "t0[0]", "t0[1]", "t0[2]", "t0[3]", "t0[4]", "t0[5]", "t0[6]", "t0[7]"];
-/// The same for `pk_from_sk`: only the recomputed t0 (the tuple `vec_power2round` returns by value).
-const PK_FROM_SK_KNOWN: &[&str] = &["t0[0]", "t0[1]", "t0[2]", "t0[3]", "t0[4]", "t0[5]", "t0[6]", "t0[7]"];
+const KEYGEN_KNOWN: &[&str] = &["K"];
+/// The same for `pk_from_sk`: nothing.
+const PK_FROM_SK_KNOWN: &[&str] = &[];
 
 fn read_bytes(ptr: *const u8, len: usize) -> Vec<u8> {
     // SAFETY: callers pass a pointer into a live (possibly already dropped, but not freed) object of `len` bytes.
@@ -101,7 +102,13 @@ fn xi(seed: u8) -> [u8; 32] {
     x
 }
 
-/// Needles for a stored secret key: K, decoded s1/s2/t0 and their NTT forms.
+/// The packed form b − w that skEncode writes for each coefficient w of `v` (b = η for s1 and s2, 2¹² for t0).
+fn packed<const N: usize>(b: u32, v: &[[u32; 256]; N]) -> Vec<[u32; 256]> {
+    v.iter().map(|p| core::array::from_fn(|j| sub(b, p[j]))).collect()
+}
+
+/// Needles for a stored secret key: K, decoded s1/s2/t0 and their NTT forms, KeyGen's intermediates (t, Â ∘ NTT(s1),
+/// NTT⁻¹(Â ∘ NTT(s1))) and skEncode's packed forms.
 fn sk_needles<const K: usize, const L: usize>(p: &Params, sk: &[u8]) -> Vec<Needle> {
     let d = sk_decode::<K, L>(p, sk);
     let mut v = vec![Needle { label: "K".into(), bytes: d.key.to_vec() }];
@@ -111,6 +118,15 @@ fn sk_needles<const K: usize, const L: usize>(p: &Params, sk: &[u8]) -> Vec<Need
     poly_needles("s1_hat", &ntt_vec(&d.s1), &mut v);
     poly_needles("s2_hat", &ntt_vec(&d.s2), &mut v);
     poly_needles("t0_hat", &ntt_vec(&d.t0), &mut v);
+    let prod = matrix_vector_ntt::<K, L>(&expand_a::<K, L>(&d.rho), &ntt_vec(&d.s1));
+    let a_s1: Vec<[u32; 256]> = prod.iter().map(ntt_inverse).collect();
+    let t: Vec<[u32; 256]> = (0..K).map(|i| core::array::from_fn(|j| add(a_s1[i][j], d.s2[i][j]))).collect();
+    poly_needles("A_s1_hat", &prod, &mut v);
+    poly_needles("A_s1", &a_s1, &mut v);
+    poly_needles("t", &t, &mut v);
+    poly_needles("eta_minus_s1", &packed(p.eta, &d.s1), &mut v);
+    poly_needles("eta_minus_s2", &packed(p.eta, &d.s2), &mut v);
+    poly_needles("p2_12_minus_t0", &packed(1 << 12, &d.t0), &mut v);
     v
 }
 

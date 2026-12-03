@@ -20,10 +20,12 @@
 #
 # Steps: test-default, test-zeroize, test-zeroize-release, test-avx2, avx2-inlining, thumbv7em, msrv-1.86, nearcore-build,
 # nearcore-test, nearcore-test-avx2, nearcore-test-zeroize, wasm32, wasm32-zeroize, diff-awslc,
-# fuzz-<target> (one per target in fuzz/fuzz_targets), deny, extract-hash, axiom-gate-selftest, no-decls-text, cfg-inventory,
+# fuzz-<target> (one per target in fuzz/fuzz_targets), deny, lockfiles, extract-hash, axiom-gate-selftest, no-decls-text, cfg-inventory,
 # readme-counts, ci-selftest, feature-independence (with --lean), lean.
 #
-# extract-hash, axiom-gate-selftest, no-decls-text, cfg-inventory, readme-counts and ci-selftest need no Rust and no Lean:
+# lockfiles, extract-hash, axiom-gate-selftest, no-decls-text, cfg-inventory, readme-counts and ci-selftest need no Rust and no Lean:
+#   lockfiles             every separate workspace's Cargo.lock (bench/, crosscheck/, fuzz/, ...) records the root package version
+#                         (scripts/check-lockfiles.py; a release PR fails it until `scripts/check-lockfiles.py --fix` is pushed).
 #   extract-hash          fails if the extraction inputs (every file under src/, Cargo.toml with its package version normalized
 #                         to 0.0.0 so a release bump does not count, the roots, the tool pins), any file
 #                         under lean/Impl (recursively) or scripts/extract-roots.txt no longer match what
@@ -87,7 +89,7 @@ done
 
 # Known step names; --only must name only these (a typo must not turn the run into a silent no-op).
 KNOWN_STEPS=(test-default test-zeroize test-zeroize-release test-avx2 avx2-inlining thumbv7em msrv-1.86 nearcore-build nearcore-test
-             nearcore-test-avx2 nearcore-test-zeroize wasm32 wasm32-zeroize diff-awslc deny extract-hash axiom-gate-selftest no-decls-text
+             nearcore-test-avx2 nearcore-test-zeroize wasm32 wasm32-zeroize diff-awslc deny lockfiles extract-hash axiom-gate-selftest no-decls-text
              cfg-inventory readme-counts ci-selftest feature-independence lean)
 for f in fuzz/fuzz_targets/*.rs; do KNOWN_STEPS+=("fuzz-$(basename "$f" .rs)"); done
 if [ -n "$ONLY" ]; then
@@ -320,6 +322,7 @@ step_diff_awslc() {
     return 1
   }
 }
+step_lockfiles() { python3 -I scripts/check-lockfiles.py; }
 step_extract_hash() { python3 -I scripts/extract_hash.py check; }
 step_axiom_gate_selftest() {
   # The "no list / no declarations" cases exit before check-axioms.sh runs Lean, so this needs no Lean. The real list
@@ -382,6 +385,7 @@ for f in fuzz/fuzz_targets/*.rs; do
 done
 run_step diff-awslc step_diff_awslc
 run_step deny step_deny
+run_step lockfiles step_lockfiles
 run_step extract-hash step_extract_hash
 run_step axiom-gate-selftest step_axiom_gate_selftest
 run_step no-decls-text step_no_decls_text

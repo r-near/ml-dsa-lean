@@ -338,6 +338,8 @@ pub fn matrix_vector_ntt<const K: usize, const L: usize>(
 }
 
 /// NTT applied to every entry of a vector.
+// With the `zeroize` feature KeyGen uses `ntt_vec_into`, so no caller is left outside `internals`.
+#[cfg_attr(feature = "zeroize", allow(dead_code))]
 pub fn ntt_vec<const N: usize>(v: &[[u32; 256]; N]) -> [[u32; 256]; N] {
     let mut out = [[0u32; 256]; N];
     let mut i = 0;

@@ -18,6 +18,9 @@ semver_check = true
 # With the default (true), a release PR merge followed quickly by another push to main gives two release runs for the
 # same new version, and the later one can win and publish the extra commits under that version.
 release_always = false
+# The separate workspaces' Cargo.lock files record this crate's version too, and release-plz does not touch them: the
+# `lockfiles` CI step fails on a release PR until `python3 -I scripts/check-lockfiles.py --fix` is committed to its branch.
+# Push that commit instead of the empty one that a PR opened with the workflow token needs to start CI.
 
 [[package]]
 name = "ml-dsa-lean"
