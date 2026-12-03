@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.2.2](https://github.com/r-near/ml-dsa-lean/compare/v0.2.1...v0.2.2) - 2026-12-03
+
+### Fixed
+
+- wipe KeyGen and pk_from_sk secrets under zeroize; close cfg and no-decls gate lexer holes ([#14](https://github.com/r-near/ml-dsa-lean/pull/14))
+
 ## [0.2.1](https://github.com/r-near/ml-dsa-lean/compare/v0.2.0...v0.2.1) - 2026-11-12
 
 No change to the code, the public API or any theorem statement. The changes under `src/` are doc comments.
