@@ -18,6 +18,8 @@ control. The cost in stack is in `tools/stack/README.md` ("With the `zeroize` fe
     `sample_in_ball`, which LLVM 22 had deleted, plus one store in `expand_s_into`
     (`checkct/results/zeroize-stack-b53758e/`).
   - macOS, and the earlier Linux run in `linux/`: b53758e, before the barrier. macOS was not rerun.
+  - Every run predates the branch's merge of main's #18 (481ad85), which changes only verify's arithmetic. Verify is not
+    wrapped, and both trees here have the verify of before #18.
 - **x86_64 Linux:** AMD EPYC 9B14 (30 cores, 60 threads), shared with other jobs.
   - The final run (`linux-final/`) had a load average of 7 to 10. Each padding was pinned to one of three physical cores
     whose hyperthread siblings were idle (`zsab.sh cores 3`: CPUs 9, 13 and 24).
