@@ -1,7 +1,7 @@
 //! FIPS 204 §7.4: Power2Round, Decompose, HighBits, LowBits, MakeHint (Algorithms 35–39),
 //! UseHint (Alg 40), and the infinity norm. Values are canonical in Z_q; a "signed" result r stands for r mod± q.
 
-use crate::field::{Q, ct_lt_mask, ct_select, opaque_u32, small_reduce, sub};
+use crate::field::{Q, ct_lt_mask, ct_select, opaque_u32, small_reduce_barrier, sub};
 use crate::params::Params;
 
 /// Barrett reduction x mod m for x < q (upstream `BarrettReduce::reduce`).
@@ -21,7 +21,7 @@ fn reduce_mod(x: u32, m: u32, shift: u32, mult: u64) -> u32 {
 fn mod_plus_minus(r: u32, m: u32, shift: u32, mult: u64) -> u32 {
     let raw = reduce_mod(r, m, shift, mult);
     let lower = !ct_lt_mask((m >> 1) as u64, raw as u64) as u32; // all-ones iff raw <= m/2
-    ct_select(small_reduce(raw.wrapping_add(Q).wrapping_sub(m)), raw, lower)
+    ct_select(small_reduce_barrier(raw.wrapping_add(Q).wrapping_sub(m)), raw, lower)
 }
 
 /// Algorithm 35 Power2Round(r): returns (r1, r0) with r = r1·2^13 + r0.
