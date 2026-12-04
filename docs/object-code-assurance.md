@@ -316,7 +316,8 @@ sweep tables in `checkct/README.md` that name those profiles are marked as histo
 **What BINSEC covers.**
 - The default build, the `nearcore` build (opt-level 3, fat LTO, one codegen unit; no AVX2) and `nearcore-novec` are the builds with verdicts in the sweep of 1a72d9e (section 3.2 and `checkct/README.md`).
   **The latest full sweep is round 13's** (tree 1d8b5c5; `checkct/results/sweep-1d8b5c5/`, `docs/assurance-history.md` section 4, "Round 13 BINSEC sweep"). Since then, `src/` has changed beyond comments only in
-  `zeroize`-gated code (1d104f4). At 7b5485d the driver of each of the sweep's ten default-build cells is identical, function by function, to the rebuilt 1d8b5c5 driver, and every rebuilt 1d8b5c5 driver has
+  `zeroize`-gated code (1d104f4) and in verify's `src/verify.rs` and `src/verify_arith.rs` (fa5df5c, after which every cell's driver is byte-identical
+  to the one before it, `checkct/results/verify-mont-fa5df5c/`). At 7b5485d the driver of each of the sweep's ten default-build cells is identical, function by function, to the rebuilt 1d8b5c5 driver, and every rebuilt 1d8b5c5 driver has
   the SHA-256 of the ELF the sweep analyzed. The two `ZEROIZE=1` cells were rerun (`checkct/results/sweep-7b5485d/`), and again at 40a875f with
   probes of the zeroize-only code, which leave the default-build drivers unchanged (`checkct/results/zeroize-probes-40a875f/`, section 3.3). The sweep covered every profile except the removed dispatch ones, on x86_64,
   thumbv7em, riscv32imac and AArch64 without NEON. The default-build code of the driver is identical to fv-p11's in every function on all three targets (`checkct/compare-code.sh`, an address-masked comparison, not a verdict; `ntt::dispatch` was restored in round 13),

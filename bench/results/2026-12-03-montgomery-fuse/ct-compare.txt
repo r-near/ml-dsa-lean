@@ -1,0 +1,15 @@
+# bash checkct/compare-code.sh build base   (in a copy of b35509a's tree)
+# bash checkct/compare-code.sh build new    (in the tree of this change)
+# bash checkct/compare-code.sh compare base new
+none  riscv32imac-unknown-none-elf   functions 234 / 234: identical 234, differ 0, only in A 0, only in B 0
+none  thumbv7em-none-eabihf          functions 239 / 239: identical 239, differ 0, only in A 0, only in B 0
+none  x86_64-unknown-linux-gnu       functions 234 / 234: identical 234, differ 0, only in A 0, only in B 0
+COMPARE OK: every function of all 3 binaries is identical after masking
+# sha256 of the drivers. The files differ although every function is identical after masking addresses; the cause
+# (data, symbols or layout outside the compared functions) was not investigated.
+aaaa9152f3a0882c945c3183360bd559cc201f3b8389220670fb017b18f0798a  base/none/driver-riscv32imac-unknown-none-elf
+da9af79d2233391b83eb157f28e83ab8d3bd005513d10bdaa0e9bf3f5edc9957  base/none/driver-thumbv7em-none-eabihf
+c6dc4a8be1ed2ce1328eb743bed5f84ca027c102e2ed94ebf9269997aca6670b  base/none/driver-x86_64-unknown-linux-gnu
+5e120f5dedd5a8f12ad5a543fb4c83a1ecbe1f9df1a42297b951f939ea35016c  new/none/driver-riscv32imac-unknown-none-elf
+d2a622ff2feaa70a8919cec71e69974e667e0aadbabbfd6ad11a2dbd20a1d21f  new/none/driver-thumbv7em-none-eabihf
+46579108c1e9a0e25c6227fb3b23018dde9bf1ddf775acb44fa0ddd06ea6e6d5  new/none/driver-x86_64-unknown-linux-gnu

@@ -268,7 +268,8 @@ It runs weekly and on dispatch (`.github/workflows/lean.yml`, job `kernel-rechec
 
 These need Linux and Docker. The sweep of round 13 (`checkct/results/sweep-1d8b5c5/`, assurance-history.md section 4, "Round 13 BINSEC sweep") is the current one. For
 7b5485d, `checkct/results/sweep-7b5485d/` shows that the default-build drivers of all its cells have unchanged code and reruns its two `ZEROIZE=1` cells. Its `job.sh`
-rebuilds each cell's driver on both trees, checks the 1d8b5c5 drivers against the sweep's recorded SHA-256, and runs `cmp-cells.py` (per-cell `compare_code.py`). The
+rebuilds each cell's driver on both trees, checks the 1d8b5c5 drivers against the sweep's recorded SHA-256, and runs `cmp-cells.py` (per-cell `compare_code.py`).
+`checkct/results/verify-mont-fa5df5c/job.sh` does the same for fa5df5c, which changed only verify's files, against the tree before it (every cell byte-identical). The
 harness (`checkct/driver`, which includes the `src/` files by `#[path]`) builds on this tree. `bash checkct/compare-code.sh build NAME` and `compare A B` compare the driver's machine code between two checkouts; `checkct/sweep-post.sh CELL` and `checkct/sweep-compare.py OLD NEW` turn a cell's log into its files and compare two cells. The image builds BINSEC and the Rust toolchains (about 10 minutes):
 
 ```sh

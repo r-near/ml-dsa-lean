@@ -307,6 +307,12 @@ exists only for that, and nothing in the proofs depends on the attribute), and `
 | `verifying_key_NN`, nearcore's flags / plus AVX2 | 27.4 / 17.9 | 45.0 / 27.6 | 79.5 / 47.0 |
 | `verify_prepared_NN`, nearcore's flags / plus AVX2 | 12.4 / 9.5 | 14.6 / 10.9 | 20.1 / 15.4 |
 
+The table is the 2026-11-09 run. Since then (`bench/results/2026-12-03-montgomery-fuse/`) verify reduces each coefficient of the matrix-vector row with one Montgomery
+reduction instead of two, and the NTT⁻¹ that follows takes the factor 2³² into its final constant. Against the tree before the change, on the same machine type with nearcore's flags,
+`verify_prepared_NN` went from 12.3 / 14.9 / 20.2 to 12.0 / 14.4 / 19.8 µs. That is 2 to 3 %: the earlier studies' rule (beyond spread and control at every stack offset) resolves it
+for ML-DSA-65 and 87 in the one run on a less loaded machine, and the median over three runs is −2.2 / −2.9 / −2.3 %. With AVX2 (9.5 / 11.1 / 14.9 to 9.4 / 10.9 / 14.6 µs,
+about −1.7 %) the aws-lc-rs control moved almost as much, so the change is not resolved there. One-shot verify changed by about 1 % or less, which most cells do not resolve.
+
 `verify_prepared_NN` runs no ExpandA, so it has no 4-way body: it is the proved scalar function, compiled with the build's target features. A prepared-key verify is faster than aws-lc-rs's
 uncached verify (36.4 µs) in both columns, which matters only if nearcore holds prepared keys: the aws-lc-rs figure is
 `UnparsedPublicKey::new(..).verify(..)` on every call, as nearcore calls it.
