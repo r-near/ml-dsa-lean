@@ -5,8 +5,9 @@ import Proofs.EncodeKeys
 /-!
 # The verify-only arithmetic equals the shared functions it replaces on verify's path
 
-* `mac_row_pub` (one row of `Â ∘ NTT(z) − NTT(c) ∘ NTT(t₁·2^d)`, accumulated in 64 bits and reduced by two Montgomery
-  steps) computes the coefficients `∑_l Â[i][l][κ]·ẑ[l][κ] − ĉ[κ]·t̂[κ]` of FIPS 204 Algorithm 8 step 9.
+* `mac_row_mont_pub` (one row of `Â ∘ NTT(z) − NTT(c) ∘ NTT(t₁·2^d)`, accumulated in 64 bits and reduced by one
+  Montgomery step) computes `2⁻³²` times the coefficients `∑_l Â[i][l][κ]·ẑ[l][κ] − ĉ[κ]·t̂[κ]` of FIPS 204 Algorithm 8
+  step 9; `ntt_inverse_mont_pub` (`Proofs/NTTPub.lean`) multiplies by `2³²`, so the pair is `NTT⁻¹` of the row.
 * `vec_norm_lt_pub` decides `‖z‖∞ < bound` for canonical `z`.
 * `bit_pack_pub` equals `bit_pack` for values below `2^c` (c = 4, 6).
 -/
@@ -55,18 +56,18 @@ theorem mac_step_nat (s : U64) (X Y : U32) (hX : X.val < 8380417) (hY : Y.val < 
 theorem mac_inner_loop {L : Usize} {ℓ : Nat} (a z : Array (Array U32 256#usize) L)
     (Arow Zv : Vector Poly ℓ) (ha : ReprVec a Arow) (hz : ReprVec z Zv) (j : Usize) (hj : j.val < 256)
     (s0 : U64) (hs0 : s0.val + L.val * (8380417 * 8380417) < 18446744073709551616) :
-    verify_arith.mac_row_pub_loop0_loop0 a z j s0 0#usize ⦃ r =>
+    verify_arith.mac_row_mont_pub_loop0_loop0 a z j s0 0#usize ⦃ r =>
       r.val ≤ s0.val + L.val * (8380417 * 8380417) ∧
       ((r.val : Nat) : Zq) = (s0.val : Zq) + ∑ l ∈ Finset.range ℓ, (Arow[l]!)[j.val]! * (Zv[l]!)[j.val]! ⦄ := by
   have hL : L.val = ℓ := ha.len
-  unfold verify_arith.mac_row_pub_loop0_loop0
+  unfold verify_arith.mac_row_mont_pub_loop0_loop0
   apply loop.spec_decr_nat
     (fun (p : U64 × Usize) => L.val - p.2.val)
     (fun p => p.2.val ≤ L.val ∧ p.1.val ≤ s0.val + p.2.val * (8380417 * 8380417) ∧
        ((p.1.val : Nat) : Zq) = (s0.val : Zq) + ∑ l ∈ Finset.range p.2.val, (Arow[l]!)[j.val]! * (Zv[l]!)[j.val]!)
   · rintro ⟨s, l⟩ ⟨h1, h2, h3⟩
     dsimp only at h1 h2 h3
-    simp only [verify_arith.mac_row_pub_loop0_loop0.body]
+    simp only [verify_arith.mac_row_mont_pub_loop0_loop0.body]
     split
     · rename_i hl
       have hl' : l.val < L.val := by scalar_tac
@@ -96,29 +97,22 @@ theorem mul_cast_nat (X Y : U32) (hX : X.val < 8380417) (hY : Y.val < 8380417) :
   have hlt : X.val * Y.val < 2 ^ 64 := lt_of_le_of_lt hXY (by norm_num)
   rw [wrapping_mul_val_u64, hcX, hcY, Nat.mod_eq_of_lt hlt]
 
-theorem r2_mul_nat (p : U32) (hp : p.val < 2 * 8380417) (i6 i7 : U64)
-    (h6 : i6 = UScalar.cast UScalarTy.U64 p) (h7 : i7 = core.num.U64.wrapping_mul i6 verify_arith.R2) :
-    i7.val = p.val * 2365951 := by
-  have hR : verify_arith.R2.val = 2365951 := by unfold verify_arith.R2; rfl
-  have hc : (UScalar.cast UScalarTy.U64 p).val = p.val := by simp
-  rw [h7, wrapping_mul_val_u64, h6, hc, hR]
-  exact Nat.mod_eq_of_lt (by omega)
-
-theorem mac_row_loop {L : Usize} {ℓ : Nat} (a z : Array (Array U32 256#usize) L)
+theorem mac_row_mont_loop {L : Usize} {ℓ : Nat} (a z : Array (Array U32 256#usize) L)
     (Arow Zv : Vector Poly ℓ) (ha : ReprVec a Arow) (hz : ReprVec z Zv)
     (c t : Array U32 256#usize) (C T : Poly) (hc : Repr c C) (ht : Repr t T) (hL : L.val ≤ 255)
     (P : Poly) (hP : ∀ κ, κ < 256 → P[κ]! =
       ∑ l ∈ Finset.range ℓ, (Arow[l]!)[κ]! * (Zv[l]!)[κ]! - C[κ]! * T[κ]!)
     (out0 : Array U32 256#usize) :
-    verify_arith.mac_row_pub_loop0 a z c t out0 0#usize ⦃ r => Canonical r ∧ toZq r = P ⦄ := by
-  unfold verify_arith.mac_row_pub_loop0
+    verify_arith.mac_row_mont_pub_loop0 a z c t out0 0#usize ⦃ r =>
+      Canonical r ∧ Corr.pscale 4294967296 (toZq r) = P ⦄ := by
+  unfold verify_arith.mac_row_mont_pub_loop0
   apply loop.spec_decr_nat
     (fun (p : Array U32 256#usize × Usize) => 256 - p.2.val)
     (fun p => p.2.val ≤ 256 ∧ (∀ k x, k < p.2.val → p.1.val[k]? = some x → x.val < 8380417) ∧
-       (∀ k, k < p.2.val → (toZq p.1)[k]! = P[k]!))
+       (∀ k, k < p.2.val → 4294967296 * (toZq p.1)[k]! = P[k]!))
   · rintro ⟨out, j⟩ ⟨h1, hq, hk⟩
     dsimp only at h1 hq hk
-    simp only [verify_arith.mac_row_pub_loop0.body]
+    simp only [verify_arith.mac_row_mont_pub_loop0.body]
     split
     · rename_i hj
       have hj' : j.val < 256 := by scalar_tac
@@ -133,26 +127,27 @@ theorem mac_row_loop {L : Usize} {ℓ : Nat} (a z : Array (Array U32 256#usize) 
       have hXY := Nat.mul_le_mul hcq.le htq.le
       have hsv : s.val = 8380417 * 8380417 - (c.val[j.val]).val * (t.val[j.val]).val := by
         rw [s_post, wrapping_sub_val_u64, i5_post, hi4]; omega
+      -- the sum of the L + 1 products: s1 ≤ (L + 1)·q² < 2³²·q, the input range of the Montgomery reduction
       step with mac_inner_loop a z Arow Zv ha hz j hj' s (by omega) as ⟨s1, hs1, hs1'⟩
       step*
-      · have := r2_mul_nat p p_post1 i6 i7 i6_post i7_post
-        omega
-      have hi7 := r2_mul_nat p p_post1 i6 i7 i6_post i7_post
-      have hmod : i8.val % 8380417 = s1.val % 8380417 :=
-        mont2_nat s1.val p.val i8.val p_post2 (by rw [i8_post2, hi7])
+      have hmod : (i7.val * 4294967296) % 8380417 = s1.val % 8380417 := by
+        rw [i7_post1, Nat.mod_mul_mod]; exact i6_post2
+      have hz32 : ((i7.val * 4294967296 : Nat) : Zq) = ((s1.val : Nat) : Zq) :=
+        (ZMod.natCast_eq_natCast_iff' _ _ _).mpr hmod
+      rw [Nat.cast_mul, Nat.cast_ofNat] at hz32
       have hq0 : ((8380417 : Nat) : ZMod 8380417) = 0 := ZMod.natCast_self _
       have hscast : ((s.val : Nat) : Zq) = -(C[j.val]! * T[j.val]!) := by
         rw [hsv, Nat.cast_sub hXY, Nat.cast_mul, Nat.cast_mul, hq0, hcc, htc,
           vget! C _ hj', vget! T _ hj']
         ring
-      have hfin : ((i9.val : Nat) : Zq) = P[j.val]! := by
-        rw [hP j.val hj', i9_post1, hmod, ZMod.natCast_mod, hs1', hscast]
-        ring
+      have hfin : (4294967296 : Zq) * ((i7.val : Nat) : Zq) = P[j.val]! := by
+        rw [hP j.val hj']
+        linear_combination hz32 + hs1' + hscast
       refine ⟨by omega, ?_, ?_, by omega⟩
       · intro k x hk' hkx
         rw [a1_post, get?_set _ _ _ _ hj'] at hkx
         by_cases hkj : j.val = k
-        · rw [if_pos hkj] at hkx; cases hkx; exact i9_post2
+        · rw [if_pos hkj] at hkx; cases hkx; exact i7_post2
         · rw [if_neg hkj] at hkx; exact hq k x (by omega) hkx
       · intro k hk'
         rw [a1_post, toZq_set _ _ _ hj', Corr.vget!_set! _ _ _ (by omega : k < 256)]
@@ -168,28 +163,30 @@ theorem mac_row_loop {L : Usize} {ℓ : Nat} (a z : Array (Array U32 256#usize) 
         have hkl := (List.getElem?_eq_some_iff.mp hk').1
         rw [len256 out] at hkl
         exact hq k x (by omega) hk'
-      · exact Corr.poly_ext _ _ (fun k hk' => hk k (by omega))
+      · exact Corr.poly_ext _ _ (fun k hk' => by rw [Corr.get!_pscale]; exact hk k (by omega))
   · refine ⟨by simp, by intro k x hk; simp at hk, by intro k hk; simp at hk⟩
 
-theorem mac_row_pub_spec {L : Usize} {ℓ : Nat} (a z : Array (Array U32 256#usize) L)
+/-- The row with one Montgomery reduction per coefficient: canonical, and `2³²` times it is the row `P`. -/
+theorem mac_row_mont_pub_spec {L : Usize} {ℓ : Nat} (a z : Array (Array U32 256#usize) L)
     (Arow Zv : Vector Poly ℓ) (ha : ReprVec a Arow) (hz : ReprVec z Zv)
     (c t : Array U32 256#usize) (C T : Poly) (hc : Repr c C) (ht : Repr t T) (hL : L.val ≤ 255)
     (P : Poly) (hP : ∀ κ, κ < 256 → P[κ]! =
       ∑ l ∈ Finset.range ℓ, (Arow[l]!)[κ]! * (Zv[l]!)[κ]! - C[κ]! * T[κ]!) :
-    verify_arith.mac_row_pub a z c t ⦃ r => Repr r P ⦄ := by
-  unfold verify_arith.mac_row_pub
-  apply WP.spec_mono (mac_row_loop a z Arow Zv ha hz c t C T hc ht hL P hP _)
+    verify_arith.mac_row_mont_pub a z c t ⦃ r => Canonical r ∧ Corr.pscale 4294967296 (toZq r) = P ⦄ := by
+  unfold verify_arith.mac_row_mont_pub
+  apply WP.spec_mono (mac_row_mont_loop a z Arow Zv ha hz c t C T hc ht hL P hP _)
   intro r hr
-  exact ⟨hr.1, hr.2⟩
+  exact hr
 
-/-- Row `i` of `Â ∘ ẑ − ĉ ∘ t̂`: the fused row computes `(Â ∘ ẑ)[i] − ĉ ∘ t̂` (Algorithm 8, step 9, before NTT⁻¹). -/
-theorem mac_row_pub_spec_mv {L : Usize} {k ℓ : Nat} (ar : Array (Array U32 256#usize) L)
+/-- Row `i` of `Â ∘ ẑ − ĉ ∘ t̂`, times `2⁻³²`: `2³²` times the fused row's output is `(Â ∘ ẑ)[i] − ĉ ∘ t̂` (Algorithm 8,
+step 9, before NTT⁻¹; `ntt_inverse_mont_pub` puts the `2³²` back). -/
+theorem mac_row_mont_pub_spec_mv {L : Usize} {k ℓ : Nat} (ar : Array (Array U32 256#usize) L)
     (M : Vector (Vector Poly ℓ) k) (i : Nat) (hi : i < k) (hrow : ReprVec ar M[i])
     (z : Array (Array U32 256#usize) L) (V : Vector Poly ℓ) (hz : ReprVec z V)
     (c t : Array U32 256#usize) (C T : Poly) (hc : Repr c C) (ht : Repr t T) (hL : L.val ≤ 255) :
-    verify_arith.mac_row_pub ar z c t ⦃ r =>
-      Repr r ((MatrixVectorNTT M V)[i]! - MultiplyNTT C T) ⦄ := by
-  apply mac_row_pub_spec ar z M[i] V hrow hz c t C T hc ht hL
+    verify_arith.mac_row_mont_pub ar z c t ⦃ r => Canonical r ∧
+      Corr.pscale 4294967296 (toZq r) = (MatrixVectorNTT M V)[i]! - MultiplyNTT C T ⦄ := by
+  apply mac_row_mont_pub_spec ar z M[i] V hrow hz c t C T hc ht hL
   intro κ hκ
   rw [Corr.get!_sub, Corr.MVN2! M V hi hκ, Corr.MultiplyNTT_get _ _ κ hκ, vget! M i hi]
 

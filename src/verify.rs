@@ -2,7 +2,7 @@
 
 use crate::encode::{pk_decode, sig_decode, w1_encode_pub};
 use crate::keccak::Shake;
-use crate::verify_arith::{mac_row_pub, ntt_inverse_pub, ntt_pub, ntt_vec_pub};
+use crate::verify_arith::{mac_row_mont_pub, ntt_inverse_mont_pub, ntt_pub, ntt_vec_pub};
 use crate::params::{pk_len, sig_len, Params};
 use crate::rounding::{poly_use_hint_pub, vec_norm_lt_pub};
 use crate::sampling::{expand_a, expand_a_tr_into_x4, rej_ntt_poly, sample_in_ball};
@@ -233,8 +233,9 @@ fn verify_core<const K: usize, const L: usize>(
     let w1 = &mut scratch.w1;
     let mut i = 0;
     while i < K {
-        let w_hat = mac_row_pub::<L>(&vk.a_hat[i], &z_hat, &c_hat, &vk.t1_2d_hat[i]);
-        let w_approx = ntt_inverse_pub(&w_hat);
+        // The row times 2^-32 (one Montgomery reduction per coefficient); NTT⁻¹ multiplies the 2^32 back in.
+        let w_hat = mac_row_mont_pub::<L>(&vk.a_hat[i], &z_hat, &c_hat, &vk.t1_2d_hat[i]);
+        let w_approx = ntt_inverse_mont_pub(&w_hat);
         // 11: w′1 ← UseHint(h, w′_Approx)
         w1[i] = poly_use_hint_pub(p, &h[i], &w_approx);
         i += 1;

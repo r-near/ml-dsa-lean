@@ -3,11 +3,30 @@
 //! `api::verify_*` run is compared with the scalar verify end to end in `tests/fast_verify.rs`, and the equalities are
 //! proved in `Proofs/VerifyArith.lean`.
 use ml_dsa_lean::encode::{bit_pack, bit_pack_pub};
-use ml_dsa_lean::field::Q;
+use ml_dsa_lean::field::{mul, Q};
 use ml_dsa_lean::ntt::{add_poly, multiply_ntt, ntt, ntt_inverse, sub_poly};
 use ml_dsa_lean::params::{ML_DSA_44, ML_DSA_65, ML_DSA_87};
 use ml_dsa_lean::rounding::{vec_infinity_norm, vec_norm_lt_pub};
-use ml_dsa_lean::verify_arith::{mac_row_pub, ntt_inverse_pub, ntt_pub, ntt_vec_pub};
+use ml_dsa_lean::verify_arith::{mac_row_mont_pub, ntt_inverse_mont_pub, ntt_pub, ntt_vec_pub};
+
+/// 2^32 mod q and its inverse 2^-32 mod q: `mac_row_mont_pub` leaves the row times 2^-32 and `ntt_inverse_mont_pub`
+/// multiplies by 2^32.
+const R: u32 = 4_193_792;
+const R_INV: u32 = 8_265_825;
+
+fn scale(c: u32, w: &[u32; 256]) -> [u32; 256] {
+    let mut o = [0u32; 256];
+    for (o, x) in o.iter_mut().zip(w.iter()) {
+        *o = mul(c, *x);
+    }
+    o
+}
+
+#[test]
+fn montgomery_constants() {
+    assert_eq!(mul(R, R_INV), 1);
+    assert_eq!(((1u64 << 32) % Q as u64) as u32, R);
+}
 
 struct XorShift(u64);
 impl XorShift {
@@ -56,7 +75,7 @@ fn ntt_pub_matches_ntt() {
     }
     for w in &inputs {
         assert_eq!(ntt_pub(w), ntt(w));
-        assert_eq!(ntt_inverse_pub(w), ntt_inverse(w));
+        assert_eq!(ntt_inverse_mont_pub(w), scale(R, &ntt_inverse(w)));
     }
     let v = [inputs[0], inputs[1], inputs[8], inputs[100], inputs[200]];
     let got = ntt_vec_pub(&v);
@@ -82,12 +101,15 @@ fn mac_case<const L: usize>(r: &mut XorShift, special: u8) {
             acc = add_poly(&acc, &multiply_ntt(&a[l], &z[l]));
         }
         let want = sub_poly(&acc, &multiply_ntt(&c, &t));
-        assert_eq!(mac_row_pub::<L>(&a, &z, &c, &t), want);
+        let got = mac_row_mont_pub::<L>(&a, &z, &c, &t);
+        assert_eq!(got, scale(R_INV, &want));
+        // what verify computes: the pair is NTT⁻¹ of the row, bit for bit
+        assert_eq!(ntt_inverse_mont_pub(&got), ntt_inverse(&want));
     }
 }
 
 #[test]
-fn mac_row_pub_matches_matrix_vector_row() {
+fn mac_row_mont_pub_matches_matrix_vector_row() {
     let mut r = XorShift(0x0fed_cba9_8765_4321);
     for i in 0..300 {
         let special = if i % 50 == 0 { 1 } else { 0 };

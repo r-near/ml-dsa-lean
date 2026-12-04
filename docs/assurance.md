@@ -23,11 +23,11 @@ into `lean/Impl` and modeled there (`RustM` = `ok`, `fail` or `div`).
 |---|---|---|---|
 | `lean/headline-theorems.txt` | 412 | the API theorems of 1.1 to 1.4 and the arithmetic, codec, sampler and Keccak/SHAKE lemmas under them | `scripts/lean-check.sh` |
 | `lean/keccak4-theorems.txt` | 6 | the 4-way Keccak-f[1600] equals four scalar permutations | `scripts/lean-check.sh` |
-| `lean/fast-verify-theorems.txt` | 79 | the 4-way SHAKE128 sampler, ExpandA and Verify body against their scalar counterparts (1.5) | `scripts/lean-check.sh` |
+| `lean/fast-verify-theorems.txt` | 82 | the 4-way SHAKE128 sampler, ExpandA and Verify body against their scalar counterparts (1.5) | `scripts/lean-check.sh` |
 | `lean/witness-theorems.txt` | 146 | non-vacuity witnesses for the premises (1.6) | `scripts/witness-check.sh` |
 | `xspec/headline-theorems.txt` | 144 | `lean/Spec` equals an independent transcription (1.7); a separate Lean project | `scripts/xspec/check-axioms.sh` |
 
-The README states 412 and 85 (79 + 6); `scripts/check-readme-counts.py` fails if they drift from the lists. By name, the 412 include
+The README states 412 and 88 (82 + 6); `scripts/check-readme-counts.py` fails if they drift from the lists. By name, the 412 include
 30 `*_exact` (18 for the one-shot functions, 12 for prepared keys), 37 `*_div_iff`, 37 `*_partial`, 40 containing `prepared`, 38
 containing `correct`, 33 `Corr.*` and 32 naming one of the two optional checks of 1.4, that is containing `well_formed`,
 `WellFormed`, `SkWF`, `pk_from_sk`, `pk_check` or `skConsistent` (the `Proofs.SkWellFormed` and `Proofs.PkFromSk` sections of the

@@ -241,7 +241,8 @@ theorem bitlen_m_le (sp : Spec.Params) (hg : StdGamma2 sp) :
 def W1Row (sp : Spec.Params) {k : Nat} (U : Vector RPoly k) (r : Nat) (x : Array U32 256#usize) : Prop :=
   ReprInt x U[r]! ∧ ∀ (c : Nat) (hc : c < 256), 0 ≤ (U[r]!)[c]'hc ∧ (U[r]!)[c]'hc < sp.m
 
-/-- Steps 10-11, row by row: `w′_Approx[r] = NTT⁻¹(Â ẑ[r] − ĉ ∘ t̂₁[r])` (the fused `mac_row_pub`, then `ntt_inverse_pub`)
+/-- Steps 10-11, row by row: `w′_Approx[r] = NTT⁻¹(Â ẑ[r] − ĉ ∘ t̂₁[r])` (the fused `mac_row_mont_pub`, which leaves the row times
+`2⁻³²`, then `ntt_inverse_mont_pub`, which multiplies by `2³²`)
 and `w₁[r] = UseHint(h[r], w′_Approx[r])`. -/
 theorem verify_loop_spec {K L : Usize} {k ℓ : Nat} {ip : Impl.params.Params} {sp : Spec.Params}
     (hp : Params.Valid ip K L sp) (hg : StdGamma2 sp) (hL255 : L.val ≤ 255)
@@ -270,15 +271,15 @@ theorem verify_loop_spec {K L : Usize} {k ℓ : Nat} {ip : Impl.params.Params} {
       have hl2 : i.val < w1'.val.length := by rw [w1'.property]; exact hi'
       step with hA.index_spec i hik as ⟨a, ha⟩
       step with ht.index_spec i hik as ⟨a1, ha1⟩
-      step with mac_row_pub_spec_mv a A i.val hik ha z_hat Z hz c_hat a1 C T[i.val] hc ha1 hL255 as ⟨w_hat, hwh⟩
-      step with ntt_inverse_pub_spec w_hat hwh.canon as ⟨a3, ha3, ha3'⟩
+      step with mac_row_mont_pub_spec_mv a A i.val hik ha z_hat Z hz c_hat a1 C T[i.val] hc ha1 hL255 as ⟨w_hat, hwc, hwh⟩
+      step with ntt_inverse_mont_pub_spec w_hat hwc as ⟨a3, ha3, ha3'⟩
       step with hh.index_spec' i hik as ⟨a4, ha4⟩
       have hW : (NTTInvVec (MatrixVectorNTT A Z - ScalarVectorNTT C T))[i.val]! =
           NTTInv ((MatrixVectorNTT A Z)[i.val]! - MultiplyNTT C T[i.val]) := by
         rw [nttInvVec_getElem! _ _ hik, vsub_getElem! _ _ _ hik, scalarVectorNTT_getElem! _ _ _ hik,
           vget! T _ hik]
       have hrW : Repr a3 (NTTInvVec (MatrixVectorNTT A Z - ScalarVectorNTT C T))[i.val]! := by
-        rw [hW]; exact ⟨ha3, by rw [ha3', hwh.eq]⟩
+        rw [hW]; exact ⟨ha3, by rw [ha3', hwh]⟩
       have hrW' : Repr a3 ((NTTInvVec (MatrixVectorNTT A Z - ScalarVectorNTT C T))[i.val]'hik) := by
         rw [← vget! _ _ hik]; exact hrW
       step with poly_use_hint_pub_spec hp hg a4 H[i.val] ha4 a3 _ hrW' as ⟨a6, ha6, ha6'⟩
