@@ -20,8 +20,9 @@ include = ["/src/**/*.rs", "/README.md", "/LICENSE-MIT", "/LICENSE-APACHE"]
 # Optional: wipes the secret material the library handles. Dropping a prepared signing key wipes it; keygen, sign and the
 # key constructors wipe the decoded or derived secrets in their locals (K, s1, s2, t0, rho', rho'', the decoded key, and for Sign the mask y and the values derived from it in each attempt) and
 # the SHAKE states that absorbed a secret, before they return. The `api` module docs list what is not covered (moves of
-# the returned objects, the accepted signature, t0 and one K in KeyGen). Not part of the Lean proof: the
-# extracted code is the code without this feature.
+# the returned objects, the accepted signature, t0 and one K in KeyGen). The feature-on build is extracted and proved like
+# the default build (lean/ImplZ, lean/ProofsZ), including that each wipe leaves its buffer all zero; the volatile writes
+# and the stack clearing themselves are outside the extraction (docs/assurance.md lists that surface).
 # With the feature, each of the 24 `api` functions that handle secret data also clears the stack region its call used
 # before it returns (`src/api_cleared.rs`), with `zeroize::zeroize_stack`, which zeroize 1.9 added. zeroize 1.9's MSRV
 # (1.85) is below this crate's.
