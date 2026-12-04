@@ -98,7 +98,7 @@ fn barrier_u32(x: u32) -> u32 {
 /// `small_reduce` with its mask behind `barrier_u32` (so the identity on every target but RISC-V, where it keeps LLVM from
 /// turning the select into a branch). For the secret values of `mod_plus_minus`: there riscv32imac lowered `small_reduce`'s
 /// select to a branch (`add; bltu; add`) when its 16-CGU split changed, and BINSEC stalled on it (`hint_step_*`,
-/// `response_*`; checkct/results/expanda-x4/). Requires x < 2q; equal to `small_reduce` (`small_reduce_barrier_eq`).
+/// `response_*`; checkct/README.md). Requires x < 2q; equal to `small_reduce` (`Proofs.small_reduce_barrier_eq`).
 pub fn small_reduce_barrier(x: u32) -> u32 {
     let mask = 0u32.wrapping_sub((x >= Q) as u32);
     x.wrapping_sub(Q & barrier_u32(mask))
