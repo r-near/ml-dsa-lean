@@ -31,12 +31,14 @@ cell() {
   echo "################ painted $name ($(rustc $plus -V))"
   echo "command: ${envs[*]:-} cargo $plus test $prof ${cfg[*]:-} --features zeroize --test zeroize_stack"
   local log; log=$(mktemp)
+  # The cell passes only if cargo test itself passed (every test of the file, not just the scans) and all 24 rows are OK.
+  local rc=0 st
   env "${envs[@]}" cargo $plus test $prof "${cfg[@]}" --features zeroize --test zeroize_stack -- --nocapture --test-threads 4 2>&1 \
-    | grep -oE "ZSTACK-ROW .*|^test result.*|^error.*" > "$log"  # -o: with --nocapture, libtest's "test x ... " can precede a row
+    | grep -oE "ZSTACK-ROW .*|^test result.*|^error.*" > "$log" || { st=("${PIPESTATUS[@]}"); rc=${st[0]}; }  # -o: with --nocapture, libtest's "test x ... " can precede a row
   cat "$log"
   local n; n=$(grep -c " OK$" "$log"); rm -f "$log"
-  echo "cell $name: $n of 24 rows OK"
-  [ "$n" = 24 ] || fail=1
+  echo "cell $name: $n of 24 rows OK, cargo test exit $rc"
+  { [ "$n" = 24 ] && [ "$rc" = 0 ]; } || fail=1
   return 0
 }
 os=$(uname -s)
