@@ -187,14 +187,15 @@ impl Shake {
     /// Zeroizes the sponge: the 25 state lanes and the position. Only compiled with the `zeroize` feature. Code that
     /// absorbs or squeezes a secret calls it after the sponge's last use. A `Drop` impl would do the same, but Aeneas does
     /// not model `Drop`, so the call is explicit. The assignments are extracted and proved to zero the state and the
-    /// position (`lean/ProofsZ/Wipe.lean`); the volatile writes after them (`cfg(not(miri))`, outside the extraction, as
-    /// in `crate::wipe`) write the same zeros again.
+    /// position (`lean/ProofsZ/Wipe.lean`); the barrier and the volatile writes after them (`cfg(not(miri))`, outside the
+    /// extraction, as in `crate::wipe`, which says why the barrier is there) write the same zeros again.
     #[cfg(feature = "zeroize")]
     pub fn wipe(&mut self) {
         self.state = [0u64; 25];
         self.pos = 0;
         #[cfg(not(miri))]
         {
+            zeroize::optimization_barrier(self);
             zeroize::Zeroize::zeroize(&mut self.state);
             zeroize::Zeroize::zeroize(&mut self.pos);
         }

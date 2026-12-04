@@ -8,14 +8,16 @@
 #   miri            `cfg(miri)` selects the identity where the compiled build has `core::hint::black_box` (the identity on values),
 #                   so that the extraction sees plain code. Documented in docs/assurance.md (CT-1, CT-2). With `zeroize`,
 #                   `cfg(not(miri))` also adds code the extraction does not see that returns nothing and changes no value: the
-#                   volatile `zeroize` after each wipe's (extracted) assignment of zeros, the stack clear of src/api_cleared.rs,
+#                   barrier and volatile `zeroize` after each wipe's (extracted) assignment of zeros, the stack clear of
+#                   src/api_cleared.rs,
 #                   and `impl Drop for PreparedSk`.
 #   zeroize         `feature = "zeroize"`: wipes of secrets in Sign and KeyGen (and the secret-key decoders), and the `_into`
 #                   variants that KeyGen and pk_from_sk call instead of the by-value functions so that the wipes reach every
 #                   intermediate (`expand_s_into`, `compute_t_into`, `vec_power2round_into`). The zeroize build is extracted
 #                   too (lean/ImplZ, `scripts/extract.py --features zeroize`) and proved: every function equal to the default
 #                   build's (lean/ProofsZ/Eq, lean/ProofsZ/Into), every wipe zeroing its buffer (lean/ProofsZ/Wipe). Each wipe
-#                   is an extracted assignment of zeros followed by a volatile `zeroize` under `not(miri)` (miri entries). One wipe runs on a verify path: `sample_in_ball`'s, which Verify also calls
+#                   is an extracted assignment of zeros followed by `zeroize::optimization_barrier` and a volatile `zeroize` under
+#                   `not(miri)` (miri entries). One wipe runs on a verify path: `sample_in_ball`'s, which Verify also calls
 #                   (on public data; it changes no value). Also with `zeroize`, `api` is src/api_cleared.rs, which re-exports
 #                   the public-only functions of src/api.rs and wraps the 24 secret-handling ones (shim call, then, under
 #                   `not(miri)` only, `black_box` and `zeroize::zeroize_stack`); src/api.rs is compiled as the private
@@ -165,7 +167,7 @@ file: src/keccak.rs
 form: cfg
 item: fn wipe
 cfg: feature="zeroize"
-body: d57742e9abb004f956a784240ba6c3c88ca3153c429243824993b33d672929eb
+body: 2b49b9df05ff1c6e578ace9794756de8010480aa743f973c5fafe7a19e0b8ba3
 count: 1
 why: zeroize: wipe of secret material (Sign/KeyGen/secret-key decoders) in the zeroize build; the computed values are the same with and without it (lean/ProofsZ/Eq proves every function of the zeroize build equal to the default build's, lean/ProofsZ/Wipe that each wipe zeroes its buffer). Not on a verify path.
 
@@ -173,9 +175,9 @@ file: src/keccak.rs
 form: cfg
 item: stmt in fn wipe
 cfg: not(miri)
-body: 330da240a152c39002598b6d0b62430865f56d34a2d1e11ef08f68bf4a1c0036
+body: 966d31fdc37c7f2afa7fad0eddf4ba33638263e393199f2954cad8d0776df423
 count: 1
-why: miri: the volatile `zeroize::Zeroize::zeroize` over the sponge state and position that `Shake::wipe` has just set to zero with an assignment, which is extracted and proved to zero them (`ProofsZ.Wipe.shake_wipe`) (lean/ProofsZ/Wipe.lean). Outside the extraction (`--cfg miri`): it writes zeros over zeros and returns nothing, so it changes no value; its volatile writes are what the optimizer cannot remove as dead stores.
+why: miri: `zeroize::optimization_barrier`, then the volatile `zeroize::Zeroize::zeroize`, over the sponge state and position that `Shake::wipe` has just set to zero with an assignment, which is extracted and proved to zero them (`ProofsZ.Wipe.shake_wipe`) (lean/ProofsZ/Wipe.lean). Outside the extraction (`--cfg miri`): it writes zeros over zeros and returns nothing, so it changes no value; its volatile writes are what the optimizer must not remove as dead stores, and `zeroize::optimization_barrier` (an empty `asm!` that reads the buffer's address and returns nothing) before them keeps LLVM 22's dead-store elimination from deleting them together with the assignment (src/wipe.rs).
 
 file: src/keygen.rs
 form: cfg
@@ -533,7 +535,7 @@ item: mod wipe
 cfg: feature="zeroize"
 body: 01d9271ec4cba52f585540fb8ceeff65610c9e4380dcba4e0a281c7d80ff08b4
 count: 1
-why: zeroize: src/wipe.rs, the wipes: each assigns zeros (extracted in lean/ImplZ, proved to leave the buffer all zero in lean/ProofsZ/Wipe.lean), then runs the volatile `zeroize` under `not(miri)` (entries for src/wipe.rs). Only compiled with the feature.
+why: zeroize: src/wipe.rs, the wipes: each assigns zeros (extracted in lean/ImplZ, proved to leave the buffer all zero in lean/ProofsZ/Wipe.lean), then runs the barrier and the volatile `zeroize` under `not(miri)` (entries for src/wipe.rs). Only compiled with the feature.
 
 file: src/lib.rs
 form: cfg_attr
@@ -901,30 +903,30 @@ file: src/wipe.rs
 form: cfg
 item: stmt in fn wipe_bytes
 cfg: not(miri)
-body: cf3a0985a29881cc3e9071cd2048b9ca23f2f594b38de87242c91ed01f7ed883
+body: 63cbf4bcad4d78ae59de04cbfc8b821af555ddd8c33b4f4a99c69a2774d92132
 count: 1
-why: miri: the volatile `zeroize::Zeroize::zeroize` over the buffer the wipe has just set to zero with an assignment, which is extracted and proved to leave it all zero (lean/ProofsZ/Wipe.lean). Outside the extraction (`--cfg miri`): it writes zeros over zeros and returns nothing, so it changes no value; its volatile writes are what the optimizer cannot remove as dead stores.
+why: miri: `zeroize::optimization_barrier`, then the volatile `zeroize::Zeroize::zeroize`, over the buffer the wipe has just set to zero with an assignment, which is extracted and proved to leave it all zero (lean/ProofsZ/Wipe.lean). Outside the extraction (`--cfg miri`): it writes zeros over zeros and returns nothing, so it changes no value; its volatile writes are what the optimizer must not remove as dead stores, and `zeroize::optimization_barrier` (an empty `asm!` that reads the buffer's address and returns nothing) before them keeps LLVM 22's dead-store elimination from deleting them together with the assignment (src/wipe.rs).
 
 file: src/wipe.rs
 form: cfg
 item: stmt in fn wipe_hint
 cfg: not(miri)
-body: cf3a0985a29881cc3e9071cd2048b9ca23f2f594b38de87242c91ed01f7ed883
+body: 63cbf4bcad4d78ae59de04cbfc8b821af555ddd8c33b4f4a99c69a2774d92132
 count: 1
-why: miri: the volatile `zeroize::Zeroize::zeroize` over the buffer the wipe has just set to zero with an assignment, which is extracted and proved to leave it all zero (lean/ProofsZ/Wipe.lean). Outside the extraction (`--cfg miri`): it writes zeros over zeros and returns nothing, so it changes no value; its volatile writes are what the optimizer cannot remove as dead stores.
+why: miri: `zeroize::optimization_barrier`, then the volatile `zeroize::Zeroize::zeroize`, over the buffer the wipe has just set to zero with an assignment, which is extracted and proved to leave it all zero (lean/ProofsZ/Wipe.lean). Outside the extraction (`--cfg miri`): it writes zeros over zeros and returns nothing, so it changes no value; its volatile writes are what the optimizer must not remove as dead stores, and `zeroize::optimization_barrier` (an empty `asm!` that reads the buffer's address and returns nothing) before them keeps LLVM 22's dead-store elimination from deleting them together with the assignment (src/wipe.rs).
 
 file: src/wipe.rs
 form: cfg
 item: stmt in fn wipe_poly
 cfg: not(miri)
-body: cf3a0985a29881cc3e9071cd2048b9ca23f2f594b38de87242c91ed01f7ed883
+body: 63cbf4bcad4d78ae59de04cbfc8b821af555ddd8c33b4f4a99c69a2774d92132
 count: 1
-why: miri: the volatile `zeroize::Zeroize::zeroize` over the buffer the wipe has just set to zero with an assignment, which is extracted and proved to leave it all zero (lean/ProofsZ/Wipe.lean). Outside the extraction (`--cfg miri`): it writes zeros over zeros and returns nothing, so it changes no value; its volatile writes are what the optimizer cannot remove as dead stores.
+why: miri: `zeroize::optimization_barrier`, then the volatile `zeroize::Zeroize::zeroize`, over the buffer the wipe has just set to zero with an assignment, which is extracted and proved to leave it all zero (lean/ProofsZ/Wipe.lean). Outside the extraction (`--cfg miri`): it writes zeros over zeros and returns nothing, so it changes no value; its volatile writes are what the optimizer must not remove as dead stores, and `zeroize::optimization_barrier` (an empty `asm!` that reads the buffer's address and returns nothing) before them keeps LLVM 22's dead-store elimination from deleting them together with the assignment (src/wipe.rs).
 
 file: src/wipe.rs
 form: cfg
 item: stmt in fn wipe_vec
 cfg: not(miri)
-body: cf3a0985a29881cc3e9071cd2048b9ca23f2f594b38de87242c91ed01f7ed883
+body: 63cbf4bcad4d78ae59de04cbfc8b821af555ddd8c33b4f4a99c69a2774d92132
 count: 1
-why: miri: the volatile `zeroize::Zeroize::zeroize` over the buffer the wipe has just set to zero with an assignment, which is extracted and proved to leave it all zero (lean/ProofsZ/Wipe.lean). Outside the extraction (`--cfg miri`): it writes zeros over zeros and returns nothing, so it changes no value; its volatile writes are what the optimizer cannot remove as dead stores.
+why: miri: `zeroize::optimization_barrier`, then the volatile `zeroize::Zeroize::zeroize`, over the buffer the wipe has just set to zero with an assignment, which is extracted and proved to leave it all zero (lean/ProofsZ/Wipe.lean). Outside the extraction (`--cfg miri`): it writes zeros over zeros and returns nothing, so it changes no value; its volatile writes are what the optimizer must not remove as dead stores, and `zeroize::optimization_barrier` (an empty `asm!` that reads the buffer's address and returns nothing) before them keeps LLVM 22's dead-store elimination from deleting them together with the assignment (src/wipe.rs).
