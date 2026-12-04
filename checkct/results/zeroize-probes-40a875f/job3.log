@@ -1,0 +1,16 @@
+job3 start 2026-12-04 00:28:45
+driver package override appended to checkct/.cargo/config.toml: [profile.release.package.driver] overflow-checks = true 
+toolchain for PROFILE=nearcore-exact-novec (checkct/rust-toolchain.toml: channel = "1.95.0", RUSTC_BOOTSTRAP=1):
+zeroize feature enabled (zeroize =1.9.1); driver manifest: zeroize = { version = "=1.9.1", default-features = false, optional = true } zeroize = ["dep:zeroize"] default = ["zeroize"] 
+driver .comment (x86_64-unknown-linux-gnu): rustc version 1.95.0 (59807616e 2026-04-14)|Linker: LLD 22.1.2 (/checkout/src/llvm-project/llvm 1cb4e3833c1919c2e6fb579a23ac0e2b22587b7e)|
+selected 5 probes
+done x86_64-unknown-linux-gnu driver::signing::hint_step_65 secure
+done x86_64-unknown-linux-gnu driver::signing::hint_step_87 secure
+done x86_64-unknown-linux-gnu driver::extra::control_early_exit_44 insecure
+done x86_64-unknown-linux-gnu driver::zeroize_probes::expand_s_into_87 insecure
+done x86_64-unknown-linux-gnu driver::zeroize_probes::expand_s_into_44 insecure
+== x86_64-nearcore-exact-novec-zeroize-rerun: 5 probes;       3 insecure       2 secure 
+   analyzed ELF 6c0c2f82408ffa0c72b3e5383b827e887102ffba8e5f26c44ef89727b2285652
+== kernel OOM kills since 2026-12-04 00:28:45: 0
+== containers named ctz- still present: 
+JOB3 END 2026-12-04 00:39:51

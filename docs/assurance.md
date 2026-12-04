@@ -155,7 +155,8 @@ Verify handles only public data, so it has no probes; the property matters for K
 The latest full sweep is at tree 1d8b5c5. Since then, `src/` has changed beyond comments only in `zeroize`-gated code (1d104f4). At
 7b5485d the driver of every default-build cell of that sweep is identical, function by function, to the 1d8b5c5 driver. This is an
 address-masked comparison, not a verdict. The rebuilt 1d8b5c5 drivers have the SHA-256 of the ELFs the sweep analyzed. The two
-`ZEROIZE=1` cells were rerun at 7b5485d (`checkct/results/sweep-7b5485d/`). The sweep's probes are the secret-touching steps of KeyGen
+`ZEROIZE=1` cells were rerun at 7b5485d (`checkct/results/sweep-7b5485d/`), and again at 40a875f with probes of the zeroize-only
+code (`checkct/results/zeroize-probes-40a875f/`; the default-build drivers with those probes added are still identical). The sweep's probes are the secret-touching steps of KeyGen
 and Sign (`checkct/README.md`) on x86_64 (`default`, `nearcore`, `nearcore-novec`, `nearcore-exact`, `nearcore-exact-novec`, and
 `ZEROIZE=1` builds), thumbv7em, riscv32imac and AArch64 without NEON. Secure / expected insecure: 109/5 of 114 probes on x86_64
 `default`, 108/5 of 113 on `nearcore`, `nearcore-novec` and `nearcore-exact-novec`, 110/4 of 114 on thumbv7em; riscv32imac 101/6 with 7
@@ -172,12 +173,16 @@ controls. Limits:
   `hint_step` and `response` in that build, and the `-novec` result is about a different binary. In builds with AVX2 target features, and in
   AArch64 builds with NEON, the probes that contain vector code cannot be lifted (so macOS and Apple Silicon builds have no coverage). A
   few riscv32imac and AArch64 probes are solver stalls.
-- ExpandS is covered only through its per-nibble helper. Verdicts hold for the builds measured. The sweep binaries are built without
-  `zeroize`. The two `ZEROIZE=1` x86_64 cells (`default`, `nearcore-exact-novec`), rerun at 7b5485d, gave the same verdicts as at
-  1d8b5c5 (109/5 of 114 and 108/5 of 113). Of the zeroize-only code of 1d104f4, from the source, their probes run only the
-  `pack_signed` wipe (through `sk_encode_*`). None of these has a zeroize probe: `compute_t_into`, `vec_power2round_into`,
-  `expand_s_into`, whole KeyGen and `pk_from_sk`, and the functions only the excluded whole-Sign censuses reach (`sample_in_ball`
-  with its wipe, `sig_encode`, `sign_prepared_internal`).
+- ExpandS is covered only through its per-nibble helper: a probe of the whole of it stops at its public accept test. Verdicts hold
+  for the builds measured; the sweep binaries are built without `zeroize`.
+- **`zeroize` builds** (`checkct/results/zeroize-probes-40a875f/`): two x86_64 cells (`default`, `nearcore-exact-novec`), rerun in
+  full at 40a875f with probes of the zeroize-only code: 119/11 of 130 and 118/11 of 129 secure / expected insecure, no verdict
+  changed from the earlier zeroize runs. `compute_t_into`, `vec_power2round_into`, `Shake::wipe` and the byte-array `Zeroize` are
+  secure in both, and whole `pk_from_sk` is secure under `nearcore-exact-novec` (`unknown` under `default`, cut at a vector
+  instruction). `expand_s_into` and whole KeyGen stop at a rejection test on a value that is public or ends up in pk (as
+  `rej_bounded_poly` and ExpandA). `sample_in_ball`, with c-tilde secret as for a rejected attempt whose c-tilde is never
+  published, is insecure at its accept test, a leak of that unpublished value, and is analyzed no further. So the samplers' wipes
+  have no verdict in context: they have secure standalone probes and an object-code reading only.
 
 Three real leaks were found and fixed (CT-1, CT-2, CT-3). The sweep tables, reruns and stop sites: history §4 and `checkct/README.md`.
 

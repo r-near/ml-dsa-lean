@@ -1,0 +1,45 @@
+
+driver::zeroize_probes::expand_s_into_44  insecure
+   leak  0x24af53  jne    24af70 <driver::sampling::rej_bounded_poly+0x1b0>   [src/sampling.rs:512]   in driver::sampling::coeff_from_half_byte
+   leak  0x24af5b  jne    24afa1 <driver::sampling::rej_bounded_poly+0x1e1>   [src/sampling.rs:512]   in driver::sampling::coeff_from_half_byte
+   last  after 7194 steps: 0x24af5b  jne    24afa1 <driver::sampling::rej_bounded_poly+0x1e1>   [src/sampling.rs:512]   in driver::sampling::coeff_from_half_byte   prev: shr    $0x4,%cl ; cmp    $0xf,%cl
+   stat: pending paths                    4
+   stat: visited instructions (unrolled)  7194
+   stat: [checkct:info] 294 / 296 control flow checks pass
+
+driver::zeroize_probes::expand_s_into_65  insecure
+   leak  0x24b083  jbe    24b0a0 <driver::sampling::rej_bounded_poly+0x2e0>   [src/sampling.rs:515]   in driver::sampling::coeff_from_half_byte
+   leak  0x24b088  jbe    24b0bb <driver::sampling::rej_bounded_poly+0x2fb>   [src/sampling.rs:515]   in driver::sampling::coeff_from_half_byte
+   last  after 7317 steps: 0x24b083  jbe    24b0a0 <driver::sampling::rej_bounded_poly+0x2e0>   [src/sampling.rs:515]   in driver::sampling::coeff_from_half_byte   prev: and    $0xf,%dl ; cmp    $0x8,%dl
+   stat: pending paths                    13
+   stat: visited instructions (unrolled)  7317
+   stat: [checkct:info] 319 / 321 control flow checks pass
+
+driver::zeroize_probes::expand_s_into_87  insecure
+   leak  0x24af53  jne    24af70 <driver::sampling::rej_bounded_poly+0x1b0>   [src/sampling.rs:512]   in driver::sampling::coeff_from_half_byte
+   leak  0x24af5b  jne    24afa1 <driver::sampling::rej_bounded_poly+0x1e1>   [src/sampling.rs:512]   in driver::sampling::coeff_from_half_byte
+   last  after 9218 steps: 0x24af5b  jne    24afa1 <driver::sampling::rej_bounded_poly+0x1e1>   [src/sampling.rs:512]   in driver::sampling::coeff_from_half_byte   prev: shr    $0x4,%cl ; cmp    $0xf,%cl
+   stat: pending paths                    4
+   stat: visited instructions (unrolled)  9218
+   stat: [checkct:info] 2238 / 2240 control flow checks pass
+
+driver::zeroize_probes::sample_in_ball_44  insecure
+   leak  0x24abf8  jae    24ac19 <driver::sampling::sample_in_ball+0x249>   [src/sampling.rs:36]   in driver::sampling::sample_in_ball
+   last  after 7097 steps: 0x24abf8  jae    24ac19 <driver::sampling::sample_in_ball+0x249>   [src/sampling.rs:36]   in driver::sampling::sample_in_ball   prev: movzbl %al,%eax ; cmp    %rax,%r12
+   stat: pending paths                    6
+   stat: visited instructions (unrolled)  7097
+   stat: [checkct:info] 273 / 274 control flow checks pass
+
+driver::zeroize_probes::sample_in_ball_65  insecure
+   leak  0x24abf8  jae    24ac19 <driver::sampling::sample_in_ball+0x249>   [src/sampling.rs:36]   in driver::sampling::sample_in_ball
+   last  after 7161 steps: 0x24abf8  jae    24ac19 <driver::sampling::sample_in_ball+0x249>   [src/sampling.rs:36]   in driver::sampling::sample_in_ball   prev: movzbl %al,%eax ; cmp    %rax,%r12
+   stat: pending paths                    7
+   stat: visited instructions (unrolled)  7161
+   stat: [checkct:info] 287 / 288 control flow checks pass
+
+driver::zeroize_probes::sample_in_ball_87  insecure
+   leak  0x24abf8  jae    24ac19 <driver::sampling::sample_in_ball+0x249>   [src/sampling.rs:36]   in driver::sampling::sample_in_ball
+   last  after 7239 steps: 0x24abf8  jae    24ac19 <driver::sampling::sample_in_ball+0x249>   [src/sampling.rs:36]   in driver::sampling::sample_in_ball   prev: movzbl %al,%eax ; cmp    %rax,%r12
+   stat: pending paths                    9
+   stat: visited instructions (unrolled)  7239
+   stat: [checkct:info] 303 / 304 control flow checks pass

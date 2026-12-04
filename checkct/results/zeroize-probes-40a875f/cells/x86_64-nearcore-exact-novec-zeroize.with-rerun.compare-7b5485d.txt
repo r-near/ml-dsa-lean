@@ -1,0 +1,21 @@
+COUNTS   prepare_sk_65: secure   old: 0 1661494 143838/143838; new: 0 1657533 139870/139870
+COUNTS   prepare_sk_87: secure   old: 0 2782724 239287/239287; new: 0 2775433 231991/231991
+COUNTS   signing_key_65: secure   old: 0 1672791 150145/150145; new: 0 1668830 146177/146177
+COUNTS   signing_key_87: secure   old: 0 2799953 249786/249786; new: 0 2792662 242490/242490
+ONLY-NEW compute_t_into_1x1: secure
+ONLY-NEW compute_t_into_44: secure
+ONLY-NEW compute_t_into_65: secure
+ONLY-NEW compute_t_into_87: secure
+ONLY-NEW expand_s_into_44: insecure
+ONLY-NEW expand_s_into_65: insecure
+ONLY-NEW expand_s_into_87: insecure
+ONLY-NEW sample_in_ball_44: insecure
+ONLY-NEW sample_in_ball_65: insecure
+ONLY-NEW sample_in_ball_87: insecure
+ONLY-NEW shake_wipe: secure
+ONLY-NEW vec_power2round_into_44: secure
+ONLY-NEW vec_power2round_into_65: secure
+ONLY-NEW vec_power2round_into_87: secure
+ONLY-NEW zeroize_u8_66: secure
+ONLY-NEW zeroize_u8_8: secure
+113 probes in both: 109 identical in verdict and counts, 4 same verdict with different counts, 0 different verdict; only in old 0, only in new 16

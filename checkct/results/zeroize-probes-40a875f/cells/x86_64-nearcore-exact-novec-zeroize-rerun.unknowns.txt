@@ -1,0 +1,37 @@
+
+driver::extra::control_early_exit_44  insecure
+   leak  0x238ddd  jae    2391e5 <driver::extra::control_early_exit_44+0x535>   [checkct/driver/src/extra.rs:221]   in driver::extra::control_early_exit_fn
+   leak  0x238e7d  ja     2391e5 <driver::extra::control_early_exit_44+0x535>   [checkct/driver/src/extra.rs:221]   in driver::extra::control_early_exit_fn
+   leak  0x238f0d  ja     2391e5 <driver::extra::control_early_exit_44+0x535>   [checkct/driver/src/extra.rs:221]   in driver::extra::control_early_exit_fn
+   leak  0x238f9d  ja     2391e5 <driver::extra::control_early_exit_44+0x535>   [checkct/driver/src/extra.rs:221]   in driver::extra::control_early_exit_fn
+   leak  0x23902d  ja     2391e5 <driver::extra::control_early_exit_44+0x535>   [checkct/driver/src/extra.rs:221]   in driver::extra::control_early_exit_fn
+   leak  0x2390bd  ja     2391e5 <driver::extra::control_early_exit_44+0x535>   [checkct/driver/src/extra.rs:221]   in driver::extra::control_early_exit_fn
+   leak  0x23914d  ja     2391e5 <driver::extra::control_early_exit_44+0x535>   [checkct/driver/src/extra.rs:221]   in driver::extra::control_early_exit_fn
+   leak  0x2391d3  ja     2391e5 <driver::extra::control_early_exit_44+0x535>   [checkct/driver/src/extra.rs:221]   in driver::extra::control_early_exit_fn
+   stat: pending paths                    0
+   stat: visited instructions (unrolled)  76540
+   stat: [checkct:info] 15799 / 15807 control flow checks pass
+
+driver::signing::hint_step_65  secure
+   stat: pending paths                    0
+   stat: visited instructions (unrolled)  460413
+   stat: [checkct:info] 36856 / 36856 control flow checks pass
+
+driver::signing::hint_step_87  secure
+   stat: pending paths                    0
+   stat: visited instructions (unrolled)  608549
+   stat: [checkct:info] 48067 / 48067 control flow checks pass
+
+driver::zeroize_probes::expand_s_into_44  insecure
+   leak  0x25c1bf  jne    25c1e0 <driver::sampling::rej_bounded_poly+0x210>   [src/sampling.rs:512]   in driver::sampling::coeff_from_half_byte
+   leak  0x25c1c6  jne    25c210 <driver::sampling::rej_bounded_poly+0x240>   [src/sampling.rs:512]   in driver::sampling::coeff_from_half_byte
+   stat: pending paths                    4
+   stat: visited instructions (unrolled)  5489
+   stat: [checkct:info] 319 / 321 control flow checks pass
+
+driver::zeroize_probes::expand_s_into_87  insecure
+   leak  0x25c1bf  jne    25c1e0 <driver::sampling::rej_bounded_poly+0x210>   [src/sampling.rs:512]   in driver::sampling::coeff_from_half_byte
+   leak  0x25c1c6  jne    25c210 <driver::sampling::rej_bounded_poly+0x240>   [src/sampling.rs:512]   in driver::sampling::coeff_from_half_byte
+   stat: pending paths                    3
+   stat: visited instructions (unrolled)  6548
+   stat: [checkct:info] 1357 / 1359 control flow checks pass

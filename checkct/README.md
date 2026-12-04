@@ -116,7 +116,9 @@ so that no overflow-check guard is left on a secret value, CT-3 in `docs/assuran
 comparison below is probe by probe against its TSVs.
 
 Method: `run-select.sh` (AArch64: `aarch64.sh` with `NONEON=1`), `ONLY=.`, one container per target and profile,
-`EXCLUDE=census_sign` (the censuses ran separately, below). The x86_64 checkct-profile, `nearcore`, `dispatch` and
+`EXCLUDE=census_sign` (the censuses ran separately, below; with `ZEROIZE=1` since the zeroize probes, use
+`EXCLUDE='census_sign|whole_'`, since the `whole_*` probes need up to 7 GB each and run separately, see
+`results/zeroize-probes-40a875f/`). The x86_64 checkct-profile, `nearcore`, `dispatch` and
 `nearcore-dispatch` runs, thumbv7em, riscv32imac and AArch64: `TIMEOUT=3600`, `JOBS=4`, 32 GB cap per container. The three
 `nearcore-exact*` runs: `TIMEOUT=600`, `JOBS=8`, 8 GB cap (a first pass with a 20 GB cap kept no driver binaries, which `unknowns.py`
 needs, and was rerun with `OUT` set; the rerun is the recorded one). Up to eight containers ran at the same time on one Linux machine

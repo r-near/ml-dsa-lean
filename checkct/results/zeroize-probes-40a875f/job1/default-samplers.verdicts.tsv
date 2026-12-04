@@ -1,0 +1,6 @@
+expand_s_into_44	insecure	4	7194	294/296	leak jne 0x24af53 src/sampling.rs:512 driver::sampling::coeff_from_half_byte; leak jne 0x24af5b src/sampling.rs:512 driver::sampling::coeff_from_half_byte
+expand_s_into_65	insecure	13	7317	319/321	leak jbe 0x24b083 src/sampling.rs:515 driver::sampling::coeff_from_half_byte; leak jbe 0x24b088 src/sampling.rs:515 driver::sampling::coeff_from_half_byte
+expand_s_into_87	insecure	4	9218	2238/2240	leak jne 0x24af53 src/sampling.rs:512 driver::sampling::coeff_from_half_byte; leak jne 0x24af5b src/sampling.rs:512 driver::sampling::coeff_from_half_byte
+sample_in_ball_44	insecure	6	7097	273/274	leak jae 0x24abf8 src/sampling.rs:36 driver::sampling::sample_in_ball
+sample_in_ball_65	insecure	7	7161	287/288	leak jae 0x24abf8 src/sampling.rs:36 driver::sampling::sample_in_ball
+sample_in_ball_87	insecure	9	7239	303/304	leak jae 0x24abf8 src/sampling.rs:36 driver::sampling::sample_in_ball

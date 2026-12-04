@@ -37,9 +37,18 @@ mod sampling;
 #[allow(dead_code, unexpected_cfgs)]
 #[path = "../../../src/sign.rs"]
 mod sign;
+#[cfg(not(feature = "zeroize"))]
 #[allow(dead_code, unexpected_cfgs)]
 #[path = "../../../src/keygen.rs"]
 mod keygen;
+// ZEROIZE=1 builds only: the same file, copied by build.rs with its `//!` lines made plain comments (`include!` takes no
+// inner attributes), so that the probes of the `zeroize`-only `_into` functions can be a child module and call them.
+#[cfg(feature = "zeroize")]
+#[allow(dead_code, unexpected_cfgs)]
+mod keygen {
+    include!(concat!(env!("OUT_DIR"), "/keygen.rs"));
+    mod zeroize_probes;
+}
 // The verify-only arithmetic that `verify.rs` calls (public data only; the probes never reach it).
 #[allow(dead_code, unexpected_cfgs)]
 #[path = "../../../src/verify_arith.rs"]
@@ -60,6 +69,8 @@ mod probes;
 mod rng;
 mod signing;
 mod split;
+#[cfg(feature = "zeroize")]
+mod zeroize_probes;
 
 #[unsafe(no_mangle)]
 pub extern "C" fn _start() -> ! {

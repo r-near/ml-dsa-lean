@@ -1,0 +1,124 @@
+## default-leaf (ELF 560859cd298d78f182dbbbccc4fe175c38a71a6b82f1dedc6b73a9f7a6ef7cc2)
+driver::zeroize_probes::whole_keygen_44
+    calls <driver::keygen::keygen_internal::<4, 4>>
+driver::keygen::zeroize_probes::compute_t_into_44
+    calls <driver::keygen::compute_t_into::<4, 4>>
+driver::keygen::zeroize_probes::compute_t_into_65
+    calls <driver::keygen::compute_t_into::<6, 5>>
+driver::keygen::zeroize_probes::compute_t_into_87
+    calls <driver::keygen::compute_t_into::<8, 7>>
+driver::keygen::zeroize_probes::compute_t_into_1x1
+    calls <driver::keygen::compute_t_into::<1, 1>>
+driver::keygen::zeroize_probes::whole_pk_from_sk_44
+    calls <driver::keygen::pk_from_sk::<4, 4>>
+driver::keygen::zeroize_probes::whole_pk_from_sk_65
+    calls <driver::keygen::pk_from_sk::<6, 5>>
+driver::keygen::zeroize_probes::whole_pk_from_sk_87
+    calls <driver::keygen::pk_from_sk::<8, 7>>
+driver::keygen::zeroize_probes::vec_power2round_into_44
+    calls <driver::keygen::vec_power2round_into::<4>>
+driver::keygen::zeroize_probes::vec_power2round_into_65
+    calls <driver::keygen::vec_power2round_into::<6>>
+driver::keygen::zeroize_probes::vec_power2round_into_87
+    calls <driver::keygen::vec_power2round_into::<8>>
+driver::keygen::pk_from_sk::<4, 4>
+    calls <driver::encode::sk_is_well_formed::<4, 4>>
+    calls <driver::encode::sk_decode_into::<4, 4>>
+    calls <driver::sampling::expand_a::<4, 4>>
+    calls <driver::keygen::compute_t_into::<4, 4>>
+    calls <driver::encode::pk_encode::<4>>
+driver::keygen::pk_from_sk::<6, 5>
+    calls <driver::encode::sk_is_well_formed::<6, 5>>
+    calls <driver::encode::sk_decode_into::<6, 5>>
+    calls <driver::sampling::expand_a::<6, 5>>
+    calls <driver::keygen::compute_t_into::<6, 5>>
+    calls <driver::keygen::vec_power2round_into::<6>>
+    calls <driver::encode::pk_encode::<6>>
+driver::keygen::pk_from_sk::<8, 7>
+    calls <driver::encode::sk_is_well_formed::<8, 7>>
+    calls <driver::encode::sk_decode_into::<8, 7>>
+    calls <driver::sampling::expand_a::<8, 7>>
+    calls <driver::keygen::compute_t_into::<8, 7>>
+    calls <driver::keygen::vec_power2round_into::<8>>
+    calls <driver::encode::pk_encode::<8>>
+driver::keygen::compute_t_into::<1, 1>
+    calls <driver::ntt::ntt_body_mut>
+    calls <driver::ntt::ntt_inverse_body_mut>
+driver::keygen::compute_t_into::<4, 4>
+    calls <driver::ntt::ntt_body_mut>
+    calls <driver::ntt::matrix_vector_ntt_into::<4, 4>>
+    calls <driver::ntt::ntt_inverse_body_mut>
+driver::keygen::compute_t_into::<6, 5>
+    calls <driver::ntt::ntt_vec_into::<5>>
+    calls <driver::ntt::matrix_vector_ntt_into::<6, 5>>
+    calls <driver::ntt::ntt_inverse_body_mut>
+driver::keygen::compute_t_into::<8, 7>
+    calls <driver::ntt::ntt_vec_into::<7>>
+    calls <driver::ntt::matrix_vector_ntt_into::<8, 7>>
+    calls <driver::ntt::ntt_inverse_body_mut>
+driver::keygen::keygen_internal::<4, 4>
+    calls <driver::sampling::expand_a::<4, 4>>
+    calls <driver::sampling::expand_s_into::<4, 4>>
+    calls <driver::keygen::compute_t_into::<4, 4>>
+    calls <driver::encode::pk_encode::<4>>
+    calls <driver::encode::sk_encode::<4, 4>>
+driver::keygen::vec_power2round_into::<4>
+driver::keygen::vec_power2round_into::<6>
+driver::keygen::vec_power2round_into::<8>
+## nearcore-exact-novec-leaf (ELF 6c0c2f82408ffa0c72b3e5383b827e887102ffba8e5f26c44ef89727b2285652)
+driver::keygen::compute_t_into::<4, 4>
+    calls <driver::ntt::ntt_body_mut>
+    calls <driver::ntt::matrix_vector_ntt_into::<4, 4>>
+    calls <driver::ntt::ntt_inverse_body_mut>
+driver::keygen::compute_t_into::<6, 5>
+    calls <driver::ntt::ntt_vec_into::<5>>
+    calls <driver::ntt::ntt_inverse_body_mut>
+driver::keygen::compute_t_into::<8, 7>
+    calls <driver::ntt::ntt_vec_into::<7>>
+    calls <driver::ntt::ntt_inverse_body_mut>
+driver::keygen::vec_power2round_into::<4>
+driver::keygen::vec_power2round_into::<6>
+driver::keygen::vec_power2round_into::<8>
+driver::zeroize_probes::whole_keygen_44
+    calls <driver::api::keygen_44>
+driver::api::keygen_44
+    calls <driver::sampling::expand_a::<4, 4>>
+    calls <driver::sampling::expand_s_into::<4, 4>>
+    calls <driver::keygen::compute_t_into::<4, 4>>
+    calls <driver::keygen::vec_power2round_into::<4>>
+    calls <driver::encode::pk_encode::<4>>
+    calls <driver::encode::sk_encode::<4, 4>>
+driver::keygen::zeroize_probes::compute_t_into_44
+    calls <driver::keygen::compute_t_into::<4, 4>>
+driver::keygen::zeroize_probes::compute_t_into_65
+    calls <driver::keygen::compute_t_into::<6, 5>>
+driver::keygen::zeroize_probes::compute_t_into_87
+    calls <driver::keygen::compute_t_into::<8, 7>>
+driver::keygen::zeroize_probes::compute_t_into_1x1
+    calls <driver::ntt::ntt_body_mut>
+    calls <driver::ntt::ntt_inverse_body_mut>
+driver::keygen::zeroize_probes::whole_pk_from_sk_44
+    calls <driver::encode::sk_is_well_formed::<4, 4>>
+    calls <driver::encode::sk_decode_into::<4, 4>>
+    calls <driver::sampling::expand_a::<4, 4>>
+    calls <driver::keygen::compute_t_into::<4, 4>>
+    calls <driver::keygen::vec_power2round_into::<4>>
+    calls <driver::encode::pk_encode::<4>>
+driver::keygen::zeroize_probes::whole_pk_from_sk_65
+    calls <driver::encode::sk_is_well_formed::<6, 5>>
+    calls <driver::encode::sk_decode_into::<6, 5>>
+    calls <driver::sampling::expand_a::<6, 5>>
+    calls <driver::keygen::compute_t_into::<6, 5>>
+    calls <driver::keygen::vec_power2round_into::<6>>
+driver::keygen::zeroize_probes::whole_pk_from_sk_87
+    calls <driver::encode::sk_is_well_formed::<8, 7>>
+    calls <driver::encode::sk_decode_into::<8, 7>>
+    calls <driver::sampling::expand_a::<8, 7>>
+    calls <driver::keygen::compute_t_into::<8, 7>>
+    calls <driver::keygen::vec_power2round_into::<8>>
+driver::keygen::zeroize_probes::vec_power2round_into_44
+    calls <driver::keygen::vec_power2round_into::<4>>
+driver::keygen::zeroize_probes::vec_power2round_into_65
+    calls <driver::keygen::vec_power2round_into::<6>>
+driver::keygen::zeroize_probes::vec_power2round_into_87
+    calls <driver::keygen::vec_power2round_into::<8>>

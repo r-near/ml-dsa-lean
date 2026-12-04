@@ -1,0 +1,314 @@
+diff -ruN new/checkct/driver/build.rs old/checkct/driver/build.rs
+--- new/checkct/driver/build.rs	2026-12-03 12:11:10
++++ old/checkct/driver/build.rs	1969-12-31 16:00:00
+@@ -1,33 +0,0 @@
+-//! Only does something in a `zeroize` build of the driver (run-select.sh `ZEROIZE=1` adds the feature to its working copy
+-//! of the manifest). It then copies src/keygen.rs to OUT_DIR with every `//!` line turned into a plain `//` comment, so
+-//! that main.rs can `include!` it as the body of the `keygen` module (`include!` takes no inner attributes) and give that
+-//! module the child `keygen::zeroize_probes`, which may call the private `compute_t_into` and `vec_power2round_into`.
+-//! Nothing else changes and every line keeps its number, so the debug line info of the copy points at the same lines as
+-//! src/keygen.rs. Without the feature, main.rs includes src/keygen.rs with `#[path]` as before and this writes nothing.
+-use std::{env, fs, path::Path};
+-
+-fn main() {
+-    println!("cargo:rerun-if-changed=build.rs");
+-    println!("cargo:rerun-if-changed=../../src/keygen.rs");
+-    if env::var_os("CARGO_FEATURE_ZEROIZE").is_none() {
+-        return;
+-    }
+-    let src = fs::read_to_string("../../src/keygen.rs").expect("read ../../src/keygen.rs");
+-    let mut out = String::with_capacity(src.len());
+-    for line in src.split('\n') {
+-        // Inner attributes other than doc comments cannot be rewritten this way; fail rather than build something else.
+-        assert!(!line.trim_start().starts_with("#!["), "src/keygen.rs has an inner attribute: {line}");
+-        match line.strip_prefix("//!") {
+-            Some(rest) => {
+-                out.push_str("//");
+-                out.push_str(rest);
+-            }
+-            None => out.push_str(line),
+-        }
+-        out.push('\n');
+-    }
+-    out.pop(); // split('\n') yields one more piece than there are newlines
+-    assert_eq!(out.lines().count(), src.lines().count());
+-    let dst = Path::new(&env::var("OUT_DIR").expect("OUT_DIR")).join("keygen.rs");
+-    fs::write(&dst, out).expect("write OUT_DIR/keygen.rs");
+-}
+diff -ruN new/checkct/driver/src/keygen/zeroize_probes.rs old/checkct/driver/src/keygen/zeroize_probes.rs
+--- new/checkct/driver/src/keygen/zeroize_probes.rs	2026-12-03 12:11:10
++++ old/checkct/driver/src/keygen/zeroize_probes.rs	1969-12-31 16:00:00
+@@ -1,141 +0,0 @@
+-//! `ZEROIZE=1` only: probes of the `zeroize`-only KeyGen functions of `src/keygen.rs` (`compute_t_into`,
+-//! `vec_power2round_into`) and of the whole `pk_from_sk`. This module is a child of the driver's `keygen` module, which in
+-//! a zeroize build is src/keygen.rs itself (copied by build.rs, see main.rs), so the probes call the private functions
+-//! that `keygen_internal` and `pk_check` call, not copies of them (`extra.rs` `compute_t` and `vec_power2round` are copies
+-//! of the default-build functions). Every input is secret unless a comment says it is public, as in `extra.rs`: A-hat is
+-//! public (derived from the public rho), s1, s2 and t are secret.
+-use super::{compute_t_into, pk_from_sk, vec_power2round_into};
+-use crate::probes::secret_vec;
+-use crate::rng::{PrivateRng, PublicRng};
+-use crate::{encode, field, params};
+-use checkct_macros::checkct;
+-use core::hint::black_box;
+-use params::Params;
+-
+-type Vecn<const N: usize> = [[u32; 256]; N];
+-
+-macro_rules! probe {
+-    ($name:ident, $body:expr) => {
+-        #[checkct]
+-        pub fn $name() {
+-            // Generated BINSEC scripts reference both RNG hooks.
+-            black_box(PublicRng.next_u32());
+-            black_box($body);
+-        }
+-    };
+-}
+-
+-/// A public NTT-domain polynomial (a coefficient of A-hat). The same as `extra.rs` `public_poly` (private there).
+-fn public_poly() -> [u32; 256] {
+-    let mut p = [0u32; 256];
+-    let mut i = 0;
+-    while i < 256 {
+-        p[i] = PublicRng.next_u32() % field::Q;
+-        i += 1;
+-    }
+-    p
+-}
+-
+-fn public_matrix<const K: usize, const L: usize>() -> [[[u32; 256]; L]; K] {
+-    let mut a = [[[0u32; 256]; L]; K];
+-    let mut r = 0;
+-    while r < K {
+-        let mut s = 0;
+-        while s < L {
+-            a[r][s] = public_poly();
+-            s += 1;
+-        }
+-        r += 1;
+-    }
+-    a
+-}
+-
+-// ---------------------------------------------------------------------------------------------
+-// Step 5 of Algorithm 6 as the zeroize build computes it: t = NTT^-1(A-hat o NTT(s1)) + s2 into `t`, with the wipes of
+-// NTT(s1) and A-hat o NTT(s1). The same inputs as `extra.rs` `compute_t_*`, except that s1 goes in before the NTT
+-// (`compute_t_into` does the NTT itself; `compute_t` takes NTT(s1)).
+-// ---------------------------------------------------------------------------------------------
+-fn compute_t_into_fn<const K: usize, const L: usize>() -> Vecn<K> {
+-    let a_hat = public_matrix::<K, L>();
+-    let s1: Vecn<L> = secret_vec();
+-    let s2: Vecn<K> = secret_vec();
+-    let mut t = [[0u32; 256]; K];
+-    compute_t_into::<K, L>(&a_hat, &s1, &s2, &mut t);
+-    t
+-}
+-probe!(compute_t_into_1x1, compute_t_into_fn::<1, 1>());
+-probe!(compute_t_into_44, compute_t_into_fn::<4, 4>());
+-probe!(compute_t_into_65, compute_t_into_fn::<6, 5>());
+-probe!(compute_t_into_87, compute_t_into_fn::<8, 7>());
+-
+-// Step 6: Power2Round on every entry of a secret t, written into t1 and t0.
+-fn vec_power2round_into_fn<const K: usize>() -> (Vecn<K>, Vecn<K>) {
+-    let t: Vecn<K> = secret_vec();
+-    let mut t1 = [[0u32; 256]; K];
+-    let mut t0 = [[0u32; 256]; K];
+-    vec_power2round_into::<K>(&t, &mut t1, &mut t0);
+-    (t1, t0)
+-}
+-probe!(vec_power2round_into_44, vec_power2round_into_fn::<4>());
+-probe!(vec_power2round_into_65, vec_power2round_into_fn::<6>());
+-probe!(vec_power2round_into_87, vec_power2round_into_fn::<8>());
+-
+-// ---------------------------------------------------------------------------------------------
+-// Whole-function probes of `keygen::pk_from_sk` (zeroize build: `sk_decode_into`, `compute_t_into`,
+-// `vec_power2round_into`, the wipes of `pk_check` and `wipe_decoded`). Not part of a cell run: it runs alone in its own
+-// container (`whole_` in the name; leave it out of a parallel run with EXCLUDE='census_sign|whole_').
+-//
+-// The key: rho (0..32) and tr (64..128) are fixed public constants (`black_box`ed, as in `prepared.rs`, so ExpandA is a
+-// concrete computation and is not folded away at build time); K (32..64), s1, s2 and t0 are secret. s1 and s2 are packed
+-// from secret values in [0, 2 eta], which is exactly the set `sk_is_well_formed` accepts (the packed value is eta - s for
+-// a coefficient s in [-eta, eta]), so the range check is true for every secret value and its early return is not taken.
+-// Arbitrary secret bytes would make that return a secret-dependent branch (its outcome is the caller's to see, but
+-// BINSEC would stop there). t0 is arbitrary secret bytes: every 13-bit value decodes. The key is not consistent (t0 and tr
+-// are not those of s1, s2), so the result is false, but the analysis covers every secret value and so both outcomes of
+-// the comparisons. `keygen::pk_from_sk` is called rather than `api::pk_from_sk_44`, whose `if` on the result is one
+-// more branch on a secret-derived bit whose outcome is public by design. Expected: secure, unless the compiler turns
+-// `t0_same && tr_same` (keygen.rs, end of `pk_check`) into a branch, which is such a public-outcome branch.
+-// ---------------------------------------------------------------------------------------------
+-fn well_formed_sk<const K: usize, const L: usize, const N: usize>(p: &Params) -> [u8; N] {
+-    let mut sk = [0u8; N];
+-    let mut i = 0;
+-    while i < 32 {
+-        sk[i] = black_box(0x42u8 ^ (i as u8)); // rho
+-        i += 1;
+-    }
+-    PrivateRng.fill_bytes(&mut sk[32..64]); // K
+-    let mut i = 64;
+-    while i < 128 {
+-        sk[i] = black_box(0x9du8 ^ (i as u8)); // tr
+-        i += 1;
+-    }
+-    let n = 32 * p.eta_bits;
+-    let mut o = 128;
+-    let mut r = 0;
+-    while r < L + K {
+-        let mut b = [0u8; 256];
+-        PrivateRng.fill_bytes(&mut b);
+-        let mut w = [0u32; 256];
+-        let mut j = 0;
+-        while j < 256 {
+-            // (b * (2 eta + 1)) >> 8 for a secret byte b: a value in [0, 2 eta], no branch, no overflow (at most 255 * 9)
+-            w[j] = ((b[j] as u32) * (2 * p.eta + 1)) >> 8;
+-            j += 1;
+-        }
+-        encode::bit_pack(&w, p.eta_bits, &mut sk[o..o + n]);
+-        o += n;
+-        r += 1;
+-    }
+-    PrivateRng.fill_bytes(&mut sk[o..]); // t0
+-    sk
+-}
+-
+-fn whole_pk_from_sk_fn<const K: usize, const L: usize, const N: usize, const PK: usize>(p: &Params) -> (bool, [u8; PK]) {
+-    let sk = well_formed_sk::<K, L, N>(p);
+-    let mut pk = [0u8; PK];
+-    let ok = pk_from_sk::<K, L>(p, &sk, &mut pk);
+-    (ok, pk)
+-}
+-probe!(whole_pk_from_sk_44, whole_pk_from_sk_fn::<4, 4, 2560, 1312>(&params::ML_DSA_44));
+-probe!(whole_pk_from_sk_65, whole_pk_from_sk_fn::<6, 5, 4032, 1952>(&params::ML_DSA_65));
+-probe!(whole_pk_from_sk_87, whole_pk_from_sk_fn::<8, 7, 4896, 2592>(&params::ML_DSA_87));
+diff -ruN new/checkct/driver/src/main.rs old/checkct/driver/src/main.rs
+--- new/checkct/driver/src/main.rs	2026-12-03 12:11:10
++++ old/checkct/driver/src/main.rs	2026-12-03 11:51:15
+@@ -37,18 +37,9 @@
+ #[allow(dead_code, unexpected_cfgs)]
+ #[path = "../../../src/sign.rs"]
+ mod sign;
+-#[cfg(not(feature = "zeroize"))]
+ #[allow(dead_code, unexpected_cfgs)]
+ #[path = "../../../src/keygen.rs"]
+ mod keygen;
+-// ZEROIZE=1 builds only: the same file, copied by build.rs with its `//!` lines made plain comments (`include!` takes no
+-// inner attributes), so that the probes of the `zeroize`-only `_into` functions can be a child module and call them.
+-#[cfg(feature = "zeroize")]
+-#[allow(dead_code, unexpected_cfgs)]
+-mod keygen {
+-    include!(concat!(env!("OUT_DIR"), "/keygen.rs"));
+-    mod zeroize_probes;
+-}
+ // The verify-only arithmetic that `verify.rs` calls (public data only; the probes never reach it).
+ #[allow(dead_code, unexpected_cfgs)]
+ #[path = "../../../src/verify_arith.rs"]
+@@ -69,8 +60,6 @@
+ mod rng;
+ mod signing;
+ mod split;
+-#[cfg(feature = "zeroize")]
+-mod zeroize_probes;
+ 
+ #[unsafe(no_mangle)]
+ pub extern "C" fn _start() -> ! {
+diff -ruN new/checkct/driver/src/zeroize_probes.rs old/checkct/driver/src/zeroize_probes.rs
+--- new/checkct/driver/src/zeroize_probes.rs	2026-12-03 12:11:10
++++ old/checkct/driver/src/zeroize_probes.rs	1969-12-31 16:00:00
+@@ -1,97 +0,0 @@
+-//! `ZEROIZE=1` only: probes of the `zeroize`-only sampling code (`sampling::expand_s_into`, the wipes of
+-//! `sampling::sample_in_ball`), of the wipe primitives those functions call (`Shake::wipe`, `Zeroize` on a byte array),
+-//! and of the whole KeyGen. The KeyGen `_into` functions are probed in `keygen::zeroize_probes`, where they are visible.
+-//!
+-//! The sampler probes enter with the input secret, as in KeyGen and Sign. Both samplers then branch on secret-derived
+-//! bytes (rejection sampling), and BINSEC stops a path at a secret-dependent branch, so these probes are expected to end
+-//! `insecure` before they reach the wipes at the end of each function. The direct probes of the wipe primitives below are
+-//! what gives the wipes a verdict; the results README says which of them the samplers call out of line.
+-use crate::rng::{PrivateRng, PublicRng};
+-use crate::{api, keccak, params, sampling};
+-use checkct_macros::checkct;
+-use core::hint::black_box;
+-use params::Params;
+-use zeroize::Zeroize;
+-
+-type Vecn<const N: usize> = [[u32; 256]; N];
+-
+-macro_rules! probe {
+-    ($name:ident, $body:expr) => {
+-        #[checkct]
+-        pub fn $name() {
+-            // Generated BINSEC scripts reference both RNG hooks.
+-            black_box(PublicRng.next_u32());
+-            black_box($body);
+-        }
+-    };
+-}
+-
+-fn secret_bytes<const N: usize>() -> [u8; N] {
+-    let mut b = [0u8; N];
+-    PrivateRng.fill_bytes(&mut b);
+-    b
+-}
+-
+-// ---------------------------------------------------------------------------------------------
+-// ExpandS as the zeroize build of KeyGen calls it, rho' secret. Expected insecure at the rejection branches of
+-// `rej_bounded_poly` (the `coeff_from_half_byte` tests, as for `extra.rs` `rej_bounded_poly_*`), before the wipe of the
+-// seed and of the sponge.
+-// ---------------------------------------------------------------------------------------------
+-fn expand_s_into_fn<const K: usize, const L: usize>(p: &Params) -> (Vecn<L>, Vecn<K>) {
+-    let rho = secret_bytes::<64>();
+-    let mut s1 = [[0u32; 256]; L];
+-    let mut s2 = [[0u32; 256]; K];
+-    sampling::expand_s_into::<K, L>(p, &rho, &mut s1, &mut s2);
+-    (s1, s2)
+-}
+-probe!(expand_s_into_44, expand_s_into_fn::<4, 4>(&params::ML_DSA_44));
+-probe!(expand_s_into_65, expand_s_into_fn::<6, 5>(&params::ML_DSA_65));
+-probe!(expand_s_into_87, expand_s_into_fn::<8, 7>(&params::ML_DSA_87));
+-
+-// ---------------------------------------------------------------------------------------------
+-// SampleInBall with rho = c-tilde secret: in Sign, c-tilde is a function of the secret y and is public only once the attempt
+-// is accepted and the signature is released; a rejected attempt's c-tilde is never published. So the input is secret here,
+-// for the c-tilde length of each parameter set. Expected insecure: the accept test of the rejection loop
+-// (`while j > i`) branches on SHAKE output; the leak list is the record (the swap `c[i] = c[jj]; c[jj] = ...` indexes
+-// memory by that output too, if BINSEC gets that far).
+-// ---------------------------------------------------------------------------------------------
+-fn sample_in_ball_fn(p: &Params) -> [u32; 256] {
+-    let rho = secret_bytes::<64>();
+-    sampling::sample_in_ball(p, &rho[..p.c_tilde_len])
+-}
+-probe!(sample_in_ball_44, sample_in_ball_fn(&params::ML_DSA_44));
+-probe!(sample_in_ball_65, sample_in_ball_fn(&params::ML_DSA_65));
+-probe!(sample_in_ball_87, sample_in_ball_fn(&params::ML_DSA_87));
+-
+-// ---------------------------------------------------------------------------------------------
+-// The wipe primitives on secret data: `Shake::wipe` on a SHAKE256 sponge that absorbed a secret seed and was squeezed
+-// (what `sample_in_ball` and `rej_bounded_poly` do after their loops), and `Zeroize` on the byte arrays those functions
+-// wipe (`[u8; 8]`, the sign bits of `sample_in_ball`; `[u8; 66]`, the seed of `expand_s_into`). Expected secure.
+-// ---------------------------------------------------------------------------------------------
+-fn shake_wipe_fn() -> (keccak::Shake, [u8; 8]) {
+-    let seed = secret_bytes::<66>();
+-    let mut h = keccak::Shake::shake256();
+-    h.absorb(&seed);
+-    h.finalize();
+-    let mut out = [0u8; 8];
+-    h.squeeze(&mut out);
+-    h.wipe();
+-    (h, out)
+-}
+-probe!(shake_wipe, shake_wipe_fn());
+-
+-fn wipe_bytes<const N: usize>() -> [u8; N] {
+-    let mut b = secret_bytes::<N>();
+-    b.zeroize();
+-    b
+-}
+-probe!(zeroize_u8_8, wipe_bytes::<8>());
+-probe!(zeroize_u8_66, wipe_bytes::<66>());
+-
+-// ---------------------------------------------------------------------------------------------
+-// Whole KeyGen for ML-DSA-44 (zeroize build), xi secret. Not part of a cell run (`whole_`; EXCLUDE='census_sign|whole_').
+-// rho, rho' and K are all derived from xi inside `keygen_internal`, so rho is secret to BINSEC although it is public by
+-// design (it is in pk): this is expected to end insecure at the first rejection test of ExpandA, long before the
+-// zeroize-only steps (ExpandS, `compute_t_into`, `vec_power2round_into`). It records where the analysis stops.
+-// ---------------------------------------------------------------------------------------------
+-probe!(whole_keygen_44, api::keygen_44(&secret_bytes::<32>()));
