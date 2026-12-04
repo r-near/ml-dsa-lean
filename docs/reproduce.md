@@ -83,7 +83,7 @@ values, and its self-test), `xspec-sync` (`scripts/xspec/sync-ours.sh`: the vend
 states against `lean/*-theorems.txt`), `assurance-counts` (`scripts/check-readme-counts.py --assurance`: the list sizes in the table of
 section 1 of `docs/assurance.md` and the per-kind counts of the headline list there, each kind a rule on the name), `ct-sweep-claim`
 (`scripts/check-ct-sweep-claim.py`: `src/`, comments and whitespace aside, is the tree of the latest constant-time evidence,
-`checkct/results/sweep-7b5485d/src-code.json`, and the docs sentence that says so carries that record's
+`checkct/results/zeroize-stack-b53758e/src-code.json`, and the docs sentence that says so carries that record's
 `<!-- ct-sweep-claim: COMMIT -->` marker; and its self-test) and `ci-selftest` (`scripts/ci-selftest.sh`: the `--only lean` path of
 `ci.sh` and `lean-check.sh` against stub gates, so the feature-independence check cannot be skipped silently, and the
 `LEAN_CHECK_SKIP_SELFTESTS` switch of `lean-check.sh`; `checkct/compare_code.py --self-test`; and the self-test of
@@ -231,20 +231,20 @@ with `WITNESS CHECK OK: Proofs.TopWitnessCorrect`. If the kernel is killed (exit
 ### 2.3a The kernel re-check: `scripts/kernel-recheck.sh`
 
 ```sh
-bash scripts/lean-check.sh                   # or (cd lean && lake build Impl Spec Proofs)
+bash scripts/lean-check.sh                   # or (cd lean && lake build)
 KR_JOBS=1 bash scripts/kernel-recheck.sh     # Linux: needs GNU time and git
 bash scripts/kernel-recheck.sh --self-test   # small fixture workspace; needs only the toolchain
 ```
 
 The other Lean gates read the environment the elaborator produced and trust that the kernel checked every constant in it. This
 script replays every constant of every built workspace module through the kernel (`leanchecker`'s replay, one `lean` process per
-module, `scripts/lean/Replay.lean`); the targets are the import closure of `Impl`, `Spec` and `Proofs` read from the `.olean` files, so a
+module, `scripts/lean/Replay.lean`); the targets are the import closure of `Impl`, `Spec`, `Proofs`, `ImplZ` and `ProofsZ` read from the `.olean` files, so a
 `SpecTests` module that a proof imports is checked too, and any other built workspace module is checked and named. It fails on an empty
 or incomplete module list, a build that is not up to date with the sources, and any module without its `REPLAY OK` line, and ends with
 `KERNEL RECHECK OK: <n> modules`. The self-test builds small modules that close `False` with `debug.skipKernelTC` (by `set_option`, a
 macro, or a lakefile `-D`), with `addDeclCore (doCheck := false)` and with a `command_elab` attribute, and an unchecked theorem in a
 `SpecTests` module used by a `Proofs` module, and requires each to fail. Measured in a container with 16 GB and 4 cores at `KR_JOBS=1`:
-1453 s for 79 modules, largest process 10.3 GB (`Proofs.Witnesses`, 846 s). It does not cover the `TopWitness` modules (not built by
+1453 s for 79 modules, largest process 10.3 GB (`Proofs.Witnesses`, 846 s), before the zeroize build's roots were added (the closure is now 98 modules; not re-measured). It does not cover the `TopWitness` modules (not built by
 the default targets), the imported Mathlib and Aeneas `.olean` files (`KR_DEPS=Aeneas` adds Aeneas's 225 modules), or the kernel itself.
 It runs weekly and on dispatch (`.github/workflows/lean.yml`, job `kernel-recheck`), not on pull requests.
 

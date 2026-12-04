@@ -1,0 +1,353 @@
+smoke start 2026-12-04 02:34:26
+src/, Cargo.toml, Cargo.lock = b53758e (16 files under src/)
+== build nightly-2026-10-06 zeroize =1.9.1
+rustc 1.101.0-nightly (ea137335b 2026-10-05)
+warning: unexpected `cfg` condition value: `internals`
+   --> driver/src/../../../src/sampling.rs:264:16
+    |
+264 | #[cfg_attr(not(feature = "internals"), allow(dead_code))]
+    |                ^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: expected values for `feature` are: `default`, `experiments`, and `zeroize`
+    = help: consider adding `internals` as a feature in `Cargo.toml`
+    = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+
+warning: unexpected `cfg` condition value: `internals`
+   --> driver/src/../../../src/api_cleared.rs:128:7
+    |
+128 | #[cfg(feature = "internals")]
+    |       ^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: expected values for `feature` are: `default`, `experiments`, and `zeroize`
+    = help: consider adding `internals` as a feature in `Cargo.toml`
+    = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+
+warning: unused imports: `VerifyingKey44`, `VerifyingKey65`, and `VerifyingKey87`
+  --> driver/src/../../../src/api_cleared.rs:34:68
+   |
+34 | pub use crate::api_raw::{SigningKey44, SigningKey65, SigningKey87, VerifyingKey44, VerifyingKey65, VerifyingKey87};
+   |                                                                    ^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^
+   |
+   = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused imports: `verify_44`, `verify_65`, `verify_87`, `verify_internal_44`, `verify_internal_65`, `verify_internal_87`, `verify_internal_prepared_44`, `verify_internal_prepared_65`, `verify_internal_prepared_87`, `verify_prepared_44`, `verify_prepared_65`, `verify_prepared_87`, `verifying_key_44`, `verifying_key_65`, and `verifying_key_87`
+  --> driver/src/../../../src/api_cleared.rs:38:5
+   |
+38 |     verify_44, verify_65, verify_87, verify_internal_44, verify_internal_65, verify_internal_87, verify_internal_prepared_44,
+   |     ^^^^^^^^^  ^^^^^^^^^  ^^^^^^^^^  ^^^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+39 |     verify_internal_prepared_65, verify_internal_prepared_87, verify_prepared_44, verify_prepared_65, verify_prepared_87,
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^^^
+40 |     verifying_key_44, verifying_key_65, verifying_key_87,
+   |     ^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^
+
+warning: `driver` (bin "driver") generated 7 warnings (run `cargo fix --bin "driver" -p driver` to apply 2 suggestions)
+    Finished `release` profile [optimized + debuginfo] target(s) in 17.24s
+build exit 0
+== build 1.95.0 zeroize =1.9.1
+rustc 1.95.0 (59807616e 2026-04-14)
+warning: unexpected `cfg` condition value: `internals`
+   --> driver/src/../../../src/verify.rs:189:16
+    |
+189 | #[cfg_attr(not(feature = "internals"), allow(dead_code))]
+    |                ^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: expected values for `feature` are: `default`, `experiments`, and `zeroize`
+    = help: consider adding `internals` as a feature in `Cargo.toml`
+    = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+
+warning: unexpected `cfg` condition value: `internals`
+   --> driver/src/../../../src/api_cleared.rs:128:7
+    |
+128 | #[cfg(feature = "internals")]
+    |       ^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: expected values for `feature` are: `default`, `experiments`, and `zeroize`
+    = help: consider adding `internals` as a feature in `Cargo.toml`
+    = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+
+warning: unused imports: `VerifyingKey44`, `VerifyingKey65`, and `VerifyingKey87`
+  --> driver/src/../../../src/api_cleared.rs:34:68
+   |
+34 | pub use crate::api_raw::{SigningKey44, SigningKey65, SigningKey87, VerifyingKey44, VerifyingKey65, VerifyingKey87};
+   |                                                                    ^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^
+   |
+   = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused imports: `verify_44`, `verify_65`, `verify_87`, `verify_internal_44`, `verify_internal_65`, `verify_internal_87`, `verify_internal_prepared_44`, `verify_internal_prepared_65`, `verify_internal_prepared_87`, `verify_prepared_44`, `verify_prepared_65`, `verify_prepared_87`, `verifying_key_44`, `verifying_key_65`, and `verifying_key_87`
+  --> driver/src/../../../src/api_cleared.rs:38:5
+   |
+38 |     verify_44, verify_65, verify_87, verify_internal_44, verify_internal_65, verify_internal_87, verify_internal_prepared_44,
+   |     ^^^^^^^^^  ^^^^^^^^^  ^^^^^^^^^  ^^^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+39 |     verify_internal_prepared_65, verify_internal_prepared_87, verify_prepared_44, verify_prepared_65, verify_prepared_87,
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^^^
+40 |     verifying_key_44, verifying_key_65, verifying_key_87,
+   |     ^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^
+
+warning: `driver` (bin "driver") generated 9 warnings (run `cargo fix --bin "driver" -p driver` to apply 2 suggestions)
+    Finished `release` profile [optimized + debuginfo] target(s) in 12.62s
+build exit 0
+== default: run-select exit 0
+zeroize feature enabled (zeroize =1.9.1); driver manifest: zeroize = { version = "=1.9.1", default-features = false, optional = true } zeroize = ["dep:zeroize"] default = ["zeroize"] 
+driver .comment (x86_64-unknown-linux-gnu): rustc version 1.101.0-nightly (ea137335b 2026-10-05)|Linker: LLD 23.1.3 (/checkout/src/llvm-project/llvm aab11ee0ea5ea9a1d462ad0bc1fae9d9bb643019)|
+selected 9 probes
+done x86_64-unknown-linux-gnu driver::zeroize_probes::wipe_bytes_8 secure
+done x86_64-unknown-linux-gnu driver::zeroize_probes::wipe_bytes_66 secure
+done x86_64-unknown-linux-gnu driver::zeroize_probes::wipe_poly secure
+done x86_64-unknown-linux-gnu driver::zeroize_probes::wipe_vec_8 secure
+done x86_64-unknown-linux-gnu driver::zeroize_probes::wipe_hint_8 secure
+done x86_64-unknown-linux-gnu driver::zeroize_probes::shake_wipe secure
+done x86_64-unknown-linux-gnu driver::extra::sk_is_well_formed_44 secure
+done x86_64-unknown-linux-gnu driver::prepared::signing_key_44 secure
+done x86_64-unknown-linux-gnu driver::prepared::signing_key_87 secure
+Summary:
+  driver  x86_64-unknown-linux-gnu  driver::extra::sk_is_well_formed_44  secure
+      stat: pending paths                    0
+      stat: branching points                 15426
+      stat: visited instructions (unrolled)  73556
+      stat: [checkct:info] 18039 / 18039 control flow checks pass
+      stat: [checkct:info] 24536 / 24536 memory access checks pass
+      stat: [checkct:info] 0 / 0 division checks pass
+  driver  x86_64-unknown-linux-gnu  driver::prepared::signing_key_44  secure
+      stat: pending paths                    0
+      stat: branching points                 111154
+      stat: visited instructions (unrolled)  1058133
+      stat: [checkct:info] 113907 / 113907 control flow checks pass
+      stat: [checkct:info] 391016 / 391016 memory access checks pass
+      stat: [checkct:info] 0 / 0 division checks pass
+  driver  x86_64-unknown-linux-gnu  driver::prepared::signing_key_87  secure
+      stat: pending paths                    0
+      stat: branching points                 310983
+      stat: visited instructions (unrolled)  3184428
+      stat: [checkct:info] 316496 / 316496 control flow checks pass
+      stat: [checkct:info] 1199733 / 1199733 memory access checks pass
+      stat: [checkct:info] 0 / 0 division checks pass
+  driver  x86_64-unknown-linux-gnu  driver::zeroize_probes::shake_wipe  secure
+      stat: pending paths                    0
+      stat: branching points                 118
+      stat: visited instructions (unrolled)  7061
+      stat: [checkct:info] 193 / 193 control flow checks pass
+      stat: [checkct:info] 3260 / 3260 memory access checks pass
+      stat: [checkct:info] 0 / 0 division checks pass
+  driver  x86_64-unknown-linux-gnu  driver::zeroize_probes::wipe_bytes_66  secure
+      stat: pending paths                    0
+      stat: branching points                 0
+      stat: visited instructions (unrolled)  301
+      stat: [checkct:info] 71 / 71 control flow checks pass
+      stat: [checkct:info] 287 / 287 memory access checks pass
+      stat: [checkct:info] 0 / 0 division checks pass
+  driver  x86_64-unknown-linux-gnu  driver::zeroize_probes::wipe_bytes_8  secure
+      stat: pending paths                    0
+      stat: branching points                 0
+      stat: visited instructions (unrolled)  60
+      stat: [checkct:info] 13 / 13 control flow checks pass
+      stat: [checkct:info] 41 / 41 memory access checks pass
+      stat: [checkct:info] 0 / 0 division checks pass
+  driver  x86_64-unknown-linux-gnu  driver::zeroize_probes::wipe_hint_8  secure
+      stat: pending paths                    0
+      stat: branching points                 3081
+      stat: visited instructions (unrolled)  16536
+      stat: [checkct:info] 5140 / 5140 control flow checks pass
+      stat: [checkct:info] 10809 / 10809 memory access checks pass
+      stat: [checkct:info] 0 / 0 division checks pass
+  driver  x86_64-unknown-linux-gnu  driver::zeroize_probes::wipe_poly  secure
+      stat: pending paths                    0
+      stat: branching points                 550
+      stat: visited instructions (unrolled)  7604
+      stat: [checkct:info] 1583 / 1583 control flow checks pass
+      stat: [checkct:info] 2966 / 2966 memory access checks pass
+      stat: [checkct:info] 0 / 0 division checks pass
+  driver  x86_64-unknown-linux-gnu  driver::zeroize_probes::wipe_vec_8  secure
+      stat: pending paths                    0
+      stat: branching points                 7225
+      stat: visited instructions (unrolled)  63500
+      stat: [checkct:info] 15461 / 15461 control flow checks pass
+      stat: [checkct:info] 27479 / 27479 memory access checks pass
+      stat: [checkct:info] 0 / 0 division checks pass
+_RINvNtCs6aqnYdTSP19_7zeroize5stack13zeroize_stackKj18000_ECshaboXtuPwvW_6driver
+    calls *0x55dd6(%rip)        # 284b68 <memset+0x1048>
+_RINvNtCs6aqnYdTSP19_7zeroize5stack13zeroize_stackKj1d000_ECshaboXtuPwvW_6driver
+    calls *0x55d96(%rip)        # 284b68 <memset+0x1048>
+_RINvNtCs6aqnYdTSP19_7zeroize5stack13zeroize_stackKj24000_ECshaboXtuPwvW_6driver
+    calls *0x55d56(%rip)        # 284b68 <memset+0x1048>
+_RINvNtCs6aqnYdTSP19_7zeroize5stack13zeroize_stackKj32000_ECshaboXtuPwvW_6driver
+    calls *0x55d16(%rip)        # 284b68 <memset+0x1048>
+_RINvNtCs6aqnYdTSP19_7zeroize5stack13zeroize_stackKj4f000_ECshaboXtuPwvW_6driver
+    calls *0x55cd6(%rip)        # 284b68 <memset+0x1048>
+_RINvNtCs6aqnYdTSP19_7zeroize5stack13zeroize_stackKj7000_ECshaboXtuPwvW_6driver
+    calls *0x55c53(%rip)        # 284b68 <memset+0x1048>
+_RINvNtCs6aqnYdTSP19_7zeroize5stack13zeroize_stackKj7f000_ECshaboXtuPwvW_6driver
+    calls *0x55c16(%rip)        # 284b68 <memset+0x1048>
+_RINvNtCs6aqnYdTSP19_7zeroize5stack13zeroize_stackKj8000_ECshaboXtuPwvW_6driver
+    calls *0x55b84(%rip)        # 284b68 <memset+0x1048>
+_RINvNtCs6aqnYdTSP19_7zeroize5stack13zeroize_stackKj9000_ECshaboXtuPwvW_6driver
+    calls *0x55b46(%rip)        # 284b68 <memset+0x1048>
+_RNvNtNtCshaboXtuPwvW_6driver3api5shims14signing_key_44
+    calls *%r12
+    calls <_RINvNtCshaboXtuPwvW_6driver4sign15prepare_sk_intoKj4_KBM_EB4_>
+    calls *0xd2b7(%rip)        # 284b70 <memset+0x1050>
+    calls <_RNvXNtCshaboXtuPwvW_6driver4signINtB2_10PreparedSkKj4_KBN_ENtNtNtCshFBZjcNjodO_4core3ops4drop4Drop4dropB4_>
+_RNvNtNtCshaboXtuPwvW_6driver3api5shims14signing_key_87
+    calls *%r12
+    calls <_RINvNtCshaboXtuPwvW_6driver4sign15prepare_sk_intoKj8_Kj7_EB4_>
+    calls *0xd17f(%rip)        # 284b70 <memset+0x1050>
+    calls <_RNvXNtCshaboXtuPwvW_6driver4signINtB2_10PreparedSkKj8_Kj7_ENtNtNtCshFBZjcNjodO_4core3ops4drop4Drop4dropB4_>
+_RNvNtNtCshaboXtuPwvW_6driver3api5shims20sk_is_well_formed_44
+_RNvNtCshaboXtuPwvW_6driver5extra20sk_is_well_formed_44
+    calls <__checkct_public_rand>
+    calls *0x5457(%rip)        # 284b68 <memset+0x1048>
+    calls <__checkct_private_rand>
+    calls *0x5420(%rip)        # 284b70 <memset+0x1050>
+    calls <_RNvNtNtCshaboXtuPwvW_6driver3api5shims20sk_is_well_formed_44>
+    calls <_RINvNtCs6aqnYdTSP19_7zeroize5stack13zeroize_stackKj7000_ECshaboXtuPwvW_6driver>
+_RNvNtCshaboXtuPwvW_6driver5extra27encode_sk_is_well_formed_44
+    calls <__checkct_public_rand>
+    calls *0x3897(%rip)        # 284b68 <memset+0x1048>
+    calls <__checkct_private_rand>
+    calls <_RINvNtCshaboXtuPwvW_6driver6encode17sk_is_well_formedKj4_KBQ_EB4_>
+_RNvNtCshaboXtuPwvW_6driver8prepared14signing_key_44
+    calls <__checkct_public_rand>
+    calls <_RINvNtCshaboXtuPwvW_6driver8prepared8sk_inputKja00_EB4_>
+    calls <_RNvNtNtCshaboXtuPwvW_6driver3api5shims14signing_key_44>
+    calls <_RINvNtCs6aqnYdTSP19_7zeroize5stack13zeroize_stackKj32000_ECshaboXtuPwvW_6driver>
+    calls *0x2b0a(%rip)        # 284b70 <memset+0x1050>
+    calls <_RNvXNtCshaboXtuPwvW_6driver4signINtB2_10PreparedSkKj4_KBN_ENtNtNtCshFBZjcNjodO_4core3ops4drop4Drop4dropB4_>
+_RNvNtCshaboXtuPwvW_6driver8prepared14signing_key_87
+    calls <__checkct_public_rand>
+    calls <_RINvNtCshaboXtuPwvW_6driver8prepared8sk_inputKj1320_EB4_>
+    calls <_RNvNtNtCshaboXtuPwvW_6driver3api5shims14signing_key_87>
+    calls <_RINvNtCs6aqnYdTSP19_7zeroize5stack13zeroize_stackKj7f000_ECshaboXtuPwvW_6driver>
+    calls *0x296a(%rip)        # 284b70 <memset+0x1050>
+    calls <_RNvXNtCshaboXtuPwvW_6driver4signINtB2_10PreparedSkKj8_Kj7_ENtNtNtCshFBZjcNjodO_4core3ops4drop4Drop4dropB4_>
+== nearcore-exact-novec: run-select exit 0
+zeroize feature enabled (zeroize =1.9.1); driver manifest: zeroize = { version = "=1.9.1", default-features = false, optional = true } zeroize = ["dep:zeroize"] default = ["zeroize"] 
+driver .comment (x86_64-unknown-linux-gnu): rustc version 1.95.0 (59807616e 2026-04-14)|Linker: LLD 22.1.2 (/checkout/src/llvm-project/llvm 1cb4e3833c1919c2e6fb579a23ac0e2b22587b7e)|
+selected 9 probes
+done x86_64-unknown-linux-gnu driver::zeroize_probes::wipe_bytes_8 secure
+done x86_64-unknown-linux-gnu driver::zeroize_probes::wipe_bytes_66 secure
+done x86_64-unknown-linux-gnu driver::zeroize_probes::wipe_poly secure
+done x86_64-unknown-linux-gnu driver::zeroize_probes::wipe_vec_8 secure
+done x86_64-unknown-linux-gnu driver::zeroize_probes::shake_wipe secure
+done x86_64-unknown-linux-gnu driver::extra::sk_is_well_formed_44 secure
+done x86_64-unknown-linux-gnu driver::zeroize_probes::wipe_hint_8 secure
+done x86_64-unknown-linux-gnu driver::prepared::signing_key_44 secure
+done x86_64-unknown-linux-gnu driver::prepared::signing_key_87 secure
+Summary:
+  driver  x86_64-unknown-linux-gnu  driver::extra::sk_is_well_formed_44  secure
+      stat: pending paths                    0
+      stat: branching points                 15230
+      stat: visited instructions (unrolled)  83414
+      stat: [checkct:info] 17841 / 17841 control flow checks pass
+      stat: [checkct:info] 26896 / 26896 memory access checks pass
+      stat: [checkct:info] 0 / 0 division checks pass
+  driver  x86_64-unknown-linux-gnu  driver::prepared::signing_key_44  secure
+      stat: pending paths                    0
+      stat: branching points                 117773
+      stat: visited instructions (unrolled)  1025989
+      stat: [checkct:info] 120516 / 120516 control flow checks pass
+      stat: [checkct:info] 367092 / 367092 memory access checks pass
+      stat: [checkct:info] 0 / 0 division checks pass
+  driver  x86_64-unknown-linux-gnu  driver::prepared::signing_key_87  secure
+      stat: pending paths                    0
+      stat: branching points                 318195
+      stat: visited instructions (unrolled)  2874517
+      stat: [checkct:info] 323714 / 323714 control flow checks pass
+      stat: [checkct:info] 1075080 / 1075080 memory access checks pass
+      stat: [checkct:info] 0 / 0 division checks pass
+  driver  x86_64-unknown-linux-gnu  driver::zeroize_probes::shake_wipe  secure
+      stat: pending paths                    0
+      stat: branching points                 109
+      stat: visited instructions (unrolled)  5298
+      stat: [checkct:info] 183 / 183 control flow checks pass
+      stat: [checkct:info] 2735 / 2735 memory access checks pass
+      stat: [checkct:info] 0 / 0 division checks pass
+  driver  x86_64-unknown-linux-gnu  driver::zeroize_probes::wipe_bytes_66  secure
+      stat: pending paths                    0
+      stat: branching points                 0
+      stat: visited instructions (unrolled)  237
+      stat: [checkct:info] 71 / 71 control flow checks pass
+      stat: [checkct:info] 231 / 231 memory access checks pass
+      stat: [checkct:info] 0 / 0 division checks pass
+  driver  x86_64-unknown-linux-gnu  driver::zeroize_probes::wipe_bytes_8  secure
+      stat: pending paths                    0
+      stat: branching points                 0
+      stat: visited instructions (unrolled)  59
+      stat: [checkct:info] 13 / 13 control flow checks pass
+      stat: [checkct:info] 41 / 41 memory access checks pass
+      stat: [checkct:info] 0 / 0 division checks pass
+  driver  x86_64-unknown-linux-gnu  driver::zeroize_probes::wipe_hint_8  secure
+      stat: pending paths                    0
+      stat: branching points                 3465
+      stat: visited instructions (unrolled)  25567
+      stat: [checkct:info] 5524 / 5524 control flow checks pass
+      stat: [checkct:info] 14874 / 14874 memory access checks pass
+      stat: [checkct:info] 0 / 0 division checks pass
+  driver  x86_64-unknown-linux-gnu  driver::zeroize_probes::wipe_poly  secure
+      stat: pending paths                    0
+      stat: branching points                 534
+      stat: visited instructions (unrolled)  7555
+      stat: [checkct:info] 1567 / 1567 control flow checks pass
+      stat: [checkct:info] 2966 / 2966 memory access checks pass
+      stat: [checkct:info] 0 / 0 division checks pass
+  driver  x86_64-unknown-linux-gnu  driver::zeroize_probes::wipe_vec_8  secure
+      stat: pending paths                    0
+      stat: branching points                 7225
+      stat: visited instructions (unrolled)  63249
+      stat: [checkct:info] 15461 / 15461 control flow checks pass
+      stat: [checkct:info] 27607 / 27607 memory access checks pass
+      stat: [checkct:info] 0 / 0 division checks pass
+_RINvNtCs9Cto5J87GrL_7zeroize5stack13zeroize_stackKj18000_ECshGV2KsPgh69_6driver
+    calls *0x5ebc6(%rip)        # 26a308 <memset+0x1048>
+_RINvNtCs9Cto5J87GrL_7zeroize5stack13zeroize_stackKj1d000_ECshGV2KsPgh69_6driver
+    calls *0x5eb86(%rip)        # 26a308 <memset+0x1048>
+_RINvNtCs9Cto5J87GrL_7zeroize5stack13zeroize_stackKj24000_ECshGV2KsPgh69_6driver
+    calls *0x5eb46(%rip)        # 26a308 <memset+0x1048>
+_RINvNtCs9Cto5J87GrL_7zeroize5stack13zeroize_stackKj32000_ECshGV2KsPgh69_6driver
+    calls *0x5eb06(%rip)        # 26a308 <memset+0x1048>
+_RINvNtCs9Cto5J87GrL_7zeroize5stack13zeroize_stackKj4f000_ECshGV2KsPgh69_6driver
+    calls *0x5eac6(%rip)        # 26a308 <memset+0x1048>
+_RINvNtCs9Cto5J87GrL_7zeroize5stack13zeroize_stackKj7000_ECshGV2KsPgh69_6driver
+    calls *0x5ea43(%rip)        # 26a308 <memset+0x1048>
+_RINvNtCs9Cto5J87GrL_7zeroize5stack13zeroize_stackKj7f000_ECshGV2KsPgh69_6driver
+    calls *0x5ea06(%rip)        # 26a308 <memset+0x1048>
+_RINvNtCs9Cto5J87GrL_7zeroize5stack13zeroize_stackKj8000_ECshGV2KsPgh69_6driver
+    calls *0x5e974(%rip)        # 26a308 <memset+0x1048>
+_RINvNtCs9Cto5J87GrL_7zeroize5stack13zeroize_stackKj9000_ECshGV2KsPgh69_6driver
+    calls *0x5e936(%rip)        # 26a308 <memset+0x1048>
+_RNvNtCshGV2KsPgh69_6driver5extra20sk_is_well_formed_44
+    calls <__checkct_public_rand>
+    calls *0x2f986(%rip)        # 26a308 <memset+0x1048>
+    calls <__checkct_private_rand>
+    calls <_RNvNtNtCshGV2KsPgh69_6driver3api5shims20sk_is_well_formed_44>
+    calls <_RINvNtCs9Cto5J87GrL_7zeroize5stack13zeroize_stackKj7000_ECshGV2KsPgh69_6driver>
+_RNvNtCshGV2KsPgh69_6driver5extra27encode_sk_is_well_formed_44
+    calls <__checkct_public_rand>
+    calls *0x2ddbc(%rip)        # 26a308 <memset+0x1048>
+    calls <__checkct_private_rand>
+    calls <_RINvNtCshGV2KsPgh69_6driver6encode17sk_is_well_formedKj4_KBQ_EB4_>
+_RNvNtCshGV2KsPgh69_6driver8prepared14signing_key_44
+    calls <__checkct_public_rand>
+    calls <_RINvNtCshGV2KsPgh69_6driver5split8sk_inputKja00_EB4_>
+    calls <_RNvNtNtCshGV2KsPgh69_6driver3api5shims14signing_key_44>
+    calls <_RINvNtCs9Cto5J87GrL_7zeroize5stack13zeroize_stackKj32000_ECshGV2KsPgh69_6driver>
+    calls *0xd88a(%rip)        # 26a310 <memset+0x1050>
+    calls <_RINvNtCs4SZIPTRZfbE_4core3ptr13drop_in_placeINtNtCshGV2KsPgh69_6driver4sign10PreparedSkKj4_KB1o_EEBL_>
+_RNvNtCshGV2KsPgh69_6driver8prepared14signing_key_87
+    calls <__checkct_public_rand>
+    calls <_RINvNtCshGV2KsPgh69_6driver5split8sk_inputKj1320_EB4_>
+    calls <_RNvNtNtCshGV2KsPgh69_6driver3api5shims14signing_key_87>
+    calls <_RINvNtCs9Cto5J87GrL_7zeroize5stack13zeroize_stackKj7f000_ECshGV2KsPgh69_6driver>
+    calls *0xd6ea(%rip)        # 26a310 <memset+0x1050>
+    calls <_RINvNtCs4SZIPTRZfbE_4core3ptr13drop_in_placeINtNtCshGV2KsPgh69_6driver4sign10PreparedSkKj8_Kj7_EEBL_>
+_RNvNtNtCshGV2KsPgh69_6driver3api5shims14signing_key_44
+    calls *%r12
+    calls <_RINvNtCshGV2KsPgh69_6driver4sign15prepare_sk_intoKj4_KBM_EB4_>
+    calls *0xc161(%rip)        # 26a310 <memset+0x1050>
+    calls <_RINvNtCs4SZIPTRZfbE_4core3ptr13drop_in_placeINtNtCshGV2KsPgh69_6driver4sign10PreparedSkKj4_KB1o_EEBL_>
+_RNvNtNtCshGV2KsPgh69_6driver3api5shims14signing_key_87
+    calls *%r12
+    calls <_RINvNtCshGV2KsPgh69_6driver4sign15prepare_sk_intoKj8_Kj7_EB4_>
+    calls *0xc034(%rip)        # 26a310 <memset+0x1050>
+    calls <_RINvNtCs4SZIPTRZfbE_4core3ptr13drop_in_placeINtNtCshGV2KsPgh69_6driver4sign10PreparedSkKj8_Kj7_EEBL_>
+_RNvNtNtCshGV2KsPgh69_6driver3api5shims20sk_is_well_formed_44
+== containers named zstack-5 still present: 
+SMOKE END 2026-12-04 02:36:29

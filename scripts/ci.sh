@@ -72,10 +72,13 @@
 #                         sees, fails) until a reviewer writes the new digest into the whitelist. Its self-test includes the
 #                         audited mutation of the RISC-V `barrier_u64`. It binds the cfg-selected text only, not its callees.
 #                         It is a hand-written lexer, so cfg-expanded below backs it with rustc's own expansion.
-#   cfg-expanded          scripts/cfg_expanded_gate.py: rustc (the extraction nightly) macro-expands the crate under the extraction
-#                         configuration (`--cfg miri`, no features, dev) and 72 shipped ones (host, host+avx/avx2, riscv32,
-#                         riscv64 x dev/release x Cargo's default features and every feature subset); every item whose
-#                         expanded text differs from the extraction's is pinned in scripts/cfg-expanded-baseline.json, and a
+#   cfg-expanded          scripts/cfg_expanded_gate.py: rustc (the extraction nightly) macro-expands the crate under both
+#                         extraction configurations (`--cfg miri`, dev, no features = lean/Impl; `--features zeroize` =
+#                         lean/ImplZ) and 72 shipped ones (host, host+avx/avx2, riscv32, riscv64 x dev/release x Cargo's
+#                         default features and every feature subset); each shipped configuration is compared with the
+#                         extraction of its own build (the 32 with zeroize with the zeroize one), and every item whose
+#                         expanded text differs from it is pinned in scripts/cfg-expanded-baseline.json (which also records
+#                         both references and each configuration's), and a
 #                         census with rustc's lexer requires every cfg src/ can test to be set both ways by the matrix or never
 #                         shipped. A new, changed or vanished difference fails and prints both texts (`--record` after review).
 #   cfg-expanded-selftest the attack trees of scripts/cfg-expanded/fixtures.py (the audit's lexer, item-end and macro holes,
@@ -99,8 +102,10 @@
 #                         per-kind counts of the headline list "by name") against the lists (scripts/check-readme-counts.py
 #                         --assurance, with its self-test).
 #   ct-sweep-claim        docs/assurance.md and docs/limitations.md say that src/ has changed only in comments since the
-#                         constant-time evidence at 7b5485d: scripts/check-ct-sweep-claim.py compares src/ (comments and
-#                         whitespace dropped) with the record checkct/results/sweep-7b5485d/src-code.json and requires the
+#                         constant-time evidence at b53758e (the two ZEROIZE=1 cells rerun, the default-build cells of the
+#                         sweep at 7b5485d carried over by checkct/compare-code.sh): scripts/check-ct-sweep-claim.py compares
+#                         src/ (comments and whitespace dropped) with the record
+#                         checkct/results/zeroize-stack-b53758e/src-code.json and requires the
 #                         `<!-- ct-sweep-claim: COMMIT -->` marker of that record next to the sentence; then its self-test. A
 #                         pull request that changes code in src/ fails it until the sweep evidence is redone (a new record)
 #                         or the sentence is reworded.
@@ -115,8 +120,9 @@
 # then says so in its final line); on pushes to main, in the weekly .github/workflows/lean.yml and in every local run they always run.
 # lean (--lean only) runs scripts/lean-check.sh: besides the build, the axiom gates, the no-decls scans and the feature-independence
 # gate, it runs the Lake config check, the statement pin (lean/statement-pins.txt: the kernel types of the listed theorems and the
-# Spec/Proofs definitions they reach), the API-theorem gate (every pub fn of src/api.rs appears in the kernel type of a listed
-# theorem) and their self-tests. The kernel re-check (scripts/kernel-recheck.sh) is not a step here: it runs weekly in
+# Spec/Proofs/ProofsZ definitions they reach, the zeroize list included), the API-theorem gate (every pub fn of src/api.rs appears
+# in the kernel type of a theorem of the default lists, and every public function of the zeroize build's api, wrapper, re-export
+# or shim, in the kernel type of a theorem of lean/headline-theorems-zeroize.txt) and their self-tests. The kernel re-check (scripts/kernel-recheck.sh) is not a step here: it runs weekly in
 # .github/workflows/lean.yml.
 # feature-independence (--lean only; needs the extraction tools of scripts/setup-tools.sh, no Lean) extracts the crate a second
 # time under `-C target-feature=+avx,+avx2` and diffs the generated Lean against lean/Impl, failing on any difference outside
@@ -457,7 +463,7 @@ step_stack_clear_sweep() { need_toolchain "$NEARCORE_TC" || return $?; NEARCORE_
 step_readme_counts() { python3 -I scripts/check-readme-counts.py; }
 step_assurance_counts() { gate_ok "ASSURANCE COUNTS OK:" python3 -I scripts/check-readme-counts.py --assurance; }
 # The record of the latest constant-time evidence and the documents whose sentence it backs (see the header).
-CT_SWEEP_RECORD=checkct/results/sweep-7b5485d/src-code.json
+CT_SWEEP_RECORD=checkct/results/zeroize-stack-b53758e/src-code.json
 step_ct_sweep_claim() {
   gate_ok "CT SWEEP CLAIM OK:" python3 -I scripts/check-ct-sweep-claim.py --check --record-file "$CT_SWEEP_RECORD" \
       --docs docs/assurance.md docs/limitations.md && \

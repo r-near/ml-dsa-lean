@@ -2,7 +2,8 @@
 
 Port of the RustCrypto `ml-dsa/checkct` harness (signatures repo, rev a3690c4) to this crate. The driver
 `#[path]`-includes the crate sources unchanged (`params`, `field`, `rounding`, `ntt`, `keccak`, `keccak4`, `encode`, `sampling`,
-`keygen`, `sign`, `verify`, `verify_arith`, `api`; the
+`keygen`, `sign`, `verify`, `verify_arith`, `api`; with `ZEROIZE=1` also `wipe`, and `api` is then `api_cleared.rs` in front of
+`api.rs` as `api_raw`, as `src/lib.rs` declares them with the feature; the
 crate is `no_std` with no dependencies, so no shims are needed), marks every probe input secret through the `__checkct_private_rand` hook, and lets BINSEC (via `cargo-checkct`) symbolically
 execute the compiled release binary, flagging any secret-dependent branch, memory access, or division operand.
 
@@ -28,6 +29,12 @@ crate's workspace and the main `Cargo.toml` needed no `exclude`. `src/` is not e
 > thumbv7em, riscv32imac and AArch64 `NONEON=1`, plus the whole-Sign censuses that finished. The per-cell files (`*.verdicts.tsv`, `*.summary.txt` with the SHA-256 of each analyzed
 > ELF and script, `*.header.txt`, `*.unknowns.txt`, `driver-sha256.txt`, the compared verdicts) are in `results/sweep-1d8b5c5/`; `docs/assurance-history.md` section 4, "Round 13", reads them. `sweep-compare.py`
 > compares two verdict files probe by probe and `sweep-post.sh` produces a cell's files from its log.
+
+> **The source of b53758e (zeroize wipes, stack-clearing `api` wrappers).** `results/zeroize-stack-b53758e/` carries the sweep's
+> default-build verdicts to that source (the driver of each of the ten default-build cells identical, function by function, to the
+> 7b5485d driver; `compare-code.sh` agrees for the default profile) and reruns the two `ZEROIZE=1` cells and the whole-function
+> probes on it: 122/11 of 133 and 121/11 of 132 secure / expected insecure, no verdict changed from `results/zeroize-probes-40a875f/`.
+> In a `ZEROIZE=1` driver the probes that enter through `api` run the shipped wrappers with their `zeroize_stack`.
 
 ## Running
 
@@ -118,7 +125,7 @@ comparison below is probe by probe against its TSVs.
 Method: `run-select.sh` (AArch64: `aarch64.sh` with `NONEON=1`), `ONLY=.`, one container per target and profile,
 `EXCLUDE=census_sign` (the censuses ran separately, below; with `ZEROIZE=1` since the zeroize probes, use
 `EXCLUDE='census_sign|whole_'`, since the `whole_*` probes need up to 7 GB each and run separately, see
-`results/zeroize-probes-40a875f/`). The x86_64 checkct-profile, `nearcore`, `dispatch` and
+`results/zeroize-probes-40a875f/` and `results/zeroize-stack-b53758e/`). The x86_64 checkct-profile, `nearcore`, `dispatch` and
 `nearcore-dispatch` runs, thumbv7em, riscv32imac and AArch64: `TIMEOUT=3600`, `JOBS=4`, 32 GB cap per container. The three
 `nearcore-exact*` runs: `TIMEOUT=600`, `JOBS=8`, 8 GB cap (a first pass with a 20 GB cap kept no driver binaries, which `unknowns.py`
 needs, and was rerun with `OUT` set; the rerun is the recorded one). Up to eight containers ran at the same time on one Linux machine

@@ -1,0 +1,126 @@
+== fix.patch
+--- a/src/wipe.rs
++++ b/src/wipe.rs
+@@ -10,7 +10,10 @@
+ pub(crate) fn wipe_bytes<const N: usize>(x: &mut [u8; N]) {
+     *x = [0u8; N];
+     #[cfg(not(miri))]
+-    zeroize::Zeroize::zeroize(x);
++    {
++        zeroize::optimization_barrier(x);
++        zeroize::Zeroize::zeroize(x);
++    }
+ }
+
+ /// Writes zeros over every coefficient of the polynomial `x`.
+patching file src/wipe.rs
+nearcore-exact orig: rustc 1.95.0, ELF 6844054ef68c97e25e79fa226be0b053ec129aaa49f97dd7843b3cc27eb48f23
+nearcore-exact fixed: rustc 1.95.0, ELF c89e8ea46776329b385b1f9f86fcb273a5366185dea1fccc6b83cd9139b78eeb
+nearcore-exact-novec orig: rustc 1.95.0, ELF 600940e121a613bf0e6aa7a248d63802cad636952ead58f6ea3b97013642d7fe
+nearcore-exact-novec fixed: rustc 1.95.0, ELF a719bcf34a6586b5d5810b459e11ccb0dc16af42059f27a9b60d2ebc2d390dcd
+== nearcore-exact: functions whose number of immediate-zero stores differs (orig -> fixed)
+     67 ->   68  driver::sampling::expand_s_into::<4, 4>
+     30 ->   39  driver::sampling::sample_in_ball
+     73 ->   74  driver::zeroize_probes::expand_s_into_65
+     68 ->   69  driver::zeroize_probes::expand_s_into_87
+-- nearcore-exact fixed: sample_in_ball, from the loop exit to ret (zero stores and frame-address loads)
+   000000000026fca0 <driver::sampling::sample_in_ball>:
+     26fd0d:	lea    0x10(%rsp),%rdi
+     26fd88:	lea    0x10(%rsp),%r15
+     26fd95:	movq   $0x0,0xd8(%rsp)
+     26fda1:	movq   $0x0,0x8(%rsp)
+     26fdaa:	lea    0x8(%rsp),%rsi
+     26fe0c:	movb   $0x0,0x7(%rsp)
+     26fe19:	lea    0x7(%rsp),%rsi
+     26fe48:	movq   $0x0,0xd8(%rsp)
+     26fea0:	movq   $0x0,0x10(%rsp)
+     26fea9:	movq   $0x0,0x18(%rsp)
+     26feb2:	movq   $0x0,0x20(%rsp)
+     26febb:	movq   $0x0,0x28(%rsp)
+     26fec4:	movq   $0x0,0x30(%rsp)
+     26fecd:	movq   $0x0,0x38(%rsp)
+     26fed6:	movq   $0x0,0x40(%rsp)
+     26fedf:	movq   $0x0,0x48(%rsp)
+     26fee8:	movq   $0x0,0x50(%rsp)
+     26fef1:	movq   $0x0,0x58(%rsp)
+     26fefa:	movq   $0x0,0x60(%rsp)
+     26ff03:	movq   $0x0,0x68(%rsp)
+     26ff0c:	movq   $0x0,0x70(%rsp)
+     26ff15:	movq   $0x0,0x78(%rsp)
+     26ff1e:	movq   $0x0,0x80(%rsp)
+     26ff2a:	movq   $0x0,0x88(%rsp)
+     26ff36:	movq   $0x0,0x90(%rsp)
+     26ff42:	movq   $0x0,0x98(%rsp)
+     26ff4e:	movq   $0x0,0xa0(%rsp)
+     26ff5a:	movq   $0x0,0xa8(%rsp)
+     26ff66:	movq   $0x0,0xb0(%rsp)
+     26ff72:	movq   $0x0,0xb8(%rsp)
+     26ff7e:	movq   $0x0,0xc0(%rsp)
+     26ff8a:	movq   $0x0,0xc8(%rsp)
+     26ff96:	movq   $0x0,0xd0(%rsp)
+     26ffa2:	movq   $0x0,0xd8(%rsp)
+     26ffae:	movq   $0x0,0x8(%rsp)
+     26ffb7:	lea    0x8(%rsp),%rax
+     26ffbc:	movb   $0x0,0x8(%rsp)
+     26ffc1:	movb   $0x0,0x9(%rsp)
+     26ffc6:	movb   $0x0,0xa(%rsp)
+     26ffcb:	movb   $0x0,0xb(%rsp)
+     26ffd0:	movb   $0x0,0xc(%rsp)
+     26ffd5:	movb   $0x0,0xd(%rsp)
+     26ffda:	movb   $0x0,0xe(%rsp)
+     26ffdf:	movb   $0x0,0xf(%rsp)
+     26fff5:	ret
+== nearcore-exact-novec: functions whose number of immediate-zero stores differs (orig -> fixed)
+     67 ->   68  driver::sampling::expand_s_into::<4, 4>
+     30 ->   39  driver::sampling::sample_in_ball
+     73 ->   74  driver::zeroize_probes::expand_s_into_65
+     68 ->   69  driver::zeroize_probes::expand_s_into_87
+-- nearcore-exact-novec fixed: sample_in_ball, from the loop exit to ret (zero stores and frame-address loads)
+   000000000025dda0 <driver::sampling::sample_in_ball>:
+     25de0d:	lea    0x10(%rsp),%rdi
+     25de88:	lea    0x10(%rsp),%r15
+     25de95:	movq   $0x0,0xd8(%rsp)
+     25dea1:	movq   $0x0,0x8(%rsp)
+     25deaa:	lea    0x8(%rsp),%rsi
+     25df0c:	movb   $0x0,0x7(%rsp)
+     25df19:	lea    0x7(%rsp),%rsi
+     25df48:	movq   $0x0,0xd8(%rsp)
+     25dfa0:	movq   $0x0,0x10(%rsp)
+     25dfa9:	movq   $0x0,0x18(%rsp)
+     25dfb2:	movq   $0x0,0x20(%rsp)
+     25dfbb:	movq   $0x0,0x28(%rsp)
+     25dfc4:	movq   $0x0,0x30(%rsp)
+     25dfcd:	movq   $0x0,0x38(%rsp)
+     25dfd6:	movq   $0x0,0x40(%rsp)
+     25dfdf:	movq   $0x0,0x48(%rsp)
+     25dfe8:	movq   $0x0,0x50(%rsp)
+     25dff1:	movq   $0x0,0x58(%rsp)
+     25dffa:	movq   $0x0,0x60(%rsp)
+     25e003:	movq   $0x0,0x68(%rsp)
+     25e00c:	movq   $0x0,0x70(%rsp)
+     25e015:	movq   $0x0,0x78(%rsp)
+     25e01e:	movq   $0x0,0x80(%rsp)
+     25e02a:	movq   $0x0,0x88(%rsp)
+     25e036:	movq   $0x0,0x90(%rsp)
+     25e042:	movq   $0x0,0x98(%rsp)
+     25e04e:	movq   $0x0,0xa0(%rsp)
+     25e05a:	movq   $0x0,0xa8(%rsp)
+     25e066:	movq   $0x0,0xb0(%rsp)
+     25e072:	movq   $0x0,0xb8(%rsp)
+     25e07e:	movq   $0x0,0xc0(%rsp)
+     25e08a:	movq   $0x0,0xc8(%rsp)
+     25e096:	movq   $0x0,0xd0(%rsp)
+     25e0a2:	movq   $0x0,0xd8(%rsp)
+     25e0ae:	movq   $0x0,0x8(%rsp)
+     25e0b7:	lea    0x8(%rsp),%rax
+     25e0bc:	movb   $0x0,0x8(%rsp)
+     25e0c1:	movb   $0x0,0x9(%rsp)
+     25e0c6:	movb   $0x0,0xa(%rsp)
+     25e0cb:	movb   $0x0,0xb(%rsp)
+     25e0d0:	movb   $0x0,0xc(%rsp)
+     25e0d5:	movb   $0x0,0xd(%rsp)
+     25e0da:	movb   $0x0,0xe(%rsp)
+     25e0df:	movb   $0x0,0xf(%rsp)
+     25e0f5:	ret
+== containers named zstack-5 still present: 
+SIB-CAUSE-FIX END

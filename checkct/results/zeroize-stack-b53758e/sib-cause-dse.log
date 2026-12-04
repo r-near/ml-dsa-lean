@@ -1,0 +1,260 @@
+== dump headers 26..38 (sib-cause.sh numbering)
+     26 *** IR Dump After IndVarSimplifyPass on loop %<unnamed loop> ***
+     27 *** IR Dump After IndVarSimplifyPass on loop %<unnamed loop> ***
+     28 *** IR Dump After SROAPass ***
+     29 *** IR Dump After GVNPass ***
+     30 *** IR Dump After SCCPPass ***
+     31 *** IR Dump After InstCombinePass ***
+     32 *** IR Dump After JumpThreadingPass ***
+     33 *** IR Dump After CorrelatedValuePropagationPass ***
+     34 *** IR Dump After ADCEPass ***
+     35 *** IR Dump After MemCpyOptPass ***
+     36 *** IR Dump After DSEPass ***
+     37 *** IR Dump After LoopSimplifyPass ***
+     38 *** IR Dump After LCSSAPass ***
+grep: write error: Broken pipe
+== DSEPass is dump 36; dump 35 is the one before it
+-- dump 0035: 8 store volatile i8, 34 store volatile; allocas, volatile i8 stores, lifetime/ret lines, the blocks that hold them:
+   5:  %5 = alloca [200 x i8], align 8
+   6:  %6 = alloca [1 x i8], align 1
+   7:  %7 = alloca [8 x i8], align 1
+   8:  %8 = alloca [216 x i8], align 8
+   17:  call void @llvm.lifetime.start.p0(ptr nonnull %8)
+   18:  call void @llvm.lifetime.start.p0(ptr nonnull %5)
+   23:  call void @llvm.lifetime.end.p0(ptr nonnull %5)
+   36:14:                                               ; preds = %4
+   38:  unreachable
+   40:15:                                               ; preds = %4
+   52:24:                                               ; preds = %15
+   62:28:                                               ; preds = %24
+   64:  unreachable
+   66:29:                                               ; preds = %15
+   68:  unreachable
+   70:30:                                               ; preds = %24
+   80:  call void @llvm.lifetime.start.p0(ptr nonnull %7)
+   82:  call fastcc void @_RNvMNtCshGV2KsPgh69_6driver6keccakNtB2_5Shake7squeeze(ptr noalias noundef align 8 dereferenceable(216) %8, ptr noalias noundef nonnull align 1 %7, i64 noundef 8) #25
+   155:75:                                               ; preds = %30
+   160:77:                                               ; preds = %75
+   165:79:                                               ; preds = %30
+   167:  unreachable
+   169:80:                                               ; preds = %143, %75
+   422:  store volatile i8 0, ptr %7, align 1
+   427:  store volatile i8 0, ptr %39, align 1
+   432:  store volatile i8 0, ptr %44, align 1
+   437:  store volatile i8 0, ptr %49, align 1
+   442:  store volatile i8 0, ptr %54, align 1
+   447:  store volatile i8 0, ptr %59, align 1
+   452:  store volatile i8 0, ptr %64, align 1
+   457:  store volatile i8 0, ptr %69, align 1
+   458:  call void @llvm.lifetime.end.p0(ptr nonnull %7)
+   459:  call void @llvm.lifetime.end.p0(ptr nonnull %8)
+   460:  ret void
+   462:105:                                              ; preds = %77, %143
+   465:  call void @llvm.lifetime.start.p0(ptr nonnull %6)
+   467:  call fastcc void @_RNvMNtCshGV2KsPgh69_6driver6keccakNtB2_5Shake7squeeze(ptr noalias noundef align 8 dereferenceable(216) %8, ptr noalias noundef nonnull align 1 %6, i64 noundef 1) #25
+   473:110:                                              ; preds = %105
+   477:112:                                              ; preds = %110, %122
+   490:117:                                              ; preds = %112
+   495:118:                                              ; preds = %112
+   500:121:                                              ; preds = %118
+   503:  unreachable
+   505:122:                                              ; preds = %117, %118
+   521:134:                                              ; preds = %105, %122
+   535:143:                                              ; preds = %134
+   544:  call void @llvm.lifetime.end.p0(ptr nonnull %6)
+   548:150:                                              ; preds = %134
+   550:  unreachable
+-- dump 0036: 0 store volatile i8, 26 store volatile; allocas, volatile i8 stores, lifetime/ret lines, the blocks that hold them:
+   5:  %5 = alloca [200 x i8], align 8
+   6:  %6 = alloca [1 x i8], align 1
+   7:  %7 = alloca [8 x i8], align 1
+   8:  %8 = alloca [216 x i8], align 8
+   17:  call void @llvm.lifetime.start.p0(ptr nonnull %8)
+   18:  call void @llvm.lifetime.start.p0(ptr nonnull %5)
+   23:  call void @llvm.lifetime.end.p0(ptr nonnull %5)
+   36:14:                                               ; preds = %4
+   38:  unreachable
+   40:15:                                               ; preds = %4
+   52:24:                                               ; preds = %15
+   62:28:                                               ; preds = %24
+   64:  unreachable
+   66:29:                                               ; preds = %15
+   68:  unreachable
+   70:30:                                               ; preds = %24
+   80:  call void @llvm.lifetime.start.p0(ptr nonnull %7)
+   82:  call fastcc void @_RNvMNtCshGV2KsPgh69_6driver6keccakNtB2_5Shake7squeeze(ptr noalias noundef align 8 dereferenceable(216) %8, ptr noalias noundef nonnull align 1 %7, i64 noundef 8) #25
+   155:75:                                               ; preds = %30
+   160:77:                                               ; preds = %75
+   165:79:                                               ; preds = %30
+   167:  unreachable
+   169:80:                                               ; preds = %140, %75
+   449:  call void @llvm.lifetime.end.p0(ptr nonnull %7)
+   450:  call void @llvm.lifetime.end.p0(ptr nonnull %8)
+   451:  ret void
+   453:105:                                              ; preds = %77, %140
+   456:  call void @llvm.lifetime.start.p0(ptr nonnull %6)
+   458:  call fastcc void @_RNvMNtCshGV2KsPgh69_6driver6keccakNtB2_5Shake7squeeze(ptr noalias noundef align 8 dereferenceable(216) %8, ptr noalias noundef nonnull align 1 %6, i64 noundef 1) #25
+   464:110:                                              ; preds = %105
+   468:112:                                              ; preds = %110, %121
+   480:116:                                              ; preds = %112
+   485:117:                                              ; preds = %112
+   490:120:                                              ; preds = %117
+   492:  unreachable
+   494:121:                                              ; preds = %116, %117
+   509:132:                                              ; preds = %105, %121
+   521:140:                                              ; preds = %132
+   530:  call void @llvm.lifetime.end.p0(ptr nonnull %6)
+   534:147:                                              ; preds = %132
+   536:  unreachable
+== diff dump 35 -> dump 36 (debug records dropped)
+   --- /dev/fd/63	2026-12-04 05:27:43.530517173 +0000
+   +++ /dev/fd/62	2026-12-04 05:27:43.530517173 +0000
+   @@ -116,7 +116,7 @@
+      tail call void @_RNvNtNtCs4SZIPTRZfbE_4core9panicking11panic_const24panic_const_sub_overflow(ptr noalias noundef readonly align 8 captures(address, read_provenance) dereferenceable(24) @250) #26
+      unreachable
+    
+   -80:                                               ; preds = %143, %75
+   +80:                                               ; preds = %140, %75
+      store volatile i64 0, ptr %8, align 8
+      %81 = getelementptr inbounds nuw i8, ptr %8, i64 8
+      store volatile i64 0, ptr %81, align 8
+   @@ -167,96 +167,82 @@
+      %104 = getelementptr inbounds nuw i8, ptr %8, i64 192
+      store volatile i64 0, ptr %104, align 8
+      store volatile i64 0, ptr %9, align 8
+   -  store i64 0, ptr %7, align 1
+   -  store volatile i8 0, ptr %7, align 1
+   -  store volatile i8 0, ptr %39, align 1
+   -  store volatile i8 0, ptr %44, align 1
+   -  store volatile i8 0, ptr %49, align 1
+   -  store volatile i8 0, ptr %54, align 1
+   -  store volatile i8 0, ptr %59, align 1
+   -  store volatile i8 0, ptr %64, align 1
+   -  store volatile i8 0, ptr %69, align 1
+      call void @llvm.lifetime.end.p0(ptr nonnull %7)
+      call void @llvm.lifetime.end.p0(ptr nonnull %8)
+      ret void
+    
+   -105:                                              ; preds = %77, %143
+   -  %106 = phi i64 [ %148, %143 ], [ %78, %77 ]
+   +105:                                              ; preds = %77, %140
+   +  %106 = phi i64 [ %145, %140 ], [ %78, %77 ]
+      call void @llvm.lifetime.start.p0(ptr nonnull %6)
+      store i8 0, ptr %6, align 1
+      call fastcc void @_RNvMNtCshGV2KsPgh69_6driver6keccakNtB2_5Shake7squeeze(ptr noalias noundef align 8 dereferenceable(216) %8, ptr noalias noundef nonnull align 1 %6, i64 noundef 1) #25
+      %107 = load i8, ptr %6, align 1
+      %108 = zext i8 %107 to i64
+      %109 = icmp samesign ult i64 %106, %108
+   -  br i1 %109, label %110, label %134
+   +  br i1 %109, label %110, label %132
+    
+    110:                                              ; preds = %105
+      %111 = load i64, ptr %9, align 8
+      br label %112
+    
+   -112:                                              ; preds = %110, %122
+   -  %113 = phi i64 [ %131, %122 ], [ %111, %110 ]
+   -  %114 = phi i8 [ %130, %122 ], [ %107, %110 ]
+   -  tail call void @llvm.experimental.noalias.scope.decl(metadata !35902)
+   -  %115 = load i64, ptr %10, align 8, !noundef !21
+   -  %116 = icmp eq i64 %113, %115
+   -  br i1 %116, label %117, label %118
+   +112:                                              ; preds = %110, %121
+   +  %113 = phi i64 [ %129, %121 ], [ %111, %110 ]
+   +  tail call void @llvm.experimental.noalias.scope.decl(metadata !35894)
+   +  %114 = load i64, ptr %10, align 8, !noundef !21
+   +  %115 = icmp eq i64 %113, %114
+   +  br i1 %115, label %116, label %117
+    
+   -117:                                              ; preds = %112
+   +116:                                              ; preds = %112
+      call fastcc void @_RNvNtCshGV2KsPgh69_6driver6keccak12keccak_f1600(ptr noalias noundef nonnull align 8 dereferenceable(216) %8) #25
+      store i64 0, ptr %9, align 8
+   -  br label %122
+   +  br label %121
+   +
+   +117:                                              ; preds = %112
+   +  %118 = lshr i64 %113, 3
+   +  %119 = icmp ult i64 %113, 200
+   +  br i1 %119, label %121, label %120
+    
+   -118:                                              ; preds = %112
+   -  %119 = lshr i64 %113, 3
+   -  %120 = icmp ult i64 %113, 200
+   -  br i1 %120, label %122, label %121
+   -
+   -121:                                              ; preds = %118
+   -  store i8 %114, ptr %6, align 1
+   -  tail call void @_RNvNtCs4SZIPTRZfbE_4core9panicking18panic_bounds_check(i64 noundef %119, i64 noundef 25, ptr noalias noundef readonly align 8 captures(address, read_provenance) dereferenceable(24) @142) #26
+   +120:                                              ; preds = %117
+   +  tail call void @_RNvNtCs4SZIPTRZfbE_4core9panicking18panic_bounds_check(i64 noundef %118, i64 noundef 25, ptr noalias noundef readonly align 8 captures(address, read_provenance) dereferenceable(24) @142) #26
+      unreachable
+    
+   -122:                                              ; preds = %117, %118
+   -  %123 = phi i64 [ 0, %117 ], [ %119, %118 ]
+   -  %124 = phi i64 [ 0, %117 ], [ %113, %118 ]
+   -  %125 = getelementptr inbounds nuw i64, ptr %8, i64 %123
+   -  %126 = load i64, ptr %125, align 8, !noundef !21
+   -  %127 = shl nuw nsw i64 %124, 3
+   -  %128 = and i64 %127, 56
+   -  %129 = lshr i64 %126, %128
+   -  %130 = trunc i64 %129 to i8
+   -  %131 = add nuw nsw i64 %124, 1
+   -  store i64 %131, ptr %9, align 8
+   -  %132 = and i64 %129, 255
+   -  %133 = icmp samesign ult i64 %106, %132
+   -  br i1 %133, label %112, label %134
+   -
+   -134:                                              ; preds = %105, %122
+   -  %135 = phi i8 [ %107, %105 ], [ %130, %122 ]
+   -  %136 = phi i64 [ %108, %105 ], [ %132, %122 ]
+   -  store i8 %135, ptr %6, align 1
+   -  %137 = getelementptr inbounds nuw i32, ptr %0, i64 %136
+   -  %138 = load i32, ptr %137, align 4, !noundef !21
+   -  %139 = getelementptr inbounds nuw i32, ptr %0, i64 %106
+   -  store i32 %138, ptr %139, align 4
+   -  %140 = add nuw nsw i64 %106, %1
+   -  %141 = add nsw i64 %140, -256
+   -  %142 = icmp slt i64 %140, 320
+   -  br i1 %142, label %143, label %150
+   -
+   -143:                                              ; preds = %134
+   -  %144 = shl nuw i64 1, %141
+   -  %145 = and i64 %144, %73
+   -  %146 = icmp eq i64 %145, 0
+   -  %147 = select i1 %146, i32 1, i32 8380416
+   -  store i32 %147, ptr %137, align 4
+   -  %148 = add i64 %106, 1
+   +121:                                              ; preds = %116, %117
+   +  %122 = phi i64 [ 0, %116 ], [ %118, %117 ]
+   +  %123 = phi i64 [ 0, %116 ], [ %113, %117 ]
+   +  %124 = getelementptr inbounds nuw i64, ptr %8, i64 %122
+   +  %125 = load i64, ptr %124, align 8, !noundef !21
+   +  %126 = shl nuw nsw i64 %123, 3
+   +  %127 = and i64 %126, 56
+   +  %128 = lshr i64 %125, %127
+   +  %129 = add nuw nsw i64 %123, 1
+   +  store i64 %129, ptr %9, align 8
+   +  %130 = and i64 %128, 255
+   +  %131 = icmp samesign ult i64 %106, %130
+   +  br i1 %131, label %112, label %132
+   +
+   +132:                                              ; preds = %105, %121
+   +  %133 = phi i64 [ %108, %105 ], [ %130, %121 ]
+   +  %134 = getelementptr inbounds nuw i32, ptr %0, i64 %133
+   +  %135 = load i32, ptr %134, align 4, !noundef !21
+   +  %136 = getelementptr inbounds nuw i32, ptr %0, i64 %106
+   +  store i32 %135, ptr %136, align 4
+   +  %137 = add nuw nsw i64 %106, %1
+   +  %138 = add nsw i64 %137, -256
+   +  %139 = icmp slt i64 %137, 320
+   +  br i1 %139, label %140, label %147
+   +
+   +140:                                              ; preds = %132
+   +  %141 = shl nuw i64 1, %138
+   +  %142 = and i64 %141, %73
+   +  %143 = icmp eq i64 %142, 0
+   +  %144 = select i1 %143, i32 1, i32 8380416
+   +  store i32 %144, ptr %134, align 4
+   +  %145 = add i64 %106, 1
+SIB-CAUSE-DSE END

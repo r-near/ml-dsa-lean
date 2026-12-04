@@ -66,24 +66,35 @@ found and fixed. The limits:
 
 - Verify, including the 4-way verify, handles only public data (public key, message, signature), so it has no probes and
   needs none. Sign and KeyGen do not call the 4-way body or the verify-only `poly_use_hint_pub` and `bit_unpack_pub`. The
-  full sweep was last rerun in round 13, at 1d8b5c5 (assurance-history.md section 4, "Round 13 BINSEC sweep"). Since then `src/` has changed beyond comments only in `zeroize`-gated code. At 7b5485d the
-  driver of each of that sweep's ten default-build cells is identical, function by function, to the rebuilt 1d8b5c5 driver, and every rebuilt driver has the hash of the ELF the sweep analyzed
-  (`../checkct/results/sweep-7b5485d/`; an address-masked comparison, not a verdict). Since 7b5485d, `src/` has changed only in comments <!-- ct-sweep-claim: 7b5485d75acb3d57306f5693e36245120748d9f9 -->
-  (checked on every pull request against `../checkct/results/sweep-7b5485d/src-code.json` by `scripts/check-ct-sweep-claim.py`). In the 1d8b5c5 sweep, the default-build code of the checkct driver is identical to fv-p11's in every
+  full sweep was last rerun in round 13, at 1d8b5c5 (assurance-history.md section 4, "Round 13 BINSEC sweep"). Since then `src/` has changed beyond comments only in `zeroize`-gated code (last in
+  b53758e: the wipes and the stack-clearing `api` wrappers). For each of that sweep's ten default-build cells, the b53758e driver is identical, function by function, to the rebuilt
+  7b5485d driver (`../checkct/results/zeroize-stack-b53758e/`), and the 7b5485d driver to the rebuilt 1d8b5c5 driver, whose hash is that of the ELF the sweep analyzed
+  (`../checkct/results/sweep-7b5485d/`): two address-masked comparisons, not verdicts. Since b53758e, `src/` has changed only in comments <!-- ct-sweep-claim: b53758e677c4768fe731194182a3640819cd08a8 -->
+  (checked on every pull request against `../checkct/results/zeroize-stack-b53758e/src-code.json` by `scripts/check-ct-sweep-claim.py`). In the 1d8b5c5 sweep, the default-build code of the checkct driver is identical to fv-p11's in every
   function (`ntt::dispatch` was restored; an address-masked comparison, not a verdict), and every probe of the nine cells that have a counterpart in the earlier sweep has the verdict it had
   there (`default`, `nearcore`, `nearcore-exact`, `nearcore-exact-novec`, the two `zeroize` builds, thumbv7em, riscv32imac, AArch64 without NEON; `nearcore-novec` and the
   NTT probes of `avx2` and `nearcore-avx2` are new cells). The `unknown` cells are the known ones (cut paths at VEX instructions in `nearcore-exact` and the `avx2` profiles, solver stalls on riscv32imac and
   AArch64), and the whole-Sign censuses that did not finish or were not run are listed in that section. The `avx2` profiles are covered by their NTT probes only, and BINSEC cannot lift most of the vector code.
-- The two `zeroize` cells (x86_64 `default` and `nearcore-exact-novec` with `ZEROIZE=1`) were rerun in full at 7b5485d, with
-  the same verdicts as at 1d8b5c5 (`../checkct/results/sweep-7b5485d/`). The zeroize-only code added in between has its own
-  probes since (`../checkct/results/zeroize-probes-40a875f/`): `keygen::compute_t_into`, `keygen::vec_power2round_into` and
-  the wipes are secure in both cells; `sampling::expand_s_into` and `sampling::sample_in_ball` are insecure only at their
-  rejection tests, as expected. BINSEC stops at that first test, so the `sample_in_ball` wipe has a verdict only from its
-  standalone probes (secure) and from reading the object code. The other changed functions of the zeroize driver that only
-  the whole-Sign censuses reach (`encode::sig_encode`, `sign::sign_prepared_internal`) still have none: the zeroize cells
-  exclude the censuses.
-- The whole KeyGen, Sign and `pk_from_sk` functions have no verdict, and the glue between steps is covered by code reading
-  only. ExpandS is covered only through its per-nibble helper; its sampler loop branches on its public accept/reject
+- The two `zeroize` cells (x86_64 `default` and `nearcore-exact-novec` with `ZEROIZE=1`) were rerun in full on the b53758e
+  source (`../checkct/results/zeroize-stack-b53758e/`): 122/11 of 133 and 121/11 of 132 probes secure / expected insecure, no
+  `unknown` or `error`, and no verdict changed from the 40a875f runs (`../checkct/results/zeroize-probes-40a875f/`). Their
+  probes of the zeroize-only code: `keygen::compute_t_into`, `keygen::vec_power2round_into` and the wipes (`Shake::wipe`, the
+  byte-array `Zeroize`, and `wipe_poly`, `wipe_vec` and `wipe_hint` of `src/wipe.rs`) are secure in both cells;
+  `sampling::expand_s_into` and `sampling::sample_in_ball` are insecure only at their rejection tests, as expected. In those
+  cells `api` is the stack-clearing `src/api_cleared.rs`: the `sk_is_well_formed_*` and `signing_key_*` probes run the wrapper
+  with its `zeroize_stack` and are secure in both cells; the other wrappers have no verdict (`keygen_44`'s probe stops at ExpandA,
+  and `keygen_65/87`, `sign_*`, `sign_internal_*`, `sign_prepared_*`, `sign_internal_prepared_*` and `pk_from_sk_*` have no
+  probe). BINSEC stops the samplers at their first rejection test, so the `sample_in_ball` wipe has no verdict in context, only
+  the standalone probes of the wipe primitives (secure) and a reading of the object code: the `default` ELF wipes the sign bits,
+  and the rustc 1.95.0 ELFs (`nearcore-exact`, the shipped nearcore configuration, and `nearcore-exact-novec`) do not. A full
+  disassembly of the function shows no store to them after the first squeeze, through any register, only the sponge's wipe.
+  The cause is LLVM 22.1.2's dead-store elimination, which drops the volatile byte writes that follow `wipe_bytes`'s plain
+  8-byte assignment of zeros. A fix to `src/wipe.rs` is proposed in the results README and not applied. The missing store
+  has no constant-time consequence. The other changed functions of the zeroize driver that only the whole-Sign censuses reach
+  (`encode::sig_encode`, `sign::sign_prepared_internal`) still have none: the zeroize cells exclude the censuses.
+- The whole KeyGen and Sign functions have no verdict (whole `pk_from_sk` has one only in the `nearcore-exact-novec` zeroize
+  cell), and the glue between steps is covered by code reading only. ExpandS is covered only through its per-nibble helper;
+  its sampler loop branches on its public accept/reject
   outcome.
 - BINSEC 0.11.3 cannot lift AVX/VEX instructions. Under nearcore's exact release build (`nearcore-exact`, where `+fma`
   implies AVX), 49 of 113 probes and both Sign censuses have no verdict (61 secure / 3 expected insecure / 0 unexpected /

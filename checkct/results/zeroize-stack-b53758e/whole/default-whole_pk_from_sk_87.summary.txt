@@ -1,0 +1,18 @@
+Summary:
+  driver  x86_64-unknown-linux-gnu  driver::keygen::zeroize_probes::whole_pk_from_sk_87  unknown
+      sha256: elf f43432860723d7175d966052effd33f2d11a43dd1906490d6f2800d7b9b36705 script f096886528ddc53c2a27fa8033cd212c89a65d08d4fa4af241251a663cfa5154
+      last: 3781508 [sse:step] 0x2542da unsupported              	# <_RINvNtCshaboXtuPwvW_6driver6keygen10pk_from_skKj8_Kj7_EB4_> + 0x933a
+      stat: pending paths                    0
+      stat: branching points                 280527
+      stat: visited instructions (unrolled)  3781508
+      stat: [checkct:info] 288879 / 288879 control flow checks pass
+      stat: [checkct:info] 1271862 / 1271862 memory access checks pass
+      stat: [checkct:info] 0 / 0 division checks pass
+      note: 1 [sse:error] Cut path 0 (uninterpreted "KO") @ 0x2542da
+      note: 1 [sse:debug] trying to load debug symbols at x86_64-unknown-linux-gnu/release/driver.debug
+      note: 1 [sse:debug] trying to load debug symbols at x86_64-unknown-linux-gnu/release/.debug/driver.debug
+      note: 1 [sse:debug] trying to load debug symbols at /usr/lib/debug/x86_64-unknown-linux-gnu/release/driver.debug
+      note: 1 [sse:debug] Running SSE on x86_64-unknown-linux-gnu/release/driver
+      note: 1 [checkct:warning] Exploration is incomplete:
+      note: 1 [checkct:result] Program status is : unknown (60.873)
+      note: 1 LASTSTEP 3781508 [sse:step] 0x2542da unsupported              	# <_RINvNtCshaboXtuPwvW_6driver6keygen10pk_from_skKj8_Kj7_EB4_> + 0x933a

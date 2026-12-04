@@ -274,7 +274,9 @@ What the runs cannot cover:
 - **Other builds:** other rustc versions, flags and inlining contexts. Verdicts depend on code shape (CT-1 and CT-2 in
   `docs/assurance.md` section 6), so they hold for the builds measured.
 - **zeroize builds:** two x86_64 `ZEROIZE=1` cells (`default`, `nearcore-exact-novec`), last run in full at 40a875f with
-  probes of the zeroize-only code added (`checkct/results/zeroize-probes-40a875f/`). Those probes are compiled only into the
+  probes of the zeroize-only code added (`checkct/results/zeroize-probes-40a875f/`), and again at b53758e, the source with the
+  wipes of `docs/assurance.md` 1.9 and the stack-clearing `api` wrappers (`checkct/results/zeroize-stack-b53758e/`), with no
+  verdict change. Those probes are compiled only into the
   zeroize driver; the default-build drivers are identical, function by function, to those of 7b5485d (`checkct/compare-code.sh`
   and all ten default-build cells), so their verdicts stand. The new probes do change the code of existing probes in the
   zeroize drivers, so both cells were rerun: 119/11 of 130 (`default`) and 118/11 of 129 (`nearcore-exact-novec`, five

@@ -92,20 +92,29 @@ their FIPS 202 transcription is of ours, and it is a proof about specs, not the 
 **1.8 What ties the proofs to the shipped source.** The proofs are about `lean/Impl`, the extraction of `src/`. On every push and pull
 request `scripts/ci.sh` checks the digest of the extraction inputs (`src/`, `Cargo.toml` with the version zeroed,
 `scripts/extract-roots.txt`, the tool pins) against `lean/Impl/extract-report.json`, and the `lean` job of `ci.yml` (free
-`ubuntu-latest` runner; `ci-ok` needs it) re-extracts into an empty directory, requires `diff -r` against `lean/Impl`, and runs
+`ubuntu-latest` runner; `ci-ok` needs it) re-extracts both builds into empty directories, requires `diff -r` against `lean/Impl` and
+`lean/ImplZ`, and runs
 `scripts/lean-check.sh` (the Lake configuration against reviewed values, full build, axiom gates, the statement pin, the API-theorem
-gate, a parse of every Lean source with Lean's own parser against allowlists and a scan of the Lean environment for `axiom`, `opaque`,
+gate, a parse of every Lean source (`lean/ImplZ` and `lean/ProofsZ` included) with Lean's own parser against allowlists and a scan of the Lean environment for `axiom`, `opaque`,
 `sorry`, `implemented_by`, `extern` and `native_decide`, reachability of every verify function, cfg inventory, README counts, feature
 independence). The statement pin (`lean/statement-pins.txt`) fixes the kernel type of every theorem in the headline, keccak4 and
 fast-verify lists and of the Spec/Proofs definitions it reaches, so a weakened statement fails even though it still has a proof; the
-API-theorem gate requires every `pub fn` of `src/api.rs` to appear in the kernel type of one of those theorems. The repository checks
-of `ci.yml` add the cfg gates (the hand-written inventory of `cfg` sites, backed by rustc's own macro expansion of the crate under the
-extraction configuration and 72 shipped ones, each pinning every item a shipped build compiles differently) and a policy on
+API-theorem gate requires every `pub fn` of `src/api.rs` to appear in the kernel type of one of those theorems. Both cover the
+`zeroize` build too (1.9): the statement pin fixes the theorems of `lean/headline-theorems-zeroize.txt` and the ProofsZ definitions
+they reach, and every public function of the zeroize build's api must appear, as its `lean/ImplZ` constant, in the kernel type of a
+theorem of that list (each wrapper of `src/api_cleared.rs`, each function it re-exports and each shim); its wrapped and re-exported
+functions must together be exactly those of `src/api.rs`, split as `tools/stack/clear/inventory.py` classifies them, and only
+theorems of the default lists count for `src/api.rs`. The parse scan excuses, by exact command text, the transfer elaborators of
+`lean/ProofsZ/Transfer.lean` and the two commands of `lean/ProofsZ/Headline.lean` that use them: they compute a transferred
+statement and its proof term, and the `theorem` command hands the result to the kernel. The repository checks
+of `ci.yml` add the cfg gates (the hand-written inventory of `cfg` sites, backed by rustc's own macro expansion of the crate under both
+extraction configurations and 72 shipped ones: each shipped configuration is compared with the extraction of its own build, the 32
+with `zeroize` with `lean/ImplZ`'s and the other 40 with `lean/Impl`'s, and every item it compiles differently is pinned) and a policy on
 `Cargo.toml` (no default features, only optional dependencies, no build script, no `[target]` or `[lints]` table), and each gate has a
 self-test on the audit's attack fixtures (the slow ones, cfg-expanded's and the statement pin's and no-decls scan's, run on a pull
 request only when it changes their inputs, and always on pushes to main and weekly; `scripts/selftest_scope.py`). The `release` job of `release-plz.yml` publishes only a commit whose own `ci-ok` passed, and
 checks before and after `cargo publish` that the package is the recorded extraction input. A weekly job re-runs the kernel over every
-built workspace module (`scripts/kernel-recheck.sh`, `leanchecker`'s replay). These catch accidental drift and tampering inside
+built workspace module (`scripts/kernel-recheck.sh`, `leanchecker`'s replay; roots `Impl`, `Spec`, `Proofs`, `ImplZ`, `ProofsZ`). These catch accidental drift and tampering inside
 generated or cached files; they cannot stop someone who can change the workflows, the scripts or a reviewed pin file
 (`lean/statement-pins.txt`, `scripts/cfg-inventory.txt`, `scripts/cfg-expanded-baseline.json`) in a commit (that is covered by review
 of `.github/`, `scripts/` and those files).
@@ -145,6 +154,14 @@ The code of the zeroize build that the extraction does not see is the code under
   `tools/stack/clear/inventory.py`;
 - the `black_box` barriers of the default build (`field::opaque_u32` and the RISC-V mask barrier), which return their argument.
 
+`scripts/cfg_expanded_gate.py` compares each of the 32 shipped configurations with `zeroize` with the zeroize extraction's
+configuration and pins every item that differs: the items above, plus lint attributes only (`allow(unused_mut)` on the wrappers'
+result and `allow(dead_code)` on `wipe_prepared_sk` under the extraction) and, with the test-only `internals` feature, visibility
+and the uncleared shims. The statements of the zeroize list are pinned in `lean/statement-pins.txt` like the default build's, and
+the API-theorem gate checks that every public function of the zeroize build's api is named by one of them. The 24 shims are covered
+only by their equalities with the default build (`ZEq.api.shims.*`), which carry the default build's theorems; the wrappers and
+re-exported functions also have transferred theorems of their own.
+
 ## 2. Pins
 
 Lean v4.31.0; Charon nightly-2026.09.02, Aeneas build-183e4f0, cargo-hax 0.4.2, elan v4.2.4 and Rust nightly-2026-08-18 for extraction
@@ -161,7 +178,7 @@ Every proved result assumes items 1 to 4, and the hardware that runs the binary.
    1.7. None of it proves that the spec is the standard.
 2. **Charon/Aeneas**, with the pins of section 2. Extraction runs with `--cfg miri`, so the proved code is the source with its
    `cfg(miri)` variants: `field::opaque_u32` and the RISC-V `black_box` barriers are the identity there (CT-1, CT-2; none is on a verify
-   path). Nothing else differs: no `unsafe`, no CPU detection, no `cfg` that selects code by CPU feature. Evidence: the extracted code,
+   path). Nothing else differs in the default build: no `unsafe`, no CPU detection, no `cfg` that selects code by CPU feature. Evidence: the extracted code,
    compiled and run against the native Rust, agrees on 345,360 cases (Keccak, field, NTT, rounding, samplers, codecs and the full API,
    including 225 ACVP-derived cases), and 4 injected bugs were all detected (`scripts/impl-eval.sh`).
 3. **rustc and LLVM** compile the source faithfully for the target features of the build (the default, nearcore's flags, or
@@ -183,6 +200,8 @@ The gates of 1.8 rest on tools of their own: rustc's pretty-printer and `syn` (t
 it cannot parse), rustc's lexer, Lean's parser and the allowlists of the parse scan, Cargo's TOML reading, and GitHub's record of check
 runs (the release guard). The cfg expansion gate sees only this crate's source: dependency code, std's own `cfg`s and codegen
 (`target_feature`, `black_box`, overflow checks) are outside it, and a reviewer still reads each pinned difference before re-recording.
+It compares each shipped build with the extraction of the same build, so the zeroize build's `cfg(not(miri))` code (1.9) is pinned
+against the zeroize extraction.
 
 ## 4. What is tested, and how strongly
 
@@ -216,14 +235,16 @@ to completion and found no secret-dependent branch, memory address or division o
 "instructions take operand-independent time" are trusted; hardware timing (variable latency, speculation, power) is outside the model.
 Verify handles only public data, so it has no probes; the property matters for KeyGen and Sign.
 
-The latest full sweep is at tree 1d8b5c5. Since then, `src/` has changed beyond comments only in `zeroize`-gated code (1d104f4). At
-7b5485d the driver of every default-build cell of that sweep is identical, function by function, to the 1d8b5c5 driver. This is an
-address-masked comparison, not a verdict. The rebuilt 1d8b5c5 drivers have the SHA-256 of the ELFs the sweep analyzed. The two
-`ZEROIZE=1` cells were rerun at 7b5485d (`checkct/results/sweep-7b5485d/`), and again at 40a875f with probes of the zeroize-only
-code (`checkct/results/zeroize-probes-40a875f/`; the default-build drivers with those probes added are still identical). Since 7b5485d, `src/` has changed only in comments <!-- ct-sweep-claim: 7b5485d75acb3d57306f5693e36245120748d9f9 -->
-(the `ct-sweep-claim` repository check compares it with `checkct/results/sweep-7b5485d/src-code.json` on every pull request; it
-covers `src/` only; of the other inputs that comparison hashed, `Cargo.toml` and `Cargo.lock` differed at 0.2.2 only in the package
-version, which no code reads). The sweep's probes are the secret-touching steps of KeyGen
+The latest full sweep is at tree 1d8b5c5. Since then, `src/` has changed beyond comments only in `zeroize`-gated code (1d104f4, and
+b53758e: the wipes as a zero assignment plus `zeroize`, and the stack-clearing `api` wrappers). Two address-masked comparisons, not
+verdicts, carry the sweep's default-build verdicts to the b53758e source. For each of the ten default-build cells, the 7b5485d
+driver is identical, function by function, to the 1d8b5c5 driver, and the rebuilt 1d8b5c5 drivers have the SHA-256 of the ELFs
+the sweep analyzed (`checkct/results/sweep-7b5485d/`). The b53758e driver is in turn identical, function by function, to the
+rebuilt 7b5485d driver, which has the hash recorded there (`checkct/results/zeroize-stack-b53758e/`; `checkct/compare-code.sh`
+agrees for the three default-profile cells). The two `ZEROIZE=1` cells were rerun in full on the b53758e source, in the same
+directory: 122/11 of 133 and 121/11 of 132 probes secure / expected insecure, no `unknown` or `error`. Since b53758e, `src/` has changed only in comments <!-- ct-sweep-claim: b53758e677c4768fe731194182a3640819cd08a8 -->
+(the `ct-sweep-claim` repository check compares it with `checkct/results/zeroize-stack-b53758e/src-code.json` on every pull
+request; it covers `src/` only; the comparisons and reruns above were built with the `Cargo.toml` and `Cargo.lock` of b53758e). The sweep's probes are the secret-touching steps of KeyGen
 and Sign (`checkct/README.md`) on x86_64 (`default`, `nearcore`, `nearcore-novec`, `nearcore-exact`, `nearcore-exact-novec`, and
 `ZEROIZE=1` builds), thumbv7em, riscv32imac and AArch64 without NEON. Secure / expected insecure: 109/5 of 114 probes on x86_64
 `default`, 108/5 of 113 on `nearcore`, `nearcore-novec` and `nearcore-exact-novec`, 110/4 of 114 on thumbv7em; riscv32imac 101/6 with 7
@@ -242,16 +263,28 @@ controls. Limits:
   few riscv32imac and AArch64 probes are solver stalls.
 - ExpandS is covered only through its per-nibble helper: a probe of the whole of it stops at its public accept test. Verdicts hold
   for the builds measured; the sweep binaries are built without `zeroize`.
-- **`zeroize` builds** (`checkct/results/zeroize-probes-40a875f/`): two x86_64 cells (`default`, `nearcore-exact-novec`), rerun in
-  full at 40a875f with probes of the zeroize-only code: 119/11 of 130 and 118/11 of 129 secure / expected insecure, no verdict
-  changed from the earlier zeroize runs. `compute_t_into`, `vec_power2round_into`, `Shake::wipe` and the byte-array `Zeroize` are
-  secure in both, and whole `pk_from_sk` is secure under `nearcore-exact-novec` (`unknown` under `default`, cut at a vector
+- **`zeroize` builds** (`checkct/results/zeroize-stack-b53758e/`): two x86_64 cells (`default`, `nearcore-exact-novec`), rerun in
+  full on the b53758e source with the probes of the zeroize-only code: 122/11 of 133 and 121/11 of 132 secure / expected
+  insecure, no verdict changed from the 40a875f runs (`checkct/results/zeroize-probes-40a875f/`). `compute_t_into`,
+  `vec_power2round_into`, `Shake::wipe`, the byte-array `Zeroize` and the `wipe_poly`, `wipe_vec` and `wipe_hint` of `src/wipe.rs`
+  are secure in both, and whole `pk_from_sk` is secure under `nearcore-exact-novec` (`unknown` under `default`, cut at a vector
   instruction). `expand_s_into` and whole KeyGen stop at a rejection test on a value that is public or ends up in pk (as
   `rej_bounded_poly` and ExpandA). `sample_in_ball`, with c-tilde secret as for a rejected attempt whose c-tilde is never
   published, is insecure at its accept test, a leak of that unpublished value, and is analyzed no further. So the samplers' wipes
-  have no verdict in context: they have secure standalone probes and an object-code reading only.
-- The zeroize cells above predate the wipes of 1.9 (a zero assignment, then `zeroize`) and the stack clear of the `api`
-  wrappers; their rerun on this source: CT-RERUN-PENDING.
+  have no verdict in context: they have secure standalone probes and an object-code reading only. That reading finds the 8 stores
+  that wipe `sample_in_ball`'s sign bits in the `default` ELF (nightly, LLVM 23). The rustc 1.95.0 ELFs (`nearcore-exact`,
+  the shipped nearcore configuration, and `nearcore-exact-novec`) have none: a full disassembly of the function shows no store
+  to them after the first squeeze, through %rsp or any other register, and the function ends with the 26 stores that wipe the
+  sponge's lanes and position. The cause is LLVM 22.1.2's dead-store elimination, which deletes volatile byte stores that
+  follow a plain store to the same 8 bytes. `wipe_bytes` sets up exactly that: for the 8-byte `s`, its assignment of zeros
+  compiles to one such plain store. The other wipes are at least 32 bytes and assigned through `memset`, which is not
+  affected. A proposed fix (`zeroize::optimization_barrier` between the assignment and the volatile writes) restores the
+  stores (`checkct/results/zeroize-stack-b53758e/README.md`, section 3). A missing store has no constant-time consequence.
+- **The stack-clearing `api` wrappers** (`src/api_cleared.rs`): in the zeroize cells, the probes that enter through `api` run
+  them, so `sk_is_well_formed_{44,65,87}` and `signing_key_{44,65,87}` cover the shim, the `black_box` of the result and the
+  whole `zeroize_stack::<N>` (N from 28,672 to 520,192 bytes); all six are secure in both cells. The other wrappers have no
+  verdict: `keygen_44`'s probe stops at ExpandA, before its clearing, and `keygen_65/87`, `sign_*`, `sign_internal_*`,
+  `sign_prepared_*`, `sign_internal_prepared_*` and `pk_from_sk_*` have no probe.
 
 Three real leaks were found and fixed (CT-1, CT-2, CT-3). The sweep tables, reruns and stop sites: history §4 and `checkct/README.md`.
 

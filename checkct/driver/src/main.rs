@@ -57,9 +57,26 @@ mod verify_arith;
 #[path = "../../../src/verify.rs"]
 mod verify;
 // The public API, so that the probes enter through the same functions callers use.
+#[cfg(not(feature = "zeroize"))]
 #[allow(dead_code)]
 #[path = "../../../src/api.rs"]
 mod api;
+// ZEROIZE=1 builds only: the modules as src/lib.rs declares them with the feature. `api` is then src/api_cleared.rs (each
+// of the 24 secret-handling functions an `#[inline(always)]` wrapper that calls src/api.rs's function, here `api_raw`, through
+// an `#[inline(never)]` shim and then `zeroize::zeroize_stack`), so the probes that enter through `api::` analyze the
+// stack-clearing wrapper the crate ships; and `wipe` holds the wipes the other modules call.
+#[cfg(feature = "zeroize")]
+#[allow(dead_code)]
+#[path = "../../../src/api.rs"]
+mod api_raw;
+#[cfg(feature = "zeroize")]
+#[allow(dead_code)]
+#[path = "../../../src/api_cleared.rs"]
+mod api;
+#[cfg(feature = "zeroize")]
+#[allow(dead_code)]
+#[path = "../../../src/wipe.rs"]
+mod wipe;
 
 mod extra;
 #[cfg(feature = "experiments")]
