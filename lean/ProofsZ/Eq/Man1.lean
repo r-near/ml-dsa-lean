@@ -172,27 +172,27 @@ theorem ProofsZ.matrix_vector_ntt_into_eq {K L : Usize} (m : Array (Array (Array
 theorem ZEq.encode.pack_signed : @ImplZ.encode.pack_signed = @Impl.encode.pack_signed := by
   funext w b c out
   unfold ImplZ.encode.pack_signed Impl.encode.pack_signed
-  zeq_rw
+  rewrite [ZEq.encode.pack_signed_loop, ZEq.encode.bit_pack]
   simp only [ImplZ.wipe.wipe_poly, bind_tc_ok, bind_ok_r]
 
 theorem ZEq.ntt.scalar_vector_ntt_inverse_into_loop.body :
     @ImplZ.ntt.scalar_vector_ntt_inverse_into_loop.body = @Impl.ntt.scalar_vector_ntt_inverse_into_loop.body := by
   funext N c_hat v_hat out i
   unfold ImplZ.ntt.scalar_vector_ntt_inverse_into_loop.body Impl.ntt.scalar_vector_ntt_inverse_into_loop.body
-  zeq_rw
+  rewrite [ZEq.ntt.multiply_ntt, ZEq.ntt.ntt_inverse_in_place]
   simp only [ImplZ.wipe.wipe_poly, bind_tc_ok]
 
 theorem ZEq.sign.response_into_loop1.body :
     @ImplZ.sign.response_into_loop1.body = @Impl.sign.response_into_loop1.body := by
   funext K p w cs2 w_cs2 r0 i
   unfold ImplZ.sign.response_into_loop1.body Impl.sign.response_into_loop1.body
-  zeq_rw
+  rewrite [ZEq.ntt.sub_poly, ZEq.rounding.poly_low_bits]
   simp only [ImplZ.wipe.wipe_poly, bind_tc_ok]
 
 theorem ZEq.sign.attempt_loop.body : @ImplZ.sign.attempt_loop.body = @Impl.sign.attempt_loop.body := by
   funext K p w_hat w w1 i
   unfold ImplZ.sign.attempt_loop.body Impl.sign.attempt_loop.body
-  zeq_rw
+  rewrite [ZEq.ntt.ntt_inverse_in_place, ZEq.rounding.poly_high_bits]
   rw [← ProofsZ.ntt_inverse_eq_in_place]
   by_cases hi : i < K
   · simp only [if_pos hi]
@@ -210,15 +210,24 @@ theorem ZEq.sign.attempt_loop.body : @ImplZ.sign.attempt_loop.body = @Impl.sign.
 /-! ## Loops whose stop value the feature changes
 
 The zeroize build's loop also returns the state it leaves behind (a sponge, a buffer), which the function then wipes; the
-default build's loop returns only the result. The bodies take the same steps (`steprel`), so the default build's loop is
-the first component of the zeroize build's (`loop_map_done`). -/
+default build's loop returns only the result. The bodies take the same steps (the `StepRel` lemmas, applied repeatedly
+down to the leaves), so the default build's loop is the first component of the zeroize build's (`loop_map_done`). -/
 
 theorem ProofsZ.rej_bounded_poly_body (p : Impl.params.Params) (a : Array U32 256#usize) (ctx : Impl.keccak.Shake)
     (j : Usize) : StepRel (fun x y => x = y) Prod.fst (ImplZ.sampling.rej_bounded_poly_loop.body p a ctx j)
       (Impl.sampling.rej_bounded_poly_loop.body p a ctx j) := by
   unfold ImplZ.sampling.rej_bounded_poly_loop.body Impl.sampling.rej_bounded_poly_loop.body
-  zeq_rw
-  steprel
+  rewrite [ZEq.keccak.Shake.squeeze, ZEq.sampling.coeff_from_half_byte]
+  repeat' (first
+      | exact StepRel.cont rfl
+      | exact StepRel.done rfl
+      | exact StepRel.fail _
+      | (apply StepRel.bind4; intro _ _ _ _; try dsimp only)
+      | (apply StepRel.bind3; intro _ _ _; try dsimp only)
+      | (apply StepRel.bind2; intro _ _; try dsimp only)
+      | (apply StepRel.bind; intro _; try dsimp only)
+      | (apply StepRel.ite <;> intro _)
+      | (split <;> (try subst_vars) <;> (try dsimp only)))
 
 theorem ProofsZ.rej_bounded_poly_loop_eq (p : Impl.params.Params) (a : Array U32 256#usize)
     (ctx : Impl.keccak.Shake) (j : Usize) :
@@ -230,7 +239,7 @@ theorem ProofsZ.rej_bounded_poly_loop_eq (p : Impl.params.Params) (a : Array U32
 theorem ZEq.sampling.rej_bounded_poly : @ImplZ.sampling.rej_bounded_poly = @Impl.sampling.rej_bounded_poly := by
   funext p rho
   unfold ImplZ.sampling.rej_bounded_poly Impl.sampling.rej_bounded_poly
-  zeq_rw
+  rewrite [ZEq.keccak.Shake.shake256, ZEq.keccak.Shake.absorb, ZEq.keccak.Shake.finalize]
   simp only [ProofsZ.rej_bounded_poly_loop_eq, ImplZ.keccak.Shake.wipe, bind_tc_ok]
   all_goals rfl
 
@@ -238,8 +247,17 @@ theorem ProofsZ.sample_in_ball_body (i : Usize) (h : U64) (c : Array U32 256#usi
     (i1 : Usize) : StepRel (fun x y => x = y) Prod.fst (ImplZ.sampling.sample_in_ball_loop1.body i h c ctx i1)
       (Impl.sampling.sample_in_ball_loop1.body i h c ctx i1) := by
   unfold ImplZ.sampling.sample_in_ball_loop1.body Impl.sampling.sample_in_ball_loop1.body
-  zeq_rw
-  steprel
+  rewrite [ZEq.keccak.Shake.squeeze, ZEq.sampling.sample_in_ball_loop1_loop0, ZEq.field.Q]
+  repeat' (first
+      | exact StepRel.cont rfl
+      | exact StepRel.done rfl
+      | exact StepRel.fail _
+      | (apply StepRel.bind4; intro _ _ _ _; try dsimp only)
+      | (apply StepRel.bind3; intro _ _ _; try dsimp only)
+      | (apply StepRel.bind2; intro _ _; try dsimp only)
+      | (apply StepRel.bind; intro _; try dsimp only)
+      | (apply StepRel.ite <;> intro _)
+      | (split <;> (try subst_vars) <;> (try dsimp only)))
 
 theorem ProofsZ.sample_in_ball_loop1_eq (i : Usize) (c : Array U32 256#usize) (ctx : Impl.keccak.Shake) (h : U64)
     (i1 : Usize) :
@@ -251,7 +269,8 @@ theorem ProofsZ.sample_in_ball_loop1_eq (i : Usize) (c : Array U32 256#usize) (c
 theorem ZEq.sampling.sample_in_ball : @ImplZ.sampling.sample_in_ball = @Impl.sampling.sample_in_ball := by
   funext p rho
   unfold ImplZ.sampling.sample_in_ball Impl.sampling.sample_in_ball
-  zeq_rw
+  rewrite [ZEq.keccak.Shake.shake256, ZEq.keccak.Shake.absorb, ZEq.keccak.Shake.finalize, ZEq.keccak.Shake.squeeze,
+    ZEq.sampling.sample_in_ball_loop0]
   simp only [ProofsZ.sample_in_ball_loop1_eq, ImplZ.keccak.Shake.wipe, ImplZ.wipe.wipe_bytes, bind_tc_ok,
     bind_assoc_eq]
   all_goals rfl
@@ -261,9 +280,19 @@ theorem ProofsZ.expand_mask_body {L : Usize} (p : Impl.params.Params) (i : U32) 
     StepRel (fun x y => x = y) Prod.fst (ImplZ.sampling.expand_mask_loop0.body p i rho mu y v r)
       (Impl.sampling.expand_mask_loop0.body p i rho mu y v r) := by
   unfold ImplZ.sampling.expand_mask_loop0.body Impl.sampling.expand_mask_loop0.body
-  zeq_rw
+  rewrite [ZEq.keccak.Shake.shake256, ZEq.keccak.Shake.absorb, ZEq.keccak.Shake.finalize, ZEq.keccak.Shake.squeeze,
+    ZEq.encode.bit_unpack, ZEq.sampling.expand_mask_loop0_loop0]
   simp only [ImplZ.keccak.Shake.wipe, ImplZ.wipe.wipe_poly, bind_tc_ok]
-  steprel
+  repeat' (first
+      | exact StepRel.cont rfl
+      | exact StepRel.done rfl
+      | exact StepRel.fail _
+      | (apply StepRel.bind4; intro _ _ _ _; try dsimp only)
+      | (apply StepRel.bind3; intro _ _ _; try dsimp only)
+      | (apply StepRel.bind2; intro _ _; try dsimp only)
+      | (apply StepRel.bind; intro _; try dsimp only)
+      | (apply StepRel.ite <;> intro _)
+      | (split <;> (try subst_vars) <;> (try dsimp only)))
 
 theorem ProofsZ.expand_mask_loop0_eq {L : Usize} (p : Impl.params.Params) (i : U32) (rho : Array U8 64#usize)
     (mu : U16) (y : Array (Array U32 256#usize) L) (v : Array U8 640#usize) (r : Usize) :
@@ -275,7 +304,6 @@ theorem ProofsZ.expand_mask_loop0_eq {L : Usize} (p : Impl.params.Params) (i : U
 theorem ZEq.sampling.expand_mask : @ImplZ.sampling.expand_mask = @Impl.sampling.expand_mask := by
   funext L p rho mu
   unfold ImplZ.sampling.expand_mask Impl.sampling.expand_mask
-  zeq_rw
   simp only [ProofsZ.expand_mask_loop0_eq, ImplZ.wipe.wipe_bytes, bind_tc_ok]
   all_goals rfl
 
@@ -284,8 +312,17 @@ theorem ProofsZ.expand_s_body {K : Usize} (L : Usize) (p : Impl.params.Params) (
     StepRel (fun x y => x = y) Prod.fst (ImplZ.sampling.expand_s_loop2.body L p s2 seed r)
       (Impl.sampling.expand_s_loop2.body L p s2 seed r) := by
   unfold ImplZ.sampling.expand_s_loop2.body Impl.sampling.expand_s_loop2.body
-  zeq_rw
-  steprel
+  rewrite [ZEq.sampling.rej_bounded_poly]
+  repeat' (first
+      | exact StepRel.cont rfl
+      | exact StepRel.done rfl
+      | exact StepRel.fail _
+      | (apply StepRel.bind4; intro _ _ _ _; try dsimp only)
+      | (apply StepRel.bind3; intro _ _ _; try dsimp only)
+      | (apply StepRel.bind2; intro _ _; try dsimp only)
+      | (apply StepRel.bind; intro _; try dsimp only)
+      | (apply StepRel.ite <;> intro _)
+      | (split <;> (try subst_vars) <;> (try dsimp only)))
 
 theorem ProofsZ.expand_s_loop2_eq {K : Usize} (L : Usize) (p : Impl.params.Params)
     (s2 : Array (Array U32 256#usize) K) (seed : Array U8 66#usize) (r : Usize) :
@@ -301,8 +338,17 @@ theorem ProofsZ.expand_s_into_body2 {K : Usize} (L : Usize) (p : Impl.params.Par
     StepRel (fun x y => x = y) Prod.fst (ImplZ.sampling.expand_s_into_loop2.body L p s2 seed r)
       (Impl.sampling.expand_s_loop2.body L p s2 seed r) := by
   unfold ImplZ.sampling.expand_s_into_loop2.body Impl.sampling.expand_s_loop2.body
-  zeq_rw
-  steprel
+  rewrite [ZEq.sampling.rej_bounded_poly]
+  repeat' (first
+      | exact StepRel.cont rfl
+      | exact StepRel.done rfl
+      | exact StepRel.fail _
+      | (apply StepRel.bind4; intro _ _ _ _; try dsimp only)
+      | (apply StepRel.bind3; intro _ _ _; try dsimp only)
+      | (apply StepRel.bind2; intro _ _; try dsimp only)
+      | (apply StepRel.bind; intro _; try dsimp only)
+      | (apply StepRel.ite <;> intro _)
+      | (split <;> (try subst_vars) <;> (try dsimp only)))
 
 /-- `expand_s_into p ρ′ s1 s2` is `expand_s K L p ρ′`, whatever `s1` and `s2` hold. -/
 theorem ZEq.sampling.expand_s_into {K L : Usize} (p : Impl.params.Params) (rho : Array U8 64#usize)

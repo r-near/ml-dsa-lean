@@ -5,3 +5,26 @@
 Proofs/Partial.lean	partial-split_pair.lean
 # A tactic macro that expands to `omega`.
 Proofs/KeccakPerm.lean	keccakperm-om.lean
+# The zeroize build's transfer (lean/ProofsZ/Transfer.lean). `theorem ProofsZ.T : zeroize_stmt% Proofs.T := zeroize_pf% Proofs.T`
+# states and proves the default build's theorem about the zeroize build; these meta definitions compute that statement and
+# proof term (Proofs.T's type with each function of Impl replaced by its ZEq/ZInto/ZDef counterpart, and Eq.mpr/congrArg
+# steps), and the `theorem` command that uses them declares the result, which the kernel checks like any other. None of
+# them touches the environment (no addDecl, setEnv or modifyEnv); what each transferred theorem states is pinned by
+# scripts/statement-pin.sh. Writing the ~300 statements out by hand is the alternative this replaces.
+# Term elaborator: the transferred statement.
+ProofsZ/Transfer.lean	transfer-zeroize_stmt.lean
+# Term elaborator: its proof term, from Proofs.T and the equations.
+ProofsZ/Transfer.lean	transfer-zeroize_pf_core.lean
+# A term macro: `no_implicit_lambda% (zeroize_pf_core% T)`.
+ProofsZ/Transfer.lean	transfer-zeroize_pf.lean
+# Term elaborators: a transferred definition's body (lean/ProofsZ/Defs) and the proof that it equals the original's.
+ProofsZ/Transfer.lean	transfer-zeroize_def.lean
+ProofsZ/Transfer.lean	transfer-zeroize_def_eq.lean
+# Command elaborators that only read the environment and fail on a wrong claim (they declare nothing): `zeroize_shared T`
+# checks that T's statement names no function of Impl; `zeroize_excluded T "reason"` checks that T does not transfer.
+ProofsZ/Transfer.lean	transfer-zeroize_shared.lean
+ProofsZ/Transfer.lean	transfer-zeroize_excluded.lean
+# The two uses of those command elaborators in lean/ProofsZ/Headline.lean (its forms are fixed by
+# scripts/check-zeroize-headlines.py): custom command kinds, so the command allowlist rejects them; they declare nothing.
+ProofsZ/Headline.lean	headline-zeroize_shared.lean
+ProofsZ/Headline.lean	headline-zeroize_excluded.lean

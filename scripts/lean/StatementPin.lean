@@ -9,12 +9,14 @@
        binders: what the theorem states, not what it assumes)
    once per constant of a closure
      K <tab> name <tab> kind <tab> level params <tab> serialization (type, and the value of a definition)
-   one line per extracted API function (every constant directly under `Impl.api`)
+   one line per extracted API function (every constant directly under `Impl.api`; for the zeroize build, every constant
+   directly under `ImplZ.api` (the stack-clearing wrappers) or `ImplZ.api_raw` (src/api.rs as the private module behind
+   them), when lean/ImplZ is imported)
      I <tab> name
    and a last line `Z <tab> number of R lines <tab> number of K lines`, so a truncated dump is detected.
    The closure is every constant reachable from the type through the types of theorems and the types and values of
-   definitions, restricted to the workspace modules whose root is in DEEP (Spec, Proofs, SpecTests). Constants of other
-   modules are leaves, named in the serialization only: Impl is pinned by scripts/extract_hash.py, and the Lake packages
+   definitions, restricted to the workspace modules whose root is in DEEP (Spec, Proofs, SpecTests, ProofsZ). Constants of
+   other modules are leaves, named in the serialization only: Impl and ImplZ are pinned by scripts/extract_hash.py, and the Lake packages
    and the toolchain by scripts/check-lake-config.py. A constant of a module whose root is in neither DEEP nor LEAF is an
    error, so a new library cannot slip into a statement unnoticed.
    The serialization is a DAG (one line per distinct subterm), so its size is linear in the term; binder names and
@@ -138,14 +140,16 @@ def run (namesFile outFile : String) (deep leaf : List String) : CoreM Unit := d
         s!"{sortedNames ci.type.getUsedConstants}\t{sortedNames (conclusion ci.type).getUsedConstants}")
       nroots := nroots + 1
     | .error e => errs := errs.push s!"{n}: {e}"
-  -- The extracted API functions (constants directly under `Impl.api`), for scripts/check-api-theorems.py.
+  -- The extracted API functions (constants directly under `Impl.api`, `ImplZ.api` or `ImplZ.api_raw`), for
+  -- scripts/check-api-theorems.py.
+  let apiPrefixes : List Name := [`Impl.api, `ImplZ.api, `ImplZ.api_raw]
   let api := env.constants.map₁.fold (init := #[]) fun acc c _ =>
-    if c.getPrefix == `Impl.api then acc.push c else acc
+    if apiPrefixes.contains c.getPrefix then acc.push c else acc
   for c in api.qsort (·.toString < ·.toString) do lines := lines.push s!"I\t{c}"
   lines := lines.push s!"Z\t{nroots}\t{done.size}"
   IO.FS.writeFile outFile ("\n".intercalate lines.toList ++ "\n")
   for e in errs do IO.println s!"PIN FAIL: {e}"
-  IO.println s!"statement-pin: {names.length} names, {done.size} closure constants serialized, {api.size} Impl.api constants, {errs.size} errors"
+  IO.println s!"statement-pin: {names.length} names, {done.size} closure constants serialized, {api.size} Impl.api/ImplZ.api/ImplZ.api_raw constants, {errs.size} errors"
   unless errs.isEmpty do throwError "PIN FAIL: {errs.size} error(s)"
   IO.println "PIN DUMP OK"
 

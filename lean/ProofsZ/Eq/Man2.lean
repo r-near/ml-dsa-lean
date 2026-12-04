@@ -52,14 +52,14 @@ theorem ZEq.keygen.pk_from_sk : @ImplZ.keygen.pk_from_sk = @Impl.keygen.pk_from_
 theorem ZEq.sampling.expand_s : @ImplZ.sampling.expand_s = @Impl.sampling.expand_s := by
   funext K L p rho
   unfold ImplZ.sampling.expand_s Impl.sampling.expand_s
-  zeq_rw
+  rewrite [ZEq.sampling.expand_s_loop0, ZEq.sampling.expand_s_loop1]
   simp only [ProofsZ.expand_s_loop2_eq, ImplZ.wipe.wipe_bytes, ImplZ.wipe.wipe_vec, bind_tc_ok, bind_assoc_eq]
   all_goals rfl
 
 theorem ZEq.sign.response_into : @ImplZ.sign.response_into = @Impl.sign.response_into := by
   funext K L p y c_hat s1_hat s2_hat w z w_cs2 r0
   unfold ImplZ.sign.response_into Impl.sign.response_into
-  zeq_rw
+  rewrite [ZEq.ntt.scalar_vector_ntt_inverse_into, ZEq.sign.response_into_loop0, ZEq.sign.response_into_loop1]
   simp only [ImplZ.wipe.wipe_vec, bind_tc_ok]
   all_goals rfl
 
@@ -74,7 +74,10 @@ theorem ProofsZ.response_eq {K L : Usize} (p : Impl.params.Params) (y : Array (A
 theorem ZEq.sign.attempt : @ImplZ.sign.attempt = @Impl.sign.attempt := by
   funext K L p a_hat s1_hat s2_hat t0_hat mu rho_pp kappa
   unfold ImplZ.sign.attempt Impl.sign.attempt
-  zeq_rw
+  rewrite [ZEq.sampling.expand_mask, ZEq.ntt.ntt_vec_into, ZEq.ntt.matrix_vector_ntt_into, ZEq.sign.attempt_loop,
+    ZEq.encode.w1_encode, ZEq.keccak.Shake.shake256, ZEq.keccak.Shake.absorb, ZEq.keccak.Shake.finalize,
+    ZEq.keccak.Shake.squeeze, ZEq.sampling.sample_in_ball, ZEq.ntt.ntt_in_place, ZEq.sign.response_into,
+    ZEq.rounding.vec_infinity_norm, ZEq.sign.hint_step_into]
   rw [ProofsZ.ntt_eq_in_place]
   simp only [ProofsZ.ntt_vec_into_eq, ProofsZ.matrix_vector_ntt_into_eq, ProofsZ.response_eq, Impl.sign.hint_step,
     ImplZ.sign.wipe_attempt, ImplZ.wipe.wipe_vec, ImplZ.wipe.wipe_poly, ImplZ.wipe.wipe_bytes, ImplZ.wipe.wipe_hint,
@@ -84,7 +87,9 @@ theorem ZEq.sign.attempt : @ImplZ.sign.attempt = @Impl.sign.attempt := by
 theorem ZEq.keygen.keygen_internal : @ImplZ.keygen.keygen_internal = @Impl.keygen.keygen_internal := by
   funext K L p xi pk sk
   unfold ImplZ.keygen.keygen_internal Impl.keygen.keygen_internal
-  zeq_rw
+  rewrite [ZEq.keccak.Shake.shake256, ZEq.keccak.Shake.absorb, ZEq.keccak.Shake.finalize, ZEq.keccak.Shake.squeeze,
+    ZEq.keygen.keygen_internal_loop0, ZEq.keygen.keygen_internal_loop1, ZEq.sampling.expand_a, ZEq.encode.pk_encode,
+    ZEq.encode.sk_encode]
   simp only [ZEq.sampling.expand_s_into, ZEq.keygen.compute_t_into, ZEq.keygen.vec_power2round_into,
     ImplZ.keygen.wipe_keygen, ImplZ.keccak.Shake.wipe, ImplZ.wipe.wipe_bytes, ImplZ.wipe.wipe_vec, bind_tc_ok,
     bind_assoc_eq]
@@ -93,7 +98,7 @@ theorem ZEq.keygen.keygen_internal : @ImplZ.keygen.keygen_internal = @Impl.keyge
 theorem ZEq.sign.prepare_sk_into : @ImplZ.sign.prepare_sk_into = @Impl.sign.prepare_sk_into := by
   funext K L p sk out
   unfold ImplZ.sign.prepare_sk_into Impl.sign.prepare_sk_into
-  zeq_rw
+  rewrite [ZEq.encode.sk_decode_into, ZEq.ntt.ntt_vec_into, ZEq.sampling.expand_a]
   simp only [ImplZ.sign.wipe_decoded, ImplZ.wipe.wipe_bytes, ImplZ.wipe.wipe_vec, bind_tc_ok]
   all_goals rfl
 
@@ -101,6 +106,6 @@ theorem ZEq.sign.sign_prepared_internal_loop.body :
     @ImplZ.sign.sign_prepared_internal_loop.body = @Impl.sign.sign_prepared_internal_loop.body := by
   funext K L p a a1 a2 a3 sig mu rho_pp kappa
   unfold ImplZ.sign.sign_prepared_internal_loop.body Impl.sign.sign_prepared_internal_loop.body
-  zeq_rw
+  rewrite [ZEq.sign.more_attempts, ZEq.sign.attempt, ZEq.encode.sig_encode]
   simp only [ImplZ.sign.wipe_rho_pp, ImplZ.wipe.wipe_bytes, bind_tc_ok]
   all_goals rfl

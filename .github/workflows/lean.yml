@@ -135,8 +135,8 @@ jobs:
           du -sh lean/.lake "$HOME/.elan" 2>/dev/null || true
 
   # Kernel re-check (scripts/kernel-recheck.sh): replays every constant of every built workspace module through the kernel,
-  # one `lean` process per module. The targets are the import closure of Impl, Spec and Proofs read from the .olean files,
-  # plus any other built workspace module. The other Lean gates trust that the elaborator's environment was kernel-checked;
+  # one `lean` process per module. The targets are the import closure of Impl, Spec, Proofs and the zeroize build's ImplZ
+  # and ProofsZ read from the .olean files, plus any other built workspace module. The other Lean gates trust that the elaborator's environment was kernel-checked;
   # `debug.skipKernelTC` (set_option, macro or lakefile `-D`) and `addDeclCore (doCheck := false)` break that, and only this
   # job catches it semantically (the parse scan of lean-check.sh rejects the known constructs in the sources). It builds
   # only the default targets, so the Proofs.TopWitness* modules are not re-checked, and it trusts the Mathlib and Aeneas
@@ -144,6 +144,7 @@ jobs:
   # Measured 2026-12-03 in an Ubuntu 24.04 container (--memory 16g --memory-swap 16g --cpus 4, 4 pinned cores) on a busy
   # build machine, 79 modules: KR_JOBS=1 1453 s (largest process Proofs.Witnesses: 846 s, 10.3 GB resident; no OOM kill);
   # KR_JOBS=2 1128 s, but whether two of the 8-11 GB processes overlap depends on the module order, so the job uses 1.
+  # That measurement predates ImplZ and ProofsZ as roots (19 more modules); the cost with them is not measured yet.
   # Self-test 55 s. GitHub estimate (x 1.27, as for the `lean` job): re-check about 31 min, cold build 31-43 min, setup
   # about 5 min.
   kernel-recheck:
@@ -182,8 +183,8 @@ jobs:
           scripts/kernel-recheck.sh --self-test 2>&1 | tee "$RUNNER_TEMP/kernel-recheck-selftest.log"
           tail -n 1 "$RUNNER_TEMP/kernel-recheck-selftest.log" | grep -q '^KERNEL RECHECK SELF-TEST OK: '
 
-      # The default targets only. A full scripts/lean-check.sh run also needs the extraction tools.
-      - name: Build Impl Spec Proofs
+      # The default targets only (both builds). A full scripts/lean-check.sh run also needs the extraction tools.
+      - name: Build Impl Spec Proofs ImplZ ProofsZ
         id: build
         working-directory: lean
         env:
@@ -192,7 +193,7 @@ jobs:
           set -euo pipefail
           # Best effort, as in scripts/lean-check.sh: without the cache Mathlib is built from source, which only costs time.
           lake exe cache get || true
-          timeout 7200 lake build Impl Spec Proofs
+          timeout 7200 lake build Impl Spec Proofs ImplZ ProofsZ
 
       - name: scripts/kernel-recheck.sh
         env:

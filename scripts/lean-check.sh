@@ -55,9 +55,11 @@ scripts/check-axioms.sh --list fast-verify-theorems.txt --no-impl
 scripts/check-axioms.sh --list headline-theorems-zeroize.txt --impl-dir ImplZ
 # ... and its statements are about the zeroize build: none reaches a function of lean/Impl (selected by module).
 scripts/check-zeroize-statements.sh
-# What the listed theorems state: their kernel types and the Spec/Proofs definitions those reach, against lean/statement-pins.txt
-# (a weakened statement passes every gate above). Then every pub fn of src/api.rs must appear in the kernel type of a listed
-# theorem; that gate reads the dump of the pin run just before it (it refuses a dump without the stamp of a passing run).
+# What the listed theorems state (the default build's lists and the zeroize build's): their kernel types and the
+# Spec/Proofs/ProofsZ definitions those reach, against lean/statement-pins.txt (a weakened statement passes every gate above).
+# Then every pub fn of src/api.rs must appear in the kernel type of a theorem of the default lists, and every public function
+# of the zeroize build's api (src/api_cleared.rs) in that of a theorem of the zeroize list; that gate reads the dump of the pin
+# run just before it (it refuses a dump without the stamp of a passing run).
 require_ok "STATEMENT PIN OK: " scripts/statement-pin.sh
 require_ok "API THEOREMS OK: " python3 -I scripts/check-api-theorems.py
 SKIPPED_SELFTESTS=""

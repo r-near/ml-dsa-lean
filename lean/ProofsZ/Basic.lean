@@ -268,41 +268,9 @@ theorem StepRel.done {α α' β β' : Type} {R : α → α' → Prop} {g : β �
 theorem StepRel.fail {α α' β β' : Type} {R : α → α' → Prop} {g : β → β'} (e : Error) :
     StepRel R g (fail e : RustM (ControlFlow α β)) (fail e : RustM (ControlFlow α' β')) := rfl
 
-/-- Close a `StepRel (· = ·) g body body'` goal whose two sides are the same program up to the stop values: walk both
-in step (binds, `if`s, `match`es on the same value) down to `cont`/`done`/`fail` leaves. -/
-syntax "steprel" : tactic
-macro_rules
-  | `(tactic| steprel) => `(tactic| repeat' (first
-      | exact StepRel.cont rfl
-      | exact StepRel.done rfl
-      | exact StepRel.fail _
-      | (apply StepRel.bind4; intro _ _ _ _; try dsimp only)
-      | (apply StepRel.bind3; intro _ _ _; try dsimp only)
-      | (apply StepRel.bind2; intro _ _; try dsimp only)
-      | (apply StepRel.bind; intro _; try dsimp only)
-      | (apply StepRel.ite <;> intro _)
-      | (split <;> (try subst_vars) <;> (try dsimp only))))
-
 /-- Bind with the same first step and pointwise equal continuations. -/
 theorem bind_congr_r {α β : Type} (m : RustM α) {f f' : α → RustM β} (h : ∀ x, f x = f' x) :
     m >>= f = m >>= f' := by
   rw [funext h]
-
-open Lean Meta Elab Tactic in
-/-- Rewrite every function of the zeroize build in the goal that has a congruence theorem `ZEq.f : @ImplZ.f = @Impl.g`
-by it (no `rfl` at the end). -/
-elab "zeq_rw" : tactic => do
-  let ty ← instantiateMVars (← getMainTarget)
-  let env ← getEnv
-  for c in ty.getUsedConstants do
-    unless (`ImplZ).isPrefixOf c do continue
-    let thm := `ZEq ++ c.replacePrefix `ImplZ .anonymous
-    let some ci := env.find? thm | continue
-    let some (_, .const z _, _) := ci.type.eq? | continue
-    unless z == c do continue
-    let goal ← getMainGoal
-    let r ← goal.rewrite (← goal.getType) (mkConst thm)
-    let g' ← goal.replaceTargetEq r.eNew r.eqProof
-    replaceMainGoal (g' :: r.mvarIds)
 
 end ProofsZ

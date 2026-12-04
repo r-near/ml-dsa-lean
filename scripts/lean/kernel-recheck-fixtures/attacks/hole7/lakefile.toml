@@ -2,10 +2,13 @@
 # the source (Proofs/ZZHole7.lean) sets no option at all. Replaces the fixture lakefile in this case only.
 name = "KernelRecheckFixture"
 version = "0.1.0"
-defaultTargets = ["Impl", "Spec", "Proofs"]
+defaultTargets = ["Impl", "ImplZ", "Spec", "Proofs", "ProofsZ"]
 
 [[lean_lib]]
 name = "Impl"
+
+[[lean_lib]]
+name = "ImplZ"
 
 [[lean_lib]]
 name = "Spec"
@@ -13,6 +16,9 @@ name = "Spec"
 [[lean_lib]]
 name = "Proofs"
 moreLeanArgs = ["-Ddebug.skipKernelTC=true"]
+
+[[lean_lib]]
+name = "ProofsZ"
 
 [[lean_lib]]
 name = "SpecTests"

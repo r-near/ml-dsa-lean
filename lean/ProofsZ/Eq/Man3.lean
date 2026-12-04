@@ -19,6 +19,7 @@ theorem ZEq.sign.sign_prepared_internal :
     @ImplZ.sign.sign_prepared_internal = @Impl.sign.sign_prepared_internal := by
   funext K L p ps m_prefix m rnd sig
   unfold ImplZ.sign.sign_prepared_internal Impl.sign.sign_prepared_internal
-  zeq_rw
+  rewrite [ZEq.keccak.Shake.shake256, ZEq.keccak.Shake.absorb, ZEq.keccak.Shake.finalize, ZEq.keccak.Shake.squeeze,
+    ZEq.sign.sign_prepared_internal_loop]
   simp only [ImplZ.keccak.Shake.wipe, bind_tc_ok]
   all_goals rfl

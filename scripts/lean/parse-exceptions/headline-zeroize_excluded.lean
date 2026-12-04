@@ -1,0 +1,2 @@
+zeroize_excluded Proofs.compute_t_spec
+  "keygen::compute_t (by value, from the NTT of s1) is not in the zeroize build: KeyGen and pk_from_sk call compute_t_into (from s1), which ZEq.keygen.compute_t_into proves equal to ntt_vec followed by compute_t. Its counterpart is ProofsZ.compute_t_into_spec (lean/ProofsZ/ComputeT); the theorems about its callers (keygen_internal_spec, pk_check_spec, ...) are transferred"

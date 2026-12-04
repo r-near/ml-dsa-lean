@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Kernel re-check of the built Lean proofs (run on Linux, after `lake build Impl Spec Proofs`). The other Lean gates
-# (check-axioms.sh, check-no-decls.sh) read the environment the elaborator produced and trust that the kernel checked every
+# Kernel re-check of the built Lean proofs (run on Linux, after `lake build Impl Spec Proofs ImplZ ProofsZ`). The other Lean
+# gates (check-axioms.sh, check-no-decls.sh) read the environment the elaborator produced and trust that the kernel checked every
 # constant in it. `set_option debug.skipKernelTC true` (directly, from a macro, or as `-D` from the lakefile) and
 # `Environment.addDeclCore (doCheck := false)` from meta code break that trust: the theorem is stored unchecked, has no
 # axioms, and passes those gates. This script replays the constants of every built workspace module into the environment of
@@ -8,8 +8,8 @@
 # `leanchecker` for exactly one module), and fails on any constant the kernel rejects.
 #
 # Targets. The replay of a module trusts its imports, so every workspace module the roots depend on must be a target: the
-# script reads the import closure of Impl, Spec and Proofs from the built .olean headers (`Replay.lean closure`), so a
-# SpecTests module that a Proofs module imports is a target too, and adds every other built workspace .olean (named in a
+# script reads the import closure of Impl, Spec, Proofs and the zeroize build's ImplZ and ProofsZ from the built .olean
+# headers (`Replay.lean closure`), so a SpecTests module that a Proofs module imports is a target too, and adds every other built workspace .olean (named in a
 # `note:` line). The Lake packages (Mathlib, Aeneas, ...) and the toolchain are trusted, except the modules whose names start
 # with a prefix in KR_DEPS (for example KR_DEPS=Aeneas), which are re-checked as well.
 #
@@ -22,7 +22,7 @@
 # proofs, so a kernel bug is not caught; lean4lean or another external checker would be needed for that); what the
 # theorems state (a valid proof of a weakened statement replays fine); and the link between the sources and the .olean
 # files rests on Lake's trace files (`--no-build`), so run it on a fresh build, as the weekly workflow does. Modules that are
-# not built are not checked: after `lake build Impl Spec Proofs` that leaves out the Proofs.TopWitness* modules
+# not built are not checked: after `lake build Impl Spec Proofs ImplZ ProofsZ` that leaves out the Proofs.TopWitness* modules
 # (scripts/witness-check.sh builds them); run this script after that build to cover them as well (cost not measured).
 #
 # Cost. One process per module, KR_JOBS at a time (default 1: the largest processes are about 10 GB resident, so two at once
@@ -33,6 +33,8 @@
 #              processes (Witnesses, SampleA, SkWellFormed) overlap depends on the order of the module list, so 2 is not
 #              a safe default for 16 GB.
 #   KR_DEPS=Aeneas adds 225 modules, 677 s of process time, at most 2.7 GB each.
+# That measurement predates the zeroize build's roots ImplZ and ProofsZ (19 built modules); the cost with them is not
+# measured yet.
 # A single `leanchecker` process over all modules replays them at once and needed more than 170 GB.
 #
 # Usage: [KR_JOBS=N] [KR_DEPS="Prefix ..."] [KR_TIMEOUT=seconds per module] scripts/kernel-recheck.sh [--lean-dir DIR]
@@ -46,7 +48,7 @@ SCRIPTS="$(cd "$(dirname "$0")" && pwd)"
 REPLAY="$SCRIPTS/lean/Replay.lean"
 FIXTURES="$SCRIPTS/lean/kernel-recheck-fixtures"
 LEAN_DIR="$SCRIPTS/../lean"
-ROOTS=(Impl Spec Proofs)
+ROOTS=(Impl Spec Proofs ImplZ ProofsZ)
 export PATH="$HOME/.elan/bin:$PATH"
 MODE=check
 while [ $# -gt 0 ]; do
@@ -224,13 +226,13 @@ fixture nobuild; run_gate "$TMP/nobuild"; gate_rc=$?
 expect "no build directory" "KERNEL RECHECK FAIL: no build directory"
 build "$TMP/base" || { echo "KERNEL RECHECK SELF-TEST FAIL: the clean fixture does not build"; exit 1; }
 
-# The clean fixture passes, with exactly its six modules, and a stale result file from an earlier run does not count.
+# The clean fixture passes, with exactly its ten modules, and a stale result file from an earlier run does not count.
 mkdir -p "$TMP/base/.lake/kernel-recheck"; echo "KR Proofs.Stale 1 1 0" > "$TMP/base/.lake/kernel-recheck/Proofs.Stale.kr"
 run_gate "$TMP/base"; gate_rc=$?
-if [ "$gate_rc" -ne 0 ] || [ "$(tail -n 1 "$TMP/gate.out")" != "KERNEL RECHECK OK: 6 modules" ]; then
-  cat "$TMP/gate.out"; bad "clean fixture: expected 'KERNEL RECHECK OK: 6 modules' (exit $gate_rc)"
+if [ "$gate_rc" -ne 0 ] || [ "$(tail -n 1 "$TMP/gate.out")" != "KERNEL RECHECK OK: 10 modules" ]; then
+  cat "$TMP/gate.out"; bad "clean fixture: expected 'KERNEL RECHECK OK: 10 modules' (exit $gate_rc)"
 else
-  for m in Impl Impl.Basic Spec Spec.Basic Proofs Proofs.Basic; do
+  for m in Impl Impl.Basic Spec Spec.Basic Proofs Proofs.Basic ImplZ ImplZ.Basic ProofsZ ProofsZ.Basic; do
     grep -qE "^KR ${m//./\\.} [0-9.]+ [0-9]+ 0$" "$TMP/gate.out" || bad "clean fixture: no 'KR $m ... 0' line"
   done
   echo "self-test clean fixture: $(tail -n 1 "$TMP/gate.out")"
@@ -241,7 +243,7 @@ rm -rf "$TMP/base/.lake/kernel-recheck"
 fixture noroot; rm -f "$TMP/noroot/.lake/build/lib/lean/Proofs.olean"; run_gate "$TMP/noroot"; gate_rc=$?
 expect "missing root .olean" "KERNEL RECHECK FAIL: root module Proofs has no \.olean"
 fixture stale; echo 'def zzSpecLater : Nat := 2' >> "$TMP/stale/Spec/Basic.lean"; run_gate "$TMP/stale"; gate_rc=$?
-expect "stale build" "KERNEL RECHECK FAIL: the build of Impl Spec Proofs is not up to date"
+expect "stale build" "KERNEL RECHECK FAIL: the build of Impl Spec Proofs ImplZ ProofsZ is not up to date"
 KR_JOBS=0 bash "$SCRIPTS/kernel-recheck.sh" --lean-dir "$TMP/base" > "$TMP/gate.out" 2>&1; gate_rc=$?
 expect "KR_JOBS=0" "KERNEL RECHECK FAIL: KR_JOBS must be a positive integer"
 
@@ -267,10 +269,11 @@ if [ -d "$TMP/holeO/.lake" ]; then
     && grep -q '^REPLAY OK Proofs.ZZUseOutThm: ' "$TMP/one.out" \
     || { cat "$TMP/one.out"; bad "holeO: replaying Proofs.ZZUseOutThm alone should pass"; }
 fi
-attack extra SpecTests.ZZExtra zzExtraFalse Impl Spec Proofs SpecTests.ZZExtra   # built, outside the import closure
-grep -q '^note: 1 built workspace module(s) outside the import closure of Impl Spec Proofs, re-checked too: SpecTests.ZZExtra$' "$TMP/gate.out" \
+attack holeZ ProofsZ.ZZHoleZ zzFalseZ      # hole 1 in a module of the zeroize build's proofs
+attack extra SpecTests.ZZExtra zzExtraFalse Impl Spec Proofs ImplZ ProofsZ SpecTests.ZZExtra   # built, outside the import closure
+grep -q '^note: 1 built workspace module(s) outside the import closure of Impl Spec Proofs ImplZ ProofsZ, re-checked too: SpecTests.ZZExtra$' "$TMP/gate.out" \
   || bad "extra: the module outside the import closure was not named"
 
 echo "self-test time: $(( $(date +%s) - start )) s"
 [ "$st_fail" -eq 0 ] || { echo "KERNEL RECHECK SELF-TEST FAIL"; exit 1; }
-echo "KERNEL RECHECK SELF-TEST OK: the clean fixture passes; no build directory, a missing root .olean, a stale build and KR_JOBS=0 fail; holes 1, 2, 3, 6, 7, a root-module hole, hole O (SpecTests module imported by Proofs) and a built module outside the closure each fail and are named"
+echo "KERNEL RECHECK SELF-TEST OK: the clean fixture passes; no build directory, a missing root .olean, a stale build and KR_JOBS=0 fail; holes 1, 2, 3, 6, 7, a root-module hole, hole O (SpecTests module imported by Proofs), hole 1 in a ProofsZ module and a built module outside the closure each fail and are named"

@@ -198,23 +198,4 @@ elab "zeroize_excluded " id:ident reason:str : command => do
     catch _ => return false
   if ok then throwError "{n} can be transferred: declare it with zeroize_stmt% and zeroize_pf%"
 
-/-- Development aid: for each theorem named in the list file, whether it transfers, is about the specification only, or
-neither (and why). -/
-elab "#zeroize_survey " path:str : command => do
-  let lines ← IO.FS.lines path.getString
-  let env ← getEnv
-  let m := counterparts env
-  for l in lines do
-    let l := l.trimAscii.toString
-    if l.isEmpty || l.startsWith "#" || l.startsWith "import" then continue
-    let n := l.toName
-    let some ci := env.find? n | IO.println s!"SURVEY {n} UNKNOWN"; continue
-    let funs := ci.type.getUsedConstants.filter (isImplFun env)
-    let deps := implDependents env m ci.type
-    let kind := if !deps.isEmpty then s!"INDIRECT {deps.toList}"
-      else if (toReplace env m ci.type).isEmpty && funs.isEmpty then "SHARED"
-      else if !(missingIn env m ci.type).isEmpty then s!"MISSING {missingIn env m ci.type}"
-      else "OK"
-    IO.println s!"SURVEY {n} {kind}"
-
 end ProofsZ.Transfer
