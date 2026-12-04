@@ -90,6 +90,12 @@ theorem small_reduce_spec (x : U32) (hx : x.val < 2 * 8380417) :
 
 attribute [step] small_reduce_spec
 
+/-- `small_reduce_barrier` (the mask behind `barrier_u32`, which `mod_plus_minus` uses) is `small_reduce`, for every
+input: `barrier_u32` is the identity in the extracted (`cfg(miri)`) code. -/
+theorem small_reduce_barrier_eq (x : U32) : field.small_reduce_barrier x = field.small_reduce x := by
+  unfold field.small_reduce_barrier field.small_reduce field.barrier_u32
+  simp only [lift, bind_tc_ok]
+
 theorem barrett_nat (x : Nat) (hx : x < 8380417 ^ 2) :
     x * 8396807 / 2 ^ 46 * 8380417 ≤ x ∧ x < x * 8396807 / 2 ^ 46 * 8380417 + 2 * 8380417 := by
   omega

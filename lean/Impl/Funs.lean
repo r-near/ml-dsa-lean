@@ -115,7 +115,7 @@ def field.sub (a : Std.U32) (b : Std.U32) : RustM Std.U32 := do
   field.small_reduce i1
 
 /-- [ml_dsa_lean::sampling::coeff_from_half_byte]:
-    Source: 'src/sampling.rs', lines 504:0-512:1
+    Source: 'src/sampling.rs', lines 514:0-522:1
     Visibility: public -/
 def sampling.coeff_from_half_byte
   (p : params.Params) (b : Std.U8) : RustM (Option Std.U32) := do
@@ -726,7 +726,7 @@ def keccak.Shake.shake256 : RustM keccak.Shake := do
   ok { state := a, pos := 0#usize, rate := 136#usize }
 
 /-- [ml_dsa_lean::sampling::rej_bounded_poly]: loop body 0:
-    Source: 'src/sampling.rs', lines 524:4-543:5
+    Source: 'src/sampling.rs', lines 534:4-553:5
     Visibility: public -/
 @[rust_loop_body]
 def sampling.rej_bounded_poly_loop.body
@@ -766,7 +766,7 @@ def sampling.rej_bounded_poly_loop.body
   else ok (done a)
 
 /-- [ml_dsa_lean::sampling::rej_bounded_poly]: loop 0:
-    Source: 'src/sampling.rs', lines 524:4-543:5
+    Source: 'src/sampling.rs', lines 534:4-553:5
     Visibility: public -/
 @[rust_loop]
 def sampling.rej_bounded_poly_loop
@@ -779,7 +779,7 @@ def sampling.rej_bounded_poly_loop
     (a, ctx, j)
 
 /-- [ml_dsa_lean::sampling::rej_bounded_poly]:
-    Source: 'src/sampling.rs', lines 515:0-549:1
+    Source: 'src/sampling.rs', lines 525:0-559:1
     Visibility: public -/
 def sampling.rej_bounded_poly
   (p : params.Params) (rho : Array Std.U8 66#usize) :
@@ -793,7 +793,7 @@ def sampling.rej_bounded_poly
   sampling.rej_bounded_poly_loop p a ctx2 0#usize
 
 /-- [ml_dsa_lean::sampling::expand_s]: loop body 0:
-    Source: 'src/sampling.rs', lines 563:4-566:5
+    Source: 'src/sampling.rs', lines 573:4-576:5
     Visibility: public -/
 @[rust_loop_body]
 def sampling.expand_s_loop0.body
@@ -811,7 +811,7 @@ def sampling.expand_s_loop0.body
   else ok (done seed)
 
 /-- [ml_dsa_lean::sampling::expand_s]: loop 0:
-    Source: 'src/sampling.rs', lines 563:4-566:5
+    Source: 'src/sampling.rs', lines 573:4-576:5
     Visibility: public -/
 @[rust_loop]
 def sampling.expand_s_loop0
@@ -824,7 +824,7 @@ def sampling.expand_s_loop0
     (seed, b)
 
 /-- [ml_dsa_lean::sampling::expand_s]: loop body 1:
-    Source: 'src/sampling.rs', lines 569:4-574:5
+    Source: 'src/sampling.rs', lines 579:4-584:5
     Visibility: public -/
 @[rust_loop_body]
 def sampling.expand_s_loop1.body
@@ -846,7 +846,7 @@ def sampling.expand_s_loop1.body
   else ok (done (s1, seed))
 
 /-- [ml_dsa_lean::sampling::expand_s]: loop 1:
-    Source: 'src/sampling.rs', lines 569:4-574:5
+    Source: 'src/sampling.rs', lines 579:4-584:5
     Visibility: public -/
 @[rust_loop]
 def sampling.expand_s_loop1
@@ -859,7 +859,7 @@ def sampling.expand_s_loop1
     (s1, seed, r)
 
 /-- [ml_dsa_lean::sampling::expand_s]: loop body 2:
-    Source: 'src/sampling.rs', lines 577:4-582:5
+    Source: 'src/sampling.rs', lines 587:4-592:5
     Visibility: public -/
 @[rust_loop_body]
 def sampling.expand_s_loop2.body
@@ -882,7 +882,7 @@ def sampling.expand_s_loop2.body
   else ok (done s2)
 
 /-- [ml_dsa_lean::sampling::expand_s]: loop 2:
-    Source: 'src/sampling.rs', lines 577:4-582:5
+    Source: 'src/sampling.rs', lines 587:4-592:5
     Visibility: public -/
 @[rust_loop]
 def sampling.expand_s_loop2
@@ -896,7 +896,7 @@ def sampling.expand_s_loop2
     (s2, seed, r)
 
 /-- [ml_dsa_lean::sampling::expand_s]:
-    Source: 'src/sampling.rs', lines 555:0-593:1
+    Source: 'src/sampling.rs', lines 565:0-603:1
     Visibility: public -/
 def sampling.expand_s
   (K : Std.Usize) (L : Std.Usize) (p : params.Params)
@@ -914,193 +914,892 @@ def sampling.expand_s
   let s21 ← sampling.expand_s_loop2 L p s2 seed2 0#usize
   ok (s11, s21)
 
-/-- [ml_dsa_lean::sampling::coeff_from_three_bytes]:
-    Source: 'src/sampling.rs', lines 12:0-16:1
-    Visibility: public -/
-def sampling.coeff_from_three_bytes
-  (b0 : Std.U8) (b1 : Std.U8) (b2 : Std.U8) : RustM (Option Std.U32) := do
-  let i ← lift (b2 &&& 127#u8)
-  let b2p ← lift (UScalar.cast .U32 i)
-  let i1 ← b2p <<< 16#i32
-  let i2 ← lift (UScalar.cast .U32 b1)
-  let i3 ← i2 <<< 8#i32
-  let i4 ← lift (i1 ||| i3)
-  let i5 ← lift (UScalar.cast .U32 b0)
-  let z ← lift (i4 ||| i5)
-  if z < field.Q
-  then ok (some z)
-  else ok none
+/-- [ml_dsa_lean::sampling::entry_x4]:
+    Source: 'src/sampling.rs', lines 222:0-224:1 -/
+def sampling.entry_x4
+  (first : Std.Usize) (l : Std.Usize) (n : Std.Usize) : RustM Std.Usize := do
+  let i ← first + l
+  if i < n
+  then ok i
+  else n - 1#usize
 
-/-- [ml_dsa_lean::keccak::{ml_dsa_lean::keccak::Shake}::shake128]:
-    Source: 'src/keccak.rs', lines 124:4-130:5
-    Visibility: public -/
-def keccak.Shake.shake128 : RustM keccak.Shake := do
-  let a := Array.repeat 25#usize 0#u64
-  ok { state := a, pos := 0#usize, rate := 168#usize }
-
-/-- [ml_dsa_lean::sampling::rej_ntt_poly]: loop body 0:
-    Source: 'src/sampling.rs', lines 62:4-69:5
-    Visibility: public -/
+/-- [ml_dsa_lean::sampling::first_256]: loop body 0:
+    Source: 'src/sampling.rs', lines 180:4-183:5 -/
 @[rust_loop_body]
-def sampling.rej_ntt_poly_loop.body
-  (a : Array Std.U32 256#usize) (ctx : keccak.Shake) (j : Std.Usize) :
-  RustM (ControlFlow ((Array Std.U32 256#usize) × keccak.Shake × Std.Usize)
-    (Array Std.U32 256#usize))
+def sampling.first_256_loop.body
+  (a : Array Std.U32 312#usize) (r : Array Std.U32 256#usize) (k : Std.Usize) :
+  RustM (ControlFlow ((Array Std.U32 256#usize) × Std.Usize) (Array Std.U32
+    256#usize))
   := do
-  if j < 256#usize
+  if k < 256#usize
   then
-    let s := Array.repeat 3#usize 0#u8
-    let (s1, to_slice_mut_back) ← lift (Array.to_slice_mut s)
-    let (ctx1, s2) ← keccak.Shake.squeeze ctx s1
-    let s3 := to_slice_mut_back s2
-    let i ← Array.index_usize s3 0#usize
-    let i1 ← Array.index_usize s3 1#usize
-    let i2 ← Array.index_usize s3 2#usize
-    let o ← sampling.coeff_from_three_bytes i i1 i2
-    match o with
-    | none => ok (cont (a, ctx1, j))
-    | some x =>
-      let a1 ← Array.update a j x
-      let j1 ← j + 1#usize
-      ok (cont (a1, ctx1, j1))
-  else ok (done a)
+    let i ← Array.index_usize a k
+    let a1 ← Array.update r k i
+    let k1 ← k + 1#usize
+    ok (cont (a1, k1))
+  else ok (done r)
 
-/-- [ml_dsa_lean::sampling::rej_ntt_poly]: loop 0:
-    Source: 'src/sampling.rs', lines 62:4-69:5
-    Visibility: public -/
+/-- [ml_dsa_lean::sampling::first_256]: loop 0:
+    Source: 'src/sampling.rs', lines 180:4-183:5 -/
 @[rust_loop]
-def sampling.rej_ntt_poly_loop
-  (a : Array Std.U32 256#usize) (ctx : keccak.Shake) (j : Std.Usize) :
+def sampling.first_256_loop
+  (a : Array Std.U32 312#usize) (r : Array Std.U32 256#usize) (k : Std.Usize) :
   RustM (Array Std.U32 256#usize)
   := do
   loop
-    (fun (a1, ctx1, j1) => sampling.rej_ntt_poly_loop.body a1 ctx1 j1)
-    (a, ctx, j)
+    (fun (r1, k1) => sampling.first_256_loop.body a r1 k1)
+    (r, k)
 
-/-- [ml_dsa_lean::sampling::rej_ntt_poly]:
-    Source: 'src/sampling.rs', lines 56:0-71:1
-    Visibility: public -/
-def sampling.rej_ntt_poly
-  (rho : Array Std.U8 34#usize) : RustM (Array Std.U32 256#usize) := do
-  let a := Array.repeat 256#usize 0#u32
-  let ctx ← keccak.Shake.shake128
-  let s ← lift (Array.to_slice rho)
-  let ctx1 ← keccak.Shake.absorb ctx s
-  let ctx2 ← keccak.Shake.finalize ctx1
-  sampling.rej_ntt_poly_loop a ctx2 0#usize
+/-- [ml_dsa_lean::sampling::first_256]:
+    Source: 'src/sampling.rs', lines 177:0-185:1 -/
+def sampling.first_256
+  (a : Array Std.U32 312#usize) : RustM (Array Std.U32 256#usize) := do
+  let r := Array.repeat 256#usize 0#u32
+  sampling.first_256_loop a r 0#usize
 
-/-- [ml_dsa_lean::sampling::expand_a]: loop body 2:
-    Source: 'src/sampling.rs', lines 82:12-85:13
-    Visibility: public -/
-@[rust_loop_body]
-def sampling.expand_a_loop0_loop0_loop0.body
-  (rho : Array Std.U8 32#usize) (seed : Array Std.U8 34#usize) (b : Std.Usize)
-  :
-  RustM (ControlFlow ((Array Std.U8 34#usize) × Std.Usize) (Array Std.U8
-    34#usize))
+/-- [ml_dsa_lean::sampling::push_candidate]:
+    Source: 'src/sampling.rs', lines 103:0-106:1 -/
+def sampling.push_candidate
+  (a : Array Std.U32 312#usize) (j : Std.Usize) (z : Std.U32) :
+  RustM (Std.Usize × (Array Std.U32 312#usize))
   := do
-  if b < 32#usize
-  then
-    let i ← Array.index_usize rho b
-    let a ← Array.update seed b i
-    let b1 ← b + 1#usize
-    ok (cont (a, b1))
-  else ok (done seed)
+  let a1 ← Array.update a j z
+  let i ← lift (UScalar.cast_fromBool .Usize (z < field.Q))
+  let i1 ← j + i
+  ok (i1, a1)
 
-/-- [ml_dsa_lean::sampling::expand_a]: loop 2:
-    Source: 'src/sampling.rs', lines 82:12-85:13
-    Visibility: public -/
+/-- [ml_dsa_lean::sampling::M23]
+    Source: 'src/sampling.rs', lines 98:0-98:27 -/
+@[global_simps, irreducible] def sampling.M23 : Std.U64 := 8388607#u64
+
+/-- [ml_dsa_lean::sampling::rej_ntt_cands8]:
+    Source: 'src/sampling.rs', lines 112:0-121:1 -/
+def sampling.rej_ntt_cands8
+  (w0 : Std.U64) (w1 : Std.U64) (w2 : Std.U64) (a : Array Std.U32 312#usize)
+  (j : Std.Usize) :
+  RustM (Std.Usize × (Array Std.U32 312#usize))
+  := do
+  let i ← lift (w0 &&& sampling.M23)
+  let i1 ← lift (UScalar.cast .U32 i)
+  let (j1, a1) ← sampling.push_candidate a j i1
+  let i2 ← w0 >>> 24#i32
+  let i3 ← lift (i2 &&& sampling.M23)
+  let i4 ← lift (UScalar.cast .U32 i3)
+  let (j2, a2) ← sampling.push_candidate a1 j1 i4
+  let i5 ← w0 >>> 48#i32
+  let i6 ← w1 <<< 16#i32
+  let i7 ← lift (core.num.U64.wrapping_add i5 i6)
+  let i8 ← lift (i7 &&& sampling.M23)
+  let i9 ← lift (UScalar.cast .U32 i8)
+  let (j3, a3) ← sampling.push_candidate a2 j2 i9
+  let i10 ← w1 >>> 8#i32
+  let i11 ← lift (i10 &&& sampling.M23)
+  let i12 ← lift (UScalar.cast .U32 i11)
+  let (j4, a4) ← sampling.push_candidate a3 j3 i12
+  let i13 ← w1 >>> 32#i32
+  let i14 ← lift (i13 &&& sampling.M23)
+  let i15 ← lift (UScalar.cast .U32 i14)
+  let (j5, a5) ← sampling.push_candidate a4 j4 i15
+  let i16 ← w1 >>> 56#i32
+  let i17 ← w2 <<< 8#i32
+  let i18 ← lift (core.num.U64.wrapping_add i16 i17)
+  let i19 ← lift (i18 &&& sampling.M23)
+  let i20 ← lift (UScalar.cast .U32 i19)
+  let (j6, a6) ← sampling.push_candidate a5 j5 i20
+  let i21 ← w2 >>> 16#i32
+  let i22 ← lift (i21 &&& sampling.M23)
+  let i23 ← lift (UScalar.cast .U32 i22)
+  let (j7, a7) ← sampling.push_candidate a6 j6 i23
+  let i24 ← w2 >>> 40#i32
+  let i25 ← lift (i24 &&& sampling.M23)
+  let i26 ← lift (UScalar.cast .U32 i25)
+  sampling.push_candidate a7 j7 i26
+
+/-- [ml_dsa_lean::sampling::rej_ntt_block_x4]: loop body 0:
+    Source: 'src/sampling.rs', lines 133:4-136:5 -/
+@[rust_loop_body]
+def sampling.rej_ntt_block_x4_loop.body
+  (st : Array (Array Std.U64 4#usize) 25#usize) (i : Std.Usize)
+  (a : Array Std.U32 312#usize) (j : Std.Usize) (g : Std.Usize) :
+  RustM (ControlFlow ((Array Std.U32 312#usize) × Std.Usize × Std.Usize)
+    (Std.Usize × (Array Std.U32 312#usize)))
+  := do
+  if g < 7#usize
+  then
+    let i1 ← 3#usize * g
+    let a1 ← Array.index_usize st i1
+    let i2 ← Array.index_usize a1 i
+    let i3 ← i1 + 1#usize
+    let a2 ← Array.index_usize st i3
+    let i4 ← Array.index_usize a2 i
+    let i5 ← i1 + 2#usize
+    let a3 ← Array.index_usize st i5
+    let i6 ← Array.index_usize a3 i
+    let (j1, a4) ← sampling.rej_ntt_cands8 i2 i4 i6 a j
+    let g1 ← g + 1#usize
+    ok (cont (a4, j1, g1))
+  else ok (done (j, a))
+
+/-- [ml_dsa_lean::sampling::rej_ntt_block_x4]: loop 0:
+    Source: 'src/sampling.rs', lines 133:4-136:5 -/
 @[rust_loop]
-def sampling.expand_a_loop0_loop0_loop0
-  (rho : Array Std.U8 32#usize) (seed : Array Std.U8 34#usize) (b : Std.Usize)
-  :
-  RustM (Array Std.U8 34#usize)
+def sampling.rej_ntt_block_x4_loop
+  (st : Array (Array Std.U64 4#usize) 25#usize) (i : Std.Usize)
+  (a : Array Std.U32 312#usize) (j : Std.Usize) (g : Std.Usize) :
+  RustM (Std.Usize × (Array Std.U32 312#usize))
   := do
   loop
-    (fun (seed1, b1) => sampling.expand_a_loop0_loop0_loop0.body rho seed1 b1)
-    (seed, b)
+    (fun (a1, j1, g1) => sampling.rej_ntt_block_x4_loop.body st i a1 j1 g1)
+    (a, j, g)
 
-/-- [ml_dsa_lean::sampling::expand_a]: loop body 1:
-    Source: 'src/sampling.rs', lines 79:8-90:9
+/-- [ml_dsa_lean::sampling::rej_ntt_block_x4]:
+    Source: 'src/sampling.rs', lines 130:0-138:1 -/
+@[reducible]
+def sampling.rej_ntt_block_x4
+  (st : Array (Array Std.U64 4#usize) 25#usize) (i : Std.Usize)
+  (a : Array Std.U32 312#usize) (j : Std.Usize) :
+  RustM (Std.Usize × (Array Std.U32 312#usize))
+  := do
+  sampling.rej_ntt_block_x4_loop st i a j 0#usize
+
+/-- [ml_dsa_lean::sampling::rej_ntt_lane_x4]:
+    Source: 'src/sampling.rs', lines 171:0-173:1 -/
+def sampling.rej_ntt_lane_x4
+  (st : Array (Array Std.U64 4#usize) 25#usize) (i : Std.Usize)
+  (a : Array Std.U32 312#usize) (j : Std.Usize) :
+  RustM (Std.Usize × (Array Std.U32 312#usize))
+  := do
+  if j < 256#usize
+  then sampling.rej_ntt_block_x4 st i a j
+  else ok (j, a)
+
+/-- [ml_dsa_lean::sampling::init_state_x4]:
+    Source: 'src/sampling.rs', lines 144:0-166:1 -/
+def sampling.init_state_x4
+  (rho : Array Std.U8 32#usize) (s : Array Std.U8 4#usize)
+  (r : Array Std.U8 4#usize) :
+  RustM (Array (Array Std.U64 4#usize) 25#usize)
+  := do
+  let a := Array.repeat 4#usize 0#u64
+  let st := Array.repeat 25#usize a
+  let s1 ← lift (Array.to_slice rho)
+  let x0 ← keccak.load_lane s1 0#usize
+  let s2 ← lift (Array.to_slice rho)
+  let x1 ← keccak.load_lane s2 8#usize
+  let s3 ← lift (Array.to_slice rho)
+  let x2 ← keccak.load_lane s3 16#usize
+  let s4 ← lift (Array.to_slice rho)
+  let x3 ← keccak.load_lane s4 24#usize
+  let st1 ←
+    Array.update st 0#usize (Array.make 4#usize [ x0, x0, x0, x0 ] : Array
+      Std.U64 4#usize)
+  let st2 ←
+    Array.update st1 1#usize (Array.make 4#usize [ x1, x1, x1, x1 ] : Array
+      Std.U64 4#usize)
+  let st3 ←
+    Array.update st2 2#usize (Array.make 4#usize [ x2, x2, x2, x2 ] : Array
+      Std.U64 4#usize)
+  let st4 ←
+    Array.update st3 3#usize (Array.make 4#usize [ x3, x3, x3, x3 ] : Array
+      Std.U64 4#usize)
+  let i ← Array.index_usize s 0#usize
+  let i1 ← lift (UScalar.cast .U64 i)
+  let i2 ← Array.index_usize r 0#usize
+  let i3 ← lift (UScalar.cast .U64 i2)
+  let i4 ← i3 <<< 8#usize
+  let i5 ← lift (i1 ||| i4)
+  let i6 ← lift (i5 ||| 2031616#u64)
+  let i7 ← Array.index_usize s 1#usize
+  let i8 ← lift (UScalar.cast .U64 i7)
+  let i9 ← Array.index_usize r 1#usize
+  let i10 ← lift (UScalar.cast .U64 i9)
+  let i11 ← i10 <<< 8#usize
+  let i12 ← lift (i8 ||| i11)
+  let i13 ← lift (i12 ||| 2031616#u64)
+  let i14 ← Array.index_usize s 2#usize
+  let i15 ← lift (UScalar.cast .U64 i14)
+  let i16 ← Array.index_usize r 2#usize
+  let i17 ← lift (UScalar.cast .U64 i16)
+  let i18 ← i17 <<< 8#usize
+  let i19 ← lift (i15 ||| i18)
+  let i20 ← lift (i19 ||| 2031616#u64)
+  let i21 ← Array.index_usize s 3#usize
+  let i22 ← lift (UScalar.cast .U64 i21)
+  let i23 ← Array.index_usize r 3#usize
+  let i24 ← lift (UScalar.cast .U64 i23)
+  let i25 ← i24 <<< 8#usize
+  let i26 ← lift (i22 ||| i25)
+  let i27 ← lift (i26 ||| 2031616#u64)
+  let st5 ←
+    Array.update st4 4#usize (Array.make 4#usize [ i6, i13, i20, i27 ] : Array
+      Std.U64 4#usize)
+  Array.update st5 20#usize
+    (Array.make 4#usize [
+       9223372036854775808#u64, 9223372036854775808#u64,
+       9223372036854775808#u64, 9223372036854775808#u64
+       ] : Array Std.U64 4#usize)
+
+/-- [ml_dsa_lean::keccak4::round25]:
+    Source: 'src/keccak4.rs', lines 29:0-115:1 -/
+def keccak4.round25
+  (a : Array Std.U64 25#usize) (rc : Std.U64) :
+  RustM (Array Std.U64 25#usize)
+  := do
+  let i ← Array.index_usize a 0#usize
+  let i1 ← Array.index_usize a 5#usize
+  let i2 ← lift (i ^^^ i1)
+  let i3 ← Array.index_usize a 10#usize
+  let i4 ← lift (i2 ^^^ i3)
+  let i5 ← Array.index_usize a 15#usize
+  let i6 ← lift (i4 ^^^ i5)
+  let i7 ← Array.index_usize a 20#usize
+  let c0 ← lift (i6 ^^^ i7)
+  let i8 ← Array.index_usize a 1#usize
+  let i9 ← Array.index_usize a 6#usize
+  let i10 ← lift (i8 ^^^ i9)
+  let i11 ← Array.index_usize a 11#usize
+  let i12 ← lift (i10 ^^^ i11)
+  let i13 ← Array.index_usize a 16#usize
+  let i14 ← lift (i12 ^^^ i13)
+  let i15 ← Array.index_usize a 21#usize
+  let c1 ← lift (i14 ^^^ i15)
+  let i16 ← Array.index_usize a 2#usize
+  let i17 ← Array.index_usize a 7#usize
+  let i18 ← lift (i16 ^^^ i17)
+  let i19 ← Array.index_usize a 12#usize
+  let i20 ← lift (i18 ^^^ i19)
+  let i21 ← Array.index_usize a 17#usize
+  let i22 ← lift (i20 ^^^ i21)
+  let i23 ← Array.index_usize a 22#usize
+  let c2 ← lift (i22 ^^^ i23)
+  let i24 ← Array.index_usize a 3#usize
+  let i25 ← Array.index_usize a 8#usize
+  let i26 ← lift (i24 ^^^ i25)
+  let i27 ← Array.index_usize a 13#usize
+  let i28 ← lift (i26 ^^^ i27)
+  let i29 ← Array.index_usize a 18#usize
+  let i30 ← lift (i28 ^^^ i29)
+  let i31 ← Array.index_usize a 23#usize
+  let c3 ← lift (i30 ^^^ i31)
+  let i32 ← Array.index_usize a 4#usize
+  let i33 ← Array.index_usize a 9#usize
+  let i34 ← lift (i32 ^^^ i33)
+  let i35 ← Array.index_usize a 14#usize
+  let i36 ← lift (i34 ^^^ i35)
+  let i37 ← Array.index_usize a 19#usize
+  let i38 ← lift (i36 ^^^ i37)
+  let i39 ← Array.index_usize a 24#usize
+  let c4 ← lift (i38 ^^^ i39)
+  let i40 ← c1 <<< 1#u32
+  let i41 ← c1 >>> 63#u32
+  let i42 ← lift (i40 ||| i41)
+  let d0 ← lift (c4 ^^^ i42)
+  let i43 ← c2 <<< 1#u32
+  let i44 ← c2 >>> 63#u32
+  let i45 ← lift (i43 ||| i44)
+  let d1 ← lift (c0 ^^^ i45)
+  let i46 ← c3 <<< 1#u32
+  let i47 ← c3 >>> 63#u32
+  let i48 ← lift (i46 ||| i47)
+  let d2 ← lift (c1 ^^^ i48)
+  let i49 ← c4 <<< 1#u32
+  let i50 ← c4 >>> 63#u32
+  let i51 ← lift (i49 ||| i50)
+  let d3 ← lift (c2 ^^^ i51)
+  let i52 ← c0 <<< 1#u32
+  let i53 ← c0 >>> 63#u32
+  let i54 ← lift (i52 ||| i53)
+  let d4 ← lift (c3 ^^^ i54)
+  let b0_0 ← lift (i ^^^ d0)
+  let t0_1 ← lift (i9 ^^^ d1)
+  let i55 ← t0_1 <<< 44#u32
+  let i56 ← t0_1 >>> 20#u32
+  let b0_1 ← lift (i55 ||| i56)
+  let t0_2 ← lift (i19 ^^^ d2)
+  let i57 ← t0_2 <<< 43#u32
+  let i58 ← t0_2 >>> 21#u32
+  let b0_2 ← lift (i57 ||| i58)
+  let t0_3 ← lift (i29 ^^^ d3)
+  let i59 ← t0_3 <<< 21#u32
+  let i60 ← t0_3 >>> 43#u32
+  let b0_3 ← lift (i59 ||| i60)
+  let t0_4 ← lift (i39 ^^^ d4)
+  let i61 ← t0_4 <<< 14#u32
+  let i62 ← t0_4 >>> 50#u32
+  let b0_4 ← lift (i61 ||| i62)
+  let i63 ← lift (~~~ b0_1)
+  let i64 ← lift (i63 &&& b0_2)
+  let i65 ← lift (b0_0 ^^^ i64)
+  let o0 ← lift (i65 ^^^ rc)
+  let i66 ← lift (~~~ b0_2)
+  let i67 ← lift (i66 &&& b0_3)
+  let o1 ← lift (b0_1 ^^^ i67)
+  let i68 ← lift (~~~ b0_3)
+  let i69 ← lift (i68 &&& b0_4)
+  let o2 ← lift (b0_2 ^^^ i69)
+  let i70 ← lift (~~~ b0_4)
+  let i71 ← lift (i70 &&& b0_0)
+  let o3 ← lift (b0_3 ^^^ i71)
+  let i72 ← lift (~~~ b0_0)
+  let i73 ← lift (i72 &&& b0_1)
+  let o4 ← lift (b0_4 ^^^ i73)
+  let t1_0 ← lift (i24 ^^^ d3)
+  let i74 ← t1_0 <<< 28#u32
+  let i75 ← t1_0 >>> 36#u32
+  let b1_0 ← lift (i74 ||| i75)
+  let t1_1 ← lift (i33 ^^^ d4)
+  let i76 ← t1_1 <<< 20#u32
+  let i77 ← t1_1 >>> 44#u32
+  let b1_1 ← lift (i76 ||| i77)
+  let t1_2 ← lift (i3 ^^^ d0)
+  let i78 ← t1_2 <<< 3#u32
+  let i79 ← t1_2 >>> 61#u32
+  let b1_2 ← lift (i78 ||| i79)
+  let t1_3 ← lift (i13 ^^^ d1)
+  let i80 ← t1_3 <<< 45#u32
+  let i81 ← t1_3 >>> 19#u32
+  let b1_3 ← lift (i80 ||| i81)
+  let t1_4 ← lift (i23 ^^^ d2)
+  let i82 ← t1_4 <<< 61#u32
+  let i83 ← t1_4 >>> 3#u32
+  let b1_4 ← lift (i82 ||| i83)
+  let i84 ← lift (~~~ b1_1)
+  let i85 ← lift (i84 &&& b1_2)
+  let o5 ← lift (b1_0 ^^^ i85)
+  let i86 ← lift (~~~ b1_2)
+  let i87 ← lift (i86 &&& b1_3)
+  let o6 ← lift (b1_1 ^^^ i87)
+  let i88 ← lift (~~~ b1_3)
+  let i89 ← lift (i88 &&& b1_4)
+  let o7 ← lift (b1_2 ^^^ i89)
+  let i90 ← lift (~~~ b1_4)
+  let i91 ← lift (i90 &&& b1_0)
+  let o8 ← lift (b1_3 ^^^ i91)
+  let i92 ← lift (~~~ b1_0)
+  let i93 ← lift (i92 &&& b1_1)
+  let o9 ← lift (b1_4 ^^^ i93)
+  let t2_0 ← lift (i8 ^^^ d1)
+  let i94 ← t2_0 <<< 1#u32
+  let i95 ← t2_0 >>> 63#u32
+  let b2_0 ← lift (i94 ||| i95)
+  let t2_1 ← lift (i17 ^^^ d2)
+  let i96 ← t2_1 <<< 6#u32
+  let i97 ← t2_1 >>> 58#u32
+  let b2_1 ← lift (i96 ||| i97)
+  let t2_2 ← lift (i27 ^^^ d3)
+  let i98 ← t2_2 <<< 25#u32
+  let i99 ← t2_2 >>> 39#u32
+  let b2_2 ← lift (i98 ||| i99)
+  let t2_3 ← lift (i37 ^^^ d4)
+  let i100 ← t2_3 <<< 8#u32
+  let i101 ← t2_3 >>> 56#u32
+  let b2_3 ← lift (i100 ||| i101)
+  let t2_4 ← lift (i7 ^^^ d0)
+  let i102 ← t2_4 <<< 18#u32
+  let i103 ← t2_4 >>> 46#u32
+  let b2_4 ← lift (i102 ||| i103)
+  let i104 ← lift (~~~ b2_1)
+  let i105 ← lift (i104 &&& b2_2)
+  let o10 ← lift (b2_0 ^^^ i105)
+  let i106 ← lift (~~~ b2_2)
+  let i107 ← lift (i106 &&& b2_3)
+  let o11 ← lift (b2_1 ^^^ i107)
+  let i108 ← lift (~~~ b2_3)
+  let i109 ← lift (i108 &&& b2_4)
+  let o12 ← lift (b2_2 ^^^ i109)
+  let i110 ← lift (~~~ b2_4)
+  let i111 ← lift (i110 &&& b2_0)
+  let o13 ← lift (b2_3 ^^^ i111)
+  let i112 ← lift (~~~ b2_0)
+  let i113 ← lift (i112 &&& b2_1)
+  let o14 ← lift (b2_4 ^^^ i113)
+  let t3_0 ← lift (i32 ^^^ d4)
+  let i114 ← t3_0 <<< 27#u32
+  let i115 ← t3_0 >>> 37#u32
+  let b3_0 ← lift (i114 ||| i115)
+  let t3_1 ← lift (i1 ^^^ d0)
+  let i116 ← t3_1 <<< 36#u32
+  let i117 ← t3_1 >>> 28#u32
+  let b3_1 ← lift (i116 ||| i117)
+  let t3_2 ← lift (i11 ^^^ d1)
+  let i118 ← t3_2 <<< 10#u32
+  let i119 ← t3_2 >>> 54#u32
+  let b3_2 ← lift (i118 ||| i119)
+  let t3_3 ← lift (i21 ^^^ d2)
+  let i120 ← t3_3 <<< 15#u32
+  let i121 ← t3_3 >>> 49#u32
+  let b3_3 ← lift (i120 ||| i121)
+  let t3_4 ← lift (i31 ^^^ d3)
+  let i122 ← t3_4 <<< 56#u32
+  let i123 ← t3_4 >>> 8#u32
+  let b3_4 ← lift (i122 ||| i123)
+  let i124 ← lift (~~~ b3_1)
+  let i125 ← lift (i124 &&& b3_2)
+  let o15 ← lift (b3_0 ^^^ i125)
+  let i126 ← lift (~~~ b3_2)
+  let i127 ← lift (i126 &&& b3_3)
+  let o16 ← lift (b3_1 ^^^ i127)
+  let i128 ← lift (~~~ b3_3)
+  let i129 ← lift (i128 &&& b3_4)
+  let o17 ← lift (b3_2 ^^^ i129)
+  let i130 ← lift (~~~ b3_4)
+  let i131 ← lift (i130 &&& b3_0)
+  let o18 ← lift (b3_3 ^^^ i131)
+  let i132 ← lift (~~~ b3_0)
+  let i133 ← lift (i132 &&& b3_1)
+  let o19 ← lift (b3_4 ^^^ i133)
+  let t4_0 ← lift (i16 ^^^ d2)
+  let i134 ← t4_0 <<< 62#u32
+  let i135 ← t4_0 >>> 2#u32
+  let b4_0 ← lift (i134 ||| i135)
+  let t4_1 ← lift (i25 ^^^ d3)
+  let i136 ← t4_1 <<< 55#u32
+  let i137 ← t4_1 >>> 9#u32
+  let b4_1 ← lift (i136 ||| i137)
+  let t4_2 ← lift (i35 ^^^ d4)
+  let i138 ← t4_2 <<< 39#u32
+  let i139 ← t4_2 >>> 25#u32
+  let b4_2 ← lift (i138 ||| i139)
+  let t4_3 ← lift (i5 ^^^ d0)
+  let i140 ← t4_3 <<< 41#u32
+  let i141 ← t4_3 >>> 23#u32
+  let b4_3 ← lift (i140 ||| i141)
+  let t4_4 ← lift (i15 ^^^ d1)
+  let i142 ← t4_4 <<< 2#u32
+  let i143 ← t4_4 >>> 62#u32
+  let b4_4 ← lift (i142 ||| i143)
+  let i144 ← lift (~~~ b4_1)
+  let i145 ← lift (i144 &&& b4_2)
+  let o20 ← lift (b4_0 ^^^ i145)
+  let i146 ← lift (~~~ b4_2)
+  let i147 ← lift (i146 &&& b4_3)
+  let o21 ← lift (b4_1 ^^^ i147)
+  let i148 ← lift (~~~ b4_3)
+  let i149 ← lift (i148 &&& b4_4)
+  let o22 ← lift (b4_2 ^^^ i149)
+  let i150 ← lift (~~~ b4_4)
+  let i151 ← lift (i150 &&& b4_0)
+  let o23 ← lift (b4_3 ^^^ i151)
+  let i152 ← lift (~~~ b4_0)
+  let i153 ← lift (i152 &&& b4_1)
+  let o24 ← lift (b4_4 ^^^ i153)
+  ok
+    (Array.make 25#usize [
+      o0, o1, o2, o3, o4, o5, o6, o7, o8, o9, o10, o11, o12, o13, o14, o15,
+      o16, o17, o18, o19, o20, o21, o22, o23, o24
+      ])
+
+/-- [ml_dsa_lean::keccak4::lane_rounds2]:
+    Source: 'src/keccak4.rs', lines 120:0-149:1 -/
+def keccak4.lane_rounds2
+  (s : Array (Array Std.U64 4#usize) 25#usize) (i : Std.Usize) (rc0 : Std.U64)
+  (rc1 : Std.U64) :
+  RustM (Array (Array Std.U64 4#usize) 25#usize)
+  := do
+  let a ← Array.index_usize s 0#usize
+  let i1 ← Array.index_usize a i
+  let a1 ← Array.index_usize s 1#usize
+  let i2 ← Array.index_usize a1 i
+  let a2 ← Array.index_usize s 2#usize
+  let i3 ← Array.index_usize a2 i
+  let a3 ← Array.index_usize s 3#usize
+  let i4 ← Array.index_usize a3 i
+  let a4 ← Array.index_usize s 4#usize
+  let i5 ← Array.index_usize a4 i
+  let a5 ← Array.index_usize s 5#usize
+  let i6 ← Array.index_usize a5 i
+  let a6 ← Array.index_usize s 6#usize
+  let i7 ← Array.index_usize a6 i
+  let a7 ← Array.index_usize s 7#usize
+  let i8 ← Array.index_usize a7 i
+  let a8 ← Array.index_usize s 8#usize
+  let i9 ← Array.index_usize a8 i
+  let a9 ← Array.index_usize s 9#usize
+  let i10 ← Array.index_usize a9 i
+  let a10 ← Array.index_usize s 10#usize
+  let i11 ← Array.index_usize a10 i
+  let a11 ← Array.index_usize s 11#usize
+  let i12 ← Array.index_usize a11 i
+  let a12 ← Array.index_usize s 12#usize
+  let i13 ← Array.index_usize a12 i
+  let a13 ← Array.index_usize s 13#usize
+  let i14 ← Array.index_usize a13 i
+  let a14 ← Array.index_usize s 14#usize
+  let i15 ← Array.index_usize a14 i
+  let a15 ← Array.index_usize s 15#usize
+  let i16 ← Array.index_usize a15 i
+  let a16 ← Array.index_usize s 16#usize
+  let i17 ← Array.index_usize a16 i
+  let a17 ← Array.index_usize s 17#usize
+  let i18 ← Array.index_usize a17 i
+  let a18 ← Array.index_usize s 18#usize
+  let i19 ← Array.index_usize a18 i
+  let a19 ← Array.index_usize s 19#usize
+  let i20 ← Array.index_usize a19 i
+  let a20 ← Array.index_usize s 20#usize
+  let i21 ← Array.index_usize a20 i
+  let a21 ← Array.index_usize s 21#usize
+  let i22 ← Array.index_usize a21 i
+  let a22 ← Array.index_usize s 22#usize
+  let i23 ← Array.index_usize a22 i
+  let a23 ← Array.index_usize s 23#usize
+  let i24 ← Array.index_usize a23 i
+  let a24 ← Array.index_usize s 24#usize
+  let i25 ← Array.index_usize a24 i
+  let m ←
+    keccak4.round25
+      (Array.make 25#usize [
+        i1, i2, i3, i4, i5, i6, i7, i8, i9, i10, i11, i12, i13, i14, i15, i16,
+        i17, i18, i19, i20, i21, i22, i23, i24, i25
+        ]) rc0
+  let z ← keccak4.round25 m rc1
+  let i26 ← Array.index_usize z 0#usize
+  let (a25, index_mut_back) ← Array.index_mut_usize s 0#usize
+  let a26 ← Array.update a25 i i26
+  let i27 ← Array.index_usize z 1#usize
+  let s1 := index_mut_back a26
+  let (a27, index_mut_back1) ← Array.index_mut_usize s1 1#usize
+  let a28 ← Array.update a27 i i27
+  let i28 ← Array.index_usize z 2#usize
+  let s2 := index_mut_back1 a28
+  let (a29, index_mut_back2) ← Array.index_mut_usize s2 2#usize
+  let a30 ← Array.update a29 i i28
+  let i29 ← Array.index_usize z 3#usize
+  let s3 := index_mut_back2 a30
+  let (a31, index_mut_back3) ← Array.index_mut_usize s3 3#usize
+  let a32 ← Array.update a31 i i29
+  let i30 ← Array.index_usize z 4#usize
+  let s4 := index_mut_back3 a32
+  let (a33, index_mut_back4) ← Array.index_mut_usize s4 4#usize
+  let a34 ← Array.update a33 i i30
+  let i31 ← Array.index_usize z 5#usize
+  let s5 := index_mut_back4 a34
+  let (a35, index_mut_back5) ← Array.index_mut_usize s5 5#usize
+  let a36 ← Array.update a35 i i31
+  let i32 ← Array.index_usize z 6#usize
+  let s6 := index_mut_back5 a36
+  let (a37, index_mut_back6) ← Array.index_mut_usize s6 6#usize
+  let a38 ← Array.update a37 i i32
+  let i33 ← Array.index_usize z 7#usize
+  let s7 := index_mut_back6 a38
+  let (a39, index_mut_back7) ← Array.index_mut_usize s7 7#usize
+  let a40 ← Array.update a39 i i33
+  let i34 ← Array.index_usize z 8#usize
+  let s8 := index_mut_back7 a40
+  let (a41, index_mut_back8) ← Array.index_mut_usize s8 8#usize
+  let a42 ← Array.update a41 i i34
+  let i35 ← Array.index_usize z 9#usize
+  let s9 := index_mut_back8 a42
+  let (a43, index_mut_back9) ← Array.index_mut_usize s9 9#usize
+  let a44 ← Array.update a43 i i35
+  let i36 ← Array.index_usize z 10#usize
+  let s10 := index_mut_back9 a44
+  let (a45, index_mut_back10) ← Array.index_mut_usize s10 10#usize
+  let a46 ← Array.update a45 i i36
+  let i37 ← Array.index_usize z 11#usize
+  let s11 := index_mut_back10 a46
+  let (a47, index_mut_back11) ← Array.index_mut_usize s11 11#usize
+  let a48 ← Array.update a47 i i37
+  let i38 ← Array.index_usize z 12#usize
+  let s12 := index_mut_back11 a48
+  let (a49, index_mut_back12) ← Array.index_mut_usize s12 12#usize
+  let a50 ← Array.update a49 i i38
+  let i39 ← Array.index_usize z 13#usize
+  let s13 := index_mut_back12 a50
+  let (a51, index_mut_back13) ← Array.index_mut_usize s13 13#usize
+  let a52 ← Array.update a51 i i39
+  let i40 ← Array.index_usize z 14#usize
+  let s14 := index_mut_back13 a52
+  let (a53, index_mut_back14) ← Array.index_mut_usize s14 14#usize
+  let a54 ← Array.update a53 i i40
+  let i41 ← Array.index_usize z 15#usize
+  let s15 := index_mut_back14 a54
+  let (a55, index_mut_back15) ← Array.index_mut_usize s15 15#usize
+  let a56 ← Array.update a55 i i41
+  let i42 ← Array.index_usize z 16#usize
+  let s16 := index_mut_back15 a56
+  let (a57, index_mut_back16) ← Array.index_mut_usize s16 16#usize
+  let a58 ← Array.update a57 i i42
+  let i43 ← Array.index_usize z 17#usize
+  let s17 := index_mut_back16 a58
+  let (a59, index_mut_back17) ← Array.index_mut_usize s17 17#usize
+  let a60 ← Array.update a59 i i43
+  let i44 ← Array.index_usize z 18#usize
+  let s18 := index_mut_back17 a60
+  let (a61, index_mut_back18) ← Array.index_mut_usize s18 18#usize
+  let a62 ← Array.update a61 i i44
+  let i45 ← Array.index_usize z 19#usize
+  let s19 := index_mut_back18 a62
+  let (a63, index_mut_back19) ← Array.index_mut_usize s19 19#usize
+  let a64 ← Array.update a63 i i45
+  let i46 ← Array.index_usize z 20#usize
+  let s20 := index_mut_back19 a64
+  let (a65, index_mut_back20) ← Array.index_mut_usize s20 20#usize
+  let a66 ← Array.update a65 i i46
+  let i47 ← Array.index_usize z 21#usize
+  let s21 := index_mut_back20 a66
+  let (a67, index_mut_back21) ← Array.index_mut_usize s21 21#usize
+  let a68 ← Array.update a67 i i47
+  let i48 ← Array.index_usize z 22#usize
+  let s22 := index_mut_back21 a68
+  let (a69, index_mut_back22) ← Array.index_mut_usize s22 22#usize
+  let a70 ← Array.update a69 i i48
+  let i49 ← Array.index_usize z 23#usize
+  let s23 := index_mut_back22 a70
+  let (a71, index_mut_back23) ← Array.index_mut_usize s23 23#usize
+  let a72 ← Array.update a71 i i49
+  let i50 ← Array.index_usize z 24#usize
+  let s24 := index_mut_back23 a72
+  let (a73, index_mut_back24) ← Array.index_mut_usize s24 24#usize
+  let a74 ← Array.update a73 i i50
+  ok (index_mut_back24 a74)
+
+/-- [ml_dsa_lean::keccak4::keccak_f1600_x4]: loop body 1:
+    Source: 'src/keccak4.rs', lines 159:8-162:9
     Visibility: public -/
 @[rust_loop_body]
-def sampling.expand_a_loop0_loop0.body
-  {K : Std.Usize} {L : Std.Usize} (rho : Array Std.U8 32#usize) (r : Std.Usize)
-  (a : Array (Array (Array Std.U32 256#usize) L) K) (s : Std.Usize) :
+def keccak4.keccak_f1600_x4_loop0_loop0.body
+  (r : Std.Usize) (s : Array (Array Std.U64 4#usize) 25#usize) (i : Std.Usize)
+  :
+  RustM (ControlFlow ((Array (Array Std.U64 4#usize) 25#usize) × Std.Usize)
+    (Array (Array Std.U64 4#usize) 25#usize))
+  := do
+  if i < 4#usize
+  then
+    let i1 ← Array.index_usize keccak.RC r
+    let i2 ← r + 1#usize
+    let i3 ← Array.index_usize keccak.RC i2
+    let s1 ← keccak4.lane_rounds2 s i i1 i3
+    let i4 ← i + 1#usize
+    ok (cont (s1, i4))
+  else ok (done s)
+
+/-- [ml_dsa_lean::keccak4::keccak_f1600_x4]: loop 1:
+    Source: 'src/keccak4.rs', lines 159:8-162:9
+    Visibility: public -/
+@[rust_loop]
+def keccak4.keccak_f1600_x4_loop0_loop0
+  (s : Array (Array Std.U64 4#usize) 25#usize) (r : Std.Usize) (i : Std.Usize)
+  :
+  RustM (Array (Array Std.U64 4#usize) 25#usize)
+  := do
+  loop
+    (fun (s1, i1) => keccak4.keccak_f1600_x4_loop0_loop0.body r s1 i1)
+    (s, i)
+
+/-- [ml_dsa_lean::keccak4::keccak_f1600_x4]: loop body 0:
+    Source: 'src/keccak4.rs', lines 157:4-164:5
+    Visibility: public -/
+@[rust_loop_body]
+def keccak4.keccak_f1600_x4_loop0.body
+  (s : Array (Array Std.U64 4#usize) 25#usize) (r : Std.Usize) :
+  RustM (ControlFlow ((Array (Array Std.U64 4#usize) 25#usize) × Std.Usize)
+    (Array (Array Std.U64 4#usize) 25#usize))
+  := do
+  if r < 24#usize
+  then
+    let s1 ← keccak4.keccak_f1600_x4_loop0_loop0 s r 0#usize
+    let r1 ← r + 2#usize
+    ok (cont (s1, r1))
+  else ok (done s)
+
+/-- [ml_dsa_lean::keccak4::keccak_f1600_x4]: loop 0:
+    Source: 'src/keccak4.rs', lines 157:4-164:5
+    Visibility: public -/
+@[rust_loop]
+def keccak4.keccak_f1600_x4_loop0
+  (s : Array (Array Std.U64 4#usize) 25#usize) (r : Std.Usize) :
+  RustM (Array (Array Std.U64 4#usize) 25#usize)
+  := do
+  loop
+    (fun (s1, r1) => keccak4.keccak_f1600_x4_loop0.body s1 r1)
+    (s, r)
+
+/-- [ml_dsa_lean::keccak4::keccak_f1600_x4]:
+    Source: 'src/keccak4.rs', lines 155:0-165:1
+    Visibility: public -/
+@[reducible]
+def keccak4.keccak_f1600_x4
+  (s : Array (Array Std.U64 4#usize) 25#usize) :
+  RustM (Array (Array Std.U64 4#usize) 25#usize)
+  := do
+  keccak4.keccak_f1600_x4_loop0 s 0#usize
+
+/-- [ml_dsa_lean::sampling::rej_ntt_poly_x4]: loop body 0:
+    Source: 'src/sampling.rs', lines 207:4-214:5
+    Visibility: public -/
+@[rust_loop_body]
+def sampling.rej_ntt_poly_x4_loop.body
+  (st : Array (Array Std.U64 4#usize) 25#usize) (p0 : Array Std.U32 312#usize)
+  (p1 : Array Std.U32 312#usize) (p2 : Array Std.U32 312#usize)
+  (p3 : Array Std.U32 312#usize) (j0 : Std.Usize) (j1 : Std.Usize)
+  (j2 : Std.Usize) (j3 : Std.Usize) (more : Bool) :
+  RustM (ControlFlow ((Array (Array Std.U64 4#usize) 25#usize) × (Array
+    Std.U32 312#usize) × (Array Std.U32 312#usize) × (Array Std.U32
+    312#usize) × (Array Std.U32 312#usize) × Std.Usize × Std.Usize ×
+    Std.Usize × Std.Usize × Bool) ((Array Std.U32 312#usize) × (Array
+    Std.U32 312#usize) × (Array Std.U32 312#usize) × (Array Std.U32
+    312#usize)))
+  := do
+  if more
+  then
+    let st1 ← keccak4.keccak_f1600_x4 st
+    let (j01, p01) ← sampling.rej_ntt_lane_x4 st1 0#usize p0 j0
+    let (j11, p11) ← sampling.rej_ntt_lane_x4 st1 1#usize p1 j1
+    let (j21, p21) ← sampling.rej_ntt_lane_x4 st1 2#usize p2 j2
+    let (j31, p31) ← sampling.rej_ntt_lane_x4 st1 3#usize p3 j3
+    if j01 < 256#usize
+    then ok (cont (st1, p01, p11, p21, p31, j01, j11, j21, j31, true))
+    else
+      if j11 < 256#usize
+      then ok (cont (st1, p01, p11, p21, p31, j01, j11, j21, j31, true))
+      else
+        if j21 < 256#usize
+        then ok (cont (st1, p01, p11, p21, p31, j01, j11, j21, j31, true))
+        else
+          ok (cont (st1, p01, p11, p21, p31, j01, j11, j21, j31, j31 <
+            256#usize))
+  else ok (done (p0, p1, p2, p3))
+
+/-- [ml_dsa_lean::sampling::rej_ntt_poly_x4]: loop 0:
+    Source: 'src/sampling.rs', lines 207:4-214:5
+    Visibility: public -/
+@[rust_loop]
+def sampling.rej_ntt_poly_x4_loop
+  (st : Array (Array Std.U64 4#usize) 25#usize) (p0 : Array Std.U32 312#usize)
+  (p1 : Array Std.U32 312#usize) (p2 : Array Std.U32 312#usize)
+  (p3 : Array Std.U32 312#usize) (j0 : Std.Usize) (j1 : Std.Usize)
+  (j2 : Std.Usize) (j3 : Std.Usize) (more : Bool) :
+  RustM ((Array Std.U32 312#usize) × (Array Std.U32 312#usize) × (Array
+    Std.U32 312#usize) × (Array Std.U32 312#usize))
+  := do
+  loop
+    (fun (st1, p01, p11, p21, p31, j01, j11, j21, j31, more1) =>
+      sampling.rej_ntt_poly_x4_loop.body st1 p01 p11 p21 p31 j01 j11 j21 j31
+      more1)
+    (st, p0, p1, p2, p3, j0, j1, j2, j3, more)
+
+/-- [ml_dsa_lean::sampling::rej_ntt_poly_x4]:
+    Source: 'src/sampling.rs', lines 195:0-216:1
+    Visibility: public -/
+def sampling.rej_ntt_poly_x4
+  (rho : Array Std.U8 32#usize) (s : Array Std.U8 4#usize)
+  (r : Array Std.U8 4#usize) :
+  RustM (Array (Array Std.U32 256#usize) 4#usize)
+  := do
+  let st ← sampling.init_state_x4 rho s r
+  let p0 := Array.repeat 312#usize 0#u32
+  let p1 := Array.repeat 312#usize 0#u32
+  let p2 := Array.repeat 312#usize 0#u32
+  let p3 := Array.repeat 312#usize 0#u32
+  let (p01, p11, p21, p31) ←
+    sampling.rej_ntt_poly_x4_loop st p0 p1 p2 p3 0#usize 0#usize 0#usize
+      0#usize true
+  let a ← sampling.first_256 p01
+  let a1 ← sampling.first_256 p11
+  let a2 ← sampling.first_256 p21
+  let a3 ← sampling.first_256 p31
+  ok (Array.make 4#usize [ a, a1, a2, a3 ])
+
+/-- [ml_dsa_lean::sampling::expand_a_from_x4]: loop body 0:
+    Source: 'src/sampling.rs', lines 244:4-259:5
+    Visibility: public -/
+@[rust_loop_body]
+def sampling.expand_a_from_x4_loop.body
+  {K : Std.Usize} {L : Std.Usize} (rho : Array Std.U8 32#usize) (n : Std.Usize)
+  (a : Array (Array (Array Std.U32 256#usize) L) K) (first : Std.Usize) :
   RustM (ControlFlow ((Array (Array (Array Std.U32 256#usize) L) K) ×
     Std.Usize) (Array (Array (Array Std.U32 256#usize) L) K))
   := do
-  if s < L
+  if first < n
   then
-    let seed := Array.repeat 34#usize 0#u8
-    let seed1 ← sampling.expand_a_loop0_loop0_loop0 rho seed 0#usize
-    let i ← lift (UScalar.cast .U8 s)
-    let seed2 ← Array.update seed1 32#usize i
-    let i1 ← lift (UScalar.cast .U8 r)
-    let seed3 ← Array.update seed2 33#usize i1
-    let a1 ← sampling.rej_ntt_poly seed3
-    let (a2, index_mut_back) ← Array.index_mut_usize a r
-    let a3 ← Array.update a2 s a1
-    let s1 ← s + 1#usize
-    let a4 := index_mut_back a3
-    ok (cont (a4, s1))
+    let e0 ← sampling.entry_x4 first 0#usize n
+    let e1 ← sampling.entry_x4 first 1#usize n
+    let e2 ← sampling.entry_x4 first 2#usize n
+    let e3 ← sampling.entry_x4 first 3#usize n
+    let i ← e0 % L
+    let i1 ← lift (UScalar.cast .U8 i)
+    let i2 ← e1 % L
+    let i3 ← lift (UScalar.cast .U8 i2)
+    let i4 ← e2 % L
+    let i5 ← lift (UScalar.cast .U8 i4)
+    let i6 ← e3 % L
+    let i7 ← lift (UScalar.cast .U8 i6)
+    let i8 ← e0 / L
+    let i9 ← lift (UScalar.cast .U8 i8)
+    let i10 ← e1 / L
+    let i11 ← lift (UScalar.cast .U8 i10)
+    let i12 ← e2 / L
+    let i13 ← lift (UScalar.cast .U8 i12)
+    let i14 ← e3 / L
+    let i15 ← lift (UScalar.cast .U8 i14)
+    let polys ←
+      sampling.rej_ntt_poly_x4 rho (Array.make 4#usize [ i1, i3, i5, i7 ])
+        (Array.make 4#usize [ i9, i11, i13, i15 ])
+    let a1 ← Array.index_usize polys 0#usize
+    let (a2, index_mut_back) ← Array.index_mut_usize a i8
+    let a3 ← Array.update a2 i a1
+    let a4 ← Array.index_usize polys 1#usize
+    let a5 := index_mut_back a3
+    let (a6, index_mut_back1) ← Array.index_mut_usize a5 i10
+    let a7 ← Array.update a6 i2 a4
+    let a8 ← Array.index_usize polys 2#usize
+    let a9 := index_mut_back1 a7
+    let (a10, index_mut_back2) ← Array.index_mut_usize a9 i12
+    let a11 ← Array.update a10 i4 a8
+    let a12 ← Array.index_usize polys 3#usize
+    let a13 := index_mut_back2 a11
+    let (a14, index_mut_back3) ← Array.index_mut_usize a13 i14
+    let a15 ← Array.update a14 i6 a12
+    let first1 ← first + 4#usize
+    let a16 := index_mut_back3 a15
+    ok (cont (a16, first1))
   else ok (done a)
 
-/-- [ml_dsa_lean::sampling::expand_a]: loop 1:
-    Source: 'src/sampling.rs', lines 79:8-90:9
+/-- [ml_dsa_lean::sampling::expand_a_from_x4]: loop 0:
+    Source: 'src/sampling.rs', lines 244:4-259:5
     Visibility: public -/
 @[rust_loop]
-def sampling.expand_a_loop0_loop0
+def sampling.expand_a_from_x4_loop
   {K : Std.Usize} {L : Std.Usize} (rho : Array Std.U8 32#usize)
-  (a : Array (Array (Array Std.U32 256#usize) L) K) (r : Std.Usize)
-  (s : Std.Usize) :
+  (a : Array (Array (Array Std.U32 256#usize) L) K) (n : Std.Usize)
+  (first : Std.Usize) :
   RustM (Array (Array (Array Std.U32 256#usize) L) K)
   := do
   loop
-    (fun (a1, s1) => sampling.expand_a_loop0_loop0.body rho r a1 s1)
-    (a, s)
+    (fun (a1, first1) => sampling.expand_a_from_x4_loop.body rho n a1 first1)
+    (a, first)
 
-/-- [ml_dsa_lean::sampling::expand_a]: loop body 0:
-    Source: 'src/sampling.rs', lines 77:4-92:5
+/-- [ml_dsa_lean::sampling::expand_a_from_x4]:
+    Source: 'src/sampling.rs', lines 237:0-260:1
     Visibility: public -/
-@[rust_loop_body]
-def sampling.expand_a_loop0.body
+def sampling.expand_a_from_x4
   {K : Std.Usize} {L : Std.Usize} (rho : Array Std.U8 32#usize)
-  (a : Array (Array (Array Std.U32 256#usize) L) K) (r : Std.Usize) :
-  RustM (ControlFlow ((Array (Array (Array Std.U32 256#usize) L) K) ×
-    Std.Usize) (Array (Array (Array Std.U32 256#usize) L) K))
-  := do
-  if r < K
-  then
-    let a1 ← sampling.expand_a_loop0_loop0 rho a r 0#usize
-    let r1 ← r + 1#usize
-    ok (cont (a1, r1))
-  else ok (done a)
-
-/-- [ml_dsa_lean::sampling::expand_a]: loop 0:
-    Source: 'src/sampling.rs', lines 77:4-92:5
-    Visibility: public -/
-@[rust_loop]
-def sampling.expand_a_loop0
-  {K : Std.Usize} {L : Std.Usize} (rho : Array Std.U8 32#usize)
-  (a : Array (Array (Array Std.U32 256#usize) L) K) (r : Std.Usize) :
+  (a : Array (Array (Array Std.U32 256#usize) L) K) (first0 : Std.Usize) :
   RustM (Array (Array (Array Std.U32 256#usize) L) K)
   := do
-  loop
-    (fun (a1, r1) => sampling.expand_a_loop0.body rho a1 r1)
-    (a, r)
+  let n ← K * L
+  sampling.expand_a_from_x4_loop rho a n first0
 
-/-- [ml_dsa_lean::sampling::expand_a]:
-    Source: 'src/sampling.rs', lines 74:0-94:1
+/-- [ml_dsa_lean::sampling::expand_a_into_x4]:
+    Source: 'src/sampling.rs', lines 230:0-232:1
     Visibility: public -/
-def sampling.expand_a
-  (K : Std.Usize) (L : Std.Usize) (rho : Array Std.U8 32#usize) :
+def sampling.expand_a_into_x4
+  {K : Std.Usize} {L : Std.Usize} (rho : Array Std.U8 32#usize)
+  (a : Array (Array (Array Std.U32 256#usize) L) K) :
   RustM (Array (Array (Array Std.U32 256#usize) L) K)
   := do
-  let a := Array.repeat 256#usize 0#u32
-  let a1 := Array.repeat L a
-  let a2 := Array.repeat K a1
-  sampling.expand_a_loop0 rho a2 0#usize
+  sampling.expand_a_from_x4 rho a 0#usize
+
+/-- [ml_dsa_lean::sampling::expand_a_hat_into]:
+    Source: 'src/sampling.rs', lines 269:0-271:1
+    Visibility: public -/
+def sampling.expand_a_hat_into
+  {K : Std.Usize} {L : Std.Usize} (rho : Array Std.U8 32#usize)
+  (a : Array (Array (Array Std.U32 256#usize) L) K) :
+  RustM (Array (Array (Array Std.U32 256#usize) L) K)
+  := do
+  sampling.expand_a_into_x4 rho a
 
 /-- [ml_dsa_lean::ntt::ZETAS_SHOUP]
     Source: 'src/ntt.rs', lines 32:0-62:2
@@ -1923,7 +2622,7 @@ def field.barrier_u32 (x : Std.U32) : RustM Std.U32 := do
   ok x
 
 /-- [ml_dsa_lean::field::ct_select]:
-    Source: 'src/field.rs', lines 103:0-105:1
+    Source: 'src/field.rs', lines 112:0-114:1
     Visibility: public -/
 def field.ct_select
   (if_false : Std.U32) (if_true : Std.U32) (mask : Std.U32) :
@@ -1940,7 +2639,7 @@ def field.barrier_u64 (x : Std.U64) : RustM Std.U64 := do
   ok x
 
 /-- [ml_dsa_lean::field::ct_lt_mask]:
-    Source: 'src/field.rs', lines 99:0-101:1
+    Source: 'src/field.rs', lines 108:0-110:1
     Visibility: public -/
 def field.ct_lt_mask (a : Std.U64) (b : Std.U64) : RustM Std.U64 := do
   let i ← lift (core.num.U64.wrapping_sub a b)
@@ -1967,6 +2666,16 @@ def rounding.reduce_mod
   let i4 ← lift (UScalar.cast .U32 i3)
   field.ct_select r_large r_small i4
 
+/-- [ml_dsa_lean::field::small_reduce_barrier]:
+    Source: 'src/field.rs', lines 102:0-105:1
+    Visibility: public -/
+def field.small_reduce_barrier (x : Std.U32) : RustM Std.U32 := do
+  let i ← lift (UScalar.cast_fromBool .U32 (x >= field.Q))
+  let mask ← lift (core.num.U32.wrapping_sub 0#u32 i)
+  let i1 ← field.barrier_u32 mask
+  let i2 ← lift (field.Q &&& i1)
+  ok (core.num.U32.wrapping_sub x i2)
+
 /-- [ml_dsa_lean::rounding::mod_plus_minus]:
     Source: 'src/rounding.rs', lines 21:0-25:1 -/
 def rounding.mod_plus_minus
@@ -1982,7 +2691,7 @@ def rounding.mod_plus_minus
   let lower ← lift (UScalar.cast .U32 i4)
   let i5 ← lift (core.num.U32.wrapping_add raw field.Q)
   let i6 ← lift (core.num.U32.wrapping_sub i5 m)
-  let i7 ← field.small_reduce i6
+  let i7 ← field.small_reduce_barrier i6
   field.ct_select i7 raw lower
 
 /-- [ml_dsa_lean::rounding::power2round]:
@@ -2551,7 +3260,7 @@ def keygen.keygen_internal_loop1
     (rho_prime, i)
 
 /-- [ml_dsa_lean::keygen::keygen_internal]:
-    Source: 'src/keygen.rs', lines 137:0-202:1
+    Source: 'src/keygen.rs', lines 137:0-204:1
     Visibility: public -/
 def keygen.keygen_internal
   (K : Std.Usize) (L : Std.Usize) (p : params.Params)
@@ -2575,10 +3284,13 @@ def keygen.keygen_internal
   let expanded1 := to_slice_mut_back s3
   let (rho1, key1) ← keygen.keygen_internal_loop0 expanded1 rho key 0#usize
   let rho_prime1 ← keygen.keygen_internal_loop1 expanded1 rho_prime 0#usize
-  let a_hat ← sampling.expand_a K L rho1
+  let a := Array.repeat 256#usize 0#u32
+  let a1 := Array.repeat L a
+  let a_hat := Array.repeat K a1
+  let a_hat1 ← sampling.expand_a_hat_into rho1 a_hat
   let (s11, s21) ← sampling.expand_s K L p rho_prime1
-  let a ← ntt.ntt_vec s11
-  let t ← keygen.compute_t a_hat a s21
+  let a2 ← ntt.ntt_vec s11
+  let t ← keygen.compute_t a_hat1 a2 s21
   let (t1, t0) ← keygen.vec_power2round t
   let pk1 ← encode.pk_encode rho1 t1 pk
   let tr := Array.repeat 64#usize 0#u8
@@ -2622,7 +3334,7 @@ def sign.more_attempts (L : Std.Usize) (kappa : Std.U32) : RustM Bool := do
   ok (i2 <= 65535#u32)
 
 /-- [ml_dsa_lean::field::opaque_u32]:
-    Source: 'src/field.rs', lines 116:0-118:1
+    Source: 'src/field.rs', lines 125:0-127:1
     Visibility: public -/
 def field.opaque_u32 (x : Std.U32) : RustM Std.U32 := do
   ok x
@@ -3181,7 +3893,7 @@ def encode.bit_unpack
   encode.bit_unpack_loop0 v c w 0#u64 0#usize 0#usize mask 0#usize
 
 /-- [ml_dsa_lean::sampling::expand_mask]: loop body 1:
-    Source: 'src/sampling.rs', lines 486:8-489:9
+    Source: 'src/sampling.rs', lines 496:8-499:9
     Visibility: public -/
 @[rust_loop_body]
 def sampling.expand_mask_loop0_loop0.body
@@ -3202,7 +3914,7 @@ def sampling.expand_mask_loop0_loop0.body
   else ok (done y)
 
 /-- [ml_dsa_lean::sampling::expand_mask]: loop 1:
-    Source: 'src/sampling.rs', lines 486:8-489:9
+    Source: 'src/sampling.rs', lines 496:8-499:9
     Visibility: public -/
 @[rust_loop]
 def sampling.expand_mask_loop0_loop0
@@ -3215,7 +3927,7 @@ def sampling.expand_mask_loop0_loop0
     (y, i1)
 
 /-- [ml_dsa_lean::sampling::expand_mask]: loop body 0:
-    Source: 'src/sampling.rs', lines 476:4-497:5
+    Source: 'src/sampling.rs', lines 486:4-507:5
     Visibility: public -/
 @[rust_loop_body]
 def sampling.expand_mask_loop0.body
@@ -3257,7 +3969,7 @@ def sampling.expand_mask_loop0.body
   else ok (done y)
 
 /-- [ml_dsa_lean::sampling::expand_mask]: loop 0:
-    Source: 'src/sampling.rs', lines 476:4-497:5
+    Source: 'src/sampling.rs', lines 486:4-507:5
     Visibility: public -/
 @[rust_loop]
 def sampling.expand_mask_loop0
@@ -3272,7 +3984,7 @@ def sampling.expand_mask_loop0
     (y, v, r)
 
 /-- [ml_dsa_lean::sampling::expand_mask]:
-    Source: 'src/sampling.rs', lines 471:0-501:1
+    Source: 'src/sampling.rs', lines 481:0-511:1
     Visibility: public -/
 def sampling.expand_mask
   (L : Std.Usize) (p : params.Params) (rho : Array Std.U8 64#usize)
@@ -3903,7 +4615,7 @@ def encode.sig_encode
   ok (index_mut_back s1)
 
 /-- [ml_dsa_lean::sign::sign_prepared_internal]: loop body 0:
-    Source: 'src/sign.rs', lines 505:4-520:1
+    Source: 'src/sign.rs', lines 506:4-521:1
     Visibility: public -/
 @[rust_loop_body]
 def sign.sign_prepared_internal_loop.body
@@ -3934,7 +4646,7 @@ def sign.sign_prepared_internal_loop.body
   else ok (done (false, sig))
 
 /-- [ml_dsa_lean::sign::sign_prepared_internal]: loop 0:
-    Source: 'src/sign.rs', lines 505:4-520:1
+    Source: 'src/sign.rs', lines 506:4-521:1
     Visibility: public -/
 @[rust_loop]
 def sign.sign_prepared_internal_loop
@@ -3953,7 +4665,7 @@ def sign.sign_prepared_internal_loop
     kappa
 
 /-- [ml_dsa_lean::sign::sign_prepared_internal]:
-    Source: 'src/sign.rs', lines 475:0-520:1
+    Source: 'src/sign.rs', lines 476:0-521:1
     Visibility: public -/
 def sign.sign_prepared_internal
   {K : Std.Usize} {L : Std.Usize} (p : params.Params)
@@ -4282,7 +4994,7 @@ def encode.sk_decode_into
   encode.sk_decode_into_loop4 sk out4 o1 0#usize
 
 /-- [ml_dsa_lean::sign::prepare_sk_into]:
-    Source: 'src/sign.rs', lines 437:0-459:1
+    Source: 'src/sign.rs', lines 437:0-460:1
     Visibility: public -/
 def sign.prepare_sk_into
   {K : Std.Usize} {L : Std.Usize} (p : params.Params) (sk : Slice Std.U8)
@@ -4304,7 +5016,7 @@ def sign.prepare_sk_into
   let a9 ← ntt.ntt_vec_into key.s1 out.s1_hat
   let a10 ← ntt.ntt_vec_into key.s2 out.s2_hat
   let a11 ← ntt.ntt_vec_into key.t0 out.t0_hat
-  let a12 ← sampling.expand_a K L key.rho
+  let a12 ← sampling.expand_a_hat_into key.rho out.a_hat
   ok
     {
       a_hat := a12,
@@ -4341,7 +5053,7 @@ def sign.PreparedSk.zeroed
     }
 
 /-- [ml_dsa_lean::sign::sign_internal]:
-    Source: 'src/sign.rs', lines 536:0-547:1
+    Source: 'src/sign.rs', lines 537:0-548:1
     Visibility: public -/
 def sign.sign_internal
   (K : Std.Usize) (L : Std.Usize) (p : params.Params) (sk : Slice Std.U8)
@@ -5447,7 +6159,7 @@ def verify.scale_vec_by_2d
   verify.scale_vec_by_2d_loop t1 out 0#usize
 
 /-- [ml_dsa_lean::sampling::tr_groups]:
-    Source: 'src/sampling.rs', lines 420:0-424:1 -/
+    Source: 'src/sampling.rs', lines 430:0-434:1 -/
 def sampling.tr_groups (n : Std.Usize) (q : Std.Usize) : RustM Std.Usize := do
   let i ← q + 5#usize
   let want ← i / 5#usize
@@ -5461,7 +6173,7 @@ def sampling.tr_groups (n : Std.Usize) (q : Std.Usize) : RustM Std.Usize := do
   else ok want
 
 /-- [ml_dsa_lean::sampling::squeeze64]: loop body 0:
-    Source: 'src/sampling.rs', lines 384:4-387:5 -/
+    Source: 'src/sampling.rs', lines 394:4-397:5 -/
 @[rust_loop_body]
 def sampling.squeeze64_loop.body
   (s : Array Std.U64 25#usize) (out : Array Std.U8 64#usize) (j : Std.Usize) :
@@ -5482,7 +6194,7 @@ def sampling.squeeze64_loop.body
   else ok (done out)
 
 /-- [ml_dsa_lean::sampling::squeeze64]: loop 0:
-    Source: 'src/sampling.rs', lines 384:4-387:5 -/
+    Source: 'src/sampling.rs', lines 394:4-397:5 -/
 @[rust_loop]
 def sampling.squeeze64_loop
   (s : Array Std.U64 25#usize) (out : Array Std.U8 64#usize) (j : Std.Usize) :
@@ -5493,18 +6205,18 @@ def sampling.squeeze64_loop
     (out, j)
 
 /-- [ml_dsa_lean::sampling::squeeze64]:
-    Source: 'src/sampling.rs', lines 381:0-389:1 -/
+    Source: 'src/sampling.rs', lines 391:0-399:1 -/
 def sampling.squeeze64
   (s : Array Std.U64 25#usize) : RustM (Array Std.U8 64#usize) := do
   let out := Array.repeat 64#usize 0#u8
   sampling.squeeze64_loop s out 0#usize
 
 /-- [ml_dsa_lean::sampling::RATE256]
-    Source: 'src/sampling.rs', lines 273:0-273:27 -/
+    Source: 'src/sampling.rs', lines 283:0-283:27 -/
 @[global_simps, irreducible] def sampling.RATE256 : Std.Usize := 136#usize
 
 /-- [ml_dsa_lean::sampling::tr_finish_scalar]: loop body 1:
-    Source: 'src/sampling.rs', lines 400:8-403:9 -/
+    Source: 'src/sampling.rs', lines 410:8-413:9 -/
 @[rust_loop_body]
 def sampling.tr_finish_scalar_loop0_loop0.body
   (pk : Slice Std.U8) (tail : Array Std.U64 17#usize) (q : Std.Usize)
@@ -5531,7 +6243,7 @@ def sampling.tr_finish_scalar_loop0_loop0.body
   else ok (done s)
 
 /-- [ml_dsa_lean::sampling::tr_finish_scalar]: loop 1:
-    Source: 'src/sampling.rs', lines 400:8-403:9 -/
+    Source: 'src/sampling.rs', lines 410:8-413:9 -/
 @[rust_loop]
 def sampling.tr_finish_scalar_loop0_loop0
   (pk : Slice Std.U8) (tail : Array Std.U64 17#usize) (q : Std.Usize)
@@ -5544,7 +6256,7 @@ def sampling.tr_finish_scalar_loop0_loop0
     (s, k)
 
 /-- [ml_dsa_lean::sampling::tr_finish_scalar]: loop body 0:
-    Source: 'src/sampling.rs', lines 398:4-406:5 -/
+    Source: 'src/sampling.rs', lines 408:4-416:5 -/
 @[rust_loop_body]
 def sampling.tr_finish_scalar_loop0.body
   (pk : Slice Std.U8) (tail : Array Std.U64 17#usize) (q : Std.Usize)
@@ -5561,7 +6273,7 @@ def sampling.tr_finish_scalar_loop0.body
   else ok (done s)
 
 /-- [ml_dsa_lean::sampling::tr_finish_scalar]: loop 0:
-    Source: 'src/sampling.rs', lines 398:4-406:5 -/
+    Source: 'src/sampling.rs', lines 408:4-416:5 -/
 @[rust_loop]
 def sampling.tr_finish_scalar_loop0
   (pk : Slice Std.U8) (tail : Array Std.U64 17#usize) (q : Std.Usize)
@@ -5573,7 +6285,7 @@ def sampling.tr_finish_scalar_loop0
     (s, t)
 
 /-- [ml_dsa_lean::sampling::tr_finish_scalar]:
-    Source: 'src/sampling.rs', lines 395:0-408:1 -/
+    Source: 'src/sampling.rs', lines 405:0-418:1 -/
 def sampling.tr_finish_scalar
   (pk : Slice Std.U8) (tail : Array Std.U64 17#usize) (q : Std.Usize)
   (trs : Array Std.U64 25#usize) (t0 : Std.Usize) :
@@ -5583,7 +6295,7 @@ def sampling.tr_finish_scalar
   sampling.squeeze64 s
 
 /-- [ml_dsa_lean::sampling::set_lane3]: loop body 0:
-    Source: 'src/sampling.rs', lines 321:4-324:5 -/
+    Source: 'src/sampling.rs', lines 331:4-334:5 -/
 @[rust_loop_body]
 def sampling.set_lane3_loop.body
   (s : Array Std.U64 25#usize) (st : Array (Array Std.U64 4#usize) 25#usize)
@@ -5602,7 +6314,7 @@ def sampling.set_lane3_loop.body
   else ok (done st)
 
 /-- [ml_dsa_lean::sampling::set_lane3]: loop 0:
-    Source: 'src/sampling.rs', lines 321:4-324:5 -/
+    Source: 'src/sampling.rs', lines 331:4-334:5 -/
 @[rust_loop]
 def sampling.set_lane3_loop
   (st : Array (Array Std.U64 4#usize) 25#usize) (s : Array Std.U64 25#usize)
@@ -5614,7 +6326,7 @@ def sampling.set_lane3_loop
     (st, k)
 
 /-- [ml_dsa_lean::sampling::set_lane3]:
-    Source: 'src/sampling.rs', lines 319:0-325:1 -/
+    Source: 'src/sampling.rs', lines 329:0-335:1 -/
 @[reducible]
 def sampling.set_lane3
   (st : Array (Array Std.U64 4#usize) 25#usize) (s : Array Std.U64 25#usize) :
@@ -5623,7 +6335,7 @@ def sampling.set_lane3
   sampling.set_lane3_loop st s 0#usize
 
 /-- [ml_dsa_lean::sampling::lane3_state]: loop body 0:
-    Source: 'src/sampling.rs', lines 310:4-313:5 -/
+    Source: 'src/sampling.rs', lines 320:4-323:5 -/
 @[rust_loop_body]
 def sampling.lane3_state_loop.body
   (st : Array (Array Std.U64 4#usize) 25#usize) (s : Array Std.U64 25#usize)
@@ -5641,7 +6353,7 @@ def sampling.lane3_state_loop.body
   else ok (done s)
 
 /-- [ml_dsa_lean::sampling::lane3_state]: loop 0:
-    Source: 'src/sampling.rs', lines 310:4-313:5 -/
+    Source: 'src/sampling.rs', lines 320:4-323:5 -/
 @[rust_loop]
 def sampling.lane3_state_loop
   (st : Array (Array Std.U64 4#usize) 25#usize) (s : Array Std.U64 25#usize)
@@ -5653,7 +6365,7 @@ def sampling.lane3_state_loop
     (s, k)
 
 /-- [ml_dsa_lean::sampling::lane3_state]:
-    Source: 'src/sampling.rs', lines 307:0-315:1 -/
+    Source: 'src/sampling.rs', lines 317:0-325:1 -/
 def sampling.lane3_state
   (st : Array (Array Std.U64 4#usize) 25#usize) :
   RustM (Array Std.U64 25#usize)
@@ -5662,7 +6374,7 @@ def sampling.lane3_state
   sampling.lane3_state_loop st s 0#usize
 
 /-- [ml_dsa_lean::sampling::absorb_block_lane3]: loop body 0:
-    Source: 'src/sampling.rs', lines 298:4-302:5 -/
+    Source: 'src/sampling.rs', lines 308:4-312:5 -/
 @[rust_loop_body]
 def sampling.absorb_block_lane3_loop.body
   (pk : Slice Std.U8) (tail : Array Std.U64 17#usize) (q : Std.Usize)
@@ -5693,7 +6405,7 @@ def sampling.absorb_block_lane3_loop.body
   else ok (done st)
 
 /-- [ml_dsa_lean::sampling::absorb_block_lane3]: loop 0:
-    Source: 'src/sampling.rs', lines 298:4-302:5 -/
+    Source: 'src/sampling.rs', lines 308:4-312:5 -/
 @[rust_loop]
 def sampling.absorb_block_lane3_loop
   (st : Array (Array Std.U64 4#usize) 25#usize) (pk : Slice Std.U8)
@@ -5706,7 +6418,7 @@ def sampling.absorb_block_lane3_loop
     (st, k)
 
 /-- [ml_dsa_lean::sampling::absorb_block_lane3]:
-    Source: 'src/sampling.rs', lines 296:0-303:1 -/
+    Source: 'src/sampling.rs', lines 306:0-313:1 -/
 @[reducible]
 def sampling.absorb_block_lane3
   (st : Array (Array Std.U64 4#usize) 25#usize) (pk : Slice Std.U8)
@@ -5715,710 +6427,8 @@ def sampling.absorb_block_lane3
   := do
   sampling.absorb_block_lane3_loop st pk tail q t 0#usize
 
-/-- [ml_dsa_lean::sampling::first_256]: loop body 0:
-    Source: 'src/sampling.rs', lines 180:4-183:5 -/
-@[rust_loop_body]
-def sampling.first_256_loop.body
-  (a : Array Std.U32 312#usize) (r : Array Std.U32 256#usize) (k : Std.Usize) :
-  RustM (ControlFlow ((Array Std.U32 256#usize) × Std.Usize) (Array Std.U32
-    256#usize))
-  := do
-  if k < 256#usize
-  then
-    let i ← Array.index_usize a k
-    let a1 ← Array.update r k i
-    let k1 ← k + 1#usize
-    ok (cont (a1, k1))
-  else ok (done r)
-
-/-- [ml_dsa_lean::sampling::first_256]: loop 0:
-    Source: 'src/sampling.rs', lines 180:4-183:5 -/
-@[rust_loop]
-def sampling.first_256_loop
-  (a : Array Std.U32 312#usize) (r : Array Std.U32 256#usize) (k : Std.Usize) :
-  RustM (Array Std.U32 256#usize)
-  := do
-  loop
-    (fun (r1, k1) => sampling.first_256_loop.body a r1 k1)
-    (r, k)
-
-/-- [ml_dsa_lean::sampling::first_256]:
-    Source: 'src/sampling.rs', lines 177:0-185:1 -/
-def sampling.first_256
-  (a : Array Std.U32 312#usize) : RustM (Array Std.U32 256#usize) := do
-  let r := Array.repeat 256#usize 0#u32
-  sampling.first_256_loop a r 0#usize
-
-/-- [ml_dsa_lean::sampling::push_candidate]:
-    Source: 'src/sampling.rs', lines 103:0-106:1 -/
-def sampling.push_candidate
-  (a : Array Std.U32 312#usize) (j : Std.Usize) (z : Std.U32) :
-  RustM (Std.Usize × (Array Std.U32 312#usize))
-  := do
-  let a1 ← Array.update a j z
-  let i ← lift (UScalar.cast_fromBool .Usize (z < field.Q))
-  let i1 ← j + i
-  ok (i1, a1)
-
-/-- [ml_dsa_lean::sampling::M23]
-    Source: 'src/sampling.rs', lines 98:0-98:27 -/
-@[global_simps, irreducible] def sampling.M23 : Std.U64 := 8388607#u64
-
-/-- [ml_dsa_lean::sampling::rej_ntt_cands8]:
-    Source: 'src/sampling.rs', lines 112:0-121:1 -/
-def sampling.rej_ntt_cands8
-  (w0 : Std.U64) (w1 : Std.U64) (w2 : Std.U64) (a : Array Std.U32 312#usize)
-  (j : Std.Usize) :
-  RustM (Std.Usize × (Array Std.U32 312#usize))
-  := do
-  let i ← lift (w0 &&& sampling.M23)
-  let i1 ← lift (UScalar.cast .U32 i)
-  let (j1, a1) ← sampling.push_candidate a j i1
-  let i2 ← w0 >>> 24#i32
-  let i3 ← lift (i2 &&& sampling.M23)
-  let i4 ← lift (UScalar.cast .U32 i3)
-  let (j2, a2) ← sampling.push_candidate a1 j1 i4
-  let i5 ← w0 >>> 48#i32
-  let i6 ← w1 <<< 16#i32
-  let i7 ← lift (core.num.U64.wrapping_add i5 i6)
-  let i8 ← lift (i7 &&& sampling.M23)
-  let i9 ← lift (UScalar.cast .U32 i8)
-  let (j3, a3) ← sampling.push_candidate a2 j2 i9
-  let i10 ← w1 >>> 8#i32
-  let i11 ← lift (i10 &&& sampling.M23)
-  let i12 ← lift (UScalar.cast .U32 i11)
-  let (j4, a4) ← sampling.push_candidate a3 j3 i12
-  let i13 ← w1 >>> 32#i32
-  let i14 ← lift (i13 &&& sampling.M23)
-  let i15 ← lift (UScalar.cast .U32 i14)
-  let (j5, a5) ← sampling.push_candidate a4 j4 i15
-  let i16 ← w1 >>> 56#i32
-  let i17 ← w2 <<< 8#i32
-  let i18 ← lift (core.num.U64.wrapping_add i16 i17)
-  let i19 ← lift (i18 &&& sampling.M23)
-  let i20 ← lift (UScalar.cast .U32 i19)
-  let (j6, a6) ← sampling.push_candidate a5 j5 i20
-  let i21 ← w2 >>> 16#i32
-  let i22 ← lift (i21 &&& sampling.M23)
-  let i23 ← lift (UScalar.cast .U32 i22)
-  let (j7, a7) ← sampling.push_candidate a6 j6 i23
-  let i24 ← w2 >>> 40#i32
-  let i25 ← lift (i24 &&& sampling.M23)
-  let i26 ← lift (UScalar.cast .U32 i25)
-  sampling.push_candidate a7 j7 i26
-
-/-- [ml_dsa_lean::sampling::rej_ntt_block_x4]: loop body 0:
-    Source: 'src/sampling.rs', lines 133:4-136:5 -/
-@[rust_loop_body]
-def sampling.rej_ntt_block_x4_loop.body
-  (st : Array (Array Std.U64 4#usize) 25#usize) (i : Std.Usize)
-  (a : Array Std.U32 312#usize) (j : Std.Usize) (g : Std.Usize) :
-  RustM (ControlFlow ((Array Std.U32 312#usize) × Std.Usize × Std.Usize)
-    (Std.Usize × (Array Std.U32 312#usize)))
-  := do
-  if g < 7#usize
-  then
-    let i1 ← 3#usize * g
-    let a1 ← Array.index_usize st i1
-    let i2 ← Array.index_usize a1 i
-    let i3 ← i1 + 1#usize
-    let a2 ← Array.index_usize st i3
-    let i4 ← Array.index_usize a2 i
-    let i5 ← i1 + 2#usize
-    let a3 ← Array.index_usize st i5
-    let i6 ← Array.index_usize a3 i
-    let (j1, a4) ← sampling.rej_ntt_cands8 i2 i4 i6 a j
-    let g1 ← g + 1#usize
-    ok (cont (a4, j1, g1))
-  else ok (done (j, a))
-
-/-- [ml_dsa_lean::sampling::rej_ntt_block_x4]: loop 0:
-    Source: 'src/sampling.rs', lines 133:4-136:5 -/
-@[rust_loop]
-def sampling.rej_ntt_block_x4_loop
-  (st : Array (Array Std.U64 4#usize) 25#usize) (i : Std.Usize)
-  (a : Array Std.U32 312#usize) (j : Std.Usize) (g : Std.Usize) :
-  RustM (Std.Usize × (Array Std.U32 312#usize))
-  := do
-  loop
-    (fun (a1, j1, g1) => sampling.rej_ntt_block_x4_loop.body st i a1 j1 g1)
-    (a, j, g)
-
-/-- [ml_dsa_lean::sampling::rej_ntt_block_x4]:
-    Source: 'src/sampling.rs', lines 130:0-138:1 -/
-@[reducible]
-def sampling.rej_ntt_block_x4
-  (st : Array (Array Std.U64 4#usize) 25#usize) (i : Std.Usize)
-  (a : Array Std.U32 312#usize) (j : Std.Usize) :
-  RustM (Std.Usize × (Array Std.U32 312#usize))
-  := do
-  sampling.rej_ntt_block_x4_loop st i a j 0#usize
-
-/-- [ml_dsa_lean::sampling::rej_ntt_lane_x4]:
-    Source: 'src/sampling.rs', lines 171:0-173:1 -/
-def sampling.rej_ntt_lane_x4
-  (st : Array (Array Std.U64 4#usize) 25#usize) (i : Std.Usize)
-  (a : Array Std.U32 312#usize) (j : Std.Usize) :
-  RustM (Std.Usize × (Array Std.U32 312#usize))
-  := do
-  if j < 256#usize
-  then sampling.rej_ntt_block_x4 st i a j
-  else ok (j, a)
-
-/-- [ml_dsa_lean::sampling::init_state_x4]:
-    Source: 'src/sampling.rs', lines 144:0-166:1 -/
-def sampling.init_state_x4
-  (rho : Array Std.U8 32#usize) (s : Array Std.U8 4#usize)
-  (r : Array Std.U8 4#usize) :
-  RustM (Array (Array Std.U64 4#usize) 25#usize)
-  := do
-  let a := Array.repeat 4#usize 0#u64
-  let st := Array.repeat 25#usize a
-  let s1 ← lift (Array.to_slice rho)
-  let x0 ← keccak.load_lane s1 0#usize
-  let s2 ← lift (Array.to_slice rho)
-  let x1 ← keccak.load_lane s2 8#usize
-  let s3 ← lift (Array.to_slice rho)
-  let x2 ← keccak.load_lane s3 16#usize
-  let s4 ← lift (Array.to_slice rho)
-  let x3 ← keccak.load_lane s4 24#usize
-  let st1 ←
-    Array.update st 0#usize (Array.make 4#usize [ x0, x0, x0, x0 ] : Array
-      Std.U64 4#usize)
-  let st2 ←
-    Array.update st1 1#usize (Array.make 4#usize [ x1, x1, x1, x1 ] : Array
-      Std.U64 4#usize)
-  let st3 ←
-    Array.update st2 2#usize (Array.make 4#usize [ x2, x2, x2, x2 ] : Array
-      Std.U64 4#usize)
-  let st4 ←
-    Array.update st3 3#usize (Array.make 4#usize [ x3, x3, x3, x3 ] : Array
-      Std.U64 4#usize)
-  let i ← Array.index_usize s 0#usize
-  let i1 ← lift (UScalar.cast .U64 i)
-  let i2 ← Array.index_usize r 0#usize
-  let i3 ← lift (UScalar.cast .U64 i2)
-  let i4 ← i3 <<< 8#usize
-  let i5 ← lift (i1 ||| i4)
-  let i6 ← lift (i5 ||| 2031616#u64)
-  let i7 ← Array.index_usize s 1#usize
-  let i8 ← lift (UScalar.cast .U64 i7)
-  let i9 ← Array.index_usize r 1#usize
-  let i10 ← lift (UScalar.cast .U64 i9)
-  let i11 ← i10 <<< 8#usize
-  let i12 ← lift (i8 ||| i11)
-  let i13 ← lift (i12 ||| 2031616#u64)
-  let i14 ← Array.index_usize s 2#usize
-  let i15 ← lift (UScalar.cast .U64 i14)
-  let i16 ← Array.index_usize r 2#usize
-  let i17 ← lift (UScalar.cast .U64 i16)
-  let i18 ← i17 <<< 8#usize
-  let i19 ← lift (i15 ||| i18)
-  let i20 ← lift (i19 ||| 2031616#u64)
-  let i21 ← Array.index_usize s 3#usize
-  let i22 ← lift (UScalar.cast .U64 i21)
-  let i23 ← Array.index_usize r 3#usize
-  let i24 ← lift (UScalar.cast .U64 i23)
-  let i25 ← i24 <<< 8#usize
-  let i26 ← lift (i22 ||| i25)
-  let i27 ← lift (i26 ||| 2031616#u64)
-  let st5 ←
-    Array.update st4 4#usize (Array.make 4#usize [ i6, i13, i20, i27 ] : Array
-      Std.U64 4#usize)
-  Array.update st5 20#usize
-    (Array.make 4#usize [
-       9223372036854775808#u64, 9223372036854775808#u64,
-       9223372036854775808#u64, 9223372036854775808#u64
-       ] : Array Std.U64 4#usize)
-
-/-- [ml_dsa_lean::keccak4::round25]:
-    Source: 'src/keccak4.rs', lines 29:0-115:1 -/
-def keccak4.round25
-  (a : Array Std.U64 25#usize) (rc : Std.U64) :
-  RustM (Array Std.U64 25#usize)
-  := do
-  let i ← Array.index_usize a 0#usize
-  let i1 ← Array.index_usize a 5#usize
-  let i2 ← lift (i ^^^ i1)
-  let i3 ← Array.index_usize a 10#usize
-  let i4 ← lift (i2 ^^^ i3)
-  let i5 ← Array.index_usize a 15#usize
-  let i6 ← lift (i4 ^^^ i5)
-  let i7 ← Array.index_usize a 20#usize
-  let c0 ← lift (i6 ^^^ i7)
-  let i8 ← Array.index_usize a 1#usize
-  let i9 ← Array.index_usize a 6#usize
-  let i10 ← lift (i8 ^^^ i9)
-  let i11 ← Array.index_usize a 11#usize
-  let i12 ← lift (i10 ^^^ i11)
-  let i13 ← Array.index_usize a 16#usize
-  let i14 ← lift (i12 ^^^ i13)
-  let i15 ← Array.index_usize a 21#usize
-  let c1 ← lift (i14 ^^^ i15)
-  let i16 ← Array.index_usize a 2#usize
-  let i17 ← Array.index_usize a 7#usize
-  let i18 ← lift (i16 ^^^ i17)
-  let i19 ← Array.index_usize a 12#usize
-  let i20 ← lift (i18 ^^^ i19)
-  let i21 ← Array.index_usize a 17#usize
-  let i22 ← lift (i20 ^^^ i21)
-  let i23 ← Array.index_usize a 22#usize
-  let c2 ← lift (i22 ^^^ i23)
-  let i24 ← Array.index_usize a 3#usize
-  let i25 ← Array.index_usize a 8#usize
-  let i26 ← lift (i24 ^^^ i25)
-  let i27 ← Array.index_usize a 13#usize
-  let i28 ← lift (i26 ^^^ i27)
-  let i29 ← Array.index_usize a 18#usize
-  let i30 ← lift (i28 ^^^ i29)
-  let i31 ← Array.index_usize a 23#usize
-  let c3 ← lift (i30 ^^^ i31)
-  let i32 ← Array.index_usize a 4#usize
-  let i33 ← Array.index_usize a 9#usize
-  let i34 ← lift (i32 ^^^ i33)
-  let i35 ← Array.index_usize a 14#usize
-  let i36 ← lift (i34 ^^^ i35)
-  let i37 ← Array.index_usize a 19#usize
-  let i38 ← lift (i36 ^^^ i37)
-  let i39 ← Array.index_usize a 24#usize
-  let c4 ← lift (i38 ^^^ i39)
-  let i40 ← c1 <<< 1#u32
-  let i41 ← c1 >>> 63#u32
-  let i42 ← lift (i40 ||| i41)
-  let d0 ← lift (c4 ^^^ i42)
-  let i43 ← c2 <<< 1#u32
-  let i44 ← c2 >>> 63#u32
-  let i45 ← lift (i43 ||| i44)
-  let d1 ← lift (c0 ^^^ i45)
-  let i46 ← c3 <<< 1#u32
-  let i47 ← c3 >>> 63#u32
-  let i48 ← lift (i46 ||| i47)
-  let d2 ← lift (c1 ^^^ i48)
-  let i49 ← c4 <<< 1#u32
-  let i50 ← c4 >>> 63#u32
-  let i51 ← lift (i49 ||| i50)
-  let d3 ← lift (c2 ^^^ i51)
-  let i52 ← c0 <<< 1#u32
-  let i53 ← c0 >>> 63#u32
-  let i54 ← lift (i52 ||| i53)
-  let d4 ← lift (c3 ^^^ i54)
-  let b0_0 ← lift (i ^^^ d0)
-  let t0_1 ← lift (i9 ^^^ d1)
-  let i55 ← t0_1 <<< 44#u32
-  let i56 ← t0_1 >>> 20#u32
-  let b0_1 ← lift (i55 ||| i56)
-  let t0_2 ← lift (i19 ^^^ d2)
-  let i57 ← t0_2 <<< 43#u32
-  let i58 ← t0_2 >>> 21#u32
-  let b0_2 ← lift (i57 ||| i58)
-  let t0_3 ← lift (i29 ^^^ d3)
-  let i59 ← t0_3 <<< 21#u32
-  let i60 ← t0_3 >>> 43#u32
-  let b0_3 ← lift (i59 ||| i60)
-  let t0_4 ← lift (i39 ^^^ d4)
-  let i61 ← t0_4 <<< 14#u32
-  let i62 ← t0_4 >>> 50#u32
-  let b0_4 ← lift (i61 ||| i62)
-  let i63 ← lift (~~~ b0_1)
-  let i64 ← lift (i63 &&& b0_2)
-  let i65 ← lift (b0_0 ^^^ i64)
-  let o0 ← lift (i65 ^^^ rc)
-  let i66 ← lift (~~~ b0_2)
-  let i67 ← lift (i66 &&& b0_3)
-  let o1 ← lift (b0_1 ^^^ i67)
-  let i68 ← lift (~~~ b0_3)
-  let i69 ← lift (i68 &&& b0_4)
-  let o2 ← lift (b0_2 ^^^ i69)
-  let i70 ← lift (~~~ b0_4)
-  let i71 ← lift (i70 &&& b0_0)
-  let o3 ← lift (b0_3 ^^^ i71)
-  let i72 ← lift (~~~ b0_0)
-  let i73 ← lift (i72 &&& b0_1)
-  let o4 ← lift (b0_4 ^^^ i73)
-  let t1_0 ← lift (i24 ^^^ d3)
-  let i74 ← t1_0 <<< 28#u32
-  let i75 ← t1_0 >>> 36#u32
-  let b1_0 ← lift (i74 ||| i75)
-  let t1_1 ← lift (i33 ^^^ d4)
-  let i76 ← t1_1 <<< 20#u32
-  let i77 ← t1_1 >>> 44#u32
-  let b1_1 ← lift (i76 ||| i77)
-  let t1_2 ← lift (i3 ^^^ d0)
-  let i78 ← t1_2 <<< 3#u32
-  let i79 ← t1_2 >>> 61#u32
-  let b1_2 ← lift (i78 ||| i79)
-  let t1_3 ← lift (i13 ^^^ d1)
-  let i80 ← t1_3 <<< 45#u32
-  let i81 ← t1_3 >>> 19#u32
-  let b1_3 ← lift (i80 ||| i81)
-  let t1_4 ← lift (i23 ^^^ d2)
-  let i82 ← t1_4 <<< 61#u32
-  let i83 ← t1_4 >>> 3#u32
-  let b1_4 ← lift (i82 ||| i83)
-  let i84 ← lift (~~~ b1_1)
-  let i85 ← lift (i84 &&& b1_2)
-  let o5 ← lift (b1_0 ^^^ i85)
-  let i86 ← lift (~~~ b1_2)
-  let i87 ← lift (i86 &&& b1_3)
-  let o6 ← lift (b1_1 ^^^ i87)
-  let i88 ← lift (~~~ b1_3)
-  let i89 ← lift (i88 &&& b1_4)
-  let o7 ← lift (b1_2 ^^^ i89)
-  let i90 ← lift (~~~ b1_4)
-  let i91 ← lift (i90 &&& b1_0)
-  let o8 ← lift (b1_3 ^^^ i91)
-  let i92 ← lift (~~~ b1_0)
-  let i93 ← lift (i92 &&& b1_1)
-  let o9 ← lift (b1_4 ^^^ i93)
-  let t2_0 ← lift (i8 ^^^ d1)
-  let i94 ← t2_0 <<< 1#u32
-  let i95 ← t2_0 >>> 63#u32
-  let b2_0 ← lift (i94 ||| i95)
-  let t2_1 ← lift (i17 ^^^ d2)
-  let i96 ← t2_1 <<< 6#u32
-  let i97 ← t2_1 >>> 58#u32
-  let b2_1 ← lift (i96 ||| i97)
-  let t2_2 ← lift (i27 ^^^ d3)
-  let i98 ← t2_2 <<< 25#u32
-  let i99 ← t2_2 >>> 39#u32
-  let b2_2 ← lift (i98 ||| i99)
-  let t2_3 ← lift (i37 ^^^ d4)
-  let i100 ← t2_3 <<< 8#u32
-  let i101 ← t2_3 >>> 56#u32
-  let b2_3 ← lift (i100 ||| i101)
-  let t2_4 ← lift (i7 ^^^ d0)
-  let i102 ← t2_4 <<< 18#u32
-  let i103 ← t2_4 >>> 46#u32
-  let b2_4 ← lift (i102 ||| i103)
-  let i104 ← lift (~~~ b2_1)
-  let i105 ← lift (i104 &&& b2_2)
-  let o10 ← lift (b2_0 ^^^ i105)
-  let i106 ← lift (~~~ b2_2)
-  let i107 ← lift (i106 &&& b2_3)
-  let o11 ← lift (b2_1 ^^^ i107)
-  let i108 ← lift (~~~ b2_3)
-  let i109 ← lift (i108 &&& b2_4)
-  let o12 ← lift (b2_2 ^^^ i109)
-  let i110 ← lift (~~~ b2_4)
-  let i111 ← lift (i110 &&& b2_0)
-  let o13 ← lift (b2_3 ^^^ i111)
-  let i112 ← lift (~~~ b2_0)
-  let i113 ← lift (i112 &&& b2_1)
-  let o14 ← lift (b2_4 ^^^ i113)
-  let t3_0 ← lift (i32 ^^^ d4)
-  let i114 ← t3_0 <<< 27#u32
-  let i115 ← t3_0 >>> 37#u32
-  let b3_0 ← lift (i114 ||| i115)
-  let t3_1 ← lift (i1 ^^^ d0)
-  let i116 ← t3_1 <<< 36#u32
-  let i117 ← t3_1 >>> 28#u32
-  let b3_1 ← lift (i116 ||| i117)
-  let t3_2 ← lift (i11 ^^^ d1)
-  let i118 ← t3_2 <<< 10#u32
-  let i119 ← t3_2 >>> 54#u32
-  let b3_2 ← lift (i118 ||| i119)
-  let t3_3 ← lift (i21 ^^^ d2)
-  let i120 ← t3_3 <<< 15#u32
-  let i121 ← t3_3 >>> 49#u32
-  let b3_3 ← lift (i120 ||| i121)
-  let t3_4 ← lift (i31 ^^^ d3)
-  let i122 ← t3_4 <<< 56#u32
-  let i123 ← t3_4 >>> 8#u32
-  let b3_4 ← lift (i122 ||| i123)
-  let i124 ← lift (~~~ b3_1)
-  let i125 ← lift (i124 &&& b3_2)
-  let o15 ← lift (b3_0 ^^^ i125)
-  let i126 ← lift (~~~ b3_2)
-  let i127 ← lift (i126 &&& b3_3)
-  let o16 ← lift (b3_1 ^^^ i127)
-  let i128 ← lift (~~~ b3_3)
-  let i129 ← lift (i128 &&& b3_4)
-  let o17 ← lift (b3_2 ^^^ i129)
-  let i130 ← lift (~~~ b3_4)
-  let i131 ← lift (i130 &&& b3_0)
-  let o18 ← lift (b3_3 ^^^ i131)
-  let i132 ← lift (~~~ b3_0)
-  let i133 ← lift (i132 &&& b3_1)
-  let o19 ← lift (b3_4 ^^^ i133)
-  let t4_0 ← lift (i16 ^^^ d2)
-  let i134 ← t4_0 <<< 62#u32
-  let i135 ← t4_0 >>> 2#u32
-  let b4_0 ← lift (i134 ||| i135)
-  let t4_1 ← lift (i25 ^^^ d3)
-  let i136 ← t4_1 <<< 55#u32
-  let i137 ← t4_1 >>> 9#u32
-  let b4_1 ← lift (i136 ||| i137)
-  let t4_2 ← lift (i35 ^^^ d4)
-  let i138 ← t4_2 <<< 39#u32
-  let i139 ← t4_2 >>> 25#u32
-  let b4_2 ← lift (i138 ||| i139)
-  let t4_3 ← lift (i5 ^^^ d0)
-  let i140 ← t4_3 <<< 41#u32
-  let i141 ← t4_3 >>> 23#u32
-  let b4_3 ← lift (i140 ||| i141)
-  let t4_4 ← lift (i15 ^^^ d1)
-  let i142 ← t4_4 <<< 2#u32
-  let i143 ← t4_4 >>> 62#u32
-  let b4_4 ← lift (i142 ||| i143)
-  let i144 ← lift (~~~ b4_1)
-  let i145 ← lift (i144 &&& b4_2)
-  let o20 ← lift (b4_0 ^^^ i145)
-  let i146 ← lift (~~~ b4_2)
-  let i147 ← lift (i146 &&& b4_3)
-  let o21 ← lift (b4_1 ^^^ i147)
-  let i148 ← lift (~~~ b4_3)
-  let i149 ← lift (i148 &&& b4_4)
-  let o22 ← lift (b4_2 ^^^ i149)
-  let i150 ← lift (~~~ b4_4)
-  let i151 ← lift (i150 &&& b4_0)
-  let o23 ← lift (b4_3 ^^^ i151)
-  let i152 ← lift (~~~ b4_0)
-  let i153 ← lift (i152 &&& b4_1)
-  let o24 ← lift (b4_4 ^^^ i153)
-  ok
-    (Array.make 25#usize [
-      o0, o1, o2, o3, o4, o5, o6, o7, o8, o9, o10, o11, o12, o13, o14, o15,
-      o16, o17, o18, o19, o20, o21, o22, o23, o24
-      ])
-
-/-- [ml_dsa_lean::keccak4::lane_rounds2]:
-    Source: 'src/keccak4.rs', lines 120:0-149:1 -/
-def keccak4.lane_rounds2
-  (s : Array (Array Std.U64 4#usize) 25#usize) (i : Std.Usize) (rc0 : Std.U64)
-  (rc1 : Std.U64) :
-  RustM (Array (Array Std.U64 4#usize) 25#usize)
-  := do
-  let a ← Array.index_usize s 0#usize
-  let i1 ← Array.index_usize a i
-  let a1 ← Array.index_usize s 1#usize
-  let i2 ← Array.index_usize a1 i
-  let a2 ← Array.index_usize s 2#usize
-  let i3 ← Array.index_usize a2 i
-  let a3 ← Array.index_usize s 3#usize
-  let i4 ← Array.index_usize a3 i
-  let a4 ← Array.index_usize s 4#usize
-  let i5 ← Array.index_usize a4 i
-  let a5 ← Array.index_usize s 5#usize
-  let i6 ← Array.index_usize a5 i
-  let a6 ← Array.index_usize s 6#usize
-  let i7 ← Array.index_usize a6 i
-  let a7 ← Array.index_usize s 7#usize
-  let i8 ← Array.index_usize a7 i
-  let a8 ← Array.index_usize s 8#usize
-  let i9 ← Array.index_usize a8 i
-  let a9 ← Array.index_usize s 9#usize
-  let i10 ← Array.index_usize a9 i
-  let a10 ← Array.index_usize s 10#usize
-  let i11 ← Array.index_usize a10 i
-  let a11 ← Array.index_usize s 11#usize
-  let i12 ← Array.index_usize a11 i
-  let a12 ← Array.index_usize s 12#usize
-  let i13 ← Array.index_usize a12 i
-  let a13 ← Array.index_usize s 13#usize
-  let i14 ← Array.index_usize a13 i
-  let a14 ← Array.index_usize s 14#usize
-  let i15 ← Array.index_usize a14 i
-  let a15 ← Array.index_usize s 15#usize
-  let i16 ← Array.index_usize a15 i
-  let a16 ← Array.index_usize s 16#usize
-  let i17 ← Array.index_usize a16 i
-  let a17 ← Array.index_usize s 17#usize
-  let i18 ← Array.index_usize a17 i
-  let a18 ← Array.index_usize s 18#usize
-  let i19 ← Array.index_usize a18 i
-  let a19 ← Array.index_usize s 19#usize
-  let i20 ← Array.index_usize a19 i
-  let a20 ← Array.index_usize s 20#usize
-  let i21 ← Array.index_usize a20 i
-  let a21 ← Array.index_usize s 21#usize
-  let i22 ← Array.index_usize a21 i
-  let a22 ← Array.index_usize s 22#usize
-  let i23 ← Array.index_usize a22 i
-  let a23 ← Array.index_usize s 23#usize
-  let i24 ← Array.index_usize a23 i
-  let a24 ← Array.index_usize s 24#usize
-  let i25 ← Array.index_usize a24 i
-  let m ←
-    keccak4.round25
-      (Array.make 25#usize [
-        i1, i2, i3, i4, i5, i6, i7, i8, i9, i10, i11, i12, i13, i14, i15, i16,
-        i17, i18, i19, i20, i21, i22, i23, i24, i25
-        ]) rc0
-  let z ← keccak4.round25 m rc1
-  let i26 ← Array.index_usize z 0#usize
-  let (a25, index_mut_back) ← Array.index_mut_usize s 0#usize
-  let a26 ← Array.update a25 i i26
-  let i27 ← Array.index_usize z 1#usize
-  let s1 := index_mut_back a26
-  let (a27, index_mut_back1) ← Array.index_mut_usize s1 1#usize
-  let a28 ← Array.update a27 i i27
-  let i28 ← Array.index_usize z 2#usize
-  let s2 := index_mut_back1 a28
-  let (a29, index_mut_back2) ← Array.index_mut_usize s2 2#usize
-  let a30 ← Array.update a29 i i28
-  let i29 ← Array.index_usize z 3#usize
-  let s3 := index_mut_back2 a30
-  let (a31, index_mut_back3) ← Array.index_mut_usize s3 3#usize
-  let a32 ← Array.update a31 i i29
-  let i30 ← Array.index_usize z 4#usize
-  let s4 := index_mut_back3 a32
-  let (a33, index_mut_back4) ← Array.index_mut_usize s4 4#usize
-  let a34 ← Array.update a33 i i30
-  let i31 ← Array.index_usize z 5#usize
-  let s5 := index_mut_back4 a34
-  let (a35, index_mut_back5) ← Array.index_mut_usize s5 5#usize
-  let a36 ← Array.update a35 i i31
-  let i32 ← Array.index_usize z 6#usize
-  let s6 := index_mut_back5 a36
-  let (a37, index_mut_back6) ← Array.index_mut_usize s6 6#usize
-  let a38 ← Array.update a37 i i32
-  let i33 ← Array.index_usize z 7#usize
-  let s7 := index_mut_back6 a38
-  let (a39, index_mut_back7) ← Array.index_mut_usize s7 7#usize
-  let a40 ← Array.update a39 i i33
-  let i34 ← Array.index_usize z 8#usize
-  let s8 := index_mut_back7 a40
-  let (a41, index_mut_back8) ← Array.index_mut_usize s8 8#usize
-  let a42 ← Array.update a41 i i34
-  let i35 ← Array.index_usize z 9#usize
-  let s9 := index_mut_back8 a42
-  let (a43, index_mut_back9) ← Array.index_mut_usize s9 9#usize
-  let a44 ← Array.update a43 i i35
-  let i36 ← Array.index_usize z 10#usize
-  let s10 := index_mut_back9 a44
-  let (a45, index_mut_back10) ← Array.index_mut_usize s10 10#usize
-  let a46 ← Array.update a45 i i36
-  let i37 ← Array.index_usize z 11#usize
-  let s11 := index_mut_back10 a46
-  let (a47, index_mut_back11) ← Array.index_mut_usize s11 11#usize
-  let a48 ← Array.update a47 i i37
-  let i38 ← Array.index_usize z 12#usize
-  let s12 := index_mut_back11 a48
-  let (a49, index_mut_back12) ← Array.index_mut_usize s12 12#usize
-  let a50 ← Array.update a49 i i38
-  let i39 ← Array.index_usize z 13#usize
-  let s13 := index_mut_back12 a50
-  let (a51, index_mut_back13) ← Array.index_mut_usize s13 13#usize
-  let a52 ← Array.update a51 i i39
-  let i40 ← Array.index_usize z 14#usize
-  let s14 := index_mut_back13 a52
-  let (a53, index_mut_back14) ← Array.index_mut_usize s14 14#usize
-  let a54 ← Array.update a53 i i40
-  let i41 ← Array.index_usize z 15#usize
-  let s15 := index_mut_back14 a54
-  let (a55, index_mut_back15) ← Array.index_mut_usize s15 15#usize
-  let a56 ← Array.update a55 i i41
-  let i42 ← Array.index_usize z 16#usize
-  let s16 := index_mut_back15 a56
-  let (a57, index_mut_back16) ← Array.index_mut_usize s16 16#usize
-  let a58 ← Array.update a57 i i42
-  let i43 ← Array.index_usize z 17#usize
-  let s17 := index_mut_back16 a58
-  let (a59, index_mut_back17) ← Array.index_mut_usize s17 17#usize
-  let a60 ← Array.update a59 i i43
-  let i44 ← Array.index_usize z 18#usize
-  let s18 := index_mut_back17 a60
-  let (a61, index_mut_back18) ← Array.index_mut_usize s18 18#usize
-  let a62 ← Array.update a61 i i44
-  let i45 ← Array.index_usize z 19#usize
-  let s19 := index_mut_back18 a62
-  let (a63, index_mut_back19) ← Array.index_mut_usize s19 19#usize
-  let a64 ← Array.update a63 i i45
-  let i46 ← Array.index_usize z 20#usize
-  let s20 := index_mut_back19 a64
-  let (a65, index_mut_back20) ← Array.index_mut_usize s20 20#usize
-  let a66 ← Array.update a65 i i46
-  let i47 ← Array.index_usize z 21#usize
-  let s21 := index_mut_back20 a66
-  let (a67, index_mut_back21) ← Array.index_mut_usize s21 21#usize
-  let a68 ← Array.update a67 i i47
-  let i48 ← Array.index_usize z 22#usize
-  let s22 := index_mut_back21 a68
-  let (a69, index_mut_back22) ← Array.index_mut_usize s22 22#usize
-  let a70 ← Array.update a69 i i48
-  let i49 ← Array.index_usize z 23#usize
-  let s23 := index_mut_back22 a70
-  let (a71, index_mut_back23) ← Array.index_mut_usize s23 23#usize
-  let a72 ← Array.update a71 i i49
-  let i50 ← Array.index_usize z 24#usize
-  let s24 := index_mut_back23 a72
-  let (a73, index_mut_back24) ← Array.index_mut_usize s24 24#usize
-  let a74 ← Array.update a73 i i50
-  ok (index_mut_back24 a74)
-
-/-- [ml_dsa_lean::keccak4::keccak_f1600_x4]: loop body 1:
-    Source: 'src/keccak4.rs', lines 159:8-162:9
-    Visibility: public -/
-@[rust_loop_body]
-def keccak4.keccak_f1600_x4_loop0_loop0.body
-  (r : Std.Usize) (s : Array (Array Std.U64 4#usize) 25#usize) (i : Std.Usize)
-  :
-  RustM (ControlFlow ((Array (Array Std.U64 4#usize) 25#usize) × Std.Usize)
-    (Array (Array Std.U64 4#usize) 25#usize))
-  := do
-  if i < 4#usize
-  then
-    let i1 ← Array.index_usize keccak.RC r
-    let i2 ← r + 1#usize
-    let i3 ← Array.index_usize keccak.RC i2
-    let s1 ← keccak4.lane_rounds2 s i i1 i3
-    let i4 ← i + 1#usize
-    ok (cont (s1, i4))
-  else ok (done s)
-
-/-- [ml_dsa_lean::keccak4::keccak_f1600_x4]: loop 1:
-    Source: 'src/keccak4.rs', lines 159:8-162:9
-    Visibility: public -/
-@[rust_loop]
-def keccak4.keccak_f1600_x4_loop0_loop0
-  (s : Array (Array Std.U64 4#usize) 25#usize) (r : Std.Usize) (i : Std.Usize)
-  :
-  RustM (Array (Array Std.U64 4#usize) 25#usize)
-  := do
-  loop
-    (fun (s1, i1) => keccak4.keccak_f1600_x4_loop0_loop0.body r s1 i1)
-    (s, i)
-
-/-- [ml_dsa_lean::keccak4::keccak_f1600_x4]: loop body 0:
-    Source: 'src/keccak4.rs', lines 157:4-164:5
-    Visibility: public -/
-@[rust_loop_body]
-def keccak4.keccak_f1600_x4_loop0.body
-  (s : Array (Array Std.U64 4#usize) 25#usize) (r : Std.Usize) :
-  RustM (ControlFlow ((Array (Array Std.U64 4#usize) 25#usize) × Std.Usize)
-    (Array (Array Std.U64 4#usize) 25#usize))
-  := do
-  if r < 24#usize
-  then
-    let s1 ← keccak4.keccak_f1600_x4_loop0_loop0 s r 0#usize
-    let r1 ← r + 2#usize
-    ok (cont (s1, r1))
-  else ok (done s)
-
-/-- [ml_dsa_lean::keccak4::keccak_f1600_x4]: loop 0:
-    Source: 'src/keccak4.rs', lines 157:4-164:5
-    Visibility: public -/
-@[rust_loop]
-def keccak4.keccak_f1600_x4_loop0
-  (s : Array (Array Std.U64 4#usize) 25#usize) (r : Std.Usize) :
-  RustM (Array (Array Std.U64 4#usize) 25#usize)
-  := do
-  loop
-    (fun (s1, r1) => keccak4.keccak_f1600_x4_loop0.body s1 r1)
-    (s, r)
-
-/-- [ml_dsa_lean::keccak4::keccak_f1600_x4]:
-    Source: 'src/keccak4.rs', lines 155:0-165:1
-    Visibility: public -/
-@[reducible]
-def keccak4.keccak_f1600_x4
-  (s : Array (Array Std.U64 4#usize) 25#usize) :
-  RustM (Array (Array Std.U64 4#usize) 25#usize)
-  := do
-  keccak4.keccak_f1600_x4_loop0 s 0#usize
-
 /-- [ml_dsa_lean::sampling::rej_ntt_poly_x3_tr]: loop body 0:
-    Source: 'src/sampling.rs', lines 357:4-372:5
+    Source: 'src/sampling.rs', lines 367:4-382:5
     Visibility: public -/
 @[rust_loop_body]
 def sampling.rej_ntt_poly_x3_tr_loop.body
@@ -6466,7 +6476,7 @@ def sampling.rej_ntt_poly_x3_tr_loop.body
   else ok (done (st, trs, t, p0, p1, p2))
 
 /-- [ml_dsa_lean::sampling::rej_ntt_poly_x3_tr]: loop 0:
-    Source: 'src/sampling.rs', lines 357:4-372:5
+    Source: 'src/sampling.rs', lines 367:4-382:5
     Visibility: public -/
 @[rust_loop]
 def sampling.rej_ntt_poly_x3_tr_loop
@@ -6486,7 +6496,7 @@ def sampling.rej_ntt_poly_x3_tr_loop
     (st, trs, t, p0, p1, p2, j0, j1, j2, more)
 
 /-- [ml_dsa_lean::sampling::rej_ntt_poly_x3_tr]:
-    Source: 'src/sampling.rs', lines 336:0-377:1
+    Source: 'src/sampling.rs', lines 346:0-387:1
     Visibility: public -/
 def sampling.rej_ntt_poly_x3_tr
   (rho : Array Std.U8 32#usize) (s : Array Std.U8 4#usize)
@@ -6513,7 +6523,7 @@ def sampling.rej_ntt_poly_x3_tr
   ok (Array.make 3#usize [ a, a1, a2 ], trs1, t)
 
 /-- [ml_dsa_lean::sampling::tr_tail_lanes]: loop body 0:
-    Source: 'src/sampling.rs', lines 284:4-287:5 -/
+    Source: 'src/sampling.rs', lines 294:4-297:5 -/
 @[rust_loop_body]
 def sampling.tr_tail_lanes_loop.body
   (pk : Slice Std.U8) (base : Std.Usize) (rem : Std.Usize)
@@ -6538,7 +6548,7 @@ def sampling.tr_tail_lanes_loop.body
   else ok (done w)
 
 /-- [ml_dsa_lean::sampling::tr_tail_lanes]: loop 0:
-    Source: 'src/sampling.rs', lines 284:4-287:5 -/
+    Source: 'src/sampling.rs', lines 294:4-297:5 -/
 @[rust_loop]
 def sampling.tr_tail_lanes_loop
   (pk : Slice Std.U8) (base : Std.Usize) (rem : Std.Usize)
@@ -6550,7 +6560,7 @@ def sampling.tr_tail_lanes_loop
     (w, i)
 
 /-- [ml_dsa_lean::sampling::tr_tail_lanes]:
-    Source: 'src/sampling.rs', lines 279:0-291:1 -/
+    Source: 'src/sampling.rs', lines 289:0-301:1 -/
 def sampling.tr_tail_lanes
   (pk : Slice Std.U8) : RustM (Array Std.U64 17#usize) := do
   let i := Slice.len pk
@@ -6571,173 +6581,8 @@ def sampling.tr_tail_lanes
   let i10 ← lift (i9 ^^^ 9223372036854775808#u64)
   Array.update w2 16#usize i10
 
-/-- [ml_dsa_lean::sampling::entry_x4]:
-    Source: 'src/sampling.rs', lines 222:0-224:1 -/
-def sampling.entry_x4
-  (first : Std.Usize) (l : Std.Usize) (n : Std.Usize) : RustM Std.Usize := do
-  let i ← first + l
-  if i < n
-  then ok i
-  else n - 1#usize
-
-/-- [ml_dsa_lean::sampling::rej_ntt_poly_x4]: loop body 0:
-    Source: 'src/sampling.rs', lines 207:4-214:5
-    Visibility: public -/
-@[rust_loop_body]
-def sampling.rej_ntt_poly_x4_loop.body
-  (st : Array (Array Std.U64 4#usize) 25#usize) (p0 : Array Std.U32 312#usize)
-  (p1 : Array Std.U32 312#usize) (p2 : Array Std.U32 312#usize)
-  (p3 : Array Std.U32 312#usize) (j0 : Std.Usize) (j1 : Std.Usize)
-  (j2 : Std.Usize) (j3 : Std.Usize) (more : Bool) :
-  RustM (ControlFlow ((Array (Array Std.U64 4#usize) 25#usize) × (Array
-    Std.U32 312#usize) × (Array Std.U32 312#usize) × (Array Std.U32
-    312#usize) × (Array Std.U32 312#usize) × Std.Usize × Std.Usize ×
-    Std.Usize × Std.Usize × Bool) ((Array Std.U32 312#usize) × (Array
-    Std.U32 312#usize) × (Array Std.U32 312#usize) × (Array Std.U32
-    312#usize)))
-  := do
-  if more
-  then
-    let st1 ← keccak4.keccak_f1600_x4 st
-    let (j01, p01) ← sampling.rej_ntt_lane_x4 st1 0#usize p0 j0
-    let (j11, p11) ← sampling.rej_ntt_lane_x4 st1 1#usize p1 j1
-    let (j21, p21) ← sampling.rej_ntt_lane_x4 st1 2#usize p2 j2
-    let (j31, p31) ← sampling.rej_ntt_lane_x4 st1 3#usize p3 j3
-    if j01 < 256#usize
-    then ok (cont (st1, p01, p11, p21, p31, j01, j11, j21, j31, true))
-    else
-      if j11 < 256#usize
-      then ok (cont (st1, p01, p11, p21, p31, j01, j11, j21, j31, true))
-      else
-        if j21 < 256#usize
-        then ok (cont (st1, p01, p11, p21, p31, j01, j11, j21, j31, true))
-        else
-          ok (cont (st1, p01, p11, p21, p31, j01, j11, j21, j31, j31 <
-            256#usize))
-  else ok (done (p0, p1, p2, p3))
-
-/-- [ml_dsa_lean::sampling::rej_ntt_poly_x4]: loop 0:
-    Source: 'src/sampling.rs', lines 207:4-214:5
-    Visibility: public -/
-@[rust_loop]
-def sampling.rej_ntt_poly_x4_loop
-  (st : Array (Array Std.U64 4#usize) 25#usize) (p0 : Array Std.U32 312#usize)
-  (p1 : Array Std.U32 312#usize) (p2 : Array Std.U32 312#usize)
-  (p3 : Array Std.U32 312#usize) (j0 : Std.Usize) (j1 : Std.Usize)
-  (j2 : Std.Usize) (j3 : Std.Usize) (more : Bool) :
-  RustM ((Array Std.U32 312#usize) × (Array Std.U32 312#usize) × (Array
-    Std.U32 312#usize) × (Array Std.U32 312#usize))
-  := do
-  loop
-    (fun (st1, p01, p11, p21, p31, j01, j11, j21, j31, more1) =>
-      sampling.rej_ntt_poly_x4_loop.body st1 p01 p11 p21 p31 j01 j11 j21 j31
-      more1)
-    (st, p0, p1, p2, p3, j0, j1, j2, j3, more)
-
-/-- [ml_dsa_lean::sampling::rej_ntt_poly_x4]:
-    Source: 'src/sampling.rs', lines 195:0-216:1
-    Visibility: public -/
-def sampling.rej_ntt_poly_x4
-  (rho : Array Std.U8 32#usize) (s : Array Std.U8 4#usize)
-  (r : Array Std.U8 4#usize) :
-  RustM (Array (Array Std.U32 256#usize) 4#usize)
-  := do
-  let st ← sampling.init_state_x4 rho s r
-  let p0 := Array.repeat 312#usize 0#u32
-  let p1 := Array.repeat 312#usize 0#u32
-  let p2 := Array.repeat 312#usize 0#u32
-  let p3 := Array.repeat 312#usize 0#u32
-  let (p01, p11, p21, p31) ←
-    sampling.rej_ntt_poly_x4_loop st p0 p1 p2 p3 0#usize 0#usize 0#usize
-      0#usize true
-  let a ← sampling.first_256 p01
-  let a1 ← sampling.first_256 p11
-  let a2 ← sampling.first_256 p21
-  let a3 ← sampling.first_256 p31
-  ok (Array.make 4#usize [ a, a1, a2, a3 ])
-
-/-- [ml_dsa_lean::sampling::expand_a_from_x4]: loop body 0:
-    Source: 'src/sampling.rs', lines 245:4-260:5
-    Visibility: public -/
-@[rust_loop_body]
-def sampling.expand_a_from_x4_loop.body
-  {K : Std.Usize} {L : Std.Usize} (rho : Array Std.U8 32#usize) (n : Std.Usize)
-  (a : Array (Array (Array Std.U32 256#usize) L) K) (first : Std.Usize) :
-  RustM (ControlFlow ((Array (Array (Array Std.U32 256#usize) L) K) ×
-    Std.Usize) (Array (Array (Array Std.U32 256#usize) L) K))
-  := do
-  if first < n
-  then
-    let e0 ← sampling.entry_x4 first 0#usize n
-    let e1 ← sampling.entry_x4 first 1#usize n
-    let e2 ← sampling.entry_x4 first 2#usize n
-    let e3 ← sampling.entry_x4 first 3#usize n
-    let i ← e0 % L
-    let i1 ← lift (UScalar.cast .U8 i)
-    let i2 ← e1 % L
-    let i3 ← lift (UScalar.cast .U8 i2)
-    let i4 ← e2 % L
-    let i5 ← lift (UScalar.cast .U8 i4)
-    let i6 ← e3 % L
-    let i7 ← lift (UScalar.cast .U8 i6)
-    let i8 ← e0 / L
-    let i9 ← lift (UScalar.cast .U8 i8)
-    let i10 ← e1 / L
-    let i11 ← lift (UScalar.cast .U8 i10)
-    let i12 ← e2 / L
-    let i13 ← lift (UScalar.cast .U8 i12)
-    let i14 ← e3 / L
-    let i15 ← lift (UScalar.cast .U8 i14)
-    let polys ←
-      sampling.rej_ntt_poly_x4 rho (Array.make 4#usize [ i1, i3, i5, i7 ])
-        (Array.make 4#usize [ i9, i11, i13, i15 ])
-    let a1 ← Array.index_usize polys 0#usize
-    let (a2, index_mut_back) ← Array.index_mut_usize a i8
-    let a3 ← Array.update a2 i a1
-    let a4 ← Array.index_usize polys 1#usize
-    let a5 := index_mut_back a3
-    let (a6, index_mut_back1) ← Array.index_mut_usize a5 i10
-    let a7 ← Array.update a6 i2 a4
-    let a8 ← Array.index_usize polys 2#usize
-    let a9 := index_mut_back1 a7
-    let (a10, index_mut_back2) ← Array.index_mut_usize a9 i12
-    let a11 ← Array.update a10 i4 a8
-    let a12 ← Array.index_usize polys 3#usize
-    let a13 := index_mut_back2 a11
-    let (a14, index_mut_back3) ← Array.index_mut_usize a13 i14
-    let a15 ← Array.update a14 i6 a12
-    let first1 ← first + 4#usize
-    let a16 := index_mut_back3 a15
-    ok (cont (a16, first1))
-  else ok (done a)
-
-/-- [ml_dsa_lean::sampling::expand_a_from_x4]: loop 0:
-    Source: 'src/sampling.rs', lines 245:4-260:5
-    Visibility: public -/
-@[rust_loop]
-def sampling.expand_a_from_x4_loop
-  {K : Std.Usize} {L : Std.Usize} (rho : Array Std.U8 32#usize)
-  (a : Array (Array (Array Std.U32 256#usize) L) K) (n : Std.Usize)
-  (first : Std.Usize) :
-  RustM (Array (Array (Array Std.U32 256#usize) L) K)
-  := do
-  loop
-    (fun (a1, first1) => sampling.expand_a_from_x4_loop.body rho n a1 first1)
-    (a, first)
-
-/-- [ml_dsa_lean::sampling::expand_a_from_x4]:
-    Source: 'src/sampling.rs', lines 238:0-261:1
-    Visibility: public -/
-def sampling.expand_a_from_x4
-  {K : Std.Usize} {L : Std.Usize} (rho : Array Std.U8 32#usize)
-  (a : Array (Array (Array Std.U32 256#usize) L) K) (first0 : Std.Usize) :
-  RustM (Array (Array (Array Std.U32 256#usize) L) K)
-  := do
-  let n ← K * L
-  sampling.expand_a_from_x4_loop rho a n first0
-
 /-- [ml_dsa_lean::sampling::expand_a_tr_into_x4]: loop body 0:
-    Source: 'src/sampling.rs', lines 444:4-465:5
+    Source: 'src/sampling.rs', lines 454:4-475:5
     Visibility: public -/
 @[rust_loop_body]
 def sampling.expand_a_tr_into_x4_loop.body
@@ -6795,7 +6640,7 @@ def sampling.expand_a_tr_into_x4_loop.body
   else ok (done (a, trs, t, first))
 
 /-- [ml_dsa_lean::sampling::expand_a_tr_into_x4]: loop 0:
-    Source: 'src/sampling.rs', lines 444:4-465:5
+    Source: 'src/sampling.rs', lines 454:4-475:5
     Visibility: public -/
 @[rust_loop]
 def sampling.expand_a_tr_into_x4_loop
@@ -6813,7 +6658,7 @@ def sampling.expand_a_tr_into_x4_loop
     (a, trs, t, first, g)
 
 /-- [ml_dsa_lean::sampling::expand_a_tr_into_x4]:
-    Source: 'src/sampling.rs', lines 431:0-468:1
+    Source: 'src/sampling.rs', lines 441:0-478:1
     Visibility: public -/
 def sampling.expand_a_tr_into_x4
   {K : Std.Usize} {L : Std.Usize} (rho : Array Std.U8 32#usize)
@@ -7830,7 +7675,7 @@ def api.sk_is_well_formed_44 (sk : Array Std.U8 2560#usize) : RustM Bool := do
   encode.sk_is_well_formed 4#usize 4#usize p s
 
 /-- [ml_dsa_lean::keygen::poly_diff]: loop body 0:
-    Source: 'src/keygen.rs', lines 208:4-211:5 -/
+    Source: 'src/keygen.rs', lines 210:4-213:5 -/
 @[rust_loop_body]
 def keygen.poly_diff_loop.body
   (a : Array Std.U32 256#usize) (b : Array Std.U32 256#usize) (diff : Std.U32)
@@ -7848,7 +7693,7 @@ def keygen.poly_diff_loop.body
   else ok (done diff)
 
 /-- [ml_dsa_lean::keygen::poly_diff]: loop 0:
-    Source: 'src/keygen.rs', lines 208:4-211:5 -/
+    Source: 'src/keygen.rs', lines 210:4-213:5 -/
 @[rust_loop]
 def keygen.poly_diff_loop
   (a : Array Std.U32 256#usize) (b : Array Std.U32 256#usize) (diff : Std.U32)
@@ -7860,7 +7705,7 @@ def keygen.poly_diff_loop
     (diff, i)
 
 /-- [ml_dsa_lean::keygen::poly_diff]:
-    Source: 'src/keygen.rs', lines 205:0-213:1 -/
+    Source: 'src/keygen.rs', lines 207:0-215:1 -/
 @[reducible]
 def keygen.poly_diff
   (a : Array Std.U32 256#usize) (b : Array Std.U32 256#usize) :
@@ -7869,7 +7714,7 @@ def keygen.poly_diff
   keygen.poly_diff_loop a b 0#u32 0#usize
 
 /-- [ml_dsa_lean::keygen::vec_diff]: loop body 0:
-    Source: 'src/keygen.rs', lines 219:4-222:5 -/
+    Source: 'src/keygen.rs', lines 221:4-224:5 -/
 @[rust_loop_body]
 def keygen.vec_diff_loop.body
   {K : Std.Usize} (a : Array (Array Std.U32 256#usize) K)
@@ -7887,7 +7732,7 @@ def keygen.vec_diff_loop.body
   else ok (done diff)
 
 /-- [ml_dsa_lean::keygen::vec_diff]: loop 0:
-    Source: 'src/keygen.rs', lines 219:4-222:5 -/
+    Source: 'src/keygen.rs', lines 221:4-224:5 -/
 @[rust_loop]
 def keygen.vec_diff_loop
   {K : Std.Usize} (a : Array (Array Std.U32 256#usize) K)
@@ -7899,7 +7744,7 @@ def keygen.vec_diff_loop
     (diff, i)
 
 /-- [ml_dsa_lean::keygen::vec_diff]:
-    Source: 'src/keygen.rs', lines 216:0-224:1 -/
+    Source: 'src/keygen.rs', lines 218:0-226:1 -/
 @[reducible]
 def keygen.vec_diff
   {K : Std.Usize} (a : Array (Array Std.U32 256#usize) K)
@@ -7909,7 +7754,7 @@ def keygen.vec_diff
   keygen.vec_diff_loop a b 0#u32 0#usize
 
 /-- [ml_dsa_lean::keygen::pk_check]:
-    Source: 'src/keygen.rs', lines 240:0-278:1 -/
+    Source: 'src/keygen.rs', lines 242:0-280:1 -/
 def keygen.pk_check
   {K : Std.Usize} {L : Std.Usize}
   (a_hat : Array (Array (Array Std.U32 256#usize) L) K)
@@ -7939,7 +7784,7 @@ def keygen.pk_check
   else ok (false, pk1)
 
 /-- [ml_dsa_lean::keygen::pk_from_sk]:
-    Source: 'src/keygen.rs', lines 291:0-313:1
+    Source: 'src/keygen.rs', lines 293:0-316:1
     Visibility: public -/
 def keygen.pk_from_sk
   (K : Std.Usize) (L : Std.Usize) (p : params.Params) (sk : Slice Std.U8)
@@ -7961,8 +7806,11 @@ def keygen.pk_from_sk
     let dec ←
       encode.sk_decode_into p sk
         { rho := a, key := a1, tr := a2, s1 := a4, s2 := a6, t0 := a8 }
-    let a_hat ← sampling.expand_a K L dec.rho
-    keygen.pk_check a_hat dec pk
+    let a9 := Array.repeat 256#usize 0#u32
+    let a10 := Array.repeat L a9
+    let a_hat := Array.repeat K a10
+    let a_hat1 ← sampling.expand_a_hat_into dec.rho a_hat
+    keygen.pk_check a_hat1 dec pk
   else ok (false, pk)
 
 /-- [ml_dsa_lean::api::pk_from_sk_44]:
@@ -8546,6 +8394,13 @@ def field.mul (a : Std.U32) (b : Std.U32) : RustM Std.U32 := do
   let i2 ← i * i1
   field.barrett_reduce i2
 
+/-- [ml_dsa_lean::keccak::{ml_dsa_lean::keccak::Shake}::shake128]:
+    Source: 'src/keccak.rs', lines 124:4-130:5
+    Visibility: public -/
+def keccak.Shake.shake128 : RustM keccak.Shake := do
+  let a := Array.repeat 25#usize 0#u64
+  ok { state := a, pos := 0#usize, rate := 168#usize }
+
 /-- [ml_dsa_lean::ntt::scalar_vector_ntt_inverse]:
     Source: 'src/ntt.rs', lines 289:0-293:1
     Visibility: public -/
@@ -8627,18 +8482,189 @@ def rounding.poly_use_hint
   let out := Array.repeat 256#usize 0#u32
   rounding.poly_use_hint_loop p h r out 0#usize
 
-/-- [ml_dsa_lean::sampling::expand_a_into_x4]:
-    Source: 'src/sampling.rs', lines 231:0-233:1
+/-- [ml_dsa_lean::sampling::coeff_from_three_bytes]:
+    Source: 'src/sampling.rs', lines 12:0-16:1
     Visibility: public -/
-def sampling.expand_a_into_x4
+def sampling.coeff_from_three_bytes
+  (b0 : Std.U8) (b1 : Std.U8) (b2 : Std.U8) : RustM (Option Std.U32) := do
+  let i ← lift (b2 &&& 127#u8)
+  let b2p ← lift (UScalar.cast .U32 i)
+  let i1 ← b2p <<< 16#i32
+  let i2 ← lift (UScalar.cast .U32 b1)
+  let i3 ← i2 <<< 8#i32
+  let i4 ← lift (i1 ||| i3)
+  let i5 ← lift (UScalar.cast .U32 b0)
+  let z ← lift (i4 ||| i5)
+  if z < field.Q
+  then ok (some z)
+  else ok none
+
+/-- [ml_dsa_lean::sampling::rej_ntt_poly]: loop body 0:
+    Source: 'src/sampling.rs', lines 62:4-69:5
+    Visibility: public -/
+@[rust_loop_body]
+def sampling.rej_ntt_poly_loop.body
+  (a : Array Std.U32 256#usize) (ctx : keccak.Shake) (j : Std.Usize) :
+  RustM (ControlFlow ((Array Std.U32 256#usize) × keccak.Shake × Std.Usize)
+    (Array Std.U32 256#usize))
+  := do
+  if j < 256#usize
+  then
+    let s := Array.repeat 3#usize 0#u8
+    let (s1, to_slice_mut_back) ← lift (Array.to_slice_mut s)
+    let (ctx1, s2) ← keccak.Shake.squeeze ctx s1
+    let s3 := to_slice_mut_back s2
+    let i ← Array.index_usize s3 0#usize
+    let i1 ← Array.index_usize s3 1#usize
+    let i2 ← Array.index_usize s3 2#usize
+    let o ← sampling.coeff_from_three_bytes i i1 i2
+    match o with
+    | none => ok (cont (a, ctx1, j))
+    | some x =>
+      let a1 ← Array.update a j x
+      let j1 ← j + 1#usize
+      ok (cont (a1, ctx1, j1))
+  else ok (done a)
+
+/-- [ml_dsa_lean::sampling::rej_ntt_poly]: loop 0:
+    Source: 'src/sampling.rs', lines 62:4-69:5
+    Visibility: public -/
+@[rust_loop]
+def sampling.rej_ntt_poly_loop
+  (a : Array Std.U32 256#usize) (ctx : keccak.Shake) (j : Std.Usize) :
+  RustM (Array Std.U32 256#usize)
+  := do
+  loop
+    (fun (a1, ctx1, j1) => sampling.rej_ntt_poly_loop.body a1 ctx1 j1)
+    (a, ctx, j)
+
+/-- [ml_dsa_lean::sampling::rej_ntt_poly]:
+    Source: 'src/sampling.rs', lines 56:0-71:1
+    Visibility: public -/
+def sampling.rej_ntt_poly
+  (rho : Array Std.U8 34#usize) : RustM (Array Std.U32 256#usize) := do
+  let a := Array.repeat 256#usize 0#u32
+  let ctx ← keccak.Shake.shake128
+  let s ← lift (Array.to_slice rho)
+  let ctx1 ← keccak.Shake.absorb ctx s
+  let ctx2 ← keccak.Shake.finalize ctx1
+  sampling.rej_ntt_poly_loop a ctx2 0#usize
+
+/-- [ml_dsa_lean::sampling::expand_a]: loop body 2:
+    Source: 'src/sampling.rs', lines 82:12-85:13
+    Visibility: public -/
+@[rust_loop_body]
+def sampling.expand_a_loop0_loop0_loop0.body
+  (rho : Array Std.U8 32#usize) (seed : Array Std.U8 34#usize) (b : Std.Usize)
+  :
+  RustM (ControlFlow ((Array Std.U8 34#usize) × Std.Usize) (Array Std.U8
+    34#usize))
+  := do
+  if b < 32#usize
+  then
+    let i ← Array.index_usize rho b
+    let a ← Array.update seed b i
+    let b1 ← b + 1#usize
+    ok (cont (a, b1))
+  else ok (done seed)
+
+/-- [ml_dsa_lean::sampling::expand_a]: loop 2:
+    Source: 'src/sampling.rs', lines 82:12-85:13
+    Visibility: public -/
+@[rust_loop]
+def sampling.expand_a_loop0_loop0_loop0
+  (rho : Array Std.U8 32#usize) (seed : Array Std.U8 34#usize) (b : Std.Usize)
+  :
+  RustM (Array Std.U8 34#usize)
+  := do
+  loop
+    (fun (seed1, b1) => sampling.expand_a_loop0_loop0_loop0.body rho seed1 b1)
+    (seed, b)
+
+/-- [ml_dsa_lean::sampling::expand_a]: loop body 1:
+    Source: 'src/sampling.rs', lines 79:8-90:9
+    Visibility: public -/
+@[rust_loop_body]
+def sampling.expand_a_loop0_loop0.body
+  {K : Std.Usize} {L : Std.Usize} (rho : Array Std.U8 32#usize) (r : Std.Usize)
+  (a : Array (Array (Array Std.U32 256#usize) L) K) (s : Std.Usize) :
+  RustM (ControlFlow ((Array (Array (Array Std.U32 256#usize) L) K) ×
+    Std.Usize) (Array (Array (Array Std.U32 256#usize) L) K))
+  := do
+  if s < L
+  then
+    let seed := Array.repeat 34#usize 0#u8
+    let seed1 ← sampling.expand_a_loop0_loop0_loop0 rho seed 0#usize
+    let i ← lift (UScalar.cast .U8 s)
+    let seed2 ← Array.update seed1 32#usize i
+    let i1 ← lift (UScalar.cast .U8 r)
+    let seed3 ← Array.update seed2 33#usize i1
+    let a1 ← sampling.rej_ntt_poly seed3
+    let (a2, index_mut_back) ← Array.index_mut_usize a r
+    let a3 ← Array.update a2 s a1
+    let s1 ← s + 1#usize
+    let a4 := index_mut_back a3
+    ok (cont (a4, s1))
+  else ok (done a)
+
+/-- [ml_dsa_lean::sampling::expand_a]: loop 1:
+    Source: 'src/sampling.rs', lines 79:8-90:9
+    Visibility: public -/
+@[rust_loop]
+def sampling.expand_a_loop0_loop0
   {K : Std.Usize} {L : Std.Usize} (rho : Array Std.U8 32#usize)
-  (a : Array (Array (Array Std.U32 256#usize) L) K) :
+  (a : Array (Array (Array Std.U32 256#usize) L) K) (r : Std.Usize)
+  (s : Std.Usize) :
   RustM (Array (Array (Array Std.U32 256#usize) L) K)
   := do
-  sampling.expand_a_from_x4 rho a 0#usize
+  loop
+    (fun (a1, s1) => sampling.expand_a_loop0_loop0.body rho r a1 s1)
+    (a, s)
+
+/-- [ml_dsa_lean::sampling::expand_a]: loop body 0:
+    Source: 'src/sampling.rs', lines 77:4-92:5
+    Visibility: public -/
+@[rust_loop_body]
+def sampling.expand_a_loop0.body
+  {K : Std.Usize} {L : Std.Usize} (rho : Array Std.U8 32#usize)
+  (a : Array (Array (Array Std.U32 256#usize) L) K) (r : Std.Usize) :
+  RustM (ControlFlow ((Array (Array (Array Std.U32 256#usize) L) K) ×
+    Std.Usize) (Array (Array (Array Std.U32 256#usize) L) K))
+  := do
+  if r < K
+  then
+    let a1 ← sampling.expand_a_loop0_loop0 rho a r 0#usize
+    let r1 ← r + 1#usize
+    ok (cont (a1, r1))
+  else ok (done a)
+
+/-- [ml_dsa_lean::sampling::expand_a]: loop 0:
+    Source: 'src/sampling.rs', lines 77:4-92:5
+    Visibility: public -/
+@[rust_loop]
+def sampling.expand_a_loop0
+  {K : Std.Usize} {L : Std.Usize} (rho : Array Std.U8 32#usize)
+  (a : Array (Array (Array Std.U32 256#usize) L) K) (r : Std.Usize) :
+  RustM (Array (Array (Array Std.U32 256#usize) L) K)
+  := do
+  loop
+    (fun (a1, r1) => sampling.expand_a_loop0.body rho a1 r1)
+    (a, r)
+
+/-- [ml_dsa_lean::sampling::expand_a]:
+    Source: 'src/sampling.rs', lines 74:0-94:1
+    Visibility: public -/
+def sampling.expand_a
+  (K : Std.Usize) (L : Std.Usize) (rho : Array Std.U8 32#usize) :
+  RustM (Array (Array (Array Std.U32 256#usize) L) K)
+  := do
+  let a := Array.repeat 256#usize 0#u32
+  let a1 := Array.repeat L a
+  let a2 := Array.repeat K a1
+  sampling.expand_a_loop0 rho a2 0#usize
 
 /-- [ml_dsa_lean::sampling::expand_a_x4]:
-    Source: 'src/sampling.rs', lines 266:0-270:1
+    Source: 'src/sampling.rs', lines 276:0-280:1
     Visibility: public -/
 def sampling.expand_a_x4
   (K : Std.Usize) (L : Std.Usize) (rho : Array Std.U8 32#usize) :

@@ -9,7 +9,7 @@ import Proofs.PartialAPI
 
 See `Proofs/Partial.lean` for the technique. Sign's rejection loop terminates (the Rust counter `kappa` is bounded
 by `2^16`, the spec's budget is `kappaBudget`), so no new loop lemma is needed: only the samplers inside it call
-for partial correctness. `ExpandA` (before the loop) is `expand_a_partial`; `SampleInBall` (one per attempt) is
+for partial correctness. `ExpandA` (before the loop, the 4-way `expand_a_hat_into`) is `expand_a_hat_into_partial`; `SampleInBall` (one per attempt) is
 `sample_in_ball_partial`; `ExpandMask` has no rejection.
 
 * `attempt_partial`: one attempt never panics, and if it returns, the spec's `attemptAt` has the same outcome at
@@ -453,7 +453,7 @@ theorem prepare_sk_into_partial {ip : Impl.params.Params} {K L : Usize} {sp : Sp
   intro s2_hat hs2h
   refine dspec_bind_of_spec (ntt_vec_into_spec key.t0 out.t0_hat _ ht0.repr) ?_
   intro t0_hat ht0h
-  refine WP.dspec_bind' (expand_a_partial sp K L hK hL key.rho) ?_
+  refine WP.dspec_bind' (expand_a_hat_into_partial sp K L hK hL hstd.ell_pos hstd.k_le_8 hstd.kl_lt key.rho _) ?_
   rintro a_hat ⟨Â, F1, hA, hAh⟩
   rw [hrho] at hA
   simp only [WP.dspec_ok]

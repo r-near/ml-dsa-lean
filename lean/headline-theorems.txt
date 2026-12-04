@@ -5,6 +5,7 @@ Proofs.mul_shoup_spec
 Proofs.mont_reduce_spec
 Proofs.mul_mont_spec
 Proofs.small_reduce_spec
+Proofs.small_reduce_barrier_eq
 Proofs.barrett_reduce_spec
 Proofs.add_spec
 Proofs.sub_spec
@@ -291,6 +292,11 @@ Proofs.SampleA.RejNTTPoly_mono
 Proofs.SampleA.ExpandA_mono
 Proofs.rej_ntt_poly_partial
 Proofs.expand_a_partial
+# The same two specifications for the 4-way ExpandA that KeyGen, pk_from_sk and Sign's key half call
+# (`expand_a_hat_into`), moved across `expand_a_into_x4_eq` (fast-verify-theorems.txt).
+import Proofs.ExpandA4
+Proofs.expand_a_hat_into_spec
+Proofs.expand_a_hat_into_partial
 import Proofs.PartialBall
 Proofs.SampleInBall_of_runTo
 Proofs.sample_in_ball_partial

@@ -2,6 +2,7 @@ import Spec.MLDSA
 import Proofs.StdParams
 import Proofs.EncodeKeys
 import Proofs.SampleA
+import Proofs.ExpandA4
 import Proofs.SampleS
 import Proofs.NTTOps
 import Proofs.Steps
@@ -20,7 +21,7 @@ statement that the spec returns `some`. By `KeyGen.keygen_isSome_iff` that premi
 `ξ` is assumed.
 
 Composition (leaf specs): `shake256_spec`, `absorb_spec`, `finalize_spec`, `squeeze_spec` (Keccak), two copy loops
-proved here (`loop0_spec`, `loop1_spec`: `ρ`, `K`, `ρ′` out of the 128 SHAKE bytes), `expand_a_spec`,
+proved here (`loop0_spec`, `loop1_spec`: `ρ`, `K`, `ρ′` out of the 128 SHAKE bytes), `expand_a_hat_into_spec` (the 4-way ExpandA, `Proofs/ExpandA4.lean`),
 `expand_s_spec` (with `|s| ≤ η`), `ntt_vec_spec`, `compute_t_spec`, `vec_power2round_spec`,
 `power2roundVec_range`, `pk_encode_spec`, `sk_encode_spec`. The spec side is unfolded once by `keygen_some`.
 -/
@@ -234,7 +235,8 @@ theorem keygen_internal_spec {ip : Impl.params.Params} {K L : Usize} {sp : Spec.
   have hrho' : bytesA rho1 = slice out 0 32 := by rw [hrho, hE]; simp [slice]
   have hkey' : bytesA key1 = slice out 96 32 := by rw [hkey, hE]; rfl
   have hrp' : bytesA rp = slice out 32 64 := by rw [hrp, hE]; rfl
-  refine WP.spec_bind (expand_a_spec sp K L hK hL rho1 A F.rejNTT (by rw [hrho']; exact hA)) ?_
+  refine WP.spec_bind (expand_a_hat_into_spec sp K L hK hL hstd.ell_pos hstd.k_le_8 hkl rho1 A F.rejNTT
+    (by rw [hrho']; exact hA) _) ?_
   intro ahat hahat
   refine WP.spec_bind (expand_s_spec hv hstd.eta hkl rp s₁ s₂ F.rejBounded (by rw [hrp']; exact hS)) ?_
   rintro ⟨s11, s21⟩ ⟨hs1r, hs2r, hb1, hb2⟩

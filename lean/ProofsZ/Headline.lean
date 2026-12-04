@@ -38,6 +38,7 @@ import Proofs.PartialAPI
 import Proofs.PartialSampleS
 import Proofs.PartialKeyGen
 import Proofs.PartialSign
+import Proofs.ExpandA4
 import Proofs.PkFromSk
 import Proofs.Divergence
 import Proofs.PreparedVerify
@@ -61,6 +62,7 @@ theorem ProofsZ.mul_shoup_spec : zeroize_stmt% Proofs.mul_shoup_spec := zeroize_
 theorem ProofsZ.mont_reduce_spec : zeroize_stmt% Proofs.mont_reduce_spec := zeroize_pf% Proofs.mont_reduce_spec
 theorem ProofsZ.mul_mont_spec : zeroize_stmt% Proofs.mul_mont_spec := zeroize_pf% Proofs.mul_mont_spec
 theorem ProofsZ.small_reduce_spec : zeroize_stmt% Proofs.small_reduce_spec := zeroize_pf% Proofs.small_reduce_spec
+theorem ProofsZ.small_reduce_barrier_eq : zeroize_stmt% Proofs.small_reduce_barrier_eq := zeroize_pf% Proofs.small_reduce_barrier_eq
 theorem ProofsZ.barrett_reduce_spec : zeroize_stmt% Proofs.barrett_reduce_spec := zeroize_pf% Proofs.barrett_reduce_spec
 theorem ProofsZ.add_spec : zeroize_stmt% Proofs.add_spec := zeroize_pf% Proofs.add_spec
 theorem ProofsZ.sub_spec : zeroize_stmt% Proofs.sub_spec := zeroize_pf% Proofs.sub_spec
@@ -218,6 +220,8 @@ theorem ProofsZ.sk_is_well_formed_65_correct : zeroize_stmt% Proofs.sk_is_well_f
 theorem ProofsZ.sk_is_well_formed_87_correct : zeroize_stmt% Proofs.sk_is_well_formed_87_correct := zeroize_pf% Proofs.sk_is_well_formed_87_correct
 theorem ProofsZ.rej_ntt_poly_partial : zeroize_stmt% Proofs.rej_ntt_poly_partial := zeroize_pf% Proofs.rej_ntt_poly_partial
 theorem ProofsZ.expand_a_partial : zeroize_stmt% Proofs.expand_a_partial := zeroize_pf% Proofs.expand_a_partial
+theorem ProofsZ.expand_a_hat_into_spec : zeroize_stmt% Proofs.expand_a_hat_into_spec := zeroize_pf% Proofs.expand_a_hat_into_spec
+theorem ProofsZ.expand_a_hat_into_partial : zeroize_stmt% Proofs.expand_a_hat_into_partial := zeroize_pf% Proofs.expand_a_hat_into_partial
 theorem ProofsZ.sample_in_ball_partial : zeroize_stmt% Proofs.sample_in_ball_partial := zeroize_pf% Proofs.sample_in_ball_partial
 theorem ProofsZ.verify_internal_partial : zeroize_stmt% Proofs.verify_internal_partial := zeroize_pf% Proofs.verify_internal_partial
 theorem ProofsZ.verify_44_partial : zeroize_stmt% Proofs.verify_44_partial := zeroize_pf% Proofs.verify_44_partial

@@ -21,15 +21,15 @@ into `lean/Impl` and modeled there (`RustM` = `ok`, `fail` or `div`).
 
 | List | Names | Holds | Checked by |
 |---|---|---|---|
-| `lean/headline-theorems.txt` | 412 | the API theorems of 1.1 to 1.4 and the arithmetic, codec, sampler and Keccak/SHAKE lemmas under them | `scripts/lean-check.sh` |
+| `lean/headline-theorems.txt` | 415 | the API theorems of 1.1 to 1.4 and the arithmetic, codec, sampler and Keccak/SHAKE lemmas under them | `scripts/lean-check.sh` |
 | `lean/keccak4-theorems.txt` | 6 | the 4-way Keccak-f[1600] equals four scalar permutations | `scripts/lean-check.sh` |
-| `lean/fast-verify-theorems.txt` | 82 | the 4-way SHAKE128 sampler, ExpandA and Verify body against their scalar counterparts (1.5) | `scripts/lean-check.sh` |
-| `lean/headline-theorems-zeroize.txt` | 536 | the same API theorems for the `zeroize` build, the equalities that carry them over, and the wipe theorems (1.9) | `scripts/lean-check.sh` |
+| `lean/fast-verify-theorems.txt` | 83 | the 4-way SHAKE128 sampler, ExpandA and Verify body against their scalar counterparts (1.5) | `scripts/lean-check.sh` |
+| `lean/headline-theorems-zeroize.txt` | 539 | the same API theorems for the `zeroize` build, the equalities that carry them over, and the wipe theorems (1.9) | `scripts/lean-check.sh` |
 | `lean/witness-theorems.txt` | 146 | non-vacuity witnesses for the premises (1.6) | `scripts/witness-check.sh` |
 | `xspec/headline-theorems.txt` | 144 | `lean/Spec` equals an independent transcription (1.7); a separate Lean project | `scripts/xspec/check-axioms.sh` |
 
-The README states 412 and 88 (82 + 6); `scripts/check-readme-counts.py` fails if they drift from the lists. By name, the 412 include
-30 `*_exact` (18 for the one-shot functions, 12 for prepared keys), 37 `*_div_iff`, 37 `*_partial`, 40 containing `prepared`, 38
+The README states 415 and 89 (83 + 6); `scripts/check-readme-counts.py` fails if they drift from the lists. By name, the 415 include
+30 `*_exact` (18 for the one-shot functions, 12 for prepared keys), 37 `*_div_iff`, 38 `*_partial`, 40 containing `prepared`, 38
 containing `correct`, 33 `Corr.*` and 32 naming one of the two optional checks of 1.4, that is containing `well_formed`,
 `WellFormed`, `SkWF`, `pk_from_sk`, `pk_check` or `skConsistent` (the `Proofs.SkWellFormed` and `Proofs.PkFromSk` sections of the
 list hold 35 names, generic helper lemmas included). A name can be in several of
@@ -121,8 +121,8 @@ of `.github/`, `scripts/` and those files).
 
 **1.9 The `zeroize` build.** With `--features zeroize`, `src/` is extracted a second time, into `lean/ImplZ` (namespace `ImplZ`),
 with the types of `lean/Impl`: the extraction refuses to write `lean/ImplZ` unless the zeroize build's `Types.lean` equals the
-default one up to the namespace and the module of the six key types. `lean/ProofsZ` proves each of the 551 definitions of
-`lean/ImplZ` equal to the default build's definition of the same function (493 by generated proofs, 58 by hand). The hand-proved
+default one up to the namespace and the module of the six key types. `lean/ProofsZ` proves each of the 554 definitions of
+`lean/ImplZ` equal to the default build's definition of the same function (496 by generated proofs, 58 by hand). The hand-proved
 ones are the functions where the builds differ:
 - the wipes, which return `ok` and whose results nothing reads;
 - the `_into` and in-place variants the zeroize build calls instead of the by-value functions, so that a wipe can reach every
@@ -131,7 +131,7 @@ ones are the functions where the builds differ:
   `matrix_vector_ntt_into` equal theirs;
 - the `api` wrappers of the stack clearing, which the extraction sees as the call of their shim (below).
 
-With these equalities the 412 headline theorems carry over to the zeroize build: 303 are restated about `ImplZ` and proved
+With these equalities the 415 headline theorems carry over to the zeroize build: 306 are restated about `ImplZ` and proved
 from the equalities, 108 are about the spec only and hold as they are, and one, `compute_t_spec`, is about a function the zeroize
 build does not have and is replaced by `compute_t_into_spec`. So the zeroize `api` functions are panic-free and equal to the spec,
 with the same theorems as the default ones (1.1 to 1.5), on the same three axioms. `scripts/check-zeroize-headlines.py` checks
