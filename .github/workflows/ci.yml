@@ -3,9 +3,11 @@ name: CI
 # Light Rust checks on free GitHub-hosted runners. Every job calls `scripts/ci.sh --only <step>`, so the commands live in
 # one place and a contributor can run the same step locally.
 #
-# Besides the Rust steps there are two cheap repository checks (repo-checks): that src/ and lean/Impl still match the
-# extraction report, and that the axiom gate fails on a missing or empty list. A macOS arm64 job (macos-arm64) runs the
-# default and the zeroize suites on Apple Silicon, which the Linux jobs do not cover.
+# Besides the Rust steps there are cheap repository checks (repo-checks, one job per step): among them that src/ and lean/Impl
+# still match the extraction report, the cfg gates (the hand-written inventory and rustc's own expansion of the crate under
+# the extraction configuration and 72 shipped ones), the Cargo.toml and Lake configuration policies, and the self-tests of the
+# gates and of the release path. A macOS arm64 job (macos-arm64) runs the default and the zeroize suites on Apple Silicon,
+# which the Linux jobs do not cover.
 #
 # The Lean proofs (job `lean`) run on every pull request and every push to main, on the free ubuntu-latest runner, and
 # ci-ok waits for them, so they are a required check through ci-ok. Since the three witness proofs were split into small
@@ -26,8 +28,11 @@ on:
 permissions:
   contents: read
 
+# A pull request's runs share one group, so a new push cancels the superseded run. Every push to main gets its own group
+# (keyed by the commit): GitHub replaces a PENDING run in a group by a newer one even with cancel-in-progress false, and the
+# release job (release-plz.yml) waits for ci-ok on exactly the pushed commit, so no push run on main may be dropped.
 concurrency:
-  group: ci-${{ github.workflow }}-${{ github.ref }}
+  group: ci-${{ github.workflow }}-${{ github.event_name == 'push' && github.sha || github.ref }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 env:
@@ -82,7 +87,15 @@ jobs:
         # --strict: a SKIP (missing tool or toolchain) fails the job instead of passing silently.
         run: bash scripts/ci.sh --strict --only "$STEP"
 
-  # No Rust and no Lean: scripts/extract_hash.py, the lockfile versions of the separate workspaces, the axiom-gate self-test, the text half of the no-declarations scan, the cfg inventory of src/, the README theorem counts and the self-test of the ci.sh/lean-check.sh feature-independence flag (see the header of scripts/ci.sh).
+  # No Lean: scripts/extract_hash.py, the lockfile versions of the separate workspaces, the axiom-gate self-test, the regex
+  # pre-filter of the no-declarations scan, the cfg inventory of src/ and its rustc-expansion backing (with its attack
+  # self-test; these two need the extraction nightly, installed below), the Cargo.toml manifest policy, the self-tests of the
+  # release path (package gate and release guard), the Lake configuration policy, the vendored xspec copy of lean/Spec, the
+  # README and docs/assurance.md theorem counts, the constant-time sweep claim of the docs, and the self-test of the
+  # ci.sh/lean-check.sh feature-independence flag (see the header of scripts/ci.sh).
+  # cfg-expanded-selftest (about 140 s) runs on a pull request only when it changes a path the attack self-test depends on
+  # (scripts/selftest_scope.py: scripts/, .github/, src/, the manifests); on a push to main it always runs, and the weekly
+  # .github/workflows/lean.yml runs it too. The job succeeds either way, so ci-ok never sees a skipped job.
   repo-checks:
     name: ${{ matrix.step }}
     runs-on: ubuntu-latest
@@ -96,18 +109,48 @@ jobs:
           - axiom-gate-selftest
           - no-decls-text
           - cfg-inventory
+          - cfg-expanded
+          - cfg-expanded-selftest
+          - manifest-policy
+          - release-path-selftest
+          - lake-config
+          - xspec-sync
           - readme-counts
+          - assurance-counts
+          - ct-sweep-claim
           - ci-selftest
     steps:
       - name: Check out the repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+          # On a pull request: the merge commit and its two parents, which scripts/selftest_scope.py diffs.
+          fetch-depth: ${{ matrix.step == 'cfg-expanded-selftest' && 2 || 1 }}
 
+      - name: Decide whether the attack self-test runs
+        id: scope
+        if: matrix.step == 'cfg-expanded-selftest'
+        env:
+          EVENT: ${{ github.event_name }}
+        run: python3 -I scripts/selftest_scope.py --event "$EVENT" cfg-expanded-selftest >> "$GITHUB_OUTPUT"
+
+      # The cfg-expanded gate expands the crate with the extraction's pinned nightly (NIGHTLY in scripts/setup-tools.sh, the
+      # same as FUZZ_NIGHTLY) for the host and the two RISC-V targets; it installs nothing itself and fails with the exact
+      # rustup command when something is missing. About 15-30 s, 0.7 GB.
+      - name: Install the extraction nightly and the expansion targets
+        if: startsWith(matrix.step, 'cfg-expanded') && steps.scope.outputs.run != 'false'
+        run: rustup toolchain install "$FUZZ_NIGHTLY" --profile minimal --target riscv32imac-unknown-none-elf,riscv64imac-unknown-none-elf,x86_64-unknown-linux-gnu
+
+      # `steps.scope.outputs.run` is empty for every other step (and if the scope step printed nothing), so they always run.
       - name: Run scripts/ci.sh --only ${{ matrix.step }}
+        if: steps.scope.outputs.run != 'false'
         env:
           STEP: ${{ matrix.step }}
         run: bash scripts/ci.sh --strict --only "$STEP"
+
+      - name: Not run (no change to what the attack self-test depends on)
+        if: steps.scope.outputs.run == 'false'
+        run: echo "::notice::cfg-expanded-selftest not run on this pull request (see the scope step); it runs on every push to main and weekly"
 
   # Apple Silicon (macos-15 is arm64; the Intel image is macos-15-intel). The Linux jobs run on x86_64 only. The release
   # zeroize suite, with the stack-residue scans, is the one that differs between targets.
@@ -203,10 +246,15 @@ jobs:
   # The Lean proof gate on the free runner (4 vCPU, 16 GB RAM; disk below). It runs the
   # same steps the lean-check job of lean.yml used to run, in order: scripts/setup-tools.sh, the fast check, a re-extraction
   # of src/ into an empty directory compared with lean/Impl, then scripts/lean-check.sh (the build of the default targets, the
-  # axiom gates over the headline, keccak4 and fast-verify lists, the no-declarations scan, the reachable-declaration count,
-  # the cfg inventory, the README counts and the feature-independence gate). Every run is a cold build.
+  # Lake configuration check, the axiom gates over the headline, keccak4 and fast-verify lists, the statement pin of those
+  # theorems, the API-theorem gate, the no-declarations scans (Lean's parser over every source, and the environment), the
+  # reachable-declaration count, the cfg inventory, the README counts and the feature-independence gate, each new gate with
+  # its self-test). Every run is a cold build.
   #
   # It runs on every pull request and every push to main, with no path filter, so ci-ok can require it without a skip rule.
+  # Inside it, the statement-pin and no-decls self-tests of lean-check.sh (about 55 s) run on a pull request only when it changes
+  # a path they depend on (scripts/selftest_scope.py: scripts/, .github/, the Lean toolchain, lakefile and manifest); on a push to
+  # main they always run, and the weekly kernel-recheck job of .github/workflows/lean.yml runs them too. Every gate always runs.
   # It uses no secrets, so it is also safe for pull requests from forks. The workflow-level concurrency group above cancels
   # a superseded pull request run and never cancels a push to main.
   lean:
@@ -228,6 +276,14 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+          # On a pull request: the merge commit and its two parents, which scripts/selftest_scope.py diffs.
+          fetch-depth: 2
+
+      - name: Decide whether the gate self-tests run
+        id: scope
+        env:
+          EVENT: ${{ github.event_name }}
+        run: python3 -I scripts/selftest_scope.py --event "$EVENT" lean-selftests >> "$GITHUB_OUTPUT"
 
       # Mathlib and the other Lake packages are 7.8 GB, the Lean toolchain 2.8 GB, the nightly Rust toolchain 2.1 GB and the
       # extraction tools 0.7 GB: 13.8 GB before the build output. The standard runner is documented with about 14 GB free on
@@ -269,8 +325,11 @@ jobs:
           fi
           echo "lean/Impl is byte-identical to a fresh extraction of src/ ($(find "$out" -type f | wc -l) files)"
 
-      # Prints "LEAN CHECK OK: " only if the build and every gate pass (see scripts/lean-check.sh).
+      # Prints "LEAN CHECK OK: " only if the build and every gate pass (see scripts/lean-check.sh); with
+      # LEAN_CHECK_SKIP_SELFTESTS=1 (set only when the scope step answered run=false) the final line names the self-tests not run.
       - name: scripts/lean-check.sh
+        env:
+          LEAN_CHECK_SKIP_SELFTESTS: ${{ steps.scope.outputs.run == 'false' && '1' || '' }}
         run: |
           set -euo pipefail
           # Log memory every 30 s so a kill by the out-of-memory killer shows how close the run was.

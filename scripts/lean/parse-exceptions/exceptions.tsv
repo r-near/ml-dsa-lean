@@ -1,0 +1,7 @@
+# Reviewed commands the parse scan (scripts/lean/ParseScan.lean) does not check: path relative to lean/, TAB, the file
+# here that holds the exact source text of the command. Editing the command makes it a finding again; an entry that matches
+# no command fails as stale.
+# A tactic elaborator (meta code): destructures an anonymous pair; it only calls `cases` on a local of product type.
+Proofs/Partial.lean	partial-split_pair.lean
+# A tactic macro that expands to `omega`.
+Proofs/KeccakPerm.lean	keccakperm-om.lean

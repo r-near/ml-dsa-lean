@@ -2,11 +2,29 @@
 # Done-gate for Lean work (run on Linux): build the given modules (default: all default targets), fail on
 # any build error or `sorry` warning, then run the axiom check. Exit 0 only if all three pass.
 # Usage: scripts/lean-check.sh [Module ...]   e.g. scripts/lean-check.sh Proofs.SampleA
+# LEAN_CHECK_SKIP_SELFTESTS=1 leaves out the statement-pin and no-decls self-tests (about 55 s; the gates themselves still run).
+# Only PR CI sets it, and only when scripts/selftest_scope.py finds that the pull request changes none of their inputs; the final
+# line then says so, and only a full run's plain "LEAN CHECK OK: " is the done-gate.
 # The full build log is printed unfiltered; read its end with `tail -30 lean/.lake/check-build.log`.
 set -euo pipefail
-cd "$(dirname "$0")/../lean"
+REPO="$(cd "$(dirname "$0")/.." && pwd)"
+cd "$REPO/lean"
 export PATH="$HOME/.elan/bin:$PATH"
 mkdir -p .lake
+# require_ok PREFIX CMD...: run CMD (from the repository root), print its output, and fail unless it exits 0 AND its last
+# line starts with PREFIX (each gate prints one final OK line; the exit status alone is not accepted).
+require_ok() {
+  local want="$1" out last; shift
+  out="$(mktemp)"
+  if ! (cd "$REPO" && "$@") 2>&1 | tee "$out"; then
+    rm -f "$out"; echo "LEAN CHECK FAIL: $* failed"; exit 1
+  fi
+  last="$(tail -n1 "$out")"; rm -f "$out"
+  case "$last" in "$want"*) ;; *) echo "LEAN CHECK FAIL: the last line of $* is not '$want...'"; exit 1 ;; esac
+}
+# The Lake configuration first: a lakefile option such as `moreLeanArgs = ["-Ddebug.skipKernelTC=true"]` changes what the build
+# below produces, and every later gate reads that build.
+require_ok "LAKE CONFIG OK" python3 -I scripts/check-lake-config.py
 # LEAN_PACKAGES_SEED: optional directory of already built lake packages (same Aeneas rev) used to seed .lake/packages.
 SEED="${LEAN_PACKAGES_SEED:-}"
 if [ ! -d .lake/packages ] && [ -n "$SEED" ] && [ -d "$SEED" ]; then cp -a "$SEED" .lake/packages; fi
@@ -24,13 +42,30 @@ cd ..
 # The cheap gates first: the cfg inventory of src/ and the theorem counts in the README.
 python3 -I scripts/cfg_inventory.py
 python3 -I scripts/check-readme-counts.py
+python3 -I scripts/check-readme-counts.py --assurance
 scripts/check-axioms.sh
 scripts/check-axioms.sh --list keccak4-theorems.txt --no-impl
 scripts/check-axioms.sh --list fast-verify-theorems.txt --no-impl
+# What the listed theorems state: their kernel types and the Spec/Proofs definitions those reach, against lean/statement-pins.txt
+# (a weakened statement passes every gate above). Then every pub fn of src/api.rs must appear in the kernel type of a listed
+# theorem; that gate reads the dump of the pin run just before it (it refuses a dump without the stamp of a passing run).
+require_ok "STATEMENT PIN OK: " scripts/statement-pin.sh
+require_ok "API THEOREMS OK: " python3 -I scripts/check-api-theorems.py
+SKIPPED_SELFTESTS=""
+if [ "${LEAN_CHECK_SKIP_SELFTESTS:-}" = 1 ]; then
+  SKIPPED_SELFTESTS="statement pin, no-decls"
+  echo "gate self-tests: the statement-pin and no-decls self-tests are not run (LEAN_CHECK_SKIP_SELFTESTS=1)"
+else
+  require_ok "STATEMENT PIN SELF-TEST OK" scripts/statement-pin.sh --self-test
+fi
+require_ok "API THEOREMS SELF-TEST OK" python3 -I scripts/check-api-theorems.py --self-test
+require_ok "LAKE CONFIG SELF-TEST OK" python3 -I scripts/check-lake-config.py --self-test
 # The whole environment, not only the dependencies of the names above: no axiom, opaque, sorry, admit, native_decide,
-# implemented_by or extern anywhere in lean/Impl, lean/Spec, lean/Proofs. The self-test injects each into an Impl module.
-scripts/check-no-decls.sh
-scripts/check-no-decls.sh --self-test
+# implemented_by or extern anywhere in lean/Impl, lean/Spec, lean/Proofs (environment scan), and none of those nor any
+# kernel-bypass construct in their sources (parse scan, TopWitness included). The self-test injects each into an Impl module and
+# runs the parse scan over the audit's hole files.
+require_ok "NO-DECLS GATE OK" scripts/check-no-decls.sh
+[ -n "$SKIPPED_SELFTESTS" ] || require_ok "no-decls self-test OK" scripts/check-no-decls.sh --self-test
 # Declarations reachable from the verify entry points, by walking the resolved constants (not text).
 scripts/reachable-defs.sh
 # Feature independence (needs the extraction tools): the crate extracted a second time under different target features
@@ -45,7 +80,11 @@ if [ $# -eq 0 ]; then
   else
     scripts/check-feature-independence.sh
   fi
-  echo "LEAN CHECK OK: $*"
+  if [ -n "$SKIPPED_SELFTESTS" ]; then
+    echo "LEAN CHECK OK (SELF-TESTS NOT RUN: $SKIPPED_SELFTESTS; every gate ran, so this is the PR CI result, not the done-gate): $*"
+  else
+    echo "LEAN CHECK OK: $*"
+  fi
 else
   echo "LEAN CHECK OK (PARTIAL: the named modules only; the feature-independence gate was not run, so this is not the done-gate): $*"
 fi

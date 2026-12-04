@@ -1,0 +1,24 @@
+# The helper of scripts/cfg_expanded_gate.py: one binary with two subcommands.
+#   items FILE   parses a macro-expanded crate (`rustc -Zunpretty=expanded` output) with syn into leaf items
+#   lex          tokenizes Rust sources with rustc's own lexer (ra-ap-rustc_lexer) for the cfg census
+# Its own workspace, so it is not part of the published crate; the gate builds it with `--locked`.
+[package]
+name = "cfg-expanded"
+version = "0.0.0"
+edition = "2024"
+publish = false
+
+[dependencies]
+# span-locations: a parse failure names its line and column.
+proc-macro2 = { version = "1", features = ["span-locations"] }
+quote = "1"
+syn = { version = "2", features = ["full", "visit-mut", "printing"] }
+# The rustc_lexer crate of rust-lang/rust, published for rust-analyzer. Pinned: a new version can change token kinds.
+ra-ap-rustc_lexer = "=0.186.0"
+
+[workspace]
+
+# opt-level 1: on 4 cores a cold build takes 6.9 s instead of 10.3 s at opt-level 3, and the 55 parses of a check take
+# 0.3 s longer. CI builds the helper cold on every run.
+[profile.release]
+opt-level = 1

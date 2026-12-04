@@ -1,6 +1,9 @@
 name: Lean
 
-# The kernel witnesses (scripts/witness-check.sh). Manual or weekly, on the free ubuntu-latest runner.
+# The kernel witnesses (scripts/witness-check.sh) and the kernel re-check of the build (scripts/kernel-recheck.sh), as two
+# independent jobs, and the slow gate self-tests that PR CI runs only when a pull request changes their inputs (the statement-pin
+# and no-decls self-tests, in the kernel-recheck job after its build; the cfg-expanded attack self-test, as its own job). Manual or
+# weekly, on the free ubuntu-latest runner.
 #
 # WHERE THE LEAN PROOFS RUN
 #   The proof gate (scripts/lean-check.sh), with the extraction tools, the re-extraction compared with lean/Impl and the
@@ -63,6 +66,8 @@ name: Lean
 #   without any push; run it by hand (Actions > Lean > Run workflow) after a change to lean/Proofs/TopWitness*.lean,
 #   scripts/gen-witness-stages.py or lean/SpecTests/WitnessMidGen.lean, and before a release (docs/reproduce.md, section 2.3).
 #   The workflow uses no secrets and a read-only token, and checks out the default ref of the event only.
+#   The kernel-recheck job has the same triggers for the same reason (about 70-80 min estimated on GitHub, the build included);
+#   run it by hand before a release too.
 
 on:
   workflow_dispatch:
@@ -128,3 +133,121 @@ jobs:
           df -h /
           free -g
           du -sh lean/.lake "$HOME/.elan" 2>/dev/null || true
+
+  # Kernel re-check (scripts/kernel-recheck.sh): replays every constant of every built workspace module through the kernel,
+  # one `lean` process per module. The targets are the import closure of Impl, Spec and Proofs read from the .olean files,
+  # plus any other built workspace module. The other Lean gates trust that the elaborator's environment was kernel-checked;
+  # `debug.skipKernelTC` (set_option, macro or lakefile `-D`) and `addDeclCore (doCheck := false)` break that, and only this
+  # job catches it semantically (the parse scan of lean-check.sh rejects the known constructs in the sources). It builds
+  # only the default targets, so the Proofs.TopWitness* modules are not re-checked, and it trusts the Mathlib and Aeneas
+  # .olean files (KR_DEPS=Aeneas adds Aeneas: about 14 more minutes, estimated) and the toolchain's own kernel.
+  # Measured 2026-12-03 in an Ubuntu 24.04 container (--memory 16g --memory-swap 16g --cpus 4, 4 pinned cores) on a busy
+  # build machine, 79 modules: KR_JOBS=1 1453 s (largest process Proofs.Witnesses: 846 s, 10.3 GB resident; no OOM kill);
+  # KR_JOBS=2 1128 s, but whether two of the 8-11 GB processes overlap depends on the module order, so the job uses 1.
+  # Self-test 55 s. GitHub estimate (x 1.27, as for the `lean` job): re-check about 31 min, cold build 31-43 min, setup
+  # about 5 min.
+  kernel-recheck:
+    name: kernel-recheck
+    runs-on: ubuntu-latest
+    # About 67-79 min estimated (above); 180 leaves a wide margin and still ends a hung job in good time. Each replay process
+    # is bounded by the script (KR_TIMEOUT, default 7200 s).
+    timeout-minutes: 180
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Free disk space
+        run: |
+          set -euo pipefail
+          echo "before:"; df -h /
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL /usr/local/share/boost
+          echo "after:"; df -h /
+          free -g
+
+      - name: Set up Lean
+        uses: ./.github/actions/setup-lean
+
+      # The script measures each process with GNU time and fails without it.
+      - name: Install GNU time
+        run: |
+          if [ ! -x /usr/bin/time ]; then sudo apt-get update && sudo apt-get install -y time; fi
+          /usr/bin/time --version
+
+      # Runs before the build, so a toolchain that no longer catches the attacks fails within minutes.
+      - name: scripts/kernel-recheck.sh --self-test
+        run: |
+          set -euo pipefail
+          scripts/kernel-recheck.sh --self-test 2>&1 | tee "$RUNNER_TEMP/kernel-recheck-selftest.log"
+          tail -n 1 "$RUNNER_TEMP/kernel-recheck-selftest.log" | grep -q '^KERNEL RECHECK SELF-TEST OK: '
+
+      # The default targets only. A full scripts/lean-check.sh run also needs the extraction tools.
+      - name: Build Impl Spec Proofs
+        id: build
+        working-directory: lean
+        env:
+          LEAN_NUM_THREADS: "2"
+        run: |
+          set -euo pipefail
+          # Best effort, as in scripts/lean-check.sh: without the cache Mathlib is built from source, which only costs time.
+          lake exe cache get || true
+          timeout 7200 lake build Impl Spec Proofs
+
+      - name: scripts/kernel-recheck.sh
+        env:
+          KR_JOBS: "1"
+        run: |
+          set -euo pipefail
+          ( while sleep 30; do echo "mem: $(free -m | awk '/^Mem:/ {print "used " $3 " MB, available " $7 " MB"}')"; done ) &
+          sampler=$!
+          trap 'kill "$sampler" 2>/dev/null || true' EXIT
+          scripts/kernel-recheck.sh 2>&1 | tee "$RUNNER_TEMP/kernel-recheck.log"
+          tail -n 1 "$RUNNER_TEMP/kernel-recheck.log" | grep -qE '^KERNEL RECHECK OK: [0-9]+ modules$'
+
+      # The gate self-tests that the `lean` job of ci.yml runs on a pull request only when it changes their inputs
+      # (scripts/selftest_scope.py), here every week, so a toolchain or dependency drift that stops a gate from catching its
+      # attacks shows up without a push. They need the build above. They run after the re-check (the no-decls self-test compiles
+      # an injected module into the build directory and removes it again), and also when the re-check failed. About 55 s.
+      - name: scripts/statement-pin.sh --self-test
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+        run: |
+          set -euo pipefail
+          scripts/statement-pin.sh --self-test 2>&1 | tee "$RUNNER_TEMP/pin-selftest.log"
+          tail -n 1 "$RUNNER_TEMP/pin-selftest.log" | grep -q '^STATEMENT PIN SELF-TEST OK'
+
+      - name: scripts/check-no-decls.sh --self-test
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+        run: |
+          set -euo pipefail
+          scripts/check-no-decls.sh --self-test 2>&1 | tee "$RUNNER_TEMP/no-decls-selftest.log"
+          tail -n 1 "$RUNNER_TEMP/no-decls-selftest.log" | grep -q '^no-decls self-test OK'
+
+      - name: Report disk and memory at the end
+        if: always()
+        run: |
+          df -h /
+          free -g
+          du -sh lean/.lake "$HOME/.elan" 2>/dev/null || true
+
+  # The cfg-expanded attack self-test (scripts/cfg_expanded_gate.py --self-test, about 140 s), which the repo-checks job of
+  # ci.yml runs on a pull request only when it changes scripts/, .github/, src/ or the manifests (scripts/selftest_scope.py).
+  # Same toolchain as there: the extraction nightly with the expansion targets.
+  cfg-expanded-selftest:
+    name: cfg-expanded-selftest
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      # NIGHTLY of scripts/setup-tools.sh, as FUZZ_NIGHTLY in ci.yml.
+      EXTRACTION_NIGHTLY: nightly-2026-08-18
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Install the extraction nightly and the expansion targets
+        run: rustup toolchain install "$EXTRACTION_NIGHTLY" --profile minimal --target riscv32imac-unknown-none-elf,riscv64imac-unknown-none-elf,x86_64-unknown-linux-gnu
+
+      - name: Run scripts/ci.sh --only cfg-expanded-selftest
+        run: bash scripts/ci.sh --strict --only cfg-expanded-selftest
