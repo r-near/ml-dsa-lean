@@ -1,0 +1,557 @@
+sib-cause start 2026-12-04 05:24:30
+src/, Cargo.toml, Cargo.lock = b53758e
+rustc 1.95.0 (59807616e 2026-04-14)
+zeroize =1.9.1
+-- cargo-checkct build command (its src/run.rs):
+/home/opam/cargo-checkct/src/run.rs:255:    let mut cmd = Command::new(cargo_path);
+/home/opam/cargo-checkct/src/run.rs:257:        .arg("build")
+/home/opam/cargo-checkct/src/run.rs:258:        .arg("--release")
+/home/opam/cargo-checkct/src/run.rs:336:    let output = Command::new(&binsec_path)
+/home/opam/cargo-checkct/src/run.rs:428:        let mut command = Command::new(binsec_path);
+llvm-dis:   LLVM version 22.1.2-rust-1.95.0-stable
+== 1a. plain build
+warning: unused imports: `VerifyingKey44`, `VerifyingKey65`, and `VerifyingKey87`
+warning: unused imports: `verify_44`, `verify_65`, `verify_87`, `verify_internal_44`, `verify_internal_65`, `verify_internal_87`, `verify_internal_prepared_44`, `verify_internal_prepared_65`, `verify_internal_prepared_87`, `verify_prepared_44`, `verify_prepared_65`, `verify_prepared_87`, `verifying_key_44`, `verifying_key_65`, and `verifying_key_87`
+ELF 600940e121a613bf0e6aa7a248d63802cad636952ead58f6ea3b97013642d7fe (job: 600940e121a613bf0e6aa7a248d63802cad636952ead58f6ea3b97013642d7fe)
+   movb $0x0 to 0x8..0xf(%rsp) in the whole ELF: 44
+   nm: 00000000002317d0 t driver::zeroize_probes::sample_in_ball_44
+   nm: 0000000000231840 t driver::zeroize_probes::sample_in_ball_65
+   nm: 00000000002318b0 t driver::zeroize_probes::sample_in_ball_87
+   nm: 0000000000231920 t driver::zeroize_probes::sample_in_ball_fn
+   nm: 0000000000200318 r driver::zeroize_probes::__checkct_entrypoint_descriptor__sample_in_ball_44
+   nm: 0000000000200334 r driver::zeroize_probes::__checkct_entrypoint_descriptor__sample_in_ball_65
+   nm: 0000000000200350 r driver::zeroize_probes::__checkct_entrypoint_descriptor__sample_in_ball_87
+   nm: 000000000025d9c0 t driver::sampling::sample_in_ball
+== 1b. -C save-temps
+ELF with save-temps 600940e121a613bf0e6aa7a248d63802cad636952ead58f6ea3b97013642d7fe
+   5121240 driver-adc898aef210be52
+   2706 driver-adc898aef210be52.d
+   3896256 driver-adc898aef210be52.driver.ce129b8674433b73-cgu.0.rcgu.bc
+   5642248 driver-adc898aef210be52.driver.ce129b8674433b73-cgu.0.rcgu.lto.after-restriction.bc
+   5642248 driver-adc898aef210be52.driver.ce129b8674433b73-cgu.0.rcgu.lto.input.bc
+   1311152 driver-adc898aef210be52.driver.ce129b8674433b73-cgu.0.rcgu.no-opt.bc
+   5584368 driver-adc898aef210be52.driver.ce129b8674433b73-cgu.0.rcgu.o
+-- driver-adc898aef210be52.driver.ce129b8674433b73-cgu.0.rcgu.bc (319638 lines of IR)
+   functions named *wipe_bytes*: 0 defined, 0 calls
+   define internal fastcc void @_RNvNtCshGV2KsPgh69_6driver8sampling14sample_in_ball
+   sampling::sample_in_ball: 418 lines, 26 store volatile (0 i8, 26 i64), 0 calls of wipe_bytes, 3 allocas
+        %5 = alloca [1 x i8], align 1
+        %6 = alloca [8 x i8], align 8
+        %7 = alloca [216 x i8], align 8
+        tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 4 dereferenceable(1024) %0, i8 0, i64 1024, i1 false)
+        call void @llvm.lifetime.start.p0(ptr nonnull %7)
+        call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(208) %7, i8 0, i64 208, i1 false)
+        call fastcc void @_RNvMNtCshGV2KsPgh69_6driver6keccakNtB2_5Shake6absorb(ptr noalias noundef align 8 dereferenceable(216) %7, ptr noalias noundef nonnull readonly align 1 captures(address, read_provenance) %2, i64 noundef %3)
+      13:                                               ; preds = %4
+        tail call fastcc void @_RNvNtCs4SZIPTRZfbE_4core9panicking18panic_bounds_check(i64 noundef %11, i64 noundef 25)
+      14:                                               ; preds = %4
+      23:                                               ; preds = %14
+      27:                                               ; preds = %23
+        tail call fastcc void @_RNvNtCs4SZIPTRZfbE_4core9panicking18panic_bounds_check(i64 noundef %25, i64 noundef 25)
+      28:                                               ; preds = %14
+        tail call fastcc void @_RNvNtCs4SZIPTRZfbE_4core9panicking5panic()
+      29:                                               ; preds = %23
+        call fastcc void @_RNvNtCshGV2KsPgh69_6driver6keccak12keccak_f1600(ptr noalias noundef nonnull align 8 dereferenceable(216) %7) #22, !alias.scope !51288
+        store i64 0, ptr %8, align 8, !alias.scope !51288
+        call void @llvm.lifetime.start.p0(ptr nonnull %6)
+        store i64 0, ptr %6, align 8
+        call fastcc void @_RNvMNtCshGV2KsPgh69_6driver6keccakNtB2_5Shake7squeeze(ptr noalias noundef align 8 dereferenceable(216) %7, ptr noalias noundef nonnull align 1 %6, i64 noundef 8)
+      39:                                               ; preds = %92
+        call void @llvm.lifetime.end.p0(ptr nonnull %6)
+        call void @llvm.lifetime.end.p0(ptr nonnull %7)
+        ret void
+      64:                                               ; preds = %92, %29
+        call void @llvm.lifetime.start.p0(ptr nonnull %5)
+        call fastcc void @_RNvMNtCshGV2KsPgh69_6driver6keccakNtB2_5Shake7squeeze(ptr noalias noundef align 8 dereferenceable(216) %7, ptr noalias noundef nonnull align 1 %5, i64 noundef 1)
+      69:                                               ; preds = %64
+      71:                                               ; preds = %81, %69
+      75:                                               ; preds = %71
+        call fastcc void @_RNvNtCshGV2KsPgh69_6driver6keccak12keccak_f1600(ptr noalias noundef nonnull align 8 dereferenceable(216) %7) #22, !alias.scope !51380, !noalias !51385
+        store i64 0, ptr %8, align 8, !alias.scope !51380, !noalias !51385
+      76:                                               ; preds = %71
+      79:                                               ; preds = %76
+        tail call fastcc void @_RNvNtCs4SZIPTRZfbE_4core9panicking18panic_bounds_check(i64 noundef %80, i64 noundef 25)
+      81:                                               ; preds = %76, %75
+      92:                                               ; preds = %81, %64
+        call void @llvm.lifetime.end.p0(ptr nonnull %5)
+-- driver-adc898aef210be52.driver.ce129b8674433b73-cgu.0.rcgu.lto.after-restriction.bc (419907 lines of IR)
+   functions named *wipe_bytes*: 0 defined, 0 calls
+   define internal fastcc void @_RNvNtCshGV2KsPgh69_6driver8sampling14sample_in_ball
+   sampling::sample_in_ball: 533 lines, 26 store volatile (0 i8, 26 i64), 0 calls of wipe_bytes, 3 allocas
+        %5 = alloca [1 x i8], align 1
+        %6 = alloca [8 x i8], align 8
+        %7 = alloca [216 x i8], align 8
+        tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 4 dereferenceable(1024) %0, i8 0, i64 1024, i1 false)
+        call void @llvm.lifetime.start.p0(ptr nonnull %7)
+        call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(208) %7, i8 0, i64 208, i1 false)
+        call fastcc void @_RNvMNtCshGV2KsPgh69_6driver6keccakNtB2_5Shake6absorb(ptr noalias noundef align 8 dereferenceable(216) %7, ptr noalias noundef nonnull readonly align 1 captures(address, read_provenance) %2, i64 noundef %3)
+        tail call void @llvm.experimental.noalias.scope.decl(metadata !51691)
+        tail call void @llvm.experimental.noalias.scope.decl(metadata !51698)
+      13:                                               ; preds = %4
+        tail call void @_RNvNtCs4SZIPTRZfbE_4core9panicking18panic_bounds_check(i64 noundef %11, i64 noundef 25, ptr noalias noundef readonly align 8 captures(address, read_provenance) dereferenceable(24) @anon.e98802daca3193fd7f122b15dcee4cb9.35) #47, !noalias !51706
+      14:                                               ; preds = %4
+      23:                                               ; preds = %14
+        tail call void @llvm.experimental.noalias.scope.decl(metadata !51710)
+      27:                                               ; preds = %23
+        tail call void @_RNvNtCs4SZIPTRZfbE_4core9panicking18panic_bounds_check(i64 noundef %25, i64 noundef 25, ptr noalias noundef readonly align 8 captures(address, read_provenance) dereferenceable(24) @anon.e98802daca3193fd7f122b15dcee4cb9.35) #47, !noalias !51718
+      28:                                               ; preds = %14
+        tail call void @_RNvNtNtCs4SZIPTRZfbE_4core9panicking11panic_const24panic_const_sub_overflow(ptr noalias noundef readonly align 8 captures(address, read_provenance) dereferenceable(24) @anon.e98802daca3193fd7f122b15dcee4cb9.34) #47, !noalias !51691
+      29:                                               ; preds = %23
+        call fastcc void @_RNvNtCshGV2KsPgh69_6driver6keccak12keccak_f1600(ptr noalias noundef nonnull align 8 dereferenceable(216) %7) #46, !alias.scope !51691
+        store i64 0, ptr %8, align 8, !alias.scope !51691
+        call void @llvm.lifetime.start.p0(ptr nonnull %6)
+        store i64 0, ptr %6, align 8
+        call fastcc void @_RNvMNtCshGV2KsPgh69_6driver6keccakNtB2_5Shake7squeeze(ptr noalias noundef align 8 dereferenceable(216) %7, ptr noalias noundef nonnull align 1 %6, i64 noundef 8)
+      74:                                               ; preds = %29
+      76:                                               ; preds = %74
+      78:                                               ; preds = %29
+        tail call void @_RNvNtNtCs4SZIPTRZfbE_4core9panicking11panic_const24panic_const_sub_overflow(ptr noalias noundef readonly align 8 captures(address, read_provenance) dereferenceable(24) @anon.e98802daca3193fd7f122b15dcee4cb9.57)
+      79:                                               ; preds = %138, %74
+        call void @llvm.lifetime.end.p0(ptr nonnull %6)
+        call void @llvm.lifetime.end.p0(ptr nonnull %7)
+        ret void
+      104:                                              ; preds = %138, %76
+        call void @llvm.lifetime.start.p0(ptr nonnull %5)
+        call fastcc void @_RNvMNtCshGV2KsPgh69_6driver6keccakNtB2_5Shake7squeeze(ptr noalias noundef align 8 dereferenceable(216) %7, ptr noalias noundef nonnull align 1 %5, i64 noundef 1)
+      109:                                              ; preds = %104
+      111:                                              ; preds = %120, %109
+        tail call void @llvm.experimental.noalias.scope.decl(metadata !51801)
+      115:                                              ; preds = %111
+        call fastcc void @_RNvNtCshGV2KsPgh69_6driver6keccak12keccak_f1600(ptr noalias noundef nonnull align 8 dereferenceable(216) %7) #46, !alias.scope !51794, !noalias !51799
+        store i64 0, ptr %8, align 8, !alias.scope !51794, !noalias !51799
+      116:                                              ; preds = %111
+      119:                                              ; preds = %116
+        tail call void @_RNvNtCs4SZIPTRZfbE_4core9panicking18panic_bounds_check(i64 noundef %117, i64 noundef 25, ptr noalias noundef readonly align 8 captures(address, read_provenance) dereferenceable(24) @anon.e98802daca3193fd7f122b15dcee4cb9.33) #47, !noalias !51811
+      120:                                              ; preds = %116, %115
+      131:                                              ; preds = %120, %104
+      138:                                              ; preds = %131
+        call void @llvm.lifetime.end.p0(ptr nonnull %5)
+      146:                                              ; preds = %131
+        tail call void @_RNvNtNtCs4SZIPTRZfbE_4core9panicking11panic_const24panic_const_shr_overflow(ptr noalias noundef readonly align 8 captures(address, read_provenance) dereferenceable(24) @anon.e98802daca3193fd7f122b15dcee4cb9.58)
+-- driver-adc898aef210be52.driver.ce129b8674433b73-cgu.0.rcgu.lto.input.bc (419907 lines of IR)
+   functions named *wipe_bytes*: 0 defined, 0 calls
+   define internal fastcc void @_RNvNtCshGV2KsPgh69_6driver8sampling14sample_in_ball
+   sampling::sample_in_ball: 533 lines, 26 store volatile (0 i8, 26 i64), 0 calls of wipe_bytes, 3 allocas
+        %5 = alloca [1 x i8], align 1
+        %6 = alloca [8 x i8], align 8
+        %7 = alloca [216 x i8], align 8
+        tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 4 dereferenceable(1024) %0, i8 0, i64 1024, i1 false)
+        call void @llvm.lifetime.start.p0(ptr nonnull %7)
+        call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(208) %7, i8 0, i64 208, i1 false)
+        call fastcc void @_RNvMNtCshGV2KsPgh69_6driver6keccakNtB2_5Shake6absorb(ptr noalias noundef align 8 dereferenceable(216) %7, ptr noalias noundef nonnull readonly align 1 captures(address, read_provenance) %2, i64 noundef %3)
+        tail call void @llvm.experimental.noalias.scope.decl(metadata !51691)
+        tail call void @llvm.experimental.noalias.scope.decl(metadata !51698)
+      13:                                               ; preds = %4
+        tail call void @_RNvNtCs4SZIPTRZfbE_4core9panicking18panic_bounds_check(i64 noundef %11, i64 noundef 25, ptr noalias noundef readonly align 8 captures(address, read_provenance) dereferenceable(24) @anon.e98802daca3193fd7f122b15dcee4cb9.35) #47, !noalias !51706
+      14:                                               ; preds = %4
+      23:                                               ; preds = %14
+        tail call void @llvm.experimental.noalias.scope.decl(metadata !51710)
+      27:                                               ; preds = %23
+        tail call void @_RNvNtCs4SZIPTRZfbE_4core9panicking18panic_bounds_check(i64 noundef %25, i64 noundef 25, ptr noalias noundef readonly align 8 captures(address, read_provenance) dereferenceable(24) @anon.e98802daca3193fd7f122b15dcee4cb9.35) #47, !noalias !51718
+      28:                                               ; preds = %14
+        tail call void @_RNvNtNtCs4SZIPTRZfbE_4core9panicking11panic_const24panic_const_sub_overflow(ptr noalias noundef readonly align 8 captures(address, read_provenance) dereferenceable(24) @anon.e98802daca3193fd7f122b15dcee4cb9.34) #47, !noalias !51691
+      29:                                               ; preds = %23
+        call fastcc void @_RNvNtCshGV2KsPgh69_6driver6keccak12keccak_f1600(ptr noalias noundef nonnull align 8 dereferenceable(216) %7) #46, !alias.scope !51691
+        store i64 0, ptr %8, align 8, !alias.scope !51691
+        call void @llvm.lifetime.start.p0(ptr nonnull %6)
+        store i64 0, ptr %6, align 8
+        call fastcc void @_RNvMNtCshGV2KsPgh69_6driver6keccakNtB2_5Shake7squeeze(ptr noalias noundef align 8 dereferenceable(216) %7, ptr noalias noundef nonnull align 1 %6, i64 noundef 8)
+      74:                                               ; preds = %29
+      76:                                               ; preds = %74
+      78:                                               ; preds = %29
+        tail call void @_RNvNtNtCs4SZIPTRZfbE_4core9panicking11panic_const24panic_const_sub_overflow(ptr noalias noundef readonly align 8 captures(address, read_provenance) dereferenceable(24) @anon.e98802daca3193fd7f122b15dcee4cb9.57)
+      79:                                               ; preds = %138, %74
+        call void @llvm.lifetime.end.p0(ptr nonnull %6)
+        call void @llvm.lifetime.end.p0(ptr nonnull %7)
+        ret void
+      104:                                              ; preds = %138, %76
+        call void @llvm.lifetime.start.p0(ptr nonnull %5)
+        call fastcc void @_RNvMNtCshGV2KsPgh69_6driver6keccakNtB2_5Shake7squeeze(ptr noalias noundef align 8 dereferenceable(216) %7, ptr noalias noundef nonnull align 1 %5, i64 noundef 1)
+      109:                                              ; preds = %104
+      111:                                              ; preds = %120, %109
+        tail call void @llvm.experimental.noalias.scope.decl(metadata !51801)
+      115:                                              ; preds = %111
+        call fastcc void @_RNvNtCshGV2KsPgh69_6driver6keccak12keccak_f1600(ptr noalias noundef nonnull align 8 dereferenceable(216) %7) #46, !alias.scope !51794, !noalias !51799
+        store i64 0, ptr %8, align 8, !alias.scope !51794, !noalias !51799
+      116:                                              ; preds = %111
+      119:                                              ; preds = %116
+        tail call void @_RNvNtCs4SZIPTRZfbE_4core9panicking18panic_bounds_check(i64 noundef %117, i64 noundef 25, ptr noalias noundef readonly align 8 captures(address, read_provenance) dereferenceable(24) @anon.e98802daca3193fd7f122b15dcee4cb9.33) #47, !noalias !51811
+      120:                                              ; preds = %116, %115
+      131:                                              ; preds = %120, %104
+      138:                                              ; preds = %131
+        call void @llvm.lifetime.end.p0(ptr nonnull %5)
+      146:                                              ; preds = %131
+        tail call void @_RNvNtNtCs4SZIPTRZfbE_4core9panicking11panic_const24panic_const_shr_overflow(ptr noalias noundef readonly align 8 captures(address, read_provenance) dereferenceable(24) @anon.e98802daca3193fd7f122b15dcee4cb9.58)
+-- driver-adc898aef210be52.driver.ce129b8674433b73-cgu.0.rcgu.no-opt.bc (108490 lines of IR)
+   functions named *wipe_bytes*: 2 defined, 2 calls
+   define internal void @_RINvNtCshGV2KsPgh69_6driver14zeroize_probes10wipe_bytesKj42_EB4_
+   define internal i64 @_RINvNtCshGV2KsPgh69_6driver14zeroize_probes10wipe_bytesKj8_EB4_
+   define internal void @_RNvNtCshGV2KsPgh69_6driver8sampling14sample_in_ball
+   sampling::sample_in_ball: 295 lines, 0 store volatile (0 i8, 0 i64), 0 calls of wipe_bytes, 22 allocas
+        %5 = alloca [8 x i8], align 8
+        %6 = alloca [8 x i8], align 8
+        %7 = alloca [8 x i8], align 8
+        %8 = alloca [8 x i8], align 8
+        %9 = alloca [8 x i8], align 8
+        %10 = alloca [16 x i8], align 8
+        %11 = alloca [16 x i8], align 8
+        %12 = alloca [8 x i8], align 8
+        %13 = alloca [8 x i8], align 8
+        %14 = alloca [8 x i8], align 8
+        %15 = alloca [8 x i8], align 8
+        %16 = alloca [16 x i8], align 8
+        %17 = alloca [8 x i8], align 8
+        %18 = alloca [16 x i8], align 8
+        %19 = alloca [200 x i8], align 8
+        %20 = alloca [4 x i8], align 4
+        %21 = alloca [1 x i8], align 1
+        %22 = alloca [8 x i8], align 8
+        %23 = alloca [8 x i8], align 8
+        %24 = alloca [8 x i8], align 8
+        %25 = alloca [8 x i8], align 1
+        %26 = alloca [216 x i8], align 8
+        call void @llvm.memset.p0.i64(ptr align 4 %0, i8 0, i64 1024, i1 false)
+        call void @llvm.lifetime.start.p0(ptr %26)
+        call void @llvm.lifetime.start.p0(ptr %19)
+        call void @llvm.memset.p0.i64(ptr align 8 %19, i8 0, i64 200, i1 false)
+        call void @llvm.memcpy.p0.p0.i64(ptr align 8 %26, ptr align 8 %19, i64 200, i1 false)
+        store i64 0, ptr %28, align 8
+        call void @llvm.lifetime.end.p0(ptr %19)
+        call void @_RNvMNtCshGV2KsPgh69_6driver6keccakNtB2_5Shake6absorb(ptr noalias noundef align 8 dereferenceable(216) %26, ptr noalias noundef nonnull readonly align 1 captures(address, read_provenance) %2, i64 noundef %3)
+        call void @_RNvMNtCshGV2KsPgh69_6driver6keccakNtB2_5Shake8finalize(ptr noalias noundef align 8 dereferenceable(216) %26)
+        call void @llvm.lifetime.start.p0(ptr %25)
+        call void @llvm.memset.p0.i64(ptr align 1 %25, i8 0, i64 8, i1 false)
+        call void @_RNvMNtCshGV2KsPgh69_6driver6keccakNtB2_5Shake7squeeze(ptr noalias noundef align 8 dereferenceable(216) %26, ptr noalias noundef nonnull align 1 %25, i64 noundef 8)
+        call void @llvm.lifetime.start.p0(ptr %24)
+        store i64 0, ptr %24, align 8
+        call void @llvm.lifetime.start.p0(ptr %23)
+        store i64 0, ptr %23, align 8
+      30:                                               ; preds = %126, %4
+      33:                                               ; preds = %30
+        call void @llvm.lifetime.start.p0(ptr %22)
+      38:                                               ; preds = %30
+      41:                                               ; preds = %33
+      42:                                               ; preds = %33
+        call void @_RNvNtNtCs4SZIPTRZfbE_4core9panicking11panic_const24panic_const_sub_overflow(ptr noalias noundef readonly align 8 captures(address, read_provenance) dereferenceable(24) @536)
+      43:                                               ; preds = %103, %41
+      46:                                               ; preds = %43
+        call void @_RNvMNtCshGV2KsPgh69_6driver6keccakNtB2_5Shake4wipe(ptr noalias noundef align 8 dereferenceable(216) %26)
+        call void @llvm.memset.p0.i64(ptr align 1 %25, i8 0, i64 8, i1 false)
+        call void @llvm.lifetime.start.p0(ptr %18)
+        call void @llvm.assume(i1 %48)
+        call void @llvm.assume(i1 %50)
+        call void @llvm.assume(i1 %51)
+        call void @llvm.assume(i1 %52)
+        call void @_RNvXs4_Cs9Cto5J87GrL_7zeroizeINtNtNtCs4SZIPTRZfbE_4core5slice4iter7IterMuthENtB5_7Zeroize7zeroizeCshGV2KsPgh69_6driver(ptr noalias noundef align 8 dereferenceable(16) %18)
+        call void @llvm.lifetime.end.p0(ptr %18)
+        call void @llvm.lifetime.end.p0(ptr %22)
+        call void @llvm.lifetime.end.p0(ptr %23)
+        call void @llvm.lifetime.end.p0(ptr %24)
+        call void @llvm.lifetime.end.p0(ptr %25)
+        call void @llvm.lifetime.end.p0(ptr %26)
+        ret void
+      55:                                               ; preds = %43
+        call void @llvm.lifetime.start.p0(ptr %21)
+        call void @_RNvMNtCshGV2KsPgh69_6driver6keccakNtB2_5Shake7squeeze(ptr noalias noundef align 8 dereferenceable(216) %26, ptr noalias noundef nonnull align 1 %21, i64 noundef 1)
+      57:                                               ; preds = %68, %55
+      63:                                               ; preds = %57
+      68:                                               ; preds = %57
+        call void @_RNvMNtCshGV2KsPgh69_6driver6keccakNtB2_5Shake7squeeze(ptr noalias noundef align 8 dereferenceable(216) %26, ptr noalias noundef nonnull align 1 %21, i64 noundef 1)
+      69:                                               ; preds = %63
+      74:                                               ; preds = %63
+        call void @_RNvNtCs4SZIPTRZfbE_4core9panicking18panic_bounds_check(i64 noundef %66, i64 noundef 256, ptr noalias noundef readonly align 8 captures(address, read_provenance) dereferenceable(24) @537)
+      75:                                               ; preds = %69
+      81:                                               ; preds = %69
+        call void @_RNvNtCs4SZIPTRZfbE_4core9panicking18panic_bounds_check(i64 noundef %72, i64 noundef 256, ptr noalias noundef readonly align 8 captures(address, read_provenance) dereferenceable(24) @538)
+      82:                                               ; preds = %75
+      85:                                               ; preds = %75
+        call void @_RNvNtNtCs4SZIPTRZfbE_4core9panicking11panic_const24panic_const_add_overflow(ptr noalias noundef readonly align 8 captures(address, read_provenance) dereferenceable(24) @539)
+      86:                                               ; preds = %82
+      88:                                               ; preds = %82
+        call void @_RNvNtNtCs4SZIPTRZfbE_4core9panicking11panic_const24panic_const_sub_overflow(ptr noalias noundef readonly align 8 captures(address, read_provenance) dereferenceable(24) @540)
+      89:                                               ; preds = %86
+        call void @llvm.lifetime.start.p0(ptr %20)
+      94:                                               ; preds = %86
+        call void @_RNvNtNtCs4SZIPTRZfbE_4core9panicking11panic_const24panic_const_shr_overflow(ptr noalias noundef readonly align 8 captures(address, read_provenance) dereferenceable(24) @541)
+      95:                                               ; preds = %89
+      96:                                               ; preds = %89
+      97:                                               ; preds = %96, %95
+        call void @llvm.lifetime.end.p0(ptr %20)
+      103:                                              ; preds = %97
+== 1c. -print-changed, function _RNvNtCshGV2KsPgh69_6driver8sampling14sample_in_ball
+   728153 lines; ELF 600940e121a613bf0e6aa7a248d63802cad636952ead58f6ea3b97013642d7fe
+   dump    1:   0 store volatile i8,   0 store volatile  <- IR Dump After SROAPass
+   dump    5:   1 store volatile i8,  27 store volatile  <- IR Dump After InlinerPass
+   dump   18:   0 store volatile i8,   0 store volatile  <- IR Dump After LoopRotatePass on loop %<unnamed loop> in function _RNvNtCshGV2KsPgh69_6driver8sampling14sample_in_ball
+   dump   22:   1 store volatile i8,  27 store volatile  <- IR Dump After SimplifyCFGPass
+   dump   26:   0 store volatile i8,   0 store volatile  <- IR Dump After IndVarSimplifyPass on loop %<unnamed loop> in function _RNvNtCshGV2KsPgh69_6driver8sampling14sample_in_ball
+   dump   28:   8 store volatile i8,  34 store volatile  <- IR Dump After SROAPass
+   dump   36:   0 store volatile i8,  26 store volatile  <- IR Dump After DSEPass
+   dump   67:   0 store volatile i8,   0 store volatile  <- IR Dump After X86 DAG->DAG Instruction Selection (x86-isel)
+   dump   93:   0 store volatile i8,   0 store volatile  <- IR Dump After Check CFA info and insert CFI instructions if needed (cfi-instr-inserter) (last)
+   -- diff of the function IR, dump 17 -> dump 18 (the first fall of the store volatile i8 count):
+   --- /out/pc/0017.ll	2026-12-04 05:25:39.541543552 +0000
+   +++ /out/pc/0018.ll	2026-12-04 05:25:39.541615802 +0000
+   @@ -1,526 +1,44 @@
+   -; Function Attrs: nounwind nonlazybind uwtable
+   -define internal fastcc void @_RNvNtCshGV2KsPgh69_6driver8sampling14sample_in_ball(ptr dead_on_unwind noalias noundef nonnull writable align 4 captures(none) dereferenceable(1024) %0, i64 %1, ptr noalias noundef nonnull readonly align 1 captures(none) %2, i64 noundef range(i64 0, 65) %3) unnamed_addr #0 !dbg !35736 {
+   -    #dbg_value(ptr poison, !1444, !DIExpression(), !35760)
+   -    #dbg_value(ptr poison, !1518, !DIExpression(), !35772)
+   -    #dbg_value(ptr poison, !1517, !DIExpression(), !35773)
+   -  %5 = alloca [200 x i8], align 8
+   -  %6 = alloca [1 x i8], align 1
+   -  %7 = alloca [8 x i8], align 1
+   -  %8 = alloca [216 x i8], align 8
+   -    #dbg_declare(ptr %0, !35742, !DIExpression(), !35774)
+   -    #dbg_value(ptr poison, !35740, !DIExpression(), !35775)
+   -    #dbg_value(ptr %2, !35741, !DIExpression(DW_OP_LLVM_fragment, 0, 64), !35775)
+   -    #dbg_value(i64 %3, !35741, !DIExpression(DW_OP_LLVM_fragment, 64, 64), !35775)
+   -    #dbg_declare(ptr %8, !35744, !DIExpression(), !35776)
+   -    #dbg_declare(ptr %7, !35746, !DIExpression(), !35777)
+   -    #dbg_declare(ptr %6, !35754, !DIExpression(), !35778)
+   -    #dbg_value(i64 8, !35779, !DIExpression(), !35788)
+   -    #dbg_value(i64 8, !35794, !DIExpression(), !35797)
+   -    #dbg_value(i64 8, !35799, !DIExpression(), !35803)
+   -  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 4 dereferenceable(1024) %0, i8 0, i64 1024, i1 false)
+   -  call void @llvm.lifetime.start.p0(ptr nonnull %8)
+   -  call void @llvm.lifetime.start.p0(ptr nonnull %5)
+   -  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(200) %5, i8 0, i64 200, i1 false)
+   -  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(200) %8, ptr noundef nonnull align 8 dereferenceable(200) %5, i64 200, i1 false)
+   -  %9 = getelementptr inbounds nuw i8, ptr %8, i64 200
+   -  store i64 0, ptr %9, align 8
+   -  %10 = getelementptr inbounds nuw i8, ptr %8, i64 208
+   -  store i64 136, ptr %10, align 8
+   -  call void @llvm.lifetime.end.p0(ptr nonnull %5)
+   -  call fastcc void @_RNvMNtCshGV2KsPgh69_6driver6keccakNtB2_5Shake6absorb(ptr noalias noundef align 8 dereferenceable(216) %8, ptr noalias noundef nonnull readonly align 1 captures(address, read_provenance) %2, i64 noundef %3) #25
+   -  tail call void @llvm.experimental.noalias.scope.decl(metadata !35813)
+   -    #dbg_value(ptr %8, !25447, !DIExpression(), !35817)
+   -  %11 = load i64, ptr %9, align 8, !alias.scope !35813, !noundef !21
+   -  tail call void @llvm.experimental.noalias.scope.decl(metadata !35820)
+   -    #dbg_value(ptr %8, !25461, !DIExpression(), !35824)
+   -    #dbg_value(i64 %11, !25467, !DIExpression(), !35824)
+   -    #dbg_value(i8 31, !25468, !DIExpression(), !35824)
+   -  %12 = lshr i64 %11, 3
+   -  %13 = icmp ult i64 %11, 200
+   -  br i1 %13, label %15, label %14
+   -
+   -14:                                               ; preds = %4
+   -  tail call void @_RNvNtCs4SZIPTRZfbE_4core9panicking18panic_bounds_check(i64 noundef %12, i64 noundef 25, ptr noalias noundef readonly align 8 captures(address, read_provenance) dereferenceable(24) @146) #26, !noalias !35828
+   -  unreachable
+   -
+   -15:                                               ; preds = %4
+   -  %16 = shl nuw nsw i64 %11, 3
+   -  %17 = and i64 %16, 56
+   -  %18 = shl nuw nsw i64 31, %17
+   -  %19 = getelementptr inbounds nuw i64, ptr %8, i64 %12
+   -  %20 = load i64, ptr %19, align 8, !alias.scope !35828, !noundef !21
+   -  %21 = xor i64 %20, %18
+   -  store i64 %21, ptr %19, align 8, !alias.scope !35828
+   -  %22 = load i64, ptr %10, align 8, !alias.scope !35813, !noundef !21
+   -  %23 = icmp eq i64 %22, 0
+   -  br i1 %23, label %29, label %24
+   -
+   -24:                                               ; preds = %15
+   -  %25 = add i64 %22, -1
+   -  tail call void @llvm.experimental.noalias.scope.decl(metadata !35832)
+   -    #dbg_value(ptr %8, !25461, !DIExpression(), !35836)
+   -    #dbg_value(i64 %25, !25467, !DIExpression(), !35836)
+   -    #dbg_value(i8 -128, !25468, !DIExpression(), !35836)
+   -  %26 = lshr i64 %25, 3
+   -  %27 = icmp ult i64 %22, 201
+   -  br i1 %27, label %30, label %28
+   -
+   -28:                                               ; preds = %24
+   -  tail call void @_RNvNtCs4SZIPTRZfbE_4core9panicking18panic_bounds_check(i64 noundef %26, i64 noundef 25, ptr noalias noundef readonly align 8 captures(address, read_provenance) dereferenceable(24) @146) #26, !noalias !35840
+   -  unreachable
+   -
+   -29:                                               ; preds = %15
+   -  tail call void @_RNvNtNtCs4SZIPTRZfbE_4core9panicking11panic_const24panic_const_sub_overflow(ptr noalias noundef readonly align 8 captures(address, read_provenance) dereferenceable(24) @145) #26, !noalias !35813
+   -  unreachable
+    
+   +; Preheader:
+    30:                                               ; preds = %24
+   -  %31 = shl nuw nsw i64 %25, 3
+   -  %32 = and i64 %31, 56
+   -  %33 = shl nuw i64 128, %32
+   -  %34 = getelementptr inbounds nuw i64, ptr %8, i64 %26
+   -  %35 = load i64, ptr %34, align 8, !alias.scope !35840, !noundef !21
+   -  %36 = xor i64 %35, %33
+   -  store i64 %36, ptr %34, align 8, !alias.scope !35840
+   -  call fastcc void @_RNvNtCshGV2KsPgh69_6driver6keccak12keccak_f1600(ptr noalias noundef nonnull align 8 dereferenceable(216) %8) #25, !alias.scope !35813
+   -  store i64 0, ptr %9, align 8, !alias.scope !35813
+   -  call void @llvm.lifetime.start.p0(ptr nonnull %7)
+   -  store i64 0, ptr %7, align 1
+   -  call fastcc void @_RNvMNtCshGV2KsPgh69_6driver6keccakNtB2_5Shake7squeeze(ptr noalias noundef align 8 dereferenceable(216) %8, ptr noalias noundef nonnull align 1 %7, i64 noundef 8) #25
+   -    #dbg_value(i64 0, !35748, !DIExpression(), !35848)
+   -    #dbg_value(i64 0, !35750, !DIExpression(), !35849)
+   -  br label %37
+   -
+   -37:                                               ; preds = %123, %30
+   -  %38 = phi i64 [ 0, %30 ], [ %128, %123 ]
+   -  %39 = phi i64 [ 0, %30 ], [ %130, %123 ]
+   -    #dbg_value(i64 %39, !35748, !DIExpression(), !35848)
+   -    #dbg_value(i64 %38, !35750, !DIExpression(), !35849)
+   -  %40 = icmp samesign ult i64 %38, 8
+   -  br i1 %40, label %123, label %41
+   -
+   -41:                                               ; preds = %37
+   -  %42 = phi i64 [ %39, %37 ]
+   -  %43 = icmp ugt i64 %1, 256
+   -  br i1 %43, label %46, label %44
+   -
+   -44:                                               ; preds = %41
+   -  %45 = sub nuw nsw i64 256, %1
+   -    #dbg_value(i64 %45, !35752, !DIExpression(), !35854)
+   -  br label %47
+   -
+   -46:                                               ; preds = %41
+   -  tail call void @_RNvNtNtCs4SZIPTRZfbE_4core9panicking11panic_const24panic_const_sub_overflow(ptr noalias noundef readonly align 8 captures(address, read_provenance) dereferenceable(24) @250) #26
+   -  unreachable
+   -
+   -47:                                               ; preds = %116, %44
+   -  %48 = phi i64 [ %45, %44 ], [ %121, %116 ]
+   -    #dbg_value(i64 %48, !35752, !DIExpression(), !35854)
+   -  %49 = icmp samesign ult i64 %48, 256
+   -  br i1 %49, label %81, label %50
+   -
+   -50:                                               ; preds = %47
+   -    #dbg_value(ptr %8, !25522, !DIExpression(), !35857)
+   -    #dbg_value(i64 0, !25528, !DIExpression(), !35859)
+   -    #dbg_value(i64 0, !25545, !DIExpression(), !35862)
+   -    #dbg_value(ptr %8, !25554, !DIExpression(), !35864)
+   -    #dbg_value(ptr undef, !25564, !DIExpression(), !35866)
+   -    #dbg_value(ptr undef, !25586, !DIExpression(), !35868)
+   -    #dbg_value(ptr undef, !27722, !DIExpression(), !35869)
+   -    #dbg_value(i64 1, !27768, !DIExpression(), !35872)
+   -    #dbg_value(ptr poison, !27751, !DIExpression(), !35874)
+   -    #dbg_value(ptr %8, !27774, !DIExpression(), !35872)
+   -    #dbg_value(ptr %9, !27740, !DIExpression(), !35875)
+   -    #dbg_value(ptr %8, !27738, !DIExpression(), !35876)
+   -    #dbg_value(ptr %8, !25588, !DIExpression(), !35877)
+   -    #dbg_value(ptr %8, !25594, !DIExpression(), !35878)
+   -    #dbg_value(ptr %8, !25601, !DIExpression(), !35880)
+   -    #dbg_value(i64 0, !25606, !DIExpression(), !35880)
+   -    #dbg_value(i64 0, !25609, !DIExpression(), !35882)
+   -    #dbg_value(ptr %8, !25614, !DIExpression(), !35882)
+   -  store volatile i64 0, ptr %8, align 8, !alias.scope !35885, !noalias !35890
+   -    #dbg_value(!DIArgList(ptr %8, i64 8), !27738, !DIExpression(DW_OP_LLVM_arg, 0, DW_OP_LLVM_arg, 1, DW_OP_plus, DW_OP_stack_value), !35876)
+   -    #dbg_value(!DIArgList(ptr %8, i64 8), !27774, !DIExpression(DW_OP_LLVM_arg, 0, DW_OP_LLVM_arg, 1, DW_OP_plus, DW_OP_stack_value), !35872)
+   -  %51 = getelementptr inbounds nuw i8, ptr %8, i64 8
+   -    #dbg_value(ptr %51, !27738, !DIExpression(), !35876)
+   -    #dbg_value(ptr %51, !25588, !DIExpression(), !35877)
+   -    #dbg_value(ptr %51, !25594, !DIExpression(), !35878)
+   -    #dbg_value(ptr %51, !25601, !DIExpression(), !35880)
+   -    #dbg_value(ptr %51, !25614, !DIExpression(), !35882)
+   -  store volatile i64 0, ptr %51, align 8, !alias.scope !35885, !noalias !35890
+   -    #dbg_value(!DIArgList(ptr %8, i64 16), !27738, !DIExpression(DW_OP_LLVM_arg, 0, DW_OP_LLVM_arg, 1, DW_OP_plus, DW_OP_stack_value), !35876)
+   -    #dbg_value(!DIArgList(ptr %8, i64 16), !27774, !DIExpression(DW_OP_LLVM_arg, 0, DW_OP_LLVM_arg, 1, DW_OP_plus, DW_OP_stack_value), !35872)
+   -  %52 = getelementptr inbounds nuw i8, ptr %8, i64 16
+   -    #dbg_value(ptr %52, !27738, !DIExpression(), !35876)
+   -    #dbg_value(ptr %52, !25588, !DIExpression(), !35877)
+   -    #dbg_value(ptr %52, !25594, !DIExpression(), !35878)
+   -    #dbg_value(ptr %52, !25601, !DIExpression(), !35880)
+   distinct dump headers: 118593
+docker exit 0
+== 2. nearcore-exact zeroize: run-select exit 0, driver .comment (x86_64-unknown-linux-gnu): rustc version 1.95.0 (59807616e 2026, ELF 6844054ef68c97e25e79fa226be0b053ec129aaa49f97dd7843b3cc27eb48f23
+   152 instructions; frame addresses in registers and zero stores:
+     26f8de:	vmovups %ymm0,0xc0(%rsp)
+     26f8e7:	vmovups %ymm0,0xb0(%rsp)
+     26f8f0:	vmovups %ymm0,0x90(%rsp)
+     26f8f9:	vmovups %ymm0,0x70(%rsp)
+     26f8ff:	vmovups %ymm0,0x50(%rsp)
+     26f905:	vmovups %ymm0,0x30(%rsp)
+     26f90b:	vmovups %ymm0,0x10(%rsp)
+     26f91d:	lea    0x10(%rsp),%rdi
+     26f998:	lea    0x10(%rsp),%r15
+     26f9a5:	movq   $0x0,0xd8(%rsp)
+     26f9b1:	movq   $0x0,0x8(%rsp)
+     26f9ba:	lea    0x8(%rsp),%rsi
+     26fa1c:	movb   $0x0,0x7(%rsp)
+     26fa29:	lea    0x7(%rsp),%rsi
+     26fa58:	movq   $0x0,0xd8(%rsp)
+     26fab0:	movq   $0x0,0x10(%rsp)
+     26fab9:	movq   $0x0,0x18(%rsp)
+     26fac2:	movq   $0x0,0x20(%rsp)
+     26facb:	movq   $0x0,0x28(%rsp)
+     26fad4:	movq   $0x0,0x30(%rsp)
+     26fadd:	movq   $0x0,0x38(%rsp)
+     26fae6:	movq   $0x0,0x40(%rsp)
+     26faef:	movq   $0x0,0x48(%rsp)
+     26faf8:	movq   $0x0,0x50(%rsp)
+     26fb01:	movq   $0x0,0x58(%rsp)
+     26fb0a:	movq   $0x0,0x60(%rsp)
+     26fb13:	movq   $0x0,0x68(%rsp)
+     26fb1c:	movq   $0x0,0x70(%rsp)
+     26fb25:	movq   $0x0,0x78(%rsp)
+     26fb2e:	movq   $0x0,0x80(%rsp)
+     26fb3a:	movq   $0x0,0x88(%rsp)
+     26fb46:	movq   $0x0,0x90(%rsp)
+     26fb52:	movq   $0x0,0x98(%rsp)
+     26fb5e:	movq   $0x0,0xa0(%rsp)
+     26fb6a:	movq   $0x0,0xa8(%rsp)
+     26fb76:	movq   $0x0,0xb0(%rsp)
+     26fb82:	movq   $0x0,0xb8(%rsp)
+     26fb8e:	movq   $0x0,0xc0(%rsp)
+     26fb9a:	movq   $0x0,0xc8(%rsp)
+     26fba6:	movq   $0x0,0xd0(%rsp)
+     26fbb2:	movq   $0x0,0xd8(%rsp)
+     26fbcf:	ret
+== 2. default zeroize: run-select exit 0, driver .comment (x86_64-unknown-linux-gnu): rustc version 1.101.0-nightly (ea137, ELF f43432860723d7175d966052effd33f2d11a43dd1906490d6f2800d7b9b36705
+   193 instructions; frame addresses in registers and zero stores:
+     23b41d:	movaps %xmm0,0xd0(%rsp)
+     23b425:	movaps %xmm0,0xc0(%rsp)
+     23b42d:	movaps %xmm0,0xb0(%rsp)
+     23b435:	movaps %xmm0,0xa0(%rsp)
+     23b43d:	movaps %xmm0,0x90(%rsp)
+     23b445:	movaps %xmm0,0x80(%rsp)
+     23b44d:	movaps %xmm0,0x70(%rsp)
+     23b452:	movaps %xmm0,0x60(%rsp)
+     23b457:	movaps %xmm0,0x50(%rsp)
+     23b45c:	movaps %xmm0,0x40(%rsp)
+     23b461:	movaps %xmm0,0x30(%rsp)
+     23b466:	movaps %xmm0,0x20(%rsp)
+     23b46b:	movaps %xmm0,0x10(%rsp)
+     23b47c:	lea    0x10(%rsp),%rdi
+     23b4e7:	lea    0x10(%rsp),%r15
+     23b4f4:	movq   $0x0,0xd8(%rsp)
+     23b500:	movq   $0x0,0x8(%rsp)
+     23b556:	movq   $0x0,0xd8(%rsp)
+     23b5cf:	lea    0x10(%rsp),%r14
+     23b5e8:	movq   $0x0,0xd8(%rsp)
+     23b65f:	movq   $0x0,0x10(%rsp)
+     23b668:	movq   $0x0,0x18(%rsp)
+     23b671:	movq   $0x0,0x20(%rsp)
+     23b67a:	movq   $0x0,0x28(%rsp)
+     23b683:	movq   $0x0,0x30(%rsp)
+     23b68c:	movq   $0x0,0x38(%rsp)
+     23b695:	movq   $0x0,0x40(%rsp)
+     23b69e:	movq   $0x0,0x48(%rsp)
+     23b6a7:	movq   $0x0,0x50(%rsp)
+     23b6b0:	movq   $0x0,0x58(%rsp)
+     23b6b9:	movq   $0x0,0x60(%rsp)
+     23b6c2:	movq   $0x0,0x68(%rsp)
+     23b6cb:	movq   $0x0,0x70(%rsp)
+     23b6d4:	movq   $0x0,0x78(%rsp)
+     23b6dd:	movq   $0x0,0x80(%rsp)
+     23b6e9:	movq   $0x0,0x88(%rsp)
+     23b6f5:	movq   $0x0,0x90(%rsp)
+     23b701:	movq   $0x0,0x98(%rsp)
+     23b70d:	movq   $0x0,0xa0(%rsp)
+     23b719:	movq   $0x0,0xa8(%rsp)
+     23b725:	movq   $0x0,0xb0(%rsp)
+     23b731:	movq   $0x0,0xb8(%rsp)
+     23b73d:	movq   $0x0,0xc0(%rsp)
+     23b749:	movq   $0x0,0xc8(%rsp)
+     23b755:	movq   $0x0,0xd0(%rsp)
+     23b761:	movq   $0x0,0xd8(%rsp)
+     23b76d:	movb   $0x0,0x8(%rsp)
+     23b772:	movb   $0x0,0x9(%rsp)
+     23b777:	movb   $0x0,0xa(%rsp)
+     23b77c:	movb   $0x0,0xb(%rsp)
+     23b781:	movb   $0x0,0xc(%rsp)
+     23b786:	movb   $0x0,0xd(%rsp)
+     23b78b:	movb   $0x0,0xe(%rsp)
+     23b790:	movb   $0x0,0xf(%rsp)
+     23b7a9:	ret
+== containers named zstack-5 still present: 
+SIB-CAUSE END 2026-12-04 05:27:05

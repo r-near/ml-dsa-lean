@@ -1,7 +1,8 @@
 /- Body of the parse scan, the text half of scripts/check-no-decls.sh. The script writes a driver that imports `Lean` and
-   every BUILT module of lean/Impl, lean/Spec, lean/Proofs and their roots (so the parser knows every notation, macro and
-   tactic syntax they and their dependencies declare), appends this text, and ends it with one `#eval ParseScan.run` with
-   the file paths written in as literals (nothing here reads the process environment).
+   every BUILT module of lean/Impl, lean/Spec, lean/Proofs, the zeroize build's lean/ImplZ and lean/ProofsZ, and their roots
+   (so the parser knows every notation, macro and tactic syntax they and their dependencies declare), appends this text,
+   and ends it with one `#eval ParseScan.run` with the file paths written in as literals (nothing here reads the process
+   environment).
 
    Each file of the list (one path per line; built or not, the unbuilt `Proofs.TopWitness*` included) is parsed with Lean's
    own parser, command by command, as the frontend does; only the scope commands (`namespace`, `section`, `end`, `open`)

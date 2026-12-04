@@ -1,0 +1,88 @@
+name: Stack clear
+
+# The weekly checks of the stack-clearing bound table of the `zeroize` feature (src/api_cleared.rs; tools/stack/clear/README.md). Manual or weekly,
+# on free GitHub-hosted runners. The per-PR part (the residue scan in six builds on Linux and macOS arm64, the nearcore-profile
+# scan, the inventory and the table derivation) is in ci.yml; these take longer and depend on a nightly toolchain:
+#
+#   stack-clear-static  the static walk of tools/stack's stackbin with `--features zeroize`, 5 profiles x 2 targets
+#                         (x86_64-unknown-linux-gnu, aarch64-unknown-none): every clearing frame covers the walked depth of its
+#                         call with MARGIN to spare, and every walk is sound. About 3 min on a warm build box.
+#   stack-clear-lone    48 fat-LTO binaries that link one wrapper each, walked and checked the same way. About 1 min warm.
+#   stack-clear-sweep   the residue scan over every cell of tools/stack/clear/sweep.sh (codegen units 1 to 256, incremental,
+#                         thin and fat LTO, opt-level s and z, x86-64-v3, nearcore's profile with and without AVX2, the walk's
+#                         nightly), on Linux and on macOS arm64. About 5 min on the build box.
+#
+# A failure here means a build in the matrix is deeper than the measured envelope or left residue: add its measurements to
+# tools/stack/clear/depths.tsv (derive-bounds.py --update LOG) and regenerate the table (derive-bounds.py --write).
+#
+# No secrets, read-only token.
+
+on:
+  workflow_dispatch:
+  schedule:
+    # Weekly, Sunday 04:41 UTC (after the Lean witness run): catches toolchain drift without any push.
+    - cron: "41 4 * * 0"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: stack-clear
+  cancel-in-progress: false
+
+env:
+  CARGO_TERM_COLOR: always
+  RUSTUP_MAX_RETRIES: "5"
+  # The toolchain pinned by tools/stack/rust-toolchain.toml (-Zemit-stack-sizes, -Zbuild-std).
+  STACK_NIGHTLY: nightly-2026-10-06
+
+jobs:
+  linux:
+    name: ${{ matrix.step }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        step: [stack-clear-static, stack-clear-lone, stack-clear-sweep]
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      # The walk's nightly with rust-src (for -Zbuild-std), and llvm-readobj / llvm-objdump from the floating nightly's
+      # llvm-tools (the pinned one does not ship them), as tools/stack/run.sh expects. The sweep also uses 1.95.0 (nearcore).
+      - name: Install toolchains
+        run: |
+          set -euo pipefail
+          rustup toolchain install "$STACK_NIGHTLY" --profile minimal --component rust-src
+          rustup toolchain install nightly --profile minimal --component llvm-tools
+          rustup toolchain install 1.95.0 --profile minimal
+
+      - name: Run scripts/ci.sh --only ${{ matrix.step }}
+        env:
+          STEP: ${{ matrix.step }}
+        run: bash scripts/ci.sh --strict --only "$STEP"
+
+  macos-arm64:
+    name: macos-arm64 stack-clear-sweep
+    runs-on: macos-15
+    timeout-minutes: 120
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Install toolchains
+        run: |
+          set -euo pipefail
+          rustup toolchain install "$STACK_NIGHTLY" --profile minimal
+          rustup toolchain install 1.95.0 --profile minimal
+
+      - name: Show the target
+        run: uname -m && rustc -vV
+
+      - name: Run scripts/ci.sh --only stack-clear-sweep
+        run: bash scripts/ci.sh --strict --only stack-clear-sweep

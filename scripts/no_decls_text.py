@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
-"""Text half of scripts/check-no-decls.sh: scan the Lean sources under lean/Impl, lean/Spec and lean/Proofs for the
-constructs the project's axiom policy forbids, ignoring comments and string literals (a doc comment may say "no sorry").
+"""Text half of scripts/check-no-decls.sh: scan the Lean sources under lean/Impl, lean/Spec, lean/Proofs, lean/ImplZ and
+lean/ProofsZ for the constructs the project's axiom policy forbids, ignoring comments and string literals (a doc comment may
+say "no sorry").
 
 Forbidden: a declaration `axiom` or `opaque` (with modifiers), the terms/tactics `sorry`, `admit` and `native_decide`
 (also `decide +native`, `Lean.ofReduceBool`), the attributes `implemented_by`, `extern` and `export`, and the syntax that
@@ -9,8 +10,9 @@ constant, which the environment scan also finds, but only in a module that was b
 `builtin_initialize`, `run_cmd`, `run_elab`, `run_meta`, `addDecl`, `addAndCompile`. The existing sources use none of them
 outside comments; a proof that needs one is a conversation, not a gate exception.
 
-Each argument is a directory (every .lean file under it, recursively) or a single .lean file; the gate passes the three
-directories and their root modules (Impl.lean, Spec.lean, Proofs.lean), which no directory scan sees.
+Each argument is a directory (every .lean file under it, recursively) or a single .lean file; the gate passes the five
+directories and their root modules (Impl.lean, Spec.lean, Proofs.lean, ImplZ.lean, ProofsZ.lean), which no directory scan
+sees.
 
 `--also a,b` forbids further bare tokens in code (scripts/xspec/check-axioms.sh adds `macro,elab,syntax`).
 

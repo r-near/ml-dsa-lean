@@ -1,27 +1,34 @@
 #!/usr/bin/env python3
 """The cfg inventory computed by rustc: every item a shipped build compiles differently from the extraction is pinned.
 
-The proofs cover the code the extraction sees: the crate with `--cfg miri`, no features, dev profile (debug assertions
-on). Call that configuration X. For X and for every shipped configuration S of a matrix, rustc macro-expands the crate
+The proofs cover the code the extractions see. Two builds are extracted and proved (extract_hash.BUILDS): the default
+build, the crate with `--cfg miri`, no features, dev profile (debug assertions on), into lean/Impl; call that
+configuration X (`extraction`). And the zeroize build, the same with `--features zeroize` (scripts/extract.py --features
+zeroize), into lean/ImplZ; call it XZ (`extraction-zeroize`). Each shipped configuration S has one reference R(S): XZ if
+its `--features` list enables zeroize, X otherwise (every `*-cargo-default` configuration included: `[features] default`
+is empty, and were it ever to enable zeroize, comparing with X pins all of the zeroize code, the stricter choice). Other
+features of S are not extracted by either build (`internals` changes visibility, `avx2` is a no-op), so what they change
+is pinned as a difference from R(S), as it is from X. For X, XZ and every S, rustc macro-expands the crate
 (`cargo +NIGHTLY rustc --lib -- -Zunpretty=expanded -F unexpected_cfgs -Zallow-features=`), so every cfg, cfg_attr,
 cfg!, debug_assert!, macro-generated attribute and `[features] default` has been applied by the compiler itself. The
 helper (scripts/cfg-expanded, `items`) parses each expansion with syn into leaf items with canonical token text (layout,
-comments and doc attributes dropped). The differences of S are the items whose text in S differs from their text in X,
-the items X does not have, and the items of X that S does not compile (an item that shadows a glob import only under
-miri, for example): exactly the source that ships in S without being extracted, or the other way round. The baseline
-(scripts/cfg-expanded-baseline.json) pins the SHA-256 of each such item per configuration (of a fixed marker for an
-item S does not compile); a new, changed or vanished difference in any configuration fails and prints the S and X text
-of the item, for a reviewer to read before re-recording.
+comments and doc attributes dropped). The differences of S are the items whose text in S differs from their text in
+R(S), the items R(S) does not have, and the items of R(S) that S does not compile (an item that shadows a glob import
+only under miri, for example): exactly the source that ships in S without being extracted, or the other way round. The
+baseline (scripts/cfg-expanded-baseline.json) records the two references (their cargo and rustc arguments) and R(S) of
+every configuration, which must match the gate's exactly, and pins the SHA-256 of each such item per configuration (of a
+fixed marker for an item S does not compile); a new, changed or vanished difference in any configuration fails and prints
+the S and R(S) text of the item, for a reviewer to read before re-recording.
 
-Whole items are pinned, not line hunks: in `if cfg!(not(miri)) { A } else { B }` the expansions of X and S differ only
+Whole items are pinned, not line hunks: in `if cfg!(not(miri)) { A } else { B }` the expansions of R(S) and S differ only
 in the literal (`if false` / `if true`), and the extraction drops the dead branch, so A is pinned through its item.
 
 The matrix: 4 targets (host = x86_64-unknown-linux-gnu, passed explicitly so the result does not depend on the machine;
 avx2 = the host with the target features of an AVX2 build; riscv32imac-unknown-none-elf and riscv64imac-unknown-none-elf,
 for which src/ selects its own barriers) x {release, dev} x (Cargo's default features, and every subset of the Cargo
-features): 72 configurations, plus X. Every expansion runs on the extraction's pinned nightly (NIGHTLY in
-scripts/setup-tools.sh) so a newer compiler cannot move the pretty-printer and the digests; the baseline records the
-`rustc -vV` it was made with, and a different compiler fails.
+features): 72 configurations (the 32 with zeroize compared with XZ, the other 40 with X), plus X and XZ. Every
+expansion runs on the extraction's pinned nightly (NIGHTLY in scripts/setup-tools.sh) so a newer compiler cannot move the
+pretty-printer and the digests; the baseline records the `rustc -vV` it was made with, and a different compiler fails.
 
 Matrix completeness. The matrix decides only the cfgs it sets both ways, so the gate requires every cfg src/ can test to
 be one of those, or one that never ships:
@@ -42,7 +49,7 @@ feature); the manifest policy check covers the last. The matrix is 2^features, s
 
 Usage: python3 -I scripts/cfg_expanded_gate.py               check the repository against the baseline
        python3 -I scripts/cfg_expanded_gate.py --record      re-record the baseline (full matrix only)
-       python3 -I scripts/cfg_expanded_gate.py --show CONFIG print the differences of CONFIG (or `all`)
+       python3 -I scripts/cfg_expanded_gate.py --show CONFIG print the differences of CONFIG (or `all`) and its reference
        python3 -I scripts/cfg_expanded_gate.py --self-test   attack fixtures (scripts/cfg-expanded/fixtures.py)
 Internal options: --root DIR (the crate to check, default the repository), --baseline FILE, --fail-fast (stop at the
 first failing configuration; never prints the OK line), --helper BIN (a helper binary already built).
@@ -81,11 +88,31 @@ RISCV64 = 'riscv64imac-unknown-none-elf'
 # (name, rustc target, extra rustc args). The extraction's own flags come from extract_hash, so the two cannot drift.
 TARGETS = [('host', HOST, []), ('avx2', HOST, extract_hash.RUSTFLAGS_AVX2.split()), ('riscv32', RISCV32, []),
            ('riscv64', RISCV64, [])]
-X = dict(name='extraction', target=HOST, cargo=['--no-default-features'], rustc=extract_hash.RUSTFLAGS_BASE.split(),
-         profile='dev')
+# The references: one per extracted build (extract_hash.BUILDS, which scripts/extract.py extracts and scripts/ci.sh's
+# extract-hash step checks), each the extraction's own configuration: host, `--cfg miri`, dev, no default features, and
+# exactly the build's features. The names are what the output and the baseline call them.
+REFERENCE_NAMES = {'Impl': 'extraction', 'ImplZ': 'extraction-zeroize'}
+
+
+def _references():
+    if set(extract_hash.BUILDS) != set(REFERENCE_NAMES):
+        raise SystemExit(f'{__file__}: extract_hash.BUILDS has the builds {sorted(extract_hash.BUILDS)}, the gate knows '
+                         f'{sorted(REFERENCE_NAMES)}: give every extracted build a reference')
+    refs = {}
+    for ns, (features, _roots) in extract_hash.BUILDS.items():
+        refs[REFERENCE_NAMES[ns]] = dict(
+            name=REFERENCE_NAMES[ns], lean=f'lean/{ns}', features=list(features), target=HOST,
+            cargo=['--no-default-features'] + (['--features', ','.join(features)] if features else []),
+            rustc=extract_hash.RUSTFLAGS_BASE.split(), profile='dev')
+    return refs
+
+
+REFERENCES = _references()
+# The fields of a reference the baseline records and must match.
+REFERENCE_FIELDS = ('lean', 'features', 'target', 'cargo', 'rustc', 'profile')
 MAX_FEATURES = 4
 MIN_ITEMS = 150  # the real crate has about 320 leaf items; fewer means the expansion is empty or truncated
-# The text pinned for an item of X that a configuration does not compile.
+# The text pinned for an item of a configuration's reference that the configuration does not compile.
 ABSENT = '(not compiled in this configuration)'
 
 # The cfg names the matrix sets both ways, and for target_arch and target_feature the values it sets both ways.
@@ -158,7 +185,7 @@ def check_toolchain(skip):
                         f'--target {",".join(sorted({t for _, t, _ in TARGETS}))}')
     r = run(['rustup', 'target', 'list', '--installed', '--toolchain', nightly], text=True)
     installed = set(r.stdout.split())
-    need = {t for name, t, _ in TARGETS if name not in skip} | {X['target']}
+    need = {t for name, t, _ in TARGETS if name not in skip} | {r['target'] for r in REFERENCES.values()}
     missing = sorted(need - installed)
     if r.returncode != 0 or missing:
         raise GateError(f'{nightly} lacks the target(s) {", ".join(missing) or "(rustup failed)"}; '
@@ -195,13 +222,27 @@ def shipped_matrix(features):
     out = []
     for tname, target, rargs in TARGETS:
         for prof in ('release', 'dev'):
-            out.append(dict(name=f'{tname}-{prof}-cargo-default', target=target, cargo=[], rustc=rargs, profile=prof))
+            out.append(dict(name=f'{tname}-{prof}-cargo-default', target=target, cargo=[], rustc=rargs, profile=prof,
+                            features=None))
             for k in range(len(features) + 1):
                 for s in combinations(sorted(features), k):
                     fa = ['--no-default-features'] + (['--features', ','.join(s)] if s else [])
                     out.append(dict(name=f'{tname}-{prof}-[{"+".join(s)}]', target=target, cargo=fa, rustc=rargs,
-                                    profile=prof))
+                                    profile=prof, features=list(s)))
     return out
+
+
+def reference_of(cfg):
+    """The name of the reference CFG is compared with: the extracted build with the most features among those whose
+    features CFG's `--features` list all enables (XZ for a list with zeroize), else X. A `*-cargo-default`
+    configuration (features None: Cargo's default set, which is empty) is compared with X."""
+    feats = set(cfg['features'] or ())
+    fits = [r for r in REFERENCES.values() if set(r['features']) <= feats]
+    best = max(len(r['features']) for r in fits)
+    top = [r['name'] for r in fits if len(r['features']) == best]
+    if len(top) != 1:
+        raise GateError(f'{cfg["name"]}: no single reference ({top}): the extracted builds overlap')
+    return top[0]
 
 
 def stage(root, dest):
@@ -351,15 +392,23 @@ def census_problems(names, values):
 # ---------------------------------------------------------------------------------------------------------------------
 # Baseline
 
-def load_baseline(path, matrix_names, rustc, nightly):
+def reference_record(ref):
+    return {k: ref[k] for k in REFERENCE_FIELDS}
+
+
+def load_baseline(path, matrix, rustc, nightly):
     """{config: {path: sha256}} from the baseline file. Fails unless it was recorded with this compiler, for exactly
-    this matrix, and every entry names configurations of it."""
+    this matrix, with exactly these references and the reference of every configuration the gate computes, and every
+    entry names configurations of it."""
+    matrix_names = [c['name'] for c in matrix]
     path = Path(path)
     if not path.is_file():
         raise GateError(f'no baseline {path.name}: record one with --record (on the full matrix) and review it')
     try:
         bl = json.loads(path.read_text())
-        entries, configs = bl['entries'], bl['configs']
+        entries, configs, refs, cref = bl['entries'], bl['configs'], bl['references'], bl['config_reference']
+        if not isinstance(refs, dict) or not isinstance(cref, dict):
+            raise TypeError('references and config_reference must be objects')
     except (ValueError, KeyError, TypeError) as e:
         raise GateError(f'{path.name} is not a baseline: {e!r}')
     if bl.get('toolchain') != nightly or bl.get('rustc') != rustc:
@@ -368,6 +417,18 @@ def load_baseline(path, matrix_names, rustc, nightly):
     if sorted(configs) != sorted(matrix_names) or len(set(configs)) != len(configs):
         raise GateError(f'{path.name} records the configurations {sorted(set(configs) - set(matrix_names))[:6]} that '
                         f'the matrix does not have, and lacks {sorted(set(matrix_names) - set(configs))[:6]}')
+    for name in sorted(set(refs) | set(REFERENCES)):
+        have = reference_record(REFERENCES[name]) if name in REFERENCES else None
+        if refs.get(name) != have:
+            raise GateError(f'{path.name} records the reference {name} as {json.dumps(refs.get(name))}, the gate '
+                            f'defines it as {json.dumps(have)}: the pinned differences were reviewed against another '
+                            f'reference; re-record and review')
+    if sorted(cref) != sorted(matrix_names):
+        raise GateError(f'{path.name}: config_reference does not name exactly the configurations of the matrix')
+    for c in matrix:
+        if cref[c['name']] != reference_of(c):
+            raise GateError(f'{path.name}: {c["name"]} was reviewed against {cref[c["name"]]}, the gate compares it '
+                            f'with {reference_of(c)}; re-record and review')
     want = {c: {} for c in configs}
     if not entries:
         raise GateError(f'{path.name} has no entries: the default build alone has a shipped-only item (opaque_u32)')
@@ -400,8 +461,15 @@ def compare(cfg, have, want_c, want_all):
     return [(cfg,) + e for e in errs]
 
 
-def format_errors(records, x):
-    """One message per (kind, item, digest), with the configurations it occurs in."""
+def extracted_texts(p, configs, ref_of, refs):
+    """The text of item P in the reference of each of CONFIGS, one line per reference."""
+    return ''.join(f'\n      extracted ({r}): {(refs[r].get(p) or "(absent)")[:400]}'
+                   for r in sorted({ref_of[c] for c in configs}))
+
+
+def format_errors(records, ref_of, refs):
+    """One message per (kind, item, digest), with the configurations it occurs in and the item's text in their
+    references."""
     groups = {}
     for cfg, kind, p, h, text in records:
         groups.setdefault((kind, p, h), dict(text=text, configs=[]))['configs'].append(cfg)
@@ -409,17 +477,18 @@ def format_errors(records, x):
     for (kind, p, h), g in groups.items():
         cs = g['configs']
         where = f'{len(cs)} configuration(s) ({", ".join(cs[:4])}{", .." if len(cs) > 4 else ""})'
-        texts = (f'\n      shipped:   {(g["text"] or "")[:400]}\n      extracted: {(x.get(p) or "(absent)")[:400]}')
+        ref = ' / '.join(sorted({ref_of[c] for c in cs}))  # the reference(s) of those configurations
+        texts = f'\n      shipped:   {(g["text"] or "")[:400]}' + extracted_texts(p, cs, ref_of, refs)
         if kind == 'vanished':
-            msgs.append(f'no longer differs: `{p}` (baseline sha256 {h[:12]}..) in {where} now compiles as in the '
-                        f'extraction{texts}')
+            msgs.append(f'no longer differs: `{p}` (baseline sha256 {h[:12]}..) in {where} now compiles as in its '
+                        f'reference ({ref}){texts}')
         elif kind == 'now also in':
             msgs.append(f'now also in {where}: `{p}` (sha256 {h[:12]}..), reviewed for other configurations only{texts}')
         elif kind == 'changed':
             msgs.append(f'changed: `{p}` (sha256 {h[:12]}..) in {where} differs from the reviewed text{texts}')
         else:
-            msgs.append(f'new: `{p}` (sha256 {h[:12]}..) differs from the extraction in {where}, not in the '
-                        f'baseline{texts}')
+            msgs.append(f'new: `{p}` (sha256 {h[:12]}..) differs from the reference ({ref}) in {where}, '
+                        f'not in the baseline{texts}')
     return msgs
 
 
@@ -450,7 +519,8 @@ def gate(root, baseline, mode, show=None, fail_fast=False, helper=None):
         matrix = [c for c in full if c['name'].split('-')[0] not in skip]
         if show and show != 'all' and show not in {c['name'] for c in full}:
             raise GateError(f'--show {show}: no such configuration (they are {", ".join(c["name"] for c in full[:3])}, ..)')
-        want = load_baseline(baseline, [c['name'] for c in full], rustc, nightly) if mode == 'check' else None
+        ref_of = {c['name']: reference_of(c) for c in full}
+        want = load_baseline(baseline, full, rustc, nightly) if mode == 'check' else None
         pre = manifest_problems(crate, nightly, features, manifest)
         cnames, cvalues = census(crate, helper, expected_cfgs(nightly))
         pre += census_problems(cnames, cvalues)
@@ -458,12 +528,13 @@ def gate(root, baseline, mode, show=None, fail_fast=False, helper=None):
             print(f'{NAME} ERROR: {e}')
         if pre:
             return 1, f'{NAME} FAIL: {len(pre)} problem(s) before expanding (first: {pre[0].splitlines()[0][:200]})'
-        x = expand(crate, X, nightly, helper, 0)
+        refs = {name: expand(crate, r, nightly, helper, i) for i, (name, r) in enumerate(REFERENCES.items())}
         shipped, records, failed_at = {}, [], None
-        for i, cfg in enumerate(matrix, 1):
+        for i, cfg in enumerate(matrix, len(refs)):
             s = expand(crate, cfg, nightly, helper, i)
-            diff = {p: t for p, t in s.items() if x.get(p) != t}
-            diff.update({p: ABSENT for p in x if p not in s})
+            ref = refs[ref_of[cfg['name']]]
+            diff = {p: t for p, t in s.items() if ref.get(p) != t}
+            diff.update({p: ABSENT for p in ref if p not in s})
             shipped[cfg['name']] = diff
             if want is not None:
                 rec = compare(cfg['name'], shipped[cfg['name']], want[cfg['name']], want)
@@ -475,27 +546,45 @@ def gate(root, baseline, mode, show=None, fail_fast=False, helper=None):
     for c, ents in shipped.items():
         for p, t in ents.items():
             entries.setdefault((p, sha(t)), dict(text=t, configs=[]))['configs'].append(c)
-    n_exp = len(shipped) + 1
+    n_exp = len(shipped) + len(refs)
     secs = f'{time.time() - t0:.1f}s, {t_helper:.1f}s of it toolchain check and helper build'
+    def describe(name):
+        r = REFERENCES[name]
+        return (f'{name} ({r["lean"]}: {" ".join(r["cargo"])}, {" ".join(r["rustc"])}, {r["profile"]}, {r["target"]}; '
+                f'{len(refs[name])} items)')
     if mode == 'show':
+        if show == 'all':
+            for name in REFERENCES:
+                cs = [c for c in shipped if ref_of[c] == name]
+                print(f'reference {describe(name)}: {len(cs)} configurations: {", ".join(cs)}\n')
+        else:
+            print(f'{show} is compared with the reference {describe(ref_of[show])}\n')
         for (p, h), e in sorted(entries.items()):
             if show == 'all' or show in e['configs']:
                 print(f'{p}  [{len(e["configs"])} configs: {", ".join(sorted(e["configs"]))}]\n'
-                      f'  shipped:   {e["text"]}\n  extracted: {x.get(p) or "(absent)"}\n')
+                      f'  shipped:   {e["text"]}'
+                      + ''.join(f'\n  extracted ({r}): {refs[r].get(p) or "(absent)"}'
+                                for r in sorted({ref_of[c] for c in e['configs']})) + '\n')
         n = sum(1 for e in entries.values() if show == 'all' or show in e['configs'])
-        return 0, f'{NAME} SHOW: {n} difference(s) from the extraction in {show} ({rustc})'
+        where = show if show == 'all' else f'{show} (reference {ref_of[show]})'
+        return 0, f'{NAME} SHOW: {n} difference(s) from the reference in {where} ({rustc})'
     if mode == 'record':
-        data = {'note': 'reviewed differences from the extraction: (item, SHA-256 of its canonical text in the '
-                        'configurations listed, or of the marker ' + json.dumps(ABSENT) + ' where they do not compile '
-                        'it); `python3 -I scripts/cfg_expanded_gate.py --show all` prints them',
-                'toolchain': nightly, 'rustc': rustc, 'configs': [c['name'] for c in full],
+        data = {'note': 'reviewed differences from the reference of each configuration (config_reference: '
+                        'extraction = lean/Impl, the default build; extraction-zeroize = lean/ImplZ, the zeroize build): '
+                        '(item, SHA-256 of its canonical text in the configurations listed, or of the marker '
+                        + json.dumps(ABSENT) + ' where they do not compile it); `python3 -I '
+                        'scripts/cfg_expanded_gate.py --show all` prints them with the reference text',
+                'toolchain': nightly, 'rustc': rustc,
+                'references': {name: reference_record(r) for name, r in REFERENCES.items()},
+                'config_reference': {c['name']: ref_of[c['name']] for c in full},
+                'configs': [c['name'] for c in full],
                 'entries': [dict(path=p, sha256=h, configs=sorted(e['configs'])) for (p, h), e in sorted(entries.items())]}
         tmpf = Path(baseline).with_name(Path(baseline).name + '.tmp')
         tmpf.write_text(json.dumps(data, indent=1) + '\n')
         os.replace(tmpf, baseline)
         return 0, (f'{NAME} RECORDED: {Path(baseline).name}: {len(entries)} distinct differences over {n_exp} '
                    f'expansions; {rustc}; {secs}')
-    msgs = format_errors(records, x)
+    msgs = format_errors(records, ref_of, refs)
     for m in msgs:
         print(f'{NAME} ERROR: {m}')
     if msgs:
@@ -506,9 +595,13 @@ def gate(root, baseline, mode, show=None, fail_fast=False, helper=None):
     if skip:
         return SKIP_EXIT, (f'{NAME} SKIP: CFG_GATE_SKIP={",".join(sorted(skip))}: {len(full) - len(matrix)} of '
                            f'{len(full)} shipped configurations not expanded (the rest match the baseline); not a pass')
-    dflt = sum(1 for e in entries.values() if 'host-release-cargo-default' in e['configs'])
-    return 0, (f'{NAME} OK: {len(x)} extracted items; {len(entries)} distinct differences over {n_exp} expansions, '
-               f'all in the baseline ({dflt} in host-release-cargo-default); census: {len(cnames)} cfg names and '
+    per_cfg = lambda c: sum(1 for e in entries.values() if c in e['configs'])  # noqa: E731
+    nref = {name: sum(1 for c in shipped if ref_of[c] == name) for name in REFERENCES}
+    return 0, (f'{NAME} OK: ' + ', '.join(f'{len(refs[n])} items in {n} ({nref[n]} configurations compared with it)'
+                                         for n in REFERENCES)
+               + f'; {len(entries)} distinct differences over {n_exp} expansions, all in the baseline '
+               f'({per_cfg("host-release-cargo-default")} in host-release-cargo-default, '
+               f'{per_cfg("host-release-[zeroize]")} in host-release-[zeroize]); census: {len(cnames)} cfg names and '
                f'{len(cvalues)} target values in src/, all set both ways by the matrix or never shipped; {rustc}; {secs}')
 
 
@@ -598,7 +691,16 @@ def self_test():
                 ('baseline-extra-config', lambda d: d['configs'].append('host-release-[nonexistent]'), 'does not have'),
                 ('baseline-other-rustc', lambda d: d.update(rustc=d['rustc'] + ' (edited)'), 'recorded with'),
                 ('baseline-unknown-config-entry',
-                 lambda d: d['entries'][0]['configs'].append('aarch64-release-cargo-default'), 'not expanded')):
+                 lambda d: d['entries'][0]['configs'].append('aarch64-release-cargo-default'), 'not expanded'),
+                # A zeroize configuration recorded as reviewed against X: the gate compares it with XZ.
+                ('baseline-zeroize-config-against-x',
+                 lambda d: d['config_reference'].update({'host-release-[zeroize]': 'extraction'}),
+                 'host-release-[zeroize] was reviewed against extraction, the gate compares it with extraction-zeroize'),
+                # XZ recorded as X's configuration (both references the default build).
+                ('baseline-xz-is-x',
+                 lambda d: d['references'].update({'extraction-zeroize': d['references']['extraction']}),
+                 'records the reference extraction-zeroize as'),
+                ('baseline-no-references', lambda d: d.pop('references'), 'is not a baseline')):
             t1 = time.time()
             d = json.loads(json.dumps(bl))
             edit(d)

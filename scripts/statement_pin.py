@@ -4,12 +4,13 @@ Called by scripts/statement-pin.sh; not a gate by itself.
 
 Per theorem two sha256 digests:
   statement  the kernel type of the theorem (and its kind and universe parameters), nothing else;
-  closure    the statement plus the digest of every Spec/Proofs/SpecTests constant the type reaches through definitions
+  closure    the statement plus the digest of every Spec/Proofs/SpecTests/ProofsZ constant the type reaches through definitions
              (a changed `Spec.Verify` or `bytesA` moves it while the statement digest stays put).
 and per closure constant one digest of its serialization (type, and value for a definition), so that a closure change
 names the definitions that changed.
 
-Pin file (lean/statement-pins.txt), one line each:
+Pin file (lean/statement-pins.txt), one line each (its header comment still says Spec/Proofs/SpecTests: rewriting it would
+change a line of the committed file; ProofsZ constants are pinned the same way):
   thm <name> <statement digest> <closure digest>
   def <constant> <digest>
 Check mode fails on any difference, on a theorem missing from either side, on a malformed or truncated dump, and on a dump

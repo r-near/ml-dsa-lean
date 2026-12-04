@@ -278,10 +278,7 @@ pub fn scalar_vector_ntt_inverse_into<const N: usize>(c_hat: &[u32; 256], v_hat:
         ntt_inverse_in_place(&mut t);
         out[i] = t;
         #[cfg(feature = "zeroize")]
-        {
-            use zeroize::Zeroize;
-            t.zeroize();
-        }
+        crate::wipe::wipe_poly(&mut t);
         i += 1;
     }
 }
@@ -314,12 +311,11 @@ pub fn matrix_vector_ntt_into<const K: usize, const L: usize>(
             }
             #[cfg(feature = "zeroize")]
             {
-                use zeroize::Zeroize;
                 let mut t = multiply_ntt(&m[i][j], &v[j]);
                 let mut s = add_poly(&out[i], &t);
                 out[i] = s;
-                t.zeroize();
-                s.zeroize();
+                crate::wipe::wipe_poly(&mut t);
+                crate::wipe::wipe_poly(&mut s);
             }
             j += 1;
         }
@@ -363,10 +359,7 @@ pub fn ntt_vec_into<const N: usize>(v: &[[u32; 256]; N], out: &mut [[u32; 256]; 
         ntt_in_place(&mut t);
         out[i] = t;
         #[cfg(feature = "zeroize")]
-        {
-            use zeroize::Zeroize;
-            t.zeroize();
-        }
+        crate::wipe::wipe_poly(&mut t);
         i += 1;
     }
 }

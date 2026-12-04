@@ -1,0 +1,214 @@
+== 1. smoke drivers: probe functions and entrypoint descriptors of zeroize_u8_* and wipe_bytes_*
+-- smoke default (ELF 347b47c010d79ce29eab2954e76dcba25851d1ee72a69ddca6d0ee5535c3155e)
+0000000000238d50 t _RNvNtCs<hash>_6driver14zeroize_probes12wipe_bytes_8
+0000000000238e10 t _RNvNtCs<hash>_6driver14zeroize_probes13wipe_bytes_66
+0000000000200270 r _RNvNtCs<hash>_6driver14zeroize_probes45___checkct_entrypoint_descriptor__wipe_bytes_8
+000000000020028c r _RNvNtCs<hash>_6driver14zeroize_probes45___checkct_entrypoint_descriptor__zeroize_u8_8
+00000000002002a8 r _RNvNtCs<hash>_6driver14zeroize_probes46___checkct_entrypoint_descriptor__wipe_bytes_66
+00000000002002c4 r _RNvNtCs<hash>_6driver14zeroize_probes46___checkct_entrypoint_descriptor__zeroize_u8_66
+-- smoke nearcore-exact-novec (ELF 9cf0f31c968f01577f2fb3bc7b8a7ac73edf2ac0839be24ed98c58a733d76b87)
+000000000022f9e0 t _RNvNtCs<hash>_6driver14zeroize_probes12wipe_bytes_8
+000000000022faa0 t _RNvNtCs<hash>_6driver14zeroize_probes13wipe_bytes_66
+0000000000200270 r _RNvNtCs<hash>_6driver14zeroize_probes45___checkct_entrypoint_descriptor__wipe_bytes_8
+000000000020028c r _RNvNtCs<hash>_6driver14zeroize_probes45___checkct_entrypoint_descriptor__zeroize_u8_8
+00000000002002a8 r _RNvNtCs<hash>_6driver14zeroize_probes46___checkct_entrypoint_descriptor__wipe_bytes_66
+00000000002002c4 r _RNvNtCs<hash>_6driver14zeroize_probes46___checkct_entrypoint_descriptor__zeroize_u8_66
+== 2. zero-immediate stores (movb/movw/movl/movq $0x0 to memory) per function
+-- x86_64-default-zeroize (ELF f43432860723d7175d966052effd33f2d11a43dd1906490d6f2800d7b9b36705)
+   driver::sampling::sample_in_ball: 38 zero stores, of them 8 movb; 193 instructions
+   driver::sampling::rej_bounded_poly: 29 zero stores, of them 0 movb; 240 instructions
+   driver::sampling::expand_s_into::<4, 4>: 67 zero stores, of them 66 movb; 194 instructions
+-- x86_64-nearcore-exact-novec-zeroize (ELF 600940e121a613bf0e6aa7a248d63802cad636952ead58f6ea3b97013642d7fe)
+   driver::sampling::sample_in_ball: 30 zero stores, of them 1 movb; 152 instructions
+   driver::sampling::rej_bounded_poly: 29 zero stores, of them 2 movb; 213 instructions
+   driver::sampling::expand_s_into::<4, 4>: 67 zero stores, of them 66 movb; 189 instructions
+== 3. sample_in_ball: every instruction that addresses the stack frame directly (N(%rsp)); the sponge lanes through (%rsp,%rdi,8) left out
+   (Not every store: an access through a register that holds a frame address, such as %r15 = %rsp+0x10, does not match.
+   The block at the end of this section, added after the run, covers that for the nearcore-exact-novec ELF.)
+## x86_64-default-zeroize (ELF f43432860723d7175d966052effd33f2d11a43dd1906490d6f2800d7b9b36705)
+000000000023b3f0 <driver::sampling::sample_in_ball>:
+  23b414:	call   *0x4970e(%rip)        # 284b28 <memset+0x1048>
+  23b41d:	movaps %xmm0,0xd0(%rsp)
+  23b425:	movaps %xmm0,0xc0(%rsp)
+  23b42d:	movaps %xmm0,0xb0(%rsp)
+  23b435:	movaps %xmm0,0xa0(%rsp)
+  23b43d:	movaps %xmm0,0x90(%rsp)
+  23b445:	movaps %xmm0,0x80(%rsp)
+  23b44d:	movaps %xmm0,0x70(%rsp)
+  23b452:	movaps %xmm0,0x60(%rsp)
+  23b457:	movaps %xmm0,0x50(%rsp)
+  23b45c:	movaps %xmm0,0x40(%rsp)
+  23b461:	movaps %xmm0,0x30(%rsp)
+  23b466:	movaps %xmm0,0x20(%rsp)
+  23b46b:	movaps %xmm0,0x10(%rsp)
+  23b470:	movq   $0x88,0xe0(%rsp)
+  23b47c:	lea    0x10(%rsp),%rdi
+  23b487:	call   279890 <<driver::keccak::Shake>::absorb>
+  23b48c:	mov    0xd8(%rsp),%rcx
+  23b4b8:	mov    0xe0(%rsp),%rcx
+  23b4e7:	lea    0x10(%rsp),%r15
+  23b4ef:	call   281710 <driver::keccak::keccak_f1600>
+  23b4f4:	movq   $0x0,0xd8(%rsp)
+  23b500:	movq   $0x0,0x8(%rsp)
+  23b533:	mov    %rdi,0xd8(%rsp)
+  23b544:	cmp    0xe0(%rsp),%rdi
+  23b551:	call   281710 <driver::keccak::keccak_f1600>
+  23b556:	movq   $0x0,0xd8(%rsp)
+  23b56e:	mov    0xe0(%rsp),%rax
+  23b5ca:	mov    0x8(%rsp),%r13
+  23b5cf:	lea    0x10(%rsp),%r14
+  23b5e3:	call   281710 <driver::keccak::keccak_f1600>
+  23b5e8:	movq   $0x0,0xd8(%rsp)
+  23b60a:	mov    %rdi,0xd8(%rsp)
+  23b61a:	cmp    0xe0(%rsp),%rdi
+  23b65f:	movq   $0x0,0x10(%rsp)
+  23b668:	movq   $0x0,0x18(%rsp)
+  23b671:	movq   $0x0,0x20(%rsp)
+  23b67a:	movq   $0x0,0x28(%rsp)
+  23b683:	movq   $0x0,0x30(%rsp)
+  23b68c:	movq   $0x0,0x38(%rsp)
+  23b695:	movq   $0x0,0x40(%rsp)
+  23b69e:	movq   $0x0,0x48(%rsp)
+  23b6a7:	movq   $0x0,0x50(%rsp)
+  23b6b0:	movq   $0x0,0x58(%rsp)
+  23b6b9:	movq   $0x0,0x60(%rsp)
+  23b6c2:	movq   $0x0,0x68(%rsp)
+  23b6cb:	movq   $0x0,0x70(%rsp)
+  23b6d4:	movq   $0x0,0x78(%rsp)
+  23b6dd:	movq   $0x0,0x80(%rsp)
+  23b6e9:	movq   $0x0,0x88(%rsp)
+  23b6f5:	movq   $0x0,0x90(%rsp)
+  23b701:	movq   $0x0,0x98(%rsp)
+  23b70d:	movq   $0x0,0xa0(%rsp)
+  23b719:	movq   $0x0,0xa8(%rsp)
+  23b725:	movq   $0x0,0xb0(%rsp)
+  23b731:	movq   $0x0,0xb8(%rsp)
+  23b73d:	movq   $0x0,0xc0(%rsp)
+  23b749:	movq   $0x0,0xc8(%rsp)
+  23b755:	movq   $0x0,0xd0(%rsp)
+  23b761:	movq   $0x0,0xd8(%rsp)
+  23b76d:	movb   $0x0,0x8(%rsp)
+  23b772:	movb   $0x0,0x9(%rsp)
+  23b777:	movb   $0x0,0xa(%rsp)
+  23b77c:	movb   $0x0,0xb(%rsp)
+  23b781:	movb   $0x0,0xc(%rsp)
+  23b786:	movb   $0x0,0xd(%rsp)
+  23b78b:	movb   $0x0,0xe(%rsp)
+  23b790:	movb   $0x0,0xf(%rsp)
+  23b7a9:	ret
+  23b7b7:	call   283a28 <core::panicking::panic_bounds_check>
+  23b7ca:	call   283a28 <core::panicking::panic_bounds_check>
+  23b7d9:	call   283a28 <core::panicking::panic_bounds_check>
+## x86_64-nearcore-exact-novec-zeroize (ELF 600940e121a613bf0e6aa7a248d63802cad636952ead58f6ea3b97013642d7fe)
+000000000025d9c0 <driver::sampling::sample_in_ball>:
+  25d9e4:	call   *0xc8de(%rip)        # 26a2c8 <memset+0x1048>
+  25d9ee:	vmovups %ymm0,0xc0(%rsp)
+  25d9f7:	vmovups %ymm0,0xb0(%rsp)
+  25da00:	vmovups %ymm0,0x90(%rsp)
+  25da09:	vmovups %ymm0,0x70(%rsp)
+  25da0f:	vmovups %ymm0,0x50(%rsp)
+  25da15:	vmovups %ymm0,0x30(%rsp)
+  25da1b:	vmovups %ymm0,0x10(%rsp)
+  25da21:	movq   $0x88,0xe0(%rsp)
+  25da2d:	lea    0x10(%rsp),%rdi
+  25da3b:	call   22d940 <<driver::keccak::Shake>::absorb>
+  25da40:	mov    0xd8(%rsp),%rax
+  25da6d:	mov    0xe0(%rsp),%rcx
+  25daa8:	lea    0x10(%rsp),%r15
+  25dab0:	call   2517a0 <driver::keccak::keccak_f1600>
+  25dab5:	movq   $0x0,0xd8(%rsp)
+  25dac1:	movq   $0x0,0x8(%rsp)
+  25daca:	lea    0x8(%rsp),%rsi
+  25dad7:	call   22da80 <<driver::keccak::Shake>::squeeze>
+  25dadc:	mov    0x8(%rsp),%r13
+  25db2c:	movb   $0x0,0x7(%rsp)
+  25db39:	lea    0x7(%rsp),%rsi
+  25db3e:	call   22da80 <<driver::keccak::Shake>::squeeze>
+  25db43:	movzbl 0x7(%rsp),%ecx
+  25db4d:	mov    0xd8(%rsp),%rax
+  25db63:	call   2517a0 <driver::keccak::keccak_f1600>
+  25db68:	movq   $0x0,0xd8(%rsp)
+  25db89:	mov    %rax,0xd8(%rsp)
+  25db9d:	cmp    0xe0(%rsp),%rax
+  25dbbb:	call   269246 <core::panicking::panic_bounds_check>
+  25dbc0:	movq   $0x0,0x10(%rsp)
+  25dbc9:	movq   $0x0,0x18(%rsp)
+  25dbd2:	movq   $0x0,0x20(%rsp)
+  25dbdb:	movq   $0x0,0x28(%rsp)
+  25dbe4:	movq   $0x0,0x30(%rsp)
+  25dbed:	movq   $0x0,0x38(%rsp)
+  25dbf6:	movq   $0x0,0x40(%rsp)
+  25dbff:	movq   $0x0,0x48(%rsp)
+  25dc08:	movq   $0x0,0x50(%rsp)
+  25dc11:	movq   $0x0,0x58(%rsp)
+  25dc1a:	movq   $0x0,0x60(%rsp)
+  25dc23:	movq   $0x0,0x68(%rsp)
+  25dc2c:	movq   $0x0,0x70(%rsp)
+  25dc35:	movq   $0x0,0x78(%rsp)
+  25dc3e:	movq   $0x0,0x80(%rsp)
+  25dc4a:	movq   $0x0,0x88(%rsp)
+  25dc56:	movq   $0x0,0x90(%rsp)
+  25dc62:	movq   $0x0,0x98(%rsp)
+  25dc6e:	movq   $0x0,0xa0(%rsp)
+  25dc7a:	movq   $0x0,0xa8(%rsp)
+  25dc86:	movq   $0x0,0xb0(%rsp)
+  25dc92:	movq   $0x0,0xb8(%rsp)
+  25dc9e:	movq   $0x0,0xc0(%rsp)
+  25dcaa:	movq   $0x0,0xc8(%rsp)
+  25dcb6:	movq   $0x0,0xd0(%rsp)
+  25dcc2:	movq   $0x0,0xd8(%rsp)
+  25dcdf:	ret
+  25dce0:	call   269240 <core::panicking::panic>
+-- added after the run, from sib-recheck.log (the driver rebuilt at the same source, same ELF hash 600940e1...):
+   frame addresses the function loads into registers (lea N(%rsp),%reg):
+  25da2d:	lea    0x10(%rsp),%rdi
+  25daa8:	lea    0x10(%rsp),%r15
+  25daca:	lea    0x8(%rsp),%rsi
+  25db39:	lea    0x7(%rsp),%rsi
+   the full tail of the function, from the last test of the rejection loop to ret (the loop exits to 25dbc0):
+  25db9d:	cmp    0xe0(%rsp),%rax
+  25dba5:	je     25db60 <driver::sampling::sample_in_ball+0x1a0>
+  25dba7:	mov    %rax,%rdi
+  25dbaa:	shr    $0x3,%rdi
+  25dbae:	cmp    $0xc8,%rax
+  25dbb4:	jb     25db78 <driver::sampling::sample_in_ball+0x1b8>
+  25dbb6:	mov    $0x19,%esi
+  25dbbb:	call   269246 <core::panicking::panic_bounds_check>
+  25dbc0:	movq   $0x0,0x10(%rsp)
+  25dbc9:	movq   $0x0,0x18(%rsp)
+  25dbd2:	movq   $0x0,0x20(%rsp)
+  25dbdb:	movq   $0x0,0x28(%rsp)
+  25dbe4:	movq   $0x0,0x30(%rsp)
+  25dbed:	movq   $0x0,0x38(%rsp)
+  25dbf6:	movq   $0x0,0x40(%rsp)
+  25dbff:	movq   $0x0,0x48(%rsp)
+  25dc08:	movq   $0x0,0x50(%rsp)
+  25dc11:	movq   $0x0,0x58(%rsp)
+  25dc1a:	movq   $0x0,0x60(%rsp)
+  25dc23:	movq   $0x0,0x68(%rsp)
+  25dc2c:	movq   $0x0,0x70(%rsp)
+  25dc35:	movq   $0x0,0x78(%rsp)
+  25dc3e:	movq   $0x0,0x80(%rsp)
+  25dc4a:	movq   $0x0,0x88(%rsp)
+  25dc56:	movq   $0x0,0x90(%rsp)
+  25dc62:	movq   $0x0,0x98(%rsp)
+  25dc6e:	movq   $0x0,0xa0(%rsp)
+  25dc7a:	movq   $0x0,0xa8(%rsp)
+  25dc86:	movq   $0x0,0xb0(%rsp)
+  25dc92:	movq   $0x0,0xb8(%rsp)
+  25dc9e:	movq   $0x0,0xc0(%rsp)
+  25dcaa:	movq   $0x0,0xc8(%rsp)
+  25dcb6:	movq   $0x0,0xd0(%rsp)
+  25dcc2:	movq   $0x0,0xd8(%rsp)
+  25dcce:	add    $0xe8,%rsp
+  25dcd5:	pop    %rbx
+  25dcd6:	pop    %r12
+  25dcd8:	pop    %r13
+  25dcda:	pop    %r14
+  25dcdc:	pop    %r15
+  25dcde:	pop    %rbp
+  25dcdf:	ret
+  25dce0:	call   269240 <core::panicking::panic>
+== 4. OOM kills of the job's window (2026-12-04 02:39:37 to 04:48:50, box time) and their containers
+   6 kills in the memory cgroup of container 9c809a6fc3c8: expanda-1-x86_64-nearcore-exact-novec-zeroize
+POST-READS END

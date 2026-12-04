@@ -17,6 +17,8 @@ use crate::ntt::ntt_vec;
 use crate::params::Params;
 use crate::rounding::{make_hint, poly_high_bits, poly_low_bits, vec_infinity_norm};
 use crate::sampling::{expand_a, expand_mask, sample_in_ball};
+#[cfg(feature = "zeroize")]
+use crate::wipe::{wipe_bytes, wipe_hint, wipe_poly, wipe_vec};
 
 /// Steps 18–21: ⟨⟨cs1⟩⟩, ⟨⟨cs2⟩⟩, z, w − ⟨⟨cs2⟩⟩ and r0, written into the caller's `z`, `w_cs2` and `r0` (every entry is
 /// overwritten, so their previous contents do not matter). The caller owns the three buffers, so with the `zeroize`
@@ -59,22 +61,20 @@ pub(crate) fn response_into<const K: usize, const L: usize>(
         }
         #[cfg(feature = "zeroize")]
         {
-            use zeroize::Zeroize;
             let mut t = sub_poly(&w[i], &cs2[i]);
             w_cs2[i] = t;
-            t.zeroize();
+            wipe_poly(&mut t);
             let mut u = poly_low_bits(p, &w_cs2[i]);
             r0[i] = u;
-            u.zeroize();
+            wipe_poly(&mut u);
         }
         i += 1;
     }
     // ⟨⟨cs1⟩⟩ and ⟨⟨cs2⟩⟩ are secret and dead here; z, w − ⟨⟨cs2⟩⟩ and r0 are the caller's to wipe.
     #[cfg(feature = "zeroize")]
     {
-        use zeroize::Zeroize;
-        cs1.zeroize();
-        cs2.zeroize();
+        wipe_vec(&mut cs1);
+        wipe_vec(&mut cs2);
     }
 }
 
@@ -144,7 +144,7 @@ pub(crate) fn hint_step<const K: usize>(
 /// the secret vectors of the attempt (y, ŷ, w, w1, ĉ, ⟨⟨cs1⟩⟩, ⟨⟨cs2⟩⟩, w − ⟨⟨cs2⟩⟩, r0, ⟨⟨ct0⟩⟩) and, when the attempt is
 /// rejected, also z, h and c̃, which are only published for an accepted attempt. For that, the `zeroize` build calls
 /// `response_into` and `hint_step_into` on buffers `attempt` owns; the default build calls the by-value `response` and
-/// `hint_step`, which are those functions on fresh buffers (the Lean model is of the default build).
+/// `hint_step`, which are those functions on fresh buffers (`lean/ProofsZ` proves the two builds' `attempt` equal).
 #[allow(clippy::type_complexity)]
 fn attempt<const K: usize, const L: usize>(
     p: &Params,
@@ -172,10 +172,7 @@ fn attempt<const K: usize, const L: usize>(
     #[cfg(not(feature = "zeroize"))]
     let w_hat = matrix_vector_ntt::<K, L>(a_hat, &ntt_vec(&y));
     #[cfg(feature = "zeroize")]
-    {
-        use zeroize::Zeroize;
-        y_hat.zeroize();
-    }
+    wipe_vec(&mut y_hat);
     #[cfg_attr(not(feature = "zeroize"), allow(unused_mut))]
     let mut w = [[0u32; 256]; K];
     #[cfg_attr(not(feature = "zeroize"), allow(unused_mut))]
@@ -197,10 +194,7 @@ fn attempt<const K: usize, const L: usize>(
         i += 1;
     }
     #[cfg(feature = "zeroize")]
-    {
-        use zeroize::Zeroize;
-        w_hat.zeroize();
-    }
+    wipe_vec(&mut w_hat);
     // 15: c̃ ← H(μ || w1Encode(w1), λ/4)
     let mut w1_enc = [0u8; 8 * 192];
     w1_encode(p, &w1, &mut w1_enc);
@@ -213,10 +207,9 @@ fn attempt<const K: usize, const L: usize>(
     // w1 comes from the secret mask y, and c̃ is only published if the attempt is accepted.
     #[cfg(feature = "zeroize")]
     {
-        use zeroize::Zeroize;
         h.wipe();
-        w1_enc.zeroize();
-        w1.zeroize();
+        wipe_bytes(&mut w1_enc);
+        wipe_vec(&mut w1);
     }
     // 16–17: c ← SampleInBall(c̃); ĉ ← NTT(c)
     #[cfg(not(feature = "zeroize"))]
@@ -229,7 +222,7 @@ fn attempt<const K: usize, const L: usize>(
     #[cfg(feature = "zeroize")]
     let mut c_hat = c;
     #[cfg(feature = "zeroize")]
-    zeroize::Zeroize::zeroize(&mut c);
+    wipe_poly(&mut c);
     #[cfg(feature = "zeroize")]
     ntt_in_place(&mut c_hat);
     // 18–21: z, w − ⟨⟨cs2⟩⟩, r0
@@ -246,7 +239,11 @@ fn attempt<const K: usize, const L: usize>(
     // 23: reject on ‖z‖∞ ≥ γ1 − β or ‖r0‖∞ ≥ γ2 − β
     if vec_infinity_norm(&z) >= p.gamma1 - p.beta || vec_infinity_norm(&r0) >= p.gamma2 - p.beta {
         #[cfg(feature = "zeroize")]
-        wipe_attempt::<K, L>(&mut y, &mut w, &mut c_hat, &mut w_cs2, &mut r0, Some((&mut c_tilde, &mut z)));
+        {
+            wipe_attempt::<K, L>(&mut y, &mut w, &mut c_hat, &mut w_cs2, &mut r0);
+            wipe_bytes(&mut c_tilde);
+            wipe_vec(&mut z);
+        }
         return None;
     }
     // 25–26: ct0, h, number of ones
@@ -262,26 +259,26 @@ fn attempt<const K: usize, const L: usize>(
     if vec_infinity_norm(&ct0) >= p.gamma2 || ones > p.omega {
         #[cfg(feature = "zeroize")]
         {
-            use zeroize::Zeroize;
-            wipe_attempt::<K, L>(&mut y, &mut w, &mut c_hat, &mut w_cs2, &mut r0, Some((&mut c_tilde, &mut z)));
-            ct0.zeroize();
-            hint.zeroize();
+            wipe_attempt::<K, L>(&mut y, &mut w, &mut c_hat, &mut w_cs2, &mut r0);
+            wipe_bytes(&mut c_tilde);
+            wipe_vec(&mut z);
+            wipe_vec(&mut ct0);
+            wipe_hint(&mut hint);
         }
         return None;
     }
     // Accepted: c̃, z and h are the signature; everything else is secret.
     #[cfg(feature = "zeroize")]
     {
-        use zeroize::Zeroize;
-        wipe_attempt::<K, L>(&mut y, &mut w, &mut c_hat, &mut w_cs2, &mut r0, None);
-        ct0.zeroize();
+        wipe_attempt::<K, L>(&mut y, &mut w, &mut c_hat, &mut w_cs2, &mut r0);
+        wipe_vec(&mut ct0);
     }
     Some((c_tilde, z, hint))
 }
 
-/// Zeroizes the secret per-attempt vectors of `attempt` that are dead at one of its exits: y, w, ĉ, w − ⟨⟨cs2⟩⟩ and r0,
-/// and, for a rejected attempt (`rejected` is `Some`), also c̃ and z, which are only published for an accepted one.
-/// Only compiled with the `zeroize` feature; outside the Lean proof.
+/// Zeroizes the secret per-attempt vectors of `attempt` that are dead at each of its exits: y, w, ĉ, w − ⟨⟨cs2⟩⟩ and r0.
+/// A rejected attempt also wipes c̃ and z, which are only published for an accepted one. Only compiled with the `zeroize`
+/// feature.
 #[cfg(feature = "zeroize")]
 fn wipe_attempt<const K: usize, const L: usize>(
     y: &mut [[u32; 256]; L],
@@ -289,18 +286,12 @@ fn wipe_attempt<const K: usize, const L: usize>(
     c_hat: &mut [u32; 256],
     w_cs2: &mut [[u32; 256]; K],
     r0: &mut [[u32; 256]; K],
-    rejected: Option<(&mut [u8; 64], &mut [[u32; 256]; L])>,
 ) {
-    use zeroize::Zeroize;
-    y.zeroize();
-    w.zeroize();
-    c_hat.zeroize();
-    w_cs2.zeroize();
-    r0.zeroize();
-    if let Some((c_tilde, z)) = rejected {
-        c_tilde.zeroize();
-        z.zeroize();
-    }
+    wipe_vec(y);
+    wipe_vec(w);
+    wipe_poly(c_hat);
+    wipe_vec(w_cs2);
+    wipe_vec(r0);
 }
 
 /// Whether the κ budget allows another attempt at `kappa`: ExpandMask uses the 16-bit nonces κ, …, κ + ℓ − 1, so they
@@ -316,7 +307,7 @@ pub fn more_attempts<const L: usize>(kappa: u32) -> bool {
 /// private to the crate; the `api` module wraps this type per parameter set.
 ///
 /// Secret material: ŝ1, ŝ2, t̂0 and K. With the `zeroize` feature, dropping it wipes them (the `Drop` impl is
-/// `cfg`-gated, so it is outside the Lean model, which has no `Drop`). Not wiped: Â and tr (public). Copies the
+/// `cfg`-gated and outside the extraction, which has no `Drop`; the wipe it calls is proved). Not wiped: Â and tr. Copies the
 /// compiler makes when this value is moved are not wiped and are the caller's concern; `prepare_sk_into` builds the
 /// secrets in place, so there is no copy inside the library.
 ///
@@ -388,16 +379,23 @@ impl crate::api::SigningKey87 {
     }
 }
 
+/// Wipes ŝ1, ŝ2, t̂0 and K of a prepared key (Â and tr are public): what dropping it does with the `zeroize` feature.
+/// Extracted and proved (`lean/ProofsZ/Wipe.lean`); the `Drop` impl below, which Aeneas cannot model, is one call of it.
 #[cfg(feature = "zeroize")]
+#[cfg_attr(miri, allow(dead_code))]
+pub(crate) fn wipe_prepared_sk<const K: usize, const L: usize>(ps: &mut PreparedSk<K, L>) {
+    wipe_vec(&mut ps.s1_hat);
+    wipe_vec(&mut ps.s2_hat);
+    wipe_vec(&mut ps.t0_hat);
+    wipe_bytes(&mut ps.key);
+}
+
+/// Wipes the secret fields when the prepared key is dropped (`wipe_prepared_sk`). Outside the extraction
+/// (`cfg(not(miri))`): Aeneas has no `Drop`. Copies the compiler makes of the struct (moves) are not wiped.
+#[cfg(all(feature = "zeroize", not(miri)))]
 impl<const K: usize, const L: usize> Drop for PreparedSk<K, L> {
-    /// Wipes ŝ1, ŝ2, t̂0 and K (Â and tr are public). Outside the Lean proof: Aeneas models neither `Drop` nor
-    /// volatile writes. Copies the compiler makes of the struct (moves) are not wiped.
     fn drop(&mut self) {
-        use zeroize::Zeroize;
-        self.s1_hat.zeroize();
-        self.s2_hat.zeroize();
-        self.t0_hat.zeroize();
-        self.key.zeroize();
+        wipe_prepared_sk(self);
     }
 }
 
@@ -461,14 +459,12 @@ pub fn prepare_sk_into<const K: usize, const L: usize>(p: &Params, sk: &[u8], ou
 }
 
 /// Zeroizes the decoded secret key of `prepare_sk_into` (K, s1, s2, t0). Only compiled with the `zeroize` feature.
-/// Outside the Lean proof (see `PreparedSk`'s `Drop`).
 #[cfg(feature = "zeroize")]
 fn wipe_decoded<const K: usize, const L: usize>(key: &mut SecretKey<K, L>) {
-    use zeroize::Zeroize;
-    key.key.zeroize();
-    key.s1.zeroize();
-    key.s2.zeroize();
-    key.t0.zeroize();
+    wipe_bytes(&mut key.key);
+    wipe_vec(&mut key.s1);
+    wipe_vec(&mut key.s2);
+    wipe_vec(&mut key.t0);
 }
 
 /// Steps 6-33 of Algorithm 7 on a prepared key: μ, ρ″, the rejection loop and sigEncode. Same contract as
@@ -523,14 +519,13 @@ pub fn sign_prepared_internal<const K: usize, const L: usize>(
     false
 }
 
-/// Zeroizes ρ″ (Algorithm 7 step 7). Only compiled with the `zeroize` feature; outside the Lean proof.
+/// Zeroizes ρ″ (Algorithm 7 step 7). Only compiled with the `zeroize` feature.
 /// The per-attempt secrets are wiped by `attempt` itself on every exit (`wipe_attempt`); this one value outlives the
 /// attempts and is wiped when the loop ends. Not wiped: z, c̃ and h of the accepted attempt (they are the signature),
 /// and anything the compiler keeps in registers or spills into unnamed temporaries.
 #[cfg(feature = "zeroize")]
 fn wipe_rho_pp(rho_pp: &mut [u8; 64]) {
-    use zeroize::Zeroize;
-    rho_pp.zeroize();
+    wipe_bytes(rho_pp);
 }
 
 /// Algorithm 7 ML-DSA.Sign_internal(sk, M′, rnd) with M′ = `m_prefix` ‖ `m` (the external API passes

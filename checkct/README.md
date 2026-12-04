@@ -2,7 +2,8 @@
 
 Port of the RustCrypto `ml-dsa/checkct` harness (signatures repo, rev a3690c4) to this crate. The driver
 `#[path]`-includes the crate sources unchanged (`params`, `field`, `rounding`, `ntt`, `keccak`, `keccak4`, `encode`, `sampling`,
-`keygen`, `sign`, `verify`, `verify_arith`, `api`; the
+`keygen`, `sign`, `verify`, `verify_arith`, `api`; with `ZEROIZE=1` also `wipe`, and `api` is then `api_cleared.rs` in front of
+`api.rs` as `api_raw`, as `src/lib.rs` declares them with the feature; the
 crate is `no_std` with no dependencies, so no shims are needed), marks every probe input secret through the `__checkct_private_rand` hook, and lets BINSEC (via `cargo-checkct`) symbolically
 execute the compiled release binary, flagging any secret-dependent branch, memory access, or division operand.
 
@@ -28,6 +29,22 @@ crate's workspace and the main `Cargo.toml` needed no `exclude`. `src/` is not e
 > thumbv7em, riscv32imac and AArch64 `NONEON=1`, plus the whole-Sign censuses that finished. The per-cell files (`*.verdicts.tsv`, `*.summary.txt` with the SHA-256 of each analyzed
 > ELF and script, `*.header.txt`, `*.unknowns.txt`, `driver-sha256.txt`, the compared verdicts) are in `results/sweep-1d8b5c5/`; `docs/assurance-history.md` section 4, "Round 13", reads them. `sweep-compare.py`
 > compares two verdict files probe by probe and `sweep-post.sh` produces a cell's files from its log.
+
+> **The source of b53758e (zeroize wipes, stack-clearing `api` wrappers).** `results/zeroize-stack-b53758e/` carries the sweep's
+> default-build verdicts to that source (the driver of each of the ten default-build cells identical, function by function, to the
+> 7b5485d driver; `compare-code.sh` agrees for the default profile) and reruns the two `ZEROIZE=1` cells and the whole-function
+> probes on it: 122/11 of 133 and 121/11 of 132 secure / expected insecure, no verdict changed from `results/zeroize-probes-40a875f/`.
+> In a `ZEROIZE=1` driver the probes that enter through `api` run the shipped wrappers with their `zeroize_stack`.
+>
+> **The source of c53ee71 (an optimization barrier in each wipe).** `results/zeroize-stack-c53ee71/` does the same for c53ee71,
+> whose barrier restores the sign-bit wipe of `sample_in_ball` that LLVM 22.1.2 deleted in the rustc 1.95.0 builds of b53758e (see
+> that directory's README). The default-build cells are again identical, function by function, to the 7b5485d drivers, and the
+> zeroize cells and whole-function probes give the same verdicts as at b53758e: 122/11 of 133 and 121/11 of 132.
+>
+> **The merge of fa5df5c (481ad85).** `results/zeroize-verify-mont-481ad85/` rebuilds every cell's driver from c53ee71 and from
+> 481ad85, which differ in code only in verify's two files: 11 of 12 are byte-identical, and the `ZEROIZE=1` `default` driver has
+> the same code and data (its symbol table differs in the names of five local constants). Every rebuilt c53ee71 driver has a hash
+> that `results/zeroize-stack-c53ee71/` records, so its verdicts carry over.
 
 ## Running
 
@@ -118,7 +135,7 @@ comparison below is probe by probe against its TSVs.
 Method: `run-select.sh` (AArch64: `aarch64.sh` with `NONEON=1`), `ONLY=.`, one container per target and profile,
 `EXCLUDE=census_sign` (the censuses ran separately, below; with `ZEROIZE=1` since the zeroize probes, use
 `EXCLUDE='census_sign|whole_'`, since the `whole_*` probes need up to 7 GB each and run separately, see
-`results/zeroize-probes-40a875f/`). The x86_64 checkct-profile, `nearcore`, `dispatch` and
+`results/zeroize-probes-40a875f/`, `results/zeroize-stack-b53758e/` and `results/zeroize-stack-c53ee71/`). The x86_64 checkct-profile, `nearcore`, `dispatch` and
 `nearcore-dispatch` runs, thumbv7em, riscv32imac and AArch64: `TIMEOUT=3600`, `JOBS=4`, 32 GB cap per container. The three
 `nearcore-exact*` runs: `TIMEOUT=600`, `JOBS=8`, 8 GB cap (a first pass with a 20 GB cap kept no driver binaries, which `unknowns.py`
 needs, and was rerun with `OUT` set; the rerun is the recorded one). Up to eight containers ran at the same time on one Linux machine

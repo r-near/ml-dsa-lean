@@ -1,0 +1,79 @@
+# Extraction roots of the `zeroize` build (scripts/extract.py --features zeroize -> lean/ImplZ), one fully qualified Rust
+# path per line. The same roots as scripts/extract-roots.txt, except that the functions `api` re-exports unchanged
+# (src/api_cleared.rs, `pub use crate::api_raw::{..}`) are named where they are defined, `api_raw`: Charon names an item
+# by its definition, not by a re-export. scripts/extract.py checks that every public api function is a root.
+ml_dsa_lean::api::sign_internal_44
+ml_dsa_lean::api::sign_internal_65
+ml_dsa_lean::api::sign_internal_87
+ml_dsa_lean::rounding::power2round
+ml_dsa_lean::sampling::rej_ntt_poly
+ml_dsa_lean::encode::pk_encode
+ml_dsa_lean::encode::pk_decode
+ml_dsa_lean::encode::sk_encode
+ml_dsa_lean::encode::sig_decode
+ml_dsa_lean::sampling::expand_s
+ml_dsa_lean::rounding::poly_use_hint
+ml_dsa_lean::rounding::poly_power2round
+ml_dsa_lean::keygen::keygen_internal
+ml_dsa_lean::verify::verify_internal
+ml_dsa_lean::verify::prepare_vk
+ml_dsa_lean::api::keygen_44
+ml_dsa_lean::api::sign_44
+ml_dsa_lean::api_raw::verify_44
+ml_dsa_lean::api_raw::verify_internal_44
+ml_dsa_lean::api::keygen_65
+ml_dsa_lean::api::sign_65
+ml_dsa_lean::api_raw::verify_65
+ml_dsa_lean::api_raw::verify_internal_65
+ml_dsa_lean::api::keygen_87
+ml_dsa_lean::api::sign_87
+ml_dsa_lean::api_raw::verify_87
+ml_dsa_lean::api_raw::verify_internal_87
+ml_dsa_lean::api::sk_is_well_formed_44
+ml_dsa_lean::api::sk_is_well_formed_65
+ml_dsa_lean::api::sk_is_well_formed_87
+ml_dsa_lean::api::pk_from_sk_44
+ml_dsa_lean::api::pk_from_sk_65
+ml_dsa_lean::api::pk_from_sk_87
+ml_dsa_lean::api_raw::verifying_key_44
+ml_dsa_lean::api_raw::verify_prepared_44
+ml_dsa_lean::api_raw::verify_internal_prepared_44
+ml_dsa_lean::api_raw::verifying_key_65
+ml_dsa_lean::api_raw::verify_prepared_65
+ml_dsa_lean::api_raw::verify_internal_prepared_65
+ml_dsa_lean::api_raw::verifying_key_87
+ml_dsa_lean::api_raw::verify_prepared_87
+ml_dsa_lean::api_raw::verify_internal_prepared_87
+ml_dsa_lean::api::signing_key_44
+ml_dsa_lean::api::sign_prepared_44
+ml_dsa_lean::api::sign_internal_prepared_44
+ml_dsa_lean::api::signing_key_65
+ml_dsa_lean::api::sign_prepared_65
+ml_dsa_lean::api::sign_internal_prepared_65
+ml_dsa_lean::api::signing_key_87
+ml_dsa_lean::api::sign_prepared_87
+ml_dsa_lean::api::sign_internal_prepared_87
+# The Barrett reference product; no longer reachable from the API (the NTT uses mul_shoup and mul_mont), kept for Field.lean and the impl-eval differential.
+ml_dsa_lean::field::mul
+# By-value forms that no api function reaches any more (the secret paths use the `_into` forms, which write into a caller-owned buffer); kept because the proofs state the by-value forms (Proofs.sk_decode_spec, Proofs.scalar_vector_ntt_inverse_spec).
+ml_dsa_lean::encode::sk_decode
+ml_dsa_lean::ntt::scalar_vector_ntt_inverse
+ml_dsa_lean::keccak4::keccak_f1600_x4
+# Fast verify (docs/assurance-history.md section 1.9, lean/Proofs/Sample4.lean, lean/Proofs/FastVerify.lean): the 4-way ExpandA and verify body over keccak4::keccak_f1600_x4.
+ml_dsa_lean::sampling::rej_ntt_poly_x4
+ml_dsa_lean::sampling::expand_a_into_x4
+ml_dsa_lean::sampling::expand_a_x4
+ml_dsa_lean::sampling::expand_a_from_x4
+ml_dsa_lean::sampling::expand_a_tr_into_x4
+ml_dsa_lean::sampling::rej_ntt_poly_x3_tr
+ml_dsa_lean::verify::prepare_vk_into_x4
+ml_dsa_lean::verify::prepare_vk_x4
+ml_dsa_lean::verify::verify_internal_x4
+# The wipes of the zeroize build (src/wipe.rs; Shake::wipe is reached from the api): roots, so that each is extracted with its
+# zero theorem (lean/ProofsZ/Wipe.lean) whether or not a root reaches it. sign::wipe_prepared_sk is what the `Drop` of
+# PreparedSk calls; the `Drop` impl itself is outside the extraction (Aeneas has no `Drop`).
+ml_dsa_lean::wipe::wipe_bytes
+ml_dsa_lean::wipe::wipe_poly
+ml_dsa_lean::wipe::wipe_vec
+ml_dsa_lean::wipe::wipe_hint
+ml_dsa_lean::sign::wipe_prepared_sk

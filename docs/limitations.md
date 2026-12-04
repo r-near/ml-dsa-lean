@@ -34,12 +34,15 @@ input.
   has been cross-checked against test vectors and against ocaml-pq's independent transcription (proved equal in `xspec/`,
   with the qualifiers in [assurance.md](assurance.md) section 1.7: their Sign loop stops after 821 attempts, their key import
   rejects inconsistent keys that FIPS 204 accepts, and some directions assume their rejection samplers terminate).
-- **The `zeroize` feature is outside the proof.** The wipes are not modeled (Aeneas has no `Drop` and no volatile writes),
-  and with the feature on, KeyGen and `pk_from_sk_NN` compute t, t1 and t0 (KeyGen also s1 and s2) through `_into` variants
-  that only that build compiles (`keygen::compute_t_into`, `keygen::vec_power2round_into`, `sampling::expand_s_into`). The
-  theorems are about the default build, which runs the proved `compute_t`, `vec_power2round` and `expand_s`. The `zeroize`
-  build is checked by tests only: `scripts/ci.sh` steps `test-zeroize` and `test-zeroize-release` run the test suite, ACVP
-  and Wycheproof vectors included, with the feature on.
+- **The `zeroize` build is proved, but only for what a value model can say.** It is extracted on its own (`lean/ImplZ`), and
+  every definition is proved equal to the default build's, the `_into` variants included (`keygen::compute_t_into`,
+  `keygen::vec_power2round_into`, `sampling::expand_s_into`, the in-place NTTs). So its `api` functions carry the same
+  theorems (536 names, `lean/headline-theorems-zeroize.txt`; [assurance.md](assurance.md) section 1.9). Each wipe function is
+  proved to return its buffers all zero, and the extracted bodies show where they are called. Outside the extraction
+  (`cfg(not(miri))`), and changing no value: the optimization barrier and the volatile writes after each wipe, the `Drop` impl of the prepared signing key
+  (Aeneas has no `Drop`), and the stack clear of the `api` wrappers. **Not a theorem:** that no copy of a secret stays in a
+  dead stack frame, a register or anywhere else in memory. The model has values, not frames. The dead stack is checked by CI
+  (next section, and [assurance.md](assurance.md) section 5).
 - **Verify runs a 4-way body in every build, and rustc/LLVM compile it.** `verify_NN`, `verify_internal_NN` and `verifying_key_NN` call a 4-way body (4-way
   Keccak-f[1600], SHAKE128 and ExpandA, with `tr = H(pk, 64)` hashed in a spare lane); the prepared-key verify runs the scalar function. Lean proves the 4-way body equal to the
   scalar verify on every input, divergence included, and the public functions call it directly
@@ -63,26 +66,38 @@ found and fixed. The limits:
 
 - Verify, including the 4-way verify, handles only public data (public key, message, signature), so it has no probes and
   needs none. Sign and KeyGen do not call the 4-way body or the verify-only `poly_use_hint_pub` and `bit_unpack_pub`. The
-  full sweep was last rerun in round 13, at 1d8b5c5 (assurance-history.md section 4, "Round 13 BINSEC sweep"). Since then `src/` has changed beyond comments only in `zeroize`-gated code and in verify's arithmetic (below). At 7b5485d the
-  driver of each of that sweep's ten default-build cells is identical, function by function, to the rebuilt 1d8b5c5 driver, and every rebuilt driver has the hash of the ELF the sweep analyzed
-  (`../checkct/results/sweep-7b5485d/`; an address-masked comparison, not a verdict). Since 7b5485d, `src/` has changed beyond comments only in `src/verify.rs` and
-  `src/verify_arith.rs` (fa5df5c), on public data that no probe reaches, and every cell's driver built from fa5df5c is byte-identical to the one built before it
-  (`../checkct/results/verify-mont-fa5df5c/`; not a verdict). Since fa5df5c, `src/` has changed only in comments <!-- ct-sweep-claim: fa5df5ca7a6270b8585338b5ee31062e60922966 -->
-  (checked on every pull request against `../checkct/results/verify-mont-fa5df5c/src-code.json` by `scripts/check-ct-sweep-claim.py`). In the 1d8b5c5 sweep, the default-build code of the checkct driver is identical to fv-p11's in every
+  full sweep was last rerun in round 13, at 1d8b5c5 (assurance-history.md section 4, "Round 13 BINSEC sweep"). Since then `src/` has changed beyond comments only in `zeroize`-gated code (b53758e: the wipes
+  and the stack-clearing `api` wrappers; last in c53ee71: an optimization barrier in each wipe) and in verify's arithmetic (fa5df5c, merged at 481ad85). For each of that sweep's ten default-build cells, the c53ee71 driver is identical, function by function, to the rebuilt
+  7b5485d driver (`../checkct/results/zeroize-stack-c53ee71/`), and the 7b5485d driver to the rebuilt 1d8b5c5 driver, whose hash is that of the ELF the sweep analyzed
+  (`../checkct/results/sweep-7b5485d/`): two address-masked comparisons, not verdicts. Built from 481ad85, whose code differs from c53ee71's only in `src/verify.rs` and
+  `src/verify_arith.rs`, every cell's driver has the code and data of the c53ee71 one (byte-identical in 11 of 12 cells; in the `ZEROIZE=1` `default` cell only five
+  local symbol names differ), `../checkct/results/zeroize-verify-mont-481ad85/` (not a verdict). Since 481ad85, `src/` has changed only in comments <!-- ct-sweep-claim: 481ad8543864b782f998c011981a0f00a94abf1b -->
+  (checked on every pull request against `../checkct/results/zeroize-verify-mont-481ad85/src-code.json` by `scripts/check-ct-sweep-claim.py`). In the 1d8b5c5 sweep, the default-build code of the checkct driver is identical to fv-p11's in every
   function (`ntt::dispatch` was restored; an address-masked comparison, not a verdict), and every probe of the nine cells that have a counterpart in the earlier sweep has the verdict it had
   there (`default`, `nearcore`, `nearcore-exact`, `nearcore-exact-novec`, the two `zeroize` builds, thumbv7em, riscv32imac, AArch64 without NEON; `nearcore-novec` and the
   NTT probes of `avx2` and `nearcore-avx2` are new cells). The `unknown` cells are the known ones (cut paths at VEX instructions in `nearcore-exact` and the `avx2` profiles, solver stalls on riscv32imac and
   AArch64), and the whole-Sign censuses that did not finish or were not run are listed in that section. The `avx2` profiles are covered by their NTT probes only, and BINSEC cannot lift most of the vector code.
-- The two `zeroize` cells (x86_64 `default` and `nearcore-exact-novec` with `ZEROIZE=1`) were rerun in full at 7b5485d, with
-  the same verdicts as at 1d8b5c5 (`../checkct/results/sweep-7b5485d/`). The zeroize-only code added in between has its own
-  probes since (`../checkct/results/zeroize-probes-40a875f/`): `keygen::compute_t_into`, `keygen::vec_power2round_into` and
-  the wipes are secure in both cells; `sampling::expand_s_into` and `sampling::sample_in_ball` are insecure only at their
-  rejection tests, as expected. BINSEC stops at that first test, so the `sample_in_ball` wipe has a verdict only from its
-  standalone probes (secure) and from reading the object code. The other changed functions of the zeroize driver that only
-  the whole-Sign censuses reach (`encode::sig_encode`, `sign::sign_prepared_internal`) still have none: the zeroize cells
-  exclude the censuses.
-- The whole KeyGen, Sign and `pk_from_sk` functions have no verdict, and the glue between steps is covered by code reading
-  only. ExpandS is covered only through its per-nibble helper; its sampler loop branches on its public accept/reject
+- The two `zeroize` cells (x86_64 `default` and `nearcore-exact-novec` with `ZEROIZE=1`) were rerun in full on the c53ee71
+  source (`../checkct/results/zeroize-stack-c53ee71/`): 122/11 of 133 and 121/11 of 132 probes secure / expected insecure, no
+  `unknown` or `error`, and no verdict changed from the b53758e runs (`../checkct/results/zeroize-stack-b53758e/`) or the 40a875f
+  runs (`../checkct/results/zeroize-probes-40a875f/`). Their
+  probes of the zeroize-only code: `keygen::compute_t_into`, `keygen::vec_power2round_into` and the wipes (`Shake::wipe`, the
+  byte-array `Zeroize`, and `wipe_poly`, `wipe_vec` and `wipe_hint` of `src/wipe.rs`) are secure in both cells;
+  `sampling::expand_s_into` and `sampling::sample_in_ball` are insecure only at their rejection tests, as expected. In those
+  cells `api` is the stack-clearing `src/api_cleared.rs`: the `sk_is_well_formed_*` and `signing_key_*` probes run the wrapper
+  with its `zeroize_stack` and are secure in both cells; the other wrappers have no verdict (`keygen_44`'s probe stops at ExpandA,
+  and `keygen_65/87`, `sign_*`, `sign_internal_*`, `sign_prepared_*`, `sign_internal_prepared_*` and `pk_from_sk_*` have no
+  probe). BINSEC stops the samplers at their first rejection test, so the `sample_in_ball` wipe has no verdict in context, only
+  the standalone probes of the wipe primitives (secure) and a reading of the object code: the rustc 1.95.0 builds of b53758e
+  (`nearcore-exact`, the shipped nearcore configuration, and `nearcore-exact-novec`) did not wipe the sign bits, because LLVM
+  22.1.2's dead-store elimination dropped the volatile byte writes that followed `wipe_bytes`'s plain 8-byte assignment of zeros
+  (`../checkct/results/zeroize-stack-b53758e/README.md`). The `zeroize::optimization_barrier` that c53ee71 puts in each wipe
+  fixes it: the c53ee71 ELFs of `default`, `nearcore-exact` and `nearcore-exact-novec` all wipe them, and `../tests/zeroize.rs`
+  has a regression test for this wipe. The missing store had no constant-time consequence. The other changed functions of the zeroize driver that only the whole-Sign censuses reach
+  (`encode::sig_encode`, `sign::sign_prepared_internal`) still have none: the zeroize cells exclude the censuses.
+- The whole KeyGen and Sign functions have no verdict (whole `pk_from_sk` has one only in the `nearcore-exact-novec` zeroize
+  cell), and the glue between steps is covered by code reading only. ExpandS is covered only through its per-nibble helper;
+  its sampler loop branches on its public accept/reject
   outcome.
 - BINSEC 0.11.3 cannot lift AVX/VEX instructions. Under nearcore's exact release build (`nearcore-exact`, where `+fma`
   implies AVX), 49 of 113 probes and both Sign censuses have no verdict (61 secure / 3 expected insecure / 0 unexpected /
@@ -110,14 +125,26 @@ Tests are evidence, not proofs.
 
 The full list is [assurance.md](assurance.md) section 6; the full text of each entry is in [assurance-history.md](assurance-history.md) sections 6 and 7.
 
-- **`zeroize`:** stack-residue wiping holds for optimized builds (release). The stack-residue scans fail at opt-level 0, except
-  `signing_key_*` (Z-1, open). At opt-level 1 all 28 tests of `../tests/zeroize.rs` pass on Linux x86_64 and aarch64 macOS since the KeyGen
-  wipes were extended (`keygen_44`/`keygen_65` failed on Linux before). Sign wipes the mask y and the other
+- **`zeroize`:** each of the 24 `api` functions that handle secret data clears the stack its call used when it returns (next
+  item). With that, at opt-level 0 the 15 needle scans of `../tests/zeroize.rs` that go through the `api` pass, and the 9 that
+  call a single Sign attempt directly (`internals`) still find secrets (Z-1, open; x86_64 Linux, three runs). At opt-level 1
+  and in release those pass; the 3 scans of `sample_in_ball`'s sign bits added at c53ee71 pass in release and under
+  nearcore's profile but find a register-allocator copy at dev opt-level 1 and at opt-level 0 (Z-1). Sign wipes the mask y and the other
   per-attempt secrets on every exit of an attempt. KeyGen and `pk_from_sk_NN` wipe s1, s2, t, t0, NTT(s1), Â ∘ NTT(s1) and
   NTT⁻¹(Â ∘ NTT(s1)), and KeyGen also the packed η − s1, η − s2 and 2¹² − t0 that skEncode writes (`src/api.rs` module
   docs). The stack scan in `../tests/zeroize.rs` still finds one copy of K after KeyGen (`KEYGEN_KNOWN`) and nothing after
   `pk_from_sk_NN`. Not wiped by design: moves of returned structs (including the secret-key array `keygen_NN` returns), the
   signature (z, c̃, h of the accepted attempt), and anything skipped by a panic or `mem::forget`.
+- **Stack clearing (`zeroize`):** checked by CI, not proved. The clear sizes are a measured envelope, not a bound for every
+  build (assurance.md section 5 has the exact property). They are checked statically only for the walked no_std binaries of `tools/stack/clear/`; every other build,
+  every stable-toolchain and macOS build included, is covered only if its stack depth is within the depths measured in
+  `tools/stack/clear/depths.tsv` plus 16 KiB. Not cleared: registers, the top 64 bytes of the clearing frame, the caller's
+  frame (the result, its moves and the inputs), anything a panic skips, a signal frame pushed during the call, and kernel,
+  swap and core-dump copies. The wrappers are `#[inline(always)]`; called through a function pointer (or in any build that
+  does not inline them) a wrapper keeps its result in its own dead frame, which the clear does not reach: after
+  `signing_key_87`, `tests/zeroize_stack.rs` finds 60,272 nonzero bytes there on aarch64 macOS (`ZSTACK-FNPTR`). **Every
+  `zeroize` user pays the stack cost:** peak stack rises to about the clear size, up to 311 KB for `sign_87` and 520 KB for
+  `signing_key_87` (`../tools/stack/README.md`).
 - **Malformed secret keys:** expanded secret keys with out-of-range coefficients are accepted by `sign_NN`, as FIPS 204
   specifies. Use `sk_is_well_formed_NN` (or `pk_from_sk_NN`) on untrusted keys (E-4).
 - **`internals` feature:** the crate-private internals it exposes are meant for tests and can panic on wrong-length slices.

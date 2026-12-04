@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
-# Done-gate for Lean work (run on Linux): build the given modules (default: all default targets), fail on
-# any build error or `sorry` warning, then run the axiom check. Exit 0 only if all three pass.
+# Done-gate for Lean work (run on Linux): build the given modules (default: all default targets, which include the zeroize
+# build's lean/ImplZ and lean/ProofsZ), fail on any build error or `sorry` warning, then run the axiom checks (the default
+# build's lists, and the zeroize build's list with the defs of lean/ImplZ) and the other gates below. Exit 0 only if all pass.
 # Usage: scripts/lean-check.sh [Module ...]   e.g. scripts/lean-check.sh Proofs.SampleA
 # LEAN_CHECK_SKIP_SELFTESTS=1 leaves out the statement-pin and no-decls self-tests (about 55 s; the gates themselves still run).
 # Only PR CI sets it, and only when scripts/selftest_scope.py finds that the pull request changes none of their inputs; the final
@@ -43,12 +44,22 @@ cd ..
 python3 -I scripts/cfg_inventory.py
 python3 -I scripts/check-readme-counts.py
 python3 -I scripts/check-readme-counts.py --assurance
+# The zeroize build: lean/ProofsZ/Eq is what scripts/gen-zeroize-eqs.py generates for lean/ImplZ, and its headline list
+# covers the default build's (every theorem transferred, about the specification only, or excluded with a reason).
+python3 -I scripts/gen-zeroize-eqs.py --check
+python3 -I scripts/check-zeroize-headlines.py --self-test
+python3 -I scripts/check-zeroize-headlines.py
 scripts/check-axioms.sh
 scripts/check-axioms.sh --list keccak4-theorems.txt --no-impl
 scripts/check-axioms.sh --list fast-verify-theorems.txt --no-impl
-# What the listed theorems state: their kernel types and the Spec/Proofs definitions those reach, against lean/statement-pins.txt
-# (a weakened statement passes every gate above). Then every pub fn of src/api.rs must appear in the kernel type of a listed
-# theorem; that gate reads the dump of the pin run just before it (it refuses a dump without the stamp of a passing run).
+scripts/check-axioms.sh --list headline-theorems-zeroize.txt --impl-dir ImplZ
+# ... and its statements are about the zeroize build: none reaches a function of lean/Impl (selected by module).
+scripts/check-zeroize-statements.sh
+# What the listed theorems state (the default build's lists and the zeroize build's): their kernel types and the
+# Spec/Proofs/ProofsZ definitions those reach, against lean/statement-pins.txt (a weakened statement passes every gate above).
+# Then every pub fn of src/api.rs must appear in the kernel type of a theorem of the default lists, and every public function
+# of the zeroize build's api (src/api_cleared.rs) in that of a theorem of the zeroize list; that gate reads the dump of the pin
+# run just before it (it refuses a dump without the stamp of a passing run).
 require_ok "STATEMENT PIN OK: " scripts/statement-pin.sh
 require_ok "API THEOREMS OK: " python3 -I scripts/check-api-theorems.py
 SKIPPED_SELFTESTS=""
@@ -61,8 +72,8 @@ fi
 require_ok "API THEOREMS SELF-TEST OK" python3 -I scripts/check-api-theorems.py --self-test
 require_ok "LAKE CONFIG SELF-TEST OK" python3 -I scripts/check-lake-config.py --self-test
 # The whole environment, not only the dependencies of the names above: no axiom, opaque, sorry, admit, native_decide,
-# implemented_by or extern anywhere in lean/Impl, lean/Spec, lean/Proofs (environment scan), and none of those nor any
-# kernel-bypass construct in their sources (parse scan, TopWitness included). The self-test injects each into an Impl module and
+# implemented_by or extern anywhere in lean/Impl, lean/Spec, lean/Proofs, lean/ImplZ, lean/ProofsZ (environment scan), and none
+# of those nor any kernel-bypass construct in their sources (parse scan, TopWitness included). The self-test injects each into an Impl module and
 # runs the parse scan over the audit's hole files.
 require_ok "NO-DECLS GATE OK" scripts/check-no-decls.sh
 [ -n "$SKIPPED_SELFTESTS" ] || require_ok "no-decls self-test OK" scripts/check-no-decls.sh --self-test

@@ -58,9 +58,10 @@ def self_test():
 
 # ------------------------------------------------------------------------------------------- docs/assurance.md, section 1
 
-# The table of section 1: each row names a list and its size.
+# The table of section 1: each row names a list and its size. The code below reads the first three by position; the zeroize
+# build's list is appended at the end.
 LISTS = ['lean/headline-theorems.txt', 'lean/keccak4-theorems.txt', 'lean/fast-verify-theorems.txt',
-         'lean/witness-theorems.txt', 'xspec/headline-theorems.txt']
+         'lean/witness-theorems.txt', 'xspec/headline-theorems.txt', 'lean/headline-theorems-zeroize.txt']
 
 
 def _short(n):
@@ -154,7 +155,7 @@ def check_assurance(text, sizes, headline, n_sections):
 
 
 def assurance_self_test():
-    sizes = {LISTS[0]: 4, LISTS[1]: 1, LISTS[2]: 2, LISTS[3]: 3, LISTS[4]: 5}
+    sizes = {LISTS[0]: 4, LISTS[1]: 1, LISTS[2]: 2, LISTS[3]: 3, LISTS[4]: 5, LISTS[5]: 7}
     headline = ['Proofs.verify_44_exact', 'Proofs.verify_prepared_44_exact', 'Proofs.Corr.x_correct', 'Proofs.pk_from_sk_44_div_iff']
     table = ''.join(f'| `{l}` | {n} | x | y |\n' for l, n in sizes.items())
     good = ('## 1. What is proved\n\n| List | Names |\n|---|---|\n' + table + '\nThe README states 4 and 3 (2 + 1); x. By name, the 4\n'
@@ -168,6 +169,8 @@ def assurance_self_test():
         errs.append(f'assurance self-test: a matching section was rejected: {check_assurance(good, sizes, headline, 2)}')
     stale = [('a stale table row', good.replace('| `lean/witness-theorems.txt` | 3 |', '| `lean/witness-theorems.txt` | 4 |')),
              ('a missing table row', good.replace('| `xspec/headline-theorems.txt` | 5 | x | y |\n', '')),
+             ('a stale zeroize row', good.replace('| `lean/headline-theorems-zeroize.txt` | 7 |', '| `lean/headline-theorems-zeroize.txt` | 6 |')),
+             ('a missing zeroize row', good.replace('| `lean/headline-theorems-zeroize.txt` | 7 | x | y |\n', '')),
              ('a stale README sentence', good.replace('states 4 and 3 (2 + 1)', 'states 4 and 4 (3 + 1)')),
              ('a stale total', good.replace('By name, the 4\ninclude', 'By name, the 5\ninclude')),
              ('a stale kind count', good.replace('1 `*_div_iff`', '2 `*_div_iff`')),

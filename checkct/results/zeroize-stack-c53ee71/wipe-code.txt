@@ -1,0 +1,314 @@
+## x86_64-default-zeroize (ELF c3071eb63500e40f87b003c6c936d68ee2240a97f3501ef3da3ece39d2b86356)
+awk: warning: escape sequence `\.' treated as plain `.'
+== driver::sampling::sample_in_ball, after its last instruction from sampling.rs:30-44 (the rejection loop)
+src/sampling.rs:49	  240de1:	call   220fd0 <<driver::keccak::Shake>::wipe>
+src/wipe.rs:17	  240de6:	movq   $0x0,0x8(%rsp)
+src/wipe.rs:17	  240def:	lea    0x8(%rsp),%rax
+core/mod.rs:2269	  240df4:	movb   $0x0,0x8(%rsp)
+core/mod.rs:2269	  240df9:	movb   $0x0,0x9(%rsp)
+core/mod.rs:2269	  240dfe:	movb   $0x0,0xa(%rsp)
+core/mod.rs:2269	  240e03:	movb   $0x0,0xb(%rsp)
+core/mod.rs:2269	  240e08:	movb   $0x0,0xc(%rsp)
+core/mod.rs:2269	  240e0d:	movb   $0x0,0xd(%rsp)
+core/mod.rs:2269	  240e12:	movb   $0x0,0xe(%rsp)
+core/mod.rs:2269	  240e17:	movb   $0x0,0xf(%rsp)
+src/sampling.rs:53	  240e1c:	mov    %rbx,%rax
+src/sampling.rs:53	  240e1f:	add    $0xe8,%rsp
+src/sampling.rs:53	  240e26:	pop    %rbx
+src/sampling.rs:53	  240e27:	pop    %r12
+src/sampling.rs:53	  240e29:	pop    %r13
+src/sampling.rs:53	  240e2b:	pop    %r14
+src/sampling.rs:53	  240e2d:	pop    %r15
+src/sampling.rs:53	  240e2f:	pop    %rbp
+src/sampling.rs:53	  240e30:	ret
+awk: warning: escape sequence `\.' treated as plain `.'
+== driver::sampling::rej_bounded_poly, after its last instruction from sampling.rs:522-543 (the rejection loop)
+src/sampling.rs:547	  2411ba:	call   220fd0 <<driver::keccak::Shake>::wipe>
+src/sampling.rs:549	  2411bf:	mov    %rbx,%rax
+src/sampling.rs:549	  2411c2:	add    $0xd8,%rsp
+src/sampling.rs:549	  2411c9:	pop    %rbx
+src/sampling.rs:549	  2411ca:	pop    %r14
+src/sampling.rs:549	  2411cc:	pop    %r15
+src/sampling.rs:549	  2411ce:	pop    %rbp
+src/sampling.rs:549	  2411cf:	ret
+awk: warning: escape sequence `\.' treated as plain `.'
+== driver::sampling::expand_s_into::<4, 4>, after its last instruction from sampling.rs:608-627 (the sampling loops)
+src/wipe.rs:17	  235e77:	xorps  %xmm0,%xmm0
+src/wipe.rs:17	  235e7a:	movaps %xmm0,(%rsp)
+src/wipe.rs:17	  235e7e:	movaps %xmm0,0x10(%rsp)
+src/wipe.rs:17	  235e83:	movaps %xmm0,0x20(%rsp)
+src/wipe.rs:17	  235e88:	movaps %xmm0,0x30(%rsp)
+src/wipe.rs:17	  235e8d:	movw   $0x0,0x40(%rsp)
+core/mod.rs:2269	  235e94:	movb   $0x0,(%rsp)
+core/mod.rs:2269	  235e98:	movb   $0x0,0x1(%rsp)
+core/mod.rs:2269	  235e9d:	movb   $0x0,0x2(%rsp)
+core/mod.rs:2269	  235ea2:	movb   $0x0,0x3(%rsp)
+core/mod.rs:2269	  235ea7:	movb   $0x0,0x4(%rsp)
+core/mod.rs:2269	  235eac:	movb   $0x0,0x5(%rsp)
+core/mod.rs:2269	  235eb1:	movb   $0x0,0x6(%rsp)
+core/mod.rs:2269	  235eb6:	movb   $0x0,0x7(%rsp)
+core/mod.rs:2269	  235ebb:	movb   $0x0,0x8(%rsp)
+core/mod.rs:2269	  235ec0:	movb   $0x0,0x9(%rsp)
+core/mod.rs:2269	  235ec5:	movb   $0x0,0xa(%rsp)
+core/mod.rs:2269	  235eca:	movb   $0x0,0xb(%rsp)
+core/mod.rs:2269	  235ecf:	movb   $0x0,0xc(%rsp)
+core/mod.rs:2269	  235ed4:	movb   $0x0,0xd(%rsp)
+core/mod.rs:2269	  235ed9:	movb   $0x0,0xe(%rsp)
+core/mod.rs:2269	  235ede:	movb   $0x0,0xf(%rsp)
+core/mod.rs:2269	  235ee3:	movb   $0x0,0x10(%rsp)
+core/mod.rs:2269	  235ee8:	movb   $0x0,0x11(%rsp)
+core/mod.rs:2269	  235eed:	movb   $0x0,0x12(%rsp)
+core/mod.rs:2269	  235ef2:	movb   $0x0,0x13(%rsp)
+core/mod.rs:2269	  235ef7:	movb   $0x0,0x14(%rsp)
+core/mod.rs:2269	  235efc:	movb   $0x0,0x15(%rsp)
+core/mod.rs:2269	  235f01:	movb   $0x0,0x16(%rsp)
+core/mod.rs:2269	  235f06:	movb   $0x0,0x17(%rsp)
+core/mod.rs:2269	  235f0b:	movb   $0x0,0x18(%rsp)
+core/mod.rs:2269	  235f10:	movb   $0x0,0x19(%rsp)
+core/mod.rs:2269	  235f15:	movb   $0x0,0x1a(%rsp)
+core/mod.rs:2269	  235f1a:	movb   $0x0,0x1b(%rsp)
+core/mod.rs:2269	  235f1f:	movb   $0x0,0x1c(%rsp)
+core/mod.rs:2269	  235f24:	movb   $0x0,0x1d(%rsp)
+core/mod.rs:2269	  235f29:	movb   $0x0,0x1e(%rsp)
+core/mod.rs:2269	  235f2e:	movb   $0x0,0x1f(%rsp)
+core/mod.rs:2269	  235f33:	movb   $0x0,0x20(%rsp)
+core/mod.rs:2269	  235f38:	movb   $0x0,0x21(%rsp)
+core/mod.rs:2269	  235f3d:	movb   $0x0,0x22(%rsp)
+core/mod.rs:2269	  235f42:	movb   $0x0,0x23(%rsp)
+core/mod.rs:2269	  235f47:	movb   $0x0,0x24(%rsp)
+core/mod.rs:2269	  235f4c:	movb   $0x0,0x25(%rsp)
+core/mod.rs:2269	  235f51:	movb   $0x0,0x26(%rsp)
+core/mod.rs:2269	  235f56:	movb   $0x0,0x27(%rsp)
+core/mod.rs:2269	  235f5b:	movb   $0x0,0x28(%rsp)
+core/mod.rs:2269	  235f60:	movb   $0x0,0x29(%rsp)
+core/mod.rs:2269	  235f65:	movb   $0x0,0x2a(%rsp)
+core/mod.rs:2269	  235f6a:	movb   $0x0,0x2b(%rsp)
+core/mod.rs:2269	  235f6f:	movb   $0x0,0x2c(%rsp)
+core/mod.rs:2269	  235f74:	movb   $0x0,0x2d(%rsp)
+core/mod.rs:2269	  235f79:	movb   $0x0,0x2e(%rsp)
+core/mod.rs:2269	  235f7e:	movb   $0x0,0x2f(%rsp)
+core/mod.rs:2269	  235f83:	movb   $0x0,0x30(%rsp)
+core/mod.rs:2269	  235f88:	movb   $0x0,0x31(%rsp)
+core/mod.rs:2269	  235f8d:	movb   $0x0,0x32(%rsp)
+core/mod.rs:2269	  235f92:	movb   $0x0,0x33(%rsp)
+core/mod.rs:2269	  235f97:	movb   $0x0,0x34(%rsp)
+core/mod.rs:2269	  235f9c:	movb   $0x0,0x35(%rsp)
+core/mod.rs:2269	  235fa1:	movb   $0x0,0x36(%rsp)
+core/mod.rs:2269	  235fa6:	movb   $0x0,0x37(%rsp)
+core/mod.rs:2269	  235fab:	movb   $0x0,0x38(%rsp)
+core/mod.rs:2269	  235fb0:	movb   $0x0,0x39(%rsp)
+core/mod.rs:2269	  235fb5:	movb   $0x0,0x3a(%rsp)
+core/mod.rs:2269	  235fba:	movb   $0x0,0x3b(%rsp)
+core/mod.rs:2269	  235fbf:	movb   $0x0,0x3c(%rsp)
+core/mod.rs:2269	  235fc4:	movb   $0x0,0x3d(%rsp)
+core/mod.rs:2269	  235fc9:	movb   $0x0,0x3e(%rsp)
+core/mod.rs:2269	  235fce:	movb   $0x0,0x3f(%rsp)
+core/mod.rs:2269	  235fd3:	movb   $0x0,0x40(%rsp)
+core/mod.rs:2269	  235fd8:	movb   $0x0,0x41(%rsp)
+src/sampling.rs:629	  235fdd:	add    $0x478,%rsp
+src/sampling.rs:629	  235fe4:	pop    %rbx
+src/sampling.rs:629	  235fe5:	pop    %r12
+src/sampling.rs:629	  235fe7:	pop    %r13
+src/sampling.rs:629	  235fe9:	pop    %r14
+src/sampling.rs:629	  235feb:	pop    %r15
+src/sampling.rs:629	  235fed:	pop    %rbp
+src/sampling.rs:629	  235fee:	ret
+awk: warning: escape sequence `\.' treated as plain `.'
+== driver::sampling::expand_s_into::<6, 5>: no out-of-line copy (inlined into its probe)
+awk: warning: escape sequence `\.' treated as plain `.'
+== driver::sampling::expand_s_into::<8, 7>: no out-of-line copy (inlined into its probe)
+## x86_64-nearcore-exact-novec-zeroize (ELF d2c7fabc5f5e24dff261ce442da41ffefd70f7c469f0680b118f31e4e570b75b)
+awk: warning: escape sequence `\.' treated as plain `.'
+== driver::sampling::sample_in_ball, after its last instruction from sampling.rs:30-44 (the rejection loop)
+src/keccak.rs:152	  25993d:	cmp    0xe0(%rsp),%rax
+src/keccak.rs:152	  259945:	je     259900 <driver::sampling::sample_in_ball+0x1a0>
+src/keccak.rs:213	  259947:	mov    %rax,%rdi
+src/keccak.rs:213	  25994a:	shr    $0x3,%rdi
+src/keccak.rs:213	  25994e:	cmp    $0xc8,%rax
+src/keccak.rs:213	  259954:	jb     259918 <driver::sampling::sample_in_ball+0x1b8>
+src/keccak.rs:213	  259956:	mov    $0x19,%esi
+src/keccak.rs:213	  25995b:	call   264d46 <core::panicking::panic_bounds_check>
+src/keccak.rs:195	  259960:	vxorps %xmm0,%xmm0,%xmm0
+src/keccak.rs:195	  259964:	vmovups %ymm0,0xc0(%rsp)
+src/keccak.rs:195	  25996d:	vmovups %ymm0,0xb0(%rsp)
+src/keccak.rs:195	  259976:	vmovups %ymm0,0x90(%rsp)
+src/keccak.rs:195	  25997f:	vmovups %ymm0,0x70(%rsp)
+src/keccak.rs:195	  259985:	vmovups %ymm0,0x50(%rsp)
+src/keccak.rs:195	  25998b:	vmovups %ymm0,0x30(%rsp)
+src/keccak.rs:195	  259991:	vmovups %ymm0,0x10(%rsp)
+src/keccak.rs:195	  259997:	lea    0x10(%rsp),%rax
+core/mod.rs:2178	  25999c:	movq   $0x0,0x10(%rsp)
+core/mod.rs:2178	  2599a5:	movq   $0x0,0x18(%rsp)
+core/mod.rs:2178	  2599ae:	movq   $0x0,0x20(%rsp)
+core/mod.rs:2178	  2599b7:	movq   $0x0,0x28(%rsp)
+core/mod.rs:2178	  2599c0:	movq   $0x0,0x30(%rsp)
+core/mod.rs:2178	  2599c9:	movq   $0x0,0x38(%rsp)
+core/mod.rs:2178	  2599d2:	movq   $0x0,0x40(%rsp)
+core/mod.rs:2178	  2599db:	movq   $0x0,0x48(%rsp)
+core/mod.rs:2178	  2599e4:	movq   $0x0,0x50(%rsp)
+core/mod.rs:2178	  2599ed:	movq   $0x0,0x58(%rsp)
+core/mod.rs:2178	  2599f6:	movq   $0x0,0x60(%rsp)
+core/mod.rs:2178	  2599ff:	movq   $0x0,0x68(%rsp)
+core/mod.rs:2178	  259a08:	movq   $0x0,0x70(%rsp)
+core/mod.rs:2178	  259a11:	movq   $0x0,0x78(%rsp)
+core/mod.rs:2178	  259a1a:	movq   $0x0,0x80(%rsp)
+core/mod.rs:2178	  259a26:	movq   $0x0,0x88(%rsp)
+core/mod.rs:2178	  259a32:	movq   $0x0,0x90(%rsp)
+core/mod.rs:2178	  259a3e:	movq   $0x0,0x98(%rsp)
+core/mod.rs:2178	  259a4a:	movq   $0x0,0xa0(%rsp)
+core/mod.rs:2178	  259a56:	movq   $0x0,0xa8(%rsp)
+core/mod.rs:2178	  259a62:	movq   $0x0,0xb0(%rsp)
+core/mod.rs:2178	  259a6e:	movq   $0x0,0xb8(%rsp)
+core/mod.rs:2178	  259a7a:	movq   $0x0,0xc0(%rsp)
+core/mod.rs:2178	  259a86:	movq   $0x0,0xc8(%rsp)
+core/mod.rs:2178	  259a92:	movq   $0x0,0xd0(%rsp)
+core/mod.rs:2178	  259a9e:	movq   $0x0,0xd8(%rsp)
+src/wipe.rs:17	  259aaa:	movq   $0x0,0x8(%rsp)
+src/wipe.rs:17	  259ab3:	lea    0x8(%rsp),%rax
+core/mod.rs:2178	  259ab8:	movb   $0x0,0x8(%rsp)
+core/mod.rs:2178	  259abd:	movb   $0x0,0x9(%rsp)
+core/mod.rs:2178	  259ac2:	movb   $0x0,0xa(%rsp)
+core/mod.rs:2178	  259ac7:	movb   $0x0,0xb(%rsp)
+core/mod.rs:2178	  259acc:	movb   $0x0,0xc(%rsp)
+core/mod.rs:2178	  259ad1:	movb   $0x0,0xd(%rsp)
+core/mod.rs:2178	  259ad6:	movb   $0x0,0xe(%rsp)
+core/mod.rs:2178	  259adb:	movb   $0x0,0xf(%rsp)
+src/sampling.rs:53	  259ae0:	add    $0xe8,%rsp
+src/sampling.rs:53	  259ae7:	pop    %rbx
+src/sampling.rs:53	  259ae8:	pop    %r12
+src/sampling.rs:53	  259aea:	pop    %r13
+src/sampling.rs:53	  259aec:	pop    %r14
+src/sampling.rs:53	  259aee:	pop    %r15
+src/sampling.rs:53	  259af0:	pop    %rbp
+src/sampling.rs:53	  259af1:	vzeroupper
+src/sampling.rs:53	  259af4:	ret
+awk: warning: escape sequence `\.' treated as plain `.'
+== driver::sampling::rej_bounded_poly, after its last instruction from sampling.rs:522-543 (the rejection loop)
+src/keccak.rs:195	  259d96:	vxorps %xmm0,%xmm0,%xmm0
+src/keccak.rs:195	  259d9a:	vmovups %ymm0,0xc0(%rsp)
+src/keccak.rs:195	  259da3:	vmovups %ymm0,0xb0(%rsp)
+src/keccak.rs:195	  259dac:	vmovups %ymm0,0x90(%rsp)
+src/keccak.rs:195	  259db5:	vmovups %ymm0,0x70(%rsp)
+src/keccak.rs:195	  259dbb:	vmovups %ymm0,0x50(%rsp)
+src/keccak.rs:195	  259dc1:	vmovups %ymm0,0x30(%rsp)
+src/keccak.rs:195	  259dc7:	vmovups %ymm0,0x10(%rsp)
+src/keccak.rs:195	  259dcd:	lea    0x10(%rsp),%rax
+core/mod.rs:2178	  259dd2:	movq   $0x0,0x10(%rsp)
+core/mod.rs:2178	  259ddb:	movq   $0x0,0x18(%rsp)
+core/mod.rs:2178	  259de4:	movq   $0x0,0x20(%rsp)
+core/mod.rs:2178	  259ded:	movq   $0x0,0x28(%rsp)
+core/mod.rs:2178	  259df6:	movq   $0x0,0x30(%rsp)
+core/mod.rs:2178	  259dff:	movq   $0x0,0x38(%rsp)
+core/mod.rs:2178	  259e08:	movq   $0x0,0x40(%rsp)
+core/mod.rs:2178	  259e11:	movq   $0x0,0x48(%rsp)
+core/mod.rs:2178	  259e1a:	movq   $0x0,0x50(%rsp)
+core/mod.rs:2178	  259e23:	movq   $0x0,0x58(%rsp)
+core/mod.rs:2178	  259e2c:	movq   $0x0,0x60(%rsp)
+core/mod.rs:2178	  259e35:	movq   $0x0,0x68(%rsp)
+core/mod.rs:2178	  259e3e:	movq   $0x0,0x70(%rsp)
+core/mod.rs:2178	  259e47:	movq   $0x0,0x78(%rsp)
+core/mod.rs:2178	  259e50:	movq   $0x0,0x80(%rsp)
+core/mod.rs:2178	  259e5c:	movq   $0x0,0x88(%rsp)
+core/mod.rs:2178	  259e68:	movq   $0x0,0x90(%rsp)
+core/mod.rs:2178	  259e74:	movq   $0x0,0x98(%rsp)
+core/mod.rs:2178	  259e80:	movq   $0x0,0xa0(%rsp)
+core/mod.rs:2178	  259e8c:	movq   $0x0,0xa8(%rsp)
+core/mod.rs:2178	  259e98:	movq   $0x0,0xb0(%rsp)
+core/mod.rs:2178	  259ea4:	movq   $0x0,0xb8(%rsp)
+core/mod.rs:2178	  259eb0:	movq   $0x0,0xc0(%rsp)
+core/mod.rs:2178	  259ebc:	movq   $0x0,0xc8(%rsp)
+core/mod.rs:2178	  259ec8:	movq   $0x0,0xd0(%rsp)
+core/mod.rs:2178	  259ed4:	movq   $0x0,0xd8(%rsp)
+src/sampling.rs:549	  259ee0:	add    $0xf0,%rsp
+src/sampling.rs:549	  259ee7:	pop    %rbx
+src/sampling.rs:549	  259ee8:	pop    %r12
+src/sampling.rs:549	  259eea:	pop    %r14
+src/sampling.rs:549	  259eec:	pop    %r15
+src/sampling.rs:549	  259eee:	pop    %rbp
+src/sampling.rs:549	  259eef:	vzeroupper
+src/sampling.rs:549	  259ef2:	ret
+awk: warning: escape sequence `\.' treated as plain `.'
+== driver::sampling::expand_s_into::<4, 4>, after its last instruction from sampling.rs:608-627 (the sampling loops)
+src/wipe.rs:17	  22b1d7:	vxorps %xmm0,%xmm0,%xmm0
+src/wipe.rs:17	  22b1db:	vmovups %ymm0,(%rsp)
+src/wipe.rs:17	  22b1e0:	vmovups %ymm0,0x20(%rsp)
+src/wipe.rs:17	  22b1e6:	movw   $0x0,0x40(%rsp)
+core/mod.rs:2178	  22b1ed:	movb   $0x0,(%rsp)
+core/mod.rs:2178	  22b1f1:	movb   $0x0,0x1(%rsp)
+core/mod.rs:2178	  22b1f6:	movb   $0x0,0x2(%rsp)
+core/mod.rs:2178	  22b1fb:	movb   $0x0,0x3(%rsp)
+core/mod.rs:2178	  22b200:	movb   $0x0,0x4(%rsp)
+core/mod.rs:2178	  22b205:	movb   $0x0,0x5(%rsp)
+core/mod.rs:2178	  22b20a:	movb   $0x0,0x6(%rsp)
+core/mod.rs:2178	  22b20f:	movb   $0x0,0x7(%rsp)
+core/mod.rs:2178	  22b214:	movb   $0x0,0x8(%rsp)
+core/mod.rs:2178	  22b219:	movb   $0x0,0x9(%rsp)
+core/mod.rs:2178	  22b21e:	movb   $0x0,0xa(%rsp)
+core/mod.rs:2178	  22b223:	movb   $0x0,0xb(%rsp)
+core/mod.rs:2178	  22b228:	movb   $0x0,0xc(%rsp)
+core/mod.rs:2178	  22b22d:	movb   $0x0,0xd(%rsp)
+core/mod.rs:2178	  22b232:	movb   $0x0,0xe(%rsp)
+core/mod.rs:2178	  22b237:	movb   $0x0,0xf(%rsp)
+core/mod.rs:2178	  22b23c:	movb   $0x0,0x10(%rsp)
+core/mod.rs:2178	  22b241:	movb   $0x0,0x11(%rsp)
+core/mod.rs:2178	  22b246:	movb   $0x0,0x12(%rsp)
+core/mod.rs:2178	  22b24b:	movb   $0x0,0x13(%rsp)
+core/mod.rs:2178	  22b250:	movb   $0x0,0x14(%rsp)
+core/mod.rs:2178	  22b255:	movb   $0x0,0x15(%rsp)
+core/mod.rs:2178	  22b25a:	movb   $0x0,0x16(%rsp)
+core/mod.rs:2178	  22b25f:	movb   $0x0,0x17(%rsp)
+core/mod.rs:2178	  22b264:	movb   $0x0,0x18(%rsp)
+core/mod.rs:2178	  22b269:	movb   $0x0,0x19(%rsp)
+core/mod.rs:2178	  22b26e:	movb   $0x0,0x1a(%rsp)
+core/mod.rs:2178	  22b273:	movb   $0x0,0x1b(%rsp)
+core/mod.rs:2178	  22b278:	movb   $0x0,0x1c(%rsp)
+core/mod.rs:2178	  22b27d:	movb   $0x0,0x1d(%rsp)
+core/mod.rs:2178	  22b282:	movb   $0x0,0x1e(%rsp)
+core/mod.rs:2178	  22b287:	movb   $0x0,0x1f(%rsp)
+core/mod.rs:2178	  22b28c:	movb   $0x0,0x20(%rsp)
+core/mod.rs:2178	  22b291:	movb   $0x0,0x21(%rsp)
+core/mod.rs:2178	  22b296:	movb   $0x0,0x22(%rsp)
+core/mod.rs:2178	  22b29b:	movb   $0x0,0x23(%rsp)
+core/mod.rs:2178	  22b2a0:	movb   $0x0,0x24(%rsp)
+core/mod.rs:2178	  22b2a5:	movb   $0x0,0x25(%rsp)
+core/mod.rs:2178	  22b2aa:	movb   $0x0,0x26(%rsp)
+core/mod.rs:2178	  22b2af:	movb   $0x0,0x27(%rsp)
+core/mod.rs:2178	  22b2b4:	movb   $0x0,0x28(%rsp)
+core/mod.rs:2178	  22b2b9:	movb   $0x0,0x29(%rsp)
+core/mod.rs:2178	  22b2be:	movb   $0x0,0x2a(%rsp)
+core/mod.rs:2178	  22b2c3:	movb   $0x0,0x2b(%rsp)
+core/mod.rs:2178	  22b2c8:	movb   $0x0,0x2c(%rsp)
+core/mod.rs:2178	  22b2cd:	movb   $0x0,0x2d(%rsp)
+core/mod.rs:2178	  22b2d2:	movb   $0x0,0x2e(%rsp)
+core/mod.rs:2178	  22b2d7:	movb   $0x0,0x2f(%rsp)
+core/mod.rs:2178	  22b2dc:	movb   $0x0,0x30(%rsp)
+core/mod.rs:2178	  22b2e1:	movb   $0x0,0x31(%rsp)
+core/mod.rs:2178	  22b2e6:	movb   $0x0,0x32(%rsp)
+core/mod.rs:2178	  22b2eb:	movb   $0x0,0x33(%rsp)
+core/mod.rs:2178	  22b2f0:	movb   $0x0,0x34(%rsp)
+core/mod.rs:2178	  22b2f5:	movb   $0x0,0x35(%rsp)
+core/mod.rs:2178	  22b2fa:	movb   $0x0,0x36(%rsp)
+core/mod.rs:2178	  22b2ff:	movb   $0x0,0x37(%rsp)
+core/mod.rs:2178	  22b304:	movb   $0x0,0x38(%rsp)
+core/mod.rs:2178	  22b309:	movb   $0x0,0x39(%rsp)
+core/mod.rs:2178	  22b30e:	movb   $0x0,0x3a(%rsp)
+core/mod.rs:2178	  22b313:	movb   $0x0,0x3b(%rsp)
+core/mod.rs:2178	  22b318:	movb   $0x0,0x3c(%rsp)
+core/mod.rs:2178	  22b31d:	movb   $0x0,0x3d(%rsp)
+core/mod.rs:2178	  22b322:	movb   $0x0,0x3e(%rsp)
+core/mod.rs:2178	  22b327:	movb   $0x0,0x3f(%rsp)
+core/mod.rs:2178	  22b32c:	movb   $0x0,0x40(%rsp)
+core/mod.rs:2178	  22b331:	movb   $0x0,0x41(%rsp)
+src/sampling.rs:629	  22b336:	add    $0x478,%rsp
+src/sampling.rs:629	  22b33d:	pop    %rbx
+src/sampling.rs:629	  22b33e:	pop    %r12
+src/sampling.rs:629	  22b340:	pop    %r13
+src/sampling.rs:629	  22b342:	pop    %r14
+src/sampling.rs:629	  22b344:	pop    %r15
+src/sampling.rs:629	  22b346:	pop    %rbp
+src/sampling.rs:629	  22b347:	vzeroupper
+src/sampling.rs:629	  22b34a:	ret
+awk: warning: escape sequence `\.' treated as plain `.'
+== driver::sampling::expand_s_into::<6, 5>: no out-of-line copy (inlined into its probe)
+awk: warning: escape sequence `\.' treated as plain `.'
+== driver::sampling::expand_s_into::<8, 7>: no out-of-line copy (inlined into its probe)

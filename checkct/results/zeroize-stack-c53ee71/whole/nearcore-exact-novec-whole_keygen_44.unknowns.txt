@@ -1,0 +1,7 @@
+
+driver::zeroize_probes::whole_keygen_44  insecure
+   leak  0x22b743  jae    22b610 <driver::sampling::expand_a::<4, 4>+0x2c0>   [src/sampling.rs:15]   in driver::sampling::coeff_from_three_bytes
+   last  after 13199 steps: 0x22b743  jae    22b610 <driver::sampling::expand_a::<4, 4>+0x2c0>   [src/sampling.rs:15]   in driver::sampling::coeff_from_three_bytes   prev: or     %edx,%ecx ; cmp    $0x7fe001,%ecx
+   stat: pending paths                    6
+   stat: visited instructions (unrolled)  13199
+   stat: [checkct:info] 3024 / 3025 control flow checks pass

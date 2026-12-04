@@ -1,0 +1,1149 @@
+job start 2026-12-04 07:10:07
+this tree: src/, Cargo.toml, Cargo.lock = c53ee71 (16 files under src/)
+7b5485d tree: the 35 inputs of 7b5485d OK, no other file under src/, checkct/driver, checkct/checkct_macros
+b53758e tree: src/, Cargo.toml, Cargo.lock = b53758e (src-b53758e.sha256 of ../zeroize-stack-b53758e)
+build old default exit 0 ::   driver  riscv32imac-unknown-none-elf  driver::probes::ct_select  secure   driver  thumbv7em-none-eabihf  driver::probes::ct_select  secure   driver  x86_64-unknown-linux-gnu  driver::probes::ct_select  secure 
+build old nearcore exit 0 ::   driver  x86_64-unknown-linux-gnu  driver::probes::ct_select  secure 
+build old nearcore-exact-novec exit 0 ::   driver  x86_64-unknown-linux-gnu  driver::probes::ct_select  secure 
+build old nearcore-exact exit 0 ::   driver  x86_64-unknown-linux-gnu  driver::probes::ct_select  secure 
+build old avx2 exit 0 ::   driver  x86_64-unknown-linux-gnu  driver::probes::ct_select  secure 
+build old nearcore-avx2 exit 0 ::   driver  x86_64-unknown-linux-gnu  driver::probes::ct_select  secure 
+build old aarch64-noneon exit 0 ::   driver  aarch64-unknown-linux-gnu  driver::ct_select  secure 
+build old default-zeroize exit 0 ::   driver  x86_64-unknown-linux-gnu  driver::probes::ct_select  secure 
+build old nearcore-novec exit 0 ::   driver  x86_64-unknown-linux-gnu  driver::probes::ct_select  secure 
+build old nearcore-exact-novec-zeroize exit 0 ::   driver  x86_64-unknown-linux-gnu  driver::probes::ct_select  secure 
+build new default exit 0 ::   driver  riscv32imac-unknown-none-elf  driver::probes::ct_select  secure   driver  thumbv7em-none-eabihf  driver::probes::ct_select  secure   driver  x86_64-unknown-linux-gnu  driver::probes::ct_select  secure 
+build new nearcore exit 0 ::   driver  x86_64-unknown-linux-gnu  driver::probes::ct_select  secure 
+build new nearcore-novec exit 0 ::   driver  x86_64-unknown-linux-gnu  driver::probes::ct_select  secure 
+build new nearcore-exact exit 0 ::   driver  x86_64-unknown-linux-gnu  driver::probes::ct_select  secure 
+build new nearcore-exact-novec exit 0 ::   driver  x86_64-unknown-linux-gnu  driver::probes::ct_select  secure 
+build new avx2 exit 0 ::   driver  x86_64-unknown-linux-gnu  driver::probes::ct_select  secure 
+build new nearcore-avx2 exit 0 ::   driver  x86_64-unknown-linux-gnu  driver::probes::ct_select  secure 
+build new aarch64-noneon exit 0 ::   driver  aarch64-unknown-linux-gnu  driver::ct_select  secure 
+build new default-zeroize exit 0 ::   driver  x86_64-unknown-linux-gnu  driver::probes::ct_select  secure 
+build bz default-zeroize exit 0 ::   driver  x86_64-unknown-linux-gnu  driver::probes::ct_select  secure 
+build new nearcore-exact-novec-zeroize exit 0 ::   driver  x86_64-unknown-linux-gnu  driver::probes::ct_select  secure 
+build bz nearcore-exact-zeroize exit 0 ::   driver  x86_64-unknown-linux-gnu  driver::probes::ct_select  secure 
+build bz nearcore-exact-novec-zeroize exit 0 ::   driver  x86_64-unknown-linux-gnu  driver::probes::ct_select  secure 
+build new nearcore-exact-zeroize exit 0 ::   driver  x86_64-unknown-linux-gnu  driver::probes::ct_select  secure 
+== build headers (toolchain lines)
+-- build-bz-default-zeroize.log
+toolchain for PROFILE=default (checkct/rust-toolchain.toml: channel = "nightly-2026-10-06", RUSTC_BOOTSTRAP=unset):
+  rustc 1.101.0-nightly (ea137335b 2026-10-05)
+  LLVM version: 23.1.3
+x86_64 rustflags: (checkct/.cargo/config.toml); CARGO_PROFILE_RELEASE_*: 
+zeroize feature enabled (zeroize =1.9.1); driver manifest: zeroize = { version = "=1.9.1", default-features = false, optional = true } zeroize = ["dep:zeroize"] default = ["zeroize"] 
+driver .comment (x86_64-unknown-linux-gnu): rustc version 1.101.0-nightly (ea137335b 2026-10-05)|Linker: LLD 23.1.3 (/checkout/src/llvm-project/llvm aab11ee0ea5ea9a1d462ad0bc1fae9d9bb643019)|
+-- build-bz-nearcore-exact-novec-zeroize.log
+driver package override appended to checkct/.cargo/config.toml: [profile.release.package.driver] overflow-checks = true 
+toolchain for PROFILE=nearcore-exact-novec (checkct/rust-toolchain.toml: channel = "1.95.0", RUSTC_BOOTSTRAP=1):
+  rustc 1.95.0 (59807616e 2026-04-14)
+  LLVM version: 22.1.2
+x86_64 rustflags: -C linker=rust-lld -C linker-flavor=ld.lld -C relocation-model=static -C target-feature=+sse2,+ssse3,+sse4.1,+sse4.2,+popcnt,+fma,+bmi1,+bmi2,+lzcnt,+movbe,+pclmulqdq -C force-unwind-tables=y -C llvm-args=-vectorize-loops=false -C llvm-args=-vectorize-slp=false; CARGO_PROFILE_RELEASE_*: CARGO_PROFILE_RELEASE_PANIC=abort CARGO_PROFILE_RELEASE_DEBUG_ASSERTIONS=false CARGO_PROFILE_RELEASE_OPT_LEVEL=3 CARGO_PROFILE_RELEASE_LTO=fat CARGO_PROFILE_RELEASE_CODEGEN_UNITS=1 
+zeroize feature enabled (zeroize =1.9.1); driver manifest: zeroize = { version = "=1.9.1", default-features = false, optional = true } zeroize = ["dep:zeroize"] default = ["zeroize"] 
+driver .comment (x86_64-unknown-linux-gnu): rustc version 1.95.0 (59807616e 2026-04-14)|Linker: LLD 22.1.2 (/checkout/src/llvm-project/llvm 1cb4e3833c1919c2e6fb579a23ac0e2b22587b7e)|
+-- build-bz-nearcore-exact-zeroize.log
+driver package override appended to checkct/.cargo/config.toml: [profile.release.package.driver] overflow-checks = true 
+toolchain for PROFILE=nearcore-exact (checkct/rust-toolchain.toml: channel = "1.95.0", RUSTC_BOOTSTRAP=1):
+  rustc 1.95.0 (59807616e 2026-04-14)
+  LLVM version: 22.1.2
+x86_64 rustflags: -C linker=rust-lld -C linker-flavor=ld.lld -C relocation-model=static -C target-feature=+sse2,+ssse3,+sse4.1,+sse4.2,+popcnt,+fma,+bmi1,+bmi2,+lzcnt,+movbe,+pclmulqdq -C force-unwind-tables=y; CARGO_PROFILE_RELEASE_*: CARGO_PROFILE_RELEASE_PANIC=abort CARGO_PROFILE_RELEASE_DEBUG_ASSERTIONS=false CARGO_PROFILE_RELEASE_OPT_LEVEL=3 CARGO_PROFILE_RELEASE_LTO=fat CARGO_PROFILE_RELEASE_CODEGEN_UNITS=1 
+zeroize feature enabled (zeroize =1.9.1); driver manifest: zeroize = { version = "=1.9.1", default-features = false, optional = true } zeroize = ["dep:zeroize"] default = ["zeroize"] 
+driver .comment (x86_64-unknown-linux-gnu): rustc version 1.95.0 (59807616e 2026-04-14)|Linker: LLD 22.1.2 (/checkout/src/llvm-project/llvm 1cb4e3833c1919c2e6fb579a23ac0e2b22587b7e)|
+-- build-new-aarch64-noneon.log
+    Finished `release` profile [optimized + debuginfo] target(s) in 17.83s
+-- build-new-avx2.log
+toolchain for PROFILE=avx2 (checkct/rust-toolchain.toml: channel = "nightly-2026-10-06", RUSTC_BOOTSTRAP=unset):
+  rustc 1.101.0-nightly (ea137335b 2026-10-05)
+  LLVM version: 23.1.3
+x86_64 rustflags: -C linker=rust-lld -C linker-flavor=ld.lld -C relocation-model=static -C target-feature=+avx2; CARGO_PROFILE_RELEASE_*: 
+driver .comment (x86_64-unknown-linux-gnu): rustc version 1.101.0-nightly (ea137335b 2026-10-05)|Linker: LLD 23.1.3 (/checkout/src/llvm-project/llvm aab11ee0ea5ea9a1d462ad0bc1fae9d9bb643019)|
+-- build-new-default-zeroize.log
+toolchain for PROFILE=default (checkct/rust-toolchain.toml: channel = "nightly-2026-10-06", RUSTC_BOOTSTRAP=unset):
+  rustc 1.101.0-nightly (ea137335b 2026-10-05)
+  LLVM version: 23.1.3
+x86_64 rustflags: (checkct/.cargo/config.toml); CARGO_PROFILE_RELEASE_*: 
+zeroize feature enabled (zeroize =1.9.1); driver manifest: zeroize = { version = "=1.9.1", default-features = false, optional = true } zeroize = ["dep:zeroize"] default = ["zeroize"] 
+driver .comment (x86_64-unknown-linux-gnu): rustc version 1.101.0-nightly (ea137335b 2026-10-05)|Linker: LLD 23.1.3 (/checkout/src/llvm-project/llvm aab11ee0ea5ea9a1d462ad0bc1fae9d9bb643019)|
+-- build-new-default.log
+toolchain for PROFILE=default (checkct/rust-toolchain.toml: channel = "nightly-2026-10-06", RUSTC_BOOTSTRAP=unset):
+  rustc 1.101.0-nightly (ea137335b 2026-10-05)
+  LLVM version: 23.1.3
+x86_64 rustflags: (checkct/.cargo/config.toml); CARGO_PROFILE_RELEASE_*: 
+driver .comment (x86_64-unknown-linux-gnu): rustc version 1.101.0-nightly (ea137335b 2026-10-05)|Linker: LLD 23.1.3 (/checkout/src/llvm-project/llvm aab11ee0ea5ea9a1d462ad0bc1fae9d9bb643019)|
+-- build-new-nearcore-avx2.log
+toolchain for PROFILE=nearcore-avx2 (checkct/rust-toolchain.toml: channel = "nightly-2026-10-06", RUSTC_BOOTSTRAP=unset):
+  rustc 1.101.0-nightly (ea137335b 2026-10-05)
+  LLVM version: 23.1.3
+x86_64 rustflags: -C linker=rust-lld -C linker-flavor=ld.lld -C relocation-model=static -C target-feature=+avx2; CARGO_PROFILE_RELEASE_*: CARGO_PROFILE_RELEASE_PANIC=abort CARGO_PROFILE_RELEASE_OPT_LEVEL=3 CARGO_PROFILE_RELEASE_LTO=fat CARGO_PROFILE_RELEASE_CODEGEN_UNITS=1 
+driver .comment (x86_64-unknown-linux-gnu): rustc version 1.101.0-nightly (ea137335b 2026-10-05)|Linker: LLD 23.1.3 (/checkout/src/llvm-project/llvm aab11ee0ea5ea9a1d462ad0bc1fae9d9bb643019)|
+-- build-new-nearcore-exact-novec-zeroize.log
+driver package override appended to checkct/.cargo/config.toml: [profile.release.package.driver] overflow-checks = true 
+toolchain for PROFILE=nearcore-exact-novec (checkct/rust-toolchain.toml: channel = "1.95.0", RUSTC_BOOTSTRAP=1):
+  rustc 1.95.0 (59807616e 2026-04-14)
+  LLVM version: 22.1.2
+x86_64 rustflags: -C linker=rust-lld -C linker-flavor=ld.lld -C relocation-model=static -C target-feature=+sse2,+ssse3,+sse4.1,+sse4.2,+popcnt,+fma,+bmi1,+bmi2,+lzcnt,+movbe,+pclmulqdq -C force-unwind-tables=y -C llvm-args=-vectorize-loops=false -C llvm-args=-vectorize-slp=false; CARGO_PROFILE_RELEASE_*: CARGO_PROFILE_RELEASE_PANIC=abort CARGO_PROFILE_RELEASE_DEBUG_ASSERTIONS=false CARGO_PROFILE_RELEASE_OPT_LEVEL=3 CARGO_PROFILE_RELEASE_LTO=fat CARGO_PROFILE_RELEASE_CODEGEN_UNITS=1 
+zeroize feature enabled (zeroize =1.9.1); driver manifest: zeroize = { version = "=1.9.1", default-features = false, optional = true } zeroize = ["dep:zeroize"] default = ["zeroize"] 
+driver .comment (x86_64-unknown-linux-gnu): rustc version 1.95.0 (59807616e 2026-04-14)|Linker: LLD 22.1.2 (/checkout/src/llvm-project/llvm 1cb4e3833c1919c2e6fb579a23ac0e2b22587b7e)|
+-- build-new-nearcore-exact-novec.log
+driver package override appended to checkct/.cargo/config.toml: [profile.release.package.driver] overflow-checks = true 
+toolchain for PROFILE=nearcore-exact-novec (checkct/rust-toolchain.toml: channel = "1.95.0", RUSTC_BOOTSTRAP=1):
+  rustc 1.95.0 (59807616e 2026-04-14)
+  LLVM version: 22.1.2
+x86_64 rustflags: -C linker=rust-lld -C linker-flavor=ld.lld -C relocation-model=static -C target-feature=+sse2,+ssse3,+sse4.1,+sse4.2,+popcnt,+fma,+bmi1,+bmi2,+lzcnt,+movbe,+pclmulqdq -C force-unwind-tables=y -C llvm-args=-vectorize-loops=false -C llvm-args=-vectorize-slp=false; CARGO_PROFILE_RELEASE_*: CARGO_PROFILE_RELEASE_PANIC=abort CARGO_PROFILE_RELEASE_DEBUG_ASSERTIONS=false CARGO_PROFILE_RELEASE_OPT_LEVEL=3 CARGO_PROFILE_RELEASE_LTO=fat CARGO_PROFILE_RELEASE_CODEGEN_UNITS=1 
+driver .comment (x86_64-unknown-linux-gnu): rustc version 1.95.0 (59807616e 2026-04-14)|Linker: LLD 22.1.2 (/checkout/src/llvm-project/llvm 1cb4e3833c1919c2e6fb579a23ac0e2b22587b7e)|
+-- build-new-nearcore-exact-zeroize.log
+driver package override appended to checkct/.cargo/config.toml: [profile.release.package.driver] overflow-checks = true 
+toolchain for PROFILE=nearcore-exact (checkct/rust-toolchain.toml: channel = "1.95.0", RUSTC_BOOTSTRAP=1):
+  rustc 1.95.0 (59807616e 2026-04-14)
+  LLVM version: 22.1.2
+x86_64 rustflags: -C linker=rust-lld -C linker-flavor=ld.lld -C relocation-model=static -C target-feature=+sse2,+ssse3,+sse4.1,+sse4.2,+popcnt,+fma,+bmi1,+bmi2,+lzcnt,+movbe,+pclmulqdq -C force-unwind-tables=y; CARGO_PROFILE_RELEASE_*: CARGO_PROFILE_RELEASE_PANIC=abort CARGO_PROFILE_RELEASE_DEBUG_ASSERTIONS=false CARGO_PROFILE_RELEASE_OPT_LEVEL=3 CARGO_PROFILE_RELEASE_LTO=fat CARGO_PROFILE_RELEASE_CODEGEN_UNITS=1 
+zeroize feature enabled (zeroize =1.9.1); driver manifest: zeroize = { version = "=1.9.1", default-features = false, optional = true } zeroize = ["dep:zeroize"] default = ["zeroize"] 
+driver .comment (x86_64-unknown-linux-gnu): rustc version 1.95.0 (59807616e 2026-04-14)|Linker: LLD 22.1.2 (/checkout/src/llvm-project/llvm 1cb4e3833c1919c2e6fb579a23ac0e2b22587b7e)|
+-- build-new-nearcore-exact.log
+driver package override appended to checkct/.cargo/config.toml: [profile.release.package.driver] overflow-checks = true 
+toolchain for PROFILE=nearcore-exact (checkct/rust-toolchain.toml: channel = "1.95.0", RUSTC_BOOTSTRAP=1):
+  rustc 1.95.0 (59807616e 2026-04-14)
+  LLVM version: 22.1.2
+x86_64 rustflags: -C linker=rust-lld -C linker-flavor=ld.lld -C relocation-model=static -C target-feature=+sse2,+ssse3,+sse4.1,+sse4.2,+popcnt,+fma,+bmi1,+bmi2,+lzcnt,+movbe,+pclmulqdq -C force-unwind-tables=y; CARGO_PROFILE_RELEASE_*: CARGO_PROFILE_RELEASE_PANIC=abort CARGO_PROFILE_RELEASE_DEBUG_ASSERTIONS=false CARGO_PROFILE_RELEASE_OPT_LEVEL=3 CARGO_PROFILE_RELEASE_LTO=fat CARGO_PROFILE_RELEASE_CODEGEN_UNITS=1 
+driver .comment (x86_64-unknown-linux-gnu): rustc version 1.95.0 (59807616e 2026-04-14)|Linker: LLD 22.1.2 (/checkout/src/llvm-project/llvm 1cb4e3833c1919c2e6fb579a23ac0e2b22587b7e)|
+-- build-new-nearcore-novec.log
+toolchain for PROFILE=nearcore-novec (checkct/rust-toolchain.toml: channel = "nightly-2026-10-06", RUSTC_BOOTSTRAP=unset):
+  rustc 1.101.0-nightly (ea137335b 2026-10-05)
+  LLVM version: 23.1.3
+x86_64 rustflags: -C linker=rust-lld -C linker-flavor=ld.lld -C relocation-model=static -C llvm-args=-vectorize-loops=false -C llvm-args=-vectorize-slp=false; CARGO_PROFILE_RELEASE_*: CARGO_PROFILE_RELEASE_PANIC=abort CARGO_PROFILE_RELEASE_OPT_LEVEL=3 CARGO_PROFILE_RELEASE_LTO=fat CARGO_PROFILE_RELEASE_CODEGEN_UNITS=1 
+driver .comment (x86_64-unknown-linux-gnu): rustc version 1.101.0-nightly (ea137335b 2026-10-05)|Linker: LLD 23.1.3 (/checkout/src/llvm-project/llvm aab11ee0ea5ea9a1d462ad0bc1fae9d9bb643019)|
+-- build-new-nearcore.log
+toolchain for PROFILE=nearcore (checkct/rust-toolchain.toml: channel = "nightly-2026-10-06", RUSTC_BOOTSTRAP=unset):
+  rustc 1.101.0-nightly (ea137335b 2026-10-05)
+  LLVM version: 23.1.3
+x86_64 rustflags: (checkct/.cargo/config.toml); CARGO_PROFILE_RELEASE_*: CARGO_PROFILE_RELEASE_PANIC=abort CARGO_PROFILE_RELEASE_OPT_LEVEL=3 CARGO_PROFILE_RELEASE_LTO=fat CARGO_PROFILE_RELEASE_CODEGEN_UNITS=1 
+driver .comment (x86_64-unknown-linux-gnu): rustc version 1.101.0-nightly (ea137335b 2026-10-05)|Linker: LLD 23.1.3 (/checkout/src/llvm-project/llvm aab11ee0ea5ea9a1d462ad0bc1fae9d9bb643019)|
+-- build-old-aarch64-noneon.log
+    Finished `release` profile [optimized + debuginfo] target(s) in 17.66s
+-- build-old-avx2.log
+toolchain for PROFILE=avx2 (checkct/rust-toolchain.toml: channel = "nightly-2026-10-06", RUSTC_BOOTSTRAP=unset):
+  rustc 1.101.0-nightly (ea137335b 2026-10-05)
+  LLVM version: 23.1.3
+x86_64 rustflags: -C linker=rust-lld -C linker-flavor=ld.lld -C relocation-model=static -C target-feature=+avx2; CARGO_PROFILE_RELEASE_*: 
+driver .comment (x86_64-unknown-linux-gnu): rustc version 1.101.0-nightly (ea137335b 2026-10-05)|Linker: LLD 23.1.3 (/checkout/src/llvm-project/llvm aab11ee0ea5ea9a1d462ad0bc1fae9d9bb643019)|
+-- build-old-default-zeroize.log
+toolchain for PROFILE=default (checkct/rust-toolchain.toml: channel = "nightly-2026-10-06", RUSTC_BOOTSTRAP=unset):
+  rustc 1.101.0-nightly (ea137335b 2026-10-05)
+  LLVM version: 23.1.3
+x86_64 rustflags: (checkct/.cargo/config.toml); CARGO_PROFILE_RELEASE_*: 
+zeroize feature enabled (zeroize =1.9.1); driver manifest: zeroize = { version = "=1.9.1", default-features = false, optional = true } zeroize = ["dep:zeroize"] default = ["zeroize"] 
+driver .comment (x86_64-unknown-linux-gnu): rustc version 1.101.0-nightly (ea137335b 2026-10-05)|Linker: LLD 23.1.3 (/checkout/src/llvm-project/llvm aab11ee0ea5ea9a1d462ad0bc1fae9d9bb643019)|
+-- build-old-default.log
+toolchain for PROFILE=default (checkct/rust-toolchain.toml: channel = "nightly-2026-10-06", RUSTC_BOOTSTRAP=unset):
+  rustc 1.101.0-nightly (ea137335b 2026-10-05)
+  LLVM version: 23.1.3
+x86_64 rustflags: (checkct/.cargo/config.toml); CARGO_PROFILE_RELEASE_*: 
+driver .comment (x86_64-unknown-linux-gnu): rustc version 1.101.0-nightly (ea137335b 2026-10-05)|Linker: LLD 23.1.3 (/checkout/src/llvm-project/llvm aab11ee0ea5ea9a1d462ad0bc1fae9d9bb643019)|
+-- build-old-nearcore-avx2.log
+toolchain for PROFILE=nearcore-avx2 (checkct/rust-toolchain.toml: channel = "nightly-2026-10-06", RUSTC_BOOTSTRAP=unset):
+  rustc 1.101.0-nightly (ea137335b 2026-10-05)
+  LLVM version: 23.1.3
+x86_64 rustflags: -C linker=rust-lld -C linker-flavor=ld.lld -C relocation-model=static -C target-feature=+avx2; CARGO_PROFILE_RELEASE_*: CARGO_PROFILE_RELEASE_PANIC=abort CARGO_PROFILE_RELEASE_OPT_LEVEL=3 CARGO_PROFILE_RELEASE_LTO=fat CARGO_PROFILE_RELEASE_CODEGEN_UNITS=1 
+driver .comment (x86_64-unknown-linux-gnu): rustc version 1.101.0-nightly (ea137335b 2026-10-05)|Linker: LLD 23.1.3 (/checkout/src/llvm-project/llvm aab11ee0ea5ea9a1d462ad0bc1fae9d9bb643019)|
+-- build-old-nearcore-exact-novec-zeroize.log
+driver package override appended to checkct/.cargo/config.toml: [profile.release.package.driver] overflow-checks = true 
+toolchain for PROFILE=nearcore-exact-novec (checkct/rust-toolchain.toml: channel = "1.95.0", RUSTC_BOOTSTRAP=1):
+  rustc 1.95.0 (59807616e 2026-04-14)
+  LLVM version: 22.1.2
+x86_64 rustflags: -C linker=rust-lld -C linker-flavor=ld.lld -C relocation-model=static -C target-feature=+sse2,+ssse3,+sse4.1,+sse4.2,+popcnt,+fma,+bmi1,+bmi2,+lzcnt,+movbe,+pclmulqdq -C force-unwind-tables=y -C llvm-args=-vectorize-loops=false -C llvm-args=-vectorize-slp=false; CARGO_PROFILE_RELEASE_*: CARGO_PROFILE_RELEASE_PANIC=abort CARGO_PROFILE_RELEASE_DEBUG_ASSERTIONS=false CARGO_PROFILE_RELEASE_OPT_LEVEL=3 CARGO_PROFILE_RELEASE_LTO=fat CARGO_PROFILE_RELEASE_CODEGEN_UNITS=1 
+zeroize feature enabled (zeroize =1.9.1); driver manifest: zeroize = { version = "=1.9.1", default-features = false, optional = true } zeroize = ["dep:zeroize"] default = ["zeroize"] 
+driver .comment (x86_64-unknown-linux-gnu): rustc version 1.95.0 (59807616e 2026-04-14)|Linker: LLD 22.1.2 (/checkout/src/llvm-project/llvm 1cb4e3833c1919c2e6fb579a23ac0e2b22587b7e)|
+-- build-old-nearcore-exact-novec.log
+driver package override appended to checkct/.cargo/config.toml: [profile.release.package.driver] overflow-checks = true 
+toolchain for PROFILE=nearcore-exact-novec (checkct/rust-toolchain.toml: channel = "1.95.0", RUSTC_BOOTSTRAP=1):
+  rustc 1.95.0 (59807616e 2026-04-14)
+  LLVM version: 22.1.2
+x86_64 rustflags: -C linker=rust-lld -C linker-flavor=ld.lld -C relocation-model=static -C target-feature=+sse2,+ssse3,+sse4.1,+sse4.2,+popcnt,+fma,+bmi1,+bmi2,+lzcnt,+movbe,+pclmulqdq -C force-unwind-tables=y -C llvm-args=-vectorize-loops=false -C llvm-args=-vectorize-slp=false; CARGO_PROFILE_RELEASE_*: CARGO_PROFILE_RELEASE_PANIC=abort CARGO_PROFILE_RELEASE_DEBUG_ASSERTIONS=false CARGO_PROFILE_RELEASE_OPT_LEVEL=3 CARGO_PROFILE_RELEASE_LTO=fat CARGO_PROFILE_RELEASE_CODEGEN_UNITS=1 
+driver .comment (x86_64-unknown-linux-gnu): rustc version 1.95.0 (59807616e 2026-04-14)|Linker: LLD 22.1.2 (/checkout/src/llvm-project/llvm 1cb4e3833c1919c2e6fb579a23ac0e2b22587b7e)|
+-- build-old-nearcore-exact.log
+driver package override appended to checkct/.cargo/config.toml: [profile.release.package.driver] overflow-checks = true 
+toolchain for PROFILE=nearcore-exact (checkct/rust-toolchain.toml: channel = "1.95.0", RUSTC_BOOTSTRAP=1):
+  rustc 1.95.0 (59807616e 2026-04-14)
+  LLVM version: 22.1.2
+x86_64 rustflags: -C linker=rust-lld -C linker-flavor=ld.lld -C relocation-model=static -C target-feature=+sse2,+ssse3,+sse4.1,+sse4.2,+popcnt,+fma,+bmi1,+bmi2,+lzcnt,+movbe,+pclmulqdq -C force-unwind-tables=y; CARGO_PROFILE_RELEASE_*: CARGO_PROFILE_RELEASE_PANIC=abort CARGO_PROFILE_RELEASE_DEBUG_ASSERTIONS=false CARGO_PROFILE_RELEASE_OPT_LEVEL=3 CARGO_PROFILE_RELEASE_LTO=fat CARGO_PROFILE_RELEASE_CODEGEN_UNITS=1 
+driver .comment (x86_64-unknown-linux-gnu): rustc version 1.95.0 (59807616e 2026-04-14)|Linker: LLD 22.1.2 (/checkout/src/llvm-project/llvm 1cb4e3833c1919c2e6fb579a23ac0e2b22587b7e)|
+-- build-old-nearcore-novec.log
+toolchain for PROFILE=nearcore-novec (checkct/rust-toolchain.toml: channel = "nightly-2026-10-06", RUSTC_BOOTSTRAP=unset):
+  rustc 1.101.0-nightly (ea137335b 2026-10-05)
+  LLVM version: 23.1.3
+x86_64 rustflags: -C linker=rust-lld -C linker-flavor=ld.lld -C relocation-model=static -C llvm-args=-vectorize-loops=false -C llvm-args=-vectorize-slp=false; CARGO_PROFILE_RELEASE_*: CARGO_PROFILE_RELEASE_PANIC=abort CARGO_PROFILE_RELEASE_OPT_LEVEL=3 CARGO_PROFILE_RELEASE_LTO=fat CARGO_PROFILE_RELEASE_CODEGEN_UNITS=1 
+driver .comment (x86_64-unknown-linux-gnu): rustc version 1.101.0-nightly (ea137335b 2026-10-05)|Linker: LLD 23.1.3 (/checkout/src/llvm-project/llvm aab11ee0ea5ea9a1d462ad0bc1fae9d9bb643019)|
+-- build-old-nearcore.log
+toolchain for PROFILE=nearcore (checkct/rust-toolchain.toml: channel = "nightly-2026-10-06", RUSTC_BOOTSTRAP=unset):
+  rustc 1.101.0-nightly (ea137335b 2026-10-05)
+  LLVM version: 23.1.3
+x86_64 rustflags: (checkct/.cargo/config.toml); CARGO_PROFILE_RELEASE_*: CARGO_PROFILE_RELEASE_PANIC=abort CARGO_PROFILE_RELEASE_OPT_LEVEL=3 CARGO_PROFILE_RELEASE_LTO=fat CARGO_PROFILE_RELEASE_CODEGEN_UNITS=1 
+driver .comment (x86_64-unknown-linux-gnu): rustc version 1.101.0-nightly (ea137335b 2026-10-05)|Linker: LLD 23.1.3 (/checkout/src/llvm-project/llvm aab11ee0ea5ea9a1d462ad0bc1fae9d9bb643019)|
+== x86_64-default (x86_64-unknown-linux-gnu, build default)
+   recorded 7b5485d driver    f1284ebf9c02aa9fe5e54f7e72f1babfe655201b7fb1a8d2f96ed2fca90bd41e
+   7b5485d tree               f1284ebf9c02aa9fe5e54f7e72f1babfe655201b7fb1a8d2f96ed2fca90bd41e  = recorded
+   this tree                  c0ac73e6067e7aef6cfd101aa646407521cc3179807e246b6604a7b266a8d8f4  != recorded
+   functions 234 / 234: identical 234, differ 0, only in 7b5485d 0, only in this tree 0
+   CELL CODE SAME: every function identical after masking (the bytes differ elsewhere: debug info, data)
+== thumbv7em (thumbv7em-none-eabihf, build default)
+   recorded 7b5485d driver    ce9182078d66a9c07c19aa122c3073d14481449fa79ef0771c9007fb6d3d3cb1
+   7b5485d tree               ce9182078d66a9c07c19aa122c3073d14481449fa79ef0771c9007fb6d3d3cb1  = recorded
+   this tree                  4be89fed8417ce03b04e846d4dd52ea9371fcb6fd7e34900861001ea7ce5a377  != recorded
+   functions 239 / 239: identical 239, differ 0, only in 7b5485d 0, only in this tree 0
+   CELL CODE SAME: every function identical after masking (the bytes differ elsewhere: debug info, data)
+== riscv32imac (riscv32imac-unknown-none-elf, build default)
+   recorded 7b5485d driver    8a594c7d89f9c9e7202d456c0bd1472c58f434108b2929faa460579e9c1092a3
+   7b5485d tree               8a594c7d89f9c9e7202d456c0bd1472c58f434108b2929faa460579e9c1092a3  = recorded
+   this tree                  70f1560a10b7e2117397c432679d34bd814eb7b74a6fb9f6edc30641c497b1ce  != recorded
+   functions 234 / 234: identical 234, differ 0, only in 7b5485d 0, only in this tree 0
+   CELL CODE SAME: every function identical after masking (the bytes differ elsewhere: debug info, data)
+== x86_64-nearcore (x86_64-unknown-linux-gnu, build nearcore)
+   recorded 7b5485d driver    4a768a6221886669706b39413dba03cf37c7ec14360145b8d5f6418174856e59
+   7b5485d tree               4a768a6221886669706b39413dba03cf37c7ec14360145b8d5f6418174856e59  = recorded
+   this tree                  86765f474e20971ab0bba4a1b5b204a5a5ab55d580fa67459e35c5341389acb7  != recorded
+   functions 167 / 167: identical 167, differ 0, only in 7b5485d 0, only in this tree 0
+   CELL CODE SAME: every function identical after masking (the bytes differ elsewhere: debug info, data)
+== x86_64-nearcore-novec (x86_64-unknown-linux-gnu, build nearcore-novec)
+   recorded 7b5485d driver    68ed93ae2be8997a843df91be640b2e9e943f8b82f52d91e0bd37c40cd74b7e8
+   7b5485d tree               68ed93ae2be8997a843df91be640b2e9e943f8b82f52d91e0bd37c40cd74b7e8  = recorded
+   this tree                  1791ed25f1889c26e50230fa4065c090fe37d387e6bfc2581fcfb9eec41a6152  != recorded
+   functions 167 / 167: identical 167, differ 0, only in 7b5485d 0, only in this tree 0
+   CELL CODE SAME: every function identical after masking (the bytes differ elsewhere: debug info, data)
+== x86_64-nearcore-exact (x86_64-unknown-linux-gnu, build nearcore-exact)
+   recorded 7b5485d driver    4a30cc029c9d80dd57374ed2bce61766ef2ce8b6d909b84cf3ac071c0ab6b5ec
+   7b5485d tree               4a30cc029c9d80dd57374ed2bce61766ef2ce8b6d909b84cf3ac071c0ab6b5ec  = recorded
+   this tree                  727ba9f85430a464cc80a81ecf8a209a8e476218f80acc7ad86725d904f36a21  != recorded
+   functions 173 / 173: identical 173, differ 0, only in 7b5485d 0, only in this tree 0
+   CELL CODE SAME: every function identical after masking (the bytes differ elsewhere: debug info, data)
+== x86_64-nearcore-exact-novec (x86_64-unknown-linux-gnu, build nearcore-exact-novec)
+   recorded 7b5485d driver    6bdb6ce3496dc0fdb0d6caba77b65d27cbc25800d44a45a662555dbe41f5b50d
+   7b5485d tree               6bdb6ce3496dc0fdb0d6caba77b65d27cbc25800d44a45a662555dbe41f5b50d  = recorded
+   this tree                  92ef5ef2e94c3f8f357ba612428778a1af64035791457c7e78c4e839c0dd05f0  != recorded
+   functions 173 / 173: identical 173, differ 0, only in 7b5485d 0, only in this tree 0
+   CELL CODE SAME: every function identical after masking (the bytes differ elsewhere: debug info, data)
+== x86_64-avx2 (x86_64-unknown-linux-gnu, build avx2)
+   recorded 7b5485d driver    a1182efbc0f6f86dd1e9d96defee7ee2d05c61e2fcaec959a1fdcf466d8d2dde
+   7b5485d tree               a1182efbc0f6f86dd1e9d96defee7ee2d05c61e2fcaec959a1fdcf466d8d2dde  = recorded
+   this tree                  6147eb0803a3ede21d3c13e03b3eee56a041b78de8f9d96744f8466b3cccaa36  != recorded
+   functions 233 / 233: identical 233, differ 0, only in 7b5485d 0, only in this tree 0
+   CELL CODE SAME: every function identical after masking (the bytes differ elsewhere: debug info, data)
+== x86_64-nearcore-avx2 (x86_64-unknown-linux-gnu, build nearcore-avx2)
+   recorded 7b5485d driver    fa5a0269d1ba3dd6cdcd8fc7d69965ce8dac12b2568cfbc83d2f0a53b57269fd
+   7b5485d tree               fa5a0269d1ba3dd6cdcd8fc7d69965ce8dac12b2568cfbc83d2f0a53b57269fd  = recorded
+   this tree                  d545314ff4f48502d0509300c39f2bc7e321e2b95e0adeca9531abe3ef1a27ae  != recorded
+   functions 166 / 166: identical 166, differ 0, only in 7b5485d 0, only in this tree 0
+   CELL CODE SAME: every function identical after masking (the bytes differ elsewhere: debug info, data)
+== aarch64-noneon (aarch64-unknown-linux-gnu, build aarch64-noneon)
+   recorded 7b5485d driver    92e58f6ca37cc682ebbe92e16a98e9a3b942aac035f5c55cacc68c46c0932723
+   7b5485d tree               92e58f6ca37cc682ebbe92e16a98e9a3b942aac035f5c55cacc68c46c0932723  = recorded
+   this tree                  9b1f987476fc9fc05e1313c03dd8c4d5016960d59b83d8cdef724e21b2ba90ab  != recorded
+   functions 234 / 234: identical 234, differ 0, only in 7b5485d 0, only in this tree 0
+   CELL CODE SAME: every function identical after masking (the bytes differ elsewhere: debug info, data)
+== x86_64-default-zeroize (x86_64-unknown-linux-gnu, build default-zeroize, zeroize)
+   recorded 7b5485d driver    8e475db541788816b810fb49bb93f1d9508d06318ccdc7d95cc035d97294c5ce
+   7b5485d tree               8e475db541788816b810fb49bb93f1d9508d06318ccdc7d95cc035d97294c5ce  = recorded
+   this tree                  c3071eb63500e40f87b003c6c936d68ee2240a97f3501ef3da3ece39d2b86356  != recorded
+   functions 247 / 305: identical 96, differ 138, only in 7b5485d 13, only in this tree 71
+   CELL COMMON CODE DIFFERS: 138 differ, 13 gone
+== x86_64-nearcore-exact-novec-zeroize (x86_64-unknown-linux-gnu, build nearcore-exact-novec-zeroize, zeroize)
+   recorded 7b5485d driver    5685dc1a9a4d388762206e8829e640ad089a38de7d9bdd00f5651dca7aa5e29e
+   7b5485d tree               5685dc1a9a4d388762206e8829e640ad089a38de7d9bdd00f5651dca7aa5e29e  = recorded
+   this tree                  d2c7fabc5f5e24dff261ce442da41ffefd70f7c469f0680b118f31e4e570b75b  != recorded
+   functions 182 / 238: identical 89, differ 93, only in 7b5485d 0, only in this tree 56
+   CELL COMMON CODE DIFFERS: 93 differ, 0 gone
+CELLS DONE: 12 cells, 2 with a code difference or an error
+== checkct/compare-code.sh (default release profile, riscv32imac, thumbv7em, x86_64), 7b5485d vs this tree
+cargo: ~/.local/share/mbx/bin/cargo
+none  riscv32imac-unknown-none-elf   functions 234 / 234: identical 234, differ 0, only in A 0, only in B 0
+none  thumbv7em-none-eabihf          functions 239 / 239: identical 239, differ 0, only in A 0, only in B 0
+none  x86_64-unknown-linux-gnu       functions 234 / 234: identical 234, differ 0, only in A 0, only in B 0
+COMPARE OK: every function of all 3 binaries is identical after masking
+compare-code exit 0
+== the zeroize drivers of b53758e (bz) and of this tree (new), function by function
+== default-zeroize
+   b53758e driver   f43432860723d7175d966052effd33f2d11a43dd1906490d6f2800d7b9b36705  = recorded (driver-sha256.txt (the cell))
+   this tree        c3071eb63500e40f87b003c6c936d68ee2240a97f3501ef3da3ece39d2b86356
+   functions 303 / 305: identical 116, differ 173, only in b53758e 14, only in this tree 16
+     differs: _RINvNtC6driver3ntt12ntt_vec_intoKj6_EB4_
+     differs: _RINvNtC6driver3ntt12ntt_vec_intoKj7_EB4_
+     differs: _RINvNtC6driver3ntt12ntt_vec_intoKj8_EB4_
+     differs: _RINvNtC6driver3ntt22matrix_vector_ntt_intoKj1_Kj4_EB4_
+     differs: _RINvNtC6driver3ntt22matrix_vector_ntt_intoKj2_KBS_EB4_
+     differs: _RINvNtC6driver3ntt22matrix_vector_ntt_intoKj4_KBS_EB4_
+     differs: _RINvNtC6driver3ntt22matrix_vector_ntt_intoKj4_Kj1_EB4_
+     differs: _RINvNtC6driver3ntt22matrix_vector_ntt_intoKj6_Kj5_EB4_
+     differs: _RINvNtC6driver3ntt22matrix_vector_ntt_intoKj8_Kj7_EB4_
+     differs: _RINvNtC6driver3ntt30scalar_vector_ntt_inverse_intoKj4_EB4_
+     differs: _RINvNtC6driver3ntt30scalar_vector_ntt_inverse_intoKj5_EB4_
+     differs: _RINvNtC6driver3ntt30scalar_vector_ntt_inverse_intoKj6_EB4_
+     differs: _RINvNtC6driver3ntt30scalar_vector_ntt_inverse_intoKj7_EB4_
+     differs: _RINvNtC6driver3ntt30scalar_vector_ntt_inverse_intoKj8_EB4_
+     differs: _RINvNtC6driver4sign13response_intoKj1_KBK_EB4_
+     differs: _RINvNtC6driver4sign13response_intoKj4_KBK_EB4_
+     differs: _RINvNtC6driver4sign13response_intoKj6_Kj5_EB4_
+     differs: _RINvNtC6driver4sign13response_intoKj8_Kj7_EB4_
+     differs: _RINvNtC6driver4sign13sign_internalKj4_KBK_EB4_
+     differs: _RINvNtC6driver4sign14hint_step_intoKj1_EB4_
+     differs: _RINvNtC6driver4sign15prepare_sk_intoKj1_Kj4_EB4_
+     differs: _RINvNtC6driver4sign15prepare_sk_intoKj1_Kj5_EB4_
+     differs: _RINvNtC6driver4sign15prepare_sk_intoKj1_Kj7_EB4_
+     differs: _RINvNtC6driver4sign15prepare_sk_intoKj2_Kj1_EB4_
+     differs: _RINvNtC6driver4sign15prepare_sk_intoKj4_KBM_EB4_
+     differs: _RINvNtC6driver4sign15prepare_sk_intoKj4_Kj1_EB4_
+     differs: _RINvNtC6driver4sign15prepare_sk_intoKj6_Kj1_EB4_
+     differs: _RINvNtC6driver4sign15prepare_sk_intoKj6_Kj5_EB4_
+     differs: _RINvNtC6driver4sign15prepare_sk_intoKj7_Kj1_EB4_
+     differs: _RINvNtC6driver4sign15prepare_sk_intoKj8_Kj1_EB4_
+     differs: _RINvNtC6driver4sign22sign_prepared_internalKj4_KBT_EB4_
+     differs: _RINvNtC6driver5extra13public_matrixKj4_KBL_EB4_
+     differs: _RINvNtC6driver5extra13public_matrixKj6_Kj5_EB4_
+     differs: _RINvNtC6driver5extra13public_matrixKj8_Kj7_EB4_
+     differs: _RINvNtC6driver6encode10sig_encodeKj4_KBJ_EB4_
+     differs: _RINvNtC6driver6encode14sk_decode_intoKj1_KBN_EB4_
+     differs: _RINvNtC6driver6encode14sk_decode_intoKj1_Kj4_EB4_
+     differs: _RINvNtC6driver6encode14sk_decode_intoKj1_Kj5_EB4_
+     differs: _RINvNtC6driver6encode14sk_decode_intoKj1_Kj7_EB4_
+     differs: _RINvNtC6driver6encode14sk_decode_intoKj2_Kj1_EB4_
+     differs: _RINvNtC6driver6encode14sk_decode_intoKj4_KBN_EB4_
+     differs: _RINvNtC6driver6encode14sk_decode_intoKj4_Kj1_EB4_
+     differs: _RINvNtC6driver6encode14sk_decode_intoKj6_Kj1_EB4_
+     differs: _RINvNtC6driver6encode14sk_decode_intoKj6_Kj5_EB4_
+     differs: _RINvNtC6driver6encode14sk_decode_intoKj7_Kj1_EB4_
+     differs: _RINvNtC6driver6encode14sk_decode_intoKj8_Kj1_EB4_
+     differs: _RINvNtC6driver6encode14sk_decode_intoKj8_Kj7_EB4_
+     differs: _RINvNtC6driver6encode9sk_encodeKj4_KBH_EB4_
+     differs: _RINvNtC6driver6encode9sk_encodeKj6_Kj5_EB4_
+     differs: _RINvNtC6driver6encode9sk_encodeKj8_Kj7_EB4_
+     differs: _RINvNtC6driver6keygen10pk_from_skKj4_KBJ_EB4_
+     differs: _RINvNtC6driver6keygen10pk_from_skKj6_Kj5_EB4_
+     differs: _RINvNtC6driver6keygen10pk_from_skKj8_Kj7_EB4_
+     differs: _RINvNtC6driver6keygen14compute_t_intoKj1_KBN_EB4_
+     differs: _RINvNtC6driver6keygen14compute_t_intoKj4_KBN_EB4_
+     differs: _RINvNtC6driver6keygen14compute_t_intoKj6_Kj5_EB4_
+     differs: _RINvNtC6driver6keygen14compute_t_intoKj8_Kj7_EB4_
+     differs: _RINvNtC6driver6keygen15keygen_internalKj4_KBO_EB4_
+     differs: _RINvNtC6driver8prepared8sk_inputKj1320_EB4_
+     differs: _RINvNtC6driver8prepared8sk_inputKja00_EB4_
+     differs: _RINvNtC6driver8prepared8sk_inputKjfc0_EB4_
+     differs: _RINvNtC6driver8sampling11expand_maskKj4_EB4_
+     differs: _RINvNtC6driver8sampling11expand_maskKj5_EB4_
+     differs: _RINvNtC6driver8sampling11expand_maskKj7_EB4_
+     differs: _RINvNtC6driver8sampling13expand_s_intoKj4_KBO_EB4_
+     differs: _RNvNtC6driver14zeroize_probes10shake_wipe
+     differs: _RNvNtC6driver14zeroize_probes11wipe_hint_8
+     differs: _RNvNtC6driver14zeroize_probes16expand_s_into_65
+     differs: _RNvNtC6driver14zeroize_probes16expand_s_into_87
+     differs: _RNvNtC6driver14zeroize_probes17sample_in_ball_44
+     differs: _RNvNtC6driver14zeroize_probes17sample_in_ball_65
+     differs: _RNvNtC6driver14zeroize_probes17sample_in_ball_87
+     differs: _RNvNtC6driver14zeroize_probes9wipe_poly
+     differs: _RNvNtC6driver5extra10ntt_vec_44
+     differs: _RNvNtC6driver5extra12compute_t_44
+     differs: _RNvNtC6driver5extra12compute_t_65
+     differs: _RNvNtC6driver5extra12compute_t_87
+     differs: _RNvNtC6driver5extra13compute_t_1x1
+     differs: _RNvNtC6driver5extra16keygen_seed_hash
+     differs: _RNvNtC6driver5extra16poly_power2round
+     differs: _RNvNtC6driver5extra16sign_rho_pp_hash
+     differs: _RNvNtC6driver5extra18vec_power2round_44
+     differs: _RNvNtC6driver5extra18vec_power2round_87
+     differs: _RNvNtC6driver5extra20matrix_vector_ntt_44
+     differs: _RNvNtC6driver5extra20matrix_vector_ntt_65
+     differs: _RNvNtC6driver5extra20matrix_vector_ntt_87
+     differs: _RNvNtC6driver5extra20sk_is_well_formed_44
+     differs: _RNvNtC6driver5extra20sk_is_well_formed_65
+     differs: _RNvNtC6driver5extra20sk_is_well_formed_87
+     differs: _RNvNtC6driver5extra21control_early_exit_44
+     differs: _RNvNtC6driver5extra21matrix_vector_ntt_1x1
+     differs: _RNvNtC6driver5extra23census_sign_internal_44
+     differs: _RNvNtC6driver5extra27encode_sk_is_well_formed_44
+     differs: _RNvNtC6driver5extra27encode_sk_is_well_formed_65
+     differs: _RNvNtC6driver5extra27encode_sk_is_well_formed_87
+     differs: _RNvNtC6driver5extra27scalar_vector_ntt_inverse_1
+     differs: _RNvNtC6driver5split20split_ntt_vec_into_1
+     differs: _RNvNtC6driver5split22split_compute_t_44_2x2
+     differs: _RNvNtC6driver5split22split_compute_t_44_col
+     differs: _RNvNtC6driver5split22split_compute_t_44_row
+     differs: _RNvNtC6driver5split23split_prepare_sk_44_col
+     differs: _RNvNtC6driver5split23split_prepare_sk_44_row
+     differs: _RNvNtC6driver5split23split_prepare_sk_65_col
+     differs: _RNvNtC6driver5split23split_prepare_sk_65_row
+     differs: _RNvNtC6driver5split23split_prepare_sk_87_2x1
+     differs: _RNvNtC6driver5split23split_prepare_sk_87_4x1
+     differs: _RNvNtC6driver5split23split_prepare_sk_87_6x1
+     differs: _RNvNtC6driver5split23split_prepare_sk_87_7x1
+     differs: _RNvNtC6driver5split23split_prepare_sk_87_col
+     differs: _RNvNtC6driver5split23split_prepare_sk_87_row
+     differs: _RNvNtC6driver5split23split_vec_power2round_1
+     differs: _RNvNtC6driver5split23split_vec_power2round_2
+     differs: _RNvNtC6driver5split23split_vec_power2round_3
+     differs: _RNvNtC6driver5split23split_vec_power2round_4
+     differs: _RNvNtC6driver5split23split_vec_power2round_5
+     differs: _RNvNtC6driver5split23split_vec_power2round_6
+     differs: _RNvNtC6driver5split23split_vec_power2round_7
+     differs: _RNvNtC6driver5split26split_vec_power2round_8_hi
+     differs: _RNvNtC6driver5split26split_vec_power2round_8_lo
+     differs: _RNvNtC6driver5split26split_vec_power2round_8_q0
+     differs: _RNvNtC6driver5split26split_vec_power2round_8_q1
+     differs: _RNvNtC6driver5split26split_vec_power2round_8_q2
+     differs: _RNvNtC6driver5split26split_vec_power2round_8_q3
+     differs: _RNvNtC6driver6encode13eta_block_bad
+     differs: _RNvNtC6driver6probes11bit_pack_18
+     differs: _RNvNtC6driver6probes11bit_pack_20
+     differs: _RNvNtC6driver6probes11low_bits_44
+     differs: _RNvNtC6driver6probes11ntt_inverse
+     differs: _RNvNtC6driver6probes12decompose_44
+     differs: _RNvNtC6driver6probes12high_bits_44
+     differs: _RNvNtC6driver6probes12keccak_f1600
+     differs: _RNvNtC6driver6probes12make_hint_44
+     differs: _RNvNtC6driver6probes12multiply_ntt
+     differs: _RNvNtC6driver6probes12sk_decode_44
+     differs: _RNvNtC6driver6probes12sk_decode_65
+     differs: _RNvNtC6driver6probes12sk_decode_87
+     differs: _RNvNtC6driver6probes12sk_encode_44
+     differs: _RNvNtC6driver6probes12sk_encode_65
+     differs: _RNvNtC6driver6probes12sk_encode_87
+     differs: _RNvNtC6driver6probes14low_bits_65_87
+     differs: _RNvNtC6driver6probes15decompose_65_87
+     differs: _RNvNtC6driver6probes15high_bits_65_87
+     differs: _RNvNtC6driver6probes15make_hint_65_87
+     differs: _RNvNtC6driver6probes17vec_infinity_norm
+     differs: _RNvNtC6driver6probes3ntt
+     differs: _RNvNtC6driver7signing11response_44
+     differs: _RNvNtC6driver7signing11response_65
+     differs: _RNvNtC6driver7signing11response_87
+     differs: _RNvNtC6driver7signing12hint_step_44
+     differs: _RNvNtC6driver7signing12hint_step_65
+     differs: _RNvNtC6driver7signing12hint_step_87
+     differs: _RNvNtC6driver8prepared13prepare_sk_44
+     differs: _RNvNtC6driver8prepared13prepare_sk_65
+     differs: _RNvNtC6driver8prepared13prepare_sk_87
+     differs: _RNvNtC6driver8prepared14signing_key_44
+     differs: _RNvNtC6driver8prepared14signing_key_65
+     differs: _RNvNtC6driver8prepared14signing_key_87
+     differs: _RNvNtC6driver8prepared17prepare_sk_1x1_44
+     differs: _RNvNtC6driver8prepared17prepare_sk_1x1_65
+     differs: _RNvNtC6driver8prepared23census_sign_prepared_44
+     differs: _RNvNtC6driver8prepared25control_prepared_index_44
+     differs: _RNvNtC6driver8prepared26control_prepared_branch_44
+     differs: _RNvNtC6driver8rounding13poly_low_bits
+     differs: _RNvNtC6driver8rounding14poly_high_bits
+     differs: _RNvNtC6driver8sampling14sample_in_ball
+     differs: _RNvNtC6driver8sampling16rej_bounded_poly
+     differs: _RNvNtNtC6driver3api5shims14signing_key_44
+     differs: _RNvNtNtC6driver3api5shims14signing_key_65
+     differs: _RNvNtNtC6driver3api5shims14signing_key_87
+     differs: _RNvNtNtC6driver3api5shims16sign_internal_44
+     differs: _RNvNtNtC6driver3api5shims16sign_prepared_44
+     differs: _RNvNtNtC6driver3api5shims9keygen_44
+     differs: _RNvNtNtC6driver6keygen14zeroize_probes17compute_t_into_44
+     only in b53758e: _RINvNtC6driver3ntt12ntt_vec_intoKj5_EB4_
+     only in b53758e: _RINvNtC6driver4sign15prepare_sk_intoKj1_KBM_EB4_
+     only in b53758e: _RINvNtC6driver4sign15prepare_sk_intoKj8_Kj7_EB4_
+     only in b53758e: _RNvNtC6driver14zeroize_probes17sample_in_ball_fn
+     only in b53758e: _RNvXNtC6driver4signINtB2_10PreparedSkKj1_Kj4_ENtNtNtC4core3ops4drop4Drop4dropB4_
+     only in b53758e: _RNvXNtC6driver4signINtB2_10PreparedSkKj1_Kj5_ENtNtNtC4core3ops4drop4Drop4dropB4_
+     only in b53758e: _RNvXNtC6driver4signINtB2_10PreparedSkKj1_Kj7_ENtNtNtC4core3ops4drop4Drop4dropB4_
+     only in b53758e: _RNvXNtC6driver4signINtB2_10PreparedSkKj4_KBN_ENtNtNtC4core3ops4drop4Drop4dropB4_
+     only in b53758e: _RNvXNtC6driver4signINtB2_10PreparedSkKj4_Kj1_ENtNtNtC4core3ops4drop4Drop4dropB4_
+     only in b53758e: _RNvXNtC6driver4signINtB2_10PreparedSkKj6_Kj1_ENtNtNtC4core3ops4drop4Drop4dropB4_
+     only in b53758e: _RNvXNtC6driver4signINtB2_10PreparedSkKj6_Kj5_ENtNtNtC4core3ops4drop4Drop4dropB4_
+     only in b53758e: _RNvXNtC6driver4signINtB2_10PreparedSkKj7_Kj1_ENtNtNtC4core3ops4drop4Drop4dropB4_
+     only in b53758e: _RNvXNtC6driver4signINtB2_10PreparedSkKj8_Kj1_ENtNtNtC4core3ops4drop4Drop4dropB4_
+     only in b53758e: _RNvXNtC6driver4signINtB2_10PreparedSkKj8_Kj7_ENtNtNtC4core3ops4drop4Drop4dropB4_
+     only in this tree: _RINvNtC6driver4wipe10wipe_bytesKj20_EB4_
+     only in this tree: _RINvNtC6driver4wipe10wipe_bytesKj40_EB4_
+     only in this tree: _RINvNtC6driver4wipe10wipe_bytesKj600_EB4_
+     only in this tree: _RINvNtC6driver4wipe10wipe_bytesKj80_EB4_
+     only in this tree: _RINvNtC6driver4wipe8wipe_vecKj2_EB4_
+     only in this tree: _RINvNtC6driver4wipe8wipe_vecKj4_EB4_
+     only in this tree: _RINvNtC6driver4wipe8wipe_vecKj5_EB4_
+     only in this tree: _RINvNtC6driver4wipe8wipe_vecKj6_EB4_
+     only in this tree: _RINvNtC6driver4wipe8wipe_vecKj7_EB4_
+     only in this tree: _RINvNtC6driver4wipe8wipe_vecKj8_EB4_
+     only in this tree: _RINvNtC6driver4wipe9wipe_hintKj4_EB4_
+     only in this tree: _RNvMNtC6driver6keccakNtB2_5Shake4wipe
+     only in this tree: _RNvNtC6driver4wipe9wipe_poly
+     only in this tree: _RNvNtC6driver8rounding8low_bits
+     only in this tree: _RNvNtC6driver8rounding9decompose
+     only in this tree: _RNvNtC6driver8rounding9high_bits
+== nearcore-exact-zeroize
+   b53758e driver   6844054ef68c97e25e79fa226be0b053ec129aaa49f97dd7843b3cc27eb48f23  = recorded (sib-cause.log, section 2)
+   this tree        8cbdd6ddddd078289e71d54d0edc9acb8167fbbaef4b3fa970a0514ec29d360a
+   functions 235 / 236: identical 159, differ 76, only in b53758e 0, only in this tree 1
+     differs: _RINvNtC4core3ptr13drop_in_placeINtNtC6driver4sign10PreparedSkKj4_KB1o_EEBL_
+     differs: _RINvNtC4core3ptr13drop_in_placeINtNtC6driver4sign10PreparedSkKj4_Kj1_EEBL_
+     differs: _RINvNtC4core3ptr13drop_in_placeINtNtC6driver4sign10PreparedSkKj6_Kj1_EEBL_
+     differs: _RINvNtC4core3ptr13drop_in_placeINtNtC6driver4sign10PreparedSkKj6_Kj5_EEBL_
+     differs: _RINvNtC4core3ptr13drop_in_placeINtNtC6driver4sign10PreparedSkKj8_Kj7_EEBL_
+     differs: _RINvNtC6driver3ntt12ntt_vec_intoKj5_EB4_
+     differs: _RINvNtC6driver3ntt12ntt_vec_intoKj6_EB4_
+     differs: _RINvNtC6driver3ntt12ntt_vec_intoKj7_EB4_
+     differs: _RINvNtC6driver3ntt12ntt_vec_intoKj8_EB4_
+     differs: _RINvNtC6driver3ntt22matrix_vector_ntt_intoKj4_KBS_EB4_
+     differs: _RINvNtC6driver3ntt30scalar_vector_ntt_inverse_intoKj4_EB4_
+     differs: _RINvNtC6driver3ntt30scalar_vector_ntt_inverse_intoKj6_EB4_
+     differs: _RINvNtC6driver4sign13response_intoKj4_KBK_EB4_
+     differs: _RINvNtC6driver4sign14hint_step_intoKj4_EB4_
+     differs: _RINvNtC6driver4sign15prepare_sk_intoKj1_KBM_EB4_
+     differs: _RINvNtC6driver4sign15prepare_sk_intoKj4_KBM_EB4_
+     differs: _RINvNtC6driver4sign15prepare_sk_intoKj4_Kj1_EB4_
+     differs: _RINvNtC6driver4sign15prepare_sk_intoKj6_Kj1_EB4_
+     differs: _RINvNtC6driver4sign15prepare_sk_intoKj6_Kj5_EB4_
+     differs: _RINvNtC6driver4sign15prepare_sk_intoKj8_Kj7_EB4_
+     differs: _RINvNtC6driver4sign22sign_prepared_internalKj4_KBT_EB4_
+     differs: _RINvNtC6driver6encode14sk_decode_intoKj4_KBN_EB4_
+     differs: _RINvNtC6driver6encode14sk_decode_intoKj6_Kj5_EB4_
+     differs: _RINvNtC6driver6encode14sk_decode_intoKj8_Kj7_EB4_
+     differs: _RINvNtC6driver6encode9sk_encodeKj4_KBH_EB4_
+     differs: _RINvNtC6driver6keygen14compute_t_intoKj4_KBN_EB4_
+     differs: _RINvNtC6driver6keygen14compute_t_intoKj6_Kj5_EB4_
+     differs: _RINvNtC6driver6keygen14compute_t_intoKj8_Kj7_EB4_
+     differs: _RINvNtC6driver7signing8responseKj1_KBH_EB4_
+     differs: _RINvNtC6driver7signing9hint_stepKj1_EB4_
+     differs: _RINvNtC6driver8sampling11expand_maskKj4_EB4_
+     differs: _RINvNtC6driver8sampling13expand_s_intoKj4_KBO_EB4_
+     differs: _RNvNtC6driver14zeroize_probes10shake_wipe
+     differs: _RNvNtC6driver14zeroize_probes11wipe_hint_8
+     differs: _RNvNtC6driver14zeroize_probes16expand_s_into_65
+     differs: _RNvNtC6driver14zeroize_probes16expand_s_into_87
+     differs: _RNvNtC6driver14zeroize_probes9wipe_poly
+     differs: _RNvNtC6driver5extra12compute_t_65
+     differs: _RNvNtC6driver5extra12compute_t_87
+     differs: _RNvNtC6driver5extra13compute_t_1x1
+     differs: _RNvNtC6driver5extra14expand_mask_65
+     differs: _RNvNtC6driver5extra14expand_mask_87
+     differs: _RNvNtC6driver5extra20matrix_vector_ntt_65
+     differs: _RNvNtC6driver5extra20matrix_vector_ntt_87
+     differs: _RNvNtC6driver5extra21matrix_vector_ntt_1x1
+     differs: _RNvNtC6driver5extra27scalar_vector_ntt_inverse_1
+     differs: _RNvNtC6driver5split20split_ntt_vec_into_1
+     differs: _RNvNtC6driver5split22split_compute_t_44_2x2
+     differs: _RNvNtC6driver5split22split_compute_t_44_col
+     differs: _RNvNtC6driver5split22split_compute_t_44_row
+     differs: _RNvNtC6driver5split23split_prepare_sk_44_row
+     differs: _RNvNtC6driver5split23split_prepare_sk_65_row
+     differs: _RNvNtC6driver5split23split_prepare_sk_87_2x1
+     differs: _RNvNtC6driver5split23split_prepare_sk_87_7x1
+     differs: _RNvNtC6driver5split23split_prepare_sk_87_col
+     differs: _RNvNtC6driver5split23split_prepare_sk_87_row
+     differs: _RNvNtC6driver6encode13eta_block_bad
+     differs: _RNvNtC6driver6probes12sk_encode_65
+     differs: _RNvNtC6driver6probes12sk_encode_87
+     differs: _RNvNtC6driver7signing11response_65
+     differs: _RNvNtC6driver7signing11response_87
+     differs: _RNvNtC6driver7signing12hint_step_87
+     differs: _RNvNtC6driver8prepared13prepare_sk_44
+     differs: _RNvNtC6driver8prepared17prepare_sk_1x1_44
+     differs: _RNvNtC6driver8prepared17prepare_sk_1x1_65
+     differs: _RNvNtC6driver8prepared25control_prepared_index_44
+     differs: _RNvNtC6driver8prepared26control_prepared_branch_44
+     differs: _RNvNtC6driver8sampling14sample_in_ball
+     differs: _RNvNtC6driver8sampling16rej_bounded_poly
+     differs: _RNvNtNtC6driver3api5shims14signing_key_44
+     differs: _RNvNtNtC6driver3api5shims16sign_internal_44
+     differs: _RNvNtNtC6driver3api5shims9keygen_44
+     differs: _RNvNtNtC6driver6keygen14zeroize_probes18compute_t_into_1x1
+     differs: _RNvNtNtC6driver6keygen14zeroize_probes19whole_pk_from_sk_44
+     differs: _RNvNtNtC6driver6keygen14zeroize_probes19whole_pk_from_sk_65
+     differs: _RNvNtNtC6driver6keygen14zeroize_probes19whole_pk_from_sk_87
+     only in this tree: _RINvNtC6driver3ntt12ntt_vec_intoKj4_EB4_
+== nearcore-exact-novec-zeroize
+   b53758e driver   600940e121a613bf0e6aa7a248d63802cad636952ead58f6ea3b97013642d7fe  = recorded (driver-sha256.txt (the cell))
+   this tree        d2c7fabc5f5e24dff261ce442da41ffefd70f7c469f0680b118f31e4e570b75b
+   functions 235 / 238: identical 146, differ 89, only in b53758e 0, only in this tree 3
+     differs: _RINvNtC4core3ptr13drop_in_placeINtNtC6driver4sign10PreparedSkKj4_KB1o_EEBL_
+     differs: _RINvNtC4core3ptr13drop_in_placeINtNtC6driver4sign10PreparedSkKj4_Kj1_EEBL_
+     differs: _RINvNtC4core3ptr13drop_in_placeINtNtC6driver4sign10PreparedSkKj6_Kj1_EEBL_
+     differs: _RINvNtC4core3ptr13drop_in_placeINtNtC6driver4sign10PreparedSkKj6_Kj5_EEBL_
+     differs: _RINvNtC4core3ptr13drop_in_placeINtNtC6driver4sign10PreparedSkKj8_Kj7_EEBL_
+     differs: _RINvNtC6driver3ntt12ntt_vec_intoKj5_EB4_
+     differs: _RINvNtC6driver3ntt12ntt_vec_intoKj6_EB4_
+     differs: _RINvNtC6driver3ntt12ntt_vec_intoKj7_EB4_
+     differs: _RINvNtC6driver3ntt12ntt_vec_intoKj8_EB4_
+     differs: _RINvNtC6driver3ntt22matrix_vector_ntt_intoKj4_KBS_EB4_
+     differs: _RINvNtC6driver3ntt30scalar_vector_ntt_inverse_intoKj4_EB4_
+     differs: _RINvNtC6driver3ntt30scalar_vector_ntt_inverse_intoKj6_EB4_
+     differs: _RINvNtC6driver4sign13response_intoKj4_KBK_EB4_
+     differs: _RINvNtC6driver4sign15prepare_sk_intoKj1_KBM_EB4_
+     differs: _RINvNtC6driver4sign15prepare_sk_intoKj4_KBM_EB4_
+     differs: _RINvNtC6driver4sign15prepare_sk_intoKj4_Kj1_EB4_
+     differs: _RINvNtC6driver4sign15prepare_sk_intoKj6_Kj1_EB4_
+     differs: _RINvNtC6driver4sign15prepare_sk_intoKj6_Kj5_EB4_
+     differs: _RINvNtC6driver4sign15prepare_sk_intoKj8_Kj7_EB4_
+     differs: _RINvNtC6driver4sign22sign_prepared_internalKj4_KBT_EB4_
+     differs: _RINvNtC6driver6encode14sk_decode_intoKj4_KBN_EB4_
+     differs: _RINvNtC6driver6encode14sk_decode_intoKj6_Kj5_EB4_
+     differs: _RINvNtC6driver6encode14sk_decode_intoKj8_Kj7_EB4_
+     differs: _RINvNtC6driver6encode9sk_encodeKj4_KBH_EB4_
+     differs: _RINvNtC6driver6keygen14compute_t_intoKj4_KBN_EB4_
+     differs: _RINvNtC6driver6keygen14compute_t_intoKj6_Kj5_EB4_
+     differs: _RINvNtC6driver6keygen14compute_t_intoKj8_Kj7_EB4_
+     differs: _RINvNtC6driver7signing8responseKj1_KBH_EB4_
+     differs: _RINvNtC6driver7signing9hint_stepKj1_EB4_
+     differs: _RINvNtC6driver8sampling11expand_maskKj4_EB4_
+     differs: _RINvNtC6driver8sampling13expand_s_intoKj4_KBO_EB4_
+     differs: _RNvNtC6driver14zeroize_probes10shake_wipe
+     differs: _RNvNtC6driver14zeroize_probes11wipe_hint_8
+     differs: _RNvNtC6driver14zeroize_probes16expand_s_into_65
+     differs: _RNvNtC6driver14zeroize_probes16expand_s_into_87
+     differs: _RNvNtC6driver14zeroize_probes9wipe_poly
+     differs: _RNvNtC6driver5extra12compute_t_65
+     differs: _RNvNtC6driver5extra12compute_t_87
+     differs: _RNvNtC6driver5extra13compute_t_1x1
+     differs: _RNvNtC6driver5extra14expand_mask_65
+     differs: _RNvNtC6driver5extra14expand_mask_87
+     differs: _RNvNtC6driver5extra20matrix_vector_ntt_65
+     differs: _RNvNtC6driver5extra20matrix_vector_ntt_87
+     differs: _RNvNtC6driver5extra21matrix_vector_ntt_1x1
+     differs: _RNvNtC6driver5extra27scalar_vector_ntt_inverse_1
+     differs: _RNvNtC6driver5split20split_ntt_vec_into_1
+     differs: _RNvNtC6driver5split22split_compute_t_44_2x2
+     differs: _RNvNtC6driver5split22split_compute_t_44_col
+     differs: _RNvNtC6driver5split22split_compute_t_44_row
+     differs: _RNvNtC6driver5split23split_prepare_sk_44_row
+     differs: _RNvNtC6driver5split23split_prepare_sk_65_row
+     differs: _RNvNtC6driver5split23split_prepare_sk_87_2x1
+     differs: _RNvNtC6driver5split23split_prepare_sk_87_7x1
+     differs: _RNvNtC6driver5split23split_prepare_sk_87_col
+     differs: _RNvNtC6driver5split23split_prepare_sk_87_row
+     differs: _RNvNtC6driver6encode13eta_block_bad
+     differs: _RNvNtC6driver6probes12sk_encode_65
+     differs: _RNvNtC6driver6probes12sk_encode_87
+     differs: _RNvNtC6driver7signing11response_65
+     differs: _RNvNtC6driver7signing11response_87
+     differs: _RNvNtC6driver7signing12hint_step_44
+     differs: _RNvNtC6driver7signing12hint_step_65
+     differs: _RNvNtC6driver7signing12hint_step_87
+     differs: _RNvNtC6driver8prepared13prepare_sk_44
+     differs: _RNvNtC6driver8prepared13prepare_sk_65
+     differs: _RNvNtC6driver8prepared13prepare_sk_87
+     differs: _RNvNtC6driver8prepared14signing_key_44
+     differs: _RNvNtC6driver8prepared14signing_key_65
+     differs: _RNvNtC6driver8prepared14signing_key_87
+     differs: _RNvNtC6driver8prepared17prepare_sk_1x1_44
+     differs: _RNvNtC6driver8prepared17prepare_sk_1x1_65
+     differs: _RNvNtC6driver8prepared23census_sign_prepared_44
+     differs: _RNvNtC6driver8prepared25control_prepared_index_44
+     differs: _RNvNtC6driver8prepared26control_prepared_branch_44
+     differs: _RNvNtC6driver8sampling14sample_in_ball
+     differs: _RNvNtC6driver8sampling16rej_bounded_poly
+     differs: _RNvNtNtC6driver3api5shims14signing_key_44
+     differs: _RNvNtNtC6driver3api5shims14signing_key_65
+     differs: _RNvNtNtC6driver3api5shims14signing_key_87
+     differs: _RNvNtNtC6driver3api5shims16sign_internal_44
+     differs: _RNvNtNtC6driver3api5shims16sign_prepared_44
+     differs: _RNvNtNtC6driver3api5shims9keygen_44
+     differs: _RNvNtNtC6driver6keygen14zeroize_probes17compute_t_into_44
+     differs: _RNvNtNtC6driver6keygen14zeroize_probes17compute_t_into_65
+     differs: _RNvNtNtC6driver6keygen14zeroize_probes17compute_t_into_87
+     differs: _RNvNtNtC6driver6keygen14zeroize_probes18compute_t_into_1x1
+     differs: _RNvNtNtC6driver6keygen14zeroize_probes19whole_pk_from_sk_44
+     differs: _RNvNtNtC6driver6keygen14zeroize_probes19whole_pk_from_sk_65
+     differs: _RNvNtNtC6driver6keygen14zeroize_probes19whole_pk_from_sk_87
+     only in this tree: _RINvNtC6driver3ntt12ntt_vec_intoKj4_EB4_
+     only in this tree: _RINvNtC6driver3ntt22matrix_vector_ntt_intoKj6_Kj5_EB4_
+     only in this tree: _RINvNtC6driver3ntt22matrix_vector_ntt_intoKj8_Kj7_EB4_
+ZEROIZE DONE: 3 builds, 0 with a b53758e driver that is not the recorded one or an error
+== the sign-bit wipe of sample_in_ball in this tree's three zeroize ELFs
+## default-zeroize (ELF c3071eb63500e40f87b003c6c936d68ee2240a97f3501ef3da3ece39d2b86356)
+   180 instructions; frame addresses loaded into registers, zero stores, ret:
+     240bfc:	lea    0x10(%rsp),%rdi
+     240c67:	lea    0x10(%rsp),%r15
+     240c74:	movq   $0x0,0xd8(%rsp)
+     240c80:	movq   $0x0,0x8(%rsp)
+     240cd6:	movq   $0x0,0xd8(%rsp)
+     240d4f:	lea    0x10(%rsp),%r14
+     240d68:	movq   $0x0,0xd8(%rsp)
+     240ddc:	lea    0x10(%rsp),%rdi
+     240de6:	movq   $0x0,0x8(%rsp)
+     240def:	lea    0x8(%rsp),%rax
+     240df4:	movb   $0x0,0x8(%rsp)
+     240df9:	movb   $0x0,0x9(%rsp)
+     240dfe:	movb   $0x0,0xa(%rsp)
+     240e03:	movb   $0x0,0xb(%rsp)
+     240e08:	movb   $0x0,0xc(%rsp)
+     240e0d:	movb   $0x0,0xd(%rsp)
+     240e12:	movb   $0x0,0xe(%rsp)
+     240e17:	movb   $0x0,0xf(%rsp)
+     240e30:	ret
+   SIGN-BIT WIPE: 5 movq $0x0 in the last run, then 8 movb $0x0 to 0x8(%rsp) 0x9(%rsp) 0xa(%rsp) 0xb(%rsp) 0xc(%rsp) 0xd(%rsp) 0xe(%rsp) 0xf(%rsp)
+## nearcore-exact-zeroize (ELF 8cbdd6ddddd078289e71d54d0edc9acb8167fbbaef4b3fa970a0514ec29d360a)
+   167 instructions; frame addresses loaded into registers, zero stores, ret:
+     26aa0d:	lea    0x10(%rsp),%rdi
+     26aa88:	lea    0x10(%rsp),%r15
+     26aa95:	movq   $0x0,0xd8(%rsp)
+     26aaa1:	movq   $0x0,0x8(%rsp)
+     26aaaa:	lea    0x8(%rsp),%rsi
+     26ab0c:	movb   $0x0,0x7(%rsp)
+     26ab19:	lea    0x7(%rsp),%rsi
+     26ab48:	movq   $0x0,0xd8(%rsp)
+     26abd7:	lea    0x10(%rsp),%rax
+     26abdc:	movq   $0x0,0x10(%rsp)
+     26abe5:	movq   $0x0,0x18(%rsp)
+     26abee:	movq   $0x0,0x20(%rsp)
+     26abf7:	movq   $0x0,0x28(%rsp)
+     26ac00:	movq   $0x0,0x30(%rsp)
+     26ac09:	movq   $0x0,0x38(%rsp)
+     26ac12:	movq   $0x0,0x40(%rsp)
+     26ac1b:	movq   $0x0,0x48(%rsp)
+     26ac24:	movq   $0x0,0x50(%rsp)
+     26ac2d:	movq   $0x0,0x58(%rsp)
+     26ac36:	movq   $0x0,0x60(%rsp)
+     26ac3f:	movq   $0x0,0x68(%rsp)
+     26ac48:	movq   $0x0,0x70(%rsp)
+     26ac51:	movq   $0x0,0x78(%rsp)
+     26ac5a:	movq   $0x0,0x80(%rsp)
+     26ac66:	movq   $0x0,0x88(%rsp)
+     26ac72:	movq   $0x0,0x90(%rsp)
+     26ac7e:	movq   $0x0,0x98(%rsp)
+     26ac8a:	movq   $0x0,0xa0(%rsp)
+     26ac96:	movq   $0x0,0xa8(%rsp)
+     26aca2:	movq   $0x0,0xb0(%rsp)
+     26acae:	movq   $0x0,0xb8(%rsp)
+     26acba:	movq   $0x0,0xc0(%rsp)
+     26acc6:	movq   $0x0,0xc8(%rsp)
+     26acd2:	movq   $0x0,0xd0(%rsp)
+     26acde:	movq   $0x0,0xd8(%rsp)
+     26acea:	movq   $0x0,0x8(%rsp)
+     26acf3:	lea    0x8(%rsp),%rax
+     26acf8:	movb   $0x0,0x8(%rsp)
+     26acfd:	movb   $0x0,0x9(%rsp)
+     26ad02:	movb   $0x0,0xa(%rsp)
+     26ad07:	movb   $0x0,0xb(%rsp)
+     26ad0c:	movb   $0x0,0xc(%rsp)
+     26ad11:	movb   $0x0,0xd(%rsp)
+     26ad16:	movb   $0x0,0xe(%rsp)
+     26ad1b:	movb   $0x0,0xf(%rsp)
+     26ad34:	ret
+   SIGN-BIT WIPE: 28 movq $0x0 in the last run, then 8 movb $0x0 to 0x8(%rsp) 0x9(%rsp) 0xa(%rsp) 0xb(%rsp) 0xc(%rsp) 0xd(%rsp) 0xe(%rsp) 0xf(%rsp)
+## nearcore-exact-novec-zeroize (ELF d2c7fabc5f5e24dff261ce442da41ffefd70f7c469f0680b118f31e4e570b75b)
+   167 instructions; frame addresses loaded into registers, zero stores, ret:
+     2597cd:	lea    0x10(%rsp),%rdi
+     259848:	lea    0x10(%rsp),%r15
+     259855:	movq   $0x0,0xd8(%rsp)
+     259861:	movq   $0x0,0x8(%rsp)
+     25986a:	lea    0x8(%rsp),%rsi
+     2598cc:	movb   $0x0,0x7(%rsp)
+     2598d9:	lea    0x7(%rsp),%rsi
+     259908:	movq   $0x0,0xd8(%rsp)
+     259997:	lea    0x10(%rsp),%rax
+     25999c:	movq   $0x0,0x10(%rsp)
+     2599a5:	movq   $0x0,0x18(%rsp)
+     2599ae:	movq   $0x0,0x20(%rsp)
+     2599b7:	movq   $0x0,0x28(%rsp)
+     2599c0:	movq   $0x0,0x30(%rsp)
+     2599c9:	movq   $0x0,0x38(%rsp)
+     2599d2:	movq   $0x0,0x40(%rsp)
+     2599db:	movq   $0x0,0x48(%rsp)
+     2599e4:	movq   $0x0,0x50(%rsp)
+     2599ed:	movq   $0x0,0x58(%rsp)
+     2599f6:	movq   $0x0,0x60(%rsp)
+     2599ff:	movq   $0x0,0x68(%rsp)
+     259a08:	movq   $0x0,0x70(%rsp)
+     259a11:	movq   $0x0,0x78(%rsp)
+     259a1a:	movq   $0x0,0x80(%rsp)
+     259a26:	movq   $0x0,0x88(%rsp)
+     259a32:	movq   $0x0,0x90(%rsp)
+     259a3e:	movq   $0x0,0x98(%rsp)
+     259a4a:	movq   $0x0,0xa0(%rsp)
+     259a56:	movq   $0x0,0xa8(%rsp)
+     259a62:	movq   $0x0,0xb0(%rsp)
+     259a6e:	movq   $0x0,0xb8(%rsp)
+     259a7a:	movq   $0x0,0xc0(%rsp)
+     259a86:	movq   $0x0,0xc8(%rsp)
+     259a92:	movq   $0x0,0xd0(%rsp)
+     259a9e:	movq   $0x0,0xd8(%rsp)
+     259aaa:	movq   $0x0,0x8(%rsp)
+     259ab3:	lea    0x8(%rsp),%rax
+     259ab8:	movb   $0x0,0x8(%rsp)
+     259abd:	movb   $0x0,0x9(%rsp)
+     259ac2:	movb   $0x0,0xa(%rsp)
+     259ac7:	movb   $0x0,0xb(%rsp)
+     259acc:	movb   $0x0,0xc(%rsp)
+     259ad1:	movb   $0x0,0xd(%rsp)
+     259ad6:	movb   $0x0,0xe(%rsp)
+     259adb:	movb   $0x0,0xf(%rsp)
+     259af4:	ret
+   SIGN-BIT WIPE: 28 movq $0x0 in the last run, then 8 movb $0x0 to 0x8(%rsp) 0x9(%rsp) 0xa(%rsp) 0xb(%rsp) 0xc(%rsp) 0xd(%rsp) 0xe(%rsp) 0xf(%rsp)
+[x86_64-nearcore-exact-novec-zeroize] driver package override appended to checkct/.cargo/config.toml: [profile.release.package.driver] overflow-checks = true 
+[x86_64-nearcore-exact-novec-zeroize] toolchain for PROFILE=nearcore-exact-novec (checkct/rust-toolchain.toml: channel = "1.95.0", RUSTC_BOOTSTRAP=1):
+[nearcore-exact-novec-whole_pk_from_sk_44] driver package override appended to checkct/.cargo/config.toml: [profile.release.package.driver] overflow-checks = true 
+[nearcore-exact-novec-whole_pk_from_sk_44] toolchain for PROFILE=nearcore-exact-novec (checkct/rust-toolchain.toml: channel = "1.95.0", RUSTC_BOOTSTRAP=1):
+[default-whole_pk_from_sk_44] toolchain for PROFILE=default (checkct/rust-toolchain.toml: channel = "nightly-2026-10-06", RUSTC_BOOTSTRAP=unset):
+[x86_64-default-zeroize] toolchain for PROFILE=default (checkct/rust-toolchain.toml: channel = "nightly-2026-10-06", RUSTC_BOOTSTRAP=unset):
+[x86_64-nearcore-exact-novec-zeroize] x86_64 rustflags: -C linker=rust-lld -C linker-flavor=ld.lld -C relocation-model=static -C target-feature=+sse2,+ssse3,+sse4.1,+sse4.2,+popcnt,+fma,+bmi1,+bmi2,+lzcnt,+movbe,+pclmulqdq -C force-unwind-tables=y -C llvm-args=-vectorize-loops=false -C llvm-args=-vectorize-slp=false; CARGO_PROFILE_RELEASE_*: CARGO_PROFILE_RELEASE_PANIC=abort CARGO_PROFILE_RELEASE_DEBUG_ASSERTIONS=false CARGO_PROFILE_RELEASE_OPT_LEVEL=3 CARGO_PROFILE_RELEASE_LTO=fat CARGO_PROFILE_RELEASE_CODEGEN_UNITS=1 
+[x86_64-nearcore-exact-novec-zeroize] zeroize feature enabled (zeroize =1.9.1); driver manifest: zeroize = { version = "=1.9.1", default-features = false, optional = true } zeroize = ["dep:zeroize"] default = ["zeroize"] 
+[nearcore-exact-novec-whole_pk_from_sk_44] x86_64 rustflags: -C linker=rust-lld -C linker-flavor=ld.lld -C relocation-model=static -C target-feature=+sse2,+ssse3,+sse4.1,+sse4.2,+popcnt,+fma,+bmi1,+bmi2,+lzcnt,+movbe,+pclmulqdq -C force-unwind-tables=y -C llvm-args=-vectorize-loops=false -C llvm-args=-vectorize-slp=false; CARGO_PROFILE_RELEASE_*: CARGO_PROFILE_RELEASE_PANIC=abort CARGO_PROFILE_RELEASE_DEBUG_ASSERTIONS=false CARGO_PROFILE_RELEASE_OPT_LEVEL=3 CARGO_PROFILE_RELEASE_LTO=fat CARGO_PROFILE_RELEASE_CODEGEN_UNITS=1 
+[nearcore-exact-novec-whole_pk_from_sk_44] zeroize feature enabled (zeroize =1.9.1); driver manifest: zeroize = { version = "=1.9.1", default-features = false, optional = true } zeroize = ["dep:zeroize"] default = ["zeroize"] 
+[default-whole_pk_from_sk_44] x86_64 rustflags: (checkct/.cargo/config.toml); CARGO_PROFILE_RELEASE_*: 
+[x86_64-default-zeroize] x86_64 rustflags: (checkct/.cargo/config.toml); CARGO_PROFILE_RELEASE_*: 
+[default-whole_pk_from_sk_44] zeroize feature enabled (zeroize =1.9.1); driver manifest: zeroize = { version = "=1.9.1", default-features = false, optional = true } zeroize = ["dep:zeroize"] default = ["zeroize"] 
+[x86_64-default-zeroize] zeroize feature enabled (zeroize =1.9.1); driver manifest: zeroize = { version = "=1.9.1", default-features = false, optional = true } zeroize = ["dep:zeroize"] default = ["zeroize"] 
+[x86_64-default-zeroize] driver .comment (x86_64-unknown-linux-gnu): rustc version 1.101.0-nightly (ea137335b 2026-10-05)|Linker: LLD 23.1.3 (/checkout/src/llvm-project/llvm aab11ee0ea5ea9a1d462ad0bc1fae9d9bb643019)|
+[x86_64-default-zeroize] selected 133 probes
+[x86_64-default-zeroize] done x86_64-unknown-linux-gnu driver::extra::coeff_from_half_byte_eta4 secure
+[x86_64-default-zeroize] done x86_64-unknown-linux-gnu driver::extra::coeff_from_half_byte_eta2 secure
+[x86_64-default-zeroize] done x86_64-unknown-linux-gnu driver::extra::compute_t_1x1 secure
+[x86_64-default-zeroize] done x86_64-unknown-linux-gnu driver::extra::encode_sk_is_well_formed_44 secure
+[x86_64-default-zeroize] done x86_64-unknown-linux-gnu driver::extra::encode_sk_is_well_formed_65 secure
+[x86_64-default-zeroize] done x86_64-unknown-linux-gnu driver::extra::compute_t_44 secure
+[x86_64-default-zeroize] done x86_64-unknown-linux-gnu driver::extra::encode_sk_is_well_formed_87 secure
+[x86_64-default-zeroize] done x86_64-unknown-linux-gnu driver::extra::compute_t_65 secure
+[x86_64-default-zeroize] done x86_64-unknown-linux-gnu driver::extra::expand_mask_44 secure
+[x86_64-default-zeroize] done x86_64-unknown-linux-gnu driver::extra::expand_mask_65 secure
+[x86_64-default-zeroize] done x86_64-unknown-linux-gnu driver::extra::matrix_vector_ntt_1x1 secure
+[x86_64-default-zeroize] done x86_64-unknown-linux-gnu driver::extra::keygen_seed_hash secure
+[x86_64-default-zeroize] done x86_64-unknown-linux-gnu driver::extra::expand_mask_87 secure
+[x86_64-default-zeroize] done x86_64-unknown-linux-gnu driver::extra::matrix_vector_ntt_44 secure
+[x86_64-default-zeroize] done x86_64-unknown-linux-gnu driver::extra::compute_t_87 secure
+[x86_64-default-zeroize] done x86_64-unknown-linux-gnu driver::extra::poly_power2round secure
+[x86_64-default-zeroize] done x86_64-unknown-linux-gnu driver::extra::matrix_vector_ntt_65 secure
+[x86_64-default-zeroize] done x86_64-unknown-linux-gnu driver::extra::ntt_vec_44 secure
+[x86_64-default-zeroize] done x86_64-unknown-linux-gnu driver::extra::scalar_vector_ntt_inverse_1 secure
+[x86_64-default-zeroize] done x86_64-unknown-linux-gnu driver::extra::matrix_vector_ntt_87 secure
+[x86_64-default-zeroize] done x86_64-unknown-linux-gnu driver::extra::sign_rho_pp_hash secure
+[x86_64-default-zeroize] done x86_64-unknown-linux-gnu driver::extra::sk_is_well_formed_44 secure
+[x86_64-default-zeroize] done x86_64-unknown-linux-gnu driver::extra::sk_is_well_formed_65 secure
+[x86_64-default-zeroize] done x86_64-unknown-linux-gnu driver::extra::sk_is_well_formed_87 secure
+[x86_64-default-zeroize] done x86_64-unknown-linux-gnu driver::extra::vec_power2round_44 secure
+[x86_64-default-zeroize] done x86_64-unknown-linux-gnu driver::extra::vec_power2round_87 secure
+[x86_64-default-zeroize] done x86_64-unknown-linux-gnu driver::keygen::zeroize_probes::compute_t_into_1x1 secure
+[x86_64-default-zeroize] done x86_64-unknown-linux-gnu driver::keygen::zeroize_probes::compute_t_into_44 secure
+[x86_64-default-zeroize] done x86_64-unknown-linux-gnu driver::keygen::zeroize_probes::compute_t_into_65 secure
+[x86_64-default-zeroize] done x86_64-unknown-linux-gnu driver::keygen::zeroize_probes::vec_power2round_into_44 secure
+[x86_64-default-zeroize] done x86_64-unknown-linux-gnu driver::keygen::zeroize_probes::vec_power2round_into_65 secure
+[x86_64-default-zeroize] done x86_64-unknown-linux-gnu driver::keygen::zeroize_probes::vec_power2round_into_87 secure
+[x86_64-nearcore-exact-novec-zeroize] driver .comment (x86_64-unknown-linux-gnu): rustc version 1.95.0 (59807616e 2026-04-14)|Linker: LLD 22.1.2 (/checkout/src/llvm-project/llvm 1cb4e3833c1919c2e6fb579a23ac0e2b22587b7e)|
+[x86_64-default-zeroize] done x86_64-unknown-linux-gnu driver::keygen::zeroize_probes::compute_t_into_87 secure
+[x86_64-nearcore-exact-novec-zeroize] selected 132 probes
+[x86_64-nearcore-exact-novec-zeroize] done x86_64-unknown-linux-gnu driver::extra::coeff_from_half_byte_eta4 secure
+[x86_64-nearcore-exact-novec-zeroize] done x86_64-unknown-linux-gnu driver::extra::coeff_from_half_byte_eta2 secure
+[x86_64-nearcore-exact-novec-zeroize] done x86_64-unknown-linux-gnu driver::extra::encode_sk_is_well_formed_44 secure
+[x86_64-nearcore-exact-novec-zeroize] done x86_64-unknown-linux-gnu driver::extra::compute_t_1x1 secure
+[x86_64-nearcore-exact-novec-zeroize] done x86_64-unknown-linux-gnu driver::extra::encode_sk_is_well_formed_65 secure
+[x86_64-nearcore-exact-novec-zeroize] done x86_64-unknown-linux-gnu driver::extra::encode_sk_is_well_formed_87 secure
+[x86_64-nearcore-exact-novec-zeroize] done x86_64-unknown-linux-gnu driver::extra::expand_mask_44 secure
+[x86_64-nearcore-exact-novec-zeroize] done x86_64-unknown-linux-gnu driver::extra::compute_t_44 secure
+[x86_64-nearcore-exact-novec-zeroize] done x86_64-unknown-linux-gnu driver::extra::keygen_seed_hash secure
+[x86_64-nearcore-exact-novec-zeroize] done x86_64-unknown-linux-gnu driver::extra::expand_mask_65 secure
+[x86_64-nearcore-exact-novec-zeroize] done x86_64-unknown-linux-gnu driver::extra::matrix_vector_ntt_1x1 secure
+[x86_64-nearcore-exact-novec-zeroize] done x86_64-unknown-linux-gnu driver::extra::compute_t_65 secure
+[x86_64-nearcore-exact-novec-zeroize] done x86_64-unknown-linux-gnu driver::extra::expand_mask_87 secure
+[x86_64-default-zeroize] done x86_64-unknown-linux-gnu driver::prepared::control_prepared_index_44 insecure
+[x86_64-nearcore-exact-novec-zeroize] done x86_64-unknown-linux-gnu driver::extra::matrix_vector_ntt_44 secure
+[x86_64-nearcore-exact-novec-zeroize] done x86_64-unknown-linux-gnu driver::extra::poly_power2round secure
+[x86_64-nearcore-exact-novec-zeroize] done x86_64-unknown-linux-gnu driver::extra::compute_t_87 secure
+[x86_64-nearcore-exact-novec-zeroize] done x86_64-unknown-linux-gnu driver::extra::matrix_vector_ntt_65 secure
+[x86_64-nearcore-exact-novec-zeroize] done x86_64-unknown-linux-gnu driver::extra::ntt_vec_44 secure
+[x86_64-nearcore-exact-novec-zeroize] done x86_64-unknown-linux-gnu driver::extra::sign_rho_pp_hash secure
+[x86_64-nearcore-exact-novec-zeroize] done x86_64-unknown-linux-gnu driver::extra::scalar_vector_ntt_inverse_1 secure
+[x86_64-nearcore-exact-novec-zeroize] done x86_64-unknown-linux-gnu driver::extra::matrix_vector_ntt_87 secure
+[x86_64-nearcore-exact-novec-zeroize] done x86_64-unknown-linux-gnu driver::extra::sk_is_well_formed_44 secure
+[x86_64-default-zeroize] done x86_64-unknown-linux-gnu driver::prepared::prepare_sk_1x1_44 secure
+[x86_64-nearcore-exact-novec-zeroize] done x86_64-unknown-linux-gnu driver::extra::sk_is_well_formed_65 secure
+[x86_64-nearcore-exact-novec-zeroize] done x86_64-unknown-linux-gnu driver::extra::vec_power2round_44 secure
+[x86_64-nearcore-exact-novec-zeroize] done x86_64-unknown-linux-gnu driver::extra::sk_is_well_formed_87 secure
+[x86_64-nearcore-exact-novec-zeroize] done x86_64-unknown-linux-gnu driver::extra::vec_power2round_87 secure
+[x86_64-nearcore-exact-novec-zeroize] done x86_64-unknown-linux-gnu driver::keygen::zeroize_probes::compute_t_into_1x1 secure
+[x86_64-default-zeroize] done x86_64-unknown-linux-gnu driver::prepared::prepare_sk_1x1_65 secure
+[x86_64-nearcore-exact-novec-zeroize] done x86_64-unknown-linux-gnu driver::keygen::zeroize_probes::compute_t_into_44 secure
+[x86_64-nearcore-exact-novec-zeroize] done x86_64-unknown-linux-gnu driver::keygen::zeroize_probes::vec_power2round_into_44 secure
+[x86_64-nearcore-exact-novec-zeroize] done x86_64-unknown-linux-gnu driver::keygen::zeroize_probes::compute_t_into_65 secure
+[x86_64-nearcore-exact-novec-zeroize] done x86_64-unknown-linux-gnu driver::keygen::zeroize_probes::vec_power2round_into_65 secure
+[x86_64-nearcore-exact-novec-zeroize] done x86_64-unknown-linux-gnu driver::keygen::zeroize_probes::vec_power2round_into_87 secure
+[x86_64-default-zeroize] done x86_64-unknown-linux-gnu driver::prepared::prepare_sk_44 secure
+[x86_64-nearcore-exact-novec-zeroize] done x86_64-unknown-linux-gnu driver::keygen::zeroize_probes::compute_t_into_87 secure
+[x86_64-nearcore-exact-novec-zeroize] done x86_64-unknown-linux-gnu driver::prepared::prepare_sk_1x1_44 secure
+[x86_64-nearcore-exact-novec-zeroize] done x86_64-unknown-linux-gnu driver::prepared::control_prepared_index_44 insecure
+[x86_64-nearcore-exact-novec-zeroize] done x86_64-unknown-linux-gnu driver::prepared::prepare_sk_1x1_65 secure
+[x86_64-nearcore-exact-novec-zeroize] done x86_64-unknown-linux-gnu driver::prepared::prepare_sk_44 secure
+[x86_64-default-zeroize] done x86_64-unknown-linux-gnu driver::prepared::prepare_sk_65 secure
+[x86_64-nearcore-exact-novec-zeroize] done x86_64-unknown-linux-gnu driver::prepared::prepare_sk_65 secure
+[x86_64-nearcore-exact-novec-zeroize] done x86_64-unknown-linux-gnu driver::prepared::signing_key_44 secure
+[x86_64-nearcore-exact-novec-zeroize] done x86_64-unknown-linux-gnu driver::prepared::prepare_sk_87 secure
+[x86_64-default-zeroize] done x86_64-unknown-linux-gnu driver::prepared::prepare_sk_87 secure
+[x86_64-nearcore-exact-novec-zeroize] done x86_64-unknown-linux-gnu driver::prepared::signing_key_65 secure
+[x86_64-nearcore-exact-novec-zeroize] done x86_64-unknown-linux-gnu driver::probes::barrett_reduce secure
+[x86_64-nearcore-exact-novec-zeroize] done x86_64-unknown-linux-gnu driver::probes::bit_pack_13 secure
+[x86_64-nearcore-exact-novec-zeroize] done x86_64-unknown-linux-gnu driver::probes::bit_pack_18 secure
+[x86_64-nearcore-exact-novec-zeroize] done x86_64-unknown-linux-gnu driver::probes::bit_pack_20 secure
+[x86_64-nearcore-exact-novec-zeroize] done x86_64-unknown-linux-gnu driver::probes::bit_pack_3 secure
+[x86_64-nearcore-exact-novec-zeroize] done x86_64-unknown-linux-gnu driver::probes::bit_pack_4 secure
+[x86_64-default-zeroize] done x86_64-unknown-linux-gnu driver::prepared::signing_key_44 secure
+[x86_64-nearcore-exact-novec-zeroize] done x86_64-unknown-linux-gnu driver::probes::ct_lt_mask secure
+[x86_64-nearcore-exact-novec-zeroize] done x86_64-unknown-linux-gnu driver::probes::ct_select secure
+[x86_64-nearcore-exact-novec-zeroize] done x86_64-unknown-linux-gnu driver::probes::decompose_44 secure
+[x86_64-nearcore-exact-novec-zeroize] done x86_64-unknown-linux-gnu driver::probes::decompose_65_87 secure
+[x86_64-nearcore-exact-novec-zeroize] done x86_64-unknown-linux-gnu driver::probes::field_add secure
+[x86_64-nearcore-exact-novec-zeroize] done x86_64-unknown-linux-gnu driver::probes::field_mont_reduce secure
+[x86_64-nearcore-exact-novec-zeroize] done x86_64-unknown-linux-gnu driver::probes::field_mul_mont secure
+[x86_64-nearcore-exact-novec-zeroize] done x86_64-unknown-linux-gnu driver::probes::field_mul_shoup secure
+[x86_64-nearcore-exact-novec-zeroize] done x86_64-unknown-linux-gnu driver::probes::field_neg secure
+[x86_64-nearcore-exact-novec-zeroize] done x86_64-unknown-linux-gnu driver::probes::field_small_reduce secure
+[x86_64-nearcore-exact-novec-zeroize] done x86_64-unknown-linux-gnu driver::probes::field_sub secure
+[x86_64-nearcore-exact-novec-zeroize] done x86_64-unknown-linux-gnu driver::probes::high_bits_44 secure
+[x86_64-nearcore-exact-novec-zeroize] done x86_64-unknown-linux-gnu driver::prepared::signing_key_87 secure
+[x86_64-nearcore-exact-novec-zeroize] done x86_64-unknown-linux-gnu driver::probes::high_bits_65_87 secure
+[x86_64-nearcore-exact-novec-zeroize] done x86_64-unknown-linux-gnu driver::probes::infinity_norm secure
+[x86_64-nearcore-exact-novec-zeroize] done x86_64-unknown-linux-gnu driver::probes::low_bits_44 secure
+[x86_64-nearcore-exact-novec-zeroize] done x86_64-unknown-linux-gnu driver::probes::keccak_f1600 secure
+[x86_64-nearcore-exact-novec-zeroize] done x86_64-unknown-linux-gnu driver::probes::low_bits_65_87 secure
+[x86_64-nearcore-exact-novec-zeroize] done x86_64-unknown-linux-gnu driver::probes::make_hint_44 secure
+[x86_64-nearcore-exact-novec-zeroize] done x86_64-unknown-linux-gnu driver::probes::make_hint_65_87 secure
+[x86_64-nearcore-exact-novec-zeroize] done x86_64-unknown-linux-gnu driver::probes::multiply_ntt secure
+[x86_64-nearcore-exact-novec-zeroize] done x86_64-unknown-linux-gnu driver::probes::ntt secure
+[x86_64-nearcore-exact-novec-zeroize] done x86_64-unknown-linux-gnu driver::probes::ntt_inverse secure
+[x86_64-nearcore-exact-novec-zeroize] done x86_64-unknown-linux-gnu driver::probes::power2round secure
+[x86_64-nearcore-exact-novec-zeroize] done x86_64-unknown-linux-gnu driver::probes::sk_decode_44 secure
+[x86_64-nearcore-exact-novec-zeroize] done x86_64-unknown-linux-gnu driver::probes::sk_decode_65 secure
+[x86_64-nearcore-exact-novec-zeroize] done x86_64-unknown-linux-gnu driver::probes::sk_decode_87 secure
+[x86_64-nearcore-exact-novec-zeroize] done x86_64-unknown-linux-gnu driver::probes::sk_encode_44 secure
+[x86_64-nearcore-exact-novec-zeroize] done x86_64-unknown-linux-gnu driver::probes::sk_encode_65 secure
+[x86_64-default-zeroize] done x86_64-unknown-linux-gnu driver::prepared::signing_key_65 secure
+[x86_64-nearcore-exact-novec-zeroize] done x86_64-unknown-linux-gnu driver::probes::vec_infinity_norm secure
+[x86_64-nearcore-exact-novec-zeroize] done x86_64-unknown-linux-gnu driver::probes::sk_encode_87 secure
+[x86_64-nearcore-exact-novec-zeroize] done x86_64-unknown-linux-gnu driver::signing::hint_step_1_44 secure
+[x86_64-nearcore-exact-novec-zeroize] done x86_64-unknown-linux-gnu driver::signing::hint_step_1_65 secure
+[x86_64-default-zeroize] done x86_64-unknown-linux-gnu driver::prepared::signing_key_87 secure
+[x86_64-default-zeroize] done x86_64-unknown-linux-gnu driver::probes::barrett_reduce secure
+[x86_64-default-zeroize] done x86_64-unknown-linux-gnu driver::probes::bit_pack_13 secure
+[x86_64-default-zeroize] done x86_64-unknown-linux-gnu driver::probes::bit_pack_18 secure
+[x86_64-default-zeroize] done x86_64-unknown-linux-gnu driver::probes::bit_pack_20 secure
+[x86_64-default-zeroize] done x86_64-unknown-linux-gnu driver::probes::bit_pack_3 secure
+[x86_64-default-zeroize] done x86_64-unknown-linux-gnu driver::probes::bit_pack_4 secure
+[x86_64-default-zeroize] done x86_64-unknown-linux-gnu driver::probes::ct_lt_mask secure
+[x86_64-default-zeroize] done x86_64-unknown-linux-gnu driver::probes::ct_select secure
+[x86_64-default-zeroize] done x86_64-unknown-linux-gnu driver::probes::decompose_44 secure
+[x86_64-default-zeroize] done x86_64-unknown-linux-gnu driver::probes::decompose_65_87 secure
+[x86_64-default-zeroize] done x86_64-unknown-linux-gnu driver::probes::field_mont_reduce secure
+[x86_64-default-zeroize] done x86_64-unknown-linux-gnu driver::probes::field_mul secure
+[x86_64-default-zeroize] done x86_64-unknown-linux-gnu driver::probes::field_mul_mont secure
+[x86_64-default-zeroize] done x86_64-unknown-linux-gnu driver::probes::field_mul_shoup secure
+[x86_64-default-zeroize] done x86_64-unknown-linux-gnu driver::probes::field_neg secure
+[x86_64-default-zeroize] done x86_64-unknown-linux-gnu driver::probes::field_small_reduce secure
+[x86_64-default-zeroize] done x86_64-unknown-linux-gnu driver::probes::field_sub secure
+[x86_64-default-zeroize] done x86_64-unknown-linux-gnu driver::probes::high_bits_44 secure
+[x86_64-default-zeroize] done x86_64-unknown-linux-gnu driver::probes::high_bits_65_87 secure
+[x86_64-default-zeroize] done x86_64-unknown-linux-gnu driver::probes::infinity_norm secure
+[nearcore-exact-novec-whole_pk_from_sk_44] driver .comment (x86_64-unknown-linux-gnu): rustc version 1.95.0 (59807616e 2026-04-14)|Linker: LLD 22.1.2 (/checkout/src/llvm-project/llvm 1cb4e3833c1919c2e6fb579a23ac0e2b22587b7e)|
+[x86_64-default-zeroize] done x86_64-unknown-linux-gnu driver::probes::keccak_f1600 secure
+[nearcore-exact-novec-whole_pk_from_sk_44] selected 1 probes
+[x86_64-default-zeroize] done x86_64-unknown-linux-gnu driver::probes::low_bits_44 secure
+[x86_64-default-zeroize] done x86_64-unknown-linux-gnu driver::probes::low_bits_65_87 secure
+[x86_64-default-zeroize] done x86_64-unknown-linux-gnu driver::probes::make_hint_44 secure
+[x86_64-default-zeroize] done x86_64-unknown-linux-gnu driver::probes::make_hint_65_87 secure
+[x86_64-default-zeroize] done x86_64-unknown-linux-gnu driver::probes::multiply_ntt secure
+[x86_64-default-zeroize] done x86_64-unknown-linux-gnu driver::probes::ntt secure
+[x86_64-default-zeroize] done x86_64-unknown-linux-gnu driver::probes::ntt_inverse secure
+[x86_64-default-zeroize] done x86_64-unknown-linux-gnu driver::probes::power2round secure
+[x86_64-default-zeroize] done x86_64-unknown-linux-gnu driver::probes::sk_decode_44 secure
+[x86_64-default-zeroize] done x86_64-unknown-linux-gnu driver::probes::sk_decode_65 secure
+[default-whole_pk_from_sk_44] driver .comment (x86_64-unknown-linux-gnu): rustc version 1.101.0-nightly (ea137335b 2026-10-05)|Linker: LLD 23.1.3 (/checkout/src/llvm-project/llvm aab11ee0ea5ea9a1d462ad0bc1fae9d9bb643019)|
+[x86_64-default-zeroize] done x86_64-unknown-linux-gnu driver::probes::sk_decode_87 secure
+[default-whole_pk_from_sk_44] selected 1 probes
+[x86_64-default-zeroize] done x86_64-unknown-linux-gnu driver::probes::sk_encode_44 secure
+[x86_64-default-zeroize] done x86_64-unknown-linux-gnu driver::probes::sk_encode_65 secure
+[x86_64-default-zeroize] done x86_64-unknown-linux-gnu driver::probes::sk_encode_87 secure
+[x86_64-default-zeroize] done x86_64-unknown-linux-gnu driver::probes::vec_infinity_norm secure
+[x86_64-default-zeroize] done x86_64-unknown-linux-gnu driver::signing::hint_step_1_44 secure
+[x86_64-default-zeroize] done x86_64-unknown-linux-gnu driver::signing::hint_step_1_65 secure
+[x86_64-default-zeroize] done x86_64-unknown-linux-gnu driver::signing::hint_step_44 secure
+[x86_64-nearcore-exact-novec-zeroize] done x86_64-unknown-linux-gnu driver::signing::hint_step_44 secure
+[x86_64-default-zeroize] done x86_64-unknown-linux-gnu driver::signing::hint_step_65 secure
+[x86_64-default-zeroize] done x86_64-unknown-linux-gnu driver::signing::hint_step_87 secure
+[x86_64-default-zeroize] done x86_64-unknown-linux-gnu driver::signing::response_1x1_44 secure
+[x86_64-default-zeroize] done x86_64-unknown-linux-gnu driver::signing::response_1x1_65 secure
+[x86_64-default-zeroize] done x86_64-unknown-linux-gnu driver::signing::response_44 secure
+[x86_64-default-zeroize] done x86_64-unknown-linux-gnu driver::signing::response_65 secure
+[x86_64-default-zeroize] done x86_64-unknown-linux-gnu driver::signing::response_87 secure
+[x86_64-default-zeroize] done x86_64-unknown-linux-gnu driver::split::split_compute_t_44_2x2 secure
+[x86_64-default-zeroize] done x86_64-unknown-linux-gnu driver::split::split_compute_t_44_col secure
+[x86_64-default-zeroize] done x86_64-unknown-linux-gnu driver::split::split_compute_t_44_row secure
+[x86_64-default-zeroize] done x86_64-unknown-linux-gnu driver::split::split_ntt_vec_into_1 secure
+[x86_64-default-zeroize] done x86_64-unknown-linux-gnu driver::split::split_ntt_vec_into_7 secure
+[x86_64-default-zeroize] done x86_64-unknown-linux-gnu driver::split::split_ntt_vec_into_8 secure
+[nearcore-exact-novec-whole_pk_from_sk_44] done x86_64-unknown-linux-gnu driver::keygen::zeroize_probes::whole_pk_from_sk_44 secure
+zstack-5-nearcore-exact-novec-whole_pk_from_sk_44 memory.peak 1796096000 bytes (1712 MiB; container-wide, so it includes the driver build; last read at most 5 s before the container exited)
+[nearcore-exact-novec-whole_pk_from_sk_65] driver package override appended to checkct/.cargo/config.toml: [profile.release.package.driver] overflow-checks = true 
+[nearcore-exact-novec-whole_pk_from_sk_65] toolchain for PROFILE=nearcore-exact-novec (checkct/rust-toolchain.toml: channel = "1.95.0", RUSTC_BOOTSTRAP=1):
+[nearcore-exact-novec-whole_pk_from_sk_65] x86_64 rustflags: -C linker=rust-lld -C linker-flavor=ld.lld -C relocation-model=static -C target-feature=+sse2,+ssse3,+sse4.1,+sse4.2,+popcnt,+fma,+bmi1,+bmi2,+lzcnt,+movbe,+pclmulqdq -C force-unwind-tables=y -C llvm-args=-vectorize-loops=false -C llvm-args=-vectorize-slp=false; CARGO_PROFILE_RELEASE_*: CARGO_PROFILE_RELEASE_PANIC=abort CARGO_PROFILE_RELEASE_DEBUG_ASSERTIONS=false CARGO_PROFILE_RELEASE_OPT_LEVEL=3 CARGO_PROFILE_RELEASE_LTO=fat CARGO_PROFILE_RELEASE_CODEGEN_UNITS=1 
+[nearcore-exact-novec-whole_pk_from_sk_65] zeroize feature enabled (zeroize =1.9.1); driver manifest: zeroize = { version = "=1.9.1", default-features = false, optional = true } zeroize = ["dep:zeroize"] default = ["zeroize"] 
+[default-whole_pk_from_sk_44] done x86_64-unknown-linux-gnu driver::keygen::zeroize_probes::whole_pk_from_sk_44 unknown
+[x86_64-nearcore-exact-novec-zeroize] done x86_64-unknown-linux-gnu driver::signing::hint_step_65 secure
+[x86_64-default-zeroize] done x86_64-unknown-linux-gnu driver::split::split_prepare_sk_44_col secure
+[x86_64-nearcore-exact-novec-zeroize] done x86_64-unknown-linux-gnu driver::signing::response_1x1_44 secure
+[x86_64-nearcore-exact-novec-zeroize] done x86_64-unknown-linux-gnu driver::signing::response_1x1_65 secure
+[x86_64-default-zeroize] done x86_64-unknown-linux-gnu driver::split::split_prepare_sk_44_row secure
+[x86_64-nearcore-exact-novec-zeroize] done x86_64-unknown-linux-gnu driver::signing::response_44 secure
+[x86_64-default-zeroize] done x86_64-unknown-linux-gnu driver::split::split_prepare_sk_65_col secure
+[x86_64-nearcore-exact-novec-zeroize] done x86_64-unknown-linux-gnu driver::signing::response_65 secure
+zstack-5-default-whole_pk_from_sk_44 memory.peak 2009616384 bytes (1916 MiB; container-wide, so it includes the driver build; last read at most 5 s before the container exited)
+[default-whole_pk_from_sk_65] toolchain for PROFILE=default (checkct/rust-toolchain.toml: channel = "nightly-2026-10-06", RUSTC_BOOTSTRAP=unset):
+[default-whole_pk_from_sk_65] x86_64 rustflags: (checkct/.cargo/config.toml); CARGO_PROFILE_RELEASE_*: 
+[default-whole_pk_from_sk_65] zeroize feature enabled (zeroize =1.9.1); driver manifest: zeroize = { version = "=1.9.1", default-features = false, optional = true } zeroize = ["dep:zeroize"] default = ["zeroize"] 
+[x86_64-default-zeroize] done x86_64-unknown-linux-gnu driver::split::split_prepare_sk_65_row secure
+[x86_64-nearcore-exact-novec-zeroize] done x86_64-unknown-linux-gnu driver::signing::response_87 secure
+[x86_64-default-zeroize] done x86_64-unknown-linux-gnu driver::split::split_prepare_sk_87_2x1 secure
+[x86_64-nearcore-exact-novec-zeroize] done x86_64-unknown-linux-gnu driver::split::split_compute_t_44_2x2 secure
+[x86_64-nearcore-exact-novec-zeroize] done x86_64-unknown-linux-gnu driver::split::split_compute_t_44_col secure
+[x86_64-default-zeroize] done x86_64-unknown-linux-gnu driver::split::split_prepare_sk_87_4x1 secure
+[x86_64-nearcore-exact-novec-zeroize] done x86_64-unknown-linux-gnu driver::split::split_compute_t_44_row secure
+[x86_64-nearcore-exact-novec-zeroize] done x86_64-unknown-linux-gnu driver::split::split_ntt_vec_into_1 secure
+[x86_64-nearcore-exact-novec-zeroize] done x86_64-unknown-linux-gnu driver::split::split_ntt_vec_into_7 secure
+[x86_64-default-zeroize] done x86_64-unknown-linux-gnu driver::split::split_prepare_sk_87_6x1 secure
+[x86_64-nearcore-exact-novec-zeroize] done x86_64-unknown-linux-gnu driver::split::split_ntt_vec_into_8 secure
+[x86_64-nearcore-exact-novec-zeroize] done x86_64-unknown-linux-gnu driver::split::split_prepare_sk_44_col secure
+[x86_64-default-zeroize] done x86_64-unknown-linux-gnu driver::split::split_prepare_sk_87_7x1 secure
+[x86_64-nearcore-exact-novec-zeroize] done x86_64-unknown-linux-gnu driver::split::split_prepare_sk_44_row secure
+[x86_64-default-zeroize] done x86_64-unknown-linux-gnu driver::split::split_prepare_sk_87_col secure
+[x86_64-nearcore-exact-novec-zeroize] done x86_64-unknown-linux-gnu driver::split::split_prepare_sk_65_col secure
+[x86_64-default-zeroize] done x86_64-unknown-linux-gnu driver::split::split_prepare_sk_87_row secure
+[x86_64-default-zeroize] done x86_64-unknown-linux-gnu driver::split::split_vec_power2round_1 secure
+[x86_64-nearcore-exact-novec-zeroize] done x86_64-unknown-linux-gnu driver::split::split_prepare_sk_65_row secure
+[x86_64-default-zeroize] done x86_64-unknown-linux-gnu driver::split::split_vec_power2round_2 secure
+[x86_64-default-zeroize] done x86_64-unknown-linux-gnu driver::split::split_vec_power2round_3 secure
+[x86_64-default-zeroize] done x86_64-unknown-linux-gnu driver::split::split_vec_power2round_4 secure
+[x86_64-default-zeroize] done x86_64-unknown-linux-gnu driver::split::split_vec_power2round_5 secure
+[x86_64-nearcore-exact-novec-zeroize] done x86_64-unknown-linux-gnu driver::split::split_prepare_sk_87_2x1 secure
+[x86_64-default-zeroize] done x86_64-unknown-linux-gnu driver::split::split_vec_power2round_6 secure
+[x86_64-default-zeroize] done x86_64-unknown-linux-gnu driver::split::split_vec_power2round_7 secure
+[x86_64-default-zeroize] done x86_64-unknown-linux-gnu driver::split::split_vec_power2round_8_hi secure
+[x86_64-default-zeroize] done x86_64-unknown-linux-gnu driver::split::split_vec_power2round_8_lo secure
+[x86_64-nearcore-exact-novec-zeroize] done x86_64-unknown-linux-gnu driver::split::split_prepare_sk_87_4x1 secure
+[x86_64-default-zeroize] done x86_64-unknown-linux-gnu driver::split::split_vec_power2round_8_q0 secure
+[x86_64-default-zeroize] done x86_64-unknown-linux-gnu driver::split::split_vec_power2round_8_q1 secure
+[x86_64-default-zeroize] done x86_64-unknown-linux-gnu driver::split::split_vec_power2round_8_q2 secure
+[x86_64-default-zeroize] done x86_64-unknown-linux-gnu driver::split::split_vec_power2round_8_q3 secure
+[x86_64-nearcore-exact-novec-zeroize] done x86_64-unknown-linux-gnu driver::split::split_prepare_sk_87_6x1 secure
+[x86_64-nearcore-exact-novec-zeroize] done x86_64-unknown-linux-gnu driver::split::split_prepare_sk_87_7x1 secure
+[x86_64-nearcore-exact-novec-zeroize] done x86_64-unknown-linux-gnu driver::split::split_prepare_sk_87_col secure
+[x86_64-nearcore-exact-novec-zeroize] done x86_64-unknown-linux-gnu driver::split::split_prepare_sk_87_row secure
+[x86_64-nearcore-exact-novec-zeroize] done x86_64-unknown-linux-gnu driver::split::split_vec_power2round_1 secure
+[x86_64-nearcore-exact-novec-zeroize] done x86_64-unknown-linux-gnu driver::split::split_vec_power2round_2 secure
+[x86_64-nearcore-exact-novec-zeroize] done x86_64-unknown-linux-gnu driver::split::split_vec_power2round_3 secure
+[x86_64-nearcore-exact-novec-zeroize] done x86_64-unknown-linux-gnu driver::split::split_vec_power2round_5 secure
+[x86_64-nearcore-exact-novec-zeroize] done x86_64-unknown-linux-gnu driver::split::split_vec_power2round_6 secure
+[x86_64-nearcore-exact-novec-zeroize] done x86_64-unknown-linux-gnu driver::split::split_vec_power2round_7 secure
+[x86_64-nearcore-exact-novec-zeroize] done x86_64-unknown-linux-gnu driver::split::split_vec_power2round_8_hi secure
+[x86_64-nearcore-exact-novec-zeroize] done x86_64-unknown-linux-gnu driver::split::split_vec_power2round_8_lo secure
+[x86_64-nearcore-exact-novec-zeroize] done x86_64-unknown-linux-gnu driver::split::split_vec_power2round_8_q0 secure
+[x86_64-nearcore-exact-novec-zeroize] done x86_64-unknown-linux-gnu driver::split::split_vec_power2round_8_q1 secure
+[x86_64-nearcore-exact-novec-zeroize] done x86_64-unknown-linux-gnu driver::split::split_vec_power2round_8_q2 secure
+[x86_64-nearcore-exact-novec-zeroize] done x86_64-unknown-linux-gnu driver::split::split_vec_power2round_8_q3 secure
+[x86_64-nearcore-exact-novec-zeroize] done x86_64-unknown-linux-gnu driver::signing::hint_step_87 secure
+[nearcore-exact-novec-whole_pk_from_sk_65] driver .comment (x86_64-unknown-linux-gnu): rustc version 1.95.0 (59807616e 2026-04-14)|Linker: LLD 22.1.2 (/checkout/src/llvm-project/llvm 1cb4e3833c1919c2e6fb579a23ac0e2b22587b7e)|
+[nearcore-exact-novec-whole_pk_from_sk_65] selected 1 probes
+[default-whole_pk_from_sk_65] driver .comment (x86_64-unknown-linux-gnu): rustc version 1.101.0-nightly (ea137335b 2026-10-05)|Linker: LLD 23.1.3 (/checkout/src/llvm-project/llvm aab11ee0ea5ea9a1d462ad0bc1fae9d9bb643019)|
+[default-whole_pk_from_sk_65] selected 1 probes
+[nearcore-exact-novec-whole_pk_from_sk_65] done x86_64-unknown-linux-gnu driver::keygen::zeroize_probes::whole_pk_from_sk_65 secure
+zstack-5-nearcore-exact-novec-whole_pk_from_sk_65 memory.peak 1831575552 bytes (1746 MiB; container-wide, so it includes the driver build; last read at most 5 s before the container exited)
+[nearcore-exact-novec-whole_pk_from_sk_87] driver package override appended to checkct/.cargo/config.toml: [profile.release.package.driver] overflow-checks = true 
+[nearcore-exact-novec-whole_pk_from_sk_87] toolchain for PROFILE=nearcore-exact-novec (checkct/rust-toolchain.toml: channel = "1.95.0", RUSTC_BOOTSTRAP=1):
+[nearcore-exact-novec-whole_pk_from_sk_87] x86_64 rustflags: -C linker=rust-lld -C linker-flavor=ld.lld -C relocation-model=static -C target-feature=+sse2,+ssse3,+sse4.1,+sse4.2,+popcnt,+fma,+bmi1,+bmi2,+lzcnt,+movbe,+pclmulqdq -C force-unwind-tables=y -C llvm-args=-vectorize-loops=false -C llvm-args=-vectorize-slp=false; CARGO_PROFILE_RELEASE_*: CARGO_PROFILE_RELEASE_PANIC=abort CARGO_PROFILE_RELEASE_DEBUG_ASSERTIONS=false CARGO_PROFILE_RELEASE_OPT_LEVEL=3 CARGO_PROFILE_RELEASE_LTO=fat CARGO_PROFILE_RELEASE_CODEGEN_UNITS=1 
+[nearcore-exact-novec-whole_pk_from_sk_87] zeroize feature enabled (zeroize =1.9.1); driver manifest: zeroize = { version = "=1.9.1", default-features = false, optional = true } zeroize = ["dep:zeroize"] default = ["zeroize"] 
+[default-whole_pk_from_sk_65] done x86_64-unknown-linux-gnu driver::keygen::zeroize_probes::whole_pk_from_sk_65 unknown
+zstack-5-default-whole_pk_from_sk_65 memory.peak 2243862528 bytes (2139 MiB; container-wide, so it includes the driver build; last read at most 5 s before the container exited)
+[default-whole_pk_from_sk_87] toolchain for PROFILE=default (checkct/rust-toolchain.toml: channel = "nightly-2026-10-06", RUSTC_BOOTSTRAP=unset):
+[default-whole_pk_from_sk_87] x86_64 rustflags: (checkct/.cargo/config.toml); CARGO_PROFILE_RELEASE_*: 
+[default-whole_pk_from_sk_87] zeroize feature enabled (zeroize =1.9.1); driver manifest: zeroize = { version = "=1.9.1", default-features = false, optional = true } zeroize = ["dep:zeroize"] default = ["zeroize"] 
+[nearcore-exact-novec-whole_pk_from_sk_87] driver .comment (x86_64-unknown-linux-gnu): rustc version 1.95.0 (59807616e 2026-04-14)|Linker: LLD 22.1.2 (/checkout/src/llvm-project/llvm 1cb4e3833c1919c2e6fb579a23ac0e2b22587b7e)|
+[nearcore-exact-novec-whole_pk_from_sk_87] selected 1 probes
+[default-whole_pk_from_sk_87] driver .comment (x86_64-unknown-linux-gnu): rustc version 1.101.0-nightly (ea137335b 2026-10-05)|Linker: LLD 23.1.3 (/checkout/src/llvm-project/llvm aab11ee0ea5ea9a1d462ad0bc1fae9d9bb643019)|
+[default-whole_pk_from_sk_87] selected 1 probes
+[nearcore-exact-novec-whole_pk_from_sk_87] done x86_64-unknown-linux-gnu driver::keygen::zeroize_probes::whole_pk_from_sk_87 secure
+zstack-5-nearcore-exact-novec-whole_pk_from_sk_87 memory.peak 1797984256 bytes (1714 MiB; container-wide, so it includes the driver build; last read at most 5 s before the container exited)
+[nearcore-exact-novec-whole_keygen_44] driver package override appended to checkct/.cargo/config.toml: [profile.release.package.driver] overflow-checks = true 
+[nearcore-exact-novec-whole_keygen_44] toolchain for PROFILE=nearcore-exact-novec (checkct/rust-toolchain.toml: channel = "1.95.0", RUSTC_BOOTSTRAP=1):
+[nearcore-exact-novec-whole_keygen_44] x86_64 rustflags: -C linker=rust-lld -C linker-flavor=ld.lld -C relocation-model=static -C target-feature=+sse2,+ssse3,+sse4.1,+sse4.2,+popcnt,+fma,+bmi1,+bmi2,+lzcnt,+movbe,+pclmulqdq -C force-unwind-tables=y -C llvm-args=-vectorize-loops=false -C llvm-args=-vectorize-slp=false; CARGO_PROFILE_RELEASE_*: CARGO_PROFILE_RELEASE_PANIC=abort CARGO_PROFILE_RELEASE_DEBUG_ASSERTIONS=false CARGO_PROFILE_RELEASE_OPT_LEVEL=3 CARGO_PROFILE_RELEASE_LTO=fat CARGO_PROFILE_RELEASE_CODEGEN_UNITS=1 
+[nearcore-exact-novec-whole_keygen_44] zeroize feature enabled (zeroize =1.9.1); driver manifest: zeroize = { version = "=1.9.1", default-features = false, optional = true } zeroize = ["dep:zeroize"] default = ["zeroize"] 
+[default-whole_pk_from_sk_87] done x86_64-unknown-linux-gnu driver::keygen::zeroize_probes::whole_pk_from_sk_87 unknown
+zstack-5-default-whole_pk_from_sk_87 memory.peak 2173743104 bytes (2073 MiB; container-wide, so it includes the driver build; last read at most 5 s before the container exited)
+[default-whole_keygen_44] toolchain for PROFILE=default (checkct/rust-toolchain.toml: channel = "nightly-2026-10-06", RUSTC_BOOTSTRAP=unset):
+[default-whole_keygen_44] x86_64 rustflags: (checkct/.cargo/config.toml); CARGO_PROFILE_RELEASE_*: 
+[default-whole_keygen_44] zeroize feature enabled (zeroize =1.9.1); driver manifest: zeroize = { version = "=1.9.1", default-features = false, optional = true } zeroize = ["dep:zeroize"] default = ["zeroize"] 
+[nearcore-exact-novec-whole_keygen_44] driver .comment (x86_64-unknown-linux-gnu): rustc version 1.95.0 (59807616e 2026-04-14)|Linker: LLD 22.1.2 (/checkout/src/llvm-project/llvm 1cb4e3833c1919c2e6fb579a23ac0e2b22587b7e)|
+[nearcore-exact-novec-whole_keygen_44] selected 1 probes
+[default-whole_keygen_44] driver .comment (x86_64-unknown-linux-gnu): rustc version 1.101.0-nightly (ea137335b 2026-10-05)|Linker: LLD 23.1.3 (/checkout/src/llvm-project/llvm aab11ee0ea5ea9a1d462ad0bc1fae9d9bb643019)|
+[default-whole_keygen_44] selected 1 probes
+[x86_64-nearcore-exact-novec-zeroize] done x86_64-unknown-linux-gnu driver::extra::control_early_exit_44 insecure
+[x86_64-default-zeroize] done x86_64-unknown-linux-gnu driver::extra::control_early_exit_44 insecure
+[x86_64-nearcore-exact-novec-zeroize] done x86_64-unknown-linux-gnu driver::extra::rej_bounded_poly_eta2 insecure
+[x86_64-nearcore-exact-novec-zeroize] done x86_64-unknown-linux-gnu driver::extra::rej_bounded_poly_eta4 insecure
+[x86_64-nearcore-exact-novec-zeroize] done x86_64-unknown-linux-gnu driver::prepared::control_prepared_branch_44 insecure
+[x86_64-nearcore-exact-novec-zeroize] done x86_64-unknown-linux-gnu driver::zeroize_probes::expand_s_into_44 insecure
+[x86_64-nearcore-exact-novec-zeroize] done x86_64-unknown-linux-gnu driver::zeroize_probes::shake_wipe secure
+[x86_64-nearcore-exact-novec-zeroize] done x86_64-unknown-linux-gnu driver::zeroize_probes::wipe_hint_8 secure
+[x86_64-nearcore-exact-novec-zeroize] done x86_64-unknown-linux-gnu driver::zeroize_probes::wipe_poly secure
+[x86_64-nearcore-exact-novec-zeroize] done x86_64-unknown-linux-gnu driver::zeroize_probes::wipe_vec_8 secure
+[x86_64-nearcore-exact-novec-zeroize] done x86_64-unknown-linux-gnu driver::zeroize_probes::zeroize_u8_66 secure
+[x86_64-nearcore-exact-novec-zeroize] done x86_64-unknown-linux-gnu driver::zeroize_probes::zeroize_u8_8 secure
+[x86_64-nearcore-exact-novec-zeroize] done x86_64-unknown-linux-gnu driver::zeroize_probes::expand_s_into_65 insecure
+[x86_64-nearcore-exact-novec-zeroize] done x86_64-unknown-linux-gnu driver::zeroize_probes::expand_s_into_87 insecure
+[x86_64-nearcore-exact-novec-zeroize] done x86_64-unknown-linux-gnu driver::zeroize_probes::sample_in_ball_65 insecure
+[x86_64-nearcore-exact-novec-zeroize] done x86_64-unknown-linux-gnu driver::zeroize_probes::sample_in_ball_44 insecure
+[x86_64-nearcore-exact-novec-zeroize] done x86_64-unknown-linux-gnu driver::zeroize_probes::sample_in_ball_87 insecure
+[x86_64-default-zeroize] done x86_64-unknown-linux-gnu driver::prepared::control_prepared_branch_44 insecure
+[x86_64-default-zeroize] done x86_64-unknown-linux-gnu driver::extra::rej_bounded_poly_eta4 insecure
+[x86_64-default-zeroize] done x86_64-unknown-linux-gnu driver::extra::rej_bounded_poly_eta2 insecure
+[x86_64-default-zeroize] done x86_64-unknown-linux-gnu driver::zeroize_probes::expand_s_into_44 insecure
+[nearcore-exact-novec-whole_keygen_44] done x86_64-unknown-linux-gnu driver::zeroize_probes::whole_keygen_44 insecure
+zstack-5-nearcore-exact-novec-whole_keygen_44 memory.peak 3268272128 bytes (3116 MiB; container-wide, so it includes the driver build; last read at most 5 s before the container exited)
+[default-whole_keygen_44] done x86_64-unknown-linux-gnu driver::zeroize_probes::whole_keygen_44 insecure
+zstack-5-default-whole_keygen_44 memory.peak 3157352448 bytes (3011 MiB; container-wide, so it includes the driver build; last read at most 5 s before the container exited)
+[x86_64-default-zeroize] done x86_64-unknown-linux-gnu driver::zeroize_probes::expand_s_into_65 insecure
+[x86_64-default-zeroize] done x86_64-unknown-linux-gnu driver::zeroize_probes::shake_wipe secure
+[x86_64-default-zeroize] done x86_64-unknown-linux-gnu driver::zeroize_probes::wipe_hint_8 secure
+[x86_64-default-zeroize] done x86_64-unknown-linux-gnu driver::zeroize_probes::wipe_poly secure
+[x86_64-default-zeroize] done x86_64-unknown-linux-gnu driver::zeroize_probes::wipe_vec_8 secure
+[x86_64-default-zeroize] done x86_64-unknown-linux-gnu driver::zeroize_probes::zeroize_u8_66 secure
+[x86_64-default-zeroize] done x86_64-unknown-linux-gnu driver::zeroize_probes::zeroize_u8_8 secure
+[x86_64-default-zeroize] done x86_64-unknown-linux-gnu driver::zeroize_probes::expand_s_into_87 insecure
+[x86_64-default-zeroize] done x86_64-unknown-linux-gnu driver::zeroize_probes::sample_in_ball_44 insecure
+[x86_64-default-zeroize] done x86_64-unknown-linux-gnu driver::zeroize_probes::sample_in_ball_65 insecure
+[x86_64-default-zeroize] done x86_64-unknown-linux-gnu driver::zeroize_probes::sample_in_ball_87 insecure
+== default-whole_keygen_44: 1 probes;       1 insecure 
+   analyzed ELF c3071eb63500e40f87b003c6c936d68ee2240a97f3501ef3da3ece39d2b86356
+== default-whole_pk_from_sk_44: 1 probes;       1 unknown 
+   analyzed ELF c3071eb63500e40f87b003c6c936d68ee2240a97f3501ef3da3ece39d2b86356
+== default-whole_pk_from_sk_65: 1 probes;       1 unknown 
+   analyzed ELF c3071eb63500e40f87b003c6c936d68ee2240a97f3501ef3da3ece39d2b86356
+== default-whole_pk_from_sk_87: 1 probes;       1 unknown 
+   analyzed ELF c3071eb63500e40f87b003c6c936d68ee2240a97f3501ef3da3ece39d2b86356
+== nearcore-exact-novec-whole_keygen_44: 1 probes;       1 insecure 
+   analyzed ELF d2c7fabc5f5e24dff261ce442da41ffefd70f7c469f0680b118f31e4e570b75b
+== nearcore-exact-novec-whole_pk_from_sk_44: 1 probes;       1 secure 
+   analyzed ELF d2c7fabc5f5e24dff261ce442da41ffefd70f7c469f0680b118f31e4e570b75b
+== nearcore-exact-novec-whole_pk_from_sk_65: 1 probes;       1 secure 
+   analyzed ELF d2c7fabc5f5e24dff261ce442da41ffefd70f7c469f0680b118f31e4e570b75b
+== nearcore-exact-novec-whole_pk_from_sk_87: 1 probes;       1 secure 
+   analyzed ELF d2c7fabc5f5e24dff261ce442da41ffefd70f7c469f0680b118f31e4e570b75b
+== x86_64-default-zeroize: 133 probes;      11 insecure     122 secure 
+   analyzed ELF c3071eb63500e40f87b003c6c936d68ee2240a97f3501ef3da3ece39d2b86356
+== x86_64-nearcore-exact-novec-zeroize: 132 probes;      11 insecure     121 secure 
+   analyzed ELF d2c7fabc5f5e24dff261ce442da41ffefd70f7c469f0680b118f31e4e570b75b
+== default-whole_keygen_44 vs b53758e
+   1 probes in both: 0 identical in verdict and counts, 1 same verdict with different counts, 0 different verdict; only in old 0, only in new 0
+== default-whole_pk_from_sk_44 vs b53758e
+   1 probes in both: 0 identical in verdict and counts, 1 same verdict with different counts, 0 different verdict; only in old 0, only in new 0
+== default-whole_pk_from_sk_65 vs b53758e
+   1 probes in both: 0 identical in verdict and counts, 1 same verdict with different counts, 0 different verdict; only in old 0, only in new 0
+== default-whole_pk_from_sk_87 vs b53758e
+   1 probes in both: 0 identical in verdict and counts, 1 same verdict with different counts, 0 different verdict; only in old 0, only in new 0
+== nearcore-exact-novec-whole_keygen_44 vs b53758e
+   1 probes in both: 0 identical in verdict and counts, 1 same verdict with different counts, 0 different verdict; only in old 0, only in new 0
+== nearcore-exact-novec-whole_pk_from_sk_44 vs b53758e
+   1 probes in both: 0 identical in verdict and counts, 1 same verdict with different counts, 0 different verdict; only in old 0, only in new 0
+== nearcore-exact-novec-whole_pk_from_sk_65 vs b53758e
+   1 probes in both: 0 identical in verdict and counts, 1 same verdict with different counts, 0 different verdict; only in old 0, only in new 0
+== nearcore-exact-novec-whole_pk_from_sk_87 vs b53758e
+   1 probes in both: 0 identical in verdict and counts, 1 same verdict with different counts, 0 different verdict; only in old 0, only in new 0
+== x86_64-default-zeroize vs b53758e
+   133 probes in both: 40 identical in verdict and counts, 93 same verdict with different counts, 0 different verdict; only in old 0, only in new 0
+== x86_64-nearcore-exact-novec-zeroize vs b53758e
+   132 probes in both: 64 identical in verdict and counts, 68 same verdict with different counts, 0 different verdict; only in old 0, only in new 0
+== kernel OOM kills since 2026-12-04 07:10:07: 1
+   1 kills in the memory cgroup of container d80aefa2ccbd: zstack-5-b-old-nearcore-novec
+== containers named zstack-5 still present: 
+JOB END 2026-12-04 09:17:54

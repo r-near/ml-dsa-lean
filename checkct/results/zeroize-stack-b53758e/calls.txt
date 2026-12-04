@@ -1,0 +1,855 @@
+== x86_64-default-zeroize: functions and their call targets
+zeroize::stack::zeroize_stack::<98304>
+    calls *0x55dd6(%rip)        # 284b28 <memset+0x1048>
+zeroize::stack::zeroize_stack::<118784>
+    calls *0x55d96(%rip)        # 284b28 <memset+0x1048>
+zeroize::stack::zeroize_stack::<147456>
+    calls *0x55d56(%rip)        # 284b28 <memset+0x1048>
+zeroize::stack::zeroize_stack::<204800>
+    calls *0x55d16(%rip)        # 284b28 <memset+0x1048>
+zeroize::stack::zeroize_stack::<323584>
+    calls *0x55cd6(%rip)        # 284b28 <memset+0x1048>
+zeroize::stack::zeroize_stack::<28672>
+    calls *0x55c53(%rip)        # 284b28 <memset+0x1048>
+zeroize::stack::zeroize_stack::<520192>
+    calls *0x55c16(%rip)        # 284b28 <memset+0x1048>
+zeroize::stack::zeroize_stack::<32768>
+    calls *0x55b84(%rip)        # 284b28 <memset+0x1048>
+zeroize::stack::zeroize_stack::<36864>
+    calls *0x55b46(%rip)        # 284b28 <memset+0x1048>
+driver::sampling::expand_s_into::<4, 4>
+    calls <driver::sampling::rej_bounded_poly>
+    calls *%rax
+    calls *%r13
+driver::zeroize_probes::shake_wipe
+    calls <__checkct_public_rand>
+    calls <__checkct_private_rand>
+    calls <<driver::keccak::Shake>::absorb>
+    calls <driver::keccak::keccak_f1600>
+    calls *0x4d291(%rip)        # 284b30 <memset+0x1050>
+    calls <core::panicking::panic_bounds_check>
+driver::zeroize_probes::wipe_vec_8
+    calls <__checkct_public_rand>
+    calls <driver::probes::secret_vec::<8>>
+    calls *0x4d195(%rip)        # 284b28 <memset+0x1048>
+    calls *0x4cefc(%rip)        # 284b30 <memset+0x1050>
+driver::zeroize_probes::wipe_hint_8
+    calls <__checkct_public_rand>
+    calls *0x4ce7d(%rip)        # 284b28 <memset+0x1048>
+    calls <__checkct_private_rand>
+    calls *0x4c144(%rip)        # 284b28 <memset+0x1048>
+    calls *0x4be3b(%rip)        # 284b30 <memset+0x1050>
+driver::zeroize_probes::zeroize_u8_8
+    calls <__checkct_public_rand>
+    calls <__checkct_private_rand>
+driver::zeroize_probes::zeroize_u8_66
+    calls <__checkct_public_rand>
+    calls <__checkct_private_rand>
+driver::zeroize_probes::whole_keygen_44
+    calls <__checkct_public_rand>
+    calls <__checkct_private_rand>
+    calls <driver::api::shims::keygen_44>
+    calls <zeroize::stack::zeroize_stack::<98304>>
+    calls *0x4b647(%rip)        # 284b30 <memset+0x1050>
+driver::zeroize_probes::expand_s_into_44
+    calls <__checkct_public_rand>
+    calls <__checkct_private_rand>
+    calls <driver::sampling::expand_s_into::<4, 4>>
+    calls *%r15
+driver::zeroize_probes::expand_s_into_65
+    calls <__checkct_public_rand>
+    calls <__checkct_private_rand>
+    calls <driver::sampling::rej_bounded_poly>
+    calls *%rbp
+driver::zeroize_probes::expand_s_into_87
+    calls <__checkct_public_rand>
+    calls <__checkct_private_rand>
+    calls *0x4a50b(%rip)        # 284b28 <memset+0x1048>
+    calls <driver::sampling::rej_bounded_poly>
+    calls *%r12
+driver::zeroize_probes::sample_in_ball_44
+    calls <__checkct_public_rand>
+    calls <driver::zeroize_probes::sample_in_ball_fn>
+driver::zeroize_probes::sample_in_ball_65
+    calls <__checkct_public_rand>
+    calls <driver::zeroize_probes::sample_in_ball_fn>
+driver::zeroize_probes::sample_in_ball_87
+    calls <__checkct_public_rand>
+    calls <driver::zeroize_probes::sample_in_ball_fn>
+driver::zeroize_probes::sample_in_ball_fn
+    calls <__checkct_private_rand>
+    calls <driver::sampling::sample_in_ball>
+    calls <core::slice::index::slice_index_fail>
+driver::zeroize_probes::wipe_poly
+    calls <__checkct_public_rand>
+    calls <__checkct_private_rand>
+    calls *0x497b9(%rip)        # 284b28 <memset+0x1048>
+    calls *0x4974c(%rip)        # 284b30 <memset+0x1050>
+driver::sampling::sample_in_ball
+    calls *0x4970e(%rip)        # 284b28 <memset+0x1048>
+    calls <<driver::keccak::Shake>::absorb>
+    calls <driver::keccak::keccak_f1600>
+    calls <core::panicking::panic_bounds_check>
+driver::sampling::rej_bounded_poly
+    calls *0x49325(%rip)        # 284b28 <memset+0x1048>
+    calls <<driver::keccak::Shake>::absorb>
+    calls <driver::keccak::keccak_f1600>
+    calls <core::panicking::panic_bounds_check>
+driver::keygen::zeroize_probes::compute_t_into_44
+    calls <__checkct_public_rand>
+    calls *0x48e3b(%rip)        # 284b28 <memset+0x1048>
+    calls *0x48e18(%rip)        # 284b28 <memset+0x1048>
+    calls *0x48d8d(%rip)        # 284b30 <memset+0x1050>
+    calls *0x48d75(%rip)        # 284b28 <memset+0x1048>
+    calls *0x48cf7(%rip)        # 284b30 <memset+0x1050>
+    calls *0x48cdf(%rip)        # 284b28 <memset+0x1048>
+    calls *0x48c67(%rip)        # 284b30 <memset+0x1050>
+    calls *0x48c4f(%rip)        # 284b28 <memset+0x1048>
+    calls *0x48bd4(%rip)        # 284b30 <memset+0x1050>
+    calls <driver::probes::secret_vec::<4>>
+    calls *0x48b8a(%rip)        # 284b28 <memset+0x1048>
+    calls <driver::keygen::compute_t_into::<4, 4>>
+    calls *0x48b63(%rip)        # 284b30 <memset+0x1050>
+driver::keygen::zeroize_probes::compute_t_into_65
+    calls <__checkct_public_rand>
+    calls *0x48ab8(%rip)        # 284b28 <memset+0x1048>
+    calls *0x48a98(%rip)        # 284b28 <memset+0x1048>
+    calls *0x48a05(%rip)        # 284b30 <memset+0x1050>
+    calls *0x489ed(%rip)        # 284b28 <memset+0x1048>
+    calls *0x48977(%rip)        # 284b30 <memset+0x1050>
+    calls *0x4895f(%rip)        # 284b28 <memset+0x1048>
+    calls *0x488e7(%rip)        # 284b30 <memset+0x1050>
+    calls *0x488cf(%rip)        # 284b28 <memset+0x1048>
+    calls *0x48857(%rip)        # 284b30 <memset+0x1050>
+    calls *0x4883f(%rip)        # 284b28 <memset+0x1048>
+    calls *0x487c4(%rip)        # 284b30 <memset+0x1050>
+    calls <driver::probes::secret_vec::<5>>
+    calls <driver::probes::secret_vec::<6>>
+    calls *0x4877a(%rip)        # 284b28 <memset+0x1048>
+    calls <driver::keygen::compute_t_into::<6, 5>>
+    calls *0x48753(%rip)        # 284b30 <memset+0x1050>
+driver::keygen::zeroize_probes::compute_t_into_87
+    calls <__checkct_public_rand>
+    calls *0x486a8(%rip)        # 284b28 <memset+0x1048>
+    calls *0x48688(%rip)        # 284b28 <memset+0x1048>
+    calls *0x485f9(%rip)        # 284b30 <memset+0x1050>
+    calls *0x485de(%rip)        # 284b28 <memset+0x1048>
+    calls *0x4856c(%rip)        # 284b30 <memset+0x1050>
+    calls *0x48554(%rip)        # 284b28 <memset+0x1048>
+    calls *0x484dc(%rip)        # 284b30 <memset+0x1050>
+    calls *0x484c4(%rip)        # 284b28 <memset+0x1048>
+    calls *0x4844c(%rip)        # 284b30 <memset+0x1050>
+    calls *0x48434(%rip)        # 284b28 <memset+0x1048>
+    calls *0x483bc(%rip)        # 284b30 <memset+0x1050>
+    calls *0x483a4(%rip)        # 284b28 <memset+0x1048>
+    calls *0x4832c(%rip)        # 284b30 <memset+0x1050>
+    calls *0x48314(%rip)        # 284b28 <memset+0x1048>
+    calls *0x48296(%rip)        # 284b30 <memset+0x1050>
+    calls <driver::probes::secret_vec::<7>>
+    calls <driver::probes::secret_vec::<8>>
+    calls *0x48248(%rip)        # 284b28 <memset+0x1048>
+    calls <driver::keygen::compute_t_into::<8, 7>>
+    calls *0x48221(%rip)        # 284b30 <memset+0x1050>
+driver::keygen::zeroize_probes::compute_t_into_1x1
+    calls <__checkct_public_rand>
+    calls *0x48184(%rip)        # 284b28 <memset+0x1048>
+    calls *0x4810a(%rip)        # 284b30 <memset+0x1050>
+    calls *0x480ed(%rip)        # 284b28 <memset+0x1048>
+    calls <__checkct_private_rand>
+    calls *0x48088(%rip)        # 284b30 <memset+0x1050>
+    calls *0x48068(%rip)        # 284b28 <memset+0x1048>
+    calls <driver::keygen::compute_t_into::<1, 1>>
+    calls *0x47fdf(%rip)        # 284b30 <memset+0x1050>
+driver::keygen::zeroize_probes::whole_pk_from_sk_44
+    calls <__checkct_public_rand>
+    calls *0x47f4a(%rip)        # 284b28 <memset+0x1048>
+    calls <__checkct_private_rand>
+    calls *%r12
+    calls *%r15
+    calls *0x4791b(%rip)        # 284b28 <memset+0x1048>
+    calls <driver::keygen::pk_from_sk::<4, 4>>
+    calls <core::panicking::panic_bounds_check>
+driver::keygen::zeroize_probes::whole_pk_from_sk_65
+    calls <__checkct_public_rand>
+    calls *0x4782b(%rip)        # 284b28 <memset+0x1048>
+    calls <__checkct_private_rand>
+    calls *%r12
+    calls *%r15
+    calls *0x471fb(%rip)        # 284b28 <memset+0x1048>
+    calls <driver::keygen::pk_from_sk::<6, 5>>
+    calls <core::panicking::panic_bounds_check>
+driver::keygen::zeroize_probes::whole_pk_from_sk_87
+    calls <__checkct_public_rand>
+    calls *0x470ff(%rip)        # 284b28 <memset+0x1048>
+    calls <__checkct_private_rand>
+    calls *%r12
+    calls *%r15
+    calls *0x46acb(%rip)        # 284b28 <memset+0x1048>
+    calls <driver::keygen::pk_from_sk::<8, 7>>
+    calls <core::panicking::panic_bounds_check>
+driver::keygen::zeroize_probes::vec_power2round_into_44
+    calls <__checkct_public_rand>
+    calls <driver::probes::secret_vec::<4>>
+    calls *%r12
+    calls <driver::keygen::vec_power2round_into::<4>>
+driver::keygen::zeroize_probes::vec_power2round_into_65
+    calls <__checkct_public_rand>
+    calls <driver::probes::secret_vec::<6>>
+    calls *%r12
+    calls <driver::keygen::vec_power2round_into::<6>>
+driver::keygen::zeroize_probes::vec_power2round_into_87
+    calls <__checkct_public_rand>
+    calls <driver::probes::secret_vec::<8>>
+    calls *%r12
+    calls <driver::keygen::vec_power2round_into::<8>>
+driver::keygen::pk_from_sk::<4, 4>
+    calls <driver::encode::sk_is_well_formed::<4, 4>>
+    calls *%r14
+    calls <driver::encode::sk_decode_into::<4, 4>>
+    calls <driver::sampling::expand_a::<4, 4>>
+    calls <driver::keygen::compute_t_into::<4, 4>>
+    calls <driver::encode::pk_encode::<4>>
+    calls <<driver::keccak::Shake>::absorb>
+    calls <driver::keccak::keccak_f1600>
+    calls <core::slice::index::slice_index_fail>
+    calls <core::panicking::panic_bounds_check>
+driver::keygen::pk_from_sk::<6, 5>
+    calls <driver::encode::sk_is_well_formed::<6, 5>>
+    calls *%r14
+    calls <driver::encode::sk_decode_into::<6, 5>>
+    calls <driver::sampling::expand_a::<6, 5>>
+    calls <driver::keygen::compute_t_into::<6, 5>>
+    calls <driver::encode::pk_encode::<6>>
+    calls <<driver::keccak::Shake>::absorb>
+    calls <driver::keccak::keccak_f1600>
+    calls <core::slice::index::slice_index_fail>
+    calls <core::panicking::panic_bounds_check>
+driver::keygen::pk_from_sk::<8, 7>
+    calls <driver::encode::sk_is_well_formed::<8, 7>>
+    calls *%r14
+    calls <driver::encode::sk_decode_into::<8, 7>>
+    calls <driver::sampling::expand_a::<8, 7>>
+    calls <driver::keygen::compute_t_into::<8, 7>>
+    calls <driver::encode::pk_encode::<8>>
+    calls <<driver::keccak::Shake>::absorb>
+    calls <driver::keccak::keccak_f1600>
+    calls <core::slice::index::slice_index_fail>
+    calls <core::panicking::panic_bounds_check>
+driver::keygen::compute_t_into::<1, 1>
+    calls *%r13
+    calls <driver::ntt::ntt_body_mut>
+    calls *%rbp
+    calls *0x30676(%rip)        # 284b28 <memset+0x1048>
+    calls *0x305d4(%rip)        # 284b30 <memset+0x1050>
+    calls *0x30491(%rip)        # 284b30 <memset+0x1050>
+    calls <driver::ntt::ntt_inverse_body_mut>
+    calls *0x3046e(%rip)        # 284b28 <memset+0x1048>
+driver::keygen::compute_t_into::<4, 4>
+    calls *%r15
+    calls <driver::ntt::ntt_body_mut>
+    calls *0x30295(%rip)        # 284b28 <memset+0x1048>
+    calls *0x2ffe9(%rip)        # 284b28 <memset+0x1048>
+    calls <driver::ntt::matrix_vector_ntt_into::<4, 4>>
+    calls *%r13
+    calls *0x2fde6(%rip)        # 284b30 <memset+0x1050>
+    calls <driver::ntt::ntt_inverse_body_mut>
+    calls *0x2fcd3(%rip)        # 284b30 <memset+0x1050>
+    calls *0x2fcb0(%rip)        # 284b28 <memset+0x1048>
+    calls *0x2fbb3(%rip)        # 284b30 <memset+0x1050>
+    calls *0x2fb90(%rip)        # 284b28 <memset+0x1048>
+    calls *0x2fa9a(%rip)        # 284b30 <memset+0x1050>
+    calls *0x2fa77(%rip)        # 284b28 <memset+0x1048>
+driver::keygen::compute_t_into::<6, 5>
+    calls <driver::ntt::ntt_vec_into::<5>>
+    calls *0x2f74a(%rip)        # 284b28 <memset+0x1048>
+    calls <driver::ntt::matrix_vector_ntt_into::<6, 5>>
+    calls *%r13
+    calls *0x2f4e6(%rip)        # 284b30 <memset+0x1050>
+    calls <driver::ntt::ntt_inverse_body_mut>
+    calls *0x2f3d3(%rip)        # 284b30 <memset+0x1050>
+    calls *0x2f3b0(%rip)        # 284b28 <memset+0x1048>
+    calls *0x2f2b3(%rip)        # 284b30 <memset+0x1050>
+    calls *0x2f290(%rip)        # 284b28 <memset+0x1048>
+    calls *0x2f19a(%rip)        # 284b30 <memset+0x1050>
+    calls *0x2f177(%rip)        # 284b28 <memset+0x1048>
+    calls *0x2f073(%rip)        # 284b30 <memset+0x1050>
+    calls *0x2f050(%rip)        # 284b28 <memset+0x1048>
+    calls *0x2ef53(%rip)        # 284b30 <memset+0x1050>
+    calls *0x2ef30(%rip)        # 284b28 <memset+0x1048>
+driver::keygen::compute_t_into::<8, 7>
+    calls <driver::ntt::ntt_vec_into::<7>>
+    calls *0x2eb1b(%rip)        # 284b28 <memset+0x1048>
+    calls <driver::ntt::matrix_vector_ntt_into::<8, 7>>
+    calls *%r13
+    calls *0x2e7d6(%rip)        # 284b30 <memset+0x1050>
+    calls <driver::ntt::ntt_inverse_body_mut>
+    calls *0x2e6c3(%rip)        # 284b30 <memset+0x1050>
+    calls *0x2e6a0(%rip)        # 284b28 <memset+0x1048>
+    calls *0x2e5a3(%rip)        # 284b30 <memset+0x1050>
+    calls *0x2e580(%rip)        # 284b28 <memset+0x1048>
+    calls *0x2e48a(%rip)        # 284b30 <memset+0x1050>
+    calls *0x2e467(%rip)        # 284b28 <memset+0x1048>
+    calls *0x2e363(%rip)        # 284b30 <memset+0x1050>
+    calls *0x2e340(%rip)        # 284b28 <memset+0x1048>
+    calls *0x2e243(%rip)        # 284b30 <memset+0x1050>
+    calls *0x2e220(%rip)        # 284b28 <memset+0x1048>
+    calls *0x2e123(%rip)        # 284b30 <memset+0x1050>
+    calls *0x2e100(%rip)        # 284b28 <memset+0x1048>
+    calls *0x2e003(%rip)        # 284b30 <memset+0x1050>
+    calls *0x2dfe0(%rip)        # 284b28 <memset+0x1048>
+driver::keygen::keygen_internal::<4, 4>
+    calls <<driver::keccak::Shake>::absorb>
+    calls <driver::keccak::keccak_f1600>
+    calls <driver::sampling::expand_a::<4, 4>>
+    calls <driver::sampling::expand_s_into::<4, 4>>
+    calls *%r15
+    calls <driver::keygen::compute_t_into::<4, 4>>
+    calls <driver::encode::pk_encode::<4>>
+    calls <driver::encode::sk_encode::<4, 4>>
+    calls <core::slice::index::slice_index_fail>
+    calls <core::panicking::panic_bounds_check>
+driver::keygen::vec_power2round_into::<4>
+    calls *%r13
+driver::keygen::vec_power2round_into::<6>
+    calls *%r13
+driver::keygen::vec_power2round_into::<8>
+    calls *%r13
+driver::api::shims::signing_key_44
+    calls *%r12
+    calls <driver::sign::prepare_sk_into::<4, 4>>
+    calls *0xd2b7(%rip)        # 284b30 <memset+0x1050>
+    calls <<driver::sign::PreparedSk<4, 4> as core::ops::drop::Drop>::drop>
+driver::api::shims::signing_key_65
+    calls *%r12
+    calls <driver::sign::prepare_sk_into::<6, 5>>
+    calls *0xd21f(%rip)        # 284b30 <memset+0x1050>
+    calls <<driver::sign::PreparedSk<6, 5> as core::ops::drop::Drop>::drop>
+driver::api::shims::signing_key_87
+    calls *%r12
+    calls <driver::sign::prepare_sk_into::<8, 7>>
+    calls *0xd17f(%rip)        # 284b30 <memset+0x1050>
+    calls <<driver::sign::PreparedSk<8, 7> as core::ops::drop::Drop>::drop>
+driver::api::shims::sign_internal_44
+    calls *0xd114(%rip)        # 284b28 <memset+0x1048>
+    calls <driver::sign::sign_internal::<4, 4>>
+    calls *0xd0d4(%rip)        # 284b30 <memset+0x1050>
+driver::api::shims::sign_prepared_44
+    calls *0xcff9(%rip)        # 284b30 <memset+0x1050>
+    calls *0xcfd1(%rip)        # 284b30 <memset+0x1050>
+    calls *0xcfae(%rip)        # 284b28 <memset+0x1048>
+    calls <driver::sign::sign_prepared_internal::<4, 4>>
+    calls *0xcf62(%rip)        # 284b30 <memset+0x1050>
+driver::api::shims::sk_is_well_formed_44
+driver::api::shims::sk_is_well_formed_65
+driver::api::shims::sk_is_well_formed_87
+driver::api::shims::keygen_44
+    calls *%r13
+    calls <driver::keygen::keygen_internal::<4, 4>>
+    calls *%r12
+driver::extra::sk_is_well_formed_44
+    calls <__checkct_public_rand>
+    calls *0x5457(%rip)        # 284b28 <memset+0x1048>
+    calls <__checkct_private_rand>
+    calls *0x5420(%rip)        # 284b30 <memset+0x1050>
+    calls <driver::api::shims::sk_is_well_formed_44>
+    calls <zeroize::stack::zeroize_stack::<28672>>
+driver::extra::sk_is_well_formed_65
+    calls <__checkct_public_rand>
+    calls *0x5367(%rip)        # 284b28 <memset+0x1048>
+    calls <__checkct_private_rand>
+    calls *0x5330(%rip)        # 284b30 <memset+0x1050>
+    calls <driver::api::shims::sk_is_well_formed_65>
+    calls <zeroize::stack::zeroize_stack::<32768>>
+driver::extra::sk_is_well_formed_87
+    calls <__checkct_public_rand>
+    calls *0x5268(%rip)        # 284b28 <memset+0x1048>
+    calls <__checkct_private_rand>
+    calls *0x5240(%rip)        # 284b30 <memset+0x1050>
+    calls <driver::api::shims::sk_is_well_formed_87>
+    calls <zeroize::stack::zeroize_stack::<36864>>
+driver::extra::rej_bounded_poly_eta2
+    calls <__checkct_public_rand>
+    calls <__checkct_private_rand>
+    calls <driver::sampling::rej_bounded_poly>
+driver::extra::rej_bounded_poly_eta4
+    calls <__checkct_public_rand>
+    calls <__checkct_private_rand>
+    calls <driver::sampling::rej_bounded_poly>
+driver::extra::encode_sk_is_well_formed_44
+    calls <__checkct_public_rand>
+    calls *0x3897(%rip)        # 284b28 <memset+0x1048>
+    calls <__checkct_private_rand>
+    calls <driver::encode::sk_is_well_formed::<4, 4>>
+driver::extra::encode_sk_is_well_formed_65
+    calls <__checkct_public_rand>
+    calls *0x37d7(%rip)        # 284b28 <memset+0x1048>
+    calls <__checkct_private_rand>
+    calls <driver::encode::sk_is_well_formed::<6, 5>>
+driver::extra::encode_sk_is_well_formed_87
+    calls <__checkct_public_rand>
+    calls *0x370d(%rip)        # 284b28 <memset+0x1048>
+    calls <__checkct_private_rand>
+    calls *0x36e3(%rip)        # 284b30 <memset+0x1050>
+    calls <driver::encode::sk_is_well_formed::<8, 7>>
+driver::prepared::signing_key_44
+    calls <__checkct_public_rand>
+    calls <driver::prepared::sk_input::<2560>>
+    calls <driver::api::shims::signing_key_44>
+    calls <zeroize::stack::zeroize_stack::<204800>>
+    calls *0x2b0a(%rip)        # 284b30 <memset+0x1050>
+    calls <<driver::sign::PreparedSk<4, 4> as core::ops::drop::Drop>::drop>
+driver::prepared::signing_key_65
+    calls <__checkct_public_rand>
+    calls <driver::prepared::sk_input::<4032>>
+    calls <driver::api::shims::signing_key_65>
+    calls <zeroize::stack::zeroize_stack::<323584>>
+    calls *0x2a3a(%rip)        # 284b30 <memset+0x1050>
+    calls <<driver::sign::PreparedSk<6, 5> as core::ops::drop::Drop>::drop>
+driver::prepared::signing_key_87
+    calls <__checkct_public_rand>
+    calls <driver::prepared::sk_input::<4896>>
+    calls <driver::api::shims::signing_key_87>
+    calls <zeroize::stack::zeroize_stack::<520192>>
+    calls *0x296a(%rip)        # 284b30 <memset+0x1050>
+    calls <<driver::sign::PreparedSk<8, 7> as core::ops::drop::Drop>::drop>
+== x86_64-nearcore-exact-novec-zeroize: functions and their call targets
+zeroize::stack::zeroize_stack::<98304>
+    calls *0x5ebc6(%rip)        # 26a2c8 <memset+0x1048>
+zeroize::stack::zeroize_stack::<118784>
+    calls *0x5eb86(%rip)        # 26a2c8 <memset+0x1048>
+zeroize::stack::zeroize_stack::<147456>
+    calls *0x5eb46(%rip)        # 26a2c8 <memset+0x1048>
+zeroize::stack::zeroize_stack::<204800>
+    calls *0x5eb06(%rip)        # 26a2c8 <memset+0x1048>
+zeroize::stack::zeroize_stack::<323584>
+    calls *0x5eac6(%rip)        # 26a2c8 <memset+0x1048>
+zeroize::stack::zeroize_stack::<28672>
+    calls *0x5ea43(%rip)        # 26a2c8 <memset+0x1048>
+zeroize::stack::zeroize_stack::<520192>
+    calls *0x5ea06(%rip)        # 26a2c8 <memset+0x1048>
+zeroize::stack::zeroize_stack::<32768>
+    calls *0x5e974(%rip)        # 26a2c8 <memset+0x1048>
+zeroize::stack::zeroize_stack::<36864>
+    calls *0x5e936(%rip)        # 26a2c8 <memset+0x1048>
+driver::keygen::compute_t_into::<4, 4>
+    calls *0x459c7(%rip)        # 26a2c8 <memset+0x1048>
+    calls *%r15
+    calls <driver::ntt::ntt_body_mut>
+    calls <driver::ntt::matrix_vector_ntt_into::<4, 4>>
+    calls *%r13
+    calls *0x4524a(%rip)        # 26a2d0 <memset+0x1050>
+    calls <driver::ntt::ntt_inverse_body_mut>
+    calls *0x4513f(%rip)        # 26a2d0 <memset+0x1050>
+    calls *0x4511c(%rip)        # 26a2c8 <memset+0x1048>
+    calls *0x45016(%rip)        # 26a2d0 <memset+0x1050>
+    calls *0x44ff3(%rip)        # 26a2c8 <memset+0x1048>
+    calls *0x44edf(%rip)        # 26a2d0 <memset+0x1050>
+    calls *0x44ebc(%rip)        # 26a2c8 <memset+0x1048>
+driver::keygen::compute_t_into::<6, 5>
+    calls *%r13
+    calls <driver::ntt::ntt_vec_into::<5>>
+    calls *0x449b3(%rip)        # 26a2c8 <memset+0x1048>
+    calls *0x44925(%rip)        # 26a2c8 <memset+0x1048>
+    calls *0x448cb(%rip)        # 26a2d0 <memset+0x1050>
+    calls *0x44744(%rip)        # 26a2c8 <memset+0x1048>
+    calls *0x446cc(%rip)        # 26a2c8 <memset+0x1048>
+    calls *0x4466b(%rip)        # 26a2d0 <memset+0x1050>
+    calls *0x444e4(%rip)        # 26a2c8 <memset+0x1048>
+    calls *0x44465(%rip)        # 26a2c8 <memset+0x1048>
+    calls *0x4440b(%rip)        # 26a2d0 <memset+0x1050>
+    calls *0x44284(%rip)        # 26a2c8 <memset+0x1048>
+    calls *0x44205(%rip)        # 26a2c8 <memset+0x1048>
+    calls *0x441ab(%rip)        # 26a2d0 <memset+0x1050>
+    calls *0x44024(%rip)        # 26a2c8 <memset+0x1048>
+    calls *0x43fa5(%rip)        # 26a2c8 <memset+0x1048>
+    calls *0x43f4b(%rip)        # 26a2d0 <memset+0x1050>
+    calls *%rbx
+    calls *0x4398b(%rip)        # 26a2d0 <memset+0x1050>
+    calls <driver::ntt::ntt_inverse_body_mut>
+    calls *0x4387f(%rip)        # 26a2d0 <memset+0x1050>
+    calls *0x4385d(%rip)        # 26a2c8 <memset+0x1048>
+    calls *0x43766(%rip)        # 26a2d0 <memset+0x1050>
+    calls *0x43744(%rip)        # 26a2c8 <memset+0x1048>
+    calls *0x4363f(%rip)        # 26a2d0 <memset+0x1050>
+    calls *0x4361d(%rip)        # 26a2c8 <memset+0x1048>
+    calls *0x4351f(%rip)        # 26a2d0 <memset+0x1050>
+    calls *0x434fd(%rip)        # 26a2c8 <memset+0x1048>
+    calls *0x433ff(%rip)        # 26a2d0 <memset+0x1050>
+    calls *0x433dd(%rip)        # 26a2c8 <memset+0x1048>
+driver::keygen::compute_t_into::<8, 7>
+    calls *%rbx
+    calls <driver::ntt::ntt_vec_into::<7>>
+    calls *0x42d03(%rip)        # 26a2c8 <memset+0x1048>
+    calls *0x42c8c(%rip)        # 26a2c8 <memset+0x1048>
+    calls *0x42c29(%rip)        # 26a2d0 <memset+0x1050>
+    calls *0x4249b(%rip)        # 26a2d0 <memset+0x1050>
+    calls <driver::ntt::ntt_inverse_body_mut>
+    calls *0x4237f(%rip)        # 26a2d0 <memset+0x1050>
+    calls *0x4235d(%rip)        # 26a2c8 <memset+0x1048>
+    calls *0x42266(%rip)        # 26a2d0 <memset+0x1050>
+    calls *0x42244(%rip)        # 26a2c8 <memset+0x1048>
+    calls *0x4213f(%rip)        # 26a2d0 <memset+0x1050>
+    calls *0x4211d(%rip)        # 26a2c8 <memset+0x1048>
+    calls *0x4201f(%rip)        # 26a2d0 <memset+0x1050>
+    calls *0x41ffd(%rip)        # 26a2c8 <memset+0x1048>
+    calls *0x41eff(%rip)        # 26a2d0 <memset+0x1050>
+    calls *0x41edd(%rip)        # 26a2c8 <memset+0x1048>
+    calls *0x41ddf(%rip)        # 26a2d0 <memset+0x1050>
+    calls *0x41dbd(%rip)        # 26a2c8 <memset+0x1048>
+    calls *0x41cbf(%rip)        # 26a2d0 <memset+0x1050>
+    calls *0x41c9d(%rip)        # 26a2c8 <memset+0x1048>
+driver::keygen::vec_power2round_into::<4>
+    calls *%r13
+    calls *0x41474(%rip)        # 26a2c8 <memset+0x1048>
+    calls *0x41464(%rip)        # 26a2c8 <memset+0x1048>
+    calls *0x413ef(%rip)        # 26a2c8 <memset+0x1048>
+    calls *0x413df(%rip)        # 26a2c8 <memset+0x1048>
+driver::keygen::vec_power2round_into::<6>
+    calls *%r13
+    calls *0x41233(%rip)        # 26a2c8 <memset+0x1048>
+    calls *0x41223(%rip)        # 26a2c8 <memset+0x1048>
+    calls *0x411ae(%rip)        # 26a2c8 <memset+0x1048>
+    calls *0x4119e(%rip)        # 26a2c8 <memset+0x1048>
+    calls *0x4112e(%rip)        # 26a2c8 <memset+0x1048>
+    calls *0x4111e(%rip)        # 26a2c8 <memset+0x1048>
+    calls *%rax
+driver::keygen::vec_power2round_into::<8>
+    calls *%r13
+    calls *0x40ef3(%rip)        # 26a2c8 <memset+0x1048>
+    calls *0x40ee3(%rip)        # 26a2c8 <memset+0x1048>
+    calls *0x40e6e(%rip)        # 26a2c8 <memset+0x1048>
+    calls *0x40e5e(%rip)        # 26a2c8 <memset+0x1048>
+    calls *0x40dee(%rip)        # 26a2c8 <memset+0x1048>
+    calls *0x40dde(%rip)        # 26a2c8 <memset+0x1048>
+    calls *%rax
+    calls *0x40cee(%rip)        # 26a2c8 <memset+0x1048>
+    calls *0x40cde(%rip)        # 26a2c8 <memset+0x1048>
+    calls *0x40c6f(%rip)        # 26a2c8 <memset+0x1048>
+    calls *0x40c5f(%rip)        # 26a2c8 <memset+0x1048>
+driver::sampling::expand_s_into::<4, 4>
+    calls <driver::sampling::rej_bounded_poly>
+    calls *%r14
+driver::zeroize_probes::shake_wipe
+    calls <__checkct_public_rand>
+    calls <__checkct_private_rand>
+    calls <<driver::keccak::Shake>::absorb>
+    calls <driver::keccak::keccak_f1600>
+    calls <<driver::keccak::Shake>::squeeze>
+    calls <core::panicking::panic_bounds_check>
+    calls <core::panicking::panic>
+driver::zeroize_probes::wipe_vec_8
+    calls <__checkct_public_rand>
+    calls <driver::probes::secret_vec::<8>>
+    calls *0x3be75(%rip)        # 26a2c8 <memset+0x1048>
+    calls *0x3b968(%rip)        # 26a2d0 <memset+0x1050>
+driver::zeroize_probes::wipe_hint_8
+    calls <__checkct_public_rand>
+    calls *0x3b8ce(%rip)        # 26a2c8 <memset+0x1048>
+    calls <__checkct_private_rand>
+    calls *0x3ae59(%rip)        # 26a2c8 <memset+0x1048>
+    calls *0x3a942(%rip)        # 26a2d0 <memset+0x1050>
+driver::zeroize_probes::zeroize_u8_8
+    calls <__checkct_public_rand>
+    calls <__checkct_private_rand>
+driver::zeroize_probes::zeroize_u8_66
+    calls <__checkct_public_rand>
+    calls <__checkct_private_rand>
+driver::zeroize_probes::whole_keygen_44
+    calls <__checkct_public_rand>
+    calls <__checkct_private_rand>
+    calls <driver::api::shims::keygen_44>
+    calls <zeroize::stack::zeroize_stack::<98304>>
+    calls *0x3a2a7(%rip)        # 26a2d0 <memset+0x1050>
+driver::zeroize_probes::expand_s_into_44
+    calls <__checkct_public_rand>
+    calls <__checkct_private_rand>
+    calls <driver::sampling::expand_s_into::<4, 4>>
+    calls *%r15
+driver::zeroize_probes::expand_s_into_65
+    calls <__checkct_public_rand>
+    calls <__checkct_private_rand>
+    calls <driver::sampling::rej_bounded_poly>
+    calls *%rbp
+driver::zeroize_probes::expand_s_into_87
+    calls <__checkct_public_rand>
+    calls <__checkct_private_rand>
+    calls *0x3916b(%rip)        # 26a2c8 <memset+0x1048>
+    calls <driver::sampling::rej_bounded_poly>
+    calls *%r12
+driver::zeroize_probes::sample_in_ball_44
+    calls <__checkct_public_rand>
+    calls <driver::zeroize_probes::sample_in_ball_fn>
+driver::zeroize_probes::sample_in_ball_65
+    calls <__checkct_public_rand>
+    calls <driver::zeroize_probes::sample_in_ball_fn>
+driver::zeroize_probes::sample_in_ball_87
+    calls <__checkct_public_rand>
+    calls <driver::zeroize_probes::sample_in_ball_fn>
+driver::zeroize_probes::sample_in_ball_fn
+    calls <__checkct_private_rand>
+    calls <driver::sampling::sample_in_ball>
+driver::zeroize_probes::wipe_poly
+    calls <__checkct_public_rand>
+    calls <__checkct_private_rand>
+    calls *0x38439(%rip)        # 26a2c8 <memset+0x1048>
+    calls *0x38388(%rip)        # 26a2d0 <memset+0x1050>
+driver::extra::sk_is_well_formed_44
+    calls <__checkct_public_rand>
+    calls *0x2f986(%rip)        # 26a2c8 <memset+0x1048>
+    calls <__checkct_private_rand>
+    calls <driver::api::shims::sk_is_well_formed_44>
+    calls <zeroize::stack::zeroize_stack::<28672>>
+driver::extra::sk_is_well_formed_65
+    calls <__checkct_public_rand>
+    calls *0x2f8b6(%rip)        # 26a2c8 <memset+0x1048>
+    calls <__checkct_private_rand>
+    calls <driver::api::shims::sk_is_well_formed_65>
+    calls <zeroize::stack::zeroize_stack::<32768>>
+driver::extra::sk_is_well_formed_87
+    calls <__checkct_public_rand>
+    calls *0x2f7d7(%rip)        # 26a2c8 <memset+0x1048>
+    calls <__checkct_private_rand>
+    calls <driver::api::shims::sk_is_well_formed_87>
+    calls <zeroize::stack::zeroize_stack::<36864>>
+driver::extra::rej_bounded_poly_eta2
+    calls <__checkct_public_rand>
+    calls <__checkct_private_rand>
+    calls <driver::sampling::rej_bounded_poly>
+driver::extra::rej_bounded_poly_eta4
+    calls <__checkct_public_rand>
+    calls <__checkct_private_rand>
+    calls <driver::sampling::rej_bounded_poly>
+driver::extra::encode_sk_is_well_formed_44
+    calls <__checkct_public_rand>
+    calls *0x2ddbc(%rip)        # 26a2c8 <memset+0x1048>
+    calls <__checkct_private_rand>
+    calls <driver::encode::sk_is_well_formed::<4, 4>>
+driver::extra::encode_sk_is_well_formed_65
+    calls <__checkct_public_rand>
+    calls *0x2dd0c(%rip)        # 26a2c8 <memset+0x1048>
+    calls <__checkct_private_rand>
+    calls <driver::encode::sk_is_well_formed::<6, 5>>
+driver::extra::encode_sk_is_well_formed_87
+    calls <__checkct_public_rand>
+    calls *0x2dc5c(%rip)        # 26a2c8 <memset+0x1048>
+    calls <__checkct_private_rand>
+    calls <driver::encode::sk_is_well_formed::<8, 7>>
+driver::prepared::signing_key_44
+    calls <__checkct_public_rand>
+    calls <driver::split::sk_input::<2560>>
+    calls <driver::api::shims::signing_key_44>
+    calls <zeroize::stack::zeroize_stack::<204800>>
+    calls *0xd88a(%rip)        # 26a2d0 <memset+0x1050>
+    calls <core::ptr::drop_in_place::<driver::sign::PreparedSk<4, 4>>>
+driver::prepared::signing_key_65
+    calls <__checkct_public_rand>
+    calls <driver::split::sk_input::<4032>>
+    calls <driver::api::shims::signing_key_65>
+    calls <zeroize::stack::zeroize_stack::<323584>>
+    calls *0xd7ba(%rip)        # 26a2d0 <memset+0x1050>
+    calls <core::ptr::drop_in_place::<driver::sign::PreparedSk<6, 5>>>
+driver::prepared::signing_key_87
+    calls <__checkct_public_rand>
+    calls <driver::split::sk_input::<4896>>
+    calls <driver::api::shims::signing_key_87>
+    calls <zeroize::stack::zeroize_stack::<520192>>
+    calls *0xd6ea(%rip)        # 26a2d0 <memset+0x1050>
+    calls <core::ptr::drop_in_place::<driver::sign::PreparedSk<8, 7>>>
+driver::sampling::sample_in_ball
+    calls *0xc8de(%rip)        # 26a2c8 <memset+0x1048>
+    calls <<driver::keccak::Shake>::absorb>
+    calls <driver::keccak::keccak_f1600>
+    calls <<driver::keccak::Shake>::squeeze>
+    calls <core::panicking::panic_bounds_check>
+    calls <core::panicking::panic>
+driver::sampling::rej_bounded_poly
+    calls *0xc5b4(%rip)        # 26a2c8 <memset+0x1048>
+    calls <<driver::keccak::Shake>::absorb>
+    calls <driver::keccak::keccak_f1600>
+    calls <<driver::keccak::Shake>::squeeze>
+    calls <core::panicking::panic_bounds_check>
+    calls <core::panicking::panic>
+driver::api::shims::signing_key_44
+    calls *%r12
+    calls <driver::sign::prepare_sk_into::<4, 4>>
+    calls *0xc161(%rip)        # 26a2d0 <memset+0x1050>
+    calls <core::ptr::drop_in_place::<driver::sign::PreparedSk<4, 4>>>
+driver::api::shims::signing_key_65
+    calls *%r12
+    calls <driver::sign::prepare_sk_into::<6, 5>>
+    calls *0xc0c4(%rip)        # 26a2d0 <memset+0x1050>
+    calls <core::ptr::drop_in_place::<driver::sign::PreparedSk<6, 5>>>
+driver::api::shims::signing_key_87
+    calls *%r12
+    calls <driver::sign::prepare_sk_into::<8, 7>>
+    calls *0xc034(%rip)        # 26a2d0 <memset+0x1050>
+    calls <core::ptr::drop_in_place::<driver::sign::PreparedSk<8, 7>>>
+driver::api::shims::sign_internal_44
+    calls *%rbp
+    calls <driver::sign::prepare_sk_into::<4, 4>>
+    calls <driver::sign::sign_prepared_internal::<4, 4>>
+    calls <core::ptr::drop_in_place::<driver::sign::PreparedSk<4, 4>>>
+    calls *0xbf1c(%rip)        # 26a2d0 <memset+0x1050>
+driver::api::shims::sign_prepared_44
+    calls *0xbe76(%rip)        # 26a2c8 <memset+0x1048>
+    calls <driver::sign::sign_prepared_internal::<4, 4>>
+    calls *0xbe4b(%rip)        # 26a2d0 <memset+0x1050>
+driver::api::shims::sk_is_well_formed_44
+driver::api::shims::sk_is_well_formed_65
+driver::api::shims::sk_is_well_formed_87
+driver::api::shims::keygen_44
+    calls *%rbx
+    calls <<driver::keccak::Shake>::absorb>
+    calls <driver::keccak::keccak_f1600>
+    calls <<driver::keccak::Shake>::squeeze>
+    calls <driver::sampling::expand_a::<4, 4>>
+    calls <driver::sampling::expand_s_into::<4, 4>>
+    calls <driver::keygen::compute_t_into::<4, 4>>
+    calls <driver::keygen::vec_power2round_into::<4>>
+    calls <driver::encode::pk_encode::<4>>
+    calls <driver::encode::sk_encode::<4, 4>>
+    calls <core::panicking::panic_bounds_check>
+    calls <core::panicking::panic>
+driver::keygen::zeroize_probes::compute_t_into_44
+    calls <__checkct_public_rand>
+    calls *0xa0c3(%rip)        # 26a2c8 <memset+0x1048>
+    calls *0xa0a8(%rip)        # 26a2c8 <memset+0x1048>
+    calls *0xa01d(%rip)        # 26a2d0 <memset+0x1050>
+    calls *0xa005(%rip)        # 26a2c8 <memset+0x1048>
+    calls *0x9f87(%rip)        # 26a2d0 <memset+0x1050>
+    calls *0x9f6f(%rip)        # 26a2c8 <memset+0x1048>
+    calls *0x9ef7(%rip)        # 26a2d0 <memset+0x1050>
+    calls *0x9edf(%rip)        # 26a2c8 <memset+0x1048>
+    calls *0x9e64(%rip)        # 26a2d0 <memset+0x1050>
+    calls <driver::probes::secret_vec::<4>>
+    calls *0x9e1a(%rip)        # 26a2c8 <memset+0x1048>
+    calls <driver::keygen::compute_t_into::<4, 4>>
+    calls *0x9df3(%rip)        # 26a2d0 <memset+0x1050>
+driver::keygen::zeroize_probes::compute_t_into_65
+    calls <__checkct_public_rand>
+    calls *0x9d48(%rip)        # 26a2c8 <memset+0x1048>
+    calls *0x9d28(%rip)        # 26a2c8 <memset+0x1048>
+    calls *0x9c95(%rip)        # 26a2d0 <memset+0x1050>
+    calls *0x9c7d(%rip)        # 26a2c8 <memset+0x1048>
+    calls *0x9c07(%rip)        # 26a2d0 <memset+0x1050>
+    calls *0x9bef(%rip)        # 26a2c8 <memset+0x1048>
+    calls *0x9b77(%rip)        # 26a2d0 <memset+0x1050>
+    calls *0x9b5f(%rip)        # 26a2c8 <memset+0x1048>
+    calls *0x9ae7(%rip)        # 26a2d0 <memset+0x1050>
+    calls *0x9acf(%rip)        # 26a2c8 <memset+0x1048>
+    calls *0x9a54(%rip)        # 26a2d0 <memset+0x1050>
+    calls <driver::probes::secret_vec::<5>>
+    calls <driver::probes::secret_vec::<6>>
+    calls *0x9a0a(%rip)        # 26a2c8 <memset+0x1048>
+    calls <driver::keygen::compute_t_into::<6, 5>>
+    calls *0x99e3(%rip)        # 26a2d0 <memset+0x1050>
+driver::keygen::zeroize_probes::compute_t_into_87
+    calls <__checkct_public_rand>
+    calls *0x9938(%rip)        # 26a2c8 <memset+0x1048>
+    calls *0x9918(%rip)        # 26a2c8 <memset+0x1048>
+    calls *0x9889(%rip)        # 26a2d0 <memset+0x1050>
+    calls *0x986e(%rip)        # 26a2c8 <memset+0x1048>
+    calls *0x97fc(%rip)        # 26a2d0 <memset+0x1050>
+    calls *0x97e4(%rip)        # 26a2c8 <memset+0x1048>
+    calls *0x976c(%rip)        # 26a2d0 <memset+0x1050>
+    calls *0x9754(%rip)        # 26a2c8 <memset+0x1048>
+    calls *0x96dc(%rip)        # 26a2d0 <memset+0x1050>
+    calls *0x96c4(%rip)        # 26a2c8 <memset+0x1048>
+    calls *0x964c(%rip)        # 26a2d0 <memset+0x1050>
+    calls *0x9634(%rip)        # 26a2c8 <memset+0x1048>
+    calls *0x95bc(%rip)        # 26a2d0 <memset+0x1050>
+    calls *0x95a4(%rip)        # 26a2c8 <memset+0x1048>
+    calls *0x9526(%rip)        # 26a2d0 <memset+0x1050>
+    calls <driver::probes::secret_vec::<7>>
+    calls <driver::probes::secret_vec::<8>>
+    calls *0x94d8(%rip)        # 26a2c8 <memset+0x1048>
+    calls <driver::keygen::compute_t_into::<8, 7>>
+    calls *0x94b1(%rip)        # 26a2d0 <memset+0x1050>
+driver::keygen::zeroize_probes::compute_t_into_1x1
+    calls <__checkct_public_rand>
+    calls *0x9408(%rip)        # 26a2c8 <memset+0x1048>
+    calls *0x938f(%rip)        # 26a2c8 <memset+0x1048>
+    calls <__checkct_private_rand>
+    calls *0x931d(%rip)        # 26a2c8 <memset+0x1048>
+    calls *0x92ad(%rip)        # 26a2c8 <memset+0x1048>
+    calls *%r15
+    calls <driver::ntt::ntt_body_mut>
+    calls *0x9113(%rip)        # 26a2c8 <memset+0x1048>
+    calls *0x90b2(%rip)        # 26a2d0 <memset+0x1050>
+    calls *0x8e65(%rip)        # 26a2d0 <memset+0x1050>
+    calls <driver::ntt::ntt_inverse_body_mut>
+    calls *0x8e40(%rip)        # 26a2c8 <memset+0x1048>
+    calls *0x8c75(%rip)        # 26a2d0 <memset+0x1050>
+driver::keygen::zeroize_probes::whole_pk_from_sk_44
+    calls <__checkct_public_rand>
+    calls *0x8bcb(%rip)        # 26a2c8 <memset+0x1048>
+    calls <__checkct_private_rand>
+    calls *%rbp
+    calls *0x855a(%rip)        # 26a2d0 <memset+0x1050>
+    calls *0x853a(%rip)        # 26a2c8 <memset+0x1048>
+    calls <driver::encode::sk_is_well_formed::<4, 4>>
+    calls <driver::encode::sk_decode_into::<4, 4>>
+    calls <driver::sampling::expand_a::<4, 4>>
+    calls <driver::keygen::compute_t_into::<4, 4>>
+    calls <driver::keygen::vec_power2round_into::<4>>
+    calls <driver::encode::pk_encode::<4>>
+    calls <<driver::keccak::Shake>::absorb>
+    calls <driver::keccak::keccak_f1600>
+    calls <<driver::keccak::Shake>::squeeze>
+    calls *0x6ef0(%rip)        # 26a2d0 <memset+0x1050>
+    calls <core::panicking::panic_bounds_check>
+    calls <core::panicking::panic>
+driver::keygen::zeroize_probes::whole_pk_from_sk_65
+    calls <__checkct_public_rand>
+    calls *0x6e1b(%rip)        # 26a2c8 <memset+0x1048>
+    calls <__checkct_private_rand>
+    calls *%r13
+    calls *0x67aa(%rip)        # 26a2d0 <memset+0x1050>
+    calls *0x678b(%rip)        # 26a2c8 <memset+0x1048>
+    calls <driver::encode::sk_is_well_formed::<6, 5>>
+    calls <driver::encode::sk_decode_into::<6, 5>>
+    calls <driver::sampling::expand_a::<6, 5>>
+    calls <driver::keygen::compute_t_into::<6, 5>>
+    calls <driver::keygen::vec_power2round_into::<6>>
+    calls <<driver::keccak::Shake>::absorb>
+    calls <driver::keccak::keccak_f1600>
+    calls <<driver::keccak::Shake>::squeeze>
+    calls *0x45fb(%rip)        # 26a2d0 <memset+0x1050>
+    calls <core::panicking::panic_bounds_check>
+    calls <core::panicking::panic>
+driver::keygen::zeroize_probes::whole_pk_from_sk_87
+    calls <__checkct_public_rand>
+    calls *0x451b(%rip)        # 26a2c8 <memset+0x1048>
+    calls <__checkct_private_rand>
+    calls *%r13
+    calls *0x3eaa(%rip)        # 26a2d0 <memset+0x1050>
+    calls *0x3e8b(%rip)        # 26a2c8 <memset+0x1048>
+    calls <driver::encode::sk_is_well_formed::<8, 7>>
+    calls <driver::encode::sk_decode_into::<8, 7>>
+    calls <driver::sampling::expand_a::<8, 7>>
+    calls <driver::keygen::compute_t_into::<8, 7>>
+    calls <driver::keygen::vec_power2round_into::<8>>
+    calls <<driver::keccak::Shake>::absorb>
+    calls <driver::keccak::keccak_f1600>
+    calls <<driver::keccak::Shake>::squeeze>
+    calls *0x1505(%rip)        # 26a2d0 <memset+0x1050>
+    calls <core::panicking::panic_bounds_check>
+    calls <core::panicking::panic>
+driver::keygen::zeroize_probes::vec_power2round_into_44
+    calls <__checkct_public_rand>
+    calls <driver::probes::secret_vec::<4>>
+    calls *%r14
+    calls <driver::keygen::vec_power2round_into::<4>>
+    calls *%r12
+driver::keygen::zeroize_probes::vec_power2round_into_65
+    calls <__checkct_public_rand>
+    calls <driver::probes::secret_vec::<6>>
+    calls *%r14
+    calls <driver::keygen::vec_power2round_into::<6>>
+    calls *%r12
+driver::keygen::zeroize_probes::vec_power2round_into_87
+    calls <__checkct_public_rand>
+    calls <driver::probes::secret_vec::<8>>
+    calls *%r14
+    calls <driver::keygen::vec_power2round_into::<8>>
+    calls *%r12

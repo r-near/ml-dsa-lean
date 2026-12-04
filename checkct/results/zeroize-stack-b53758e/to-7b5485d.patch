@@ -1,0 +1,1353 @@
+diff --git b/Cargo.lock a/Cargo.lock
+index e23fc3a..29509c0 100644
+--- b/Cargo.lock
++++ a/Cargo.lock
+@@ -252,7 +252,7 @@ dependencies = [
+ 
+ [[package]]
+ name = "ml-dsa-lean"
+-version = "0.2.2"
++version = "0.2.1"
+ dependencies = [
+  "aws-lc-rs",
+  "flate2",
+diff --git b/Cargo.toml a/Cargo.toml
+index a8d12ea..630413b 100644
+--- b/Cargo.toml
++++ a/Cargo.toml
+@@ -1,6 +1,6 @@
+ [package]
+ name = "ml-dsa-lean"
+-version = "0.2.2"
++version = "0.2.1"
+ edition = "2024"
+ # 1.86 was set by the safe `#[target_feature]` functions of the old `avx2` feature; the crate no longer uses them, and 1.86 is kept
+ # because it is what the CI builds with.
+@@ -22,10 +22,7 @@ include = ["/src/**/*.rs", "/README.md", "/LICENSE-MIT", "/LICENSE-APACHE"]
+ # the SHAKE states that absorbed a secret, before they return. The `api` module docs list what is not covered (moves of
+ # the returned objects, the accepted signature, t0 and one K in KeyGen). Not part of the Lean proof: the
+ # extracted code is the code without this feature.
+-# With the feature, each of the 24 `api` functions that handle secret data also clears the stack region its call used
+-# before it returns (`src/api_cleared.rs`), with `zeroize::zeroize_stack`, which zeroize 1.9 added. zeroize 1.9's MSRV
+-# (1.85) is below this crate's.
+-zeroize = { version = "1.9", default-features = false, optional = true }
++zeroize = { version = "1", default-features = false, optional = true }
+ 
+ [features]
+ default = []
+diff --git b/checkct/driver/build.rs a/checkct/driver/build.rs
+deleted file mode 100644
+index 50ad44f..0000000
+--- b/checkct/driver/build.rs
++++ /dev/null
+@@ -1,33 +0,0 @@
+-//! Only does something in a `zeroize` build of the driver (run-select.sh `ZEROIZE=1` adds the feature to its working copy
+-//! of the manifest). It then copies src/keygen.rs to OUT_DIR with every `//!` line turned into a plain `//` comment, so
+-//! that main.rs can `include!` it as the body of the `keygen` module (`include!` takes no inner attributes) and give that
+-//! module the child `keygen::zeroize_probes`, which may call the private `compute_t_into` and `vec_power2round_into`.
+-//! Nothing else changes and every line keeps its number, so the debug line info of the copy points at the same lines as
+-//! src/keygen.rs. Without the feature, main.rs includes src/keygen.rs with `#[path]` as before and this writes nothing.
+-use std::{env, fs, path::Path};
+-
+-fn main() {
+-    println!("cargo:rerun-if-changed=build.rs");
+-    println!("cargo:rerun-if-changed=../../src/keygen.rs");
+-    if env::var_os("CARGO_FEATURE_ZEROIZE").is_none() {
+-        return;
+-    }
+-    let src = fs::read_to_string("../../src/keygen.rs").expect("read ../../src/keygen.rs");
+-    let mut out = String::with_capacity(src.len());
+-    for line in src.split('\n') {
+-        // Inner attributes other than doc comments cannot be rewritten this way; fail rather than build something else.
+-        assert!(!line.trim_start().starts_with("#!["), "src/keygen.rs has an inner attribute: {line}");
+-        match line.strip_prefix("//!") {
+-            Some(rest) => {
+-                out.push_str("//");
+-                out.push_str(rest);
+-            }
+-            None => out.push_str(line),
+-        }
+-        out.push('\n');
+-    }
+-    out.pop(); // split('\n') yields one more piece than there are newlines
+-    assert_eq!(out.lines().count(), src.lines().count());
+-    let dst = Path::new(&env::var("OUT_DIR").expect("OUT_DIR")).join("keygen.rs");
+-    fs::write(&dst, out).expect("write OUT_DIR/keygen.rs");
+-}
+diff --git b/checkct/driver/src/keygen/zeroize_probes.rs a/checkct/driver/src/keygen/zeroize_probes.rs
+deleted file mode 100644
+index bdb3d53..0000000
+--- b/checkct/driver/src/keygen/zeroize_probes.rs
++++ /dev/null
+@@ -1,141 +0,0 @@
+-//! `ZEROIZE=1` only: probes of the `zeroize`-only KeyGen functions of `src/keygen.rs` (`compute_t_into`,
+-//! `vec_power2round_into`) and of the whole `pk_from_sk`. This module is a child of the driver's `keygen` module, which in
+-//! a zeroize build is src/keygen.rs itself (copied by build.rs, see main.rs), so the probes call the private functions
+-//! that `keygen_internal` and `pk_check` call, not copies of them (`extra.rs` `compute_t` and `vec_power2round` are copies
+-//! of the default-build functions). Every input is secret unless a comment says it is public, as in `extra.rs`: A-hat is
+-//! public (derived from the public rho), s1, s2 and t are secret.
+-use super::{compute_t_into, pk_from_sk, vec_power2round_into};
+-use crate::probes::secret_vec;
+-use crate::rng::{PrivateRng, PublicRng};
+-use crate::{encode, field, params};
+-use checkct_macros::checkct;
+-use core::hint::black_box;
+-use params::Params;
+-
+-type Vecn<const N: usize> = [[u32; 256]; N];
+-
+-macro_rules! probe {
+-    ($name:ident, $body:expr) => {
+-        #[checkct]
+-        pub fn $name() {
+-            // Generated BINSEC scripts reference both RNG hooks.
+-            black_box(PublicRng.next_u32());
+-            black_box($body);
+-        }
+-    };
+-}
+-
+-/// A public NTT-domain polynomial (a coefficient of A-hat). The same as `extra.rs` `public_poly` (private there).
+-fn public_poly() -> [u32; 256] {
+-    let mut p = [0u32; 256];
+-    let mut i = 0;
+-    while i < 256 {
+-        p[i] = PublicRng.next_u32() % field::Q;
+-        i += 1;
+-    }
+-    p
+-}
+-
+-fn public_matrix<const K: usize, const L: usize>() -> [[[u32; 256]; L]; K] {
+-    let mut a = [[[0u32; 256]; L]; K];
+-    let mut r = 0;
+-    while r < K {
+-        let mut s = 0;
+-        while s < L {
+-            a[r][s] = public_poly();
+-            s += 1;
+-        }
+-        r += 1;
+-    }
+-    a
+-}
+-
+-// ---------------------------------------------------------------------------------------------
+-// Step 5 of Algorithm 6 as the zeroize build computes it: t = NTT^-1(A-hat o NTT(s1)) + s2 into `t`, with the wipes of
+-// NTT(s1) and A-hat o NTT(s1). The same inputs as `extra.rs` `compute_t_*`, except that s1 goes in before the NTT
+-// (`compute_t_into` does the NTT itself; `compute_t` takes NTT(s1)).
+-// ---------------------------------------------------------------------------------------------
+-fn compute_t_into_fn<const K: usize, const L: usize>() -> Vecn<K> {
+-    let a_hat = public_matrix::<K, L>();
+-    let s1: Vecn<L> = secret_vec();
+-    let s2: Vecn<K> = secret_vec();
+-    let mut t = [[0u32; 256]; K];
+-    compute_t_into::<K, L>(&a_hat, &s1, &s2, &mut t);
+-    t
+-}
+-probe!(compute_t_into_1x1, compute_t_into_fn::<1, 1>());
+-probe!(compute_t_into_44, compute_t_into_fn::<4, 4>());
+-probe!(compute_t_into_65, compute_t_into_fn::<6, 5>());
+-probe!(compute_t_into_87, compute_t_into_fn::<8, 7>());
+-
+-// Step 6: Power2Round on every entry of a secret t, written into t1 and t0.
+-fn vec_power2round_into_fn<const K: usize>() -> (Vecn<K>, Vecn<K>) {
+-    let t: Vecn<K> = secret_vec();
+-    let mut t1 = [[0u32; 256]; K];
+-    let mut t0 = [[0u32; 256]; K];
+-    vec_power2round_into::<K>(&t, &mut t1, &mut t0);
+-    (t1, t0)
+-}
+-probe!(vec_power2round_into_44, vec_power2round_into_fn::<4>());
+-probe!(vec_power2round_into_65, vec_power2round_into_fn::<6>());
+-probe!(vec_power2round_into_87, vec_power2round_into_fn::<8>());
+-
+-// ---------------------------------------------------------------------------------------------
+-// Whole-function probes of `keygen::pk_from_sk` (zeroize build: `sk_decode_into`, `compute_t_into`,
+-// `vec_power2round_into`, the wipes of `pk_check` and `wipe_decoded`). Not part of a cell run: it runs alone in its own
+-// container (`whole_` in the name; leave it out of a parallel run with EXCLUDE='census_sign|whole_').
+-//
+-// The key: rho (0..32) and tr (64..128) are fixed public constants (`black_box`ed, as in `prepared.rs`, so ExpandA is a
+-// concrete computation and is not folded away at build time); K (32..64), s1, s2 and t0 are secret. s1 and s2 are packed
+-// from secret values in [0, 2 eta], which is exactly the set `sk_is_well_formed` accepts (the packed value is eta - s for
+-// a coefficient s in [-eta, eta]), so the range check is true for every secret value and its early return is not taken.
+-// Arbitrary secret bytes would make that return a secret-dependent branch (its outcome is the caller's to see, but
+-// BINSEC would stop there). t0 is arbitrary secret bytes: every 13-bit value decodes. The key is not consistent (t0 and tr
+-// are not those of s1, s2), so the result is false, but the analysis covers every secret value and so both outcomes of
+-// the comparisons. `keygen::pk_from_sk` is called rather than `api::pk_from_sk_44`, whose `if` on the result is one
+-// more branch on a secret-derived bit whose outcome is public by design. Expected: secure, unless the compiler turns
+-// `t0_same && tr_same` (keygen.rs, end of `pk_check`) into a branch, which is such a public-outcome branch.
+-// ---------------------------------------------------------------------------------------------
+-fn well_formed_sk<const K: usize, const L: usize, const N: usize>(p: &Params) -> [u8; N] {
+-    let mut sk = [0u8; N];
+-    let mut i = 0;
+-    while i < 32 {
+-        sk[i] = black_box(0x42u8 ^ (i as u8)); // rho
+-        i += 1;
+-    }
+-    PrivateRng.fill_bytes(&mut sk[32..64]); // K
+-    let mut i = 64;
+-    while i < 128 {
+-        sk[i] = black_box(0x9du8 ^ (i as u8)); // tr
+-        i += 1;
+-    }
+-    let n = 32 * p.eta_bits;
+-    let mut o = 128;
+-    let mut r = 0;
+-    while r < L + K {
+-        let mut b = [0u8; 256];
+-        PrivateRng.fill_bytes(&mut b);
+-        let mut w = [0u32; 256];
+-        let mut j = 0;
+-        while j < 256 {
+-            // (b * (2 eta + 1)) >> 8 for a secret byte b: a value in [0, 2 eta], no branch, no overflow (at most 255 * 9)
+-            w[j] = ((b[j] as u32) * (2 * p.eta + 1)) >> 8;
+-            j += 1;
+-        }
+-        encode::bit_pack(&w, p.eta_bits, &mut sk[o..o + n]);
+-        o += n;
+-        r += 1;
+-    }
+-    PrivateRng.fill_bytes(&mut sk[o..]); // t0
+-    sk
+-}
+-
+-fn whole_pk_from_sk_fn<const K: usize, const L: usize, const N: usize, const PK: usize>(p: &Params) -> (bool, [u8; PK]) {
+-    let sk = well_formed_sk::<K, L, N>(p);
+-    let mut pk = [0u8; PK];
+-    let ok = pk_from_sk::<K, L>(p, &sk, &mut pk);
+-    (ok, pk)
+-}
+-probe!(whole_pk_from_sk_44, whole_pk_from_sk_fn::<4, 4, 2560, 1312>(&params::ML_DSA_44));
+-probe!(whole_pk_from_sk_65, whole_pk_from_sk_fn::<6, 5, 4032, 1952>(&params::ML_DSA_65));
+-probe!(whole_pk_from_sk_87, whole_pk_from_sk_fn::<8, 7, 4896, 2592>(&params::ML_DSA_87));
+diff --git b/checkct/driver/src/main.rs a/checkct/driver/src/main.rs
+index b0d4cda..6402b22 100644
+--- b/checkct/driver/src/main.rs
++++ a/checkct/driver/src/main.rs
+@@ -37,18 +37,9 @@ mod sampling;
+ #[allow(dead_code, unexpected_cfgs)]
+ #[path = "../../../src/sign.rs"]
+ mod sign;
+-#[cfg(not(feature = "zeroize"))]
+ #[allow(dead_code, unexpected_cfgs)]
+ #[path = "../../../src/keygen.rs"]
+ mod keygen;
+-// ZEROIZE=1 builds only: the same file, copied by build.rs with its `//!` lines made plain comments (`include!` takes no
+-// inner attributes), so that the probes of the `zeroize`-only `_into` functions can be a child module and call them.
+-#[cfg(feature = "zeroize")]
+-#[allow(dead_code, unexpected_cfgs)]
+-mod keygen {
+-    include!(concat!(env!("OUT_DIR"), "/keygen.rs"));
+-    mod zeroize_probes;
+-}
+ // The verify-only arithmetic that `verify.rs` calls (public data only; the probes never reach it).
+ #[allow(dead_code, unexpected_cfgs)]
+ #[path = "../../../src/verify_arith.rs"]
+@@ -57,26 +48,9 @@ mod verify_arith;
+ #[path = "../../../src/verify.rs"]
+ mod verify;
+ // The public API, so that the probes enter through the same functions callers use.
+-#[cfg(not(feature = "zeroize"))]
+ #[allow(dead_code)]
+ #[path = "../../../src/api.rs"]
+ mod api;
+-// ZEROIZE=1 builds only: the modules as src/lib.rs declares them with the feature. `api` is then src/api_cleared.rs (each
+-// of the 24 secret-handling functions an `#[inline(always)]` wrapper that calls src/api.rs's function, here `api_raw`, through
+-// an `#[inline(never)]` shim and then `zeroize::zeroize_stack`), so the probes that enter through `api::` analyze the
+-// stack-clearing wrapper the crate ships; and `wipe` holds the wipes the other modules call.
+-#[cfg(feature = "zeroize")]
+-#[allow(dead_code)]
+-#[path = "../../../src/api.rs"]
+-mod api_raw;
+-#[cfg(feature = "zeroize")]
+-#[allow(dead_code)]
+-#[path = "../../../src/api_cleared.rs"]
+-mod api;
+-#[cfg(feature = "zeroize")]
+-#[allow(dead_code)]
+-#[path = "../../../src/wipe.rs"]
+-mod wipe;
+ 
+ mod extra;
+ #[cfg(feature = "experiments")]
+@@ -86,8 +60,6 @@ mod probes;
+ mod rng;
+ mod signing;
+ mod split;
+-#[cfg(feature = "zeroize")]
+-mod zeroize_probes;
+ 
+ #[unsafe(no_mangle)]
+ pub extern "C" fn _start() -> ! {
+diff --git b/checkct/driver/src/zeroize_probes.rs a/checkct/driver/src/zeroize_probes.rs
+deleted file mode 100644
+index f1ab047..0000000
+--- b/checkct/driver/src/zeroize_probes.rs
++++ /dev/null
+@@ -1,138 +0,0 @@
+-//! `ZEROIZE=1` only: probes of the `zeroize`-only sampling code (`sampling::expand_s_into`, the wipes of
+-//! `sampling::sample_in_ball`), of the wipe primitives those functions call (`Shake::wipe`, `Zeroize` on a byte array, the
+-//! wipes of src/wipe.rs), and of the whole KeyGen as the `api` wrapper (with its stack clearing) runs it. The KeyGen `_into`
+-//! functions are probed in `keygen::zeroize_probes`, where they are visible.
+-//!
+-//! The sampler probes enter with the input secret, as in KeyGen and Sign. Both samplers then branch on secret-derived
+-//! bytes (rejection sampling), and BINSEC stops a path at a secret-dependent branch, so these probes are expected to end
+-//! `insecure` before they reach the wipes at the end of each function. The direct probes of the wipe primitives below are
+-//! what gives the wipes a verdict; the results README says which of them the samplers call out of line.
+-use crate::rng::{PrivateRng, PublicRng};
+-use crate::{api, keccak, params, probes, sampling, wipe};
+-use checkct_macros::checkct;
+-use core::hint::black_box;
+-use params::Params;
+-use zeroize::Zeroize;
+-
+-type Vecn<const N: usize> = [[u32; 256]; N];
+-
+-macro_rules! probe {
+-    ($name:ident, $body:expr) => {
+-        #[checkct]
+-        pub fn $name() {
+-            // Generated BINSEC scripts reference both RNG hooks.
+-            black_box(PublicRng.next_u32());
+-            black_box($body);
+-        }
+-    };
+-}
+-
+-fn secret_bytes<const N: usize>() -> [u8; N] {
+-    let mut b = [0u8; N];
+-    PrivateRng.fill_bytes(&mut b);
+-    b
+-}
+-
+-// ---------------------------------------------------------------------------------------------
+-// ExpandS as the zeroize build of KeyGen calls it, rho' secret. Expected insecure at the rejection branches of
+-// `rej_bounded_poly` (the `coeff_from_half_byte` tests, as for `extra.rs` `rej_bounded_poly_*`), before the wipe of the
+-// seed and of the sponge.
+-// ---------------------------------------------------------------------------------------------
+-fn expand_s_into_fn<const K: usize, const L: usize>(p: &Params) -> (Vecn<L>, Vecn<K>) {
+-    let rho = secret_bytes::<64>();
+-    let mut s1 = [[0u32; 256]; L];
+-    let mut s2 = [[0u32; 256]; K];
+-    sampling::expand_s_into::<K, L>(p, &rho, &mut s1, &mut s2);
+-    (s1, s2)
+-}
+-probe!(expand_s_into_44, expand_s_into_fn::<4, 4>(&params::ML_DSA_44));
+-probe!(expand_s_into_65, expand_s_into_fn::<6, 5>(&params::ML_DSA_65));
+-probe!(expand_s_into_87, expand_s_into_fn::<8, 7>(&params::ML_DSA_87));
+-
+-// ---------------------------------------------------------------------------------------------
+-// SampleInBall with rho = c-tilde secret: in Sign, c-tilde is a function of the secret y and is public only once the attempt
+-// is accepted and the signature is released; a rejected attempt's c-tilde is never published. So the input is secret here,
+-// for the c-tilde length of each parameter set. Expected insecure: the accept test of the rejection loop
+-// (`while j > i`) branches on SHAKE output; the leak list is the record (the swap `c[i] = c[jj]; c[jj] = ...` indexes
+-// memory by that output too, if BINSEC gets that far).
+-// ---------------------------------------------------------------------------------------------
+-fn sample_in_ball_fn(p: &Params) -> [u32; 256] {
+-    let rho = secret_bytes::<64>();
+-    sampling::sample_in_ball(p, &rho[..p.c_tilde_len])
+-}
+-probe!(sample_in_ball_44, sample_in_ball_fn(&params::ML_DSA_44));
+-probe!(sample_in_ball_65, sample_in_ball_fn(&params::ML_DSA_65));
+-probe!(sample_in_ball_87, sample_in_ball_fn(&params::ML_DSA_87));
+-
+-// ---------------------------------------------------------------------------------------------
+-// The wipe primitives on secret data: `Shake::wipe` on a SHAKE256 sponge that absorbed a secret seed and was squeezed
+-// (what `sample_in_ball` and `rej_bounded_poly` do after their loops), and `Zeroize` on the byte arrays those functions
+-// wipe (`[u8; 8]`, the sign bits of `sample_in_ball`; `[u8; 66]`, the seed of `expand_s_into`). Expected secure.
+-// ---------------------------------------------------------------------------------------------
+-fn shake_wipe_fn() -> (keccak::Shake, [u8; 8]) {
+-    let seed = secret_bytes::<66>();
+-    let mut h = keccak::Shake::shake256();
+-    h.absorb(&seed);
+-    h.finalize();
+-    let mut out = [0u8; 8];
+-    h.squeeze(&mut out);
+-    h.wipe();
+-    (h, out)
+-}
+-probe!(shake_wipe, shake_wipe_fn());
+-
+-fn wipe_bytes<const N: usize>() -> [u8; N] {
+-    let mut b = secret_bytes::<N>();
+-    b.zeroize();
+-    b
+-}
+-probe!(zeroize_u8_8, wipe_bytes::<8>());
+-probe!(zeroize_u8_66, wipe_bytes::<66>());
+-
+-// ---------------------------------------------------------------------------------------------
+-// The wipes of src/wipe.rs, which every zeroize-only wipe of the crate calls: an assignment of zeros to the whole buffer,
+-// then `zeroize::Zeroize::zeroize` over it. On secret buffers of the shapes the crate wipes: a polynomial (`wipe_poly`), a
+-// vector of 8 polynomials (`wipe_vec`, the largest K) and the hint of an ML-DSA-87 attempt (`wipe_hint`). Expected secure.
+-// `wipe_bytes` has no probe of its own: probes of it on `[u8; 8]` and `[u8; 66]` compiled to the same functions as
+-// `zeroize_u8_8` and `zeroize_u8_66` above, which the compiler then merged (in both zeroize profiles, the ELF kept one
+-// function per pair and no `zeroize_u8_*` symbol, so those two probes dropped out of the run). `zeroize_u8_*` covers them.
+-// ---------------------------------------------------------------------------------------------
+-fn crate_wipe_poly() -> [u32; 256] {
+-    let mut p = probes::secret_poly();
+-    wipe::wipe_poly(&mut p);
+-    p
+-}
+-probe!(wipe_poly, crate_wipe_poly());
+-
+-fn crate_wipe_vec<const K: usize>() -> Vecn<K> {
+-    let mut v: Vecn<K> = probes::secret_vec();
+-    wipe::wipe_vec(&mut v);
+-    v
+-}
+-probe!(wipe_vec_8, crate_wipe_vec::<8>());
+-
+-fn crate_wipe_hint<const K: usize>() -> [[bool; 256]; K] {
+-    let mut h = [[false; 256]; K];
+-    let mut i = 0;
+-    while i < K {
+-        let b = secret_bytes::<256>();
+-        let mut j = 0;
+-        while j < 256 {
+-            h[i][j] = (b[j] & 1) == 1;
+-            j += 1;
+-        }
+-        i += 1;
+-    }
+-    wipe::wipe_hint(&mut h);
+-    h
+-}
+-probe!(wipe_hint_8, crate_wipe_hint::<8>());
+-
+-// ---------------------------------------------------------------------------------------------
+-// Whole KeyGen for ML-DSA-44 (zeroize build), xi secret. Not part of a cell run (`whole_`; EXCLUDE='census_sign|whole_').
+-// rho, rho' and K are all derived from xi inside `keygen_internal`, so rho is secret to BINSEC although it is public by
+-// design (it is in pk): this is expected to end insecure at the first rejection test of ExpandA, long before the
+-// zeroize-only steps (ExpandS, `compute_t_into`, `vec_power2round_into`) and the wrapper's `zeroize_stack`. It records where
+-// the analysis stops. `api` is src/api_cleared.rs in a zeroize driver (main.rs), so this is the shipped stack-clearing wrapper.
+-// ---------------------------------------------------------------------------------------------
+-probe!(whole_keygen_44, api::keygen_44(&secret_bytes::<32>()));
+diff --git b/src/api.rs a/src/api.rs
+index 1f620b0..c2d8e57 100644
+--- b/src/api.rs
++++ a/src/api.rs
+@@ -27,7 +27,7 @@
+ //! what `sign_*` and `sign_internal_*` return for the same key (proved in Lean, `Proofs/PreparedSign.lean`). The
+ //! operations on secret data are those of `sign_*`, reorganized; no new secret-dependent branch. The key objects
+ //! are 28,768 / 48,224 / 80,992 bytes and contain secrets: keep them in a `Box`, do not copy them. With the
+-//! `zeroize` feature, dropping one wipes ŝ1, ŝ2, t̂0 and K (the `Drop` impl is outside the extraction; the wipe it calls is proved).
++//! `zeroize` feature, dropping one wipes ŝ1, ŝ2, t̂0 and K (the `Drop` impl is not part of the Lean model).
+ //!
+ //! Stack, worst case below the caller's frame in a release build (`tools/stack/run.sh`, painted stack and static walk, x86_64;
+ //! thumbv7em and riscv32imac agree within 4%; ML-DSA-44 / 65 / 87, in KB): the one-shot `verify_*` take 64 / 90 / 132
+@@ -39,16 +39,16 @@
+ //! Results vary by about 5% with the toolchain and inlining, and by more for `verifying_key_*` and `verify_*` under LTO;
+ //! `tools/stack/README.md` and `bench/results/2026-11-09-p13.md` have the full tables.
+ //!
+-//! Zeroize coverage (feature `zeroize`; that build is extracted too and proved equal to the default build, `lean/ProofsZ`;
+-//! its `Drop` impl and volatile writes are outside the extraction and change no value). What it wipes: dropping a `SigningKey*`; in `keygen_*`, `sign_*`,
++//! Zeroize coverage (feature `zeroize`; outside the Lean model, which has no `Drop` and no volatile writes, so the
++//! theorems are about the code without it). What it wipes: dropping a `SigningKey*`; in `keygen_*`, `sign_*`,
+ //! `sign_prepared_*`, `signing_key_*` and `pk_from_sk_*`, the decoded or derived secrets held in locals (the decoded
+ //! key, ρ′, K, ρ″, the raw bit fields behind y, s1 and s2) and the SHAKE states that absorbed a secret (ξ, ρ′, ρ″,
+ //! K ‖ rnd ‖ μ, w1, c̃; `Shake::wipe`). `keygen_*` and `pk_from_sk_*` also wipe s1, s2, t, t0 and the NTT
+ //! intermediates NTT(s1), Â ∘ NTT(s1) and NTT⁻¹(Â ∘ NTT(s1)), and `keygen_*` wipes the buffers of η − s1, η − s2 and
+ //! 2¹² − t0 that skEncode packs (`encode::pack_signed`). To reach them, with `zeroize` these two compute t, t1 and t0
+ //! (and `keygen_*` s1 and s2) through `_into` variants that write into buffers the caller owns and wipes
+-//! (`keygen::compute_t_into`, `keygen::vec_power2round_into`, `sampling::expand_s_into`). Those variants are proved
+-//! equal to `compute_t`, `vec_power2round` and `expand_s` (`lean/ProofsZ`). `signing_key_*` and `sign_*` build ŝ1, ŝ2, t̂0 and K directly in the key object
++//! (`keygen::compute_t_into`, `keygen::vec_power2round_into`, `sampling::expand_s_into`). Those variants are outside the
++//! Lean proof: the default build runs the proved `compute_t`, `vec_power2round` and `expand_s`. `signing_key_*` and `sign_*` build ŝ1, ŝ2, t̂0 and K directly in the key object
+ //! (`sign::prepare_sk_into`, `encode::sk_decode_into`, `ntt::ntt_vec_into`: the secret vectors are decoded and
+ //! transformed where they lie) and `signing_key_*` returns the object through `mem::replace`, so that no copy is left
+ //! in the dead stack frames below the call. Each Sign attempt (`sign::attempt`) wipes, on every exit (accepted,
+@@ -65,11 +65,11 @@
+ //! (the whole value for a seed), so a copy that is partly overwritten is still found. The stack-residue results hold for optimized builds on the measured toolchain (release;
+ //! also under nearcore's release profile, `scripts/ci.sh` step `nearcore-test-zeroize`). At opt-level 0 most of them
+ //! fail: 21 of the 24 stack-residue scan tests find copies in dead frames (everything except `signing_key_*`, which
+-//! passes for all three sets). The exact counts are for one Linux x86_64 machine and one aarch64 macOS machine (both
+-//! rerun after the KeyGen `_into` change). At dev opt-level 1 (the whole crate and test built at opt-level 1, not the
+-//! per-package override of a downstream workspace) all 28 tests of `tests/zeroize.rs` pass on both machines since that
+-//! change (on Linux 26 of 28 before it, `keygen_44` and `keygen_65` failing; with the new needles, 22 of 28 on both
+-//! before it). The drop wipe and the explicit wipes are not affected: their
++//! passes for all three sets). The exact counts are for one Linux x86_64 machine and one aarch64 macOS machine (Linux
++//! rerun after the KeyGen `_into` change, macOS not). At dev opt-level 1 (the whole crate and test built at opt-level 1,
++//! not the per-package override of a downstream workspace) all 28 tests of `tests/zeroize.rs` pass on Linux since that
++//! change (26 of 28 before it, `keygen_44` and `keygen_65` failing); on macOS 28 of 28 passed before it and have not
++//! been rerun. The drop wipe and the explicit wipes are not affected: their
+ //! tests (`signing_key_drop_wipes`, `shake_wipe_zeroes_the_sponge`) pass at opt-level 0 and in release. What remains:
+ //!
+ //! - Copies the compiler makes when it moves a returned value are in the caller's frame and are the caller's concern:
+@@ -210,7 +210,7 @@ pub fn verify_internal_prepared_44(vk: &VerifyingKey44, m_prime: &[u8], sig: &[u
+ ///
+ /// Build it with [`signing_key_44`], use it with [`sign_prepared_44`] and [`sign_internal_prepared_44`]. It holds
+ /// secret material (ŝ1, ŝ2, t̂0, K). With the `zeroize` feature, dropping it wipes those fields (a `cfg`-gated `Drop`
+-/// impl, outside the extraction, which has no `Drop`; the wipe it calls is proved). Not `Clone`: do not make extra copies of a secret.
++/// impl; outside the Lean model, which has no `Drop`). Not `Clone`: do not make extra copies of a secret.
+ /// Size: 28,768 bytes (4·4 + 4 + 2·4 = 28 polynomials of 1 KiB, plus 96 bytes), so keep it in a `Box` or a
+ /// long-lived structure rather than on a small stack; moving it copies it (the copy is not wiped). The fields are
+ /// private: the only way to obtain one is `signing_key_44`, which fixes the relation to the key bytes.
+@@ -398,7 +398,7 @@ pub fn verify_internal_prepared_65(vk: &VerifyingKey65, m_prime: &[u8], sig: &[u
+ ///
+ /// Build it with [`signing_key_65`], use it with [`sign_prepared_65`] and [`sign_internal_prepared_65`]. It holds
+ /// secret material (ŝ1, ŝ2, t̂0, K). With the `zeroize` feature, dropping it wipes those fields (a `cfg`-gated `Drop`
+-/// impl, outside the extraction, which has no `Drop`; the wipe it calls is proved). Not `Clone`: do not make extra copies of a secret.
++/// impl; outside the Lean model, which has no `Drop`). Not `Clone`: do not make extra copies of a secret.
+ /// Size: 48,224 bytes (6·5 + 5 + 2·6 = 47 polynomials of 1 KiB, plus 96 bytes), so keep it in a `Box` or a
+ /// long-lived structure rather than on a small stack; moving it copies it (the copy is not wiped). The fields are
+ /// private: the only way to obtain one is `signing_key_65`, which fixes the relation to the key bytes.
+@@ -586,7 +586,7 @@ pub fn verify_internal_prepared_87(vk: &VerifyingKey87, m_prime: &[u8], sig: &[u
+ ///
+ /// Build it with [`signing_key_87`], use it with [`sign_prepared_87`] and [`sign_internal_prepared_87`]. It holds
+ /// secret material (ŝ1, ŝ2, t̂0, K). With the `zeroize` feature, dropping it wipes those fields (a `cfg`-gated `Drop`
+-/// impl, outside the extraction, which has no `Drop`; the wipe it calls is proved). Not `Clone`: do not make extra copies of a secret.
++/// impl; outside the Lean model, which has no `Drop`). Not `Clone`: do not make extra copies of a secret.
+ /// Size: 80,992 bytes (8·7 + 7 + 2·8 = 79 polynomials of 1 KiB, plus 96 bytes), so keep it in a `Box` or a
+ /// long-lived structure rather than on a small stack; moving it copies it (the copy is not wiped). The fields are
+ /// private: the only way to obtain one is `signing_key_87`, which fixes the relation to the key bytes.
+diff --git b/src/api_cleared.rs a/src/api_cleared.rs
+deleted file mode 100644
+index 707ba63..0000000
+--- b/src/api_cleared.rs
++++ /dev/null
+@@ -1,131 +0,0 @@
+-//! Public API with the `zeroize` feature: the items of the default build's `api` module (FIPS 204 Algorithms 1, 2,
+-//! 3, 7 and 8 per parameter set, the prepared keys and the key checks; their documentation is in that build), with each
+-//! function that handles secret data followed by a clearing of the stack region the call used.
+-//!
+-//! Without this feature `api` is `src/api.rs`. With it, `src/api.rs` is compiled as a private module and this module stands
+-//! in front of it:
+-//!
+-//! - The 15 functions that see only public data (`verify_*`, `verify_internal_*`, `verifying_key_*`, `verify_prepared_*`,
+-//!   `verify_internal_prepared_*`) and the key types are re-exported as they are.
+-//! - Each of the other 24 (`keygen_*`, `sign_*`, `sign_internal_*`, `signing_key_*`, `sign_prepared_*`,
+-//!   `sign_internal_prepared_*`, `sk_is_well_formed_*`, `pk_from_sk_*`) is an `#[inline(always)]` wrapper that calls the
+-//!   unchanged function through an `#[inline(never)]` shim, passes the result to `core::hint::black_box` by mutable
+-//!   reference (so it is complete, and held in the caller's memory rather than in a register, before the clearing), then
+-//!   calls `zeroize::zeroize_stack::<N>()` and returns the result. Because the wrapper is inlined, `zeroize_stack` runs at
+-//!   the caller's stack pointer, the same one the shim ran at, and its zeroed frame of N bytes overlays every frame the call
+-//!   left below it. The values computed are those of `src/api.rs` (the wrapper adds no computation).
+-//!
+-//! N is `stack_clear_bytes::<name>`: the deepest stack use of the call measured over a matrix of builds, plus 16 KiB of
+-//! margin (`MARGIN`). The table below is generated by `tools/stack/clear/derive-bounds.py` from the measurements in
+-//! `tools/stack/clear/depths.tsv`; `tools/stack/clear/README.md` has the matrix. What this gives, and what it does not
+-//! (registers, the top 64 bytes of the clearing frame, panics, kernel copies, builds outside the measured set), is stated
+-//! in `docs/assurance.md`. Stack cost: the cleared call peaks at about N + 8 bytes below the caller's frame.
+-//!
+-//! Call the wrappers directly. Through a function pointer the wrapper is not inlined: it becomes a frame of its own that
+-//! holds the result while the clearing runs, and that copy stays in its dead frame after it returns.
+-//!
+-//! The clearing (`black_box` and `zeroize_stack`) is compiled only under `not(miri)`: the extraction, which runs with
+-//! `--cfg miri`, sees each wrapper as the call of its shim, and the table of sizes is not part of the model.
+-
+-#[cfg(not(miri))]
+-use core::hint::black_box;
+-
+-use crate::api_raw as raw;
+-pub use crate::api_raw::{SigningKey44, SigningKey65, SigningKey87, VerifyingKey44, VerifyingKey65, VerifyingKey87};
+-// The functions that see only public data, unchanged. `tools/stack/clear/inventory.py` checks that this list and the table
+-// below together are exactly the public functions of `src/api.rs`, with each in the right one.
+-pub use crate::api_raw::{
+-    verify_44, verify_65, verify_87, verify_internal_44, verify_internal_65, verify_internal_87, verify_internal_prepared_44,
+-    verify_internal_prepared_65, verify_internal_prepared_87, verify_prepared_44, verify_prepared_65, verify_prepared_87,
+-    verifying_key_44, verifying_key_65, verifying_key_87,
+-};
+-
+-/// Bytes added to every measured depth: room for a signal frame the kernel may push at the deepest point of the call
+-/// (about 3 KB with AVX-512 state), for the 128-byte x86_64 red zone, and for drift between builds.
+-/// `tools/stack/clear/check-bound.py` requires a walked build to leave at least this much slack.
+-pub const MARGIN: usize = 16 * 1024;
+-
+-/// The clearing size for a measured envelope `bound` (bytes): `bound + MARGIN`, rounded up to 8.
+-const fn clear_bytes(bound: usize) -> usize {
+-    (bound + MARGIN).div_ceil(8) * 8
+-}
+-
+-macro_rules! cleared_api {
+-    ($($name:ident($($a:ident: $t:ty),*) -> $r:ty = $bound:expr;)*) => {
+-        /// The clearing size N of each wrapped function, in bytes: the zeroed frame is N bytes, and a call peaks at about
+-        /// N + 8 bytes below the caller's frame. Size thread stacks for it.
+-        #[allow(non_upper_case_globals)]
+-        pub mod stack_clear_bytes {
+-            $(pub const $name: usize = super::clear_bytes($bound);)*
+-        }
+-
+-        /// The never-inlined shims: whatever the caller's inlining and LTO do, the frames of the call lie below the stack
+-        /// pointer at which the wrapper calls `zeroize_stack`, never in the caller's live frame. The shim is also the root
+-        /// of the static walk (`tools/stack/clear/static-bound.sh`) and the uncleared call of the residue scan
+-        /// (`tests/zeroize_stack.rs`).
+-        mod shims {
+-            use super::*;
+-            $(
+-                #[inline(never)]
+-                pub fn $name($($a: $t),*) -> $r {
+-                    raw::$name($($a),*)
+-                }
+-            )*
+-        }
+-
+-        $(
+-            #[doc = concat!("`", stringify!($name), "` of `src/api.rs`, then clears the [`stack_clear_bytes::",
+-                stringify!($name), "`] bytes below the caller's stack pointer (see the module documentation).")]
+-            #[inline(always)]
+-            pub fn $name($($a: $t),*) -> $r {
+-                #[cfg_attr(miri, allow(unused_mut))]
+-                let mut r = shims::$name($($a),*);
+-                #[cfg(not(miri))]
+-                {
+-                    black_box(&mut r);
+-                    zeroize::zeroize_stack::<{ stack_clear_bytes::$name }>();
+-                }
+-                r
+-            }
+-        )*
+-    };
+-}
+-
+-// The bound of each function before `MARGIN`: the deepest stack use of its shim in any build measured, plus 192 bytes
+-// (red zone and the clearing frame's header), rounded up to 4 KiB. Generated: edit tools/stack/clear/depths.tsv and run
+-// `python3 -I tools/stack/clear/derive-bounds.py --write`.
+-// BEGIN GENERATED BOUNDS
+-cleared_api! {
+-    keygen_44(xi: &[u8; 32]) -> ([u8; 1312], [u8; 2560]) = 81_920;
+-    keygen_65(xi: &[u8; 32]) -> ([u8; 1952], [u8; 4032]) = 122_880;
+-    keygen_87(xi: &[u8; 32]) -> ([u8; 2592], [u8; 4896]) = 192_512;
+-    sign_44(sk: &[u8; 2560], m: &[u8], ctx: &[u8], rnd: &[u8; 32]) -> Option<[u8; 2420]> = 135_168;
+-    sign_65(sk: &[u8; 4032], m: &[u8], ctx: &[u8], rnd: &[u8; 32]) -> Option<[u8; 3309]> = 196_608;
+-    sign_87(sk: &[u8; 4896], m: &[u8], ctx: &[u8], rnd: &[u8; 32]) -> Option<[u8; 4627]> = 294_912;
+-    sign_internal_44(sk: &[u8; 2560], m_prime: &[u8], rnd: &[u8; 32]) -> Option<[u8; 2420]> = 131_072;
+-    sign_internal_65(sk: &[u8; 4032], m_prime: &[u8], rnd: &[u8; 32]) -> Option<[u8; 3309]> = 196_608;
+-    sign_internal_87(sk: &[u8; 4896], m_prime: &[u8], rnd: &[u8; 32]) -> Option<[u8; 4627]> = 294_912;
+-    signing_key_44(sk: &[u8; 2560]) -> SigningKey44 = 188_416;
+-    signing_key_65(sk: &[u8; 4032]) -> SigningKey65 = 307_200;
+-    signing_key_87(sk: &[u8; 4896]) -> SigningKey87 = 503_808;
+-    sign_prepared_44(ssk: &SigningKey44, m: &[u8], ctx: &[u8], rnd: &[u8; 32]) -> Option<[u8; 2420]> = 102_400;
+-    sign_prepared_65(ssk: &SigningKey65, m: &[u8], ctx: &[u8], rnd: &[u8; 32]) -> Option<[u8; 3309]> = 131_072;
+-    sign_prepared_87(ssk: &SigningKey87, m: &[u8], ctx: &[u8], rnd: &[u8; 32]) -> Option<[u8; 4627]> = 167_936;
+-    sign_internal_prepared_44(ssk: &SigningKey44, m_prime: &[u8], rnd: &[u8; 32]) -> Option<[u8; 2420]> = 102_400;
+-    sign_internal_prepared_65(ssk: &SigningKey65, m_prime: &[u8], rnd: &[u8; 32]) -> Option<[u8; 3309]> = 131_072;
+-    sign_internal_prepared_87(ssk: &SigningKey87, m_prime: &[u8], rnd: &[u8; 32]) -> Option<[u8; 4627]> = 167_936;
+-    sk_is_well_formed_44(sk: &[u8; 2560]) -> bool = 12_288;
+-    sk_is_well_formed_65(sk: &[u8; 4032]) -> bool = 16_384;
+-    sk_is_well_formed_87(sk: &[u8; 4896]) -> bool = 20_480;
+-    pk_from_sk_44(sk: &[u8; 2560]) -> Option<[u8; 1312]> = 86_016;
+-    pk_from_sk_65(sk: &[u8; 4032]) -> Option<[u8; 1952]> = 118_784;
+-    pk_from_sk_87(sk: &[u8; 4896]) -> Option<[u8; 2592]> = 188_416;
+-}
+-// END GENERATED BOUNDS
+-
+-/// The uncleared shims (tests and tools only): the call each wrapper makes before it clears. The residue scan measures the
+-/// stack depth of these and checks that the wrapper leaves nothing in that region.
+-#[cfg(feature = "internals")]
+-pub mod uncleared {
+-    pub use super::shims::*;
+-}
+diff --git b/src/encode.rs a/src/encode.rs
+index dc5514d..6f89a8c 100644
+--- b/src/encode.rs
++++ a/src/encode.rs
+@@ -127,7 +127,10 @@ fn pack_signed(w: &[u32; 256], b: u32, c: usize, out: &mut [u8]) {
+     }
+     bit_pack(&t, c, out);
+     #[cfg(feature = "zeroize")]
+-    crate::wipe::wipe_poly(&mut t);
++    {
++        use zeroize::Zeroize;
++        t.zeroize();
++    }
+ }
+ /// Algorithm 19 BitUnpack with a = b − 1 or a = b, written into `w` (every entry is overwritten): w[i] = b − z[i]
+ /// for the c-bit fields z of `v`. The secret-key decoder passes the destination polynomial itself, so a decoded
+@@ -143,7 +146,10 @@ fn unpack_signed_into(v: &[u8], b: u32, c: usize, w: &mut [u32; 256]) {
+         i += 1;
+     }
+     #[cfg(feature = "zeroize")]
+-    crate::wipe::wipe_poly(&mut z);
++    {
++        use zeroize::Zeroize;
++        z.zeroize();
++    }
+ }
+ /// `unpack_signed_into` returning a fresh polynomial. For public inputs (the signature's z); the secret-key
+ /// decoders use `unpack_signed_into`.
+@@ -324,7 +330,10 @@ fn eta_block_bad(p: &Params, v: &[u8]) -> u32 {
+     let bad = poly_eta_bad(&w, p.eta);
+     // `w` holds a decoded s1 or s2 polynomial of a stored secret key.
+     #[cfg(feature = "zeroize")]
+-    crate::wipe::wipe_poly(&mut w);
++    {
++        use zeroize::Zeroize;
++        w.zeroize();
++    }
+     bad
+ }
+ 
+diff --git b/src/keccak.rs a/src/keccak.rs
+index e31fd07..d1b5f38 100644
+--- b/src/keccak.rs
++++ a/src/keccak.rs
+@@ -184,20 +184,14 @@ impl Shake {
+         self.pos = 0;
+     }
+ 
+-    /// Zeroizes the sponge: the 25 state lanes and the position. Only compiled with the `zeroize` feature. Code that
+-    /// absorbs or squeezes a secret calls it after the sponge's last use. A `Drop` impl would do the same, but Aeneas does
+-    /// not model `Drop`, so the call is explicit. The assignments are extracted and proved to zero the state and the
+-    /// position (`lean/ProofsZ/Wipe.lean`); the volatile writes after them (`cfg(not(miri))`, outside the extraction, as
+-    /// in `crate::wipe`) write the same zeros again.
++    /// Zeroizes the sponge: the 25 state lanes and the position. Only compiled with the `zeroize` feature; outside
++    /// the Lean proof (Aeneas models no volatile writes). Code that absorbs or squeezes a secret calls it after the
++    /// sponge's last use. A `Drop` impl would do the same, but Aeneas does not model `Drop`, so the call is explicit.
+     #[cfg(feature = "zeroize")]
+     pub fn wipe(&mut self) {
+-        self.state = [0u64; 25];
+-        self.pos = 0;
+-        #[cfg(not(miri))]
+-        {
+-            zeroize::Zeroize::zeroize(&mut self.state);
+-            zeroize::Zeroize::zeroize(&mut self.pos);
+-        }
++        use zeroize::Zeroize;
++        self.state.zeroize();
++        self.pos.zeroize();
+     }
+ 
+     pub fn squeeze(&mut self, out: &mut [u8]) {
+diff --git b/src/keygen.rs a/src/keygen.rs
+index 504ec12..deaf958 100644
+--- b/src/keygen.rs
++++ a/src/keygen.rs
+@@ -1,6 +1,8 @@
+ //! Algorithm 6 ML-DSA.KeyGen_internal(ξ). Step numbers refer to FIPS 204.
+ 
+ use crate::encode::{SecretKey, pk_encode, sk_decode_into, sk_encode, sk_is_well_formed};
++#[cfg(feature = "zeroize")]
++use crate::field::add;
+ use crate::keccak::Shake;
+ use crate::ntt::{add_poly, matrix_vector_ntt, ntt_inverse};
+ #[cfg(not(feature = "zeroize"))]
+@@ -15,8 +17,6 @@ use crate::sampling::expand_s;
+ #[cfg(feature = "zeroize")]
+ use crate::sampling::expand_s_into;
+ use crate::verify::prefix_eq;
+-#[cfg(feature = "zeroize")]
+-use crate::wipe::{wipe_bytes, wipe_poly, wipe_vec};
+ 
+ /// Power2Round applied to every entry of t: returns (t1, t0). With the `zeroize` feature the callers use
+ /// `vec_power2round_into` instead, so that t0 is never returned by value.
+@@ -35,16 +35,18 @@ fn vec_power2round<const K: usize>(t: &[[u32; 256]; K]) -> ([[u32; 256]; K], [[u
+     (t1, t0)
+ }
+ 
+-/// `vec_power2round` writing into `t1` and `t0` (zeroed first, then every entry is overwritten, so their previous
+-/// contents do not matter). Only compiled with the `zeroize` feature: each row goes through `poly_power2round_into`, so no
+-/// row of t0 is a by-value result. The same steps as `vec_power2round` (`lean/ProofsZ/Into.lean` proves the two equal).
++/// `vec_power2round` writing into `t1` and `t0` (every entry is overwritten). Only compiled with the `zeroize` feature.
+ #[cfg(feature = "zeroize")]
+ fn vec_power2round_into<const K: usize>(t: &[[u32; 256]; K], t1: &mut [[u32; 256]; K], t0: &mut [[u32; 256]; K]) {
+-    *t1 = [[0u32; 256]; K];
+-    *t0 = [[0u32; 256]; K];
+     let mut i = 0;
+     while i < K {
+-        crate::rounding::poly_power2round_into(&t[i], &mut t1[i], &mut t0[i]);
++        let mut j = 0;
++        while j < 256 {
++            let (a, b) = crate::rounding::power2round(t[i][j]);
++            t1[i][j] = a;
++            t0[i][j] = b;
++            j += 1;
++        }
+         i += 1;
+     }
+ }
+@@ -66,11 +68,11 @@ fn compute_t<const K: usize, const L: usize>(
+     t
+ }
+ 
+-/// t ← NTT⁻¹(Â ∘ NTT(s1)) + s2 written into `t` (zeroed first, then every entry is overwritten), for the `zeroize` build.
+-/// The same computation as `compute_t` on `NTT(s1)` (`lean/ProofsZ/Into.lean` proves the two equal), but no secret
+-/// intermediate is a by-value result: NTT(s1) and Â ∘ NTT(s1) are built in locals of this frame by the `_into` variants,
+-/// NTT⁻¹ runs in place on a local copy of each row, the sum is written into `t` (`add_poly_into`), and the locals are
+-/// wiped. Â ∘ NTT(s1) left on a dead stack gives s1 to anyone with the public Â, so this matters.
++/// t ← NTT⁻¹(Â ∘ NTT(s1)) + s2 written into `t` (every entry is overwritten), for the `zeroize` build. The same
++/// computation as `compute_t` on `NTT(s1)`, but no secret intermediate is a by-value result: NTT(s1) and Â ∘ NTT(s1)
++/// are built in locals of this frame by the `_into` variants, NTT⁻¹ runs in place on Â ∘ NTT(s1) and the sum is
++/// written into `t` coefficient by coefficient, and both locals are wiped before returning. Â ∘ NTT(s1) left on a dead
++/// stack gives s1 to anyone with the public Â, so this matters. Outside the Lean proof, like `wipe_keygen`.
+ #[cfg(feature = "zeroize")]
+ fn compute_t_into<const K: usize, const L: usize>(
+     a_hat: &[[[u32; 256]; L]; K],
+@@ -78,30 +80,32 @@ fn compute_t_into<const K: usize, const L: usize>(
+     s2: &[[u32; 256]; K],
+     t: &mut [[u32; 256]; K],
+ ) {
++    use zeroize::Zeroize;
+     let mut s1_hat = [[0u32; 256]; L];
+     ntt_vec_into::<L>(s1, &mut s1_hat);
+     let mut prod = [[0u32; 256]; K];
+     matrix_vector_ntt_into::<K, L>(a_hat, &s1_hat, &mut prod);
+-    wipe_vec(&mut s1_hat);
+-    *t = [[0u32; 256]; K];
++    s1_hat.zeroize();
+     let mut i = 0;
+     while i < K {
+-        let mut r = prod[i];
+-        ntt_inverse_in_place(&mut r);
+-        add_poly_into(&r, &s2[i], &mut t[i]);
+-        wipe_poly(&mut r);
++        ntt_inverse_in_place(&mut prod[i]);
++        let mut j = 0;
++        while j < 256 {
++            t[i][j] = add(prod[i][j], s2[i][j]);
++            j += 1;
++        }
+         i += 1;
+     }
+-    wipe_vec(&mut prod);
++    prod.zeroize();
+ }
+ 
+ /// Zeroizes the secret temporaries of `keygen_internal`: the SHAKE output holding ρ′ and K, ρ′, K, s1, s2
+-/// t0 and t. Only compiled with the `zeroize` feature. The zeroize build differs from the default one by the call to this
+-/// function, which runs after pk and sk are written, by `Shake::wipe` on the sponge that absorbed ξ, by the wipes inside
+-/// `sk_encode`, and by computing s1, s2, t, t1 and t0 with `expand_s_into`, `compute_t_into` and `vec_power2round_into`
+-/// (the same arithmetic, with no secret by-value result); `lean/ProofsZ` proves the two builds' functions equal. Not wiped:
+-/// one copy of K and other copies the compiler makes (`tests/zeroize.rs` finds K; the secret-key array returned by
+-/// `api::keygen_*` is the caller's).
++/// t0 and t. Only compiled with the `zeroize` feature. This is outside the Lean proof (Aeneas models neither `Drop` nor
++/// volatile writes); the feature-on build differs from the proved code by the call to this function, which runs after
++/// pk and sk are written, by `Shake::wipe` on the sponge that absorbed ξ, by the wipes inside `sk_encode`, and by computing
++/// s1, s2, t, t1 and t0 with `expand_s_into`, `compute_t_into` and `vec_power2round_into` (the same arithmetic, with no secret
++/// by-value result). Not wiped: one copy of K and other copies the compiler makes (`tests/zeroize.rs` finds K; the
++/// secret-key array returned by `api::keygen_*` is the caller's).
+ #[cfg(feature = "zeroize")]
+ fn wipe_keygen<const K: usize, const L: usize>(
+     expanded: &mut [u8; 128],
+@@ -112,25 +116,14 @@ fn wipe_keygen<const K: usize, const L: usize>(
+     t0: &mut [[u32; 256]; K],
+     t: &mut [[u32; 256]; K],
+ ) {
+-    wipe_bytes(expanded);
+-    wipe_bytes(rho_prime);
+-    wipe_bytes(key);
+-    wipe_vec(s1);
+-    wipe_vec(s2);
+-    wipe_vec(t0);
+-    wipe_vec(t);
+-}
+-
+-/// `ntt::add_poly` written into `out` (zeroed first, then every coefficient is overwritten): out ← a + b entry-wise.
+-/// Only compiled with the `zeroize` feature, for `compute_t_into`, so that the sum (a row of t) is not a by-value result.
+-#[cfg(feature = "zeroize")]
+-fn add_poly_into(a: &[u32; 256], b: &[u32; 256], out: &mut [u32; 256]) {
+-    *out = [0u32; 256];
+-    let mut i = 0;
+-    while i < 256 {
+-        out[i] = crate::field::add(a[i], b[i]);
+-        i += 1;
+-    }
++    use zeroize::Zeroize;
++    expanded.zeroize();
++    rho_prime.zeroize();
++    key.zeroize();
++    s1.zeroize();
++    s2.zeroize();
++    t0.zeroize();
++    t.zeroize();
+ }
+ 
+ /// Algorithm 6 ML-DSA.KeyGen_internal(ξ). Writes pk (32 + 320·K bytes) and sk (`sk_len(p)` bytes).
+@@ -224,13 +217,14 @@ fn vec_diff<const K: usize>(a: &[[u32; 256]; K], b: &[[u32; 256]; K]) -> u32 {
+ }
+ 
+ /// Zeroizes the secret temporaries of `pk_from_sk`: the decoded K, s1, s2 and t0. Only compiled with the
+-/// `zeroize` feature.
++/// `zeroize` feature; outside the Lean proof, like `wipe_keygen`.
+ #[cfg(feature = "zeroize")]
+ fn wipe_decoded<const K: usize, const L: usize>(dec: &mut SecretKey<K, L>) {
+-    wipe_bytes(&mut dec.key);
+-    wipe_vec(&mut dec.s1);
+-    wipe_vec(&mut dec.s2);
+-    wipe_vec(&mut dec.t0);
++    use zeroize::Zeroize;
++    dec.key.zeroize();
++    dec.s1.zeroize();
++    dec.s2.zeroize();
++    dec.t0.zeroize();
+ }
+ 
+ /// Steps 5–9 of KeyGen_internal from the decoded key `dec` and Â = ExpandA(ρ), then the comparison with the stored
+@@ -271,8 +265,9 @@ fn pk_check<const K: usize, const L: usize>(
+     let tr_same = prefix_eq(&tr, &dec.tr, 64);
+     #[cfg(feature = "zeroize")]
+     {
+-        wipe_vec(&mut t0_new);
+-        wipe_vec(&mut t);
++        use zeroize::Zeroize;
++        t0_new.zeroize();
++        t.zeroize();
+     }
+     t0_same && tr_same
+ }
+diff --git b/src/lib.rs a/src/lib.rs
+index 1926f8f..f8d9e03 100644
+--- b/src/lib.rs
++++ a/src/lib.rs
+@@ -13,24 +13,7 @@
+ // Only `api` is public. The other modules hold panicking internals (`sign::sign_internal` and
+ // `keygen::keygen_internal` index slices of the wrong length, `verify::verify_internal` indexes by K/L), so
+ // they are crate-private unless the `internals` feature (tests, fuzzing) is on.
+-//
+-// With the `zeroize` feature, `api` is `api_cleared.rs` instead: the same items, with each of the 24 functions that
+-// handle secret data wrapped so that the stack region the call used is cleared after it returns, and `api.rs` is the
+-// private module `api_raw` behind it. The default build sees only `pub mod api` = `api.rs`.
+-#[cfg(not(feature = "zeroize"))]
+ pub mod api;
+-#[cfg(feature = "zeroize")]
+-#[path = "api.rs"]
+-// The key types' docs in api.rs link to the functions by name, which here resolve to the private originals.
+-#[allow(rustdoc::private_intra_doc_links)]
+-mod api_raw;
+-#[cfg(feature = "zeroize")]
+-#[path = "api_cleared.rs"]
+-pub mod api;
+-
+-// The wipes of the `zeroize` feature (an extracted assignment of zeros, then zeroize's volatile writes outside the extraction).
+-#[cfg(feature = "zeroize")]
+-mod wipe;
+ 
+ #[cfg(feature = "internals")]
+ pub mod encode;
+diff --git b/src/ntt.rs a/src/ntt.rs
+index 0072ee6..d39bf29 100644
+--- b/src/ntt.rs
++++ a/src/ntt.rs
+@@ -278,7 +278,10 @@ pub fn scalar_vector_ntt_inverse_into<const N: usize>(c_hat: &[u32; 256], v_hat:
+         ntt_inverse_in_place(&mut t);
+         out[i] = t;
+         #[cfg(feature = "zeroize")]
+-        crate::wipe::wipe_poly(&mut t);
++        {
++            use zeroize::Zeroize;
++            t.zeroize();
++        }
+         i += 1;
+     }
+ }
+@@ -311,11 +314,12 @@ pub fn matrix_vector_ntt_into<const K: usize, const L: usize>(
+             }
+             #[cfg(feature = "zeroize")]
+             {
++                use zeroize::Zeroize;
+                 let mut t = multiply_ntt(&m[i][j], &v[j]);
+                 let mut s = add_poly(&out[i], &t);
+                 out[i] = s;
+-                crate::wipe::wipe_poly(&mut t);
+-                crate::wipe::wipe_poly(&mut s);
++                t.zeroize();
++                s.zeroize();
+             }
+             j += 1;
+         }
+@@ -359,7 +363,10 @@ pub fn ntt_vec_into<const N: usize>(v: &[[u32; 256]; N], out: &mut [[u32; 256];
+         ntt_in_place(&mut t);
+         out[i] = t;
+         #[cfg(feature = "zeroize")]
+-        crate::wipe::wipe_poly(&mut t);
++        {
++            use zeroize::Zeroize;
++            t.zeroize();
++        }
+         i += 1;
+     }
+ }
+diff --git b/src/rounding.rs a/src/rounding.rs
+index a572fff..97fd0c7 100644
+--- b/src/rounding.rs
++++ a/src/rounding.rs
+@@ -237,18 +237,3 @@ pub fn poly_power2round(t: &[u32; 256]) -> ([u32; 256], [u32; 256]) {
+     }
+     (t1, t0)
+ }
+-
+-/// `poly_power2round` written into `t1` and `t0` (zeroed first, then every coefficient is overwritten). Only compiled with
+-/// the `zeroize` feature, for `keygen::vec_power2round_into`, so that the row of t0 is not a by-value result.
+-#[cfg(feature = "zeroize")]
+-pub fn poly_power2round_into(t: &[u32; 256], t1: &mut [u32; 256], t0: &mut [u32; 256]) {
+-    *t1 = [0u32; 256];
+-    *t0 = [0u32; 256];
+-    let mut j = 0;
+-    while j < 256 {
+-        let (a, b) = power2round(t[j]);
+-        t1[j] = a;
+-        t0[j] = b;
+-        j += 1;
+-    }
+-}
+diff --git b/src/sampling.rs a/src/sampling.rs
+index 20f9cb1..132b595 100644
+--- b/src/sampling.rs
++++ a/src/sampling.rs
+@@ -43,11 +43,12 @@ pub fn sample_in_ball(p: &Params, rho: &[u8]) -> [u32; 256] {
+         i += 1;
+     }
+     // In Sign, ρ is the c̃ of an attempt that may be rejected (and then never published): the sponge that absorbed it and
+-    // the sign bits are wiped.
++    // the sign bits are wiped. Outside the Lean proof, like every `zeroize` wipe.
+     #[cfg(feature = "zeroize")]
+     {
++        use zeroize::Zeroize;
+         ctx.wipe();
+-        crate::wipe::wipe_bytes(&mut s);
++        s.zeroize();
+     }
+     c
+ }
+@@ -490,13 +491,17 @@ pub fn expand_mask<const L: usize>(p: &Params, rho: &[u8; 64], mu: u16) -> [[u32
+         // The sponge absorbed ρ″ and holds y's bits, as do `v` and `z`; y itself is returned and is the caller's.
+         #[cfg(feature = "zeroize")]
+         {
++            use zeroize::Zeroize;
+             ctx.wipe();
+-            crate::wipe::wipe_poly(&mut z);
++            z.zeroize();
+         }
+         r += 1;
+     }
+     #[cfg(feature = "zeroize")]
+-    crate::wipe::wipe_bytes(&mut v);
++    {
++        use zeroize::Zeroize;
++        v.zeroize();
++    }
+     y
+ }
+ 
+@@ -585,17 +590,18 @@ pub fn expand_s<const K: usize, const L: usize>(
+     let out = (s1, s2);
+     #[cfg(feature = "zeroize")]
+     {
+-        crate::wipe::wipe_bytes(&mut seed);
+-        crate::wipe::wipe_vec(&mut s1);
+-        crate::wipe::wipe_vec(&mut s2);
++        use zeroize::Zeroize;
++        seed.zeroize();
++        s1.zeroize();
++        s2.zeroize();
+     }
+     out
+ }
+ 
+-/// `expand_s` writing s1 and s2 into the caller's buffers (zeroed first, then every entry is overwritten), for the
+-/// `zeroize` build of KeyGen: a returned tuple is built in this frame and copied out, which leaves a copy of s2 in the
+-/// dead frame that the wipes above cannot reach. The same nonces and samples as `expand_s` (`lean/ProofsZ/Into.lean`
+-/// proves the two equal).
++/// `expand_s` writing s1 and s2 into the caller's buffers (every entry is overwritten), for the `zeroize` build of
++/// KeyGen: a returned tuple is built in this frame and copied out, which leaves a copy of s2 in the dead frame that the
++/// wipes above cannot reach. The same nonces and samples as `expand_s`. Outside the Lean proof, like every `zeroize`
++/// wipe.
+ #[cfg(feature = "zeroize")]
+ pub fn expand_s_into<const K: usize, const L: usize>(
+     p: &Params,
+@@ -603,8 +609,7 @@ pub fn expand_s_into<const K: usize, const L: usize>(
+     s1: &mut [[u32; 256]; L],
+     s2: &mut [[u32; 256]; K],
+ ) {
+-    *s1 = [[0u32; 256]; L];
+-    *s2 = [[0u32; 256]; K];
++    use zeroize::Zeroize;
+     let mut seed = [0u8; 66];
+     let mut b = 0;
+     while b < 64 {
+@@ -625,7 +630,7 @@ pub fn expand_s_into<const K: usize, const L: usize>(
+         s2[r] = rej_bounded_poly(p, &seed);
+         r += 1;
+     }
+-    crate::wipe::wipe_bytes(&mut seed);
++    seed.zeroize();
+ }
+ 
+ #[cfg(test)]
+diff --git b/src/sign.rs a/src/sign.rs
+index fc0259f..6bad679 100644
+--- b/src/sign.rs
++++ a/src/sign.rs
+@@ -17,8 +17,6 @@ use crate::ntt::ntt_vec;
+ use crate::params::Params;
+ use crate::rounding::{make_hint, poly_high_bits, poly_low_bits, vec_infinity_norm};
+ use crate::sampling::{expand_a, expand_mask, sample_in_ball};
+-#[cfg(feature = "zeroize")]
+-use crate::wipe::{wipe_bytes, wipe_hint, wipe_poly, wipe_vec};
+ 
+ /// Steps 18–21: ⟨⟨cs1⟩⟩, ⟨⟨cs2⟩⟩, z, w − ⟨⟨cs2⟩⟩ and r0, written into the caller's `z`, `w_cs2` and `r0` (every entry is
+ /// overwritten, so their previous contents do not matter). The caller owns the three buffers, so with the `zeroize`
+@@ -61,20 +59,22 @@ pub(crate) fn response_into<const K: usize, const L: usize>(
+         }
+         #[cfg(feature = "zeroize")]
+         {
++            use zeroize::Zeroize;
+             let mut t = sub_poly(&w[i], &cs2[i]);
+             w_cs2[i] = t;
+-            wipe_poly(&mut t);
++            t.zeroize();
+             let mut u = poly_low_bits(p, &w_cs2[i]);
+             r0[i] = u;
+-            wipe_poly(&mut u);
++            u.zeroize();
+         }
+         i += 1;
+     }
+     // ⟨⟨cs1⟩⟩ and ⟨⟨cs2⟩⟩ are secret and dead here; z, w − ⟨⟨cs2⟩⟩ and r0 are the caller's to wipe.
+     #[cfg(feature = "zeroize")]
+     {
+-        wipe_vec(&mut cs1);
+-        wipe_vec(&mut cs2);
++        use zeroize::Zeroize;
++        cs1.zeroize();
++        cs2.zeroize();
+     }
+ }
+ 
+@@ -144,7 +144,7 @@ pub(crate) fn hint_step<const K: usize>(
+ /// the secret vectors of the attempt (y, ŷ, w, w1, ĉ, ⟨⟨cs1⟩⟩, ⟨⟨cs2⟩⟩, w − ⟨⟨cs2⟩⟩, r0, ⟨⟨ct0⟩⟩) and, when the attempt is
+ /// rejected, also z, h and c̃, which are only published for an accepted attempt. For that, the `zeroize` build calls
+ /// `response_into` and `hint_step_into` on buffers `attempt` owns; the default build calls the by-value `response` and
+-/// `hint_step`, which are those functions on fresh buffers (`lean/ProofsZ` proves the two builds' `attempt` equal).
++/// `hint_step`, which are those functions on fresh buffers (the Lean model is of the default build).
+ #[allow(clippy::type_complexity)]
+ fn attempt<const K: usize, const L: usize>(
+     p: &Params,
+@@ -172,7 +172,10 @@ fn attempt<const K: usize, const L: usize>(
+     #[cfg(not(feature = "zeroize"))]
+     let w_hat = matrix_vector_ntt::<K, L>(a_hat, &ntt_vec(&y));
+     #[cfg(feature = "zeroize")]
+-    wipe_vec(&mut y_hat);
++    {
++        use zeroize::Zeroize;
++        y_hat.zeroize();
++    }
+     #[cfg_attr(not(feature = "zeroize"), allow(unused_mut))]
+     let mut w = [[0u32; 256]; K];
+     #[cfg_attr(not(feature = "zeroize"), allow(unused_mut))]
+@@ -194,7 +197,10 @@ fn attempt<const K: usize, const L: usize>(
+         i += 1;
+     }
+     #[cfg(feature = "zeroize")]
+-    wipe_vec(&mut w_hat);
++    {
++        use zeroize::Zeroize;
++        w_hat.zeroize();
++    }
+     // 15: c̃ ← H(μ || w1Encode(w1), λ/4)
+     let mut w1_enc = [0u8; 8 * 192];
+     w1_encode(p, &w1, &mut w1_enc);
+@@ -207,9 +213,10 @@ fn attempt<const K: usize, const L: usize>(
+     // w1 comes from the secret mask y, and c̃ is only published if the attempt is accepted.
+     #[cfg(feature = "zeroize")]
+     {
++        use zeroize::Zeroize;
+         h.wipe();
+-        wipe_bytes(&mut w1_enc);
+-        wipe_vec(&mut w1);
++        w1_enc.zeroize();
++        w1.zeroize();
+     }
+     // 16–17: c ← SampleInBall(c̃); ĉ ← NTT(c)
+     #[cfg(not(feature = "zeroize"))]
+@@ -222,7 +229,7 @@ fn attempt<const K: usize, const L: usize>(
+     #[cfg(feature = "zeroize")]
+     let mut c_hat = c;
+     #[cfg(feature = "zeroize")]
+-    wipe_poly(&mut c);
++    zeroize::Zeroize::zeroize(&mut c);
+     #[cfg(feature = "zeroize")]
+     ntt_in_place(&mut c_hat);
+     // 18–21: z, w − ⟨⟨cs2⟩⟩, r0
+@@ -239,11 +246,7 @@ fn attempt<const K: usize, const L: usize>(
+     // 23: reject on ‖z‖∞ ≥ γ1 − β or ‖r0‖∞ ≥ γ2 − β
+     if vec_infinity_norm(&z) >= p.gamma1 - p.beta || vec_infinity_norm(&r0) >= p.gamma2 - p.beta {
+         #[cfg(feature = "zeroize")]
+-        {
+-            wipe_attempt::<K, L>(&mut y, &mut w, &mut c_hat, &mut w_cs2, &mut r0);
+-            wipe_bytes(&mut c_tilde);
+-            wipe_vec(&mut z);
+-        }
++        wipe_attempt::<K, L>(&mut y, &mut w, &mut c_hat, &mut w_cs2, &mut r0, Some((&mut c_tilde, &mut z)));
+         return None;
+     }
+     // 25–26: ct0, h, number of ones
+@@ -259,26 +262,26 @@ fn attempt<const K: usize, const L: usize>(
+     if vec_infinity_norm(&ct0) >= p.gamma2 || ones > p.omega {
+         #[cfg(feature = "zeroize")]
+         {
+-            wipe_attempt::<K, L>(&mut y, &mut w, &mut c_hat, &mut w_cs2, &mut r0);
+-            wipe_bytes(&mut c_tilde);
+-            wipe_vec(&mut z);
+-            wipe_vec(&mut ct0);
+-            wipe_hint(&mut hint);
++            use zeroize::Zeroize;
++            wipe_attempt::<K, L>(&mut y, &mut w, &mut c_hat, &mut w_cs2, &mut r0, Some((&mut c_tilde, &mut z)));
++            ct0.zeroize();
++            hint.zeroize();
+         }
+         return None;
+     }
+     // Accepted: c̃, z and h are the signature; everything else is secret.
+     #[cfg(feature = "zeroize")]
+     {
+-        wipe_attempt::<K, L>(&mut y, &mut w, &mut c_hat, &mut w_cs2, &mut r0);
+-        wipe_vec(&mut ct0);
++        use zeroize::Zeroize;
++        wipe_attempt::<K, L>(&mut y, &mut w, &mut c_hat, &mut w_cs2, &mut r0, None);
++        ct0.zeroize();
+     }
+     Some((c_tilde, z, hint))
+ }
+ 
+-/// Zeroizes the secret per-attempt vectors of `attempt` that are dead at each of its exits: y, w, ĉ, w − ⟨⟨cs2⟩⟩ and r0.
+-/// A rejected attempt also wipes c̃ and z, which are only published for an accepted one. Only compiled with the `zeroize`
+-/// feature.
++/// Zeroizes the secret per-attempt vectors of `attempt` that are dead at one of its exits: y, w, ĉ, w − ⟨⟨cs2⟩⟩ and r0,
++/// and, for a rejected attempt (`rejected` is `Some`), also c̃ and z, which are only published for an accepted one.
++/// Only compiled with the `zeroize` feature; outside the Lean proof.
+ #[cfg(feature = "zeroize")]
+ fn wipe_attempt<const K: usize, const L: usize>(
+     y: &mut [[u32; 256]; L],
+@@ -286,12 +289,18 @@ fn wipe_attempt<const K: usize, const L: usize>(
+     c_hat: &mut [u32; 256],
+     w_cs2: &mut [[u32; 256]; K],
+     r0: &mut [[u32; 256]; K],
++    rejected: Option<(&mut [u8; 64], &mut [[u32; 256]; L])>,
+ ) {
+-    wipe_vec(y);
+-    wipe_vec(w);
+-    wipe_poly(c_hat);
+-    wipe_vec(w_cs2);
+-    wipe_vec(r0);
++    use zeroize::Zeroize;
++    y.zeroize();
++    w.zeroize();
++    c_hat.zeroize();
++    w_cs2.zeroize();
++    r0.zeroize();
++    if let Some((c_tilde, z)) = rejected {
++        c_tilde.zeroize();
++        z.zeroize();
++    }
+ }
+ 
+ /// Whether the κ budget allows another attempt at `kappa`: ExpandMask uses the 16-bit nonces κ, …, κ + ℓ − 1, so they
+@@ -307,7 +316,7 @@ pub fn more_attempts<const L: usize>(kappa: u32) -> bool {
+ /// private to the crate; the `api` module wraps this type per parameter set.
+ ///
+ /// Secret material: ŝ1, ŝ2, t̂0 and K. With the `zeroize` feature, dropping it wipes them (the `Drop` impl is
+-/// `cfg`-gated and outside the extraction, which has no `Drop`; the wipe it calls is proved). Not wiped: Â and tr. Copies the
++/// `cfg`-gated, so it is outside the Lean model, which has no `Drop`). Not wiped: Â and tr (public). Copies the
+ /// compiler makes when this value is moved are not wiped and are the caller's concern; `prepare_sk_into` builds the
+ /// secrets in place, so there is no copy inside the library.
+ ///
+@@ -379,23 +388,16 @@ impl crate::api::SigningKey87 {
+     }
+ }
+ 
+-/// Wipes ŝ1, ŝ2, t̂0 and K of a prepared key (Â and tr are public): what dropping it does with the `zeroize` feature.
+-/// Extracted and proved (`lean/ProofsZ/Wipe.lean`); the `Drop` impl below, which Aeneas cannot model, is one call of it.
+ #[cfg(feature = "zeroize")]
+-#[cfg_attr(miri, allow(dead_code))]
+-pub(crate) fn wipe_prepared_sk<const K: usize, const L: usize>(ps: &mut PreparedSk<K, L>) {
+-    wipe_vec(&mut ps.s1_hat);
+-    wipe_vec(&mut ps.s2_hat);
+-    wipe_vec(&mut ps.t0_hat);
+-    wipe_bytes(&mut ps.key);
+-}
+-
+-/// Wipes the secret fields when the prepared key is dropped (`wipe_prepared_sk`). Outside the extraction
+-/// (`cfg(not(miri))`): Aeneas has no `Drop`. Copies the compiler makes of the struct (moves) are not wiped.
+-#[cfg(all(feature = "zeroize", not(miri)))]
+ impl<const K: usize, const L: usize> Drop for PreparedSk<K, L> {
++    /// Wipes ŝ1, ŝ2, t̂0 and K (Â and tr are public). Outside the Lean proof: Aeneas models neither `Drop` nor
++    /// volatile writes. Copies the compiler makes of the struct (moves) are not wiped.
+     fn drop(&mut self) {
+-        wipe_prepared_sk(self);
++        use zeroize::Zeroize;
++        self.s1_hat.zeroize();
++        self.s2_hat.zeroize();
++        self.t0_hat.zeroize();
++        self.key.zeroize();
+     }
+ }
+ 
+@@ -459,12 +461,14 @@ pub fn prepare_sk_into<const K: usize, const L: usize>(p: &Params, sk: &[u8], ou
+ }
+ 
+ /// Zeroizes the decoded secret key of `prepare_sk_into` (K, s1, s2, t0). Only compiled with the `zeroize` feature.
++/// Outside the Lean proof (see `PreparedSk`'s `Drop`).
+ #[cfg(feature = "zeroize")]
+ fn wipe_decoded<const K: usize, const L: usize>(key: &mut SecretKey<K, L>) {
+-    wipe_bytes(&mut key.key);
+-    wipe_vec(&mut key.s1);
+-    wipe_vec(&mut key.s2);
+-    wipe_vec(&mut key.t0);
++    use zeroize::Zeroize;
++    key.key.zeroize();
++    key.s1.zeroize();
++    key.s2.zeroize();
++    key.t0.zeroize();
+ }
+ 
+ /// Steps 6-33 of Algorithm 7 on a prepared key: μ, ρ″, the rejection loop and sigEncode. Same contract as
+@@ -519,13 +523,14 @@ pub fn sign_prepared_internal<const K: usize, const L: usize>(
+     false
+ }
+ 
+-/// Zeroizes ρ″ (Algorithm 7 step 7). Only compiled with the `zeroize` feature.
++/// Zeroizes ρ″ (Algorithm 7 step 7). Only compiled with the `zeroize` feature; outside the Lean proof.
+ /// The per-attempt secrets are wiped by `attempt` itself on every exit (`wipe_attempt`); this one value outlives the
+ /// attempts and is wiped when the loop ends. Not wiped: z, c̃ and h of the accepted attempt (they are the signature),
+ /// and anything the compiler keeps in registers or spills into unnamed temporaries.
+ #[cfg(feature = "zeroize")]
+ fn wipe_rho_pp(rho_pp: &mut [u8; 64]) {
+-    wipe_bytes(rho_pp);
++    use zeroize::Zeroize;
++    rho_pp.zeroize();
+ }
+ 
+ /// Algorithm 7 ML-DSA.Sign_internal(sk, M′, rnd) with M′ = `m_prefix` ‖ `m` (the external API passes
+diff --git b/src/wipe.rs a/src/wipe.rs
+deleted file mode 100644
+index 7bbb42c..0000000
+--- b/src/wipe.rs
++++ /dev/null
+@@ -1,35 +0,0 @@
+-//! The wipes of the `zeroize` feature. Only compiled with that feature.
+-//!
+-//! Each function assigns zeros to its whole buffer, which is extracted (`lean/ImplZ`) and proved to leave the buffer all
+-//! zero (`lean/ProofsZ/Wipe.lean`). Then, outside the extraction (`cfg(not(miri))`; the extraction runs with `--cfg miri`),
+-//! it runs `zeroize::Zeroize::zeroize` over the same buffer. Its volatile writes are what the optimizer cannot remove as
+-//! dead stores, and they write zeros over a buffer that is already zero, so they change no value: the value the proved
+-//! model computes is the value the shipped code computes.
+-
+-/// Writes zeros over every byte of `x`.
+-pub(crate) fn wipe_bytes<const N: usize>(x: &mut [u8; N]) {
+-    *x = [0u8; N];
+-    #[cfg(not(miri))]
+-    zeroize::Zeroize::zeroize(x);
+-}
+-
+-/// Writes zeros over every coefficient of the polynomial `x`.
+-pub(crate) fn wipe_poly(x: &mut [u32; 256]) {
+-    *x = [0u32; 256];
+-    #[cfg(not(miri))]
+-    zeroize::Zeroize::zeroize(x);
+-}
+-
+-/// Writes zeros over every coefficient of the K polynomials of `x`.
+-pub(crate) fn wipe_vec<const K: usize>(x: &mut [[u32; 256]; K]) {
+-    *x = [[0u32; 256]; K];
+-    #[cfg(not(miri))]
+-    zeroize::Zeroize::zeroize(x);
+-}
+-
+-/// Writes `false` over every entry of the K hint vectors of `x`.
+-pub(crate) fn wipe_hint<const K: usize>(x: &mut [[bool; 256]; K]) {
+-    *x = [[false; 256]; K];
+-    #[cfg(not(miri))]
+-    zeroize::Zeroize::zeroize(x);
+-}

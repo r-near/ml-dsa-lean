@@ -13,7 +13,24 @@
 // Only `api` is public. The other modules hold panicking internals (`sign::sign_internal` and
 // `keygen::keygen_internal` index slices of the wrong length, `verify::verify_internal` indexes by K/L), so
 // they are crate-private unless the `internals` feature (tests, fuzzing) is on.
+//
+// With the `zeroize` feature, `api` is `api_cleared.rs` instead: the same items, with each of the 24 functions that
+// handle secret data wrapped so that the stack region the call used is cleared after it returns, and `api.rs` is the
+// private module `api_raw` behind it. The default build sees only `pub mod api` = `api.rs`.
+#[cfg(not(feature = "zeroize"))]
 pub mod api;
+#[cfg(feature = "zeroize")]
+#[path = "api.rs"]
+// The key types' docs in api.rs link to the functions by name, which here resolve to the private originals.
+#[allow(rustdoc::private_intra_doc_links)]
+mod api_raw;
+#[cfg(feature = "zeroize")]
+#[path = "api_cleared.rs"]
+pub mod api;
+
+// The wipes of the `zeroize` feature (an extracted assignment of zeros, then zeroize's volatile writes outside the extraction).
+#[cfg(feature = "zeroize")]
+mod wipe;
 
 #[cfg(feature = "internals")]
 pub mod encode;

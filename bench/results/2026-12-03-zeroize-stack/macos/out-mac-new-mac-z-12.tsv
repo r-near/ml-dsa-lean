@@ -1,0 +1,41 @@
+# bench label: zsab-new-mac-z
+# build: opt-level=3 debug_assertions=false target_cpu_native_flag=[none]
+# cpu: ? (reported ? MHz)
+# cpus_allowed: ?
+# running on cpu: ?
+# loadavg: 
+# steal jiffies: 0 of 0
+# measured core clock: 0.00 GHz (dependent add chain)
+# avx2: false
+# inputs: 256 messages of 64 bytes, empty ctx, 64 keygen seeds, one key pair per set; rounds=5 lat_passes=3
+ROW	label	set	op	impl	median_ns	mean_ns	min_ns	max_ns	call_p10	call_p50	call_p90	call_p99	rounds	reps	n
+ROW	zsab-new-mac-z	44	keygen	ours	41707.0	41708.5	41616.1	41787.8	41041.1	41541.0	41959.0	44640.1	5	46	64
+ROW	zsab-new-mac-z	44	keygen	aws-lc-rs	11843.0	11841.7	11833.8	11846.1	11508.3	11833.0	11953.9	12166.1	5	160	64
+ROW	zsab-new-mac-z	44	sign-det	ours	186791.8	187358.4	186092.0	189867.2	72625.0	138729.5	365616.9	688612.5	5	3	256
+ROW	zsab-new-mac-z	44	sign-hedged	ours	176795.6	176846.8	176663.8	177050.6	72084.0	137125.0	297412.5	655436.4	5	3	256
+ROW	zsab-new-mac-z	44	sign-hedged	aws-lc-rs	49772.5	49948.3	49631.3	50739.3	29500.0	43104.0	80908.0	131411.9	5	9	256
+ROW	zsab-new-mac-z	44	verify	ours	16243.0	16289.3	16229.2	16414.5	16125.0	16167.0	16291.3	18125.0	5	29	256
+ROW	zsab-new-mac-z	44	verify	aws-lc-rs	11295.5	11295.8	11284.0	11306.6	11167.0	11250.0	11416.0	12055.5	5	42	256
+ROW	zsab-new-mac-z	65	keygen	ours	83285.4	83266.0	83163.5	83367.7	81179.5	83042.0	84208.9	91463.7	5	23	64
+ROW	zsab-new-mac-z	65	keygen	aws-lc-rs	20732.9	20734.5	20717.2	20746.4	20541.0	20625.0	20750.0	21234.8	5	91	64
+ROW	zsab-new-mac-z	65	sign-det	ours	302663.2	302874.2	300746.5	304849.4	111666.0	242583.5	551991.9	1078601.3	5	2	256
+ROW	zsab-new-mac-z	65	sign-hedged	ours	290928.5	290933.4	290725.8	291177.2	111403.7	203666.5	569587.7	1071771.1	5	2	256
+ROW	zsab-new-mac-z	65	sign-hedged	aws-lc-rs	76516.2	76589.9	76288.6	77240.0	45208.0	67625.0	116262.4	183603.9	5	7	256
+ROW	zsab-new-mac-z	65	verify	ours	24319.6	24322.1	24306.0	24346.3	24125.0	24208.0	24333.3	29902.4	5	20	256
+ROW	zsab-new-mac-z	65	verify	aws-lc-rs	19026.6	19030.5	19019.5	19045.6	18833.0	18917.0	19042.0	21373.8	5	25	256
+ROW	zsab-new-mac-z	87	keygen	ours	118741.6	118860.0	118468.8	119690.4	116550.3	118479.0	121074.7	138836.9	5	16	64
+ROW	zsab-new-mac-z	87	keygen	aws-lc-rs	33372.5	33299.6	33165.1	33399.4	32708.1	33083.0	33370.9	38250.0	5	55	64
+ROW	zsab-new-mac-z	87	sign-det	ours	390799.3	390904.8	388365.6	392764.7	175958.0	315250.5	664487.7	1417987.5	5	2	256
+ROW	zsab-new-mac-z	87	sign-hedged	ours	345543.5	346033.8	344945.2	348846.9	173820.7	246854.5	596179.2	1198668.1	5	2	256
+ROW	zsab-new-mac-z	87	sign-hedged	aws-lc-rs	106171.5	106082.0	105373.0	106632.1	73917.0	95937.5	152092.1	229652.5	5	5	256
+ROW	zsab-new-mac-z	87	verify	ours	39132.4	39127.1	39099.2	39144.0	38834.0	38959.0	39208.0	43111.1	5	12	256
+ROW	zsab-new-mac-z	87	verify	aws-lc-rs	31009.8	31009.1	30963.1	31057.7	30666.0	30812.5	31000.0	34774.0	5	16	256
+# steal jiffies during run: 0 of 0
+# loadavg at end: 
+# measured core clock at end: 0.00 GHz
+ROW	zsab-new-mac-z	44	pk-from-sk	ours	39127.9	39091.1	39005.3	39149.5	38750.0	38937.5	39779.5	51232.8	5	191	16
+ROW	zsab-new-mac-z	44	signing-key	ours	31836.0	31836.3	31782.9	31894.6	31666.7	31875.0	31971.3	36744.8	5	233	16
+ROW	zsab-new-mac-z	65	pk-from-sk	ours	66948.0	67065.0	66864.1	67422.5	67320.4	67791.0	68416.3	69069.0	5	112	16
+ROW	zsab-new-mac-z	65	signing-key	ours	56766.6	56701.6	56492.4	56838.3	52528.7	56083.0	58245.6	74787.8	5	131	16
+ROW	zsab-new-mac-z	87	pk-from-sk	ours	113713.5	113727.1	113671.8	113800.0	108383.6	112791.5	115583.8	126601.7	5	66	16
+ROW	zsab-new-mac-z	87	signing-key	ours	95565.4	95558.5	95438.1	95694.6	94487.7	94895.5	98057.9	113110.0	5	79	16

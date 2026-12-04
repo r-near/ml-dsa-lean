@@ -1,0 +1,26 @@
+# Each driver of rebuilt-driver-sha256.txt, and the files of ../zeroize-stack-c53ee71/ that record its SHA-256
+# (driver-sha256.txt there: the ELFs its ZEROIZE=1 reruns analyzed; rebuilt-driver-sha256.txt there: its rebuilt drivers).
+new/aarch64-noneon/aarch64-unknown-linux-gnu.driver 9b1f987476fc9fc0  rebuilt-driver-sha256.txt
+new/avx2/x86_64-unknown-linux-gnu.driver 6147eb0803a3ede2  rebuilt-driver-sha256.txt
+new/default-zeroize/x86_64-unknown-linux-gnu.driver 3860557e1d46d09e  none
+new/default/riscv32imac-unknown-none-elf.driver 70f1560a10b7e211  rebuilt-driver-sha256.txt
+new/default/thumbv7em-none-eabihf.driver 4be89fed8417ce03  rebuilt-driver-sha256.txt
+new/default/x86_64-unknown-linux-gnu.driver c0ac73e6067e7aef  rebuilt-driver-sha256.txt
+new/nearcore-avx2/x86_64-unknown-linux-gnu.driver d545314ff4f48502  rebuilt-driver-sha256.txt
+new/nearcore-exact-novec-zeroize/x86_64-unknown-linux-gnu.driver d2c7fabc5f5e24df  driver-sha256.txt rebuilt-driver-sha256.txt
+new/nearcore-exact-novec/x86_64-unknown-linux-gnu.driver 92ef5ef2e94c3f8f  rebuilt-driver-sha256.txt
+new/nearcore-exact/x86_64-unknown-linux-gnu.driver 727ba9f85430a464  rebuilt-driver-sha256.txt
+new/nearcore-novec/x86_64-unknown-linux-gnu.driver 1791ed25f1889c26  rebuilt-driver-sha256.txt
+new/nearcore/x86_64-unknown-linux-gnu.driver 86765f474e20971a  rebuilt-driver-sha256.txt
+old/aarch64-noneon/aarch64-unknown-linux-gnu.driver 9b1f987476fc9fc0  rebuilt-driver-sha256.txt
+old/avx2/x86_64-unknown-linux-gnu.driver 6147eb0803a3ede2  rebuilt-driver-sha256.txt
+old/default-zeroize/x86_64-unknown-linux-gnu.driver c3071eb63500e40f  driver-sha256.txt rebuilt-driver-sha256.txt
+old/default/riscv32imac-unknown-none-elf.driver 70f1560a10b7e211  rebuilt-driver-sha256.txt
+old/default/thumbv7em-none-eabihf.driver 4be89fed8417ce03  rebuilt-driver-sha256.txt
+old/default/x86_64-unknown-linux-gnu.driver c0ac73e6067e7aef  rebuilt-driver-sha256.txt
+old/nearcore-avx2/x86_64-unknown-linux-gnu.driver d545314ff4f48502  rebuilt-driver-sha256.txt
+old/nearcore-exact-novec-zeroize/x86_64-unknown-linux-gnu.driver d2c7fabc5f5e24df  driver-sha256.txt rebuilt-driver-sha256.txt
+old/nearcore-exact-novec/x86_64-unknown-linux-gnu.driver 92ef5ef2e94c3f8f  rebuilt-driver-sha256.txt
+old/nearcore-exact/x86_64-unknown-linux-gnu.driver 727ba9f85430a464  rebuilt-driver-sha256.txt
+old/nearcore-novec/x86_64-unknown-linux-gnu.driver 1791ed25f1889c26  rebuilt-driver-sha256.txt
+old/nearcore/x86_64-unknown-linux-gnu.driver 86765f474e20971a  rebuilt-driver-sha256.txt

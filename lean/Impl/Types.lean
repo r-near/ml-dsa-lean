@@ -46,7 +46,7 @@ structure keccak.Shake where
   rate : Std.Usize
 
 /-- [ml_dsa_lean::sign::PreparedSk]
-    Source: 'src/sign.rs', lines 324:0-337:1
+    Source: 'src/sign.rs', lines 315:0-328:1
     Visibility: public -/
 structure sign.PreparedSk (K : Std.Usize) (L : Std.Usize) where
   a_hat : Array (Array (Array Std.U32 256#usize) L) K
@@ -57,7 +57,7 @@ structure sign.PreparedSk (K : Std.Usize) (L : Std.Usize) where
   tr : Array Std.U8 64#usize
 
 /-- [ml_dsa_lean::encode::SecretKey]
-    Source: 'src/encode.rs', lines 246:0-253:1
+    Source: 'src/encode.rs', lines 240:0-247:1
     Visibility: public -/
 structure encode.SecretKey (K : Std.Usize) (L : Std.Usize) where
   rho : Array Std.U8 32#usize

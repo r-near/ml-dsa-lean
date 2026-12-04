@@ -1,0 +1,86 @@
+diff --git a/src/keccak.rs b/src/keccak.rs
+index 34a7f07..e31fd07 100644
+--- a/src/keccak.rs
++++ b/src/keccak.rs
+@@ -187,15 +187,14 @@ impl Shake {
+     /// Zeroizes the sponge: the 25 state lanes and the position. Only compiled with the `zeroize` feature. Code that
+     /// absorbs or squeezes a secret calls it after the sponge's last use. A `Drop` impl would do the same, but Aeneas does
+     /// not model `Drop`, so the call is explicit. The assignments are extracted and proved to zero the state and the
+-    /// position (`lean/ProofsZ/Wipe.lean`); the barrier and the volatile writes after them (`cfg(not(miri))`, outside the
+-    /// extraction, as in `crate::wipe`, which says why the barrier is there) write the same zeros again.
++    /// position (`lean/ProofsZ/Wipe.lean`); the volatile writes after them (`cfg(not(miri))`, outside the extraction, as
++    /// in `crate::wipe`) write the same zeros again.
+     #[cfg(feature = "zeroize")]
+     pub fn wipe(&mut self) {
+         self.state = [0u64; 25];
+         self.pos = 0;
+         #[cfg(not(miri))]
+         {
+-            zeroize::optimization_barrier(self);
+             zeroize::Zeroize::zeroize(&mut self.state);
+             zeroize::Zeroize::zeroize(&mut self.pos);
+         }
+diff --git a/src/wipe.rs b/src/wipe.rs
+index 69153b9..7bbb42c 100644
+--- a/src/wipe.rs
++++ b/src/wipe.rs
+@@ -2,52 +2,34 @@
+ //!
+ //! Each function assigns zeros to its whole buffer, which is extracted (`lean/ImplZ`) and proved to leave the buffer all
+ //! zero (`lean/ProofsZ/Wipe.lean`). Then, outside the extraction (`cfg(not(miri))`; the extraction runs with `--cfg miri`),
+-//! it runs `zeroize::optimization_barrier` and then `zeroize::Zeroize::zeroize` over the same buffer. The volatile writes are
+-//! what the optimizer must not remove as dead stores, and they write zeros over a buffer that is already zero, so they change
+-//! no value: the value the proved model computes is the value the shipped code computes.
+-//!
+-//! The barrier (an empty `asm!` that takes the buffer's address and may read it) separates the plain assignment from the
+-//! volatile writes. Without it, LLVM 22.1.2 (rustc 1.95.0, nearcore's toolchain) deletes the volatile writes of
+-//! `wipe_bytes::<8>` (the sign bits of `sample_in_ball`) together with the assignment before them: its dead-store elimination
+-//! merges a later, overlapping constant store into an earlier one without checking that the later one is volatile. LLVM 23
+-//! keeps them, and the barrier keeps them on both (checkct/results/zeroize-stack-b53758e/README.md, section 3).
++//! it runs `zeroize::Zeroize::zeroize` over the same buffer. Its volatile writes are what the optimizer cannot remove as
++//! dead stores, and they write zeros over a buffer that is already zero, so they change no value: the value the proved
++//! model computes is the value the shipped code computes.
+ 
+ /// Writes zeros over every byte of `x`.
+ pub(crate) fn wipe_bytes<const N: usize>(x: &mut [u8; N]) {
+     *x = [0u8; N];
+     #[cfg(not(miri))]
+-    {
+-        zeroize::optimization_barrier(x);
+-        zeroize::Zeroize::zeroize(x);
+-    }
++    zeroize::Zeroize::zeroize(x);
+ }
+ 
+ /// Writes zeros over every coefficient of the polynomial `x`.
+ pub(crate) fn wipe_poly(x: &mut [u32; 256]) {
+     *x = [0u32; 256];
+     #[cfg(not(miri))]
+-    {
+-        zeroize::optimization_barrier(x);
+-        zeroize::Zeroize::zeroize(x);
+-    }
++    zeroize::Zeroize::zeroize(x);
+ }
+ 
+ /// Writes zeros over every coefficient of the K polynomials of `x`.
+ pub(crate) fn wipe_vec<const K: usize>(x: &mut [[u32; 256]; K]) {
+     *x = [[0u32; 256]; K];
+     #[cfg(not(miri))]
+-    {
+-        zeroize::optimization_barrier(x);
+-        zeroize::Zeroize::zeroize(x);
+-    }
++    zeroize::Zeroize::zeroize(x);
+ }
+ 
+ /// Writes `false` over every entry of the K hint vectors of `x`.
+ pub(crate) fn wipe_hint<const K: usize>(x: &mut [[bool; 256]; K]) {
+     *x = [[false; 256]; K];
+     #[cfg(not(miri))]
+-    {
+-        zeroize::optimization_barrier(x);
+-        zeroize::Zeroize::zeroize(x);
+-    }
++    zeroize::Zeroize::zeroize(x);
+ }

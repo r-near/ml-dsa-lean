@@ -10,3 +10,8 @@ path = "src/main.rs"
 
 [dependencies]
 ml-dsa-lean = { path = "../../.." }
+
+[features]
+# The `zeroize` build: the api functions are the stack-clearing wrappers, inlined into the exported `stk_*` callers, and the
+# walk roots at their never-inlined shims (tools/stack/clear/static-bound.sh).
+zeroize = ["ml-dsa-lean/zeroize"]

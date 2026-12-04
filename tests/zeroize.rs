@@ -6,7 +6,8 @@
 //!    result, then read the painted region back (the library's own dead frames) and search it for copies of the
 //!    secrets: K, the decoded s1/s2/t0, their NTT forms, KeyGen's intermediates t = Â·s1 + s2, Â ∘ NTT(s1) and
 //!    NTT⁻¹(Â ∘ NTT(s1)) (with the public Â, either gives s1), the packed forms η − s1, η − s2 and 2¹² − t0 that
-//!    skEncode writes, and the derived seeds ρ′ and ρ″. A copy in the caller's own
+//!    skEncode writes, the derived seeds ρ′ and ρ″, and the sign bits of SampleInBall (called on its own, as an
+//!    attempt calls it, in `stack_residue_attempt_sample_in_ball`). A copy in the caller's own
 //!    frame (the returned struct, which is moved around by the compiler) is outside the scanned region and is the
 //!    caller's concern, as `PreparedSk`'s documentation says.
 //! 3. `shake_wipe_zeroes_the_sponge`: `Shake::wipe` zeroes the sponge.
@@ -485,6 +486,29 @@ macro_rules! residue_tests {
             #[test]
             fn stack_residue_attempt_accepted() {
                 attempt_residue(Outcome::Accepted);
+            }
+
+            #[inline(never)]
+            fn exp_sample_in_ball(rho: &[u8], needles: &[Needle]) -> Vec<(String, usize)> {
+                // Called through a function pointer so that it runs in its own frame, below this one (in the scanned region).
+                let f: fn(&Params, &[u8]) -> [u32; 256] = black_box(sample_in_ball);
+                paint();
+                let c = black_box(f(&$p, rho));
+                let hits = scan(needles);
+                black_box(&c);
+                hits
+            }
+
+            /// SampleInBall (Algorithm 29) called directly, as an attempt calls it with its c̃, then a scan for its sign bits
+            /// s = H(ρ)[0..8], which it wipes (`crate::wipe::wipe_bytes`) together with its sponge. Named as an attempt scan:
+            /// it is a piece of the attempt, which no stack-clearing api wrapper covers.
+            #[test]
+            fn stack_residue_attempt_sample_in_ball() {
+                let rho: Vec<u8> = (0..$p.c_tilde_len).map(|i| (i as u8).wrapping_mul(29).wrapping_add(11)).collect();
+                let needles = vec![Needle { label: "sign_bits".into(), bytes: shake256(&[&rho], 8) }];
+                let hits = exp_sample_in_ball(&rho, &needles);
+                let bad = report(concat!(stringify!($set), " sample_in_ball"), &hits);
+                assert!(bad.is_empty(), "secret residue on the stack after sample_in_ball: {bad:?}");
             }
 
             #[test]

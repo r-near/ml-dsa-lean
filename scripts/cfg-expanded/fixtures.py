@@ -4,8 +4,9 @@ Each attack is a pair of crate trees built from the repository's own src/, Cargo
   A  the clean tree: the repository itself (base "head"), or the repository plus a construct a reviewer would accept
      (base "probes": audited probe functions appended to src/field.rs; base "opaque-module": the non-Miri
      `field::opaque_u32` moved into an out-of-line module);
-  B  A plus the attack: valid Rust that changes what a shipped build compiles without changing what the extraction
-     (`--cfg miri`, no features) sees.
+  B  A plus the attack: valid Rust that changes what a shipped build compiles without changing what its reference sees
+     (the extraction, `--cfg miri`, with no features for a configuration without zeroize and with `--features zeroize`
+     for one with it), or that makes the zeroize extraction see something other than what the zeroize builds ship.
 The gate must pass on A (with the committed baseline for "head", with a baseline recorded on A otherwise) and fail on B,
 and B's failure output must contain every one of the attack's needles: the item or the reason the attack is caught for.
 
@@ -14,7 +15,8 @@ Every edit is an exact-text substitution that must apply exactly once: if the so
 
 The attacks are the reproductions of the cfg audit (the holes found in scripts/cfg_inventory.py, the two bypasses fixed in
 1d104f4, the probes for conjunctions and custom cfg names) and of the end-to-end audit (H-E2E-1, a non-empty
-`[features] default`; H-E2E-3, a cfg-gated out-of-line module).
+`[features] default`; H-E2E-3, a cfg-gated out-of-line module), and the attacks on the second reference, the zeroize
+extraction (lean/ImplZ).
 """
 import shutil
 from pathlib import Path
@@ -178,17 +180,52 @@ def debug_assert(t):
 
 
 def move_zeroize_stmt(t):
-    """Moving a cfg statement within its function: Sign's attempt wipes `c` before copying it to `c_hat`, so the
-    zeroize build signs with a zero challenge."""
-    sub(t / 'src/sign.rs', '''    #[cfg(feature = "zeroize")]
-    let mut c_hat = c;
-    #[cfg(feature = "zeroize")]
-    zeroize::Zeroize::zeroize(&mut c);
-''', '''    #[cfg(feature = "zeroize")]
-    zeroize::Zeroize::zeroize(&mut c);
-    #[cfg(feature = "zeroize")]
-    let mut c_hat = c;
+    """Moving a cfg statement within its function: each stack-clearing wrapper of src/api_cleared.rs clears the stack
+    before it calls its shim instead of after, so the call's frames are left behind. The clearing is `cfg(not(miri))`,
+    outside the zeroize extraction, so only this gate sees it.
+
+    (This case used to move the wipe of `c` before `let mut c_hat = c` in Sign's attempt. That code is `cfg(feature =
+    "zeroize")` only, which the zeroize extraction (lean/ImplZ) now sees: the move changes the shipped zeroize builds and
+    XZ alike, so it is inside the extracted, proved code (lean/ProofsZ proves ImplZ's attempt equal to Impl's) and
+    outside what this gate checks; this self-test does not exercise that.)"""
+    sub(t / 'src/api_cleared.rs', '''                #[cfg_attr(miri, allow(unused_mut))]
+                let mut r = shims::$name($($a),*);
+                #[cfg(not(miri))]
+                {
+                    black_box(&mut r);
+                    zeroize::zeroize_stack::<{ stack_clear_bytes::$name }>();
+                }
+''', '''                #[cfg(not(miri))]
+                zeroize::zeroize_stack::<{ stack_clear_bytes::$name }>();
+                #[cfg_attr(miri, allow(unused_mut))]
+                let mut r = shims::$name($($a),*);
+                #[cfg(not(miri))]
+                {
+                    black_box(&mut r);
+                }
 ''')
+
+
+def wipe_volatile_dropped(t):
+    """The zeroize build's most likely regression: the barrier and the volatile writes of `wipe_bytes` dropped, which
+    leaves only the assignment of zeros the optimizer may remove as a dead store. The shipped text then equals the zeroize
+    extraction's, so the reviewed difference vanishes."""
+    sub(t / 'src/wipe.rs', '''    *x = [0u8; N];
+    #[cfg(not(miri))]
+    {
+        zeroize::optimization_barrier(x);
+        zeroize::Zeroize::zeroize(x);
+    }
+''', '''    *x = [0u8; N];
+''')
+
+
+def zeroize_extraction_differs(t):
+    """An item that differs between the shipped zeroize builds and the zeroize extraction but not between them and the
+    default extraction: only `miri` with `zeroize` (XZ) imports the real opaque_u32, every shipped build and X import a
+    function that returns 0. Compared with X, as before the second reference, every configuration matches; compared
+    with XZ, the 32 zeroize configurations differ."""
+    _conjunction('not(all(miri, feature = "zeroize"))')(t)
 
 
 def _precursor(lit):
@@ -378,13 +415,22 @@ ATTACKS = [
     ('dollar-cfg', 'head', dollar_cfg, ['`mod rounding::use ', USE_SWAP]),
     ('raw-prefix-after-ident', 'head', raw_prefix_after_ident, ['`mod rounding::use ', USE_SWAP]),
     ('debug-assert', 'head', debug_assert, [item('mod field::fn ct_select'), 'release']),
-    ('move-zeroize-stmt', 'head', move_zeroize_stmt, [item('mod sign::fn attempt'), 'zeroize']),
+    ('move-zeroize-stmt', 'head', move_zeroize_stmt,
+     [item('mod api::fn sign_44'), 'changed:', 'host-release-[zeroize]', 'zeroize_stack']),
+    ('wipe-volatile-dropped', 'head', wipe_volatile_dropped,
+     ['no longer differs', item('mod wipe::fn wipe_bytes'), '32 configuration(s)', 'extraction-zeroize']),
+    ('zeroize-extraction-differs', 'head', zeroize_extraction_differs,
+     ['`mod rounding::use ', USE_SWAP, '32 configuration(s)', 'host-release-[zeroize]', 'extraction-zeroize']),
     ('known-1d104f4-quote-char', 'head', _precursor("'\\\"'"), ['`mod rounding::use ', USE_SWAP]),
     ('known-1d104f4-backslash-char', 'head', _precursor("'\\\\'"), ['`mod rounding::use ', USE_SWAP]),
     ('conj-avx2-not-zeroize', 'head', _conjunction('all(feature = "avx2", not(feature = "zeroize"))'),
      ['`mod rounding::use ', USE_SWAP, 'host-release-[avx2]']),
+    # XZ (dev, zeroize) takes the swapped import itself, so the dev zeroize builds match it and the swap is inside the
+    # extracted code (lean/ImplZ), outside this gate; the release zeroize builds, which import the real one, differ from it.
     ('conj-debug-zeroize', 'head', _conjunction('all(debug_assertions, feature = "zeroize")'),
-     ['`mod rounding::use ', USE_SWAP, 'host-dev-[zeroize]']),
+     ['`mod rounding::use ', USE_SWAP, 'host-release-[zeroize]', 'extraction-zeroize']),
+    ('conj-release-zeroize', 'head', _conjunction('all(not(debug_assertions), feature = "zeroize")'),
+     ['`mod rounding::use ', USE_SWAP, 'host-release-[zeroize]', 'extraction-zeroize']),
     ('custom-cfg', 'head', custom_cfg, ['audit_custom', 'expansion extraction failed']),
     ('custom-cfg-declared', 'head', custom_cfg_declared, ['[lints] table']),
     ('custom-cfg-allowed', 'head', custom_cfg_allowed, ['audit_custom', 'incompatible with previous forbid']),
@@ -412,7 +458,7 @@ ATTACKS = [
 
 
 # Attacks checked in normal mode (every configuration expanded) instead of fail-fast mode.
-NORMAL_MODE = {'barrier-dropped-inline'}
+NORMAL_MODE = {'barrier-dropped-inline', 'wipe-volatile-dropped', 'zeroize-extraction-differs'}
 
 
 def copy_crate(repo, dest):

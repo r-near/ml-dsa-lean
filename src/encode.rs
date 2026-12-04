@@ -127,10 +127,7 @@ fn pack_signed(w: &[u32; 256], b: u32, c: usize, out: &mut [u8]) {
     }
     bit_pack(&t, c, out);
     #[cfg(feature = "zeroize")]
-    {
-        use zeroize::Zeroize;
-        t.zeroize();
-    }
+    crate::wipe::wipe_poly(&mut t);
 }
 /// Algorithm 19 BitUnpack with a = b − 1 or a = b, written into `w` (every entry is overwritten): w[i] = b − z[i]
 /// for the c-bit fields z of `v`. The secret-key decoder passes the destination polynomial itself, so a decoded
@@ -146,10 +143,7 @@ fn unpack_signed_into(v: &[u8], b: u32, c: usize, w: &mut [u32; 256]) {
         i += 1;
     }
     #[cfg(feature = "zeroize")]
-    {
-        use zeroize::Zeroize;
-        z.zeroize();
-    }
+    crate::wipe::wipe_poly(&mut z);
 }
 /// `unpack_signed_into` returning a fresh polynomial. For public inputs (the signature's z); the secret-key
 /// decoders use `unpack_signed_into`.
@@ -330,10 +324,7 @@ fn eta_block_bad(p: &Params, v: &[u8]) -> u32 {
     let bad = poly_eta_bad(&w, p.eta);
     // `w` holds a decoded s1 or s2 polynomial of a stored secret key.
     #[cfg(feature = "zeroize")]
-    {
-        use zeroize::Zeroize;
-        w.zeroize();
-    }
+    crate::wipe::wipe_poly(&mut w);
     bad
 }
 

@@ -1,0 +1,194 @@
+== 1. sample_in_ball, every instruction after the last jump before its ret
+## default-zeroize (ELF c3071eb63500e40f87b003c6c936d68ee2240a97f3501ef3da3ece39d2b86356)
+  240ddc:	lea    0x10(%rsp),%rdi
+  240de1:	call   220fd0 <<driver::keccak::Shake>::wipe>
+  240de6:	movq   $0x0,0x8(%rsp)
+  240def:	lea    0x8(%rsp),%rax
+  240df4:	movb   $0x0,0x8(%rsp)
+  240df9:	movb   $0x0,0x9(%rsp)
+  240dfe:	movb   $0x0,0xa(%rsp)
+  240e03:	movb   $0x0,0xb(%rsp)
+  240e08:	movb   $0x0,0xc(%rsp)
+  240e0d:	movb   $0x0,0xd(%rsp)
+  240e12:	movb   $0x0,0xe(%rsp)
+  240e17:	movb   $0x0,0xf(%rsp)
+  240e1c:	mov    %rbx,%rax
+  240e1f:	add    $0xe8,%rsp
+  240e26:	pop    %rbx
+  240e27:	pop    %r12
+  240e29:	pop    %r13
+  240e2b:	pop    %r14
+  240e2d:	pop    %r15
+  240e2f:	pop    %rbp
+  240e30:	ret
+## nearcore-exact-zeroize (ELF 8cbdd6ddddd078289e71d54d0edc9acb8167fbbaef4b3fa970a0514ec29d360a)
+  26ab96:	mov    $0x19,%esi
+  26ab9b:	call   27de06 <core::panicking::panic_bounds_check>
+  26aba0:	vxorps %xmm0,%xmm0,%xmm0
+  26aba4:	vmovups %ymm0,0xc0(%rsp)
+  26abad:	vmovups %ymm0,0xb0(%rsp)
+  26abb6:	vmovups %ymm0,0x90(%rsp)
+  26abbf:	vmovups %ymm0,0x70(%rsp)
+  26abc5:	vmovups %ymm0,0x50(%rsp)
+  26abcb:	vmovups %ymm0,0x30(%rsp)
+  26abd1:	vmovups %ymm0,0x10(%rsp)
+  26abd7:	lea    0x10(%rsp),%rax
+  26abdc:	movq   $0x0,0x10(%rsp)
+  26abe5:	movq   $0x0,0x18(%rsp)
+  26abee:	movq   $0x0,0x20(%rsp)
+  26abf7:	movq   $0x0,0x28(%rsp)
+  26ac00:	movq   $0x0,0x30(%rsp)
+  26ac09:	movq   $0x0,0x38(%rsp)
+  26ac12:	movq   $0x0,0x40(%rsp)
+  26ac1b:	movq   $0x0,0x48(%rsp)
+  26ac24:	movq   $0x0,0x50(%rsp)
+  26ac2d:	movq   $0x0,0x58(%rsp)
+  26ac36:	movq   $0x0,0x60(%rsp)
+  26ac3f:	movq   $0x0,0x68(%rsp)
+  26ac48:	movq   $0x0,0x70(%rsp)
+  26ac51:	movq   $0x0,0x78(%rsp)
+  26ac5a:	movq   $0x0,0x80(%rsp)
+  26ac66:	movq   $0x0,0x88(%rsp)
+  26ac72:	movq   $0x0,0x90(%rsp)
+  26ac7e:	movq   $0x0,0x98(%rsp)
+  26ac8a:	movq   $0x0,0xa0(%rsp)
+  26ac96:	movq   $0x0,0xa8(%rsp)
+  26aca2:	movq   $0x0,0xb0(%rsp)
+  26acae:	movq   $0x0,0xb8(%rsp)
+  26acba:	movq   $0x0,0xc0(%rsp)
+  26acc6:	movq   $0x0,0xc8(%rsp)
+  26acd2:	movq   $0x0,0xd0(%rsp)
+  26acde:	movq   $0x0,0xd8(%rsp)
+  26acea:	movq   $0x0,0x8(%rsp)
+  26acf3:	lea    0x8(%rsp),%rax
+  26acf8:	movb   $0x0,0x8(%rsp)
+  26acfd:	movb   $0x0,0x9(%rsp)
+  26ad02:	movb   $0x0,0xa(%rsp)
+  26ad07:	movb   $0x0,0xb(%rsp)
+  26ad0c:	movb   $0x0,0xc(%rsp)
+  26ad11:	movb   $0x0,0xd(%rsp)
+  26ad16:	movb   $0x0,0xe(%rsp)
+  26ad1b:	movb   $0x0,0xf(%rsp)
+  26ad20:	add    $0xe8,%rsp
+  26ad27:	pop    %rbx
+  26ad28:	pop    %r12
+  26ad2a:	pop    %r13
+  26ad2c:	pop    %r14
+  26ad2e:	pop    %r15
+  26ad30:	pop    %rbp
+  26ad31:	vzeroupper
+  26ad34:	ret
+## nearcore-exact-novec-zeroize (ELF d2c7fabc5f5e24dff261ce442da41ffefd70f7c469f0680b118f31e4e570b75b)
+  259956:	mov    $0x19,%esi
+  25995b:	call   264d46 <core::panicking::panic_bounds_check>
+  259960:	vxorps %xmm0,%xmm0,%xmm0
+  259964:	vmovups %ymm0,0xc0(%rsp)
+  25996d:	vmovups %ymm0,0xb0(%rsp)
+  259976:	vmovups %ymm0,0x90(%rsp)
+  25997f:	vmovups %ymm0,0x70(%rsp)
+  259985:	vmovups %ymm0,0x50(%rsp)
+  25998b:	vmovups %ymm0,0x30(%rsp)
+  259991:	vmovups %ymm0,0x10(%rsp)
+  259997:	lea    0x10(%rsp),%rax
+  25999c:	movq   $0x0,0x10(%rsp)
+  2599a5:	movq   $0x0,0x18(%rsp)
+  2599ae:	movq   $0x0,0x20(%rsp)
+  2599b7:	movq   $0x0,0x28(%rsp)
+  2599c0:	movq   $0x0,0x30(%rsp)
+  2599c9:	movq   $0x0,0x38(%rsp)
+  2599d2:	movq   $0x0,0x40(%rsp)
+  2599db:	movq   $0x0,0x48(%rsp)
+  2599e4:	movq   $0x0,0x50(%rsp)
+  2599ed:	movq   $0x0,0x58(%rsp)
+  2599f6:	movq   $0x0,0x60(%rsp)
+  2599ff:	movq   $0x0,0x68(%rsp)
+  259a08:	movq   $0x0,0x70(%rsp)
+  259a11:	movq   $0x0,0x78(%rsp)
+  259a1a:	movq   $0x0,0x80(%rsp)
+  259a26:	movq   $0x0,0x88(%rsp)
+  259a32:	movq   $0x0,0x90(%rsp)
+  259a3e:	movq   $0x0,0x98(%rsp)
+  259a4a:	movq   $0x0,0xa0(%rsp)
+  259a56:	movq   $0x0,0xa8(%rsp)
+  259a62:	movq   $0x0,0xb0(%rsp)
+  259a6e:	movq   $0x0,0xb8(%rsp)
+  259a7a:	movq   $0x0,0xc0(%rsp)
+  259a86:	movq   $0x0,0xc8(%rsp)
+  259a92:	movq   $0x0,0xd0(%rsp)
+  259a9e:	movq   $0x0,0xd8(%rsp)
+  259aaa:	movq   $0x0,0x8(%rsp)
+  259ab3:	lea    0x8(%rsp),%rax
+  259ab8:	movb   $0x0,0x8(%rsp)
+  259abd:	movb   $0x0,0x9(%rsp)
+  259ac2:	movb   $0x0,0xa(%rsp)
+  259ac7:	movb   $0x0,0xb(%rsp)
+  259acc:	movb   $0x0,0xc(%rsp)
+  259ad1:	movb   $0x0,0xd(%rsp)
+  259ad6:	movb   $0x0,0xe(%rsp)
+  259adb:	movb   $0x0,0xf(%rsp)
+  259ae0:	add    $0xe8,%rsp
+  259ae7:	pop    %rbx
+  259ae8:	pop    %r12
+  259aea:	pop    %r13
+  259aec:	pop    %r14
+  259aee:	pop    %r15
+  259af0:	pop    %rbp
+  259af1:	vzeroupper
+  259af4:	ret
+== 2. <driver::keccak::Shake>::wipe of the default zeroize ELF
+0000000000220fd0 <<driver::keccak::Shake>::wipe>:
+  220fd0:	xorps  %xmm0,%xmm0
+  220fd3:	movups %xmm0,0xc0(%rdi)
+  220fda:	movups %xmm0,0xb0(%rdi)
+  220fe1:	movups %xmm0,0xa0(%rdi)
+  220fe8:	movups %xmm0,0x90(%rdi)
+  220fef:	movups %xmm0,0x80(%rdi)
+  220ff6:	movups %xmm0,0x70(%rdi)
+  220ffa:	movups %xmm0,0x60(%rdi)
+  220ffe:	movups %xmm0,0x50(%rdi)
+  221002:	movups %xmm0,0x40(%rdi)
+  221006:	movups %xmm0,0x30(%rdi)
+  22100a:	movups %xmm0,0x20(%rdi)
+  22100e:	movups %xmm0,0x10(%rdi)
+  221012:	movups %xmm0,(%rdi)
+  221015:	movq   $0x0,(%rdi)
+  22101c:	movq   $0x0,0x8(%rdi)
+  221024:	movq   $0x0,0x10(%rdi)
+  22102c:	movq   $0x0,0x18(%rdi)
+  221034:	movq   $0x0,0x20(%rdi)
+  22103c:	movq   $0x0,0x28(%rdi)
+  221044:	movq   $0x0,0x30(%rdi)
+  22104c:	movq   $0x0,0x38(%rdi)
+  221054:	movq   $0x0,0x40(%rdi)
+  22105c:	movq   $0x0,0x48(%rdi)
+  221064:	movq   $0x0,0x50(%rdi)
+  22106c:	movq   $0x0,0x58(%rdi)
+  221074:	movq   $0x0,0x60(%rdi)
+  22107c:	movq   $0x0,0x68(%rdi)
+  221084:	movq   $0x0,0x70(%rdi)
+  22108c:	movq   $0x0,0x78(%rdi)
+  221094:	movq   $0x0,0x80(%rdi)
+  22109f:	movq   $0x0,0x88(%rdi)
+  2210aa:	movq   $0x0,0x90(%rdi)
+  2210b5:	movq   $0x0,0x98(%rdi)
+  2210c0:	movq   $0x0,0xa0(%rdi)
+  2210cb:	movq   $0x0,0xa8(%rdi)
+  2210d6:	movq   $0x0,0xb0(%rdi)
+  2210e1:	movq   $0x0,0xb8(%rdi)
+  2210ec:	movq   $0x0,0xc0(%rdi)
+  2210f7:	movq   $0x0,0xc8(%rdi)
+  221102:	ret
+  221103:	int3
+  221104:	int3
+  221105:	int3
+  221106:	int3
+  221107:	int3
+  221108:	int3
+  221109:	int3
+  22110a:	int3
+  22110b:	int3
+  22110c:	int3
+  22110d:	int3
+  22110e:	int3
+  22110f:	int3
+POST-READS END

@@ -1,0 +1,18 @@
+Summary:
+  driver  x86_64-unknown-linux-gnu  driver::keygen::zeroize_probes::whole_pk_from_sk_65  unknown
+      sha256: elf f43432860723d7175d966052effd33f2d11a43dd1906490d6f2800d7b9b36705 script 209f16c1fdddb4399c932816eb042c20fef50e75741899159f34425d28c28c83
+      last: 2227044 [sse:step] 0x24af2f unsupported              	# <_RINvNtCshaboXtuPwvW_6driver6keygen10pk_from_skKj6_Kj5_EB4_> + 0x70cf
+      stat: pending paths                    0
+      stat: branching points                 171296
+      stat: visited instructions (unrolled)  2227044
+      stat: [checkct:info] 177359 / 177359 control flow checks pass
+      stat: [checkct:info] 733092 / 733092 memory access checks pass
+      stat: [checkct:info] 0 / 0 division checks pass
+      note: 1 [sse:error] Cut path 0 (uninterpreted "KO") @ 0x24af2f
+      note: 1 [sse:debug] trying to load debug symbols at x86_64-unknown-linux-gnu/release/driver.debug
+      note: 1 [sse:debug] trying to load debug symbols at x86_64-unknown-linux-gnu/release/.debug/driver.debug
+      note: 1 [sse:debug] trying to load debug symbols at /usr/lib/debug/x86_64-unknown-linux-gnu/release/driver.debug
+      note: 1 [sse:debug] Running SSE on x86_64-unknown-linux-gnu/release/driver
+      note: 1 [checkct:warning] Exploration is incomplete:
+      note: 1 [checkct:result] Program status is : unknown (75.174)
+      note: 1 LASTSTEP 2227044 [sse:step] 0x24af2f unsupported              	# <_RINvNtCshaboXtuPwvW_6driver6keygen10pk_from_skKj6_Kj5_EB4_> + 0x70cf

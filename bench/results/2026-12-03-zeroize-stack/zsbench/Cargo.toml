@@ -1,0 +1,25 @@
+[package]
+name = "zsbench"
+version = "0.0.0"
+edition = "2024"
+publish = false
+description = "pk_from_sk and signing_key timing on top of bench/'s measure(); same ROW format as bench/src/bin/bench.rs"
+
+[dependencies]
+ml-dsa-lean = { path = "../../../.." }
+ml-dsa-bench = { path = "../../.." }
+
+[features]
+zeroize = ["ml-dsa-lean/zeroize"]
+
+[workspace]
+
+[profile.release]
+debug = false
+
+[profile.nearcore]
+inherits = "release"
+opt-level = 3
+lto = "fat"
+codegen-units = 1
+panic = "abort"

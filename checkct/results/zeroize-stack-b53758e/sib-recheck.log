@@ -1,0 +1,201 @@
+sib-recheck start 2026-12-04 05:06:05
+src/, Cargo.toml, Cargo.lock = b53758e (16 files under src/)
+run-select exit 0
+zeroize feature enabled (zeroize =1.9.1); driver manifest: zeroize = { version = "=1.9.1", default-features = false, optional = true } zeroize = ["dep:zeroize"] default = ["zeroize"] 
+driver .comment (x86_64-unknown-linux-gnu): rustc version 1.95.0 (59807616e 2026-04-14)|Linker: LLD 22.1.2 (/checkout/src/llvm-project/llvm 1cb4e3833c1919c2e6fb579a23ac0e2b22587b7e)|
+selected 1 probes
+done x86_64-unknown-linux-gnu driver::zeroize_probes::shake_wipe secure
+rebuilt ELF 600940e121a613bf0e6aa7a248d63802cad636952ead58f6ea3b97013642d7fe
+= the ELF of job zstack-5 (x86_64-nearcore-exact-novec-zeroize)
+== 1. driver::sampling::sample_in_ball, in full (152 instructions)
+000000000025d9c0 <driver::sampling::sample_in_ball>:
+  25d9c0:	push   %rbp
+  25d9c1:	push   %r15
+  25d9c3:	push   %r14
+  25d9c5:	push   %r13
+  25d9c7:	push   %r12
+  25d9c9:	push   %rbx
+  25d9ca:	sub    $0xe8,%rsp
+  25d9d1:	mov    %rcx,%r15
+  25d9d4:	mov    %rdx,%r12
+  25d9d7:	mov    %rsi,%rbx
+  25d9da:	mov    %rdi,%r14
+  25d9dd:	mov    $0x400,%edx
+  25d9e2:	xor    %esi,%esi
+  25d9e4:	call   *0xc8de(%rip)        # 26a2c8 <memset+0x1048>
+  25d9ea:	vxorps %xmm0,%xmm0,%xmm0
+  25d9ee:	vmovups %ymm0,0xc0(%rsp)
+  25d9f7:	vmovups %ymm0,0xb0(%rsp)
+  25da00:	vmovups %ymm0,0x90(%rsp)
+  25da09:	vmovups %ymm0,0x70(%rsp)
+  25da0f:	vmovups %ymm0,0x50(%rsp)
+  25da15:	vmovups %ymm0,0x30(%rsp)
+  25da1b:	vmovups %ymm0,0x10(%rsp)
+  25da21:	movq   $0x88,0xe0(%rsp)
+  25da2d:	lea    0x10(%rsp),%rdi
+  25da32:	mov    %r12,%rsi
+  25da35:	mov    %r15,%rdx
+  25da38:	vzeroupper
+  25da3b:	call   22d940 <<driver::keccak::Shake>::absorb>
+  25da40:	mov    0xd8(%rsp),%rax
+  25da48:	mov    %rax,%rdi
+  25da4b:	shr    $0x3,%rdi
+  25da4f:	cmp    $0xc8,%rax
+  25da55:	jae    25dbb6 <driver::sampling::sample_in_ball+0x1f6>
+  25da5b:	shl    $0x3,%eax
+  25da5e:	mov    $0x1f,%ecx
+  25da63:	shlx   %rax,%rcx,%rax
+  25da68:	xor    %rax,0x10(%rsp,%rdi,8)
+  25da6d:	mov    0xe0(%rsp),%rcx
+  25da75:	test   %rcx,%rcx
+  25da78:	je     25dce0 <driver::sampling::sample_in_ball+0x320>
+  25da7e:	lea    -0x1(%rcx),%rax
+  25da82:	mov    %rax,%rdi
+  25da85:	shr    $0x3,%rdi
+  25da89:	cmp    $0xc9,%rcx
+  25da90:	jae    25dbb6 <driver::sampling::sample_in_ball+0x1f6>
+  25da96:	shl    $0x3,%eax
+  25da99:	mov    $0x80,%ecx
+  25da9e:	shlx   %rax,%rcx,%rax
+  25daa3:	xor    %rax,0x10(%rsp,%rdi,8)
+  25daa8:	lea    0x10(%rsp),%r15
+  25daad:	mov    %r15,%rdi
+  25dab0:	call   2517a0 <driver::keccak::keccak_f1600>
+  25dab5:	movq   $0x0,0xd8(%rsp)
+  25dac1:	movq   $0x0,0x8(%rsp)
+  25daca:	lea    0x8(%rsp),%rsi
+  25dacf:	mov    $0x8,%edx
+  25dad4:	mov    %r15,%rdi
+  25dad7:	call   22da80 <<driver::keccak::Shake>::squeeze>
+  25dadc:	mov    0x8(%rsp),%r13
+  25dae1:	mov    $0x100,%ebp
+  25dae6:	sub    %rbx,%rbp
+  25dae9:	add    $0xffffffffffffff00,%rbx
+  25daf0:	mov    $0x1,%r12d
+  25daf6:	jmp    25db2c <driver::sampling::sample_in_ball+0x16c>
+  25daf8:	nopl   0x0(%rax,%rax,1)
+  25db00:	mov    (%r14,%rcx,4),%eax
+  25db04:	lea    (%rbx,%rbp,1),%edx
+  25db07:	bt     %rdx,%r13
+  25db0b:	mov    $0x7fe000,%edx
+  25db10:	cmovae %r12d,%edx
+  25db14:	mov    %eax,(%r14,%rbp,4)
+  25db18:	mov    %edx,(%r14,%rcx,4)
+  25db1c:	inc    %rbp
+  25db1f:	cmp    $0x100,%rbp
+  25db26:	je     25dbc0 <driver::sampling::sample_in_ball+0x200>
+  25db2c:	movb   $0x0,0x7(%rsp)
+  25db31:	mov    $0x1,%edx
+  25db36:	mov    %r15,%rdi
+  25db39:	lea    0x7(%rsp),%rsi
+  25db3e:	call   22da80 <<driver::keccak::Shake>::squeeze>
+  25db43:	movzbl 0x7(%rsp),%ecx
+  25db48:	cmp    %rcx,%rbp
+  25db4b:	jae    25db00 <driver::sampling::sample_in_ball+0x140>
+  25db4d:	mov    0xd8(%rsp),%rax
+  25db55:	jmp    25db9d <driver::sampling::sample_in_ball+0x1dd>
+  25db57:	nopw   0x0(%rax,%rax,1)
+  25db60:	mov    %r15,%rdi
+  25db63:	call   2517a0 <driver::keccak::keccak_f1600>
+  25db68:	movq   $0x0,0xd8(%rsp)
+  25db74:	xor    %edi,%edi
+  25db76:	xor    %eax,%eax
+  25db78:	lea    0x0(,%rax,8),%ecx
+  25db7f:	shrx   %rcx,0x10(%rsp,%rdi,8),%rcx
+  25db86:	inc    %rax
+  25db89:	mov    %rax,0xd8(%rsp)
+  25db91:	movzbl %cl,%ecx
+  25db94:	cmp    %rcx,%rbp
+  25db97:	jae    25db00 <driver::sampling::sample_in_ball+0x140>
+  25db9d:	cmp    0xe0(%rsp),%rax
+  25dba5:	je     25db60 <driver::sampling::sample_in_ball+0x1a0>
+  25dba7:	mov    %rax,%rdi
+  25dbaa:	shr    $0x3,%rdi
+  25dbae:	cmp    $0xc8,%rax
+  25dbb4:	jb     25db78 <driver::sampling::sample_in_ball+0x1b8>
+  25dbb6:	mov    $0x19,%esi
+  25dbbb:	call   269246 <core::panicking::panic_bounds_check>
+  25dbc0:	movq   $0x0,0x10(%rsp)
+  25dbc9:	movq   $0x0,0x18(%rsp)
+  25dbd2:	movq   $0x0,0x20(%rsp)
+  25dbdb:	movq   $0x0,0x28(%rsp)
+  25dbe4:	movq   $0x0,0x30(%rsp)
+  25dbed:	movq   $0x0,0x38(%rsp)
+  25dbf6:	movq   $0x0,0x40(%rsp)
+  25dbff:	movq   $0x0,0x48(%rsp)
+  25dc08:	movq   $0x0,0x50(%rsp)
+  25dc11:	movq   $0x0,0x58(%rsp)
+  25dc1a:	movq   $0x0,0x60(%rsp)
+  25dc23:	movq   $0x0,0x68(%rsp)
+  25dc2c:	movq   $0x0,0x70(%rsp)
+  25dc35:	movq   $0x0,0x78(%rsp)
+  25dc3e:	movq   $0x0,0x80(%rsp)
+  25dc4a:	movq   $0x0,0x88(%rsp)
+  25dc56:	movq   $0x0,0x90(%rsp)
+  25dc62:	movq   $0x0,0x98(%rsp)
+  25dc6e:	movq   $0x0,0xa0(%rsp)
+  25dc7a:	movq   $0x0,0xa8(%rsp)
+  25dc86:	movq   $0x0,0xb0(%rsp)
+  25dc92:	movq   $0x0,0xb8(%rsp)
+  25dc9e:	movq   $0x0,0xc0(%rsp)
+  25dcaa:	movq   $0x0,0xc8(%rsp)
+  25dcb6:	movq   $0x0,0xd0(%rsp)
+  25dcc2:	movq   $0x0,0xd8(%rsp)
+  25dcce:	add    $0xe8,%rsp
+  25dcd5:	pop    %rbx
+  25dcd6:	pop    %r12
+  25dcd8:	pop    %r13
+  25dcda:	pop    %r14
+  25dcdc:	pop    %r15
+  25dcde:	pop    %rbp
+  25dcdf:	ret
+  25dce0:	call   269240 <core::panicking::panic>
+  25dce5:	int3
+  25dce6:	int3
+  25dce7:	int3
+  25dce8:	int3
+  25dce9:	int3
+  25dcea:	int3
+  25dceb:	int3
+  25dcec:	int3
+  25dced:	int3
+  25dcee:	int3
+  25dcef:	int3
+== 2. frame addresses loaded into registers (lea N(%rsp),%reg)
+  25da2d:	lea    0x10(%rsp),%rdi
+  25daa8:	lea    0x10(%rsp),%r15
+  25daca:	lea    0x8(%rsp),%rsi
+  25db39:	lea    0x7(%rsp),%rsi
+== 3. stores of an immediate zero, any base register
+  25dab5:	movq   $0x0,0xd8(%rsp)
+  25dac1:	movq   $0x0,0x8(%rsp)
+  25db2c:	movb   $0x0,0x7(%rsp)
+  25db68:	movq   $0x0,0xd8(%rsp)
+  25dbc0:	movq   $0x0,0x10(%rsp)
+  25dbc9:	movq   $0x0,0x18(%rsp)
+  25dbd2:	movq   $0x0,0x20(%rsp)
+  25dbdb:	movq   $0x0,0x28(%rsp)
+  25dbe4:	movq   $0x0,0x30(%rsp)
+  25dbed:	movq   $0x0,0x38(%rsp)
+  25dbf6:	movq   $0x0,0x40(%rsp)
+  25dbff:	movq   $0x0,0x48(%rsp)
+  25dc08:	movq   $0x0,0x50(%rsp)
+  25dc11:	movq   $0x0,0x58(%rsp)
+  25dc1a:	movq   $0x0,0x60(%rsp)
+  25dc23:	movq   $0x0,0x68(%rsp)
+  25dc2c:	movq   $0x0,0x70(%rsp)
+  25dc35:	movq   $0x0,0x78(%rsp)
+  25dc3e:	movq   $0x0,0x80(%rsp)
+  25dc4a:	movq   $0x0,0x88(%rsp)
+  25dc56:	movq   $0x0,0x90(%rsp)
+  25dc62:	movq   $0x0,0x98(%rsp)
+  25dc6e:	movq   $0x0,0xa0(%rsp)
+  25dc7a:	movq   $0x0,0xa8(%rsp)
+  25dc86:	movq   $0x0,0xb0(%rsp)
+  25dc92:	movq   $0x0,0xb8(%rsp)
+  25dc9e:	movq   $0x0,0xc0(%rsp)
+  25dcaa:	movq   $0x0,0xc8(%rsp)
+  25dcb6:	movq   $0x0,0xd0(%rsp)
+  25dcc2:	movq   $0x0,0xd8(%rsp)
+== containers named zstack-5 still present: 
+SIB-RECHECK END 2026-12-04 05:06:56
