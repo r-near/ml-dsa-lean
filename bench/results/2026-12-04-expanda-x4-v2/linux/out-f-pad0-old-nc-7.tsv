@@ -1,0 +1,78 @@
+# bench label: xab-old-nc
+# build: opt-level=3 debug_assertions=false target_cpu_native_flag=[-Ctarget-feature=+sse2,+ssse3,+sse4.1,+sse4.2,+popcnt,+fma,+bmi1,+bmi2,+lzcnt,+movbe,+pclmulqdq -Cforce-unwind-tables=y]
+# cpu: AMD EPYC 9B14 (reported 2599.994 MHz)
+# cpus_allowed: 2
+# running on cpu: 2
+# loadavg: 2.94 3.47 4.59 3/840 2873920
+# steal jiffies: 0 of 583973293
+# measured core clock: 3.40 GHz (dependent add chain)
+# avx2: true
+# inputs: 256 messages of 64 bytes, empty ctx, 64 keygen seeds, one key pair per set; rounds=7 lat_passes=3
+ROW	label	set	op	impl	median_ns	mean_ns	min_ns	max_ns	call_p10	call_p50	call_p90	call_p99	rounds	reps	n
+ROW	xab-old-nc	44	keygen	ours	67747.5	67745.5	67696.6	67786.4	65952.0	66885.0	70928.0	76071.5	7	28	64
+ROW	xab-old-nc	44	keygen	aws-lc-rs	24198.1	24197.0	24180.9	24231.6	23140.0	23960.0	24069.0	32346.3	7	78	64
+ROW	xab-old-nc	44	sign-det	ours	260159.7	260182.7	260100.4	260284.5	107100.0	198100.0	494823.0	913782.0	7	2	256
+ROW	xab-old-nc	44	sign-hedged	ours	247877.5	247888.4	247718.6	248001.4	106917.0	196075.0	410929.0	912283.2	7	2	256
+ROW	xab-old-nc	44	verify	ours	38459.9	38457.7	38435.1	38481.9	37800.0	37880.0	38333.0	47982.1	7	13	256
+ROW	xab-old-nc	44	verify	ours+prepared-vk	11991.7	11990.1	11977.8	12001.5	11770.0	11810.0	11860.0	19502.7	7	40	256
+ROW	xab-old-nc	44	verify	aws-lc-rs	22847.5	22852.3	22838.8	22881.2	22420.0	22500.0	22670.0	30606.0	7	21	256
+ROW	xab-old-nc	44	verifying-key	ours+verifying-key	26540.7	26547.3	26530.8	26569.7	26140.0	26180.0	26263.0	35180.0	7	18	256
+# steal jiffies during run: 0 of 61232
+# loadavg at end: 2.95 3.45 4.57 3/840 2874128
+# measured core clock at end: 3.40 GHz
+ROW	xab-old-nc	44	pk-from-sk	ours	58853.2	58862.3	58718.3	58994.2	57264.0	57795.0	61217.0	66368.5	7	129	16
+ROW	xab-old-nc	44	signing-key	ours	47602.6	47621.6	47587.1	47684.7	46797.0	46925.0	48696.0	56631.9	7	158	16
+ROW	xab-old-nc	44	keygen	aws-lc-rs-x	24639.0	24638.7	24627.2	24648.8	23234.0	24410.0	24587.0	31917.7	7	76	64
+ROW	xab-old-nc	44	verify	aws-lc-rs-x	22839.1	22838.3	22817.9	22868.8	22410.0	22470.0	22740.0	31350.0	7	21	256
+# bench label: xab-old-nc
+# build: opt-level=3 debug_assertions=false target_cpu_native_flag=[-Ctarget-feature=+sse2,+ssse3,+sse4.1,+sse4.2,+popcnt,+fma,+bmi1,+bmi2,+lzcnt,+movbe,+pclmulqdq -Cforce-unwind-tables=y]
+# cpu: AMD EPYC 9B14 (reported 2599.994 MHz)
+# cpus_allowed: 2
+# running on cpu: 2
+# loadavg: 2.96 3.43 4.55 3/840 2874278
+# steal jiffies: 0 of 584098331
+# measured core clock: 3.40 GHz (dependent add chain)
+# avx2: true
+# inputs: 256 messages of 64 bytes, empty ctx, 64 keygen seeds, one key pair per set; rounds=7 lat_passes=3
+ROW	label	set	op	impl	median_ns	mean_ns	min_ns	max_ns	call_p10	call_p50	call_p90	call_p99	rounds	reps	n
+ROW	xab-old-nc	65	keygen	ours	145465.9	145479.7	145374.8	145622.5	143092.0	143925.0	151390.0	157877.4	7	13	64
+ROW	xab-old-nc	65	keygen	aws-lc-rs	41482.7	41473.0	41434.2	41491.9	40740.0	40850.0	44166.0	56312.6	7	46	64
+ROW	xab-old-nc	65	sign-det	ours	412132.0	412127.4	411964.8	412270.0	166397.0	338065.0	748609.7	1391389.7	7	2	256
+ROW	xab-old-nc	65	sign-hedged	ours	400362.9	400415.6	400299.9	400592.8	166791.0	289715.0	755869.0	1399055.9	7	2	256
+ROW	xab-old-nc	65	verify	ours	57482.4	57484.0	57442.4	57517.7	56530.0	56620.0	60964.0	68527.9	7	9	256
+ROW	xab-old-nc	65	verify	ours+prepared-vk	14361.3	14361.9	14354.6	14370.3	14140.0	14170.0	14240.0	22543.1	7	33	256
+ROW	xab-old-nc	65	verify	aws-lc-rs	36951.6	36954.9	36937.7	36988.7	36297.3	36370.0	36988.0	45359.7	7	13	256
+ROW	xab-old-nc	65	verifying-key	ours+verifying-key	43840.1	43836.9	43806.2	43864.0	43137.0	43200.0	44110.0	55186.4	7	11	256
+# steal jiffies during run: 0 of 70457
+# loadavg at end: 2.97 3.42 4.53 3/841 2874534
+# measured core clock at end: 3.40 GHz
+ROW	xab-old-nc	65	pk-from-sk	ours	102365.9	102403.3	102277.5	102555.1	99830.0	100725.0	106367.0	111493.8	7	74	16
+ROW	xab-old-nc	65	signing-key	ours	84118.7	84114.4	84050.7	84155.8	82691.0	82945.0	86706.0	96419.8	7	89	16
+ROW	xab-old-nc	65	keygen	aws-lc-rs-x	42034.0	42037.2	42018.9	42063.0	41310.0	41400.5	41700.0	50424.2	7	45	64
+ROW	xab-old-nc	65	verify	aws-lc-rs-x	37081.5	37086.0	37060.6	37111.3	36400.0	36490.0	36966.0	45353.1	7	13	256
+# bench label: xab-old-nc
+# build: opt-level=3 debug_assertions=false target_cpu_native_flag=[-Ctarget-feature=+sse2,+ssse3,+sse4.1,+sse4.2,+popcnt,+fma,+bmi1,+bmi2,+lzcnt,+movbe,+pclmulqdq -Cforce-unwind-tables=y]
+# cpu: AMD EPYC 9B14 (reported 2599.994 MHz)
+# cpus_allowed: 2
+# running on cpu: 2
+# loadavg: 2.97 3.40 4.52 3/841 2874724
+# steal jiffies: 0 of 584233045
+# measured core clock: 3.40 GHz (dependent add chain)
+# avx2: true
+# inputs: 256 messages of 64 bytes, empty ctx, 64 keygen seeds, one key pair per set; rounds=7 lat_passes=3
+ROW	label	set	op	impl	median_ns	mean_ns	min_ns	max_ns	call_p10	call_p50	call_p90	call_p99	rounds	reps	n
+ROW	xab-old-nc	87	keygen	ours	191436.2	191422.6	191299.9	191498.5	187984.0	189745.0	197206.0	207598.9	7	10	64
+ROW	xab-old-nc	87	keygen	aws-lc-rs	64667.6	64674.0	64657.0	64698.5	62721.0	63815.0	67969.0	79071.5	7	29	64
+ROW	xab-old-nc	87	sign-det	ours	521783.4	521806.0	521534.7	522124.5	261641.0	431420.0	843830.0	1746082.8	7	1	256
+ROW	xab-old-nc	87	sign-hedged	ours	472253.8	472172.4	471785.2	472531.2	261317.0	356070.0	767753.0	1503416.0	7	1	256
+ROW	xab-old-nc	87	verify	ours	94854.5	94859.8	94827.2	94903.5	93260.0	93420.0	99729.0	106076.3	7	5	256
+ROW	xab-old-nc	87	verify	ours+prepared-vk	19616.8	19616.5	19603.7	19630.3	19240.0	19300.0	19423.0	27433.3	7	24	256
+ROW	xab-old-nc	87	verify	aws-lc-rs	56600.1	56588.6	56550.1	56619.3	55580.0	55720.0	59836.0	65095.3	7	9	256
+ROW	xab-old-nc	87	verifying-key	ours+verifying-key	76096.0	76108.6	75988.4	76194.5	74810.0	74910.0	79838.0	87623.3	7	7	256
+# steal jiffies during run: 0 of 66915
+# loadavg at end: 2.98 3.38 4.49 3/839 2874948
+# measured core clock at end: 3.40 GHz
+ROW	xab-old-nc	87	pk-from-sk	ours	177623.9	177564.8	177344.5	177690.2	174456.0	175635.0	182333.0	186825.8	7	43	16
+ROW	xab-old-nc	87	signing-key	ours	189345.2	189255.1	188807.4	189455.6	186830.0	187480.0	196613.0	203472.8	7	40	16
+ROW	xab-old-nc	87	keygen	aws-lc-rs-x	64938.9	64942.0	64887.6	64991.2	62982.0	64155.0	68844.0	77500.0	7	29	64
+ROW	xab-old-nc	87	verify	aws-lc-rs-x	57783.7	57776.4	57730.3	57818.3	56830.0	57010.0	61357.0	67381.9	7	9	256
