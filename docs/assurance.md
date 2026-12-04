@@ -241,15 +241,22 @@ Verify handles only public data, so it has no probes; the property matters for K
 
 The latest full sweep is at tree 1d8b5c5. Since then, `src/` has changed beyond comments only in `zeroize`-gated code (1d104f4, and
 b53758e: the wipes as a zero assignment plus `zeroize`, and the stack-clearing `api` wrappers; c53ee71: an optimization barrier in
-each wipe). Two address-masked comparisons, not verdicts, carry the sweep's default-build verdicts to the c53ee71 source. For each of the ten default-build cells, the 7b5485d
+each wipe) and in verify's arithmetic (fa5df5c on main, merged here at 481ad85: one Montgomery reduction per coefficient in
+verify's matrix-vector row, on public data that no probe reaches). Two address-masked comparisons, not verdicts, carry the sweep's default-build verdicts to the c53ee71 source. For each of the ten default-build cells, the 7b5485d
 driver is identical, function by function, to the 1d8b5c5 driver, and the rebuilt 1d8b5c5 drivers have the SHA-256 of the ELFs
 the sweep analyzed (`checkct/results/sweep-7b5485d/`). The c53ee71 driver is in turn identical, function by function, to the
 rebuilt 7b5485d driver, which has the hash recorded there (`checkct/results/zeroize-stack-c53ee71/`, as
 `checkct/results/zeroize-stack-b53758e/` did for b53758e; `checkct/compare-code.sh` agrees for the three default-profile cells).
 The two `ZEROIZE=1` cells were rerun in full on the c53ee71 source, in the same directory: 122/11 of 133 and 121/11 of 132 probes
-secure / expected insecure, no `unknown` or `error`. Since c53ee71, `src/` has changed only in comments <!-- ct-sweep-claim: c53ee71d5a81ee5dc6be64da9317be7e47543cc0 -->
-(the `ct-sweep-claim` repository check compares it with `checkct/results/zeroize-stack-c53ee71/src-code.json` on every pull
-request; it covers `src/` only; the comparisons and reruns above were built with the `Cargo.toml` and `Cargo.lock` of c53ee71). The sweep's probes are the secret-touching steps of KeyGen
+secure / expected insecure, no `unknown` or `error`. The merge 481ad85 changes code only in `src/verify.rs` and
+`src/verify_arith.rs`. Built from it, the driver of every cell above is byte-identical to the c53ee71 one, except that of the
+`ZEROIZE=1` `default` cell, whose code and data are byte-identical and whose symbol table differs only in the names of five
+local constants. Every c53ee71 driver rebuilt there has a SHA-256 recorded in `checkct/results/zeroize-stack-c53ee71/`
+(`checkct/results/zeroize-verify-mont-481ad85/`; a comparison of compiled files, not a verdict). Since 481ad85, `src/` has
+changed only in comments <!-- ct-sweep-claim: 481ad8543864b782f998c011981a0f00a94abf1b -->
+(the `ct-sweep-claim` repository check compares it with `checkct/results/zeroize-verify-mont-481ad85/src-code.json` on every pull
+request; it covers `src/` only; the comparisons and reruns above were built with the `Cargo.toml` and `Cargo.lock` of c53ee71,
+which 481ad85 does not change). The sweep's probes are the secret-touching steps of KeyGen
 and Sign (`checkct/README.md`) on x86_64 (`default`, `nearcore`, `nearcore-novec`, `nearcore-exact`, `nearcore-exact-novec`, and
 `ZEROIZE=1` builds), thumbv7em, riscv32imac and AArch64 without NEON. Secure / expected insecure: 109/5 of 114 probes on x86_64
 `default`, 108/5 of 113 on `nearcore`, `nearcore-novec` and `nearcore-exact-novec`, 110/4 of 114 on thumbv7em; riscv32imac 101/6 with 7

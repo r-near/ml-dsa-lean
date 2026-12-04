@@ -67,10 +67,12 @@ found and fixed. The limits:
 - Verify, including the 4-way verify, handles only public data (public key, message, signature), so it has no probes and
   needs none. Sign and KeyGen do not call the 4-way body or the verify-only `poly_use_hint_pub` and `bit_unpack_pub`. The
   full sweep was last rerun in round 13, at 1d8b5c5 (assurance-history.md section 4, "Round 13 BINSEC sweep"). Since then `src/` has changed beyond comments only in `zeroize`-gated code (b53758e: the wipes
-  and the stack-clearing `api` wrappers; last in c53ee71: an optimization barrier in each wipe). For each of that sweep's ten default-build cells, the c53ee71 driver is identical, function by function, to the rebuilt
+  and the stack-clearing `api` wrappers; last in c53ee71: an optimization barrier in each wipe) and in verify's arithmetic (fa5df5c, merged at 481ad85). For each of that sweep's ten default-build cells, the c53ee71 driver is identical, function by function, to the rebuilt
   7b5485d driver (`../checkct/results/zeroize-stack-c53ee71/`), and the 7b5485d driver to the rebuilt 1d8b5c5 driver, whose hash is that of the ELF the sweep analyzed
-  (`../checkct/results/sweep-7b5485d/`): two address-masked comparisons, not verdicts. Since c53ee71, `src/` has changed only in comments <!-- ct-sweep-claim: c53ee71d5a81ee5dc6be64da9317be7e47543cc0 -->
-  (checked on every pull request against `../checkct/results/zeroize-stack-c53ee71/src-code.json` by `scripts/check-ct-sweep-claim.py`). In the 1d8b5c5 sweep, the default-build code of the checkct driver is identical to fv-p11's in every
+  (`../checkct/results/sweep-7b5485d/`): two address-masked comparisons, not verdicts. Built from 481ad85, whose code differs from c53ee71's only in `src/verify.rs` and
+  `src/verify_arith.rs`, every cell's driver has the code and data of the c53ee71 one (byte-identical in 11 of 12 cells; in the `ZEROIZE=1` `default` cell only five
+  local symbol names differ), `../checkct/results/zeroize-verify-mont-481ad85/` (not a verdict). Since 481ad85, `src/` has changed only in comments <!-- ct-sweep-claim: 481ad8543864b782f998c011981a0f00a94abf1b -->
+  (checked on every pull request against `../checkct/results/zeroize-verify-mont-481ad85/src-code.json` by `scripts/check-ct-sweep-claim.py`). In the 1d8b5c5 sweep, the default-build code of the checkct driver is identical to fv-p11's in every
   function (`ntt::dispatch` was restored; an address-masked comparison, not a verdict), and every probe of the nine cells that have a counterpart in the earlier sweep has the verdict it had
   there (`default`, `nearcore`, `nearcore-exact`, `nearcore-exact-novec`, the two `zeroize` builds, thumbv7em, riscv32imac, AArch64 without NEON; `nearcore-novec` and the
   NTT probes of `avx2` and `nearcore-avx2` are new cells). The `unknown` cells are the known ones (cut paths at VEX instructions in `nearcore-exact` and the `avx2` profiles, solver stalls on riscv32imac and

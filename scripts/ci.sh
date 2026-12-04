@@ -102,10 +102,10 @@
 #                         per-kind counts of the headline list "by name") against the lists (scripts/check-readme-counts.py
 #                         --assurance, with its self-test).
 #   ct-sweep-claim        docs/assurance.md and docs/limitations.md say that src/ has changed only in comments since the
-#                         constant-time evidence at c53ee71 (the two ZEROIZE=1 cells rerun, the default-build cells of the
-#                         sweep at 7b5485d carried over by checkct/compare-code.sh): scripts/check-ct-sweep-claim.py compares
-#                         src/ (comments and whitespace dropped) with the record
-#                         checkct/results/zeroize-stack-c53ee71/src-code.json and requires the
+#                         constant-time evidence at 481ad85 (the two ZEROIZE=1 cells rerun at c53ee71, the default-build
+#                         cells of the sweep at 7b5485d carried over by checkct/compare-code.sh, and the drivers of 481ad85
+#                         compared with c53ee71's): scripts/check-ct-sweep-claim.py compares src/ (comments and whitespace
+#                         dropped) with the record checkct/results/zeroize-verify-mont-481ad85/src-code.json and requires the
 #                         `<!-- ct-sweep-claim: COMMIT -->` marker of that record next to the sentence; then its self-test. A
 #                         pull request that changes code in src/ fails it until the sweep evidence is redone (a new record)
 #                         or the sentence is reworded.
@@ -465,7 +465,7 @@ step_stack_clear_sweep() { need_toolchain "$NEARCORE_TC" || return $?; NEARCORE_
 step_readme_counts() { python3 -I scripts/check-readme-counts.py; }
 step_assurance_counts() { gate_ok "ASSURANCE COUNTS OK:" python3 -I scripts/check-readme-counts.py --assurance; }
 # The record of the latest constant-time evidence and the documents whose sentence it backs (see the header).
-CT_SWEEP_RECORD=checkct/results/zeroize-stack-c53ee71/src-code.json
+CT_SWEEP_RECORD=checkct/results/zeroize-verify-mont-481ad85/src-code.json
 step_ct_sweep_claim() {
   gate_ok "CT SWEEP CLAIM OK:" python3 -I scripts/check-ct-sweep-claim.py --check --record-file "$CT_SWEEP_RECORD" \
       --docs docs/assurance.md docs/limitations.md && \

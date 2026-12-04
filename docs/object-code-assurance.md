@@ -276,7 +276,8 @@ What the runs cannot cover:
 - **zeroize builds:** two x86_64 `ZEROIZE=1` cells (`default`, `nearcore-exact-novec`), last run in full at 40a875f with
   probes of the zeroize-only code added (`checkct/results/zeroize-probes-40a875f/`), and again at b53758e, the source with the
   wipes of `docs/assurance.md` 1.9 and the stack-clearing `api` wrappers (`checkct/results/zeroize-stack-b53758e/`), and at
-  c53ee71, which adds an optimization barrier to each wipe (`checkct/results/zeroize-stack-c53ee71/`), with no verdict change. Those probes are compiled only into the
+  c53ee71, which adds an optimization barrier to each wipe (`checkct/results/zeroize-stack-c53ee71/`), with no verdict change; the merge
+  of verify's change at 481ad85 leaves the code and data of both cells' drivers unchanged (`checkct/results/zeroize-verify-mont-481ad85/`). Those probes are compiled only into the
   zeroize driver; the default-build drivers are identical, function by function, to those of 7b5485d (`checkct/compare-code.sh`
   and all ten default-build cells), so their verdicts stand. The new probes do change the code of existing probes in the
   zeroize drivers, so both cells were rerun: 119/11 of 130 (`default`) and 118/11 of 129 (`nearcore-exact-novec`, five
@@ -316,8 +317,9 @@ sweep tables in `checkct/README.md` that name those profiles are marked as histo
 **What BINSEC covers.**
 - The default build, the `nearcore` build (opt-level 3, fat LTO, one codegen unit; no AVX2) and `nearcore-novec` are the builds with verdicts in the sweep of 1a72d9e (section 3.2 and `checkct/README.md`).
   **The latest full sweep is round 13's** (tree 1d8b5c5; `checkct/results/sweep-1d8b5c5/`, `docs/assurance-history.md` section 4, "Round 13 BINSEC sweep"). Since then, `src/` has changed beyond comments only in
-  `zeroize`-gated code (1d104f4) and in verify's `src/verify.rs` and `src/verify_arith.rs` (fa5df5c, after which every cell's driver is byte-identical
-  to the one before it, `checkct/results/verify-mont-fa5df5c/`). At 7b5485d the driver of each of the sweep's ten default-build cells is identical, function by function, to the rebuilt 1d8b5c5 driver, and every rebuilt 1d8b5c5 driver has
+  `zeroize`-gated code (1d104f4; b53758e and c53ee71, see the zeroize builds in section 3.3) and in verify's `src/verify.rs` and `src/verify_arith.rs` (fa5df5c, after which every cell's driver is byte-identical
+  to the one before it, `checkct/results/verify-mont-fa5df5c/`; merged here at 481ad85, after which every cell's driver has the code and data of the c53ee71 one,
+  `checkct/results/zeroize-verify-mont-481ad85/`). At 7b5485d the driver of each of the sweep's ten default-build cells is identical, function by function, to the rebuilt 1d8b5c5 driver, and every rebuilt 1d8b5c5 driver has
   the SHA-256 of the ELF the sweep analyzed. The two `ZEROIZE=1` cells were rerun (`checkct/results/sweep-7b5485d/`), and again at 40a875f with
   probes of the zeroize-only code, which leave the default-build drivers unchanged (`checkct/results/zeroize-probes-40a875f/`, section 3.3). The sweep covered every profile except the removed dispatch ones, on x86_64,
   thumbv7em, riscv32imac and AArch64 without NEON. The default-build code of the driver is identical to fv-p11's in every function on all three targets (`checkct/compare-code.sh`, an address-masked comparison, not a verdict; `ntt::dispatch` was restored in round 13),

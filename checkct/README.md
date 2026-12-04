@@ -40,6 +40,11 @@ crate's workspace and the main `Cargo.toml` needed no `exclude`. `src/` is not e
 > whose barrier restores the sign-bit wipe of `sample_in_ball` that LLVM 22.1.2 deleted in the rustc 1.95.0 builds of b53758e (see
 > that directory's README). The default-build cells are again identical, function by function, to the 7b5485d drivers, and the
 > zeroize cells and whole-function probes give the same verdicts as at b53758e: 122/11 of 133 and 121/11 of 132.
+>
+> **The merge of fa5df5c (481ad85).** `results/zeroize-verify-mont-481ad85/` rebuilds every cell's driver from c53ee71 and from
+> 481ad85, which differ in code only in verify's two files: 11 of 12 are byte-identical, and the `ZEROIZE=1` `default` driver has
+> the same code and data (its symbol table differs in the names of five local constants). Every rebuilt c53ee71 driver has a hash
+> that `results/zeroize-stack-c53ee71/` records, so its verdicts carry over.
 
 ## Running
 
