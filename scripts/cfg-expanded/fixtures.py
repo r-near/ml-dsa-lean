@@ -46,8 +46,8 @@ pub fn opaque_u32(x: u32) -> u32 {
     core::hint::black_box(x)
 }
 '''
-ROUNDING_USE = 'use crate::field::{Q, ct_lt_mask, ct_select, opaque_u32, small_reduce, sub};'
-ROUNDING_USE_WITHOUT = 'use crate::field::{Q, ct_lt_mask, ct_select, small_reduce, sub};'
+ROUNDING_USE = 'use crate::field::{Q, ct_lt_mask, ct_select, opaque_u32, small_reduce_barrier, sub};'
+ROUNDING_USE_WITHOUT = 'use crate::field::{Q, ct_lt_mask, ct_select, small_reduce_barrier, sub};'
 OPAQUE_FAST = '\n#[allow(dead_code)]\npub fn opaque_u32_fast(_x: u32) -> u32 {\n    0\n}\n'
 USE_SWAP = 'opaque_u32_fast as opaque_u32'  # the item text every import-swap attack introduces
 
