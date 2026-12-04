@@ -883,24 +883,32 @@ theorem ZEq.verify_arith.ntt_inverse_lazy_layer : @ImplZ.verify_arith.ntt_invers
   rw [ZEq.verify_arith.ntt_inverse_lazy_layer_loop0]
   all_goals rfl
 
-theorem ZEq.verify_arith.ntt_inverse_pub_in_place_loop.body : @ImplZ.verify_arith.ntt_inverse_pub_in_place_loop.body = @Impl.verify_arith.ntt_inverse_pub_in_place_loop.body := by
-  delta ImplZ.verify_arith.ntt_inverse_pub_in_place_loop.body Impl.verify_arith.ntt_inverse_pub_in_place_loop.body
-  rw [ZEq.field.mul_shoup, ZEq.ntt.F_SHOUP]
+theorem ZEq.verify_arith.F_MONT_SHOUP : @ImplZ.verify_arith.F_MONT_SHOUP = @Impl.verify_arith.F_MONT_SHOUP := by
+  delta ImplZ.verify_arith.F_MONT_SHOUP Impl.verify_arith.F_MONT_SHOUP
   all_goals rfl
 
-theorem ZEq.verify_arith.ntt_inverse_pub_in_place_loop : @ImplZ.verify_arith.ntt_inverse_pub_in_place_loop = @Impl.verify_arith.ntt_inverse_pub_in_place_loop := by
-  delta ImplZ.verify_arith.ntt_inverse_pub_in_place_loop Impl.verify_arith.ntt_inverse_pub_in_place_loop
-  rw [ZEq.verify_arith.ntt_inverse_pub_in_place_loop.body]
+theorem ZEq.verify_arith.F_MONT : @ImplZ.verify_arith.F_MONT = @Impl.verify_arith.F_MONT := by
+  delta ImplZ.verify_arith.F_MONT Impl.verify_arith.F_MONT
   all_goals rfl
 
-theorem ZEq.verify_arith.ntt_inverse_pub_in_place : @ImplZ.verify_arith.ntt_inverse_pub_in_place = @Impl.verify_arith.ntt_inverse_pub_in_place := by
-  delta ImplZ.verify_arith.ntt_inverse_pub_in_place Impl.verify_arith.ntt_inverse_pub_in_place
-  rw [ZEq.verify_arith.ntt_inverse_lazy_layer, ZEq.field.Q, ZEq.verify_arith.ntt_inverse_pub_in_place_loop]
+theorem ZEq.verify_arith.ntt_inverse_mont_pub_in_place_loop.body : @ImplZ.verify_arith.ntt_inverse_mont_pub_in_place_loop.body = @Impl.verify_arith.ntt_inverse_mont_pub_in_place_loop.body := by
+  delta ImplZ.verify_arith.ntt_inverse_mont_pub_in_place_loop.body Impl.verify_arith.ntt_inverse_mont_pub_in_place_loop.body
+  rw [ZEq.field.mul_shoup, ZEq.verify_arith.F_MONT, ZEq.verify_arith.F_MONT_SHOUP]
   all_goals rfl
 
-theorem ZEq.verify_arith.ntt_inverse_pub : @ImplZ.verify_arith.ntt_inverse_pub = @Impl.verify_arith.ntt_inverse_pub := by
-  delta ImplZ.verify_arith.ntt_inverse_pub Impl.verify_arith.ntt_inverse_pub
-  rw [ZEq.verify_arith.ntt_inverse_pub_in_place]
+theorem ZEq.verify_arith.ntt_inverse_mont_pub_in_place_loop : @ImplZ.verify_arith.ntt_inverse_mont_pub_in_place_loop = @Impl.verify_arith.ntt_inverse_mont_pub_in_place_loop := by
+  delta ImplZ.verify_arith.ntt_inverse_mont_pub_in_place_loop Impl.verify_arith.ntt_inverse_mont_pub_in_place_loop
+  rw [ZEq.verify_arith.ntt_inverse_mont_pub_in_place_loop.body]
+  all_goals rfl
+
+theorem ZEq.verify_arith.ntt_inverse_mont_pub_in_place : @ImplZ.verify_arith.ntt_inverse_mont_pub_in_place = @Impl.verify_arith.ntt_inverse_mont_pub_in_place := by
+  delta ImplZ.verify_arith.ntt_inverse_mont_pub_in_place Impl.verify_arith.ntt_inverse_mont_pub_in_place
+  rw [ZEq.verify_arith.ntt_inverse_lazy_layer, ZEq.field.Q, ZEq.verify_arith.ntt_inverse_mont_pub_in_place_loop]
+  all_goals rfl
+
+theorem ZEq.verify_arith.ntt_inverse_mont_pub : @ImplZ.verify_arith.ntt_inverse_mont_pub = @Impl.verify_arith.ntt_inverse_mont_pub := by
+  delta ImplZ.verify_arith.ntt_inverse_mont_pub Impl.verify_arith.ntt_inverse_mont_pub
+  rw [ZEq.verify_arith.ntt_inverse_mont_pub_in_place]
   all_goals rfl
 
 theorem ZEq.verify_arith.reduce_lazy : @ImplZ.verify_arith.reduce_lazy = @Impl.verify_arith.reduce_lazy := by
@@ -973,32 +981,28 @@ theorem ZEq.verify_arith.QQ : @ImplZ.verify_arith.QQ = @Impl.verify_arith.QQ := 
   rw [ZEq.field.Q]
   all_goals rfl
 
-theorem ZEq.verify_arith.R2 : @ImplZ.verify_arith.R2 = @Impl.verify_arith.R2 := by
-  delta ImplZ.verify_arith.R2 Impl.verify_arith.R2
+theorem ZEq.verify_arith.mac_row_mont_pub_loop0_loop0.body : @ImplZ.verify_arith.mac_row_mont_pub_loop0_loop0.body = @Impl.verify_arith.mac_row_mont_pub_loop0_loop0.body := by
+  delta ImplZ.verify_arith.mac_row_mont_pub_loop0_loop0.body Impl.verify_arith.mac_row_mont_pub_loop0_loop0.body
   all_goals rfl
 
-theorem ZEq.verify_arith.mac_row_pub_loop0_loop0.body : @ImplZ.verify_arith.mac_row_pub_loop0_loop0.body = @Impl.verify_arith.mac_row_pub_loop0_loop0.body := by
-  delta ImplZ.verify_arith.mac_row_pub_loop0_loop0.body Impl.verify_arith.mac_row_pub_loop0_loop0.body
+theorem ZEq.verify_arith.mac_row_mont_pub_loop0_loop0 : @ImplZ.verify_arith.mac_row_mont_pub_loop0_loop0 = @Impl.verify_arith.mac_row_mont_pub_loop0_loop0 := by
+  delta ImplZ.verify_arith.mac_row_mont_pub_loop0_loop0 Impl.verify_arith.mac_row_mont_pub_loop0_loop0
+  rw [ZEq.verify_arith.mac_row_mont_pub_loop0_loop0.body]
   all_goals rfl
 
-theorem ZEq.verify_arith.mac_row_pub_loop0_loop0 : @ImplZ.verify_arith.mac_row_pub_loop0_loop0 = @Impl.verify_arith.mac_row_pub_loop0_loop0 := by
-  delta ImplZ.verify_arith.mac_row_pub_loop0_loop0 Impl.verify_arith.mac_row_pub_loop0_loop0
-  rw [ZEq.verify_arith.mac_row_pub_loop0_loop0.body]
+theorem ZEq.verify_arith.mac_row_mont_pub_loop0.body : @ImplZ.verify_arith.mac_row_mont_pub_loop0.body = @Impl.verify_arith.mac_row_mont_pub_loop0.body := by
+  delta ImplZ.verify_arith.mac_row_mont_pub_loop0.body Impl.verify_arith.mac_row_mont_pub_loop0.body
+  rw [ZEq.verify_arith.QQ, ZEq.verify_arith.mac_row_mont_pub_loop0_loop0, ZEq.field.mont_reduce, ZEq.field.small_reduce]
   all_goals rfl
 
-theorem ZEq.verify_arith.mac_row_pub_loop0.body : @ImplZ.verify_arith.mac_row_pub_loop0.body = @Impl.verify_arith.mac_row_pub_loop0.body := by
-  delta ImplZ.verify_arith.mac_row_pub_loop0.body Impl.verify_arith.mac_row_pub_loop0.body
-  rw [ZEq.verify_arith.QQ, ZEq.verify_arith.mac_row_pub_loop0_loop0, ZEq.field.mont_reduce, ZEq.verify_arith.R2, ZEq.field.small_reduce]
+theorem ZEq.verify_arith.mac_row_mont_pub_loop0 : @ImplZ.verify_arith.mac_row_mont_pub_loop0 = @Impl.verify_arith.mac_row_mont_pub_loop0 := by
+  delta ImplZ.verify_arith.mac_row_mont_pub_loop0 Impl.verify_arith.mac_row_mont_pub_loop0
+  rw [ZEq.verify_arith.mac_row_mont_pub_loop0.body]
   all_goals rfl
 
-theorem ZEq.verify_arith.mac_row_pub_loop0 : @ImplZ.verify_arith.mac_row_pub_loop0 = @Impl.verify_arith.mac_row_pub_loop0 := by
-  delta ImplZ.verify_arith.mac_row_pub_loop0 Impl.verify_arith.mac_row_pub_loop0
-  rw [ZEq.verify_arith.mac_row_pub_loop0.body]
-  all_goals rfl
-
-theorem ZEq.verify_arith.mac_row_pub : @ImplZ.verify_arith.mac_row_pub = @Impl.verify_arith.mac_row_pub := by
-  delta ImplZ.verify_arith.mac_row_pub Impl.verify_arith.mac_row_pub
-  rw [ZEq.verify_arith.mac_row_pub_loop0]
+theorem ZEq.verify_arith.mac_row_mont_pub : @ImplZ.verify_arith.mac_row_mont_pub = @Impl.verify_arith.mac_row_mont_pub := by
+  delta ImplZ.verify_arith.mac_row_mont_pub Impl.verify_arith.mac_row_mont_pub
+  rw [ZEq.verify_arith.mac_row_mont_pub_loop0]
   all_goals rfl
 
 theorem ZEq.verify.prefix_eq_loop.body : @ImplZ.verify.prefix_eq_loop.body = @Impl.verify.prefix_eq_loop.body := by
@@ -1120,7 +1124,7 @@ theorem ZEq.encode.w1_encode_pub : @ImplZ.encode.w1_encode_pub = @Impl.encode.w1
 
 theorem ZEq.verify.verify_core_loop.body : @ImplZ.verify.verify_core_loop.body = @Impl.verify.verify_core_loop.body := by
   delta ImplZ.verify.verify_core_loop.body Impl.verify.verify_core_loop.body
-  rw [ZEq.verify_arith.mac_row_pub, ZEq.verify_arith.ntt_inverse_pub, ZEq.rounding.poly_use_hint_pub]
+  rw [ZEq.verify_arith.mac_row_mont_pub, ZEq.verify_arith.ntt_inverse_mont_pub, ZEq.rounding.poly_use_hint_pub]
   all_goals rfl
 
 theorem ZEq.verify.verify_core_loop : @ImplZ.verify.verify_core_loop = @Impl.verify.verify_core_loop := by

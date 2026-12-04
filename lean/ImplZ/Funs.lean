@@ -4494,7 +4494,7 @@ def api_raw.sign_44
     else ok none
 
 /-- [ml_dsa_lean::verify_arith::shoup_lazy]:
-    Source: 'src/verify_arith.rs', lines 40:0-43:1 -/
+    Source: 'src/verify_arith.rs', lines 46:0-49:1 -/
 def verify_arith.shoup_lazy
   (z : Std.U32) (zp : Std.U32) (x : Std.U32) : RustM Std.U32 := do
   let i ← lift (UScalar.cast .U64 x)
@@ -4507,7 +4507,7 @@ def verify_arith.shoup_lazy
   ok (core.num.U32.wrapping_sub i4 i5)
 
 /-- [ml_dsa_lean::verify_arith::ntt_inverse_lazy_layer]: loop body 1:
-    Source: 'src/verify_arith.rs', lines 122:8-128:9 -/
+    Source: 'src/verify_arith.rs', lines 128:8-134:9 -/
 @[rust_loop_body]
 def verify_arith.ntt_inverse_lazy_layer_loop0_loop0.body
   (LEN : Std.Usize) (b : Std.U32) (start : Std.Usize) (z : Std.U32)
@@ -4532,7 +4532,7 @@ def verify_arith.ntt_inverse_lazy_layer_loop0_loop0.body
   else ok (done w)
 
 /-- [ml_dsa_lean::verify_arith::ntt_inverse_lazy_layer]: loop 1:
-    Source: 'src/verify_arith.rs', lines 122:8-128:9 -/
+    Source: 'src/verify_arith.rs', lines 128:8-134:9 -/
 @[rust_loop]
 def verify_arith.ntt_inverse_lazy_layer_loop0_loop0
   (LEN : Std.Usize) (w : Array Std.U32 256#usize) (b : Std.U32)
@@ -4545,7 +4545,7 @@ def verify_arith.ntt_inverse_lazy_layer_loop0_loop0
     (w, j)
 
 /-- [ml_dsa_lean::verify_arith::ntt_inverse_lazy_layer]: loop body 0:
-    Source: 'src/verify_arith.rs', lines 116:4-130:5 -/
+    Source: 'src/verify_arith.rs', lines 122:4-136:5 -/
 @[rust_loop_body]
 def verify_arith.ntt_inverse_lazy_layer_loop0.body
   (LEN : Std.Usize) (ITERATIONS : Std.Usize) (b : Std.U32)
@@ -4568,7 +4568,7 @@ def verify_arith.ntt_inverse_lazy_layer_loop0.body
   else ok (done (w, m))
 
 /-- [ml_dsa_lean::verify_arith::ntt_inverse_lazy_layer]: loop 0:
-    Source: 'src/verify_arith.rs', lines 116:4-130:5 -/
+    Source: 'src/verify_arith.rs', lines 122:4-136:5 -/
 @[rust_loop]
 def verify_arith.ntt_inverse_lazy_layer_loop0
   (LEN : Std.Usize) (ITERATIONS : Std.Usize) (w : Array Std.U32 256#usize)
@@ -4581,7 +4581,7 @@ def verify_arith.ntt_inverse_lazy_layer_loop0
     (w, m, i)
 
 /-- [ml_dsa_lean::verify_arith::ntt_inverse_lazy_layer]:
-    Source: 'src/verify_arith.rs', lines 114:0-131:1 -/
+    Source: 'src/verify_arith.rs', lines 120:0-137:1 -/
 @[reducible]
 def verify_arith.ntt_inverse_lazy_layer
   (LEN : Std.Usize) (ITERATIONS : Std.Usize) (w : Array Std.U32 256#usize)
@@ -4590,11 +4590,20 @@ def verify_arith.ntt_inverse_lazy_layer
   := do
   verify_arith.ntt_inverse_lazy_layer_loop0 LEN ITERATIONS w m b 0#usize
 
-/-- [ml_dsa_lean::verify_arith::ntt_inverse_pub_in_place]: loop body 0:
-    Source: 'src/verify_arith.rs', lines 147:4-150:5
+/-- [ml_dsa_lean::verify_arith::F_MONT_SHOUP]
+    Source: 'src/verify_arith.rs', lines 17:0-17:36 -/
+@[global_simps, irreducible]
+def verify_arith.F_MONT_SHOUP : Std.U32 := 8395782#u32
+
+/-- [ml_dsa_lean::verify_arith::F_MONT]
+    Source: 'src/verify_arith.rs', lines 15:0-15:27 -/
+@[global_simps, irreducible] def verify_arith.F_MONT : Std.U32 := 16382#u32
+
+/-- [ml_dsa_lean::verify_arith::ntt_inverse_mont_pub_in_place]: loop body 0:
+    Source: 'src/verify_arith.rs', lines 155:4-158:5
     Visibility: public -/
 @[rust_loop_body]
-def verify_arith.ntt_inverse_pub_in_place_loop.body
+def verify_arith.ntt_inverse_mont_pub_in_place_loop.body
   (w : Array Std.U32 256#usize) (j : Std.Usize) :
   RustM (ControlFlow ((Array Std.U32 256#usize) × Std.Usize) (Array Std.U32
     256#usize))
@@ -4602,28 +4611,29 @@ def verify_arith.ntt_inverse_pub_in_place_loop.body
   if j < 256#usize
   then
     let i ← Array.index_usize w j
-    let i1 ← field.mul_shoup 8347681#u32 ntt.F_SHOUP i
+    let i1 ← field.mul_shoup verify_arith.F_MONT verify_arith.F_MONT_SHOUP i
     let a ← Array.update w j i1
     let j1 ← j + 1#usize
     ok (cont (a, j1))
   else ok (done w)
 
-/-- [ml_dsa_lean::verify_arith::ntt_inverse_pub_in_place]: loop 0:
-    Source: 'src/verify_arith.rs', lines 147:4-150:5
+/-- [ml_dsa_lean::verify_arith::ntt_inverse_mont_pub_in_place]: loop 0:
+    Source: 'src/verify_arith.rs', lines 155:4-158:5
     Visibility: public -/
 @[rust_loop]
-def verify_arith.ntt_inverse_pub_in_place_loop
+def verify_arith.ntt_inverse_mont_pub_in_place_loop
   (w : Array Std.U32 256#usize) (j : Std.Usize) :
   RustM (Array Std.U32 256#usize)
   := do
   loop
-    (fun (w1, j1) => verify_arith.ntt_inverse_pub_in_place_loop.body w1 j1)
+    (fun (w1, j1) => verify_arith.ntt_inverse_mont_pub_in_place_loop.body w1
+      j1)
     (w, j)
 
-/-- [ml_dsa_lean::verify_arith::ntt_inverse_pub_in_place]:
-    Source: 'src/verify_arith.rs', lines 135:0-151:1
+/-- [ml_dsa_lean::verify_arith::ntt_inverse_mont_pub_in_place]:
+    Source: 'src/verify_arith.rs', lines 144:0-159:1
     Visibility: public -/
-def verify_arith.ntt_inverse_pub_in_place
+def verify_arith.ntt_inverse_mont_pub_in_place
   (w : Array Std.U32 256#usize) : RustM (Array Std.U32 256#usize) := do
   let (w1, m) ←
     verify_arith.ntt_inverse_lazy_layer 1#usize 128#usize w 256#usize field.Q
@@ -4647,17 +4657,17 @@ def verify_arith.ntt_inverse_pub_in_place
   let i6 ← 128#u32 * field.Q
   let (w8, _) ←
     verify_arith.ntt_inverse_lazy_layer 128#usize 1#usize w7 m6 i6
-  verify_arith.ntt_inverse_pub_in_place_loop w8 0#usize
+  verify_arith.ntt_inverse_mont_pub_in_place_loop w8 0#usize
 
-/-- [ml_dsa_lean::verify_arith::ntt_inverse_pub]:
-    Source: 'src/verify_arith.rs', lines 155:0-159:1
+/-- [ml_dsa_lean::verify_arith::ntt_inverse_mont_pub]:
+    Source: 'src/verify_arith.rs', lines 163:0-167:1
     Visibility: public -/
-def verify_arith.ntt_inverse_pub
+def verify_arith.ntt_inverse_mont_pub
   (w_hat : Array Std.U32 256#usize) : RustM (Array Std.U32 256#usize) := do
-  verify_arith.ntt_inverse_pub_in_place w_hat
+  verify_arith.ntt_inverse_mont_pub_in_place w_hat
 
 /-- [ml_dsa_lean::verify_arith::reduce_lazy]:
-    Source: 'src/verify_arith.rs', lines 68:0-70:1 -/
+    Source: 'src/verify_arith.rs', lines 74:0-76:1 -/
 def verify_arith.reduce_lazy (x : Std.U32) : RustM Std.U32 := do
   let i ← x >>> 23#i32
   let i1 ← lift (core.num.U32.wrapping_mul i field.Q)
@@ -4665,7 +4675,7 @@ def verify_arith.reduce_lazy (x : Std.U32) : RustM Std.U32 := do
   field.small_reduce i2
 
 /-- [ml_dsa_lean::verify_arith::ntt_lazy_layer]: loop body 1:
-    Source: 'src/verify_arith.rs', lines 55:8-61:9 -/
+    Source: 'src/verify_arith.rs', lines 61:8-67:9 -/
 @[rust_loop_body]
 def verify_arith.ntt_lazy_layer_loop0_loop0.body
   (LEN : Std.Usize) (start : Std.Usize) (z : Std.U32) (zp : Std.U32)
@@ -4691,7 +4701,7 @@ def verify_arith.ntt_lazy_layer_loop0_loop0.body
   else ok (done w)
 
 /-- [ml_dsa_lean::verify_arith::ntt_lazy_layer]: loop 1:
-    Source: 'src/verify_arith.rs', lines 55:8-61:9 -/
+    Source: 'src/verify_arith.rs', lines 61:8-67:9 -/
 @[rust_loop]
 def verify_arith.ntt_lazy_layer_loop0_loop0
   (LEN : Std.Usize) (w : Array Std.U32 256#usize) (start : Std.Usize)
@@ -4704,7 +4714,7 @@ def verify_arith.ntt_lazy_layer_loop0_loop0
     (w, j)
 
 /-- [ml_dsa_lean::verify_arith::ntt_lazy_layer]: loop body 0:
-    Source: 'src/verify_arith.rs', lines 49:4-63:5 -/
+    Source: 'src/verify_arith.rs', lines 55:4-69:5 -/
 @[rust_loop_body]
 def verify_arith.ntt_lazy_layer_loop0.body
   (LEN : Std.Usize) (ITERATIONS : Std.Usize) (w : Array Std.U32 256#usize)
@@ -4725,7 +4735,7 @@ def verify_arith.ntt_lazy_layer_loop0.body
   else ok (done (w, m))
 
 /-- [ml_dsa_lean::verify_arith::ntt_lazy_layer]: loop 0:
-    Source: 'src/verify_arith.rs', lines 49:4-63:5 -/
+    Source: 'src/verify_arith.rs', lines 55:4-69:5 -/
 @[rust_loop]
 def verify_arith.ntt_lazy_layer_loop0
   (LEN : Std.Usize) (ITERATIONS : Std.Usize) (w : Array Std.U32 256#usize)
@@ -4738,7 +4748,7 @@ def verify_arith.ntt_lazy_layer_loop0
     (w, m, i)
 
 /-- [ml_dsa_lean::verify_arith::ntt_lazy_layer]:
-    Source: 'src/verify_arith.rs', lines 47:0-64:1 -/
+    Source: 'src/verify_arith.rs', lines 53:0-70:1 -/
 @[reducible]
 def verify_arith.ntt_lazy_layer
   (LEN : Std.Usize) (ITERATIONS : Std.Usize) (w : Array Std.U32 256#usize)
@@ -4748,7 +4758,7 @@ def verify_arith.ntt_lazy_layer
   verify_arith.ntt_lazy_layer_loop0 LEN ITERATIONS w m 0#usize
 
 /-- [ml_dsa_lean::verify_arith::ntt_pub_in_place]: loop body 0:
-    Source: 'src/verify_arith.rs', lines 85:4-88:5
+    Source: 'src/verify_arith.rs', lines 91:4-94:5
     Visibility: public -/
 @[rust_loop_body]
 def verify_arith.ntt_pub_in_place_loop.body
@@ -4766,7 +4776,7 @@ def verify_arith.ntt_pub_in_place_loop.body
   else ok (done w)
 
 /-- [ml_dsa_lean::verify_arith::ntt_pub_in_place]: loop 0:
-    Source: 'src/verify_arith.rs', lines 85:4-88:5
+    Source: 'src/verify_arith.rs', lines 91:4-94:5
     Visibility: public -/
 @[rust_loop]
 def verify_arith.ntt_pub_in_place_loop
@@ -4778,7 +4788,7 @@ def verify_arith.ntt_pub_in_place_loop
     (w, j)
 
 /-- [ml_dsa_lean::verify_arith::ntt_pub_in_place]:
-    Source: 'src/verify_arith.rs', lines 74:0-89:1
+    Source: 'src/verify_arith.rs', lines 80:0-95:1
     Visibility: public -/
 def verify_arith.ntt_pub_in_place
   (w : Array Std.U32 256#usize) : RustM (Array Std.U32 256#usize) := do
@@ -4793,14 +4803,14 @@ def verify_arith.ntt_pub_in_place
   verify_arith.ntt_pub_in_place_loop w8 0#usize
 
 /-- [ml_dsa_lean::verify_arith::ntt_pub]:
-    Source: 'src/verify_arith.rs', lines 93:0-97:1
+    Source: 'src/verify_arith.rs', lines 99:0-103:1
     Visibility: public -/
 def verify_arith.ntt_pub
   (w : Array Std.U32 256#usize) : RustM (Array Std.U32 256#usize) := do
   verify_arith.ntt_pub_in_place w
 
 /-- [ml_dsa_lean::verify_arith::ntt_vec_pub]: loop body 0:
-    Source: 'src/verify_arith.rs', lines 104:4-107:5
+    Source: 'src/verify_arith.rs', lines 110:4-113:5
     Visibility: public -/
 @[rust_loop_body]
 def verify_arith.ntt_vec_pub_loop.body
@@ -4819,7 +4829,7 @@ def verify_arith.ntt_vec_pub_loop.body
   else ok (done out)
 
 /-- [ml_dsa_lean::verify_arith::ntt_vec_pub]: loop 0:
-    Source: 'src/verify_arith.rs', lines 104:4-107:5
+    Source: 'src/verify_arith.rs', lines 110:4-113:5
     Visibility: public -/
 @[rust_loop]
 def verify_arith.ntt_vec_pub_loop
@@ -4832,7 +4842,7 @@ def verify_arith.ntt_vec_pub_loop
     (out, i)
 
 /-- [ml_dsa_lean::verify_arith::ntt_vec_pub]:
-    Source: 'src/verify_arith.rs', lines 101:0-109:1
+    Source: 'src/verify_arith.rs', lines 107:0-115:1
     Visibility: public -/
 def verify_arith.ntt_vec_pub
   {N : Std.Usize} (v : Array (Array Std.U32 256#usize) N) :
@@ -4843,22 +4853,18 @@ def verify_arith.ntt_vec_pub
   verify_arith.ntt_vec_pub_loop v out 0#usize
 
 /-- [ml_dsa_lean::verify_arith::QQ]
-    Source: 'src/verify_arith.rs', lines 14:0-14:40 -/
+    Source: 'src/verify_arith.rs', lines 13:0-13:40 -/
 @[global_simps, irreducible]
 def verify_arith.QQ : RustM Std.U64 := do
   let i ← lift (UScalar.cast .U64 field.Q)
   let i1 ← lift (UScalar.cast .U64 field.Q)
   i * i1
 
-/-- [ml_dsa_lean::verify_arith::R2]
-    Source: 'src/verify_arith.rs', lines 12:0-12:26 -/
-@[global_simps, irreducible] def verify_arith.R2 : Std.U64 := 2365951#u64
-
-/-- [ml_dsa_lean::verify_arith::mac_row_pub]: loop body 1:
-    Source: 'src/verify_arith.rs', lines 26:8-29:9
+/-- [ml_dsa_lean::verify_arith::mac_row_mont_pub]: loop body 1:
+    Source: 'src/verify_arith.rs', lines 33:8-36:9
     Visibility: public -/
 @[rust_loop_body]
-def verify_arith.mac_row_pub_loop0_loop0.body
+def verify_arith.mac_row_mont_pub_loop0_loop0.body
   {L : Std.Usize} (a : Array (Array Std.U32 256#usize) L)
   (z : Array (Array Std.U32 256#usize) L) (j : Std.Usize) (s : Std.U64)
   (l : Std.Usize) :
@@ -4878,25 +4884,26 @@ def verify_arith.mac_row_pub_loop0_loop0.body
     ok (cont (s1, l1))
   else ok (done s)
 
-/-- [ml_dsa_lean::verify_arith::mac_row_pub]: loop 1:
-    Source: 'src/verify_arith.rs', lines 26:8-29:9
+/-- [ml_dsa_lean::verify_arith::mac_row_mont_pub]: loop 1:
+    Source: 'src/verify_arith.rs', lines 33:8-36:9
     Visibility: public -/
 @[rust_loop]
-def verify_arith.mac_row_pub_loop0_loop0
+def verify_arith.mac_row_mont_pub_loop0_loop0
   {L : Std.Usize} (a : Array (Array Std.U32 256#usize) L)
   (z : Array (Array Std.U32 256#usize) L) (j : Std.Usize) (s : Std.U64)
   (l : Std.Usize) :
   RustM Std.U64
   := do
   loop
-    (fun (s1, l1) => verify_arith.mac_row_pub_loop0_loop0.body a z j s1 l1)
+    (fun (s1, l1) => verify_arith.mac_row_mont_pub_loop0_loop0.body a z j s1
+      l1)
     (s, l)
 
-/-- [ml_dsa_lean::verify_arith::mac_row_pub]: loop body 0:
-    Source: 'src/verify_arith.rs', lines 23:4-33:5
+/-- [ml_dsa_lean::verify_arith::mac_row_mont_pub]: loop body 0:
+    Source: 'src/verify_arith.rs', lines 30:4-39:5
     Visibility: public -/
 @[rust_loop_body]
-def verify_arith.mac_row_pub_loop0.body
+def verify_arith.mac_row_mont_pub_loop0.body
   {L : Std.Usize} (a : Array (Array Std.U32 256#usize) L)
   (z : Array (Array Std.U32 256#usize) L) (c : Array Std.U32 256#usize)
   (t : Array Std.U32 256#usize) (out : Array Std.U32 256#usize) (j : Std.Usize)
@@ -4913,22 +4920,19 @@ def verify_arith.mac_row_pub_loop0.body
     let i4 ← lift (core.num.U64.wrapping_mul i1 i3)
     let i5 ← verify_arith.QQ
     let s ← lift (core.num.U64.wrapping_sub i5 i4)
-    let s1 ← verify_arith.mac_row_pub_loop0_loop0 a z j s 0#usize
-    let p ← field.mont_reduce s1
-    let i6 ← lift (UScalar.cast .U64 p)
-    let i7 ← lift (core.num.U64.wrapping_mul i6 verify_arith.R2)
-    let i8 ← field.mont_reduce i7
-    let i9 ← field.small_reduce i8
-    let a1 ← Array.update out j i9
+    let s1 ← verify_arith.mac_row_mont_pub_loop0_loop0 a z j s 0#usize
+    let i6 ← field.mont_reduce s1
+    let i7 ← field.small_reduce i6
+    let a1 ← Array.update out j i7
     let j1 ← j + 1#usize
     ok (cont (a1, j1))
   else ok (done out)
 
-/-- [ml_dsa_lean::verify_arith::mac_row_pub]: loop 0:
-    Source: 'src/verify_arith.rs', lines 23:4-33:5
+/-- [ml_dsa_lean::verify_arith::mac_row_mont_pub]: loop 0:
+    Source: 'src/verify_arith.rs', lines 30:4-39:5
     Visibility: public -/
 @[rust_loop]
-def verify_arith.mac_row_pub_loop0
+def verify_arith.mac_row_mont_pub_loop0
   {L : Std.Usize} (a : Array (Array Std.U32 256#usize) L)
   (z : Array (Array Std.U32 256#usize) L) (c : Array Std.U32 256#usize)
   (t : Array Std.U32 256#usize) (out : Array Std.U32 256#usize) (j : Std.Usize)
@@ -4936,20 +4940,21 @@ def verify_arith.mac_row_pub_loop0
   RustM (Array Std.U32 256#usize)
   := do
   loop
-    (fun (out1, j1) => verify_arith.mac_row_pub_loop0.body a z c t out1 j1)
+    (fun (out1, j1) => verify_arith.mac_row_mont_pub_loop0.body a z c t out1
+      j1)
     (out, j)
 
-/-- [ml_dsa_lean::verify_arith::mac_row_pub]:
-    Source: 'src/verify_arith.rs', lines 20:0-35:1
+/-- [ml_dsa_lean::verify_arith::mac_row_mont_pub]:
+    Source: 'src/verify_arith.rs', lines 27:0-41:1
     Visibility: public -/
-def verify_arith.mac_row_pub
+def verify_arith.mac_row_mont_pub
   {L : Std.Usize} (a : Array (Array Std.U32 256#usize) L)
   (z : Array (Array Std.U32 256#usize) L) (c : Array Std.U32 256#usize)
   (t : Array Std.U32 256#usize) :
   RustM (Array Std.U32 256#usize)
   := do
   let out := Array.repeat 256#usize 0#u32
-  verify_arith.mac_row_pub_loop0 a z c t out 0#usize
+  verify_arith.mac_row_mont_pub_loop0 a z c t out 0#usize
 
 /-- [ml_dsa_lean::verify::prefix_eq]: loop body 0:
     Source: 'src/verify.rs', lines 37:4-40:5 -/
@@ -5361,7 +5366,7 @@ def encode.w1_encode_pub
   encode.w1_encode_pub_loop p.w1_bits w1 out n 0#usize
 
 /-- [ml_dsa_lean::verify::verify_core]: loop body 0:
-    Source: 'src/verify.rs', lines 235:4-241:5 -/
+    Source: 'src/verify.rs', lines 235:4-242:5 -/
 @[rust_loop_body]
 def verify.verify_core_loop.body
   {K : Std.Usize} {L : Std.Usize} (p : Impl.params.Params)
@@ -5375,8 +5380,8 @@ def verify.verify_core_loop.body
   then
     let a ← Array.index_usize vk.a_hat i
     let a1 ← Array.index_usize vk.t1_2d_hat i
-    let w_hat ← verify_arith.mac_row_pub a z_hat c_hat a1
-    let w_approx ← verify_arith.ntt_inverse_pub w_hat
+    let w_hat ← verify_arith.mac_row_mont_pub a z_hat c_hat a1
+    let w_approx ← verify_arith.ntt_inverse_mont_pub w_hat
     let a2 ← Array.index_usize h i
     let a3 ← rounding.poly_use_hint_pub p a2 w_approx
     let a4 ← Array.update w1 i a3
@@ -5385,7 +5390,7 @@ def verify.verify_core_loop.body
   else ok (done w1)
 
 /-- [ml_dsa_lean::verify::verify_core]: loop 0:
-    Source: 'src/verify.rs', lines 235:4-241:5 -/
+    Source: 'src/verify.rs', lines 235:4-242:5 -/
 @[rust_loop]
 def verify.verify_core_loop
   {K : Std.Usize} {L : Std.Usize} (p : Impl.params.Params)
@@ -5399,7 +5404,7 @@ def verify.verify_core_loop
     (w1, i)
 
 /-- [ml_dsa_lean::verify::verify_core]:
-    Source: 'src/verify.rs', lines 218:0-254:1 -/
+    Source: 'src/verify.rs', lines 218:0-255:1 -/
 def verify.verify_core
   {K : Std.Usize} {L : Std.Usize} (p : Impl.params.Params)
   (vk : Impl.verify.PreparedVk K L) (mu : Array Std.U8 64#usize)
@@ -5460,7 +5465,7 @@ def verify.hash_mu
   ok (to_slice_mut_back s2)
 
 /-- [ml_dsa_lean::verify::verify_decoded]:
-    Source: 'src/verify.rs', lines 262:0-277:1 -/
+    Source: 'src/verify.rs', lines 263:0-278:1 -/
 def verify.verify_decoded
   {K : Std.Usize} {L : Std.Usize} (p : Impl.params.Params)
   (vk : Impl.verify.PreparedVk K L) (m_prefix : Slice Std.U8) (m : Slice Std.U8)
@@ -7596,7 +7601,7 @@ def encode.sig_decode
   | some h => ok (some (c_tilde1, z1, h))
 
 /-- [ml_dsa_lean::verify::verify_internal_x4]:
-    Source: 'src/verify.rs', lines 321:0-343:1
+    Source: 'src/verify.rs', lines 322:0-344:1
     Visibility: public -/
 def verify.verify_internal_x4
   (K : Std.Usize) (L : Std.Usize) (p : Impl.params.Params) (pk : Slice Std.U8)
@@ -7689,7 +7694,7 @@ def api_raw.verifying_key_44
   ok { inner := vk1 }
 
 /-- [ml_dsa_lean::verify::verify_prepared_internal]:
-    Source: 'src/verify.rs', lines 350:0-367:1
+    Source: 'src/verify.rs', lines 351:0-368:1
     Visibility: public -/
 def verify.verify_prepared_internal
   {K : Std.Usize} {L : Std.Usize} (p : Impl.params.Params)
@@ -9556,7 +9561,7 @@ def verify.prepare_vk_x4
   ok { a_hat := a_hat1, t1_2d_hat, tr }
 
 /-- [ml_dsa_lean::verify::verify_internal]:
-    Source: 'src/verify.rs', lines 291:0-313:1
+    Source: 'src/verify.rs', lines 292:0-314:1
     Visibility: public -/
 def verify.verify_internal
   (K : Std.Usize) (L : Std.Usize) (p : Impl.params.Params) (pk : Slice Std.U8)
