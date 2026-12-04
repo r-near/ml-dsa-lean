@@ -1,7 +1,7 @@
 # Benchmarks: ml-dsa-lean and other ML-DSA libraries
 
 > **Pilot numbers.** Every number on this page comes from a pilot run of the harness at commit b3a6444 (three passes on
-> x86_64). The final numbers will replace them after the next release. The macOS pilot ran on a heavily loaded machine
+> x86_64), except the cells marked ‡, which come from a check run after a harness fix. The final numbers will replace them after the next release. The macOS pilot ran on a heavily loaded machine
 > (load average 20 to 130), so it shows only that the harness runs there. It gives no timing.
 
 This page compares the speed of ml-dsa-lean with the ML-DSA libraries a Rust user would likely consider. It also lists
@@ -76,7 +76,7 @@ This table records what each project's documentation states, at the versions abo
 | ml-dsa-lean | Lean proof that keygen, sign and verify for all three parameter sets never panic and compute exactly what FIPS 204 specifies, down to the NTT and bit packing ([README](README.md), [docs/assurance.md](docs/assurance.md)) | BINSEC on the compiled secret-handling code, x86_64, 32-bit Arm, RISC-V and AArch64 ([docs/assurance.md](docs/assurance.md)) | `#![forbid(unsafe_code)]` | yes, no allocation |
 | RustCrypto `ml-dsa` | none claimed; README: "has never been independently audited" ([README](https://github.com/RustCrypto/signatures/blob/ml-dsa/v0.1.2/ml-dsa/README.md)) | no tooling claimed; the changelog lists constant-time fixes in 0.1.0 and 0.1.2 ([CHANGELOG](https://github.com/RustCrypto/signatures/blob/ml-dsa/v0.1.2/ml-dsa/CHANGELOG.md)) | `forbid` through the workspace lint (this crate's code) | yes (`alloc` optional, on by default and here) |
 | `fips204` | none claimed | source review and dudect for keygen and signing at the source level; no claim for verify ([README](https://github.com/integritychain/fips204/blob/v0.5.0/README.md), [dudect](https://github.com/integritychain/fips204/blob/v0.5.0/dudect/README.md)) | `#![deny(unsafe_code)]`, "without any unsafe code" | yes, no allocation |
-| `libcrux-ml-dsa` | hax and F*: "The portable and AVX2 code for field arithmetic, NTT polynomial arithmetic, and serialization is formally verified"; the README claims nothing for keygen, signing, verification or sampling ([crate README at the release commit](https://github.com/celabshq/libcrux/tree/24330863b3d1d4179e4bcea8cef6bf6fa313057e/libcrux-ml-dsa)) | "Executables compiled from the code in this repository are *not* verified to be side-channel resistant", "we try to enforce that the source code is secret-independent" ([repository Readme](https://github.com/celabshq/libcrux/blob/24330863b3d1d4179e4bcea8cef6bf6fa313057e/Readme.md)) | `#![deny(unsafe_code)]`, with `unsafe` allowed in the AVX2 `target_feature` entry points; intrinsics come from `libcrux-intrinsics` | yes |
+| `libcrux-ml-dsa` | hax and F*: "The portable and AVX2 code for field arithmetic, NTT polynomial arithmetic, and serialization is formally verified"; the README names only those areas ([crate README at the release commit](https://github.com/celabshq/libcrux/tree/24330863b3d1d4179e4bcea8cef6bf6fa313057e/libcrux-ml-dsa)) | "Executables compiled from the code in this repository are *not* verified to be side-channel resistant", "we try to enforce that the source code is secret-independent" ([repository Readme](https://github.com/celabshq/libcrux/blob/24330863b3d1d4179e4bcea8cef6bf6fa313057e/Readme.md)) | `#![deny(unsafe_code)]`, with `unsafe` allowed in the AVX2 `target_feature` entry points; intrinsics come from `libcrux-intrinsics` | yes |
 | `pqcrypto-mldsa` (PQClean) | none | none claimed | C behind Rust FFI | wrapper is `no_std`, but the default `avx2`/`neon` features use `std` |
 | liboqs 0.13.0 (code from pq-crystals/dilithium) | none | ref and avx2: "No branching-on-secrets claimed?" and "No branching-on-secrets checked by valgrind?" are both True ([ml_dsa.md](https://github.com/open-quantum-safe/liboqs/blob/0.13.0/docs/algorithms/sig/ml_dsa.md)) | C behind Rust FFI | `oqs-sys` is `no_std` |
 | mldsa-native v2.0.0 | CBMC: "absence of various classes of undefined behaviour in C"; HOL-Light: "All AArch64 and x86_64 assembly is proved functionally correct and memory-safe at the object-code level" ([README](https://github.com/pq-code-package/mldsa-native/blob/v2.0.0/README.md)) | assembly proved to have secret-independent timing, with two exceptions: `rej_uniform` (public data, deliberately variable-time) and `rej_uniform_eta` ("not yet backed by proof"); tested with valgrind across compilers and options | C | C, minimal libc use |
@@ -142,10 +142,12 @@ How these flags reach the C libraries:
 
 † = signing with the library's own randomness, compared with ours signing with fresh randomness (see Method).
 
-‡ = RustCrypto keygen comes from a check run after a harness fix (`pilot/linux-rcfix/`, three passes of ours and
-RustCrypto only). The pilot harness computed RustCrypto's public key a second time after `from_seed`, which already
-builds it, and so overstated its keygen by about 20%. RustCrypto's sign and verify, and every other cell, are from the
-pilot run.
+‡ = from a check run after a harness fix (`pilot/linux-rcfix/`: three timing passes of ours and RustCrypto only, plus
+stack and size). It applies to RustCrypto's keygen time, keygen stack and binary size. The pilot harness computed
+RustCrypto's public key a second time after `from_seed`, which already builds it, and so overstated its keygen by about
+20%. A ‡ ratio is against ours in that same run (ours ML-DSA-65 keygen there: 146.9 µs under nearcore's flags, 117.0
+under `x86-64-v3`, 169.1 in the release build), not against the ours row above. RustCrypto's sign and verify, and every
+other cell, are from the pilot run.
 
 ### nearcore's profile and flags (no AVX2 at compile time)
 
@@ -229,15 +231,17 @@ Our µs, ML-DSA-44 / 65 / 87: keygen 69.6 / 142.9 / 190.9, sign 260.8 / 414.7 / 
 | mldsa-native-avx2 | 35.8 (0.21×) | 100.7 (0.13×) | 36.3 (0.31×) | 0.1% |
 | aws-lc-rs | 44.4 (0.26×) | 166.0 (0.21×) † | 37.6 (0.33×) | 1.0% |
 
-This build is not stable from run to run. The fips204 row's 17.7% spread is not noise from other jobs: its rounds
-agreed within each pass. A follow-up diagnostic ran the same binary four times on one core (`pilot/README.md`). Our
-one-shot keygen, sign with rnd = 0 and verify repeated within 0.2% every time, including a run that timed nothing but
-ours. But fips204 sign took 784 or 665 µs, our `sign_prepared` with rnd = 0 took 743, 683 or 496 µs, and building our
-verifying key took 82 or 50 µs, depending on the run and the cell order, including two runs with the same order. The
-cause was not traced. The interop gate runs every library's code, including AVX2, before anything is timed, so leftover
-CPU state from the gate is one candidate, and code or data alignment another. Until that is settled, read the non-ours
-rows of this table with care. In the pilot the nearcore and `x86-64-v3` tables showed no spread like this, but they were
-not put through the same diagnostic.
+This build is not stable from run to run, and that includes our own cells, so read this whole table, and its "× ours"
+column, with care. The fips204 row's 17.7% spread is not noise from other jobs: its rounds agreed within each pass. A
+follow-up diagnostic ran the same binary four times on one core (`pilot/README.md`). In those four runs our one-shot
+keygen, sign with rnd = 0 and verify repeated within 0.3%. But fips204 sign took 784 or 665 µs, our `sign_prepared`
+with rnd = 0 took 743, 683 or 496 µs, and building our verifying key took 82 or 50 µs, depending on the run and the cell
+order, including two runs with the same order. In the later RustCrypto check run, one pass had our keygen at 259 µs
+instead of 169 µs and our sign with a given rnd at 992 instead of 770 µs, again with its rounds in close agreement. The
+deviations seen so far are slowdowns of whole passes; the values in the table are the usual ones. The cause was not
+traced. The interop gate runs every library's code, including AVX2, before anything is timed, so leftover CPU state
+from the gate is one candidate, and code or data alignment another. In the pilot the nearcore and `x86-64-v3` tables
+showed no spread like this, but they were not put through the same diagnostic.
 
 ## Results, aarch64 macOS
 
@@ -263,8 +267,9 @@ verifies many times with one key. "Relative" is against our one-shot call of the
 | aws-lc-rs, `PqdsaKeyPair` kept, sign (own randomness) | 119.8 | 0.29× † | 131.5 | 0.38× † |
 
 libcrux, pqcrypto-mldsa, liboqs and mldsa-native take the key as bytes on every call and have no prepared form. Their
-one-shot numbers are in the tables above. Per-set tables, with the RustCrypto seed-only keygen and aws-lc-rs keygen
-without exporting the secret key: `bench/results/2026-12-04-cross-library/pilot/`.
+one-shot numbers are in the tables above. Per-set tables, with aws-lc-rs keygen without exporting the secret key:
+`bench/results/2026-12-04-cross-library/pilot/linux/`. RustCrypto's seed-only keygen there still has the second
+public-key computation; the check run's value is in `pilot/linux-rcfix/`.
 
 ## Peak stack (x86_64, nearcore's profile and flags, pilot)
 
@@ -301,7 +306,7 @@ This is how much a stripped binary grows when it adds ML-DSA-65 keygen, sign and
 | library | nearcore's profile and flags, KB | cargo's release profile, KB |
 |---|---|---|
 | ours | 138 | 149 |
-| rustcrypto | 97 | 107 |
+| rustcrypto | 95 ‡ | 106 ‡ |
 | pqcrypto-mldsa (clean + avx2) | 104 | 106 |
 | liboqs | 158 | 159 |
 | fips204 | 171 | 259 |

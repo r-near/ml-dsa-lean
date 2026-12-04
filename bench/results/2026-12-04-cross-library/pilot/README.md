@@ -75,12 +75,16 @@ the interop gate. The output is `linux/order-diag-release.txt` (ns per call ther
 | build our signing key | 118.2 | 116.2 | 98.2 | |
 | fips204 sign, rnd = 0 | 783.7 | 784.9 | 665.3 | |
 
-Our one-shot cells are stable, with or without other libraries' cells around them. Some other cells move by up to
-1.5×, with the order and even between two runs with the same order. `sign_prepared` with rnd = 0 should cost about the
-same as with a given rnd, since both run a similar number of attempts, so 496 µs is the expected value and 743 µs is an
-anomaly. The cause was not traced. Candidates: CPU state left by the AVX2 code the gate runs first (in every run), and
-code or data alignment (the diagnostic ran without `setarch -R`). Neither was tested. The nearcore and `x86-64-v3`
-pilot tables showed no spread like this, but they were not put through this diagnostic.
+In these four runs our one-shot keygen, sign with rnd = 0 and verify repeated within 0.3%, with or without other
+libraries' cells around them. Some other cells moved by up to 1.5×, with the order and even between two runs with the
+same order. Our own cells are not immune: in the later check run (below), pass 2 of the `release` binary had our
+ML-DSA-65 keygen at 259 µs instead of 169 µs and our sign with a given rnd at 992 instead of 770 µs, each with close
+rounds, while the box load average was 7 to 14. `sign_prepared` with rnd = 0 should cost about the same as with a given
+rnd, since both run a similar number of attempts, so 496 µs is the expected value and 743 µs is an anomaly. The cause
+was not traced. Candidates: CPU state left by the AVX2 code the gate runs first (in every run), and code or data
+alignment. Neither was tested. (The pilot passes ran under `setarch -R`, the diagnostic without it, and both showed the
+effect.) The nearcore and `x86-64-v3` pilot tables showed no spread like this, but they were not put through this
+diagnostic.
 
 ### Check run after the RustCrypto keygen fix (`linux-rcfix/`)
 
@@ -89,10 +93,12 @@ already had `module-lattice/alloc` through feature unification with crosscheck's
 there too), and keygen takes the public key that `SigningKey::from_seed` already built, where the pilot computed it a
 second time from the expanded key. The check run rebuilt all three variants and timed ours and RustCrypto only
 (`TIME_ARGS="--rounds 5 --round-secs 0.1 --warm-secs 0.2 --lat 1 --only rustcrypto" xb.sh run OUT 3`, box load average
-7 to 14). It also re-measured the stack (`stack-*.tsv`). RustCrypto's keygen is about 20% faster than in the pilot
+7 to 14). It also re-measured the stack (`stack-*.tsv`) and the binary size (`size-*.tsv`, after the same fix in
+`src/bin/size-rustcrypto.rs`: RustCrypto 95 KB with nearcore's profile, 106 KB with cargo's release profile, against 97
+and 107 in the pilot). RustCrypto's keygen is about 20% faster than in the pilot
 (ML-DSA-65 under nearcore's flags: 342 against 411 µs), its keygen stack is slightly larger (ML-DSA-87: 163 against
-145 KB), and its sign and verify did not change. BENCHMARKS.md takes RustCrypto's keygen time and stack from this run,
-marked ‡.
+145 KB), and its sign and verify did not change. BENCHMARKS.md takes RustCrypto's keygen time and stack, and its size, from this
+run, marked ‡.
 
 ## aarch64 macOS (`macos/`)
 

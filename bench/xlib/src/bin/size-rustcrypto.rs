@@ -11,7 +11,8 @@ fn main() {
     type P = ml_dsa::MlDsa65;
     let k = ml_dsa::SigningKey::<P>::from_seed(&ml_dsa::Seed::from(seed));
     let skb = k.expanded_key().to_expanded();
-    let pkb = k.expanded_key().verifying_key().encode();
+    // the public key from_seed already built (with `alloc`), as the xbench keygen cell takes it
+    let pkb = AsRef::<ml_dsa::VerifyingKey<P>>::as_ref(&k).encode();
     let e = ml_dsa::ExpandedSigningKey::<P>::from_expanded(&skb);
     let sig = e.sign_internal(&[&[0u8, 0][..], m], &ml_dsa::B32::from(seed)).encode();
     let vk = ml_dsa::VerifyingKey::<P>::decode(&pkb);
