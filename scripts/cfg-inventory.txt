@@ -6,12 +6,22 @@
 # and its whitelist is empty):
 #
 #   miri            `cfg(miri)` selects the identity where the compiled build has `core::hint::black_box` (the identity on values),
-#                   so that the extraction sees plain code. Documented in docs/assurance.md (CT-1, CT-2).
+#                   so that the extraction sees plain code. Documented in docs/assurance.md (CT-1, CT-2). With `zeroize`,
+#                   `cfg(not(miri))` also adds code the extraction does not see that returns nothing and changes no value: the
+#                   volatile `zeroize` after each wipe's (extracted) assignment of zeros, the stack clear of src/api_cleared.rs,
+#                   and `impl Drop for PreparedSk`.
 #   zeroize         `feature = "zeroize"`: wipes of secrets in Sign and KeyGen (and the secret-key decoders), and the `_into`
-#                   variants that KeyGen and pk_from_sk call instead of the extracted by-value functions so that the wipes reach
-#                   every intermediate (`expand_s_into`, `compute_t_into`, `vec_power2round_into`); outside the Lean model by
-#                   design (docs/limitations.md). One wipe runs on a verify path: `sample_in_ball`'s, which Verify also calls
-#                   (on public data; it changes no value).
+#                   variants that KeyGen and pk_from_sk call instead of the by-value functions so that the wipes reach every
+#                   intermediate (`expand_s_into`, `compute_t_into`, `vec_power2round_into`). The zeroize build is extracted
+#                   too (lean/ImplZ, `scripts/extract.py --features zeroize`) and proved: every function equal to the default
+#                   build's (lean/ProofsZ/Eq, lean/ProofsZ/Into), every wipe zeroing its buffer (lean/ProofsZ/Wipe). Each wipe
+#                   is an extracted assignment of zeros followed by a volatile `zeroize` under `not(miri)` (miri entries). One wipe runs on a verify path: `sample_in_ball`'s, which Verify also calls
+#                   (on public data; it changes no value). Also with `zeroize`, `api` is src/api_cleared.rs, which re-exports
+#                   the public-only functions of src/api.rs and wraps the 24 secret-handling ones (shim call, then, under
+#                   `not(miri)` only, `black_box` and `zeroize::zeroize_stack`); src/api.rs is compiled as the private
+#                   `api_raw`. The `body:` digest of a `mod` entry covers the `mod` item, not the file a `#[path]` selects:
+#                   tools/stack/clear/inventory.py checks the structure of src/api_cleared.rs (every wrapper calls the shim of
+#                   the same name, which calls `api_raw` of the same name, and adds no computation).
 #   internals       `feature = "internals"` / `cfg(test)`: visibility and test hooks; the module text is the same.
 #
 # Besides cfg attributes and `cfg!`, the scan also lists every other construct that reads a compile-time source: `cfg_if!`, `cfg_match!`,
@@ -27,29 +37,67 @@
 # A new or changed entry means a configuration-dependent computation was added or moved: review it against these three kinds.
 # Regenerate a skeleton with `python3 -I scripts/cfg_inventory.py --init` and write the justification by hand.
 
+file: src/api_cleared.rs
+form: cfg
+item: in macro_rules cleared_api
+cfg: not(miri)
+body: 22c5d509812a287ff83d097ade3bd4f8d7dfb2d8f56cddb91785c237c8f42f2d
+count: 1
+why: miri: the stack clear of each wrapper, `black_box(&mut r)` then `zeroize::zeroize_stack::<N>()`. The extraction (`--cfg miri`) sees the wrapper as the call of its shim; `black_box` is the identity on values and `zeroize_stack` takes no argument and writes only its own frame, so the compiled wrapper returns the same value. Exact text checked by tools/stack/clear/inventory.py.
+
+file: src/api_cleared.rs
+form: cfg
+item: mod uncleared
+cfg: feature="internals"
+body: d1475568a692c945f339ab81bf2cbb0b50516539568cedbd9b54a70f56e136d2
+count: 1
+why: internals: re-exports the never-inlined shims (the uncleared calls) for tests/zeroize_stack.rs and the stack tools; only compiled with `zeroize`, and it adds no computation.
+
+file: src/api_cleared.rs
+form: cfg
+item: use core::hint::black_box
+cfg: not(miri)
+body: 9e8c68d3db782e4ab897e34c6dbdbb907cbc89241a6ec4b436cc44396ad20d4a
+count: 1
+why: miri: the import of the barrier used only by the `not(miri)` stack clear above.
+
+file: src/api_cleared.rs
+form: cfg_attr
+cfg: miri
+attrs: allow(unused_mut)
+count: 1
+why: attribute-only (lint): under `cfg(miri)` the result is not passed to `black_box` by mutable reference.
+
+file: src/api_cleared.rs
+form: macro_rules(cfg)
+item: macro_rules cleared_api
+cfg: body contains cfg
+count: 1
+why: miri: the macro that generates the 24 shims and wrappers; its only cfg is the `not(miri)` stack clear (entry above), and inventory.py checks the generated text.
+
 file: src/encode.rs
 form: cfg
 item: stmt in fn eta_block_bad
 cfg: feature="zeroize"
-body: 04614de29dd228382d3fe8435e965f7622c2fa487743bc2863697a477c0978f5
+body: 23c94cd2c5067a1cbbacd68bda4233ba50a7d71b4bb2a70492fabb95d658f2dd
 count: 1
-why: zeroize: wipe of secret material (Sign/KeyGen/secret-key decoders) in the zeroize build; the computed values are the same with and without it. Not on a verify path.
+why: zeroize: wipe of secret material (Sign/KeyGen/secret-key decoders) in the zeroize build; the computed values are the same with and without it (lean/ProofsZ/Eq proves every function of the zeroize build equal to the default build's, lean/ProofsZ/Wipe that each wipe zeroes its buffer). Not on a verify path.
 
 file: src/encode.rs
 form: cfg
 item: stmt in fn pack_signed
 cfg: feature="zeroize"
-body: 32203938db9eb1b3b9e45e5bb803896d381b05df8cc29fc939ad81c2f095047b
+body: e923a1e0b19814c06d6080b6fd2f4f6f7de183e75b1f4a37662da5fd2be200ca
 count: 1
-why: zeroize: wipe of secret material (Sign/KeyGen/secret-key decoders) in the zeroize build; the computed values are the same with and without it. Not on a verify path.
+why: zeroize: wipe of secret material (Sign/KeyGen/secret-key decoders) in the zeroize build; the computed values are the same with and without it (lean/ProofsZ/Eq proves every function of the zeroize build equal to the default build's, lean/ProofsZ/Wipe that each wipe zeroes its buffer). Not on a verify path.
 
 file: src/encode.rs
 form: cfg
 item: stmt in fn unpack_signed_into
 cfg: feature="zeroize"
-body: 957017108ba8b92e89231b676f9b6f342dda0da07cc0cc36258d3149a506311f
+body: c3a952913d49792f2703b9f882d2c4c9915311d823a95c21881dc58c3f4ce725
 count: 1
-why: zeroize: wipe of secret material (Sign/KeyGen/secret-key decoders) in the zeroize build; the computed values are the same with and without it. Not on a verify path.
+why: zeroize: wipe of secret material (Sign/KeyGen/secret-key decoders) in the zeroize build; the computed values are the same with and without it (lean/ProofsZ/Eq proves every function of the zeroize build equal to the default build's, lean/ProofsZ/Wipe that each wipe zeroes its buffer). Not on a verify path.
 
 file: src/encode.rs
 form: cfg_attr
@@ -117,41 +165,57 @@ file: src/keccak.rs
 form: cfg
 item: fn wipe
 cfg: feature="zeroize"
-body: 26d378f06f278d19e3aab1608d51548ef250de73fa2c5c9590c052574f89b1d9
+body: d57742e9abb004f956a784240ba6c3c88ca3153c429243824993b33d672929eb
 count: 1
-why: zeroize: wipe of secret material (Sign/KeyGen/secret-key decoders) in the zeroize build; the computed values are the same with and without it. Not on a verify path.
+why: zeroize: wipe of secret material (Sign/KeyGen/secret-key decoders) in the zeroize build; the computed values are the same with and without it (lean/ProofsZ/Eq proves every function of the zeroize build equal to the default build's, lean/ProofsZ/Wipe that each wipe zeroes its buffer). Not on a verify path.
+
+file: src/keccak.rs
+form: cfg
+item: stmt in fn wipe
+cfg: not(miri)
+body: 330da240a152c39002598b6d0b62430865f56d34a2d1e11ef08f68bf4a1c0036
+count: 1
+why: miri: the volatile `zeroize::Zeroize::zeroize` over the sponge state and position that `Shake::wipe` has just set to zero with an assignment, which is extracted and proved to zero them (`ProofsZ.Wipe.shake_wipe`) (lean/ProofsZ/Wipe.lean). Outside the extraction (`--cfg miri`): it writes zeros over zeros and returns nothing, so it changes no value; its volatile writes are what the optimizer cannot remove as dead stores.
+
+file: src/keygen.rs
+form: cfg
+item: fn add_poly_into
+cfg: feature="zeroize"
+body: c26688cd306b28ee0dd750cecb10ac17de13278b7bd7cb5c626bcb29b652f1c9
+count: 1
+why: zeroize: `compute_t_into` adds Â ∘ NTT(s1) and s2 into `t` in place; proved equal to the extracted `add_poly` on every input (`ZEq.keygen.add_poly_into`). Not on a verify path.
 
 file: src/keygen.rs
 form: cfg
 item: fn compute_t_into
 cfg: feature="zeroize"
-body: 3aafe4376d111d107bafb22ba3c3163e29e3e64708c69a067a21e958095bcde5
+body: c48efa6f7a68f0816b939bae5938e2b864ee93b70dcaa9bcd05635802ddc1652
 count: 1
-why: zeroize: in the zeroize build KeyGen computes s1 and s2 with `expand_s_into`, and KeyGen and pk_from_sk compute t, t1 and t0 with `compute_t_into` and `vec_power2round_into` (the same arithmetic as the extracted `expand_s`, `compute_t` and `vec_power2round`, written into buffers the caller wipes, so no secret is a by-value result); the default build keeps the extracted calls. Outside the Lean proof; the ACVP, KeyGen and pk_from_sk tests run with the feature (ci.sh test-zeroize). Not on a verify path.
+why: zeroize: in the zeroize build KeyGen computes s1 and s2 with `expand_s_into`, and KeyGen and pk_from_sk compute t, t1 and t0 with `compute_t_into` and `vec_power2round_into` (the same arithmetic as the extracted `expand_s`, `compute_t` and `vec_power2round`, written into buffers the caller wipes, so no secret is a by-value result); the default build keeps the extracted calls. Proved: the zeroize build is extracted (lean/ImplZ) and these are proved equal to the default build's functions on every input (`ZEq.sampling.expand_s_into`, `ZEq.keygen.compute_t_into`, `ZEq.keygen.vec_power2round_into`); the ACVP, KeyGen and pk_from_sk tests also run with the feature (ci.sh test-zeroize). Not on a verify path.
 
 file: src/keygen.rs
 form: cfg
 item: fn vec_power2round_into
 cfg: feature="zeroize"
-body: 4400438ff45c0e04e8dc7d9da8982c07210f7b96f63c7b82edea714983a90310
+body: 6e68cab9f112cfc049822d7c2edf7d40c5d82a8aeebb915b290c4c7071b521f6
 count: 1
-why: zeroize: in the zeroize build KeyGen computes s1 and s2 with `expand_s_into`, and KeyGen and pk_from_sk compute t, t1 and t0 with `compute_t_into` and `vec_power2round_into` (the same arithmetic as the extracted `expand_s`, `compute_t` and `vec_power2round`, written into buffers the caller wipes, so no secret is a by-value result); the default build keeps the extracted calls. Outside the Lean proof; the ACVP, KeyGen and pk_from_sk tests run with the feature (ci.sh test-zeroize). Not on a verify path.
+why: zeroize: in the zeroize build KeyGen computes s1 and s2 with `expand_s_into`, and KeyGen and pk_from_sk compute t, t1 and t0 with `compute_t_into` and `vec_power2round_into` (the same arithmetic as the extracted `expand_s`, `compute_t` and `vec_power2round`, written into buffers the caller wipes, so no secret is a by-value result); the default build keeps the extracted calls. Proved: the zeroize build is extracted (lean/ImplZ) and these are proved equal to the default build's functions on every input (`ZEq.sampling.expand_s_into`, `ZEq.keygen.compute_t_into`, `ZEq.keygen.vec_power2round_into`); the ACVP, KeyGen and pk_from_sk tests also run with the feature (ci.sh test-zeroize). Not on a verify path.
 
 file: src/keygen.rs
 form: cfg
 item: fn wipe_decoded
 cfg: feature="zeroize"
-body: 5f3a0c755909784744f006b319548f6edf991bbfbd48c308229c53aac2eae6ff
+body: 331b14c7a32ddb77fbabb0971491299ed222b6ad6668aad76c07b06f4599960e
 count: 1
-why: zeroize: wipe of secret material (Sign/KeyGen/secret-key decoders) in the zeroize build; the computed values are the same with and without it. Not on a verify path.
+why: zeroize: wipe of secret material (Sign/KeyGen/secret-key decoders) in the zeroize build; the computed values are the same with and without it (lean/ProofsZ/Eq proves every function of the zeroize build equal to the default build's, lean/ProofsZ/Wipe that each wipe zeroes its buffer). Not on a verify path.
 
 file: src/keygen.rs
 form: cfg
 item: fn wipe_keygen
 cfg: feature="zeroize"
-body: b076bb2d5224be40b2a2006ec4a98b1413e7d2602395235556fe707392b5aba6
+body: 54edfd184030683378b411b54d3b385a72a0de007eb0fa2b4a9c9f603d83eeac
 count: 1
-why: zeroize: wipe of secret material (Sign/KeyGen/secret-key decoders) in the zeroize build; the computed values are the same with and without it. Not on a verify path.
+why: zeroize: wipe of secret material (Sign/KeyGen/secret-key decoders) in the zeroize build; the computed values are the same with and without it (lean/ProofsZ/Eq proves every function of the zeroize build equal to the default build's, lean/ProofsZ/Wipe that each wipe zeroes its buffer). Not on a verify path.
 
 file: src/keygen.rs
 form: cfg
@@ -159,7 +223,7 @@ item: stmt in fn keygen_internal
 cfg: feature="zeroize"
 body: a3e5f3b239ef3f4008f503ee0e8d34c595569728a51a72d5406f87e58c97646e
 count: 10
-why: zeroize: in the zeroize build KeyGen computes s1 and s2 with `expand_s_into`, and KeyGen and pk_from_sk compute t, t1 and t0 with `compute_t_into` and `vec_power2round_into` (the same arithmetic as the extracted `expand_s`, `compute_t` and `vec_power2round`, written into buffers the caller wipes, so no secret is a by-value result); the default build keeps the extracted calls. Outside the Lean proof; the ACVP, KeyGen and pk_from_sk tests run with the feature (ci.sh test-zeroize). Not on a verify path.
+why: zeroize: in the zeroize build KeyGen computes s1 and s2 with `expand_s_into`, and KeyGen and pk_from_sk compute t, t1 and t0 with `compute_t_into` and `vec_power2round_into` (the same arithmetic as the extracted `expand_s`, `compute_t` and `vec_power2round`, written into buffers the caller wipes, so no secret is a by-value result); the default build keeps the extracted calls. Proved: the zeroize build is extracted (lean/ImplZ) and these are proved equal to the default build's functions on every input (`ZEq.sampling.expand_s_into`, `ZEq.keygen.compute_t_into`, `ZEq.keygen.vec_power2round_into`); the ACVP, KeyGen and pk_from_sk tests also run with the feature (ci.sh test-zeroize). Not on a verify path.
 
 file: src/keygen.rs
 form: cfg
@@ -167,15 +231,15 @@ item: stmt in fn keygen_internal
 cfg: not(feature="zeroize")
 body: c4c895acd599ac7330afce4bba2d1efad75363dbe8c7095a12127616421f37e8
 count: 3
-why: zeroize: in the zeroize build KeyGen computes s1 and s2 with `expand_s_into`, and KeyGen and pk_from_sk compute t, t1 and t0 with `compute_t_into` and `vec_power2round_into` (the same arithmetic as the extracted `expand_s`, `compute_t` and `vec_power2round`, written into buffers the caller wipes, so no secret is a by-value result); the default build keeps the extracted calls. Outside the Lean proof; the ACVP, KeyGen and pk_from_sk tests run with the feature (ci.sh test-zeroize). Not on a verify path.
+why: zeroize: in the zeroize build KeyGen computes s1 and s2 with `expand_s_into`, and KeyGen and pk_from_sk compute t, t1 and t0 with `compute_t_into` and `vec_power2round_into` (the same arithmetic as the extracted `expand_s`, `compute_t` and `vec_power2round`, written into buffers the caller wipes, so no secret is a by-value result); the default build keeps the extracted calls. Proved: the zeroize build is extracted (lean/ImplZ) and these are proved equal to the default build's functions on every input (`ZEq.sampling.expand_s_into`, `ZEq.keygen.compute_t_into`, `ZEq.keygen.vec_power2round_into`); the ACVP, KeyGen and pk_from_sk tests also run with the feature (ci.sh test-zeroize). Not on a verify path.
 
 file: src/keygen.rs
 form: cfg
 item: stmt in fn pk_check
 cfg: feature="zeroize"
-body: 87966146993efa04099abfaa2ec7ccf032f8c396085fe96a428767054f8b7485
+body: c1d1893f07f475f40a1e641b71381fe4b6d2e80e93bb56809899d7d8cf3ae035
 count: 6
-why: zeroize: in the zeroize build KeyGen computes s1 and s2 with `expand_s_into`, and KeyGen and pk_from_sk compute t, t1 and t0 with `compute_t_into` and `vec_power2round_into` (the same arithmetic as the extracted `expand_s`, `compute_t` and `vec_power2round`, written into buffers the caller wipes, so no secret is a by-value result); the default build keeps the extracted calls. Outside the Lean proof; the ACVP, KeyGen and pk_from_sk tests run with the feature (ci.sh test-zeroize). Not on a verify path.
+why: zeroize: in the zeroize build KeyGen computes s1 and s2 with `expand_s_into`, and KeyGen and pk_from_sk compute t, t1 and t0 with `compute_t_into` and `vec_power2round_into` (the same arithmetic as the extracted `expand_s`, `compute_t` and `vec_power2round`, written into buffers the caller wipes, so no secret is a by-value result); the default build keeps the extracted calls. Proved: the zeroize build is extracted (lean/ImplZ) and these are proved equal to the default build's functions on every input (`ZEq.sampling.expand_s_into`, `ZEq.keygen.compute_t_into`, `ZEq.keygen.vec_power2round_into`); the ACVP, KeyGen and pk_from_sk tests also run with the feature (ci.sh test-zeroize). Not on a verify path.
 
 file: src/keygen.rs
 form: cfg
@@ -183,7 +247,7 @@ item: stmt in fn pk_check
 cfg: not(feature="zeroize")
 body: 8dc6a628afb20d3a10e9c89fb8d6a8b3773f217e29fdf147615e2f8ffe607e60
 count: 2
-why: zeroize: in the zeroize build KeyGen computes s1 and s2 with `expand_s_into`, and KeyGen and pk_from_sk compute t, t1 and t0 with `compute_t_into` and `vec_power2round_into` (the same arithmetic as the extracted `expand_s`, `compute_t` and `vec_power2round`, written into buffers the caller wipes, so no secret is a by-value result); the default build keeps the extracted calls. Outside the Lean proof; the ACVP, KeyGen and pk_from_sk tests run with the feature (ci.sh test-zeroize). Not on a verify path.
+why: zeroize: in the zeroize build KeyGen computes s1 and s2 with `expand_s_into`, and KeyGen and pk_from_sk compute t, t1 and t0 with `compute_t_into` and `vec_power2round_into` (the same arithmetic as the extracted `expand_s`, `compute_t` and `vec_power2round`, written into buffers the caller wipes, so no secret is a by-value result); the default build keeps the extracted calls. Proved: the zeroize build is extracted (lean/ImplZ) and these are proved equal to the default build's functions on every input (`ZEq.sampling.expand_s_into`, `ZEq.keygen.compute_t_into`, `ZEq.keygen.vec_power2round_into`); the ACVP, KeyGen and pk_from_sk tests also run with the feature (ci.sh test-zeroize). Not on a verify path.
 
 file: src/keygen.rs
 form: cfg
@@ -191,15 +255,7 @@ item: stmt in fn pk_from_sk
 cfg: feature="zeroize"
 body: 3e9141d75f60936870ef9ab3c5f5650254f81a3f15acbcf6cf006fa098f62f1f
 count: 1
-why: zeroize: wipe of secret material (Sign/KeyGen/secret-key decoders) in the zeroize build; the computed values are the same with and without it. Not on a verify path.
-
-file: src/keygen.rs
-form: cfg
-item: use crate::field::add
-cfg: feature="zeroize"
-body: e78eb5589a4c894cac66f895c84f6e508efb9f0be0c6e1f6a3b8214da7a8ae50
-count: 1
-why: zeroize: in the zeroize build KeyGen computes s1 and s2 with `expand_s_into`, and KeyGen and pk_from_sk compute t, t1 and t0 with `compute_t_into` and `vec_power2round_into` (the same arithmetic as the extracted `expand_s`, `compute_t` and `vec_power2round`, written into buffers the caller wipes, so no secret is a by-value result); the default build keeps the extracted calls. Outside the Lean proof; the ACVP, KeyGen and pk_from_sk tests run with the feature (ci.sh test-zeroize). Not on a verify path.
+why: zeroize: wipe of secret material (Sign/KeyGen/secret-key decoders) in the zeroize build; the computed values are the same with and without it (lean/ProofsZ/Eq proves every function of the zeroize build equal to the default build's, lean/ProofsZ/Wipe that each wipe zeroes its buffer). Not on a verify path.
 
 file: src/keygen.rs
 form: cfg
@@ -207,7 +263,7 @@ item: use crate::ntt::
 cfg: feature="zeroize"
 body: a785ad02384497dc435c0f60e841ea225b82ce844989e409a2545621b6de9834
 count: 1
-why: zeroize: in the zeroize build KeyGen computes s1 and s2 with `expand_s_into`, and KeyGen and pk_from_sk compute t, t1 and t0 with `compute_t_into` and `vec_power2round_into` (the same arithmetic as the extracted `expand_s`, `compute_t` and `vec_power2round`, written into buffers the caller wipes, so no secret is a by-value result); the default build keeps the extracted calls. Outside the Lean proof; the ACVP, KeyGen and pk_from_sk tests run with the feature (ci.sh test-zeroize). Not on a verify path.
+why: zeroize: in the zeroize build KeyGen computes s1 and s2 with `expand_s_into`, and KeyGen and pk_from_sk compute t, t1 and t0 with `compute_t_into` and `vec_power2round_into` (the same arithmetic as the extracted `expand_s`, `compute_t` and `vec_power2round`, written into buffers the caller wipes, so no secret is a by-value result); the default build keeps the extracted calls. Proved: the zeroize build is extracted (lean/ImplZ) and these are proved equal to the default build's functions on every input (`ZEq.sampling.expand_s_into`, `ZEq.keygen.compute_t_into`, `ZEq.keygen.vec_power2round_into`); the ACVP, KeyGen and pk_from_sk tests also run with the feature (ci.sh test-zeroize). Not on a verify path.
 
 file: src/keygen.rs
 form: cfg
@@ -215,7 +271,7 @@ item: use crate::ntt::ntt_vec
 cfg: not(feature="zeroize")
 body: f351bf0b94c017636716c4bbc0a762a0dc07320046b77c39322eccf71783990a
 count: 1
-why: zeroize: in the zeroize build KeyGen computes s1 and s2 with `expand_s_into`, and KeyGen and pk_from_sk compute t, t1 and t0 with `compute_t_into` and `vec_power2round_into` (the same arithmetic as the extracted `expand_s`, `compute_t` and `vec_power2round`, written into buffers the caller wipes, so no secret is a by-value result); the default build keeps the extracted calls. Outside the Lean proof; the ACVP, KeyGen and pk_from_sk tests run with the feature (ci.sh test-zeroize). Not on a verify path.
+why: zeroize: in the zeroize build KeyGen computes s1 and s2 with `expand_s_into`, and KeyGen and pk_from_sk compute t, t1 and t0 with `compute_t_into` and `vec_power2round_into` (the same arithmetic as the extracted `expand_s`, `compute_t` and `vec_power2round`, written into buffers the caller wipes, so no secret is a by-value result); the default build keeps the extracted calls. Proved: the zeroize build is extracted (lean/ImplZ) and these are proved equal to the default build's functions on every input (`ZEq.sampling.expand_s_into`, `ZEq.keygen.compute_t_into`, `ZEq.keygen.vec_power2round_into`); the ACVP, KeyGen and pk_from_sk tests also run with the feature (ci.sh test-zeroize). Not on a verify path.
 
 file: src/keygen.rs
 form: cfg
@@ -223,7 +279,7 @@ item: use crate::sampling::expand_s
 cfg: not(feature="zeroize")
 body: 1d8737c988616541ac3de896e304ff87f5b8a9223ce686e7adc041427c8377b5
 count: 1
-why: zeroize: in the zeroize build KeyGen computes s1 and s2 with `expand_s_into`, and KeyGen and pk_from_sk compute t, t1 and t0 with `compute_t_into` and `vec_power2round_into` (the same arithmetic as the extracted `expand_s`, `compute_t` and `vec_power2round`, written into buffers the caller wipes, so no secret is a by-value result); the default build keeps the extracted calls. Outside the Lean proof; the ACVP, KeyGen and pk_from_sk tests run with the feature (ci.sh test-zeroize). Not on a verify path.
+why: zeroize: in the zeroize build KeyGen computes s1 and s2 with `expand_s_into`, and KeyGen and pk_from_sk compute t, t1 and t0 with `compute_t_into` and `vec_power2round_into` (the same arithmetic as the extracted `expand_s`, `compute_t` and `vec_power2round`, written into buffers the caller wipes, so no secret is a by-value result); the default build keeps the extracted calls. Proved: the zeroize build is extracted (lean/ImplZ) and these are proved equal to the default build's functions on every input (`ZEq.sampling.expand_s_into`, `ZEq.keygen.compute_t_into`, `ZEq.keygen.vec_power2round_into`); the ACVP, KeyGen and pk_from_sk tests also run with the feature (ci.sh test-zeroize). Not on a verify path.
 
 file: src/keygen.rs
 form: cfg
@@ -231,7 +287,15 @@ item: use crate::sampling::expand_s_into
 cfg: feature="zeroize"
 body: 25e6b9d0f7d88b6bb24f041fab4164a451b2dcd2d4239e1e6f2f212e52d51c83
 count: 1
-why: zeroize: in the zeroize build KeyGen computes s1 and s2 with `expand_s_into`, and KeyGen and pk_from_sk compute t, t1 and t0 with `compute_t_into` and `vec_power2round_into` (the same arithmetic as the extracted `expand_s`, `compute_t` and `vec_power2round`, written into buffers the caller wipes, so no secret is a by-value result); the default build keeps the extracted calls. Outside the Lean proof; the ACVP, KeyGen and pk_from_sk tests run with the feature (ci.sh test-zeroize). Not on a verify path.
+why: zeroize: in the zeroize build KeyGen computes s1 and s2 with `expand_s_into`, and KeyGen and pk_from_sk compute t, t1 and t0 with `compute_t_into` and `vec_power2round_into` (the same arithmetic as the extracted `expand_s`, `compute_t` and `vec_power2round`, written into buffers the caller wipes, so no secret is a by-value result); the default build keeps the extracted calls. Proved: the zeroize build is extracted (lean/ImplZ) and these are proved equal to the default build's functions on every input (`ZEq.sampling.expand_s_into`, `ZEq.keygen.compute_t_into`, `ZEq.keygen.vec_power2round_into`); the ACVP, KeyGen and pk_from_sk tests also run with the feature (ci.sh test-zeroize). Not on a verify path.
+
+file: src/keygen.rs
+form: cfg
+item: use crate::wipe::
+cfg: feature="zeroize"
+body: 735e000ebad68317b481359a7535b216f52d769008a276637d0fc0225e349403
+count: 1
+why: zeroize: the import of the wipes of src/wipe.rs (only compiled with the feature); no computation.
 
 file: src/keygen.rs
 form: cfg_attr
@@ -246,6 +310,30 @@ cfg: not(feature="zeroize")
 attrs: allow(unused_mut)
 count: 1
 why: attribute-only (lint): `let mut` is needed only for the `zeroize` wipe that follows it.
+
+file: src/lib.rs
+form: cfg
+item: mod api
+cfg: feature="zeroize"
+body: 821b3d348f5ca6709c485b088a5fa397d0559526a3e51b930148cda10a0314d0
+count: 1
+why: zeroize: `pub mod api` is src/api_cleared.rs (the `#[path]` entry below), the wrappers that clear the stack after each secret-handling call. The values returned are those of src/api.rs (tools/stack/clear/inventory.py).
+
+file: src/lib.rs
+form: cfg
+item: mod api
+cfg: not(feature="zeroize")
+body: 821b3d348f5ca6709c485b088a5fa397d0559526a3e51b930148cda10a0314d0
+count: 1
+why: zeroize: the default build: `pub mod api` is src/api.rs.
+
+file: src/lib.rs
+form: cfg
+item: mod api_raw
+cfg: feature="zeroize"
+body: 48141fa7baafa94e29ecf8edd4d8e09d18916821243c5752aad0d4ae5aac7139
+count: 1
+why: zeroize: src/api.rs compiled as a private module behind src/api_cleared.rs.
 
 file: src/lib.rs
 form: cfg
@@ -440,17 +528,39 @@ count: 1
 why: internals: `pub mod X` with the `internals` feature (tests, fuzzing), private `mod X` without; the module text is the same.
 
 file: src/lib.rs
+form: cfg
+item: mod wipe
+cfg: feature="zeroize"
+body: 01d9271ec4cba52f585540fb8ceeff65610c9e4380dcba4e0a281c7d80ff08b4
+count: 1
+why: zeroize: src/wipe.rs, the wipes: each assigns zeros (extracted in lean/ImplZ, proved to leave the buffer all zero in lean/ProofsZ/Wipe.lean), then runs the volatile `zeroize` under `not(miri)` (entries for src/wipe.rs). Only compiled with the feature.
+
+file: src/lib.rs
 form: cfg_attr
 cfg: not(feature="internals")
 attrs: allow(dead_code)
 count: 1
 why: attribute-only (lint): items used only by tests and fuzzing (`internals`) are not dead code there.
 
+file: src/lib.rs
+form: path
+item: mod api
+cfg: "api_cleared.rs"
+count: 1
+why: zeroize: selects src/api_cleared.rs for `pub mod api`, only under `cfg(feature = "zeroize")` (entry above).
+
+file: src/lib.rs
+form: path
+item: mod api_raw
+cfg: "api.rs"
+count: 1
+why: zeroize: selects src/api.rs, the file the default build compiles as `pub mod api`, for the private `api_raw`; only under `cfg(feature = "zeroize")`.
+
 file: src/ntt.rs
 form: cfg
 item: stmt in fn matrix_vector_ntt_into
 cfg: feature="zeroize"
-body: e50de03f34bb7a4d5bd730fe3a23cd69c57dafbc7e96dee2146c6e8273f37ca1
+body: 706fee29dcba880827a5016da13907907a9c871d2273c242b21320e3283766fb
 count: 1
 why: zeroize: Sign/KeyGen-side wipe of per-entry temporaries (`matrix_vector_ntt_into`, `ntt_vec_into`, `scalar_vector_ntt_inverse_into`); the values are the same with and without it. Not used by verify.
 
@@ -466,7 +576,7 @@ file: src/ntt.rs
 form: cfg
 item: stmt in fn ntt_vec_into
 cfg: feature="zeroize"
-body: 32203938db9eb1b3b9e45e5bb803896d381b05df8cc29fc939ad81c2f095047b
+body: e923a1e0b19814c06d6080b6fd2f4f6f7de183e75b1f4a37662da5fd2be200ca
 count: 1
 why: zeroize: Sign/KeyGen-side wipe of per-entry temporaries (`matrix_vector_ntt_into`, `ntt_vec_into`, `scalar_vector_ntt_inverse_into`); the values are the same with and without it. Not used by verify.
 
@@ -474,7 +584,7 @@ file: src/ntt.rs
 form: cfg
 item: stmt in fn scalar_vector_ntt_inverse_into
 cfg: feature="zeroize"
-body: 32203938db9eb1b3b9e45e5bb803896d381b05df8cc29fc939ad81c2f095047b
+body: e923a1e0b19814c06d6080b6fd2f4f6f7de183e75b1f4a37662da5fd2be200ca
 count: 1
 why: zeroize: Sign/KeyGen-side wipe of per-entry temporaries (`matrix_vector_ntt_into`, `ntt_vec_into`, `scalar_vector_ntt_inverse_into`); the values are the same with and without it. Not used by verify.
 
@@ -499,13 +609,21 @@ attrs: allow(unused_mut)
 count: 1
 why: attribute-only (lint): `let mut` is needed only for the `zeroize` wipe that follows it.
 
+file: src/rounding.rs
+form: cfg
+item: fn poly_power2round_into
+cfg: feature="zeroize"
+body: c3cf48779b53d95f4cc3f2028490269d22db8fe3663a1c31771f26b556926c90
+count: 1
+why: zeroize: Power2Round of one polynomial into caller buffers (t1, t0), for `vec_power2round_into`; proved equal to the default build's on every input (`ZEq.rounding.poly_power2round_into`, `ZEq.keygen.vec_power2round_into`). Not on a verify path.
+
 file: src/sampling.rs
 form: cfg
 item: fn expand_s_into
 cfg: feature="zeroize"
-body: 8b1f01d0e2337215c72a54d4f0d9c4f13bb62aaf5eb4f2748b1aacadd37de5c3
+body: b96d0f1c5c81c6b0bd4c10d5676d9887a8aebbaa51f651a359c7d7454fc903e0
 count: 1
-why: zeroize: in the zeroize build KeyGen computes s1 and s2 with `expand_s_into`, and KeyGen and pk_from_sk compute t, t1 and t0 with `compute_t_into` and `vec_power2round_into` (the same arithmetic as the extracted `expand_s`, `compute_t` and `vec_power2round`, written into buffers the caller wipes, so no secret is a by-value result); the default build keeps the extracted calls. Outside the Lean proof; the ACVP, KeyGen and pk_from_sk tests run with the feature (ci.sh test-zeroize). Not on a verify path.
+why: zeroize: in the zeroize build KeyGen computes s1 and s2 with `expand_s_into`, and KeyGen and pk_from_sk compute t, t1 and t0 with `compute_t_into` and `vec_power2round_into` (the same arithmetic as the extracted `expand_s`, `compute_t` and `vec_power2round`, written into buffers the caller wipes, so no secret is a by-value result); the default build keeps the extracted calls. Proved: the zeroize build is extracted (lean/ImplZ) and these are proved equal to the default build's functions on every input (`ZEq.sampling.expand_s_into`, `ZEq.keygen.compute_t_into`, `ZEq.keygen.vec_power2round_into`); the ACVP, KeyGen and pk_from_sk tests also run with the feature (ci.sh test-zeroize). Not on a verify path.
 
 file: src/sampling.rs
 form: cfg
@@ -519,7 +637,7 @@ file: src/sampling.rs
 form: cfg
 item: stmt in fn expand_mask
 cfg: feature="zeroize"
-body: eb060ff8feb727ce77d546860d1c77d41ea5f1d4156abf3ce6c9a1d78f5d4458
+body: c0d25f4cf0c99afc409655e390fc856df927c149c1c007c8e9dc0381a408ed41
 count: 2
 why: zeroize: wipes of the secret-sampling temporaries in `expand_s`, `expand_mask`, `rej_bounded_poly` (Sign and KeyGen); the values are the same. Not used by verify.
 
@@ -527,7 +645,7 @@ file: src/sampling.rs
 form: cfg
 item: stmt in fn expand_s
 cfg: feature="zeroize"
-body: 34651b62489b69d7116a5affb2ceb796ac834e28b3525ed75c7212872c1472e2
+body: f6ec59ecd0085cd93c684aa6be693cc1a831421906206a0be653eb59a2e4ff0d
 count: 1
 why: zeroize: wipes of the secret-sampling temporaries in `expand_s`, `expand_mask`, `rej_bounded_poly` (Sign and KeyGen); the values are the same. Not used by verify.
 
@@ -543,7 +661,7 @@ file: src/sampling.rs
 form: cfg
 item: stmt in fn sample_in_ball
 cfg: feature="zeroize"
-body: 7d29bac58a2ae2b6a94176b404c564c37a0bd8626224c745e9fa20c7da031b68
+body: 82d3f0ad6a8729e861d086198a9baea5f0ca6687abe605a5c3234d70e71ff0c7
 count: 1
 why: zeroize: wipes the sponge that absorbed ρ and the sign bits in `sample_in_ball`; the value returned is the same with and without it. Sign calls it on the c̃ of an attempt that may be rejected; Verify calls it too, on the public c̃ of the signature, so this wipe also runs on the verify path of the zeroize build (it changes no value there).
 
@@ -572,25 +690,41 @@ file: src/sign.rs
 form: cfg
 item: fn wipe_attempt
 cfg: feature="zeroize"
-body: 7a0eef12aec96910675181d979123946de589f358879999af68bab38c265438d
+body: 6a272f1aa4970d5665b330233fd7468e3246f865c72f8d70856ed8248413b34a
 count: 1
-why: zeroize: wipe of secret material (Sign/KeyGen/secret-key decoders) in the zeroize build; the computed values are the same with and without it. Not on a verify path.
+why: zeroize: wipe of secret material (Sign/KeyGen/secret-key decoders) in the zeroize build; the computed values are the same with and without it (lean/ProofsZ/Eq proves every function of the zeroize build equal to the default build's, lean/ProofsZ/Wipe that each wipe zeroes its buffer). Not on a verify path.
 
 file: src/sign.rs
 form: cfg
 item: fn wipe_decoded
 cfg: feature="zeroize"
-body: 77e48bbc6c329bb558cb28ed34b321aacfbd8eaad81f1623d9ffa077a6bff48b
+body: 2843f0cbc092c91d0566cec2479e864fcf332554b02cc3f5d59eeb158259f303
 count: 1
-why: zeroize: wipe of secret material (Sign/KeyGen/secret-key decoders) in the zeroize build; the computed values are the same with and without it. Not on a verify path.
+why: zeroize: wipe of secret material (Sign/KeyGen/secret-key decoders) in the zeroize build; the computed values are the same with and without it (lean/ProofsZ/Eq proves every function of the zeroize build equal to the default build's, lean/ProofsZ/Wipe that each wipe zeroes its buffer). Not on a verify path.
+
+file: src/sign.rs
+form: cfg
+item: fn wipe_prepared_sk
+cfg: feature="zeroize"
+body: 213fd58e7225e265726833abde00c4dffe03eebc3955012f9a39aa310d2bf04e
+count: 1
+why: zeroize: the wipe of the secret fields of a `PreparedSk` (ŝ1, ŝ2, t̂0, K); extracted, and proved to zero them and keep Â and tr (`ProofsZ.Wipe.sign_wipe_prepared_sk`). Called by the `Drop` impl (entry below). Not on a verify path.
 
 file: src/sign.rs
 form: cfg
 item: fn wipe_rho_pp
 cfg: feature="zeroize"
-body: 33d9856ba18515d7b76ddcbdb2bc12604dd1042519106c004465288b526b08a1
+body: f833854e6aa1253feff2e4a0fffd9b0cba131026ff9b68fde9d6947b4b91c216
 count: 1
-why: zeroize: wipe of secret material (Sign/KeyGen/secret-key decoders) in the zeroize build; the computed values are the same with and without it. Not on a verify path.
+why: zeroize: wipe of secret material (Sign/KeyGen/secret-key decoders) in the zeroize build; the computed values are the same with and without it (lean/ProofsZ/Eq proves every function of the zeroize build equal to the default build's, lean/ProofsZ/Wipe that each wipe zeroes its buffer). Not on a verify path.
+
+file: src/sign.rs
+form: cfg
+item: impl
+cfg: all(feature="zeroize",not(miri))
+body: b8a3c85654bc5a3433a0477fafdc7312977fcf9081606520c71d9e93deae8eb2
+count: 1
+why: zeroize + miri: `impl Drop for PreparedSk`, which calls `wipe_prepared_sk` when the value is dropped. Outside the extraction (Aeneas does not model `Drop`, and the extraction runs with `--cfg miri`); a drop runs after the value's last use and returns nothing, so it changes no value the code computes.
 
 file: src/sign.rs
 form: cfg
@@ -599,14 +733,6 @@ cfg: feature="internals"
 body: 6d56baa2ea8113ac3108e44cb0b21c68249565096ed763be179b309e543d709f
 count: 2
 why: internals: test accessors (`secret_regions` and the like) that the stack-residue tests use; they only read. Not compiled without `internals`.
-
-file: src/sign.rs
-form: cfg
-item: impl
-cfg: feature="zeroize"
-body: 2c5aa3f349928a235e98097f8d1705df2962419037253a599e3bf71907b818ec
-count: 1
-why: zeroize: wipe of secret material (Sign/KeyGen/secret-key decoders) in the zeroize build; the computed values are the same with and without it. Not on a verify path.
 
 file: src/sign.rs
 form: cfg
@@ -636,9 +762,9 @@ file: src/sign.rs
 form: cfg
 item: stmt in fn attempt
 cfg: feature="zeroize"
-body: 6cbae552b13f8ccfbd5ea10f28b85663540af8e8f35e0afda4eb99db08b5cf85
+body: a6711c436796afa5c51774417151dbae1682b1b196b6daf783202da3dbe0160b
 count: 22
-why: zeroize: wipe of secret material (Sign/KeyGen/secret-key decoders) in the zeroize build; the computed values are the same with and without it. Not on a verify path.
+why: zeroize: wipe of secret material (Sign/KeyGen/secret-key decoders) in the zeroize build; the computed values are the same with and without it (lean/ProofsZ/Eq proves every function of the zeroize build equal to the default build's, lean/ProofsZ/Wipe that each wipe zeroes its buffer). Not on a verify path.
 
 file: src/sign.rs
 form: cfg
@@ -646,7 +772,7 @@ item: stmt in fn attempt
 cfg: not(feature="zeroize")
 body: e2c3a694e4f3d33ff7a0903dc37b9e8bacad81d2b7505fd5def1c8407828b24e
 count: 5
-why: zeroize: wipe of secret material (Sign/KeyGen/secret-key decoders) in the zeroize build; the computed values are the same with and without it. Not on a verify path.
+why: zeroize: wipe of secret material (Sign/KeyGen/secret-key decoders) in the zeroize build; the computed values are the same with and without it (lean/ProofsZ/Eq proves every function of the zeroize build equal to the default build's, lean/ProofsZ/Wipe that each wipe zeroes its buffer). Not on a verify path.
 
 file: src/sign.rs
 form: cfg
@@ -654,15 +780,15 @@ item: stmt in fn prepare_sk_into
 cfg: feature="zeroize"
 body: 5a02651cb483802ed34bd6403cef94cb994c99b903376f086624985f3c45fbaf
 count: 1
-why: zeroize: wipe of secret material (Sign/KeyGen/secret-key decoders) in the zeroize build; the computed values are the same with and without it. Not on a verify path.
+why: zeroize: wipe of secret material (Sign/KeyGen/secret-key decoders) in the zeroize build; the computed values are the same with and without it (lean/ProofsZ/Eq proves every function of the zeroize build equal to the default build's, lean/ProofsZ/Wipe that each wipe zeroes its buffer). Not on a verify path.
 
 file: src/sign.rs
 form: cfg
 item: stmt in fn response_into
 cfg: feature="zeroize"
-body: 01f2937d719d93ae6fc6942f82fc9de3c5a18f16cd8b012dd2b7081c32829810
+body: 6ca3531bb9a7af22948976bd6c7b9646d1062466e9bed8ba108252d46275c7e7
 count: 2
-why: zeroize: wipe of secret material (Sign/KeyGen/secret-key decoders) in the zeroize build; the computed values are the same with and without it. Not on a verify path.
+why: zeroize: wipe of secret material (Sign/KeyGen/secret-key decoders) in the zeroize build; the computed values are the same with and without it (lean/ProofsZ/Eq proves every function of the zeroize build equal to the default build's, lean/ProofsZ/Wipe that each wipe zeroes its buffer). Not on a verify path.
 
 file: src/sign.rs
 form: cfg
@@ -670,7 +796,7 @@ item: stmt in fn response_into
 cfg: not(feature="zeroize")
 body: 9a32bda24163cdf5f984862998ac100e45758305890ebb7c023225357b8333dd
 count: 1
-why: zeroize: wipe of secret material (Sign/KeyGen/secret-key decoders) in the zeroize build; the computed values are the same with and without it. Not on a verify path.
+why: zeroize: wipe of secret material (Sign/KeyGen/secret-key decoders) in the zeroize build; the computed values are the same with and without it (lean/ProofsZ/Eq proves every function of the zeroize build equal to the default build's, lean/ProofsZ/Wipe that each wipe zeroes its buffer). Not on a verify path.
 
 file: src/sign.rs
 form: cfg
@@ -678,7 +804,7 @@ item: stmt in fn sign_prepared_internal
 cfg: feature="zeroize"
 body: 2daf9e6a8bb65e05184ed9e9d2103e64161903bb2a50b6631ad2e931fc1f7bb9
 count: 3
-why: zeroize: wipe of secret material (Sign/KeyGen/secret-key decoders) in the zeroize build; the computed values are the same with and without it. Not on a verify path.
+why: zeroize: wipe of secret material (Sign/KeyGen/secret-key decoders) in the zeroize build; the computed values are the same with and without it (lean/ProofsZ/Eq proves every function of the zeroize build equal to the default build's, lean/ProofsZ/Wipe that each wipe zeroes its buffer). Not on a verify path.
 
 file: src/sign.rs
 form: cfg
@@ -686,7 +812,7 @@ item: use crate::ntt::
 cfg: feature="zeroize"
 body: 1bf6e10291e9a12666acbe518aade698d240a2c2221f2cc9748d349869a37c39
 count: 1
-why: zeroize: wipe of secret material (Sign/KeyGen/secret-key decoders) in the zeroize build; the computed values are the same with and without it. Not on a verify path.
+why: zeroize: wipe of secret material (Sign/KeyGen/secret-key decoders) in the zeroize build; the computed values are the same with and without it (lean/ProofsZ/Eq proves every function of the zeroize build equal to the default build's, lean/ProofsZ/Wipe that each wipe zeroes its buffer). Not on a verify path.
 
 file: src/sign.rs
 form: cfg
@@ -694,7 +820,7 @@ item: use crate::ntt::
 cfg: not(feature="zeroize")
 body: b171d8bff78e63c9075cb61299b5fcd8c81bd4f6afe636334a83c827c4656228
 count: 1
-why: zeroize: wipe of secret material (Sign/KeyGen/secret-key decoders) in the zeroize build; the computed values are the same with and without it. Not on a verify path.
+why: zeroize: wipe of secret material (Sign/KeyGen/secret-key decoders) in the zeroize build; the computed values are the same with and without it (lean/ProofsZ/Eq proves every function of the zeroize build equal to the default build's, lean/ProofsZ/Wipe that each wipe zeroes its buffer). Not on a verify path.
 
 file: src/sign.rs
 form: cfg
@@ -702,7 +828,7 @@ item: use crate::ntt::matrix_vector_ntt
 cfg: not(feature="zeroize")
 body: 9ffbaef436b8320362822f148e9df1e7e406cb1fc11ee0c9479570804381b99c
 count: 1
-why: zeroize: wipe of secret material (Sign/KeyGen/secret-key decoders) in the zeroize build; the computed values are the same with and without it. Not on a verify path.
+why: zeroize: wipe of secret material (Sign/KeyGen/secret-key decoders) in the zeroize build; the computed values are the same with and without it (lean/ProofsZ/Eq proves every function of the zeroize build equal to the default build's, lean/ProofsZ/Wipe that each wipe zeroes its buffer). Not on a verify path.
 
 file: src/sign.rs
 form: cfg
@@ -710,7 +836,7 @@ item: use crate::ntt::matrix_vector_ntt_into
 cfg: feature="zeroize"
 body: dc1bc0e950e2034b47273a2bde8fd40546d21c1f550cd2a5c139f0be3279ef4b
 count: 1
-why: zeroize: wipe of secret material (Sign/KeyGen/secret-key decoders) in the zeroize build; the computed values are the same with and without it. Not on a verify path.
+why: zeroize: wipe of secret material (Sign/KeyGen/secret-key decoders) in the zeroize build; the computed values are the same with and without it (lean/ProofsZ/Eq proves every function of the zeroize build equal to the default build's, lean/ProofsZ/Wipe that each wipe zeroes its buffer). Not on a verify path.
 
 file: src/sign.rs
 form: cfg
@@ -718,7 +844,15 @@ item: use crate::ntt::ntt_vec
 cfg: not(feature="zeroize")
 body: f351bf0b94c017636716c4bbc0a762a0dc07320046b77c39322eccf71783990a
 count: 1
-why: zeroize: wipe of secret material (Sign/KeyGen/secret-key decoders) in the zeroize build; the computed values are the same with and without it. Not on a verify path.
+why: zeroize: wipe of secret material (Sign/KeyGen/secret-key decoders) in the zeroize build; the computed values are the same with and without it (lean/ProofsZ/Eq proves every function of the zeroize build equal to the default build's, lean/ProofsZ/Wipe that each wipe zeroes its buffer). Not on a verify path.
+
+file: src/sign.rs
+form: cfg
+item: use crate::wipe::
+cfg: feature="zeroize"
+body: 2d23238687e57dd8e6ad3ea052460d62f63e58728494df2648b2ad704c6f220b
+count: 1
+why: zeroize: the import of the wipes of src/wipe.rs (only compiled with the feature); no computation.
 
 file: src/sign.rs
 form: cfg_attr
@@ -726,6 +860,13 @@ cfg: feature="zeroize"
 attrs: allow(dead_code)
 count: 2
 why: attribute-only (lint): `dead_code` for items used only in some configuration.
+
+file: src/sign.rs
+form: cfg_attr
+cfg: miri
+attrs: allow(dead_code)
+count: 1
+why: attribute-only (lint): under `--cfg miri` (the extraction) the `Drop` impl that calls `wipe_prepared_sk` is not compiled, so the function has no caller there.
 
 file: src/sign.rs
 form: cfg_attr
@@ -755,3 +896,35 @@ cfg: not(feature="internals")
 attrs: allow(dead_code)
 count: 1
 why: attribute-only (lint): items used only by tests and fuzzing (`internals`) are not dead code there.
+
+file: src/wipe.rs
+form: cfg
+item: stmt in fn wipe_bytes
+cfg: not(miri)
+body: cf3a0985a29881cc3e9071cd2048b9ca23f2f594b38de87242c91ed01f7ed883
+count: 1
+why: miri: the volatile `zeroize::Zeroize::zeroize` over the buffer the wipe has just set to zero with an assignment, which is extracted and proved to leave it all zero (lean/ProofsZ/Wipe.lean). Outside the extraction (`--cfg miri`): it writes zeros over zeros and returns nothing, so it changes no value; its volatile writes are what the optimizer cannot remove as dead stores.
+
+file: src/wipe.rs
+form: cfg
+item: stmt in fn wipe_hint
+cfg: not(miri)
+body: cf3a0985a29881cc3e9071cd2048b9ca23f2f594b38de87242c91ed01f7ed883
+count: 1
+why: miri: the volatile `zeroize::Zeroize::zeroize` over the buffer the wipe has just set to zero with an assignment, which is extracted and proved to leave it all zero (lean/ProofsZ/Wipe.lean). Outside the extraction (`--cfg miri`): it writes zeros over zeros and returns nothing, so it changes no value; its volatile writes are what the optimizer cannot remove as dead stores.
+
+file: src/wipe.rs
+form: cfg
+item: stmt in fn wipe_poly
+cfg: not(miri)
+body: cf3a0985a29881cc3e9071cd2048b9ca23f2f594b38de87242c91ed01f7ed883
+count: 1
+why: miri: the volatile `zeroize::Zeroize::zeroize` over the buffer the wipe has just set to zero with an assignment, which is extracted and proved to leave it all zero (lean/ProofsZ/Wipe.lean). Outside the extraction (`--cfg miri`): it writes zeros over zeros and returns nothing, so it changes no value; its volatile writes are what the optimizer cannot remove as dead stores.
+
+file: src/wipe.rs
+form: cfg
+item: stmt in fn wipe_vec
+cfg: not(miri)
+body: cf3a0985a29881cc3e9071cd2048b9ca23f2f594b38de87242c91ed01f7ed883
+count: 1
+why: miri: the volatile `zeroize::Zeroize::zeroize` over the buffer the wipe has just set to zero with an assignment, which is extracted and proved to leave it all zero (lean/ProofsZ/Wipe.lean). Outside the extraction (`--cfg miri`): it writes zeros over zeros and returns nothing, so it changes no value; its volatile writes are what the optimizer cannot remove as dead stores.

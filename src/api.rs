@@ -27,7 +27,7 @@
 //! what `sign_*` and `sign_internal_*` return for the same key (proved in Lean, `Proofs/PreparedSign.lean`). The
 //! operations on secret data are those of `sign_*`, reorganized; no new secret-dependent branch. The key objects
 //! are 28,768 / 48,224 / 80,992 bytes and contain secrets: keep them in a `Box`, do not copy them. With the
-//! `zeroize` feature, dropping one wipes ŝ1, ŝ2, t̂0 and K (the `Drop` impl is not part of the Lean model).
+//! `zeroize` feature, dropping one wipes ŝ1, ŝ2, t̂0 and K (the `Drop` impl is outside the extraction; the wipe it calls is proved).
 //!
 //! Stack, worst case below the caller's frame in a release build (`tools/stack/run.sh`, painted stack and static walk, x86_64;
 //! thumbv7em and riscv32imac agree within 4%; ML-DSA-44 / 65 / 87, in KB): the one-shot `verify_*` take 64 / 90 / 132
@@ -39,16 +39,16 @@
 //! Results vary by about 5% with the toolchain and inlining, and by more for `verifying_key_*` and `verify_*` under LTO;
 //! `tools/stack/README.md` and `bench/results/2026-11-09-p13.md` have the full tables.
 //!
-//! Zeroize coverage (feature `zeroize`; outside the Lean model, which has no `Drop` and no volatile writes, so the
-//! theorems are about the code without it). What it wipes: dropping a `SigningKey*`; in `keygen_*`, `sign_*`,
+//! Zeroize coverage (feature `zeroize`; that build is extracted too and proved equal to the default build, `lean/ProofsZ`;
+//! its `Drop` impl and volatile writes are outside the extraction and change no value). What it wipes: dropping a `SigningKey*`; in `keygen_*`, `sign_*`,
 //! `sign_prepared_*`, `signing_key_*` and `pk_from_sk_*`, the decoded or derived secrets held in locals (the decoded
 //! key, ρ′, K, ρ″, the raw bit fields behind y, s1 and s2) and the SHAKE states that absorbed a secret (ξ, ρ′, ρ″,
 //! K ‖ rnd ‖ μ, w1, c̃; `Shake::wipe`). `keygen_*` and `pk_from_sk_*` also wipe s1, s2, t, t0 and the NTT
 //! intermediates NTT(s1), Â ∘ NTT(s1) and NTT⁻¹(Â ∘ NTT(s1)), and `keygen_*` wipes the buffers of η − s1, η − s2 and
 //! 2¹² − t0 that skEncode packs (`encode::pack_signed`). To reach them, with `zeroize` these two compute t, t1 and t0
 //! (and `keygen_*` s1 and s2) through `_into` variants that write into buffers the caller owns and wipes
-//! (`keygen::compute_t_into`, `keygen::vec_power2round_into`, `sampling::expand_s_into`). Those variants are outside the
-//! Lean proof: the default build runs the proved `compute_t`, `vec_power2round` and `expand_s`. `signing_key_*` and `sign_*` build ŝ1, ŝ2, t̂0 and K directly in the key object
+//! (`keygen::compute_t_into`, `keygen::vec_power2round_into`, `sampling::expand_s_into`). Those variants are proved
+//! equal to `compute_t`, `vec_power2round` and `expand_s` (`lean/ProofsZ`). `signing_key_*` and `sign_*` build ŝ1, ŝ2, t̂0 and K directly in the key object
 //! (`sign::prepare_sk_into`, `encode::sk_decode_into`, `ntt::ntt_vec_into`: the secret vectors are decoded and
 //! transformed where they lie) and `signing_key_*` returns the object through `mem::replace`, so that no copy is left
 //! in the dead stack frames below the call. Each Sign attempt (`sign::attempt`) wipes, on every exit (accepted,
@@ -210,7 +210,7 @@ pub fn verify_internal_prepared_44(vk: &VerifyingKey44, m_prime: &[u8], sig: &[u
 ///
 /// Build it with [`signing_key_44`], use it with [`sign_prepared_44`] and [`sign_internal_prepared_44`]. It holds
 /// secret material (ŝ1, ŝ2, t̂0, K). With the `zeroize` feature, dropping it wipes those fields (a `cfg`-gated `Drop`
-/// impl; outside the Lean model, which has no `Drop`). Not `Clone`: do not make extra copies of a secret.
+/// impl, outside the extraction, which has no `Drop`; the wipe it calls is proved). Not `Clone`: do not make extra copies of a secret.
 /// Size: 28,768 bytes (4·4 + 4 + 2·4 = 28 polynomials of 1 KiB, plus 96 bytes), so keep it in a `Box` or a
 /// long-lived structure rather than on a small stack; moving it copies it (the copy is not wiped). The fields are
 /// private: the only way to obtain one is `signing_key_44`, which fixes the relation to the key bytes.
@@ -398,7 +398,7 @@ pub fn verify_internal_prepared_65(vk: &VerifyingKey65, m_prime: &[u8], sig: &[u
 ///
 /// Build it with [`signing_key_65`], use it with [`sign_prepared_65`] and [`sign_internal_prepared_65`]. It holds
 /// secret material (ŝ1, ŝ2, t̂0, K). With the `zeroize` feature, dropping it wipes those fields (a `cfg`-gated `Drop`
-/// impl; outside the Lean model, which has no `Drop`). Not `Clone`: do not make extra copies of a secret.
+/// impl, outside the extraction, which has no `Drop`; the wipe it calls is proved). Not `Clone`: do not make extra copies of a secret.
 /// Size: 48,224 bytes (6·5 + 5 + 2·6 = 47 polynomials of 1 KiB, plus 96 bytes), so keep it in a `Box` or a
 /// long-lived structure rather than on a small stack; moving it copies it (the copy is not wiped). The fields are
 /// private: the only way to obtain one is `signing_key_65`, which fixes the relation to the key bytes.
@@ -586,7 +586,7 @@ pub fn verify_internal_prepared_87(vk: &VerifyingKey87, m_prime: &[u8], sig: &[u
 ///
 /// Build it with [`signing_key_87`], use it with [`sign_prepared_87`] and [`sign_internal_prepared_87`]. It holds
 /// secret material (ŝ1, ŝ2, t̂0, K). With the `zeroize` feature, dropping it wipes those fields (a `cfg`-gated `Drop`
-/// impl; outside the Lean model, which has no `Drop`). Not `Clone`: do not make extra copies of a secret.
+/// impl, outside the extraction, which has no `Drop`; the wipe it calls is proved). Not `Clone`: do not make extra copies of a secret.
 /// Size: 80,992 bytes (8·7 + 7 + 2·8 = 79 polynomials of 1 KiB, plus 96 bytes), so keep it in a `Box` or a
 /// long-lived structure rather than on a small stack; moving it copies it (the copy is not wiped). The fields are
 /// private: the only way to obtain one is `signing_key_87`, which fixes the relation to the key bytes.

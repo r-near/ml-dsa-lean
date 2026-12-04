@@ -22,7 +22,10 @@ include = ["/src/**/*.rs", "/README.md", "/LICENSE-MIT", "/LICENSE-APACHE"]
 # the SHAKE states that absorbed a secret, before they return. The `api` module docs list what is not covered (moves of
 # the returned objects, the accepted signature, t0 and one K in KeyGen). Not part of the Lean proof: the
 # extracted code is the code without this feature.
-zeroize = { version = "1", default-features = false, optional = true }
+# With the feature, each of the 24 `api` functions that handle secret data also clears the stack region its call used
+# before it returns (`src/api_cleared.rs`), with `zeroize::zeroize_stack`, which zeroize 1.9 added. zeroize 1.9's MSRV
+# (1.85) is below this crate's.
+zeroize = { version = "1.9", default-features = false, optional = true }
 
 [features]
 default = []

@@ -7,3 +7,16 @@ resolver = "2"
 # Same as the main crate's release profile, plus line tables so the objdump walker can show source lines.
 debug = 1
 panic = "abort"
+
+# For the stack-clearing bound check (tools/stack/clear/static-bound.sh): opt-level 1 with debug assertions (nearcore's
+# dependency profile), opt-level 0 without debug assertions, and panic = abort in dev (the no_std stackbin has no unwinder).
+[profile.dev]
+panic = "abort"
+
+[profile.o1]
+inherits = "dev"
+opt-level = 1
+
+[profile.o0nd]
+inherits = "dev"
+debug-assertions = false

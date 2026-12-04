@@ -34,12 +34,15 @@ input.
   has been cross-checked against test vectors and against ocaml-pq's independent transcription (proved equal in `xspec/`,
   with the qualifiers in [assurance.md](assurance.md) section 1.7: their Sign loop stops after 821 attempts, their key import
   rejects inconsistent keys that FIPS 204 accepts, and some directions assume their rejection samplers terminate).
-- **The `zeroize` feature is outside the proof.** The wipes are not modeled (Aeneas has no `Drop` and no volatile writes),
-  and with the feature on, KeyGen and `pk_from_sk_NN` compute t, t1 and t0 (KeyGen also s1 and s2) through `_into` variants
-  that only that build compiles (`keygen::compute_t_into`, `keygen::vec_power2round_into`, `sampling::expand_s_into`). The
-  theorems are about the default build, which runs the proved `compute_t`, `vec_power2round` and `expand_s`. The `zeroize`
-  build is checked by tests only: `scripts/ci.sh` steps `test-zeroize` and `test-zeroize-release` run the test suite, ACVP
-  and Wycheproof vectors included, with the feature on.
+- **The `zeroize` build is proved, but only for what a value model can say.** It is extracted on its own (`lean/ImplZ`), and
+  every definition is proved equal to the default build's, the `_into` variants included (`keygen::compute_t_into`,
+  `keygen::vec_power2round_into`, `sampling::expand_s_into`, the in-place NTTs). So its `api` functions carry the same
+  theorems (536 names, `lean/headline-theorems-zeroize.txt`; [assurance.md](assurance.md) section 1.9). Each wipe function is
+  proved to return its buffers all zero, and the extracted bodies show where they are called. Outside the extraction
+  (`cfg(not(miri))`), and changing no value: the volatile writes after each wipe, the `Drop` impl of the prepared signing key
+  (Aeneas has no `Drop`), and the stack clear of the `api` wrappers. **Not a theorem:** that no copy of a secret stays in a
+  dead stack frame, a register or anywhere else in memory. The model has values, not frames. The dead stack is checked by CI
+  (next section, and [assurance.md](assurance.md) section 5).
 - **Verify runs a 4-way body in every build, and rustc/LLVM compile it.** `verify_NN`, `verify_internal_NN` and `verifying_key_NN` call a 4-way body (4-way
   Keccak-f[1600], SHAKE128 and ExpandA, with `tr = H(pk, 64)` hashed in a spare lane); the prepared-key verify runs the scalar function. Lean proves the 4-way body equal to the
   scalar verify on every input, divergence included, and the public functions call it directly
@@ -108,14 +111,25 @@ Tests are evidence, not proofs.
 
 The full list is [assurance.md](assurance.md) section 6; the full text of each entry is in [assurance-history.md](assurance-history.md) sections 6 and 7.
 
-- **`zeroize`:** stack-residue wiping holds for optimized builds (release). The stack-residue scans fail at opt-level 0, except
-  `signing_key_*` (Z-1, open). At opt-level 1 all 28 tests of `../tests/zeroize.rs` pass on Linux x86_64 and aarch64 macOS since the KeyGen
-  wipes were extended (`keygen_44`/`keygen_65` failed on Linux before). Sign wipes the mask y and the other
+- **`zeroize`:** each of the 24 `api` functions that handle secret data clears the stack its call used when it returns (next
+  item). With that, at opt-level 0 the 15 needle scans of `../tests/zeroize.rs` that go through the `api` pass, and the 9 that
+  call a single Sign attempt directly (`internals`) still find secrets (Z-1, open; x86_64 Linux, three runs). At opt-level 1
+  and in release all 28 tests pass. Sign wipes the mask y and the other
   per-attempt secrets on every exit of an attempt. KeyGen and `pk_from_sk_NN` wipe s1, s2, t, t0, NTT(s1), Â ∘ NTT(s1) and
   NTT⁻¹(Â ∘ NTT(s1)), and KeyGen also the packed η − s1, η − s2 and 2¹² − t0 that skEncode writes (`src/api.rs` module
   docs). The stack scan in `../tests/zeroize.rs` still finds one copy of K after KeyGen (`KEYGEN_KNOWN`) and nothing after
   `pk_from_sk_NN`. Not wiped by design: moves of returned structs (including the secret-key array `keygen_NN` returns), the
   signature (z, c̃, h of the accepted attempt), and anything skipped by a panic or `mem::forget`.
+- **Stack clearing (`zeroize`):** checked by CI, not proved. The clear sizes are a measured envelope, not a bound for every
+  build (assurance.md section 5 has the exact property). They are checked statically only for the walked no_std binaries of `tools/stack/clear/`; every other build,
+  every stable-toolchain and macOS build included, is covered only if its stack depth is within the depths measured in
+  `tools/stack/clear/depths.tsv` plus 16 KiB. Not cleared: registers, the top 64 bytes of the clearing frame, the caller's
+  frame (the result, its moves and the inputs), anything a panic skips, a signal frame pushed during the call, and kernel,
+  swap and core-dump copies. The wrappers are `#[inline(always)]`; called through a function pointer (or in any build that
+  does not inline them) a wrapper keeps its result in its own dead frame, which the clear does not reach: after
+  `signing_key_87`, `tests/zeroize_stack.rs` finds 60,272 nonzero bytes there on aarch64 macOS (`ZSTACK-FNPTR`). **Every
+  `zeroize` user pays the stack cost:** peak stack rises to about the clear size, up to 311 KB for `sign_87` and 520 KB for
+  `signing_key_87` (`../tools/stack/README.md`).
 - **Malformed secret keys:** expanded secret keys with out-of-range coefficients are accepted by `sign_NN`, as FIPS 204
   specifies. Use `sk_is_well_formed_NN` (or `pk_from_sk_NN`) on untrusted keys (E-4).
 - **`internals` feature:** the crate-private internals it exposes are meant for tests and can panic on wrong-length slices.

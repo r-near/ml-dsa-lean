@@ -41,12 +41,12 @@ rm -f "$MID_TMP"
 echo "WITNESS MID CHECK OK: Proofs/TopWitnessMid.lean matches SpecTests/WitnessMidGen.lean"
 cd ..
 scripts/check-axioms.sh --list witness-theorems.txt --no-impl
-# Every module of lean/Impl, lean/Spec and lean/Proofs must have an .olean for the whole-environment scan to cover it
+# Every module of lean/Impl, lean/Spec, lean/Proofs, lean/ImplZ and lean/ProofsZ must have an .olean for the whole-environment scan to cover it
 # (scripts/lean-check.sh scans the default roots; the TopWitness modules are built above). The default targets are built here
 # too, which is a no-op after scripts/lean-check.sh and the full build otherwise.
 cd lean
 rc=0
-timeout 18000 lake build Impl Spec Proofs 2>&1 | tee .lake/witness-default-build.log || rc=$?
+timeout 18000 lake build Impl Spec Proofs ImplZ ProofsZ 2>&1 | tee .lake/witness-default-build.log || rc=$?
 if [ "$rc" -ne 0 ]; then echo "WITNESS CHECK FAIL: lake build of the default targets exited $rc"; exit 1; fi
 if grep -nE "(^|[^a-z])error:|declaration uses 'sorry'" .lake/witness-default-build.log; then
   echo "WITNESS CHECK FAIL: errors or sorry in the build log of the default targets"; exit 1

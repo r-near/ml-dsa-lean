@@ -1,10 +1,11 @@
 #!/usr/bin/env bash
 # Fails if any `axiom`, `opaque`, `sorry`, `admit`, `native_decide`, `implemented_by` or `extern` exists anywhere in lean/Impl,
-# lean/Spec or lean/Proofs, or in their root modules (lean/Impl.lean, lean/Spec.lean, lean/Proofs.lean), or any construct that
-# could add a declaration the kernel never checked. The axiom gate (check-axioms.sh) looks only at the dependencies of the
-# declarations it is told about; this step looks at everything the three directories and their roots declare, in two
+# lean/Spec or lean/Proofs, in the zeroize build's lean/ImplZ and lean/ProofsZ, or in their root modules (lean/Impl.lean,
+# lean/Spec.lean, lean/Proofs.lean, lean/ImplZ.lean, lean/ProofsZ.lean), or any construct that could add a declaration the
+# kernel never checked. The axiom gate (check-axioms.sh) looks only at the dependencies of the
+# declarations it is told about; this step looks at everything the five directories and their roots declare, in two
 # independent ways:
-#   * text (parse scan): scripts/lean/ParseScan.lean parses every .lean file of the three directories and the roots, built or
+#   * text (parse scan): scripts/lean/ParseScan.lean parses every .lean file of the five directories and the roots, built or
 #     not (the unbuilt Proofs.TopWitness* included), with Lean's own parser, and checks the syntax trees against allowlists of
 #     command kinds, attributes and `set_option` names, and against forbidden syntax (`sorry`, `admit`, `native_decide`,
 #     `run_tac`, `#eval`, `elab`, `macro`, `syntax`, `export`, `partial`, `unsafe`, ...) and identifiers (`sorryAx`,
@@ -12,17 +13,18 @@
 #     kernel-bypass constructs (`set_option debug.skipKernelTC`, meta code adding unchecked declarations): the environment
 #     they produce looks clean to the Lean half and to the axiom gate. Reviewed exceptions: scripts/lean/parse-exceptions/
 #     (exact command text; a stale one fails);
-#   * Lean (environment scan): scripts/lean/NoDecls.lean imports every module of the three directories and the three roots and
+#   * Lean (environment scan): scripts/lean/NoDecls.lean imports every module of the five directories and their roots and
 #     walks the environment's constants for the modules it imports (axiomInfo, opaqueInfo, implemented_by, extern, direct use
 #     of a non-standard axiom, and the transitive closure's axioms). It selects by module, not by constant name.
 # scripts/no_decls_text.py (a regex scan, comments and strings removed) is the Lean-free pre-filter: `--prefilter` runs it alone
 # (scripts/ci.sh's repo checks, where no Lean build exists). It is not part of the default run, which has the parse scan.
-# Scope. A source file with no built .olean cannot be scanned by the Lean half. Every module of the three directories and
+# Scope. A source file with no built .olean cannot be scanned by the Lean half. Every module of the five directories and
 # the roots must be built, with these exceptions, which are named in the output and left to the parse scan:
 #   * the TopWitness* modules (UNBUILT_OK below): built only by scripts/witness-check.sh, which runs this script with
 #     --all-built after building them, so there the environment scan covers them too. In scripts/lean-check.sh's run the
 #     scope of the environment scan is every module except those; the parse scan covers all of them;
-#   * Impl.FunsExternal_Template while it is byte-identical to FunsExternal (nothing imports the template).
+#   * Impl.FunsExternal_Template while it is byte-identical to FunsExternal (nothing imports the template), and the same for
+#     ImplZ.
 # Any other module without a built .olean (a file nobody imports, such as a stray Proofs/Unbuilt.lean) is a failure: it
 # would be skipped by the environment scan, so either import it from the root or delete it. With --all-built nothing is
 # excused.
@@ -40,7 +42,7 @@ SCRIPTS="$(cd "$(dirname "$0")" && pwd)"
 cd "$SCRIPTS/../lean" || exit 1
 export PATH="$HOME/.elan/bin:$PATH"
 mkdir -p .lake
-DIRS=(Impl Spec Proofs)
+DIRS=(Impl Spec Proofs ImplZ ProofsZ)
 # Modules that may stay unbuilt (named in the output, parse scan only); everything else must have an .olean.
 UNBUILT_OK='^Proofs\.TopWitness'
 EXCEPTIONS="$SCRIPTS/lean/parse-exceptions/exceptions.tsv"
@@ -59,7 +61,7 @@ for a in "$@"; do
   esac
 done
 
-# Modules of the three directories (every .lean file) and their root modules (Impl.lean, Spec.lean, Proofs.lean), as Lean
+# Modules of the five directories (every .lean file) and their root modules (Impl.lean, ..., ProofsZ.lean), as Lean
 # names. BASE is the directory that holds them (lean/, or a fixture tree in the self-test).
 modules() {
   for d in "${DIRS[@]}"; do
@@ -67,7 +69,7 @@ modules() {
   done | sed -e 's/\.lean$//' -e 's#/#.#g'
 }
 
-# source_files: the .lean files of the three directories and their roots under BASE (relative to lean/ for the real tree).
+# source_files: the .lean files of the five directories and their roots under BASE (relative to lean/ for the real tree).
 source_files() {
   local d
   for d in "${DIRS[@]}"; do
@@ -88,6 +90,7 @@ env_scan() {
     # module Funs.lean imports. Nothing imports the template, so it has no .olean; while it is byte-identical to the scanned
     # FunsExternal it adds no constant the scan has not seen.
     elif [ "$m" = Impl.FunsExternal_Template ] && cmp -s "$BASE/Impl/FunsExternal.lean" "$BASE/Impl/FunsExternal_Template.lean"; then :
+    elif [ "$m" = ImplZ.FunsExternal_Template ] && cmp -s "$BASE/ImplZ/FunsExternal.lean" "$BASE/ImplZ/FunsExternal_Template.lean"; then :
     elif [ "$ALL_BUILT" -eq 0 ] && [[ "$m" =~ $UNBUILT_OK ]]; then excused+=("$m")
     else unbuilt+=("$m"); fi
   done
@@ -177,25 +180,28 @@ theorem zzInjectedNative : 2 + 2 = 4 := by native_decide'
   rm -f "$inj" "$olean" "${olean%.olean}.ilean" "${olean%.olean}.trace"
   # The two coverage holes of the environment scan, on a fixture tree (never the real roots): a compiled root module
   # Proofs.lean that holds an axiom, and a module that nothing imports (so it has no .olean) holding a `partial def`.
-  mkdir -p "$fx/env/Impl" "$fx/env/Spec" "$fx/env/Proofs" "$fx/env/lib"
+  mkdir -p "$fx/env/Impl" "$fx/env/Spec" "$fx/env/Proofs" "$fx/env/ImplZ" "$fx/env/ProofsZ" "$fx/env/lib"
   echo 'def zzImplRoot := 1' > "$fx/env/Impl.lean"; echo 'def zzSpecRoot := 1' > "$fx/env/Spec.lean"
   printf 'axiom zzRootAxiom : False\ndef zzProofsRoot := 1\n' > "$fx/env/Proofs.lean"
+  echo 'def zzImplZRoot := 1' > "$fx/env/ImplZ.lean"
+  printf 'axiom zzZRootAxiom : False\ndef zzProofsZRoot := 1\n' > "$fx/env/ProofsZ.lean"
   echo 'partial def zzUnbuilt (n : Nat) : Nat := zzUnbuilt n' > "$fx/env/Proofs/Unbuilt.lean"
   # The parse-scan fixture tree: the same root and unbuilt modules, plus the injected module's text.
   cp -R "$fx/env" "$fx/text"; rm -rf "$fx/text/lib"; printf '%s\n' "$INJECTED" > "$fx/text/Impl/ZZNoDeclsInjected.lean"
-  for r in Impl Spec Proofs; do
+  for r in Impl Spec Proofs ImplZ ProofsZ; do
     lake env lean -R "$fx/env" -o "$fx/env/lib/$r.olean" "$fx/env/$r.lean" > .lake/no-decls-selftest.out 2>&1 || { cat .lake/no-decls-selftest.out; echo "SELF-TEST FAIL: could not compile the fixture root $r"; exit 1; }
   done
   (
     BASE="$fx/env"; LIBDIR="$fx/env/lib"
     r=0
-    [ "$(modules | tr '\n' ' ')" = "Impl Spec Proofs Proofs.Unbuilt " ] || { echo "SELF-TEST FAIL: the module inventory of the fixture is: $(modules | tr '\n' ' ')"; r=1; }
+    [ "$(modules | tr '\n' ' ')" = "Impl Spec Proofs Proofs.Unbuilt ImplZ ProofsZ " ] || { echo "SELF-TEST FAIL: the module inventory of the fixture is: $(modules | tr '\n' ' ')"; r=1; }
     out="$(env_scan 2>&1)" && { echo "$out"; echo "SELF-TEST FAIL: the Lean scan passed a fixture with an axiom in a compiled root module and an unbuilt module"; r=1; }
     echo "$out" | grep -qF "NODECLS FAIL (env): module Proofs.Unbuilt has no built .olean and is not an allowed unbuilt module" || { echo "SELF-TEST FAIL: the unbuilt module was not reported"; r=1; }
     # Without the unbuilt module the Lean scan must find the axiom in the root.
     rm "$fx/env/Proofs/Unbuilt.lean"
     out="$(env_scan 2>&1)" && { echo "$out"; echo "SELF-TEST FAIL: the Lean scan passed an axiom in a compiled root module"; r=1; }
     echo "$out" | grep -qF "NODECLS FAIL (env): axiom zzRootAxiom (module Proofs)" || { echo "SELF-TEST FAIL: the axiom in the root module was not reported: $out"; r=1; }
+    echo "$out" | grep -qF "NODECLS FAIL (env): axiom zzZRootAxiom (module ProofsZ)" || { echo "SELF-TEST FAIL: the axiom in the zeroize root module was not reported: $out"; r=1; }
     exit "$r"
   ) || rc=1
   # ONE parse scan over: the real tree (every file clean, every reviewed exception used), the fixture tree (its file list comes
@@ -228,7 +234,7 @@ if missing:
     sys.exit(1)
 expect = []   # (path, needle or '' for clean)
 # The real tree: built before the fixtures, with the gate's own file list.
-real = subprocess.run(['bash', '-c', f'cd {lean} && for d in Impl Spec Proofs; do [ -f $d.lean ] && echo $d.lean; find $d -name "*.lean" | sort; done'],
+real = subprocess.run(['bash', '-c', f'cd {lean} && for d in Impl Spec Proofs ImplZ ProofsZ; do [ -f $d.lean ] && echo $d.lean; find $d -name "*.lean" | sort; done'],
                       capture_output=True, text=True, check=True).stdout.split()
 expect += [(p, '') for p in real]
 text = fx / 'text'
@@ -236,7 +242,7 @@ for rel, needle in [('Impl.lean', ''), ('Spec.lean', ''), ('Proofs.lean', 'Comma
                     ('Proofs/Unbuilt.lean', 'modifier partial'), ('Impl/ZZNoDeclsInjected.lean', 'Command.axiom'),
                     ('Impl/ZZNoDeclsInjected.lean', 'Command.opaque'), ('Impl/ZZNoDeclsInjected.lean', 'simple:implemented_by'),
                     ('Impl/ZZNoDeclsInjected.lean', 'Attr.extern'), ('Impl/ZZNoDeclsInjected.lean', 'Term.sorry'),
-                    ('Impl/ZZNoDeclsInjected.lean', 'nativeDecide')]:
+                    ('Impl/ZZNoDeclsInjected.lean', 'nativeDecide'), ('ImplZ.lean', ''), ('ProofsZ.lean', 'Command.axiom')]:
     expect.append((str(text / rel), needle))
 for i, (name, src) in enumerate(t.SELF_CASES.items()):
     p = fx / 'cases' / f'bad{i:02d}.lean'
@@ -270,7 +276,7 @@ print(f'parse-scan self-test: {len(files)} files ({len(real)} of the real tree),
 PY
   # The fixture tree's file list must come out of source_files with the roots and the unbuilt module in it.
   got="$(BASE="$fx/text" source_files | sed "s#^$fx/text/##" | tr '\n' ' ')"
-  [ "$got" = "Impl.lean Impl/ZZNoDeclsInjected.lean Spec.lean Proofs.lean Proofs/Unbuilt.lean " ] || { echo "SELF-TEST FAIL: the parse-scan file list of the fixture tree is: $got"; rc=1; }
+  [ "$got" = "Impl.lean Impl/ZZNoDeclsInjected.lean Spec.lean Proofs.lean Proofs/Unbuilt.lean ImplZ.lean ProofsZ.lean " ] || { echo "SELF-TEST FAIL: the parse-scan file list of the fixture tree is: $got"; rc=1; }
   parse_scan "$fx/files.txt" "$fx/exc/exceptions.tsv" "$fx/scan.out"
   python3 -I - "$fx/scan.out" "$fx/expect.json" "$fx/files.txt" <<'PY' || rc=1
 import json, sys
@@ -310,7 +316,7 @@ sys.exit(1 if errs else 0)
 PY
   cleanup; trap - EXIT
   [ "$rc" -eq 0 ] || exit 1
-  echo "no-decls self-test OK: the Lean scan reported axiom, opaque, implemented_by, extern, sorry and native_decide in an injected Impl module and an axiom in a compiled root module, and refused an unbuilt module; one parse scan found the clean tree clean (every exception used) and each hole fixture, each no_decls_text.py bad case, the fixture root and unbuilt modules and a stale exception, and passed every clean case"
+  echo "no-decls self-test OK: the Lean scan reported axiom, opaque, implemented_by, extern, sorry and native_decide in an injected Impl module and an axiom in a compiled root module (Proofs and ProofsZ), and refused an unbuilt module; one parse scan found the clean tree clean (every exception used) and each hole fixture, each no_decls_text.py bad case, the fixture root and unbuilt modules and a stale exception, and passed every clean case"
   exit 0
 fi
 

@@ -2,8 +2,8 @@
 """The cfg inventory gate: every construct in src/ that can select what gets compiled or read at compile time, against a
 checked-in, justified whitelist (scripts/cfg-inventory.txt).
 
-Why. The Lean proofs are about the code the extraction sees: no cargo feature and `--cfg miri` (scripts/extract.py). A
-`cfg` that selects between two computations makes some build run a body that the extraction did not see, unless the other
+Why. The Lean proofs are about the code the extraction sees: `--cfg miri` (scripts/extract.py), with no cargo feature
+(lean/Impl) and with the `zeroize` feature (lean/ImplZ, proved equal to lean/Impl in lean/ProofsZ). A `cfg` that selects between two computations makes some build run a body that the extraction did not see, unless the other
 body is the one extracted. The feature-independence gate (scripts/check-feature-independence.sh) compares that extraction
 with a second one under the target features of an AVX2 build (`-C target-feature=+avx,+avx2`); this gate is the Rust-side
 census that makes sure nobody adds another construct that selects a computation, on the verify path or anywhere else,

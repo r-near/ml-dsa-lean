@@ -32,10 +32,10 @@ mktree() {
   mkdir -p "$d/scripts" "$d/lean" "$d/fuzz/fuzz_targets" "$d/home/.elan/bin" "$d/bin" "$d/tools/bin" "$d/notools"
   cp "$ci" "$d/scripts/ci.sh"
   cp "$REPO/scripts/lean-check.sh" "$d/scripts/lean-check.sh"
-  for n in check-axioms.sh reachable-defs.sh; do
+  for n in check-axioms.sh reachable-defs.sh check-zeroize-statements.sh; do
     printf '#!/usr/bin/env bash\necho "%s $*" >> "$CI_SELFTEST_REC"\nexit 0\n' "$n" > "$d/scripts/$n"
   done
-  for n in cfg_inventory.py check-readme-counts.py; do
+  for n in cfg_inventory.py check-readme-counts.py gen-zeroize-eqs.py check-zeroize-headlines.py; do
     printf 'import os\nopen(os.environ["CI_SELFTEST_REC"], "a").write("%s\\n")\n' "$n" > "$d/scripts/$n"
   done
   # Gates whose final OK line lean-check.sh requires: the stub prints the line the real gate prints on success (NAME, the line

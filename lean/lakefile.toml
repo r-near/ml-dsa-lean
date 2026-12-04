@@ -1,6 +1,6 @@
 name = "MlDsaLean"
 version = "0.1.0"
-defaultTargets = ["Impl", "Spec", "Proofs"]
+defaultTargets = ["Impl", "ImplZ", "Spec", "Proofs", "ProofsZ"]
 
 [[require]]
 name = "aeneas"
@@ -12,6 +12,10 @@ subDir = "backends/lean"
 [[lean_lib]]
 name = "Impl"
 
+# The `zeroize` build, extracted the same way (scripts/extract.py --features zeroize); it uses the types of Impl.
+[[lean_lib]]
+name = "ImplZ"
+
 # Spec and Proofs libs are added here when their first file lands.
 
 # FIPS 204 specification (readable transcription) and refinement proofs.
@@ -20,6 +24,11 @@ name = "Spec"
 
 [[lean_lib]]
 name = "Proofs"
+
+# The `zeroize` build: its functions proved equal to the default build's, its wipes proved to zero their buffers, and the
+# headline theorems transferred to it.
+[[lean_lib]]
+name = "ProofsZ"
 
 # Executable checks (#guard known-answer tests); not a default target.
 [[lean_lib]]

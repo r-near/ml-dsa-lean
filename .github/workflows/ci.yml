@@ -3,11 +3,12 @@ name: CI
 # Light Rust checks on free GitHub-hosted runners. Every job calls `scripts/ci.sh --only <step>`, so the commands live in
 # one place and a contributor can run the same step locally.
 #
-# Besides the Rust steps there are cheap repository checks (repo-checks, one job per step): among them that src/ and lean/Impl
-# still match the extraction report, the cfg gates (the hand-written inventory and rustc's own expansion of the crate under
-# the extraction configuration and 72 shipped ones), the Cargo.toml and Lake configuration policies, and the self-tests of the
-# gates and of the release path. A macOS arm64 job (macos-arm64) runs the default and the zeroize suites on Apple Silicon,
-# which the Linux jobs do not cover.
+# Besides the Rust steps there are cheap repository checks (repo-checks, one job per step): among them that src/, lean/Impl
+# and lean/ImplZ still match the extraction report, the cfg gates (the hand-written inventory and rustc's own expansion of the
+# crate under the extraction configuration and 72 shipped ones), the stack-clearing inventory and bound table, the Cargo.toml
+# and Lake configuration policies, and the self-tests of the gates and of the release path. A macOS arm64 job (macos-arm64)
+# runs the default and the zeroize suites, and the stack-clearing residue scan, on Apple Silicon, which the Linux jobs do not
+# cover.
 #
 # The Lean proofs (job `lean`) run on every pull request and every push to main, on the free ubuntu-latest runner, and
 # ci-ok waits for them, so they are a required check through ci-ok. Since the three witness proofs were split into small
@@ -17,6 +18,8 @@ name: CI
 #   - The kernel witnesses (scripts/witness-check.sh, about 2.3 h in a 16 GB container, an estimated 2.9 h on GitHub, 10 GB): .github/workflows/lean.yml, manual or
 #     weekly, also on ubuntu-latest; too slow for every pull request, so not part of ci-ok.
 #   - The BINSEC constant-time harness (checkct/): manual, far too heavy for CI.
+#   - The stack-clearing bound checks (static walk, lone-wrapper LTO builds, the full codegen sweep): .github/workflows/
+#     stack-clear.yml, weekly or manual.
 #
 # This workflow uses no secrets and a read-only token, so it is safe for pull requests from forks.
 
@@ -57,6 +60,8 @@ jobs:
           - test-default
           - test-zeroize
           - test-zeroize-release
+          # The needle-free residue scan of the stack-clearing wrappers (`zeroize`) in six builds (tools/stack/clear/sweep.sh).
+          - test-stack-clear
           - test-avx2
           - avx2-inlining
           - thumbv7em
@@ -65,6 +70,7 @@ jobs:
           - nearcore-test
           - nearcore-test-avx2
           - nearcore-test-zeroize
+          - nearcore-test-stack-clear
           - wasm32
           - wasm32-zeroize
           - diff-awslc
@@ -89,10 +95,10 @@ jobs:
 
   # No Lean: scripts/extract_hash.py, the lockfile versions of the separate workspaces, the axiom-gate self-test, the regex
   # pre-filter of the no-declarations scan, the cfg inventory of src/ and its rustc-expansion backing (with its attack
-  # self-test; these two need the extraction nightly, installed below), the Cargo.toml manifest policy, the self-tests of the
-  # release path (package gate and release guard), the Lake configuration policy, the vendored xspec copy of lean/Spec, the
-  # README and docs/assurance.md theorem counts, the constant-time sweep claim of the docs, and the self-test of the
-  # ci.sh/lean-check.sh feature-independence flag (see the header of scripts/ci.sh).
+  # self-test; these two need the extraction nightly, installed below), the stack-clearing inventory and bound table, the
+  # Cargo.toml manifest policy, the self-tests of the release path (package gate and release guard), the Lake configuration
+  # policy, the vendored xspec copy of lean/Spec, the README and docs/assurance.md theorem counts, the constant-time sweep
+  # claim of the docs, and the self-test of the ci.sh/lean-check.sh feature-independence flag (see the header of scripts/ci.sh).
   # cfg-expanded-selftest (about 140 s) runs on a pull request only when it changes a path the attack self-test depends on
   # (scripts/selftest_scope.py: scripts/, .github/, src/, the manifests); on a push to main it always runs, and the weekly
   # .github/workflows/lean.yml runs it too. The job succeeds either way, so ci-ok never sees a skipped job.
@@ -111,6 +117,7 @@ jobs:
           - cfg-inventory
           - cfg-expanded
           - cfg-expanded-selftest
+          - stack-clear-inventory
           - manifest-policy
           - release-path-selftest
           - lake-config
@@ -164,6 +171,7 @@ jobs:
         step:
           - test-default
           - test-zeroize-release
+          - test-stack-clear
     steps:
       - name: Check out the repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -245,8 +253,8 @@ jobs:
 
   # The Lean proof gate on the free runner (4 vCPU, 16 GB RAM; disk below). It runs the
   # same steps the lean-check job of lean.yml used to run, in order: scripts/setup-tools.sh, the fast check, a re-extraction
-  # of src/ into an empty directory compared with lean/Impl, then scripts/lean-check.sh (the build of the default targets, the
-  # Lake configuration check, the axiom gates over the headline, keccak4 and fast-verify lists, the statement pin of those
+  # of src/ into empty directories compared with lean/Impl and (with `--features zeroize`) lean/ImplZ, then
+  # scripts/lean-check.sh (the build of the default targets, the Lake configuration check, the axiom gates over the headline, keccak4 and fast-verify lists, the statement pin of those
   # theorems, the API-theorem gate, the no-declarations scans (Lean's parser over every source, and the environment), the
   # reachable-declaration count, the cfg inventory, the README counts and the feature-independence gate, each new gate with
   # its self-test). Every run is a cold build.
@@ -312,7 +320,8 @@ jobs:
       # extraction of the committed Rust. This is the check that a coordinated edit of lean/Impl and the extraction report
       # does not pass. Extracting into the checkout instead would let a symlinked lean/Impl or an extra file hide the
       # difference; the fast check rejects symlinks anywhere in lean/Impl.
-      - name: Fast check, then re-extract into an empty directory and compare with lean/Impl
+      # The same for the `zeroize` build (`--features zeroize`) against lean/ImplZ.
+      - name: Fast check, then re-extract both builds into empty directories and compare with lean/Impl and lean/ImplZ
         run: |
           set -euo pipefail
           python3 -I scripts/extract_hash.py check
@@ -324,6 +333,14 @@ jobs:
             exit 1
           fi
           echo "lean/Impl is byte-identical to a fresh extraction of src/ ($(find "$out" -type f | wc -l) files)"
+          outz="$RUNNER_TEMP/extracted-implz"
+          rm -rf "$outz"
+          python3 scripts/extract.py --features zeroize --out "$outz"
+          if ! diff -r lean/ImplZ "$outz"; then
+            echo "::error::lean/ImplZ is not the extraction of src/ with --features zeroize: run scripts/extract.py --features zeroize and commit lean/ImplZ"
+            exit 1
+          fi
+          echo "lean/ImplZ is byte-identical to a fresh zeroize-build extraction of src/ ($(find "$outz" -type f | wc -l) files)"
 
       # Prints "LEAN CHECK OK: " only if the build and every gate pass (see scripts/lean-check.sh); with
       # LEAN_CHECK_SKIP_SELFTESTS=1 (set only when the scope step answered run=false) the final line names the self-tests not run.

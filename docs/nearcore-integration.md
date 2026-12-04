@@ -184,12 +184,13 @@ already on the stack when verification starts. For `ml_dsa_verify` those include
      and where the stacks are largest (the dev-profile table in section 3).
 
   Our stack figures are measured for release and for opt-level 0, not for 1. The `zeroize` feature's stack-residue tests
-  (`tests/zeroize.rs`: 24 scan tests, eight per parameter set) pass in release (24 of 24) and at opt-level 0 fail for 21 of
-  the 24 (everything except `signing_key_*`), finding copies of secrets in dead stack frames (Z-1 in `docs/assurance.md` §6).
+  (`tests/zeroize.rs`: 24 scan tests, eight per parameter set) pass in release (24 of 24). At opt-level 0, now that the
+  `api` clears its stack with `zeroize`, the 15 that go through the `api` pass and the 9 that call a single Sign attempt
+  directly fail (x86_64 Linux, three runs; Z-1 in `docs/assurance.md` §6). Before that, 21 of the 24 failed at opt-level 0.
   Run with `CARGO_PROFILE_DEV_OPT_LEVEL=1` (the whole crate and test at opt-level 1, which approximates case 1) all 28 tests
   of the file passed on a Linux x86_64 machine on the tree with the extended KeyGen wipes (before them, 26 of 28: `keygen_44` and
   `keygen_65` failed), and all 28 on an aarch64 macOS machine (before and after that change). `scripts/ci.sh` runs the 3 scans
-  that pass at opt-level 0 in `test-zeroize` and all 24 in release (`test-zeroize-release`, and `nearcore-test-zeroize` under
+  that pass at opt-level 0 (all but the attempt scans) in `test-zeroize` and all 24 in release (`test-zeroize-release`, and `nearcore-test-zeroize` under
   nearcore's profile). So the wipe behavior documented in `src/api.rs` should be read as a property of optimized builds on
   the measured toolchain; drop and the explicit wipes (`signing_key_*` drop, `Shake::wipe`, the decoded-key wipes) are not
   affected, which the `signing_key_drop_wipes` and `shake_wipe_zeroes_the_sponge` tests check, and they pass at opt-level 0
@@ -242,8 +243,8 @@ Public surface of `api` (39 functions and 6 types, the same per set NN ∈ {44, 
 | `signing_key_NN(sk)`, `sign_prepared_NN(ssk, m, ctx, rnd)`, `sign_internal_prepared_NN` | `SigningKeyNN` (not `Clone`; 28,768 / 48,224 / 80,992 B; wipes on drop with `zeroize`) |
 | `sk_is_well_formed_NN(sk)`, `pk_from_sk_NN(sk)` | `bool`, `Option<[u8; PK]>`; optional checks, not FIPS steps |
 
-Cargo features: `zeroize` (optional dependency; outside the proof, and with it KeyGen and `pk_from_sk_NN` run unproved `_into`
-variants, `docs/limitations.md`), `avx2` (a deprecated no-op), `internals` (not a supported surface).
+Cargo features: `zeroize` (optional dependency; the zeroize build is extracted and proved too, `docs/assurance.md` §1.9; it also
+clears the stack each secret-handling `api` call used, which raises peak stack to up to 520 KB, `tools/stack/README.md`), `avx2` (a deprecated no-op), `internals` (not a supported surface).
 
 What would need to stabilize, as options rather than recommendations:
 
@@ -258,10 +259,11 @@ What would need to stabilize, as options rather than recommendations:
    `pub` for the Lean theorems and tests. Options: keep, or move behind a feature.
 5. **Prepared-key types.** `VerifyingKeyNN` is `Clone` with a private field and size in the tens of KB (meant to be boxed);
    `SigningKeyNN` is deliberately not `Clone`. Whether these are public API or an implementation detail of a cache is open.
-6. **Feature semantics.** `avx2` is a deprecated no-op (AVX2 code comes from `-C target-feature=+avx2`, section 4); `zeroize` changes `Drop` behavior and,
-   in KeyGen and `pk_from_sk_NN`, replaces three proved functions with unproved `_into` variants; Cargo unifies features across a
-   dependency graph, so enabling `internals` anywhere in the graph exposes panicking internals (E-1 in `docs/assurance.md` §6), and
-   enabling `zeroize` anywhere switches every user of the crate in that graph to those variants.
+6. **Feature semantics.** `avx2` is a deprecated no-op (AVX2 code comes from `-C target-feature=+avx2`, section 4); `zeroize` changes `Drop` behavior, runs
+   KeyGen and `pk_from_sk_NN` through `_into` variants (proved equal to the functions they replace, `docs/assurance.md` §1.9) and
+   clears the stack after each secret-handling `api` call; Cargo unifies features across a dependency graph, so enabling `internals`
+   anywhere in the graph exposes panicking internals (E-1 in `docs/assurance.md` §6), and enabling `zeroize` anywhere gives every
+   user of the crate in that graph the larger stack peaks of the clearing.
 7. **Behavior contracts.** Verify returns `false` for malformed hint encodings and `ctx.len() > 255` (it equals the verdict of the Lean
    transcription of FIPS 204's Verify on every input on which either returns, `docs/assurance.md` §1.1); the possible non-termination of ExpandA/SampleInBall on adversarial input (probability
    negligible but not zero) is documented in `Divergence.lean`, not by a timeout. Sign can return `None`.

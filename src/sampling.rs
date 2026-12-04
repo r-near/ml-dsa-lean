@@ -43,12 +43,11 @@ pub fn sample_in_ball(p: &Params, rho: &[u8]) -> [u32; 256] {
         i += 1;
     }
     // In Sign, ρ is the c̃ of an attempt that may be rejected (and then never published): the sponge that absorbed it and
-    // the sign bits are wiped. Outside the Lean proof, like every `zeroize` wipe.
+    // the sign bits are wiped.
     #[cfg(feature = "zeroize")]
     {
-        use zeroize::Zeroize;
         ctx.wipe();
-        s.zeroize();
+        crate::wipe::wipe_bytes(&mut s);
     }
     c
 }
@@ -491,17 +490,13 @@ pub fn expand_mask<const L: usize>(p: &Params, rho: &[u8; 64], mu: u16) -> [[u32
         // The sponge absorbed ρ″ and holds y's bits, as do `v` and `z`; y itself is returned and is the caller's.
         #[cfg(feature = "zeroize")]
         {
-            use zeroize::Zeroize;
             ctx.wipe();
-            z.zeroize();
+            crate::wipe::wipe_poly(&mut z);
         }
         r += 1;
     }
     #[cfg(feature = "zeroize")]
-    {
-        use zeroize::Zeroize;
-        v.zeroize();
-    }
+    crate::wipe::wipe_bytes(&mut v);
     y
 }
 
@@ -590,18 +585,17 @@ pub fn expand_s<const K: usize, const L: usize>(
     let out = (s1, s2);
     #[cfg(feature = "zeroize")]
     {
-        use zeroize::Zeroize;
-        seed.zeroize();
-        s1.zeroize();
-        s2.zeroize();
+        crate::wipe::wipe_bytes(&mut seed);
+        crate::wipe::wipe_vec(&mut s1);
+        crate::wipe::wipe_vec(&mut s2);
     }
     out
 }
 
-/// `expand_s` writing s1 and s2 into the caller's buffers (every entry is overwritten), for the `zeroize` build of
-/// KeyGen: a returned tuple is built in this frame and copied out, which leaves a copy of s2 in the dead frame that the
-/// wipes above cannot reach. The same nonces and samples as `expand_s`. Outside the Lean proof, like every `zeroize`
-/// wipe.
+/// `expand_s` writing s1 and s2 into the caller's buffers (zeroed first, then every entry is overwritten), for the
+/// `zeroize` build of KeyGen: a returned tuple is built in this frame and copied out, which leaves a copy of s2 in the
+/// dead frame that the wipes above cannot reach. The same nonces and samples as `expand_s` (`lean/ProofsZ/Into.lean`
+/// proves the two equal).
 #[cfg(feature = "zeroize")]
 pub fn expand_s_into<const K: usize, const L: usize>(
     p: &Params,
@@ -609,7 +603,8 @@ pub fn expand_s_into<const K: usize, const L: usize>(
     s1: &mut [[u32; 256]; L],
     s2: &mut [[u32; 256]; K],
 ) {
-    use zeroize::Zeroize;
+    *s1 = [[0u32; 256]; L];
+    *s2 = [[0u32; 256]; K];
     let mut seed = [0u8; 66];
     let mut b = 0;
     while b < 64 {
@@ -630,7 +625,7 @@ pub fn expand_s_into<const K: usize, const L: usize>(
         s2[r] = rej_bounded_poly(p, &seed);
         r += 1;
     }
-    seed.zeroize();
+    crate::wipe::wipe_bytes(&mut seed);
 }
 
 #[cfg(test)]

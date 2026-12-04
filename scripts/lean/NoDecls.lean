@@ -1,5 +1,5 @@
 /- Body of the Lean half of scripts/check-no-decls.sh. The script writes a file that imports `Lean` and every module of
-   lean/Impl, lean/Spec and lean/Proofs, appends this text, and runs it with `lake env lean`.
+   lean/Impl, lean/Spec, lean/Proofs and the zeroize build's lean/ImplZ and lean/ProofsZ, appends this text, and runs it with `lake env lean`.
 
    It looks at the constants those modules declare (their `ModuleData`), not at the dependencies of a few chosen
    theorems, and fails if any of them is
@@ -20,7 +20,8 @@ namespace NoDecls
 
 def okAxioms : List Name := [`propext, `Classical.choice, `Quot.sound]
 
-def inScope (m : Name) : Bool := m.getRoot == `Impl || m.getRoot == `Spec || m.getRoot == `Proofs
+def inScope (m : Name) : Bool :=
+  m.getRoot == `Impl || m.getRoot == `Spec || m.getRoot == `Proofs || m.getRoot == `ImplZ || m.getRoot == `ProofsZ
 
 /-- The violations as lines, and (modules, constants) scanned. -/
 def scan : CoreM (Array String × Nat × Nat) := do
@@ -62,7 +63,7 @@ end NoDecls
 
 #eval show CoreM Unit from do
   let (bad, nmods, nconsts) ← NoDecls.scan
-  if nmods == 0 then throwError "NODECLS FAIL (env): no Impl/Spec/Proofs module is imported"
+  if nmods == 0 then throwError "NODECLS FAIL (env): no Impl/Spec/Proofs/ImplZ/ProofsZ module is imported"
   for b in bad do
     IO.println s!"NODECLS FAIL (env): {b}"
   IO.println s!"no-decls env scan: {nmods} modules, {nconsts} constants, {bad.size} violations"

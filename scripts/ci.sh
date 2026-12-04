@@ -18,11 +18,29 @@
 # last lines are a summary table plus "CI SUMMARY: ...". Exit status is 0 only if no step failed (and, with
 # --strict, none was skipped).
 #
-# Steps: test-default, test-zeroize, test-zeroize-release, test-avx2, avx2-inlining, thumbv7em, msrv-1.86, nearcore-build,
-# nearcore-test, nearcore-test-avx2, nearcore-test-zeroize, wasm32, wasm32-zeroize, diff-awslc,
-# fuzz-<target> (one per target in fuzz/fuzz_targets), deny, lockfiles, extract-hash, axiom-gate-selftest, no-decls-text, cfg-inventory,
-# cfg-expanded, cfg-expanded-selftest, manifest-policy, release-path-selftest, lake-config, xspec-sync, readme-counts, assurance-counts,
-# ct-sweep-claim, ci-selftest, feature-independence (with --lean), lean.
+# Steps: test-default, test-zeroize, test-zeroize-release, test-stack-clear, test-avx2, avx2-inlining, thumbv7em, msrv-1.86,
+# nearcore-build, nearcore-test, nearcore-test-avx2, nearcore-test-zeroize, nearcore-test-stack-clear, wasm32, wasm32-zeroize,
+# diff-awslc, fuzz-<target> (one per target in fuzz/fuzz_targets), deny, lockfiles, extract-hash, axiom-gate-selftest,
+# no-decls-text, cfg-inventory, cfg-expanded, cfg-expanded-selftest, stack-clear-inventory, manifest-policy, release-path-selftest,
+# lake-config, xspec-sync, readme-counts, assurance-counts, ct-sweep-claim, ci-selftest, feature-independence (with --lean), lean.
+# Only with --only (weekly, .github/workflows/stack-clear.yml): stack-clear-static, stack-clear-lone, stack-clear-sweep.
+#
+# The stack-clear steps (feature `zeroize`: the stack region of each secret-handling api call is cleared after it;
+# src/api_cleared.rs, tools/stack/clear/README.md):
+#   test-stack-clear    the needle-free residue scan, tests/zeroize_stack.rs, for all 24 wrapped functions, in six builds
+#                         (dev; opt-level 1 as a package override and for the whole profile; opt-level 0 without debug
+#                         assertions; release; release with fat LTO and one codegen unit), through tools/stack/clear/sweep.sh. A
+#                         build fails unless all 24 rows are OK: no nonzero byte in the region the uncleared call used (below
+#                         its top 64 bytes) after the cleared call, and at least MARGIN of slack. Linux and macOS arm64.
+#   nearcore-test-stack-clear  the same scan under nearcore's release profile and x86_64 flags, without and with AVX2 (1.95.0).
+#   stack-clear-inventory  no Rust: every pub fn of src/api.rs is wrapped or re-exported as public-only, as classified, the
+#                         wrapper adds no computation (tools/stack/clear/inventory.py), and the bound table in src/api_cleared.rs
+#                         is the one derived from tools/stack/clear/depths.tsv (derive-bounds.py --check).
+#   stack-clear-static  (Linux, nightly) the static walk of the stackbin in 5 profiles x 2 targets: each clearing frame covers
+#                         the walked depth with MARGIN to spare, and the walk is sound (tools/stack/clear/static-bound.sh).
+#   stack-clear-lone    (Linux, nightly) the same for 48 fat-LTO binaries that link one wrapper each (lone.sh).
+#   stack-clear-sweep   the scan over every cell of tools/stack/clear/sweep.sh (codegen units 1 to 256, incremental, thin and
+#                         fat LTO, opt-level s and z, x86-64-v3, nearcore's profile, the walk's nightly).
 #
 # The repository checks below run in the `repo-checks` job of .github/workflows/ci.yml. Each new-style gate prints one final
 # "<GATE> OK: ..." line, and its step passes only when the command exits 0 AND that line is the last one (gate_ok below), so a
@@ -34,13 +52,15 @@
 #   extract-hash          fails if the extraction inputs (every file under src/, Cargo.toml with its package version normalized
 #                         to 0.0.0 so a release bump does not count, the roots, the tool pins), any file
 #                         under lean/Impl (recursively) or scripts/extract-roots.txt no longer match what
-#                         lean/Impl/extract-report.json recorded at the last extraction, or if there is a symlink in them
+#                         lean/Impl/extract-report.json recorded at the last extraction (and the same for the zeroize build:
+#                         lean/ImplZ, scripts/extract-roots-zeroize.txt), or if there is a symlink in them
 #                         (scripts/extract_hash.py; the thorough check, re-running the extraction into an empty directory
 #                         and comparing every file, is in the `lean` job of .github/workflows/ci.yml).
 #   axiom-gate-selftest   runs scripts/check-axioms.sh on a missing, an empty and a comment-only list and fails unless it
 #                         exits 1 with "AXIOM GATE FAIL", so the gate cannot silently pass on no declarations.
 #   no-decls-text         a Lean-free pre-filter (scripts/check-no-decls.sh --prefilter): the regex scan of scripts/no_decls_text.py
-#                         over lean/Impl, lean/Spec, lean/Proofs and their roots (comments and strings removed) for axiom, opaque,
+#                         over lean/Impl, lean/Spec, lean/Proofs, lean/ImplZ, lean/ProofsZ and their roots (comments and
+#                         strings removed) for axiom, opaque,
 #                         sorry, admit, native_decide, implemented_by, extern, partial, unsafe, initialize, run_cmd, addDecl, and
 #                         its self-test. It is blind to meta code, macros and options; the real checks run in the `lean` step
 #                         via scripts/lean-check.sh: the parse scan (Lean's parser over every source, TopWitness included,
@@ -102,14 +122,13 @@
 # time under `-C target-feature=+avx,+avx2` and diffs the generated Lean against lean/Impl, failing on any difference outside
 # a whitelist that is empty (scripts/check-feature-independence.sh). SKIP when the tools are missing.
 #
-# NOTE: test-zeroize skips stack_residue_* where they fail at opt-level 0. test-zeroize runs the zeroize feature's tests in
-# the dev profile (opt-level 0) without the 21 failing stack-residue scans (keygen, pk_from_sk, sign, sign_prepared and the
-# three attempt scans, for 44/65/87) and with the 3 that pass (signing_key for 44/65/87); the drop and SHAKE wipe tests run
-# too. test-zeroize-release and nearcore-test-zeroize run the full suite, all 24 scans, in release. Counts reproduced on
-# a Linux x86_64 machine (rustc 1.99.1) and an aarch64 macOS machine (rustc 1.98.0), three runs each: of the 24
-# stack-residue scan tests in tests/zeroize.rs, the same 21 find copies of secrets in dead stack frames at opt-level 0; all
-# 28 tests pass at dev opt-level 1 and in release on both, and in nearcore's release profile (1.95.0) on Linux. The wipe
-# claims in src/api.rs are therefore about optimized builds. Reproducer:
+# NOTE: test-zeroize skips the stack_residue_attempt_* scans, which fail at opt-level 0. test-zeroize runs the zeroize
+# feature's tests in the dev profile (opt-level 0) without the 9 scans of a single Sign attempt (`sign::attempt` called
+# directly, which no stack-clearing api wrapper covers; accepted, rejected early and rejected late, for 44/65/87) and with
+# the other 15 scans (keygen, pk_from_sk, signing_key, sign and sign_prepared, through the api wrappers), which pass since the
+# api clears its stack; the drop and SHAKE wipe tests run too. test-zeroize-release and nearcore-test-zeroize run the full
+# suite, all 24 scans, in release. Counts on a Linux x86_64 machine (rustc 1.99.1), three runs each: at opt-level 0, 19 of
+# the 28 tests pass and the same 9 attempt scans fail; all 28 pass at dev opt-level 1 and in release. Reproducer:
 # cargo test --features zeroize --test zeroize stack_residue
 #
 # "nearcore-*" steps reproduce nearcore's release build as read at nearcore cd5a94457: toolchain 1.95.0
@@ -137,10 +156,11 @@ while [ $# -gt 0 ]; do
 done
 
 # Known step names; --only must name only these (a typo must not turn the run into a silent no-op).
-KNOWN_STEPS=(test-default test-zeroize test-zeroize-release test-avx2 avx2-inlining thumbv7em msrv-1.86 nearcore-build nearcore-test
-             nearcore-test-avx2 nearcore-test-zeroize wasm32 wasm32-zeroize diff-awslc deny lockfiles extract-hash axiom-gate-selftest no-decls-text
-             cfg-inventory cfg-expanded cfg-expanded-selftest manifest-policy release-path-selftest lake-config xspec-sync readme-counts
-             assurance-counts ct-sweep-claim ci-selftest feature-independence lean)
+KNOWN_STEPS=(test-default test-zeroize test-zeroize-release test-stack-clear test-avx2 avx2-inlining thumbv7em msrv-1.86 nearcore-build
+             nearcore-test nearcore-test-avx2 nearcore-test-zeroize nearcore-test-stack-clear wasm32 wasm32-zeroize diff-awslc deny lockfiles
+             extract-hash axiom-gate-selftest no-decls-text cfg-inventory cfg-expanded cfg-expanded-selftest stack-clear-inventory
+             manifest-policy release-path-selftest lake-config xspec-sync readme-counts assurance-counts ct-sweep-claim ci-selftest
+             stack-clear-static stack-clear-lone stack-clear-sweep feature-independence lean)
 for f in fuzz/fuzz_targets/*.rs; do KNOWN_STEPS+=("fuzz-$(basename "$f" .rs)"); done
 if [ -n "$ONLY" ]; then
   IFS=',' read -r -a _only <<< "${ONLY#,}"
@@ -218,14 +238,15 @@ need_toolchain() {
 
 step_test_default() { cargo test; }
 step_test_zeroize() {
-  echo "NOTE: skipping 21 of the 24 stack_residue_* scans (they fail at opt-level 0, see the header of this script and Z-1 in docs/assurance.md); running the 3 signing_key scans and the other tests"
+  echo "NOTE: skipping the 9 stack_residue_attempt_* scans (they fail at opt-level 0, see the header of this script and Z-1 in docs/assurance.md); running the other 15 scans and the other tests"
   ZEROIZE_SKIPPED=1
-  # `--skip` matches substrings of the full test path (ml_dsa_44::stack_residue_keygen, ...), and `stack_residue_` is a
-  # substring of every scan, so the first run skips all of them and the second runs the three that pass.
-  cargo test --features zeroize -- --skip stack_residue_ && \
-    cargo test --features zeroize --test zeroize -- stack_residue_signing_key
+  # `--skip` matches substrings of the full test path (ml_dsa_44::stack_residue_attempt_accepted, ...).
+  cargo test --features zeroize -- --skip stack_residue_attempt_
 }
 step_test_zeroize_release() { cargo test --release --features zeroize; }
+# The six builds of test-stack-clear (cells of tools/stack/clear/sweep.sh, which fails unless every cell has 24 OK rows).
+STACK_CLEAR_PR_CELLS="dev o1 o1-all o0nd release release-fat"
+step_test_stack_clear() { CELLS="$STACK_CLEAR_PR_CELLS" bash tools/stack/clear/sweep.sh; }
 # The avx2 steps run the whole suite twice: with the `avx2` feature (a deprecated no-op: it changes no code) and with AVX2 target features (RUSTFLAGS="-C target-feature=+avx2"),
 # which is what makes LLVM emit 256-bit code for the 4-way verify. ML_DSA_REQUIRE_AVX2=1 makes tests/fast_verify.rs fail unless
 # the build has the AVX2 target feature (a build without it is also correct, so the note is not an error otherwise);
@@ -239,7 +260,8 @@ step_test_avx2() {
 step_avx2_inlining() { python3 scripts/gen_keccak4_round.py --check && bash scripts/check-avx2-inlining.sh; }
 step_thumbv7em() {
   cargo_retry_target "$(rustup show active-toolchain | awk '{print $1}')" thumbv7em-none-eabihf \
-    cargo build --release --target thumbv7em-none-eabihf
+    cargo build --release --target thumbv7em-none-eabihf && \
+    cargo build --release --target thumbv7em-none-eabihf --features zeroize
 }
 step_msrv() {
   need_toolchain "$MSRV_TC" || return $?
@@ -336,6 +358,11 @@ step_nearcore_test_zeroize() {
   nearcore_profile_check test --features zeroize --test zeroize || { echo "profile check failed"; return 1; }
   nearcore_env cargo "+$NEARCORE_TC" test --release --features zeroize --test zeroize
 }
+step_nearcore_test_stack_clear() {
+  # tests/zeroize_stack.rs under nearcore's release profile and flags (sweep.sh cells `nearcore` and `nearcore-avx2`).
+  need_toolchain "$NEARCORE_TC" || return $?
+  NEARCORE_TC="$NEARCORE_TC" CELLS="nearcore nearcore-avx2" bash tools/stack/clear/sweep.sh
+}
 step_wasm32() {
   need_toolchain "$NEARCORE_TC" || return $?
   cargo_retry_target "$NEARCORE_TC" wasm32-unknown-unknown cargo "+$NEARCORE_TC" build --release --target wasm32-unknown-unknown
@@ -422,6 +449,11 @@ step_lake_config() {
     gate_ok "LAKE CONFIG SELF-TEST OK" python3 -I scripts/check-lake-config.py --self-test
 }
 step_xspec_sync() { gate_ok "vendored Spec is identical to lean/Spec" bash scripts/xspec/sync-ours.sh; }
+step_stack_clear_inventory() { python3 -I tools/stack/clear/inventory.py && python3 -I tools/stack/clear/derive-bounds.py --check; }
+# Weekly (only with --only): need Linux and the tools/stack nightly with rust-src, plus llvm-tools from the floating nightly.
+step_stack_clear_static() { bash tools/stack/clear/static-bound.sh; }
+step_stack_clear_lone() { bash tools/stack/clear/lone.sh; }
+step_stack_clear_sweep() { need_toolchain "$NEARCORE_TC" || return $?; NEARCORE_TC="$NEARCORE_TC" bash tools/stack/clear/sweep.sh; }
 step_readme_counts() { python3 -I scripts/check-readme-counts.py; }
 step_assurance_counts() { gate_ok "ASSURANCE COUNTS OK:" python3 -I scripts/check-readme-counts.py --assurance; }
 # The record of the latest constant-time evidence and the documents whose sentence it backs (see the header).
@@ -454,6 +486,7 @@ step_ci_selftest() {
 run_step test-default step_test_default
 run_step test-zeroize step_test_zeroize
 run_step test-zeroize-release step_test_zeroize_release
+run_step test-stack-clear step_test_stack_clear
 run_step test-avx2 step_test_avx2
 run_step avx2-inlining step_avx2_inlining
 run_step thumbv7em step_thumbv7em
@@ -462,6 +495,7 @@ run_step nearcore-build step_nearcore_build
 run_step nearcore-test step_nearcore_test
 run_step nearcore-test-avx2 step_nearcore_test_avx2
 run_step nearcore-test-zeroize step_nearcore_test_zeroize
+run_step nearcore-test-stack-clear step_nearcore_test_stack_clear
 run_step wasm32 step_wasm32
 run_step wasm32-zeroize step_wasm32_zeroize
 for f in fuzz/fuzz_targets/*.rs; do
@@ -477,6 +511,7 @@ run_step no-decls-text step_no_decls_text
 run_step cfg-inventory step_cfg_inventory
 run_step cfg-expanded step_cfg_expanded
 run_step cfg-expanded-selftest step_cfg_expanded_selftest
+run_step stack-clear-inventory step_stack_clear_inventory
 run_step manifest-policy step_manifest_policy
 run_step release-path-selftest step_release_path_selftest
 run_step lake-config step_lake_config
@@ -485,18 +520,22 @@ run_step readme-counts step_readme_counts
 run_step assurance-counts step_assurance_counts
 run_step ct-sweep-claim step_ct_sweep_claim
 run_step ci-selftest step_ci_selftest
+# The weekly stack-clear checks run only when named (tens of minutes; .github/workflows/stack-clear.yml).
+for w in stack-clear-static stack-clear-lone stack-clear-sweep; do
+  if [[ "$ONLY" == *",$w,"* ]]; then run_step "$w" "step_${w//-/_}"; fi
+done
 if [ "$LEAN" -eq 1 ] || [[ "$ONLY" == *",feature-independence,"* ]]; then run_step feature-independence step_feature_independence; fi
 if [ "$LEAN" -eq 1 ] || [[ "$ONLY" == *",lean,"* ]]; then run_step lean step_lean; fi
 
 echo; echo "=== SUMMARY ==="
 fail=0; skip=0; pass=0
 for i in "${!NAMES[@]}"; do
-  printf '%-22s %-5s %6ss\n' "${NAMES[$i]}" "${RESULTS[$i]}" "${TIMES[$i]}"
+  printf '%-28s %-5s %6ss\n' "${NAMES[$i]}" "${RESULTS[$i]}" "${TIMES[$i]}"
   case "${RESULTS[$i]}" in PASS) pass=$((pass+1)) ;; SKIP) skip=$((skip+1)) ;; *) fail=$((fail+1)) ;; esac
 done
 if [ "$STRICT" -eq 1 ] && [ "$skip" -gt 0 ]; then fail=$((fail+skip)); fi
 if [ "$ZEROIZE_SKIPPED" -eq 1 ]; then
-  echo "NOTE: skipping 21 of 24 stack_residue_* scans in test-zeroize (fail at opt-level 0, see the header of this script and Z-1 in docs/assurance.md); test-zeroize-release and nearcore-test-zeroize cover them in release"
+  echo "NOTE: skipping 9 of 24 stack_residue_* scans (the attempt scans) in test-zeroize (fail at opt-level 0, see the header of this script and Z-1 in docs/assurance.md); test-zeroize-release and nearcore-test-zeroize cover them in release"
 fi
 if [ "${#NAMES[@]}" -eq 0 ]; then
   echo "no step ran (--only matched nothing that was enabled)"; fail=$((fail+1))

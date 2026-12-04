@@ -255,6 +255,40 @@ per attempt about 55 KB. Verify 87 and KeyGen 87 would fall from about 115 and 1
 - Any rewrite that cuts stack (list above) should keep the `api` signatures: the fixed-size `[u8; N]` arrays already
   keep key and signature storage on the caller's side.
 
+## With the `zeroize` feature
+
+With `zeroize`, each of the 24 `api` functions that handle secret data runs the call and then zeroes N bytes below the
+caller's stack pointer (`src/api_cleared.rs`, `clear/README.md`). **Peak stack is therefore about N + 8 bytes in every build,
+whatever the call itself used: every `zeroize` user pays for the deepest build measured.** The depth columns are the painted
+depth of the uncleared call of the zeroize build, from the confirm runs of the final table (`clear/sweep.sh`, `ZSTACK-ROW`
+lines; x86_64 Linux rustc 1.99.1, aarch64 macOS rustc 1.98.0, nearcore's release profile on 1.95.0). N is the same on every
+target. The 15 public-only functions (verify and the verifying-key calls) are not wrapped; their numbers are the ones above.
+
+| function, 44 / 65 / 87 | release x86_64 | release aarch64 macOS | nearcore profile x86_64 | dev x86_64 | N (cleared peak) |
+|---|---|---|---|---|---|
+| `keygen` | 53,032 / 81,768 / 124,216 | 53,136 / 81,952 / 124,496 | 55,008 / 83,744 / 126,240 | 76,415 / 119,551 / 188,095 | 98,304 / 139,264 / 208,896 |
+| `sign` | 88,040 / 126,312 / 183,432 | 117,168 / 174,944 / 265,088 | 87,696 / 125,496 / 183,088 | 129,248 / 175,567 / 268,863 | 151,552 / 212,992 / 311,296 |
+| `sign_internal` | 87,512 / 125,784 / 182,904 | 116,639 / 174,416 / 264,560 | 87,184 / 124,984 / 182,576 | 128,416 / 174,752 / 268,031 | 147,456 / 212,992 / 311,296 |
+| `signing_key` | 59,272 / 98,184 / 163,720 | 59,280 / 98,192 / 163,728 | 59,240 / 98,152 / 163,688 | 185,055 / 302,815 / 501,471 | 204,800 / 323,584 / 520,192 |
+| `sign_prepared` | 59,176 / 77,992 / 102,344 | 59,360 / 78,320 / 102,895 | 58,928 / 77,272 / 102,096 | 100,256 / 127,119 / 163,040 | 118,784 / 147,456 / 184,320 |
+| `sign_internal_prepared` | 58,648 / 77,464 / 101,816 | 58,832 / 77,784 / 102,360 | 58,416 / 76,760 / 101,584 | 99,424 / 126,288 / 162,208 | 118,784 / 147,456 / 184,320 |
+| `pk_from_sk` | 62,248 / 95,640 / 143,384 | 54,336 / 83,760 / 127,616 | 54,544 / 83,424 / 127,312 | 81,088 / 116,160 / 182,607 | 102,400 / 135,168 / 204,800 |
+| `sk_is_well_formed` | 2,168 / 2,168 / 2,184 | 72 / 88 / 104 | 2,496 / 2,688 / 2,944 | 3,608 / 3,608 / 3,608 | 28,672 / 32,768 / 36,864 |
+
+N is sized for the deepest build measured, not for release. `signing_key_87` needs 501 KB at opt-level 0. `sign_87` needs
+265 KB in release on aarch64 macOS (16 codegen units; 183 KB with one, or with fat LTO) and 291 KB at opt-level 1
+(`clear/bounds.md` lists the deepest build per function).
+
+Budget with `zeroize`, from N:
+- A Rust thread with the 2 MiB default stack: `signing_key_87` takes 25% of it (520 KB) and `sign_87` 15% (311 KB), before
+  the caller's own frames and the 81 KB result slot of `signing_key_87`.
+- A 256 KiB stack: `sign_44`, `sign_65` (213 KB), every `keygen` and `pk_from_sk`, the prepared-key Sign of every set, and
+  `signing_key_44` (205 KB) fit before the caller's frames. `sign_87` (311 KB) and `signing_key_65` / `87` (324 / 520 KB) do not.
+- A 64 KiB stack: of the 24 wrapped functions only `sk_is_well_formed_44` / `65` / `87` fit (N 28 / 32 / 36 KB); every other
+  one needs at least 98 KB.
+- wasm32: the `zeroize` build compiles for wasm32-unknown-unknown (`scripts/ci.sh` step `wasm32-zeroize`); its stack use with
+  the clear was not measured.
+
 ## Files
 
 - `run.sh`: builds both variants for the four targets plus the std harness, runs the walker and the painting, writes `out/`.

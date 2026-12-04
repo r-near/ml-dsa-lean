@@ -31,14 +31,32 @@ import extract_hash  # one definition of the hashes recorded in the report; scri
 repo = Path(__file__).resolve().parent.parent
 ap = argparse.ArgumentParser()
 ap.add_argument('--src', default=str(repo))
-ap.add_argument('--roots', default=str(repo / 'scripts/extract-roots.txt'))
+ap.add_argument('--roots', default=None)
 ap.add_argument('--work', default=str(repo / '.extract'))
-ap.add_argument('--out', default=str(repo / 'lean/Impl'))
+ap.add_argument('--out', default=None)
 ap.add_argument('--rustflags', default='')
+ap.add_argument('--features', default='')
 a = ap.parse_args()
 EXTRA_RUSTFLAGS = a.rustflags.strip()
-if EXTRA_RUSTFLAGS and Path(os.path.abspath(a.out)) == repo / 'lean/Impl':
-    sys.exit('refusing to write an extraction with extra rustflags ' + repr(EXTRA_RUSTFLAGS) + ' into lean/Impl: use --out DIR')
+FEATURES = tuple(f for f in (x.strip() for x in a.features.split(',')) if f)
+# The two builds that are extracted and proved: the default build (lean/Impl, namespace Impl) and the `zeroize` build
+# (lean/ImplZ, namespace ImplZ). No other feature changes what is extracted (`internals` only changes visibility, `avx2`
+# is a no-op), so no other feature list is accepted.
+# (extract_hash.BUILDS, which `extract_hash.py check` reads too.)
+BUILDS = {feats: (ns, roots) for ns, (feats, roots) in extract_hash.BUILDS.items()}
+if FEATURES not in BUILDS:
+    sys.exit(f'unsupported --features {a.features!r}: use none (lean/Impl) or zeroize (lean/ImplZ)')
+NS, DEFAULT_ROOTS = BUILDS[FEATURES]
+if a.roots is None:
+    a.roots = str(repo / DEFAULT_ROOTS)
+if a.out is None:
+    a.out = str(repo / 'lean' / NS)
+for build_features, (build_ns, _) in BUILDS.items():
+    if build_features != FEATURES and Path(os.path.abspath(a.out)) == repo / 'lean' / build_ns:
+        sys.exit(f'refusing to write the extraction with features {list(FEATURES)} into lean/{build_ns}, which holds the '
+                 f'build with features {list(build_features)}: use --out DIR')
+if EXTRA_RUSTFLAGS and Path(os.path.abspath(a.out)) == repo / 'lean' / NS:
+    sys.exit('refusing to write an extraction with extra rustflags ' + repr(EXTRA_RUSTFLAGS) + f' into lean/{NS}: use --out DIR')
 src, work = Path(a.src).resolve(), Path(a.work).resolve()
 out = Path(os.path.abspath(a.out))  # not resolved: a symlinked --out is refused below
 out_problems = extract_hash.output_dir_problems(out)
@@ -46,7 +64,6 @@ if out_problems:
     sys.exit(f'refusing to extract into {out}: ' + '; '.join(out_problems) + '. Use a new empty directory.')
 
 CRATE = 'ml_dsa_lean'
-NS = 'Impl'
 AENEAS_PIN, CHARON_PIN = extract_hash.AENEAS_PIN, extract_hash.CHARON_PIN
 T = Path(os.environ.get('ML_DSA_TOOLS', str(Path.home() / 'hax-tools')))
 AENEAS = T / f'cache/hax/tools/aeneas/{AENEAS_PIN}/aeneas'
@@ -59,12 +76,13 @@ failures = []
 def fail(msg):
     failures.append(msg); print('GATE FAIL:', msg, file=sys.stderr)
 
-# Every pub fn in api.rs must be a root.
-api = src / 'src/api.rs'
-if api.exists():
-    for fn in re.findall(r'^\s*pub fn (\w+)', api.read_text(), re.M):
-        if f'{CRATE}::api::{fn}' not in roots:
-            fail(f'pub fn api::{fn} is not listed in the roots file')
+# Every public function of `api` must be a root (extract_hash.api_roots: by the path Charon sees it at in this build).
+try:
+    for r in extract_hash.api_roots(src, FEATURES):
+        if r not in roots:
+            fail(f'public api function {r} is not listed in the roots file')
+except ValueError as e:
+    fail(str(e))
 
 if work.exists():
     shutil.rmtree(work)
@@ -74,7 +92,7 @@ work.mkdir(parents=True)
 # outside the checkout so that Cargo does not read a .cargo/config.toml from an ancestor directory.
 crate = Path(tempfile.mkdtemp(prefix='ml-dsa-extract-'))
 try:
-    inputs_sha = extract_hash.stage_crate(src, roots, crate, (), EXTRA_RUSTFLAGS)
+    inputs_sha = extract_hash.stage_crate(src, roots, crate, FEATURES, EXTRA_RUSTFLAGS)
 except ValueError as e:
     sys.exit(f'cannot stage the extraction inputs: {e}')
 
@@ -95,7 +113,7 @@ if r.returncode != 0:
     fail(f'cargo hax extract exited {r.returncode} (see {work}/hax.log)')
     print('\n'.join(hlog.splitlines()[-30:]), file=sys.stderr)
 llbc_cands = list(crate.glob('proofs/**/*.llbc'))
-record = {'crate': CRATE, 'namespace': NS, 'variant': 'generic (no --monomorphize, no charon args)', 'features': [],
+record = {'crate': CRATE, 'namespace': NS, 'variant': 'generic (no --monomorphize, no charon args)', 'features': list(FEATURES),
           'rustflags': (extract_hash.RUSTFLAGS_BASE + ' ' + EXTRA_RUSTFLAGS).strip(),
           'roots': roots, 'extract_inputs_sha256': inputs_sha,
           'tools': {'aeneas': AENEAS_PIN, 'charon': CHARON_PIN, 'cargo_hax': '0.4.2',
@@ -189,6 +207,19 @@ else:
         except ValueError as e:
             fail(f'cleaning the external-functions file: {e}')
             impl_out = {}
+        if NS != 'Impl' and impl_out:
+            # The zeroize build shares the default build's types (extract_hash.shared_types): its Types.lean is not written,
+            # only its digest is recorded, and Funs.lean names the types of lean/Impl/Types.lean.
+            gen_types = impl_out.pop('Types.lean', '')
+            record['types_sha256'] = hashlib.sha256(gen_types.encode('utf-8')).hexdigest()
+            try:
+                type_map = extract_hash.shared_types(gen_types, (repo / 'lean/Impl/Types.lean').read_text(encoding='utf-8'), NS)
+                for name in list(impl_out):
+                    impl_out[name] = extract_hash.shared_types_funs(impl_out[name], type_map, NS)
+                record['types_shared_with'] = 'lean/Impl/Types.lean'
+                record['type_map'] = type_map
+            except ValueError as e:
+                fail(str(e))
         record['impl_sha256'] = {n: hashlib.sha256(t.encode('utf-8')).hexdigest() for n, t in impl_out.items()}
         record.update(external_axioms_declared=len(axioms), external_axioms_referenced=len(referenced),
                       external_axioms_removed=len(axioms),

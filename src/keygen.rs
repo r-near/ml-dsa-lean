@@ -1,8 +1,6 @@
 //! Algorithm 6 ML-DSA.KeyGen_internal(ξ). Step numbers refer to FIPS 204.
 
 use crate::encode::{SecretKey, pk_encode, sk_decode_into, sk_encode, sk_is_well_formed};
-#[cfg(feature = "zeroize")]
-use crate::field::add;
 use crate::keccak::Shake;
 use crate::ntt::{add_poly, matrix_vector_ntt, ntt_inverse};
 #[cfg(not(feature = "zeroize"))]
@@ -17,6 +15,8 @@ use crate::sampling::expand_s;
 #[cfg(feature = "zeroize")]
 use crate::sampling::expand_s_into;
 use crate::verify::prefix_eq;
+#[cfg(feature = "zeroize")]
+use crate::wipe::{wipe_bytes, wipe_poly, wipe_vec};
 
 /// Power2Round applied to every entry of t: returns (t1, t0). With the `zeroize` feature the callers use
 /// `vec_power2round_into` instead, so that t0 is never returned by value.
@@ -35,18 +35,16 @@ fn vec_power2round<const K: usize>(t: &[[u32; 256]; K]) -> ([[u32; 256]; K], [[u
     (t1, t0)
 }
 
-/// `vec_power2round` writing into `t1` and `t0` (every entry is overwritten). Only compiled with the `zeroize` feature.
+/// `vec_power2round` writing into `t1` and `t0` (zeroed first, then every entry is overwritten, so their previous
+/// contents do not matter). Only compiled with the `zeroize` feature: each row goes through `poly_power2round_into`, so no
+/// row of t0 is a by-value result. The same steps as `vec_power2round` (`lean/ProofsZ/Into.lean` proves the two equal).
 #[cfg(feature = "zeroize")]
 fn vec_power2round_into<const K: usize>(t: &[[u32; 256]; K], t1: &mut [[u32; 256]; K], t0: &mut [[u32; 256]; K]) {
+    *t1 = [[0u32; 256]; K];
+    *t0 = [[0u32; 256]; K];
     let mut i = 0;
     while i < K {
-        let mut j = 0;
-        while j < 256 {
-            let (a, b) = crate::rounding::power2round(t[i][j]);
-            t1[i][j] = a;
-            t0[i][j] = b;
-            j += 1;
-        }
+        crate::rounding::poly_power2round_into(&t[i], &mut t1[i], &mut t0[i]);
         i += 1;
     }
 }
@@ -68,11 +66,11 @@ fn compute_t<const K: usize, const L: usize>(
     t
 }
 
-/// t ← NTT⁻¹(Â ∘ NTT(s1)) + s2 written into `t` (every entry is overwritten), for the `zeroize` build. The same
-/// computation as `compute_t` on `NTT(s1)`, but no secret intermediate is a by-value result: NTT(s1) and Â ∘ NTT(s1)
-/// are built in locals of this frame by the `_into` variants, NTT⁻¹ runs in place on Â ∘ NTT(s1) and the sum is
-/// written into `t` coefficient by coefficient, and both locals are wiped before returning. Â ∘ NTT(s1) left on a dead
-/// stack gives s1 to anyone with the public Â, so this matters. Outside the Lean proof, like `wipe_keygen`.
+/// t ← NTT⁻¹(Â ∘ NTT(s1)) + s2 written into `t` (zeroed first, then every entry is overwritten), for the `zeroize` build.
+/// The same computation as `compute_t` on `NTT(s1)` (`lean/ProofsZ/Into.lean` proves the two equal), but no secret
+/// intermediate is a by-value result: NTT(s1) and Â ∘ NTT(s1) are built in locals of this frame by the `_into` variants,
+/// NTT⁻¹ runs in place on a local copy of each row, the sum is written into `t` (`add_poly_into`), and the locals are
+/// wiped. Â ∘ NTT(s1) left on a dead stack gives s1 to anyone with the public Â, so this matters.
 #[cfg(feature = "zeroize")]
 fn compute_t_into<const K: usize, const L: usize>(
     a_hat: &[[[u32; 256]; L]; K],
@@ -80,32 +78,30 @@ fn compute_t_into<const K: usize, const L: usize>(
     s2: &[[u32; 256]; K],
     t: &mut [[u32; 256]; K],
 ) {
-    use zeroize::Zeroize;
     let mut s1_hat = [[0u32; 256]; L];
     ntt_vec_into::<L>(s1, &mut s1_hat);
     let mut prod = [[0u32; 256]; K];
     matrix_vector_ntt_into::<K, L>(a_hat, &s1_hat, &mut prod);
-    s1_hat.zeroize();
+    wipe_vec(&mut s1_hat);
+    *t = [[0u32; 256]; K];
     let mut i = 0;
     while i < K {
-        ntt_inverse_in_place(&mut prod[i]);
-        let mut j = 0;
-        while j < 256 {
-            t[i][j] = add(prod[i][j], s2[i][j]);
-            j += 1;
-        }
+        let mut r = prod[i];
+        ntt_inverse_in_place(&mut r);
+        add_poly_into(&r, &s2[i], &mut t[i]);
+        wipe_poly(&mut r);
         i += 1;
     }
-    prod.zeroize();
+    wipe_vec(&mut prod);
 }
 
 /// Zeroizes the secret temporaries of `keygen_internal`: the SHAKE output holding ρ′ and K, ρ′, K, s1, s2
-/// t0 and t. Only compiled with the `zeroize` feature. This is outside the Lean proof (Aeneas models neither `Drop` nor
-/// volatile writes); the feature-on build differs from the proved code by the call to this function, which runs after
-/// pk and sk are written, by `Shake::wipe` on the sponge that absorbed ξ, by the wipes inside `sk_encode`, and by computing
-/// s1, s2, t, t1 and t0 with `expand_s_into`, `compute_t_into` and `vec_power2round_into` (the same arithmetic, with no secret
-/// by-value result). Not wiped: one copy of K and other copies the compiler makes (`tests/zeroize.rs` finds K; the
-/// secret-key array returned by `api::keygen_*` is the caller's).
+/// t0 and t. Only compiled with the `zeroize` feature. The zeroize build differs from the default one by the call to this
+/// function, which runs after pk and sk are written, by `Shake::wipe` on the sponge that absorbed ξ, by the wipes inside
+/// `sk_encode`, and by computing s1, s2, t, t1 and t0 with `expand_s_into`, `compute_t_into` and `vec_power2round_into`
+/// (the same arithmetic, with no secret by-value result); `lean/ProofsZ` proves the two builds' functions equal. Not wiped:
+/// one copy of K and other copies the compiler makes (`tests/zeroize.rs` finds K; the secret-key array returned by
+/// `api::keygen_*` is the caller's).
 #[cfg(feature = "zeroize")]
 fn wipe_keygen<const K: usize, const L: usize>(
     expanded: &mut [u8; 128],
@@ -116,14 +112,25 @@ fn wipe_keygen<const K: usize, const L: usize>(
     t0: &mut [[u32; 256]; K],
     t: &mut [[u32; 256]; K],
 ) {
-    use zeroize::Zeroize;
-    expanded.zeroize();
-    rho_prime.zeroize();
-    key.zeroize();
-    s1.zeroize();
-    s2.zeroize();
-    t0.zeroize();
-    t.zeroize();
+    wipe_bytes(expanded);
+    wipe_bytes(rho_prime);
+    wipe_bytes(key);
+    wipe_vec(s1);
+    wipe_vec(s2);
+    wipe_vec(t0);
+    wipe_vec(t);
+}
+
+/// `ntt::add_poly` written into `out` (zeroed first, then every coefficient is overwritten): out ← a + b entry-wise.
+/// Only compiled with the `zeroize` feature, for `compute_t_into`, so that the sum (a row of t) is not a by-value result.
+#[cfg(feature = "zeroize")]
+fn add_poly_into(a: &[u32; 256], b: &[u32; 256], out: &mut [u32; 256]) {
+    *out = [0u32; 256];
+    let mut i = 0;
+    while i < 256 {
+        out[i] = crate::field::add(a[i], b[i]);
+        i += 1;
+    }
 }
 
 /// Algorithm 6 ML-DSA.KeyGen_internal(ξ). Writes pk (32 + 320·K bytes) and sk (`sk_len(p)` bytes).
@@ -217,14 +224,13 @@ fn vec_diff<const K: usize>(a: &[[u32; 256]; K], b: &[[u32; 256]; K]) -> u32 {
 }
 
 /// Zeroizes the secret temporaries of `pk_from_sk`: the decoded K, s1, s2 and t0. Only compiled with the
-/// `zeroize` feature; outside the Lean proof, like `wipe_keygen`.
+/// `zeroize` feature.
 #[cfg(feature = "zeroize")]
 fn wipe_decoded<const K: usize, const L: usize>(dec: &mut SecretKey<K, L>) {
-    use zeroize::Zeroize;
-    dec.key.zeroize();
-    dec.s1.zeroize();
-    dec.s2.zeroize();
-    dec.t0.zeroize();
+    wipe_bytes(&mut dec.key);
+    wipe_vec(&mut dec.s1);
+    wipe_vec(&mut dec.s2);
+    wipe_vec(&mut dec.t0);
 }
 
 /// Steps 5–9 of KeyGen_internal from the decoded key `dec` and Â = ExpandA(ρ), then the comparison with the stored
@@ -265,9 +271,8 @@ fn pk_check<const K: usize, const L: usize>(
     let tr_same = prefix_eq(&tr, &dec.tr, 64);
     #[cfg(feature = "zeroize")]
     {
-        use zeroize::Zeroize;
-        t0_new.zeroize();
-        t.zeroize();
+        wipe_vec(&mut t0_new);
+        wipe_vec(&mut t);
     }
     t0_same && tr_same
 }

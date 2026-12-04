@@ -1,7 +1,7 @@
 //! Static worst-case stack depth from compiler output.
 //!
 //! Modes
-//!   walker elf  --arch x86|thumb|riscv --sizes FILE --dis FILE [--exclude A,B] [--min-frame N]
+//!   walker elf  --arch x86|thumb|riscv|aarch64 --sizes FILE --dis FILE [--exclude A,B] [--min-frame N]  (roots: WALKER_ROOTS)
 //!       FILE for --sizes is `llvm-readobj --stack-sizes` output, FILE for --dis is
 //!       `llvm-objdump -d --no-show-raw-insn -l` output (-l is optional) of the same linked ELF.
 //!   walker wasm --dis FILE [--exclude A,B] [--min-frame N]
@@ -157,6 +157,8 @@ fn parse_elf(arch: &str, sizes_text: &str, dis: &str) -> Graph {
                 m.len() >= 3 && m.starts_with('b') && !m.starts_with("bic") && !m.starts_with("bfi") && !m.starts_with("bfc") && !m.starts_with("bkpt") && !m.starts_with("bx")
             },
             "riscv" => matches!(m, "jal" | "j" | "call" | "tail") || m.starts_with('b') || m == "jalr" || m == "jr",
+            // AArch64: bl/blr calls, b/b.cond/br branches, cbz/cbnz/tbz/tbnz (not bic, bfi, bfxil, brk, bti).
+            "aarch64" => matches!(m, "bl" | "b" | "blr" | "br" | "cbz" | "cbnz" | "tbz" | "tbnz") || m.starts_with("b."),
             _ => panic!("arch"),
         };
         if !transfers {
@@ -167,9 +169,10 @@ fn parse_elf(arch: &str, sizes_text: &str, dis: &str) -> Graph {
             "x86" => (m.starts_with("call") || m.starts_with("jmp")) && ops.contains('*') && label(ops).is_none(),
             "thumb" => (m == "blx" || m == "bx") && !ops.contains("lr") && label(ops).is_none() && m == "blx",
             "riscv" => m == "jalr" && !ops.starts_with("zero, 0(ra)") && label(ops).is_none() && !ops.contains("(ra)") || m == "jalr" && ops.starts_with("ra,"),
+            "aarch64" => m == "blr",
             _ => false,
         };
-        if indirect && (m.starts_with("call") || m == "blx" || m == "jalr") {
+        if indirect && (m.starts_with("call") || m == "blx" || m == "jalr" || m == "blr") {
             funcs[c].indirect += 1;
         }
         if let Some((target, off)) = label(ops) {
@@ -306,7 +309,13 @@ fn report(g: &Graph, exclude: &[String], min_frame: u64) {
     let names: Vec<String> = g.funcs.iter().map(|f| dem(&f.name)).collect();
     let skip_panics: Vec<bool> = names.iter().map(|n| exclude.iter().any(|e| n.contains(e.as_str()))).collect();
     let none = vec![false; g.funcs.len()];
-    let mut roots: Vec<usize> = (0..g.funcs.len()).filter(|&i| names[i].starts_with("ml_dsa_lean::api::")).collect();
+    // Root prefixes: the api functions by default; WALKER_ROOTS (comma-separated) overrides it. The stack-clearing bound
+    // check (tools/stack/clear/static-bound.sh) roots at the never-inlined shims and at the `zeroize_stack` instances.
+    let prefixes: Vec<String> = std::env::var("WALKER_ROOTS")
+        .map(|v| v.split(',').map(String::from).collect())
+        .unwrap_or_else(|_| vec!["ml_dsa_lean::api::".to_string()]);
+    let mut roots: Vec<usize> =
+        (0..g.funcs.len()).filter(|&i| prefixes.iter().any(|p| names[i].starts_with(p.as_str()))).collect();
     // When LTO inlined an api function into its exported wrapper (`stk_<name>`), root at the wrapper instead.
     let present: HashSet<String> = roots.iter().map(|&i| names[i].rsplit("::").next().unwrap().to_string()).collect();
     for i in 0..g.funcs.len() {

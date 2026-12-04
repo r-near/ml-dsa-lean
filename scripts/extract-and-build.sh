@@ -2,7 +2,7 @@
 # One entry point (run on Linux): extract, check the written tree, then the Lean done-gate (scripts/lean-check.sh: lake build,
 # the cfg inventory, the README counts, every axiom list, the no-decls gate, the reachable-defs walk and feature independence).
 # The build and the gates are not repeated here, so this script cannot drift from the done-gate. Non-zero exit on any failure.
-# Usage: scripts/extract-and-build.sh [extract.py options, e.g. --src DIR]
+# Usage: scripts/extract-and-build.sh [extract.py options, e.g. --src DIR]   (without options: both builds, lean/Impl and lean/ImplZ)
 #   With options, the extracted tree is not checked against src/ and the gates still run on the committed src/ and lean/:
 #   only a run without options, ending in "PIPELINE OK  ...", is a full check.
 # Writes the gate result to lean/.lake/pipeline-result.json (untracked), not into lean/Impl/extract-report.json.
@@ -13,7 +13,9 @@ export PATH="$HOME/.elan/bin:$PATH"
 t0=$(date +%s)
 echo "== extract"
 python3 scripts/extract.py "$@"
-# Validate the written tree (no symlink or stray file in lean/Impl, hashes as recorded) before building it.
+# Without options, also the zeroize build (lean/ImplZ); `extract_hash.py check` checks both trees.
+if [ $# -eq 0 ]; then python3 scripts/extract.py --features zeroize; fi
+# Validate the written trees (no symlink or stray file in lean/Impl or lean/ImplZ, hashes as recorded) before building them.
 if [ $# -eq 0 ]; then python3 -I scripts/extract_hash.py check; else echo "note: extract.py options given; skipping the lean/Impl check" >&2; fi
 t1=$(date +%s)
 echo "== lean-check"

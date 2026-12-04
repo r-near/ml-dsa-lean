@@ -9,7 +9,7 @@ extracting the crate twice from the same src/, both times with `--cfg miri` (whi
   main   rustflags `--cfg miri`                                   -> lean/Impl            the extraction every proof is built from
   alt    rustflags `--cfg miri -C target-feature=+avx,+avx2`      -> a scratch directory  the extraction of an AVX2 build
 
-and requires the two generated Lean trees to be the same, declaration by declaration. The whitelist of differences is EMPTY: the
+(and the same for the zeroize build, `--features zeroize`, whose main extraction is lean/ImplZ) and requires the two generated Lean trees to be the same, declaration by declaration. The whitelist of differences is EMPTY: the
 crate has no `cfg` that reads `target_feature` (scripts/cfg_inventory.py fails on one), so any difference would be a new,
 unreviewed dependence of the proved code on the build's target features.
 
@@ -64,6 +64,16 @@ MUST_BE_PRESENT = [
     '[ml_dsa_lean::verify::prepare_vk]:',
     '[ml_dsa_lean::sampling::expand_a_tr_into_x4]:',
 ]
+
+
+
+def must_be_present(features):
+    """MUST_BE_PRESENT for the build with FEATURES. In the zeroize build src/api.rs is compiled as `api_raw` (src/api_cleared.rs
+    is `api` there and re-exports the verify functions, which clear no stack), so its verify functions are `api_raw::`."""
+    if features == ['zeroize']:
+        return [k.replace('[ml_dsa_lean::api::', '[ml_dsa_lean::api_raw::') for k in MUST_BE_PRESENT]
+    return list(MUST_BE_PRESENT)
+
 
 PROBE_KEY = '[ml_dsa_lean::probe::avx2_enabled]:'
 
@@ -123,6 +133,8 @@ def check_reports(main_dir, alt_dir):
         errors.append('both extractions have the same input digest (src/, Cargo.toml, hax.toml): the flags did not enter the inputs')
     if rm.get('roots') != ra.get('roots'):
         errors.append('the two extractions have different roots')
+    if rm.get('features', []) != ra.get('features', []) or rm.get('namespace') != ra.get('namespace'):
+        errors.append('the two extractions are of different builds (features or namespace)')
     if rm.get('tools') != ra.get('tools'):
         errors.append('the two extractions used different tools')
     return errors
@@ -176,7 +188,7 @@ def compare(main_dir, alt_dir):
                   for d in (main_dir, alt_dir)]
     except OSError as e:
         return errors + [f'Funs.lean: {e}']
-    for k in MUST_BE_PRESENT:
+    for k in must_be_present((read_report(main_dir) or {}).get('features', [])):
         if k not in by_key[0] or k not in by_key[1]:
             errors.append(f'Funs.lean: {k} missing from an extraction (the gate must cover it)')
         elif by_key[0][k] != by_key[1][k]:
@@ -311,7 +323,8 @@ def main(argv):
         if errs:
             return 1
         if args[0] == 'compare':
-            print(f'feature independence: the extractions with rustflags {FLAGS_MAIN!r} and {FLAGS_ALT!r} are the same Lean; '
+            feats = (read_report(args[1]) or {}).get('features', [])
+            print(f'feature independence ({args[1]}, features {feats}): the extractions with rustflags {FLAGS_MAIN!r} and {FLAGS_ALT!r} are the same Lean; '
                   f'whitelist: {len(WHITELIST)} entries (empty); {len(MUST_BE_PRESENT)} verify-path declarations present and identical')
         else:
             print('probe: `cfg!(target_feature = "avx2")` extracted as false without and true with the target features '

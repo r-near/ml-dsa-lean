@@ -237,3 +237,18 @@ pub fn poly_power2round(t: &[u32; 256]) -> ([u32; 256], [u32; 256]) {
     }
     (t1, t0)
 }
+
+/// `poly_power2round` written into `t1` and `t0` (zeroed first, then every coefficient is overwritten). Only compiled with
+/// the `zeroize` feature, for `keygen::vec_power2round_into`, so that the row of t0 is not a by-value result.
+#[cfg(feature = "zeroize")]
+pub fn poly_power2round_into(t: &[u32; 256], t1: &mut [u32; 256], t0: &mut [u32; 256]) {
+    *t1 = [0u32; 256];
+    *t0 = [0u32; 256];
+    let mut j = 0;
+    while j < 256 {
+        let (a, b) = power2round(t[j]);
+        t1[j] = a;
+        t0[j] = b;
+        j += 1;
+    }
+}

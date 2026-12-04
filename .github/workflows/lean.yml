@@ -6,7 +6,7 @@ name: Lean
 # weekly, on the free ubuntu-latest runner.
 #
 # WHERE THE LEAN PROOFS RUN
-#   The proof gate (scripts/lean-check.sh), with the extraction tools, the re-extraction compared with lean/Impl and the
+#   The proof gate (scripts/lean-check.sh), with the extraction tools, the re-extractions compared with lean/Impl and lean/ImplZ and the
 #   feature-independence gate, runs in .github/workflows/ci.yml (job `lean`) on every pull request and every push to main,
 #   on the free `ubuntu-latest` runner (4 vCPU, 16 GB RAM), and the aggregate job `ci-ok` needs it, so it is a required check. It used to be the `lean-check` job of this
 #   file, which needed a large runner that was never configured, so the proofs never ran on GitHub.

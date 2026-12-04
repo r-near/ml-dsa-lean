@@ -25,7 +25,7 @@ Resource figures are what the recorded runs used. They are rough guides, not gua
 
 ```sh
 cargo test                      # default features: unit tests, KATs, ACVP, Wycheproof, differential tests against RustCrypto
-cargo test --features zeroize   # at opt-level 0 the stack-residue scans fail (Z-1 in assurance.md); use --release
+cargo test --features zeroize   # at opt-level 0 the 9 single-attempt stack-residue scans fail (Z-1 in assurance.md); use --release
 cargo test --release --features zeroize
 cargo test --features avx2                                    # the feature is a deprecated no-op
 RUSTFLAGS="-C target-feature=+avx2" ML_DSA_REQUIRE_AVX2=1 cargo test   # on an AVX2 machine; see below

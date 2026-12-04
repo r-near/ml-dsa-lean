@@ -7,7 +7,9 @@ extraction inputs are staged by the same function (stage_crate) in both, so the 
 bytes.
 
 Usage: python3 -I scripts/extract_hash.py check                     compare the repo against lean/Impl/extract-report.json
+                                                                    and lean/ImplZ/extract-report.json (the zeroize build)
        python3 -I scripts/extract_hash.py inputs-sha256             print the digest of the extraction inputs of this repo
+                                                                    (the default build's)
        python3 -I scripts/extract_hash.py tree-sha256 DIR           print a digest of every file in DIR (paths, contents,
                                                                     execute bits; fails on a symlink); setup-tools.sh uses it
 
@@ -25,7 +27,9 @@ Cargo.toml without exactly one such line is an error, and so is one where, parse
 from the original in anything but package.version (the same parse check guards the [dev-dependencies] removal). `check`
 first runs a self-test of both against manifests they must reject.
 
-`check` fails (exit 1) if
+`check` checks both extracted builds, lean/Impl (default features, scripts/extract-roots.txt) and lean/ImplZ (feature
+`zeroize`, scripts/extract-roots-zeroize.txt; it has no Types.lean, since it shares lean/Impl/Types.lean). For each,
+it fails (exit 1) if
   - the digest of the extraction inputs now differs from the one in the report,
   - the report records no impl_sha256, or lean/Impl is not exactly the recorded set of files (recursive; any other file,
     in any subdirectory, is an error) with the recorded contents,
@@ -178,6 +182,38 @@ RUSTFLAGS_BASE = '--cfg miri'
 # The flags that the second extraction of the feature-independence gate adds (scripts/check-feature-independence.sh): the
 # target features of an AVX2 build. The gate extracts the crate with and without them and requires the same Lean.
 RUSTFLAGS_AVX2 = '-C target-feature=+avx,+avx2'
+
+
+CRATE = 'ml_dsa_lean'
+
+
+def api_roots(src, features=()):
+    """The extraction roots that the public functions of `api` must have in the build with FEATURES, as Charon names them.
+    Default build: `api` is src/api.rs, and every `pub fn` there is `ml_dsa_lean::api::<fn>`. `zeroize` build: `api` is
+    src/api_cleared.rs in front of src/api.rs (compiled as the private module `api_raw`); each function of its
+    `cleared_api!` table is the wrapper `ml_dsa_lean::api::<fn>`, and each function it re-exports with `pub use` is the
+    function of `api_raw` (`ml_dsa_lean::api_raw::<fn>`: Charon names an item by where it is defined, not by a re-export).
+    The two lists together must be exactly the `pub fn`s of src/api.rs (ValueError otherwise). A crate without src/api.rs
+    (the positive-control probe of scripts/check-feature-independence.sh) has none."""
+    src = Path(src)
+    if not (src / 'src/api.rs').exists():
+        return []
+    pub = re.findall(r'^\s*pub fn (\w+)', (src / 'src/api.rs').read_text(), re.M)
+    if not features:
+        return [f'{CRATE}::api::{fn}' for fn in pub]
+    if tuple(features) != ('zeroize',):
+        raise ValueError(f'no api root rule for features {list(features)}')
+    text = (src / 'src/api_cleared.rs').read_text()
+    m = re.search(r'// BEGIN GENERATED BOUNDS\n(.*?)// END GENERATED BOUNDS', text, re.S)
+    if not m:
+        raise ValueError('src/api_cleared.rs has no generated bound table')
+    wrapped = re.findall(r'^\s*(\w+)\(', m.group(1), re.M)
+    reexported = []
+    for block in re.findall(r'pub use crate::api_raw::\{([^}]*)\}', text):
+        reexported += [n for n in re.findall(r'\w+', block) if n[0].islower()]
+    if sorted(wrapped + reexported) != sorted(pub) or len(set(wrapped + reexported)) != len(wrapped + reexported):
+        raise ValueError('the wrapped and re-exported functions of src/api_cleared.rs are not exactly the pub fns of src/api.rs')
+    return [f'{CRATE}::api::{fn}' for fn in wrapped] + [f'{CRATE}::api_raw::{fn}' for fn in reexported]
 
 
 def hax_toml(roots, features=(), extra_rustflags=''):
@@ -571,28 +607,79 @@ def impl_texts(gen_dir):
     return texts
 
 
+# The zeroize build (lean/ImplZ) has no type definitions of its own: its types are those of the default build. Aeneas
+# generates the same Types.lean for both builds, except for the namespace and for the module of the six key types, which the
+# zeroize build defines in `api_raw` (src/api.rs is compiled under that name there, and src/api_cleared.rs re-exports them as
+# `api`). shared_types checks exactly that; shared_types_funs then points every reference to a type in the zeroize build's
+# Funs.lean at the default build's type (`Impl.<name>`, `api_raw.` read as `api.`), so that both builds' functions have the
+# same types and a theorem `ImplZ.f = Impl.f` can be stated. Funs.lean imports Impl.Types instead of ImplZ.Types.
+_STRUCTURE = re.compile(r'(?m)^structure ([\w.]+)')
+
+
+def _types_normal(text, ns):
+    lines = [l for l in text.splitlines() if 'Source:' not in l]
+    out = '\n'.join(lines)
+    if ns != 'Impl':
+        out = out.replace(ns, 'Impl').replace('api_raw', 'api')
+    return out
+
+
+def shared_types(gen_types, impl_types, ns):
+    """{type name in the generated Types.lean of namespace NS: the default build's fully qualified name}. Raises ValueError
+    unless GEN_TYPES is IMPL_TYPES (lean/Impl/Types.lean) up to `Source:` lines, the namespace and `api_raw` for `api`."""
+    if _types_normal(gen_types, ns) != _types_normal(impl_types, 'Impl'):
+        import difflib
+        d = '\n'.join(list(difflib.unified_diff(_types_normal(impl_types, 'Impl').splitlines(),
+                                                _types_normal(gen_types, ns).splitlines(), lineterm='', n=1))[:40])
+        raise ValueError(f'the types of the {ns} extraction differ from lean/Impl/Types.lean (beyond the namespace and '
+                         f'api_raw for api):\n{d}')
+    return {n: 'Impl.' + n.replace('api_raw.', 'api.') for n in _STRUCTURE.findall(gen_types)}
+
+
+def shared_types_funs(text, type_map, ns):
+    """TEXT (a Funs.lean or FunsExternal file of namespace NS) importing Impl.Types and naming every type of TYPE_MAP by its
+    default-build name. Only whole identifier tokens are replaced (`keccak.Shake.absorb`, a function, is not the type
+    `keccak.Shake`). Raises ValueError if the import is missing or a type name is left over."""
+    imp = f'import {ns}.Types\n'
+    if text.count(imp) != 1:
+        raise ValueError(f'expected one `{imp.strip()}` line')
+    text = text.replace(imp, 'import Impl.Types\n')
+    for name in sorted(type_map, key=len, reverse=True):
+        pat = re.compile(r"(?<![\w.'\u00ab\u00bb])" + re.escape(name) + r"(?![\w'\u00ab\u00bb]|\.[\w\u00ab])")
+        text = pat.sub(type_map[name], text)
+    left = _reference_tokens(text) & set(type_map)
+    if left:
+        raise ValueError(f'type names left after the rewrite: {sorted(left)}')
+    # The external-functions files end with `open <ns>`, for the types of their (removed) declarations; the types are in
+    # Impl now and the namespace NS does not exist yet when they are elaborated.
+    return re.sub(rf'(?m)^open {re.escape(ns)}$', 'open Impl', text)
+
+
 def generated_sha256s(gen_dir):
     """Hashes of the files extraction writes (impl_texts), keyed by their name in lean/Impl."""
     return {out: hashlib.sha256(text.encode('utf-8')).hexdigest() for out, text in impl_texts(gen_dir).items()}
 
 
-def repo_inputs_sha256(repo):
+# The two extracted builds: lean/<namespace> holds the extraction of the crate with these features and roots.
+BUILDS = {'Impl': ((), 'scripts/extract-roots.txt'), 'ImplZ': (('zeroize',), 'scripts/extract-roots-zeroize.txt')}
+
+
+def repo_inputs_sha256(repo, ns='Impl'):
     repo = Path(repo)
+    features, roots = BUILDS[ns]
     with tempfile.TemporaryDirectory() as tmp:
-        return stage_crate(repo, read_roots(repo / 'scripts/extract-roots.txt'), Path(tmp) / 'crate')
+        return stage_crate(repo, read_roots(repo / roots), Path(tmp) / 'crate', features)
 
 
 def check(repo):
+    """The problems of both builds (lean/Impl, then lean/ImplZ), as lines."""
     repo = Path(repo)
-    report_path = repo / 'lean/Impl' / REPORT
-    for d in ('lean', 'lean/Impl', 'src'):
+    for d in ('lean', 'src'):
         if (repo / d).is_symlink():
             return [f'{d} is a symlink']
     selftest = normalizer_selftest()
     if selftest:
         return selftest
-    if not report_path.is_file():
-        return [f'{report_path} not found']
     errors = []
     # Cargo builds the crate from the repository root, so only a root-level config or toolchain file applies (the
     # subprojects checkct/, tools/ and fuzz/ have their own).
@@ -600,47 +687,70 @@ def check(repo):
                       ('rust-toolchain.toml', 'a toolchain override')):
         if (repo / name).exists() or (repo / name).is_symlink():
             errors.append(f'{name}: {why} changes the shipped build but is not part of the extraction inputs')
+    for ns in BUILDS:
+        errors += check_build(repo, ns)
+    return errors
+
+
+def check_build(repo, ns):
+    features, roots_file = BUILDS[ns]
+    rel = f'lean/{ns}'
+    extract_cmd = 'scripts/extract.py' + (f' --features {",".join(features)}' if features else '')
+    redo = f'run {extract_cmd} and commit {rel}'
+    if (repo / rel).is_symlink():
+        return [f'{rel} is a symlink']
+    report_path = repo / rel / REPORT
+    if not report_path.is_file():
+        return [f'{report_path} not found']
+    errors = []
     report = json.loads(report_path.read_text())
+    if report.get('namespace') != ns or report.get('features') != list(features):
+        errors.append(f'{rel}/{REPORT} records namespace {report.get("namespace")!r} and features '
+                      f'{report.get("features")!r}, not {ns!r} and {list(features)!r}')
     recorded = report.get('extract_inputs_sha256')
     try:
-        actual = repo_inputs_sha256(repo)
+        actual = repo_inputs_sha256(repo, ns)
     except ValueError as e:
         actual = None
-        errors.append(f'extraction inputs: {e}')
+        errors.append(f'extraction inputs ({rel}): {e}')
     if actual is not None and recorded != actual:
-        errors.append('the extraction inputs (src/, Cargo.toml, roots, tool pins) changed since the last extraction: '
-                      'run scripts/extract.py and commit lean/Impl\n'
+        errors.append(f'the extraction inputs (src/, Cargo.toml, roots, tool pins) of {rel} changed since the last '
+                      f'extraction: {redo}\n'
                       f'  digest now:                                 {actual}\n'
                       f'  extract_inputs_sha256 in extract-report.json: {recorded}')
     impl = report.get('impl_sha256')
-    present, problems = walk_files(repo / 'lean/Impl')
+    present, problems = walk_files(repo / rel)
     present.pop(REPORT, None)
-    errors += [f'lean/Impl/{p}' for p in problems]
+    errors += [f'{rel}/{p}' for p in problems]
     if not isinstance(impl, dict) or not impl:
-        errors.append('extract-report.json records no impl_sha256: run scripts/extract.py and commit lean/Impl')
+        errors.append(f'{rel}/{REPORT} records no impl_sha256: {redo}')
     else:
         for name in sorted(set(present) - set(impl)):
-            errors.append(f'lean/Impl/{name} is not in the extraction report (hand-added file?)')
+            errors.append(f'{rel}/{name} is not in the extraction report (hand-added file?)')
         for name in sorted(set(impl) - set(present)):
-            errors.append(f'lean/Impl/{name} is in the extraction report but missing')
+            errors.append(f'{rel}/{name} is in the extraction report but missing')
         for name in sorted(set(present) & set(impl)):
             if file_sha256(present[name]) != impl[name]:
-                errors.append(f'lean/Impl/{name} differs from the extraction that was recorded (hand edit?): '
-                              'run scripts/extract.py and commit lean/Impl')
+                errors.append(f'{rel}/{name} differs from the extraction that was recorded (hand edit?): {redo}')
+    if ns != 'Impl':
+        # The zeroize build shares the default build's types (shared_types): no Types.lean of its own, and its report says so.
+        if 'Types.lean' in present or (isinstance(impl, dict) and 'Types.lean' in impl):
+            errors.append(f'{rel}/Types.lean exists: the {ns} build uses the types of lean/Impl/Types.lean')
+        if report.get('types_shared_with') != 'lean/Impl/Types.lean':
+            errors.append(f'{rel}/{REPORT} does not record that its types are those of lean/Impl/Types.lean: {redo}')
     for name in ('FunsExternal.lean', 'FunsExternal_Template.lean'):
         if name in present:
             text = present[name].read_text(encoding='utf-8')
             try:
                 if clean_external(text) != text:
-                    errors.append(f'lean/Impl/{name} still declares axioms: run scripts/extract.py and commit lean/Impl')
+                    errors.append(f'{rel}/{name} still declares axioms: {redo}')
             except ValueError as e:
-                errors.append(f'lean/Impl/{name}: {e}')
+                errors.append(f'{rel}/{name}: {e}')
     if report.get('rustflags') != RUSTFLAGS_BASE:
-        errors.append(f'extract-report.json records rustflags {report.get("rustflags")!r}, not {RUSTFLAGS_BASE!r}: lean/Impl must be '
-                      'the extraction with no extra flags (scripts/extract.py without --rustflags)')
-    if report.get('roots') != read_roots(repo / 'scripts/extract-roots.txt'):
-        errors.append('scripts/extract-roots.txt differs from the roots in extract-report.json: '
-                      'run scripts/extract.py and commit lean/Impl')
+        errors.append(f'{rel}/{REPORT} records rustflags {report.get("rustflags")!r}, not {RUSTFLAGS_BASE!r}: {rel} must be '
+                      f'the extraction with no extra flags ({extract_cmd} without --rustflags)')
+    if report.get('roots') != read_roots(repo / roots_file):
+        errors.append(f'{roots_file} differs from the roots in {rel}/{REPORT}: {redo}')
     return errors
 
 
@@ -666,9 +776,10 @@ def main(argv):
             for e in errors:
                 print(f'EXTRACT HASH FAIL: {e}', file=sys.stderr)
             return 1
-        report = json.loads((repo / 'lean/Impl' / REPORT).read_text())
-        print(f'extract hash OK: extraction inputs sha256 {report["extract_inputs_sha256"]}; '
-              f'{len(report["impl_sha256"])} lean/Impl files match the report')
+        for ns in BUILDS:
+            report = json.loads((repo / 'lean' / ns / REPORT).read_text())
+            print(f'extract hash OK: lean/{ns} (features {report["features"]}): extraction inputs sha256 '
+                  f'{report["extract_inputs_sha256"]}; {len(report["impl_sha256"])} lean/{ns} files match the report')
         return 0
     print(__doc__, file=sys.stderr)
     return 2
