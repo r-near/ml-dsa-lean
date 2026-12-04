@@ -3,8 +3,8 @@
 //! The one-shot form is "bytes in, bytes out" for every library: keygen takes the 32-byte seed (or the library's own RNG) and
 //! produces the encoded public key and the encoded (expanded, FIPS 204 skEncode) secret key; sign takes the encoded secret key,
 //! verify the encoded public key and signature. Where a library keeps a decoded key object, building it is part of the call.
-//! Libraries whose key types are plain byte wrappers (libcrux, pqcrypto) are given the wrapper built once, which copies bytes
-//! and parses nothing.
+//! Libraries whose key types are plain byte wrappers (libcrux, pqcrypto) build the wrapper inside the call; that only copies
+//! bytes and parses nothing.
 #![allow(deprecated)]
 
 use crate::oqsrng;
@@ -136,9 +136,14 @@ macro_rules! set {
                     Err(_) => false,
                 }
             }
+            /// The public key `from_seed` already built (with `alloc`, RustCrypto's default, `SigningKey` keeps it);
+            /// `expanded_key().verifying_key()` would compute it a second time.
+            fn rc_pk_of(k: &ml_dsa::SigningKey<$P>) -> &ml_dsa::VerifyingKey<$P> {
+                AsRef::<ml_dsa::VerifyingKey<$P>>::as_ref(k)
+            }
             pub fn rc_keygen(s: &[u8; 32]) -> (Pk, Sk) {
                 let k = ml_dsa::SigningKey::<$P>::from_seed(&ml_dsa::Seed::from(*s));
-                (k.expanded_key().verifying_key().encode().as_slice().try_into().unwrap(), k.expanded_key().to_expanded().as_slice().try_into().unwrap())
+                (rc_pk_of(&k).encode().as_slice().try_into().unwrap(), k.expanded_key().to_expanded().as_slice().try_into().unwrap())
             }
             pub fn rc_sign(sk: &Sk, m: &[u8], ctx: &[u8], rnd: &[u8; 32]) -> Sig {
                 rc_sign_with(&rc_esk(sk), m, ctx, rnd).as_slice().try_into().unwrap()
@@ -503,7 +508,7 @@ macro_rules! set {
                     // the seed form RustCrypto recommends: keygen without encoding the expanded secret key
                     cell(&mut c, "rustcrypto+seed-only", "keygen", false, NSEED, move |i| {
                         let k = ml_dsa::SigningKey::<$P>::from_seed(&ml_dsa::Seed::from(d.seeds[i]));
-                        tag(k.expanded_key().verifying_key().encode().as_slice())
+                        tag(rc_pk_of(&k).encode().as_slice())
                     });
                 }
                 {

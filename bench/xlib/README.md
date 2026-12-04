@@ -9,7 +9,7 @@ versions do not follow `bench/` and `crosscheck/`, which keep the pins of the di
 | crate (exact pin) | code timed | how it is called |
 |---|---|---|
 | `ml-dsa-lean` (path) | this crate, public `api` | `keygen_NN`, `sign_NN`, `verify_NN` |
-| `ml-dsa` 0.1.2 (RustCrypto) | Rust | `SigningKey::from_seed`; sign through `ExpandedSigningKey::from_expanded` (deprecated, the only way in from FIPS 204 key bytes) and `sign_internal` with M' = 0 ‖ \|ctx\| ‖ ctx ‖ M; `VerifyingKey::decode` + `verify_with_context` |
+| `ml-dsa` 0.1.2 (RustCrypto), feature `alloc` (its default) | Rust | `SigningKey::from_seed` (its public key as `from_seed` built it); sign through `ExpandedSigningKey::from_expanded` (deprecated, the only way in from FIPS 204 key bytes) and `sign_internal` with M' = 0 ‖ \|ctx\| ‖ ctx ‖ M; `VerifyingKey::decode` + `verify_with_context` |
 | `libcrux-ml-dsa` 0.0.12 | Rust: `portable`, and the top-level functions, which pick AVX2 (`simd256`) on x86_64 or the "neon" backend (`simd128`: portable arithmetic, NEON SHA-3) on aarch64 at run time | `generate_key_pair`, `sign`, `verify` |
 | `fips204` 0.5.0 | Rust | `KG::keygen_from_seed`, `PrivateKey::try_from_bytes` + `try_sign_with_seed`, `PublicKey::try_from_bytes` + `verify` |
 | `pqcrypto-mldsa` 0.1.2 | PQClean C: `clean`, and `avx2` / `aarch64` as its top-level functions pick them | `keypair`, `detached_sign_ctx`, `verify_detached_signature_ctx`; `clean` through its `ffi` module |
@@ -99,8 +99,8 @@ RUSTFLAGS reach the C libraries only partly:
 - **Stack.** `xb.sh stack OUT` runs `xbench stack`: each operation once on a fresh 16 MiB thread, after 12 MiB below the
   stack pointer were painted. The number is from the stack pointer before the call into the measuring closure, so it
   includes that closure's output buffers (pk + sk, or the signature) and everything the library calls, under the variant's
-  inlining. The largest of three runs is reported. Heap use is not measured: RustCrypto is built without `alloc`, so its
-  large values stay on the stack, and aws-lc-rs and liboqs may allocate.
+  inlining. The largest of three runs is reported. Heap use is not measured: RustCrypto (with `alloc`) keeps its key
+  objects on the heap, and aws-lc-rs and liboqs may allocate, so their figures are stack only.
 - **Size.** `xb.sh size OUT [VARIANT]` builds `src/bin/size-*.rs`. Each does ML-DSA-65 keygen, sign and verify through
   one library, with symbols stripped. It reports each file size minus that of `size-none`.
 

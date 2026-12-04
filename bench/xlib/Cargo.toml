@@ -18,8 +18,10 @@ ml-dsa-lean = { path = "../.." }
 ml-dsa-bench = { path = ".." }
 
 # The libraries compared, at their newest crates.io releases on 2026-12-04, pinned exactly.
-# RustCrypto ml-dsa: no default features (they add getrandom and pkcs8, nothing that changes the code timed here).
-ml-dsa = { version = "=0.1.2", default-features = false }
+# RustCrypto ml-dsa: its default `alloc` (key objects boxed on the heap; `SigningKey::from_seed` also builds the
+# `VerifyingKey`), without the other defaults, getrandom and pkcs8, which do not change the code timed here. Without it the
+# build would be mixed anyway: `module-lattice/alloc` comes on through feature unification with crosscheck's ml-dsa.
+ml-dsa = { version = "=0.1.2", default-features = false, features = ["alloc"] }
 # libcrux-ml-dsa: the portable backend everywhere; its SIMD backends are added per target below, and its top-level functions
 # pick one at run time (AVX2 on x86_64 when the CPU has it, the "neon" backend on aarch64).
 libcrux-ml-dsa = { version = "=0.0.12", default-features = false, features = ["std", "mldsa44", "mldsa65", "mldsa87"] }

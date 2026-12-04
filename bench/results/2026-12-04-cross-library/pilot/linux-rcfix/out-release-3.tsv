@@ -1,0 +1,59 @@
+# xbench label: release
+# build: profile=release opt-level=3 target=x86_64-unknown-linux-gnu rustflags='' debug_assertions=false
+# rustc: rustc 1.99.1 (58cf8f9c3 2026-10-13)
+# versions: aws-lc-rs 1.18.2, aws-lc-sys 0.46.0, cc 1.13.0, cmake 0.1.58, fips204 0.5.0, libcrux-ml-dsa 0.0.11, libcrux-ml-dsa 0.0.12, ml-dsa 0.1.1 (git, crosscheck's pin), ml-dsa 0.1.2, ml-dsa-lean 0.2.2, oqs-sys 0.11.0+liboqs-0.13.0, pqcrypto-mldsa 0.1.2
+# cpu: AMD EPYC 9B14 (reported 2599.994 MHz)
+# cpus_allowed: 3
+# running on cpu: 3
+# loadavg: 13.72 7.90 13.06 14/1159 2288625
+# steal jiffies: 0 of 531276147
+# measured core clock: 3.40 GHz (dependent add chain)
+# avx2: true
+# backends picked at run time: libcrux-avx2, pqcrypto-avx2, liboqs-avx2, mldsa-native avx2 yes
+# interop ML-DSA-44: 1432 checks passed; byte-identical keygen and signatures (rnd = 0 and given rnd, |ctx| 0/1/255): rustcrypto, libcrux-portable, libcrux-avx2, fips204, liboqs-avx2, mldsa-native-portable, mldsa-native-avx2, aws-lc-rs (keygen; empty ctx only); cross-verify incl. pqcrypto-avx2 and pqcrypto-clean (keys and signatures from their own RNG) and aws-lc-rs (hedged, own RNG)
+# interop ML-DSA-65: 1432 checks passed; byte-identical keygen and signatures (rnd = 0 and given rnd, |ctx| 0/1/255): rustcrypto, libcrux-portable, libcrux-avx2, fips204, liboqs-avx2, mldsa-native-portable, mldsa-native-avx2, aws-lc-rs (keygen; empty ctx only); cross-verify incl. pqcrypto-avx2 and pqcrypto-clean (keys and signatures from their own RNG) and aws-lc-rs (hedged, own RNG)
+# interop ML-DSA-87: 1432 checks passed; byte-identical keygen and signatures (rnd = 0 and given rnd, |ctx| 0/1/255): rustcrypto, libcrux-portable, libcrux-avx2, fips204, liboqs-avx2, mldsa-native-portable, mldsa-native-avx2, aws-lc-rs (keygen; empty ctx only); cross-verify incl. pqcrypto-avx2 and pqcrypto-clean (keys and signatures from their own RNG) and aws-lc-rs (hedged, own RNG)
+# INTEROP OK sets=[44, 65, 87]
+# inputs: 256 messages of 64 bytes, empty context, 64 keygen seeds, one key pair per set; rounds=5 lat_passes=1 round_secs=0.1 warm_secs=0.2 shuffle=3
+ROW	label	set	op	impl	median_ns	mean_ns	min_ns	max_ns	call_p10	call_p50	call_p90	call_p99	rounds	reps	n
+ROW	release	44	verify	ours	76417.8	76411.0	76373.9	76440.7	75100.0	75280.0	80285.0	86163.0	5	6	256
+ROW	release	44	sign-det	ours	495686.0	495886.7	495280.8	497130.8	183770.0	366895.0	966985.0	1683720.5	5	1	256
+ROW	release	44	sign-hedged	ours	471589.2	471868.3	469728.8	474803.7	183540.0	368465.0	793120.0	1674628.5	5	1	256
+ROW	release	44	keygen	ours	96077.7	96093.7	96045.3	96162.4	93829.0	94945.0	98978.0	104069.6	5	17	64
+ROW	release	44	sign-rng	ours	467938.1	469551.6	452625.1	492386.8	183870.0	359730.0	959100.0	1738623.0	5	4	256
+ROW	release	44	keygen	rustcrypto	226654.6	226609.2	226234.9	227107.7	222619.0	223890.0	238793.0	244718.8	5	7	64
+ROW	release	44	verify	rustcrypto	161750.1	161658.5	161301.8	162026.7	158360.0	158875.0	168400.0	177445.0	5	3	256
+ROW	release	44	sign-det	rustcrypto	882577.3	882937.4	881285.8	885427.5	332275.0	649770.0	1720935.0	3003799.0	5	1	256
+ROW	release	44	sign-hedged	rustcrypto+cached-sk	733188.4	733005.3	731704.8	733852.6	223450.0	541805.0	1298285.0	2895304.0	5	1	256
+ROW	release	44	keygen	rustcrypto+seed-only	206555.4	206819.7	206337.2	207536.9	202646.0	203775.0	213329.0	218338.6	5	8	64
+ROW	release	44	sign-hedged	rustcrypto	968494.2	925190.9	836865.9	988562.8	330215.0	645115.0	1414705.0	2988836.5	5	1	256
+ROW	release	44	sign-det	rustcrypto+cached-sk	775260.2	775342.6	774616.2	776445.1	223105.0	539745.0	1614520.0	2889405.0	5	1	256
+ROW	release	44	verify	rustcrypto+cached-vk	97594.2	97597.7	97522.6	97662.4	95970.0	96180.0	105060.0	115637.5	5	4	256
+ROW	release	65	sign-rng	ours	791726.7	799529.3	776542.0	820646.9	285090.0	657740.0	1514490.5	2658220.0	5	2	256
+ROW	release	65	sign-hedged	ours	769813.9	769770.7	769446.2	770063.6	281430.0	534160.0	1521265.0	2866241.9	5	1	256
+ROW	release	65	verify	ours	115273.0	115268.0	115227.6	115318.4	113380.0	113580.0	122200.0	125116.0	5	4	256
+ROW	release	65	keygen	ours	169098.4	169105.3	168883.6	169264.2	165879.0	167354.5	174973.0	178217.0	5	10	64
+ROW	release	65	sign-det	ours	795764.5	795621.6	794813.6	795984.1	278635.0	644865.0	1457515.0	2806057.5	5	1	256
+ROW	release	65	sign-hedged	rustcrypto	1348292.8	1348795.0	1347923.7	1349954.2	493085.0	928530.0	2664599.5	5031471.5	5	1	256
+ROW	release	65	sign-hedged	rustcrypto+cached-sk	1175083.8	1175160.8	1174098.7	1176836.1	317030.0	756840.0	2484870.0	4858779.5	5	1	256
+ROW	release	65	sign-det	rustcrypto+cached-sk	1218491.1	1218835.7	1218342.7	1220375.5	315810.0	963980.0	2379920.5	4740865.0	5	1	256
+ROW	release	65	keygen	rustcrypto	358848.6	358904.3	358810.8	359119.0	353359.0	356715.0	367291.0	371091.1	5	5	64
+ROW	release	65	keygen	rustcrypto+seed-only	329703.7	329979.3	329642.9	331035.0	324429.0	327370.0	337685.0	342668.1	5	5	64
+ROW	release	65	sign-det	rustcrypto	1391741.7	1391953.9	1390885.6	1393167.0	488005.0	1135670.0	2543785.0	4922797.9	5	1	256
+ROW	release	65	verify	rustcrypto	249202.4	249237.9	249110.0	249524.8	245100.0	246190.0	256755.0	264151.5	5	2	256
+ROW	release	65	verify	rustcrypto+cached-vk	139738.9	139731.4	139657.1	139832.4	137315.0	137650.0	146020.0	150099.0	5	3	256
+ROW	release	87	keygen	ours	262649.1	262845.5	262297.1	263970.1	258342.0	259994.5	270131.0	274185.6	5	6	64
+ROW	release	87	verify	ours	188568.5	188659.8	188528.8	188930.1	185590.0	186265.0	194805.0	199843.5	5	3	256
+ROW	release	87	sign-det	ours	988883.6	989066.2	988070.3	990264.4	428410.0	791685.0	1682460.0	3581269.0	5	1	256
+ROW	release	87	sign-hedged	ours	880335.1	880381.7	879815.7	881128.7	427635.0	618705.0	1513915.0	3005861.0	5	1	256
+ROW	release	87	sign-rng	ours	958084.9	955589.2	918766.2	993742.1	427385.0	787500.5	1862395.0	3268709.5	5	2	256
+ROW	release	87	sign-hedged	rustcrypto+cached-sk	1237633.4	1237774.0	1237550.9	1238361.8	446690.0	770455.0	2339315.0	4966078.0	5	1	256
+ROW	release	87	keygen	rustcrypto+seed-only	522611.0	522507.4	521933.3	523169.9	510129.0	521545.0	531949.0	536456.9	5	3	64
+ROW	release	87	verify	rustcrypto	385666.9	385816.3	385573.5	386235.8	379375.0	384165.0	393385.0	456301.0	5	2	256
+ROW	release	87	verify	rustcrypto+cached-vk	203966.4	204024.9	203840.2	204290.2	200645.0	201310.0	212105.0	218946.5	5	2	256
+ROW	release	87	keygen	rustcrypto	557362.9	557367.4	557188.2	557516.2	545955.0	558300.0	569177.0	571272.8	5	3	64
+ROW	release	87	sign-det	rustcrypto	1696674.9	1696760.0	1696347.9	1697354.3	717735.0	1347775.0	2919135.0	6257715.5	5	1	256
+ROW	release	87	sign-det	rustcrypto+cached-sk	1427584.2	1427675.7	1427505.5	1427989.2	449465.0	1079470.0	2650800.0	5985399.0	5	1	256
+ROW	release	87	sign-hedged	rustcrypto	1506619.0	1506639.9	1505604.3	1507374.3	716875.0	1040520.0	2620090.0	5250811.5	5	1	256
+# loadavg at end: 8.02 7.44 12.55
+# TIME DONE

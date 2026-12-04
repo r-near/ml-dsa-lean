@@ -50,12 +50,49 @@ out which setting matters, a set of single-run diagnostics timed only our cells 
 | `release`, `-Ctarget-feature=+fma` | 145.4 | 458.6 | 57.8 |
 | `release`, nearcore's RUSTFLAGS | 205.1 | 621.1 | 57.4 |
 
-So the profile settings change little. What matters is a target feature, and of nearcore's list, `+fma` alone recovers
-most of it. In LLVM, `+fma` turns on AVX too, so this is very likely the VEX-encoded SSE code.
+In these runs the profile settings changed little, and of nearcore's list `+fma` alone (which turns on AVX in LLVM)
+recovered most of the gap. That is an observation, not an explanation: these are single runs, not repeated, and why
+`+fma` helps was not traced. One row was not even consistent with itself: with nearcore's RUSTFLAGS on the release
+profile, signing with fresh rnd took 417 µs while signing with rnd = 0 took 621 µs, in the same binary. The binaries
+were not kept in the repository.
 
-These are single runs and were not repeated. One row did not repeat within its own run: with nearcore's RUSTFLAGS on the
-release profile, signing with fresh rnd took 417 µs while signing with rnd = 0 took 621 µs, in the same binary. That
-points to a layout or alignment effect in that build, which was not traced. The binaries were not kept in the repository.
+### Diagnostic: run-to-run and order effects in the `release` binary
+
+In the pilot's `release` timing, some cells were stable within each pass but differed between passes: fips204 had a
+17.7% spread, our `sign_prepared` with rnd = 0 read 684, 501 and 682 µs, and our `verify_prepared` 21.5, 21.5 and
+33.2 µs. To see whether that follows the cell order, the same `xbench-release` binary was run four times on core 12,
+`time --sets 65` with the cells shuffled by seed 1, 1 and 2, then with `--only zzz` (ours only). Every run starts with
+the interop gate. The output is `linux/order-diag-release.txt` (ns per call there, µs here):
+
+| cell | seed 1 | seed 1 again | seed 2 | ours only |
+|---|---|---|---|---|
+| our keygen | 169.3 | 169.4 | 169.1 | 169.2 |
+| our sign, rnd = 0 | 794.9 | 796.0 | 796.5 | 794.7 |
+| our verify | 115.2 | 115.3 | 115.2 | 115.3 |
+| our `sign_prepared`, rnd = 0 | 743.0 | 683.3 | 496.4 | |
+| our `sign_prepared`, given rnd | 477.4 | 475.3 | 479.8 | |
+| build our verifying key | 82.5 | 82.5 | 50.3 | |
+| build our signing key | 118.2 | 116.2 | 98.2 | |
+| fips204 sign, rnd = 0 | 783.7 | 784.9 | 665.3 | |
+
+Our one-shot cells are stable, with or without other libraries' cells around them. Some other cells move by up to
+1.5×, with the order and even between two runs with the same order. `sign_prepared` with rnd = 0 should cost about the
+same as with a given rnd, since both run a similar number of attempts, so 496 µs is the expected value and 743 µs is an
+anomaly. The cause was not traced. Candidates: CPU state left by the AVX2 code the gate runs first (in every run), and
+code or data alignment (the diagnostic ran without `setarch -R`). Neither was tested. The nearcore and `x86-64-v3`
+pilot tables showed no spread like this, but they were not put through this diagnostic.
+
+### Check run after the RustCrypto keygen fix (`linux-rcfix/`)
+
+After the pilot, two harness changes for RustCrypto: `ml-dsa` is built with its default `alloc` feature (the pilot build
+already had `module-lattice/alloc` through feature unification with crosscheck's `ml-dsa`, so its key objects were boxed
+there too), and keygen takes the public key that `SigningKey::from_seed` already built, where the pilot computed it a
+second time from the expanded key. The check run rebuilt all three variants and timed ours and RustCrypto only
+(`TIME_ARGS="--rounds 5 --round-secs 0.1 --warm-secs 0.2 --lat 1 --only rustcrypto" xb.sh run OUT 3`, box load average
+7 to 14). It also re-measured the stack (`stack-*.tsv`). RustCrypto's keygen is about 20% faster than in the pilot
+(ML-DSA-65 under nearcore's flags: 342 against 411 µs), its keygen stack is slightly larger (ML-DSA-87: 163 against
+145 KB), and its sign and verify did not change. BENCHMARKS.md takes RustCrypto's keygen time and stack from this run,
+marked ‡.
 
 ## aarch64 macOS (`macos/`)
 
