@@ -16,7 +16,7 @@ use crate::ntt::{ntt_vec_into, scalar_vector_ntt_inverse_into, sub_poly};
 use crate::ntt::ntt_vec;
 use crate::params::Params;
 use crate::rounding::{make_hint, poly_high_bits, poly_low_bits, vec_infinity_norm};
-use crate::sampling::{expand_a, expand_mask, sample_in_ball};
+use crate::sampling::{expand_a_hat_into, expand_mask, sample_in_ball};
 #[cfg(feature = "zeroize")]
 use crate::wipe::{wipe_bytes, wipe_hint, wipe_poly, wipe_vec};
 
@@ -450,8 +450,9 @@ pub fn prepare_sk_into<const K: usize, const L: usize>(p: &Params, sk: &[u8], ou
     ntt_vec_into(&key.s1, &mut out.s1_hat);
     ntt_vec_into(&key.s2, &mut out.s2_hat);
     ntt_vec_into(&key.t0, &mut out.t0_hat);
-    // 5: Â ← ExpandA(ρ)
-    out.a_hat = expand_a::<K, L>(&key.rho);
+    // 5: Â ← ExpandA(ρ), written straight into `out` by the 4-way sampler (`expand_a_hat_into`, proved equal to
+    // `expand_a`), so there is no by-value Â temporary to copy
+    expand_a_hat_into::<K, L>(&key.rho, &mut out.a_hat);
     out.key = key.key;
     out.tr = key.tr;
     #[cfg(feature = "zeroize")]

@@ -9,7 +9,7 @@ use crate::ntt::ntt_vec;
 use crate::ntt::{matrix_vector_ntt_into, ntt_inverse_in_place, ntt_vec_into};
 use crate::params::Params;
 use crate::rounding::poly_power2round;
-use crate::sampling::expand_a;
+use crate::sampling::expand_a_hat_into;
 #[cfg(not(feature = "zeroize"))]
 use crate::sampling::expand_s;
 #[cfg(feature = "zeroize")]
@@ -160,8 +160,10 @@ pub fn keygen_internal<const K: usize, const L: usize>(p: &Params, xi: &[u8; 32]
         rho_prime[i] = expanded[32 + i];
         i += 1;
     }
-    // 3: Â ← ExpandA(ρ)
-    let a_hat = expand_a::<K, L>(&rho);
+    // 3: Â ← ExpandA(ρ), four entries per pass of the 4-way Keccak (`expand_a_hat_into`, proved equal to `expand_a`),
+    // written into `a_hat` (a by-value result would be a second Â-sized temporary on this frame)
+    let mut a_hat = [[[0u32; 256]; L]; K];
+    expand_a_hat_into::<K, L>(&rho, &mut a_hat);
     // 4: (s1, s2) ← ExpandS(ρ′)
     #[cfg(not(feature = "zeroize"))]
     let (s1, s2) = expand_s::<K, L>(p, &rho_prime);
@@ -304,8 +306,9 @@ pub fn pk_from_sk<const K: usize, const L: usize>(p: &Params, sk: &[u8], pk: &mu
         t0: [[0; 256]; K],
     };
     sk_decode_into::<K, L>(p, sk, &mut dec);
-    // 3: Â ← ExpandA(ρ)
-    let a_hat = expand_a::<K, L>(&dec.rho);
+    // 3: Â ← ExpandA(ρ) (the 4-way `expand_a_hat_into`, as in `keygen_internal`)
+    let mut a_hat = [[[0u32; 256]; L]; K];
+    expand_a_hat_into::<K, L>(&dec.rho, &mut a_hat);
     let ok = pk_check::<K, L>(&a_hat, &dec, pk);
     #[cfg(feature = "zeroize")]
     wipe_decoded::<K, L>(&mut dec);
