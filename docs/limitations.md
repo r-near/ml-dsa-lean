@@ -143,10 +143,10 @@ The full list is [assurance.md](assurance.md) section 6; the full text of each e
   swap and core-dump copies. The wrappers are `#[inline(always)]`; called through a function pointer (or in any build that
   does not inline them) a wrapper keeps its result in its own dead frame, which the clear does not reach: after
   `signing_key_87`, `tests/zeroize_stack.rs` finds 60,272 nonzero bytes there on aarch64 macOS (`ZSTACK-FNPTR`). **Every
-  `zeroize` user pays the stack cost:** peak stack rises to about the clear size, up to 311 KB for `sign_87` and 520 KB for
+  `zeroize` user pays the stack cost:** peak stack rises to about the clear size, up to 291 KB for `sign_87` and 438 KB for
   `signing_key_87` (`../tools/stack/README.md`).
 - **Malformed secret keys:** expanded secret keys with out-of-range coefficients are accepted by `sign_NN`, as FIPS 204
   specifies. Use `sk_is_well_formed_NN` (or `pk_from_sk_NN`) on untrusted keys (E-4).
 - **`internals` feature:** the crate-private internals it exposes are meant for tests and can panic on wrong-length slices.
-- **Stack use** is measured, not proved: Sign needs up to about 209 KB for ML-DSA-87, one-shot verify about 132 KB (`../tools/stack/README.md`).
+- **Stack use** is measured, not proved: Sign needs up to about 201 KB for ML-DSA-87, one-shot verify about 132 KB (`../tools/stack/README.md`).
 - **Secret keys** are the 2560/4032/4896-byte expanded encoding, not the 32-byte seed.

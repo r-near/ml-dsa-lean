@@ -1,0 +1,368 @@
+toolchain: rustc 1.101.0-nightly (ea137335b 2026-10-05)
+################ walked release x86_64-unknown-linux-gnu
+mbx[savings]: 2156972 compilations served. ask rustc how many it remembers doing.
+Reachable functions with no recorded frame size (counted as 0 plus call overhead): 0
+Reachable functions containing indirect calls: 0
+Reachable functions that call themselves directly: 0
+Call-graph cycles found: 0
+[walked release x86_64-unknown-linux-gnu] red zone 128, required slack 16384
+| op | static depth of the call | clearing N | zeroize_stack frame | slack N - (depth + red zone + 64) | peak of cleared call | verdict |
+|---|---|---|---|---|---|---|
+| keygen_44 | 53080 | 106496 | 106512 | 53224 | 106520 | OK |
+| keygen_65 | 81848 | 135168 | 135184 | 53128 | 135192 | OK |
+| keygen_87 | 124312 | 176128 | 176144 | 51624 | 176152 | OK |
+| pk_from_sk_44 | 62536 | 106496 | 106512 | 43768 | 106520 | OK |
+| pk_from_sk_65 | 95976 | 143360 | 143376 | 47192 | 143384 | OK |
+| pk_from_sk_87 | 143720 | 196608 | 196624 | 52696 | 196632 | OK |
+| sign_44 | 100312 | 151552 | 151568 | 51048 | 151576 | OK |
+| sign_65 | 143752 | 200704 | 200720 | 56760 | 200728 | OK |
+| sign_87 | 205992 | 290816 | 290832 | 84632 | 290840 | OK |
+| sign_internal_44 | 99784 | 147456 | 147472 | 47480 | 147480 | OK |
+| sign_internal_65 | 143224 | 200704 | 200720 | 57288 | 200728 | OK |
+| sign_internal_87 | 205464 | 290816 | 290832 | 85160 | 290840 | OK |
+| sign_internal_prepared_44 | 58504 | 118784 | 118800 | 60088 | 118808 | OK |
+| sign_internal_prepared_65 | 77368 | 147456 | 147472 | 69896 | 147480 | OK |
+| sign_internal_prepared_87 | 100696 | 184320 | 184336 | 83432 | 184344 | OK |
+| sign_prepared_44 | 59032 | 118784 | 118800 | 59560 | 118808 | OK |
+| sign_prepared_65 | 77896 | 147456 | 147472 | 69368 | 147480 | OK |
+| sign_prepared_87 | 101224 | 184320 | 184336 | 82904 | 184344 | OK |
+| signing_key_44 | 51848 | 192512 | 192528 | 140472 | 192536 | OK |
+| signing_key_65 | 76440 | 282624 | 282640 | 205992 | 282648 | OK |
+| signing_key_87 | 115384 | 438272 | 438288 | 322696 | 438296 | OK |
+| sk_is_well_formed_44 | 2352 | 24576 | 24592 | 22032 | 24600 | OK |
+| sk_is_well_formed_65 | 2368 | 24576 | 24592 | 22016 | 24600 | OK |
+| sk_is_well_formed_87 | 2384 | 24576 | 24592 | 22000 | 24600 | OK |
+[walked release x86_64-unknown-linux-gnu] BOUND OK
+--- stk_sk_is_well_formed_44 (release x86_64-unknown-linux-gnu)
+0000000000209bc0 <stk_sk_is_well_formed_44>:
+  209bc0:      	subq	$0x18, %rsp
+  209bc4:      	movq	$0x2f6245, 0x10(%rsp)   # imm = 0x2F6245
+  209bcd:      	leaq	0x10(%rsp), %rax
+  209bd2:      	movq	0x10(%rsp), %rdi
+  209bd7:      	callq	0x2c0210 <_RNvNtNtCseCvb2C8Y3dK_11ml_dsa_lean3api5shims20sk_is_well_formed_44>
+  209bdc:      	movb	%al, 0xf(%rsp)
+  209be0:      	leaq	0xf(%rsp), %rax
+  209be5:      	movq	%rax, 0x10(%rsp)
+  209bea:      	leaq	0x10(%rsp), %rax
+  209bef:      	callq	0x2072d0 <_RINvNtCsa2bQlEXkz0b_7zeroize5stack13zeroize_stackKj6000_ECsk6cXfH0i6rk_8stackbin>
+  209bf4:      	movzbl	0xf(%rsp), %eax
+  209bf9:      	movb	%al, 0x10(%rsp)
+  209bfd:      	leaq	0x10(%rsp), %rax
+  209c02:      	addq	$0x18, %rsp
+  209c06:      	retq
+  209c07:      	int3
+  209c08:      	int3
+  209c09:      	int3
+  209c0a:      	int3
+  209c0b:      	int3
+  209c0c:      	int3
+  209c0d:      	int3
+  209c0e:      	int3
+  209c0f:      	int3
+################ walked release aarch64-unknown-none
+mbx[savings]: swept up 11.4 TiB logical so far. the broom is content-addressed.
+Reachable functions with no recorded frame size (counted as 0 plus call overhead): 0
+Reachable functions containing indirect calls: 0
+Reachable functions that call themselves directly: 0
+Call-graph cycles found: 0
+[walked release aarch64-unknown-none] red zone 0, required slack 16384
+| op | static depth of the call | clearing N | zeroize_stack frame | slack N - (depth + red zone + 64) | peak of cleared call | verdict |
+|---|---|---|---|---|---|---|
+| keygen_44 | 57120 | 106496 | 106528 | 49312 | 106528 | OK |
+| keygen_65 | 88768 | 135168 | 135200 | 46336 | 135200 | OK |
+| keygen_87 | 130048 | 176128 | 176160 | 46016 | 176160 | OK |
+| pk_from_sk_44 | 71024 | 106496 | 106528 | 35408 | 106528 | OK |
+| pk_from_sk_65 | 110816 | 143360 | 143392 | 32480 | 143392 | OK |
+| pk_from_sk_87 | 159920 | 196608 | 196640 | 36624 | 196640 | OK |
+| sign_44 | 105584 | 151552 | 151584 | 45904 | 151584 | OK |
+| sign_65 | 149200 | 200704 | 200736 | 51440 | 200736 | OK |
+| sign_87 | 212144 | 290816 | 290848 | 78608 | 290848 | OK |
+| sign_internal_44 | 105072 | 147456 | 147488 | 42320 | 147488 | OK |
+| sign_internal_65 | 148688 | 200704 | 200736 | 51952 | 200736 | OK |
+| sign_internal_87 | 211632 | 290816 | 290848 | 79120 | 290848 | OK |
+| sign_internal_prepared_44 | 63600 | 118784 | 118816 | 55120 | 118816 | OK |
+| sign_internal_prepared_65 | 82656 | 147456 | 147488 | 64736 | 147488 | OK |
+| sign_internal_prepared_87 | 106672 | 184320 | 184352 | 77584 | 184352 | OK |
+| sign_prepared_44 | 64128 | 118784 | 118816 | 54592 | 118816 | OK |
+| sign_prepared_65 | 83184 | 147456 | 147488 | 64208 | 147488 | OK |
+| sign_prepared_87 | 107200 | 184320 | 184352 | 77056 | 184352 | OK |
+| signing_key_44 | 52896 | 192512 | 192544 | 139552 | 192544 | OK |
+| signing_key_65 | 77536 | 282624 | 282656 | 205024 | 282656 | OK |
+| signing_key_87 | 116448 | 438272 | 438304 | 321760 | 438304 | OK |
+| sk_is_well_formed_44 | 2544 | 24576 | 24608 | 21968 | 24608 | OK |
+| sk_is_well_formed_65 | 2560 | 24576 | 24608 | 21952 | 24608 | OK |
+| sk_is_well_formed_87 | 2576 | 24576 | 24608 | 21936 | 24608 | OK |
+[walked release aarch64-unknown-none] BOUND OK
+################ walked lto x86_64-unknown-linux-gnu
+mbx[savings]: 11.4 TiB logical of build debris has left the building.
+Reachable functions with no recorded frame size (counted as 0 plus call overhead): 0
+Reachable functions containing indirect calls: 0
+Reachable functions that call themselves directly: 0
+Call-graph cycles found: 0
+[walked lto x86_64-unknown-linux-gnu] red zone 128, required slack 16384
+| op | static depth of the call | clearing N | zeroize_stack frame | slack N - (depth + red zone + 64) | peak of cleared call | verdict |
+|---|---|---|---|---|---|---|
+| keygen_44 | 55240 | 106496 | 106512 | 51064 | 106520 | OK |
+| keygen_65 | 84008 | 135168 | 135184 | 50968 | 135192 | OK |
+| keygen_87 | 126472 | 176128 | 176144 | 49464 | 176152 | OK |
+| pk_from_sk_44 | 62488 | 106496 | 106512 | 43816 | 106520 | OK |
+| pk_from_sk_65 | 95928 | 143360 | 143376 | 47240 | 143384 | OK |
+| pk_from_sk_87 | 143672 | 196608 | 196624 | 52744 | 196632 | OK |
+| sign_44 | 87768 | 151552 | 151568 | 63592 | 151576 | OK |
+| sign_65 | 126584 | 200704 | 200720 | 73928 | 200728 | OK |
+| sign_87 | 184216 | 290816 | 290832 | 106408 | 290840 | OK |
+| sign_internal_44 | 87240 | 147456 | 147472 | 60024 | 147480 | OK |
+| sign_internal_65 | 126056 | 200704 | 200720 | 74456 | 200728 | OK |
+| sign_internal_87 | 183688 | 290816 | 290832 | 106936 | 290840 | OK |
+| sign_internal_prepared_44 | 58472 | 118784 | 118800 | 60120 | 118808 | OK |
+| sign_internal_prepared_65 | 77832 | 147456 | 147472 | 69432 | 147480 | OK |
+| sign_internal_prepared_87 | 102696 | 184320 | 184336 | 81432 | 184344 | OK |
+| sign_prepared_44 | 58984 | 118784 | 118800 | 59608 | 118808 | OK |
+| sign_prepared_65 | 78344 | 147456 | 147472 | 68920 | 147480 | OK |
+| sign_prepared_87 | 103208 | 184320 | 184336 | 80920 | 184344 | OK |
+| signing_key_44 | 51752 | 192512 | 192528 | 140568 | 192536 | OK |
+| signing_key_65 | 76392 | 282624 | 282640 | 206040 | 282648 | OK |
+| signing_key_87 | 115288 | 438272 | 438288 | 322792 | 438296 | OK |
+| sk_is_well_formed_44 | 2224 | 24576 | 24592 | 22160 | 24600 | OK |
+| sk_is_well_formed_65 | 2240 | 24576 | 24592 | 22144 | 24600 | OK |
+| sk_is_well_formed_87 | 2256 | 24576 | 24592 | 22128 | 24600 | OK |
+[walked lto x86_64-unknown-linux-gnu] BOUND OK
+################ walked lto aarch64-unknown-none
+mbx[savings]: lent the same 3.9 TiB to every checkout at once. none of them has checked.
+Reachable functions with no recorded frame size (counted as 0 plus call overhead): 0
+Reachable functions containing indirect calls: 0
+Reachable functions that call themselves directly: 0
+Call-graph cycles found: 0
+[walked lto aarch64-unknown-none] red zone 0, required slack 16384
+| op | static depth of the call | clearing N | zeroize_stack frame | slack N - (depth + red zone + 64) | peak of cleared call | verdict |
+|---|---|---|---|---|---|---|
+| keygen_44 | 60112 | 106496 | 106528 | 46320 | 106528 | OK |
+| keygen_65 | 92096 | 135168 | 135200 | 43008 | 135200 | OK |
+| keygen_87 | 132608 | 176128 | 176160 | 43456 | 176160 | OK |
+| pk_from_sk_44 | 70864 | 106496 | 106528 | 35568 | 106528 | OK |
+| pk_from_sk_65 | 109296 | 143360 | 143392 | 34000 | 143392 | OK |
+| pk_from_sk_87 | 157952 | 196608 | 196640 | 38592 | 196640 | OK |
+| sign_44 | 92640 | 151552 | 151584 | 58848 | 151584 | OK |
+| sign_65 | 132176 | 200704 | 200736 | 68464 | 200736 | OK |
+| sign_87 | 189456 | 290816 | 290848 | 101296 | 290848 | OK |
+| sign_internal_44 | 92112 | 147456 | 147488 | 55280 | 147488 | OK |
+| sign_internal_65 | 131648 | 200704 | 200736 | 68992 | 200736 | OK |
+| sign_internal_87 | 188928 | 290816 | 290848 | 101824 | 290848 | OK |
+| sign_internal_prepared_44 | 63344 | 118784 | 118816 | 55376 | 118816 | OK |
+| sign_internal_prepared_65 | 83424 | 147456 | 147488 | 63968 | 147488 | OK |
+| sign_internal_prepared_87 | 107936 | 184320 | 184352 | 76320 | 184352 | OK |
+| sign_prepared_44 | 63872 | 118784 | 118816 | 54848 | 118816 | OK |
+| sign_prepared_65 | 83952 | 147456 | 147488 | 63440 | 147488 | OK |
+| sign_prepared_87 | 108464 | 184320 | 184352 | 75792 | 184352 | OK |
+| signing_key_44 | 52768 | 192512 | 192544 | 139680 | 192544 | OK |
+| signing_key_65 | 77424 | 282624 | 282656 | 205136 | 282656 | OK |
+| signing_key_87 | 116320 | 438272 | 438304 | 321888 | 438304 | OK |
+| sk_is_well_formed_44 | 2384 | 24576 | 24608 | 22128 | 24608 | OK |
+| sk_is_well_formed_65 | 2416 | 24576 | 24608 | 22096 | 24608 | OK |
+| sk_is_well_formed_87 | 2432 | 24576 | 24608 | 22080 | 24608 | OK |
+[walked lto aarch64-unknown-none] BOUND OK
+################ walked o1 x86_64-unknown-linux-gnu
+mbx[savings]: 2157412 cache hits and counting. rustc thinks it has been busy.
+Reachable functions with no recorded frame size (counted as 0 plus call overhead): 0
+Reachable functions containing indirect calls: 0
+Reachable functions that call themselves directly: 0
+Call-graph cycles found: 0
+[walked o1 x86_64-unknown-linux-gnu] red zone 128, required slack 16384
+| op | static depth of the call | clearing N | zeroize_stack frame | slack N - (depth + red zone + 64) | peak of cleared call | verdict |
+|---|---|---|---|---|---|---|
+| keygen_44 | 53064 | 106496 | 106512 | 53240 | 106520 | OK |
+| keygen_65 | 81832 | 135168 | 135184 | 53144 | 135192 | OK |
+| keygen_87 | 124296 | 176128 | 176144 | 51640 | 176152 | OK |
+| pk_from_sk_44 | 54216 | 106496 | 106512 | 52088 | 106520 | OK |
+| pk_from_sk_65 | 83560 | 143360 | 143376 | 59608 | 143384 | OK |
+| pk_from_sk_87 | 127224 | 196608 | 196624 | 69192 | 196632 | OK |
+| sign_44 | 100336 | 151552 | 151568 | 51024 | 151576 | OK |
+| sign_65 | 143760 | 200704 | 200720 | 56752 | 200728 | OK |
+| sign_87 | 208048 | 290816 | 290832 | 82576 | 290840 | OK |
+| sign_internal_44 | 99808 | 147456 | 147472 | 47456 | 147480 | OK |
+| sign_internal_65 | 143232 | 200704 | 200720 | 57280 | 200728 | OK |
+| sign_internal_87 | 207520 | 290816 | 290832 | 83104 | 290840 | OK |
+| sign_internal_prepared_44 | 58528 | 118784 | 118800 | 60064 | 118808 | OK |
+| sign_internal_prepared_65 | 77376 | 147456 | 147472 | 69888 | 147480 | OK |
+| sign_internal_prepared_87 | 101728 | 184320 | 184336 | 82400 | 184344 | OK |
+| sign_prepared_44 | 59056 | 118784 | 118800 | 59536 | 118808 | OK |
+| sign_prepared_65 | 77904 | 147456 | 147472 | 69360 | 147480 | OK |
+| sign_prepared_87 | 102256 | 184320 | 184336 | 81872 | 184344 | OK |
+| signing_key_44 | 47576 | 192512 | 192528 | 144744 | 192536 | OK |
+| signing_key_65 | 72216 | 282624 | 282640 | 210216 | 282648 | OK |
+| signing_key_87 | 112152 | 438272 | 438288 | 325928 | 438296 | OK |
+| sk_is_well_formed_44 | 2336 | 24576 | 24592 | 22048 | 24600 | OK |
+| sk_is_well_formed_65 | 2336 | 24576 | 24592 | 22048 | 24600 | OK |
+| sk_is_well_formed_87 | 2336 | 24576 | 24592 | 22048 | 24600 | OK |
+[walked o1 x86_64-unknown-linux-gnu] BOUND OK
+################ walked o1 aarch64-unknown-none
+mbx[savings]: 3.9 TiB of outputs exist once and appear everywhere. do not tell the checkouts.
+Reachable functions with no recorded frame size (counted as 0 plus call overhead): 0
+Reachable functions containing indirect calls: 0
+Reachable functions that call themselves directly: 0
+Call-graph cycles found: 0
+[walked o1 aarch64-unknown-none] red zone 0, required slack 16384
+| op | static depth of the call | clearing N | zeroize_stack frame | slack N - (depth + red zone + 64) | peak of cleared call | verdict |
+|---|---|---|---|---|---|---|
+| keygen_44 | 53104 | 106496 | 106528 | 53328 | 106528 | OK |
+| keygen_65 | 81856 | 135168 | 135200 | 53248 | 135200 | OK |
+| keygen_87 | 124352 | 176128 | 176160 | 51712 | 176160 | OK |
+| pk_from_sk_44 | 54304 | 106496 | 106528 | 52128 | 106528 | OK |
+| pk_from_sk_65 | 83648 | 143360 | 143392 | 59648 | 143392 | OK |
+| pk_from_sk_87 | 127344 | 196608 | 196640 | 69200 | 196640 | OK |
+| sign_44 | 100768 | 151552 | 151584 | 50720 | 151584 | OK |
+| sign_65 | 143936 | 200704 | 200736 | 56704 | 200736 | OK |
+| sign_87 | 207216 | 290816 | 290848 | 83536 | 290848 | OK |
+| sign_internal_44 | 100256 | 147456 | 147488 | 47136 | 147488 | OK |
+| sign_internal_65 | 143424 | 200704 | 200736 | 57216 | 200736 | OK |
+| sign_internal_87 | 206704 | 290816 | 290848 | 84048 | 290848 | OK |
+| sign_internal_prepared_44 | 58816 | 118784 | 118816 | 59904 | 118816 | OK |
+| sign_internal_prepared_65 | 77440 | 147456 | 147488 | 69952 | 147488 | OK |
+| sign_internal_prepared_87 | 101792 | 184320 | 184352 | 82464 | 184352 | OK |
+| sign_prepared_44 | 59344 | 118784 | 118816 | 59376 | 118816 | OK |
+| sign_prepared_65 | 77968 | 147456 | 147488 | 69424 | 147488 | OK |
+| sign_prepared_87 | 102320 | 184320 | 184352 | 81936 | 184352 | OK |
+| signing_key_44 | 47616 | 192512 | 192544 | 144832 | 192544 | OK |
+| signing_key_65 | 72256 | 282624 | 282656 | 210304 | 282656 | OK |
+| signing_key_87 | 111152 | 438272 | 438304 | 327056 | 438304 | OK |
+| sk_is_well_formed_44 | 2352 | 24576 | 24608 | 22160 | 24608 | OK |
+| sk_is_well_formed_65 | 2352 | 24576 | 24608 | 22160 | 24608 | OK |
+| sk_is_well_formed_87 | 2352 | 24576 | 24608 | 22160 | 24608 | OK |
+[walked o1 aarch64-unknown-none] BOUND OK
+################ walked dev x86_64-unknown-linux-gnu
+mbx[savings]: 3.9 TiB of outputs, one copy, several very confident checkouts.
+Reachable functions with no recorded frame size (counted as 0 plus call overhead): 0
+Reachable functions containing indirect calls: 0
+Reachable functions that call themselves directly: 0
+Call-graph cycles found: 0
+[walked dev x86_64-unknown-linux-gnu] red zone 128, required slack 16384
+| op | static depth of the call | clearing N | zeroize_stack frame | slack N - (depth + red zone + 64) | peak of cleared call | verdict |
+|---|---|---|---|---|---|---|
+| keygen_44 | 85960 | 106496 | 106512 | 20344 | 106520 | OK |
+| keygen_65 | 114776 | 135168 | 135184 | 20200 | 135192 | OK |
+| keygen_87 | 156696 | 176128 | 176144 | 19240 | 176152 | OK |
+| pk_from_sk_44 | 86584 | 106496 | 106512 | 19720 | 106520 | OK |
+| pk_from_sk_65 | 122680 | 143360 | 143376 | 20488 | 143384 | OK |
+| pk_from_sk_87 | 175160 | 196608 | 196624 | 21256 | 196632 | OK |
+| sign_44 | 129512 | 151552 | 151568 | 21848 | 151576 | OK |
+| sign_65 | 175832 | 200704 | 200720 | 24680 | 200728 | OK |
+| sign_87 | 244520 | 290816 | 290832 | 46104 | 290840 | OK |
+| sign_internal_44 | 128680 | 147456 | 147472 | 18584 | 147480 | OK |
+| sign_internal_65 | 175016 | 200704 | 200720 | 25496 | 200728 | OK |
+| sign_internal_87 | 243688 | 290816 | 290832 | 46936 | 290840 | OK |
+| sign_internal_prepared_44 | 99720 | 118784 | 118800 | 18872 | 118808 | OK |
+| sign_internal_prepared_65 | 126584 | 147456 | 147472 | 20680 | 147480 | OK |
+| sign_internal_prepared_87 | 162504 | 184320 | 184336 | 21624 | 184344 | OK |
+| sign_prepared_44 | 100552 | 118784 | 118800 | 18040 | 118808 | OK |
+| sign_prepared_65 | 127416 | 147456 | 147472 | 19848 | 147480 | OK |
+| sign_prepared_87 | 163336 | 184320 | 184336 | 20792 | 184344 | OK |
+| signing_key_44 | 172984 | 192512 | 192528 | 19336 | 192536 | OK |
+| signing_key_65 | 261064 | 282624 | 282640 | 21368 | 282648 | OK |
+| signing_key_87 | 416744 | 438272 | 438288 | 21336 | 438296 | OK |
+| sk_is_well_formed_44 | 4056 | 24576 | 24592 | 20328 | 24600 | OK |
+| sk_is_well_formed_65 | 4056 | 24576 | 24592 | 20328 | 24600 | OK |
+| sk_is_well_formed_87 | 4056 | 24576 | 24592 | 20328 | 24600 | OK |
+[walked dev x86_64-unknown-linux-gnu] BOUND OK
+################ walked dev aarch64-unknown-none
+mbx[savings]: 3.9 TiB on loan to every checkout simultaneously. the paperwork is an inode.
+Reachable functions with no recorded frame size (counted as 0 plus call overhead): 0
+Reachable functions containing indirect calls: 0
+Reachable functions that call themselves directly: 0
+Call-graph cycles found: 0
+[walked dev aarch64-unknown-none] red zone 0, required slack 16384
+| op | static depth of the call | clearing N | zeroize_stack frame | slack N - (depth + red zone + 64) | peak of cleared call | verdict |
+|---|---|---|---|---|---|---|
+| keygen_44 | 87088 | 106496 | 106528 | 19344 | 106528 | OK |
+| keygen_65 | 115920 | 135168 | 135200 | 19184 | 135200 | OK |
+| keygen_87 | 157840 | 176128 | 176160 | 18224 | 176160 | OK |
+| pk_from_sk_44 | 88032 | 106496 | 106528 | 18400 | 106528 | OK |
+| pk_from_sk_65 | 124144 | 143360 | 143392 | 19152 | 143392 | OK |
+| pk_from_sk_87 | 176624 | 196608 | 196640 | 19920 | 196640 | OK |
+| sign_44 | 131168 | 151552 | 151584 | 20320 | 151584 | OK |
+| sign_65 | 177504 | 200704 | 200736 | 23136 | 200736 | OK |
+| sign_87 | 246192 | 290816 | 290848 | 44560 | 290848 | OK |
+| sign_internal_44 | 130320 | 147456 | 147488 | 17072 | 147488 | OK |
+| sign_internal_65 | 176672 | 200704 | 200736 | 23968 | 200736 | OK |
+| sign_internal_87 | 245360 | 290816 | 290848 | 45392 | 290848 | OK |
+| sign_internal_prepared_44 | 101344 | 118784 | 118816 | 17376 | 118816 | OK |
+| sign_internal_prepared_65 | 128240 | 147456 | 147488 | 19152 | 147488 | OK |
+| sign_internal_prepared_87 | 164144 | 184320 | 184352 | 20112 | 184352 | OK |
+| sign_prepared_44 | 102176 | 118784 | 118816 | 16544 | 118816 | OK |
+| sign_prepared_65 | 129056 | 147456 | 147488 | 18336 | 147488 | OK |
+| sign_prepared_87 | 164976 | 184320 | 184352 | 19280 | 184352 | OK |
+| signing_key_44 | 174112 | 192512 | 192544 | 18336 | 192544 | OK |
+| signing_key_65 | 262208 | 282624 | 282656 | 20352 | 282656 | OK |
+| signing_key_87 | 417920 | 438272 | 438304 | 20288 | 438304 | OK |
+| sk_is_well_formed_44 | 5248 | 24576 | 24608 | 19264 | 24608 | OK |
+| sk_is_well_formed_65 | 5248 | 24576 | 24608 | 19264 | 24608 | OK |
+| sk_is_well_formed_87 | 5248 | 24576 | 24608 | 19264 | 24608 | OK |
+[walked dev aarch64-unknown-none] BOUND OK
+################ walked o0nd x86_64-unknown-linux-gnu
+mbx[savings]: 2157412 compilations dispensed from stock. inventory immaculate.
+Reachable functions with no recorded frame size (counted as 0 plus call overhead): 0
+Reachable functions containing indirect calls: 0
+Reachable functions that call themselves directly: 0
+Call-graph cycles found: 0
+[walked o0nd x86_64-unknown-linux-gnu] red zone 128, required slack 16384
+| op | static depth of the call | clearing N | zeroize_stack frame | slack N - (depth + red zone + 64) | peak of cleared call | verdict |
+|---|---|---|---|---|---|---|
+| keygen_44 | 85960 | 106496 | 106512 | 20344 | 106520 | OK |
+| keygen_65 | 114776 | 135168 | 135184 | 20200 | 135192 | OK |
+| keygen_87 | 156696 | 176128 | 176144 | 19240 | 176152 | OK |
+| pk_from_sk_44 | 86584 | 106496 | 106512 | 19720 | 106520 | OK |
+| pk_from_sk_65 | 122680 | 143360 | 143376 | 20488 | 143384 | OK |
+| pk_from_sk_87 | 175160 | 196608 | 196624 | 21256 | 196632 | OK |
+| sign_44 | 129512 | 151552 | 151568 | 21848 | 151576 | OK |
+| sign_65 | 175832 | 200704 | 200720 | 24680 | 200728 | OK |
+| sign_87 | 244520 | 290816 | 290832 | 46104 | 290840 | OK |
+| sign_internal_44 | 128680 | 147456 | 147472 | 18584 | 147480 | OK |
+| sign_internal_65 | 175016 | 200704 | 200720 | 25496 | 200728 | OK |
+| sign_internal_87 | 243688 | 290816 | 290832 | 46936 | 290840 | OK |
+| sign_internal_prepared_44 | 99720 | 118784 | 118800 | 18872 | 118808 | OK |
+| sign_internal_prepared_65 | 126584 | 147456 | 147472 | 20680 | 147480 | OK |
+| sign_internal_prepared_87 | 162504 | 184320 | 184336 | 21624 | 184344 | OK |
+| sign_prepared_44 | 100552 | 118784 | 118800 | 18040 | 118808 | OK |
+| sign_prepared_65 | 127416 | 147456 | 147472 | 19848 | 147480 | OK |
+| sign_prepared_87 | 163336 | 184320 | 184336 | 20792 | 184344 | OK |
+| signing_key_44 | 172984 | 192512 | 192528 | 19336 | 192536 | OK |
+| signing_key_65 | 261064 | 282624 | 282640 | 21368 | 282648 | OK |
+| signing_key_87 | 416744 | 438272 | 438288 | 21336 | 438296 | OK |
+| sk_is_well_formed_44 | 4056 | 24576 | 24592 | 20328 | 24600 | OK |
+| sk_is_well_formed_65 | 4056 | 24576 | 24592 | 20328 | 24600 | OK |
+| sk_is_well_formed_87 | 4056 | 24576 | 24592 | 20328 | 24600 | OK |
+[walked o0nd x86_64-unknown-linux-gnu] BOUND OK
+################ walked o0nd aarch64-unknown-none
+mbx[savings]: 3.9 TiB shared among checkouts that each believe they are an only child.
+Reachable functions with no recorded frame size (counted as 0 plus call overhead): 0
+Reachable functions containing indirect calls: 0
+Reachable functions that call themselves directly: 0
+Call-graph cycles found: 0
+[walked o0nd aarch64-unknown-none] red zone 0, required slack 16384
+| op | static depth of the call | clearing N | zeroize_stack frame | slack N - (depth + red zone + 64) | peak of cleared call | verdict |
+|---|---|---|---|---|---|---|
+| keygen_44 | 86704 | 106496 | 106528 | 19728 | 106528 | OK |
+| keygen_65 | 115536 | 135168 | 135200 | 19568 | 135200 | OK |
+| keygen_87 | 157456 | 176128 | 176160 | 18608 | 176160 | OK |
+| pk_from_sk_44 | 87648 | 106496 | 106528 | 18784 | 106528 | OK |
+| pk_from_sk_65 | 123760 | 143360 | 143392 | 19536 | 143392 | OK |
+| pk_from_sk_87 | 176240 | 196608 | 196640 | 20304 | 196640 | OK |
+| sign_44 | 130784 | 151552 | 151584 | 20704 | 151584 | OK |
+| sign_65 | 177120 | 200704 | 200736 | 23520 | 200736 | OK |
+| sign_87 | 245808 | 290816 | 290848 | 44944 | 290848 | OK |
+| sign_internal_44 | 129936 | 147456 | 147488 | 17456 | 147488 | OK |
+| sign_internal_65 | 176288 | 200704 | 200736 | 24352 | 200736 | OK |
+| sign_internal_87 | 244976 | 290816 | 290848 | 45776 | 290848 | OK |
+| sign_internal_prepared_44 | 100960 | 118784 | 118816 | 17760 | 118816 | OK |
+| sign_internal_prepared_65 | 127856 | 147456 | 147488 | 19536 | 147488 | OK |
+| sign_internal_prepared_87 | 163760 | 184320 | 184352 | 20496 | 184352 | OK |
+| sign_prepared_44 | 101792 | 118784 | 118816 | 16928 | 118816 | OK |
+| sign_prepared_65 | 128672 | 147456 | 147488 | 18720 | 147488 | OK |
+| sign_prepared_87 | 164592 | 184320 | 184352 | 19664 | 184352 | OK |
+| signing_key_44 | 173728 | 192512 | 192544 | 18720 | 192544 | OK |
+| signing_key_65 | 261824 | 282624 | 282656 | 20736 | 282656 | OK |
+| signing_key_87 | 417536 | 438272 | 438304 | 20672 | 438304 | OK |
+| sk_is_well_formed_44 | 4864 | 24576 | 24608 | 19648 | 24608 | OK |
+| sk_is_well_formed_65 | 4864 | 24576 | 24608 | 19648 | 24608 | OK |
+| sk_is_well_formed_87 | 4864 | 24576 | 24608 | 19648 | 24608 | OK |
+[walked o0nd aarch64-unknown-none] BOUND OK
+STATIC BOUND OK

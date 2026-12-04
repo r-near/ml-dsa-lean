@@ -96,30 +96,30 @@ macro_rules! cleared_api {
 // `python3 -I tools/stack/clear/derive-bounds.py --write`.
 // BEGIN GENERATED BOUNDS
 cleared_api! {
-    keygen_44(xi: &[u8; 32]) -> ([u8; 1312], [u8; 2560]) = 81_920;
-    keygen_65(xi: &[u8; 32]) -> ([u8; 1952], [u8; 4032]) = 122_880;
-    keygen_87(xi: &[u8; 32]) -> ([u8; 2592], [u8; 4896]) = 192_512;
+    keygen_44(xi: &[u8; 32]) -> ([u8; 1312], [u8; 2560]) = 90_112;
+    keygen_65(xi: &[u8; 32]) -> ([u8; 1952], [u8; 4032]) = 118_784;
+    keygen_87(xi: &[u8; 32]) -> ([u8; 2592], [u8; 4896]) = 159_744;
     sign_44(sk: &[u8; 2560], m: &[u8], ctx: &[u8], rnd: &[u8; 32]) -> Option<[u8; 2420]> = 135_168;
-    sign_65(sk: &[u8; 4032], m: &[u8], ctx: &[u8], rnd: &[u8; 32]) -> Option<[u8; 3309]> = 196_608;
-    sign_87(sk: &[u8; 4896], m: &[u8], ctx: &[u8], rnd: &[u8; 32]) -> Option<[u8; 4627]> = 294_912;
+    sign_65(sk: &[u8; 4032], m: &[u8], ctx: &[u8], rnd: &[u8; 32]) -> Option<[u8; 3309]> = 184_320;
+    sign_87(sk: &[u8; 4896], m: &[u8], ctx: &[u8], rnd: &[u8; 32]) -> Option<[u8; 4627]> = 274_432;
     sign_internal_44(sk: &[u8; 2560], m_prime: &[u8], rnd: &[u8; 32]) -> Option<[u8; 2420]> = 131_072;
-    sign_internal_65(sk: &[u8; 4032], m_prime: &[u8], rnd: &[u8; 32]) -> Option<[u8; 3309]> = 196_608;
-    sign_internal_87(sk: &[u8; 4896], m_prime: &[u8], rnd: &[u8; 32]) -> Option<[u8; 4627]> = 294_912;
-    signing_key_44(sk: &[u8; 2560]) -> SigningKey44 = 188_416;
-    signing_key_65(sk: &[u8; 4032]) -> SigningKey65 = 307_200;
-    signing_key_87(sk: &[u8; 4896]) -> SigningKey87 = 503_808;
+    sign_internal_65(sk: &[u8; 4032], m_prime: &[u8], rnd: &[u8; 32]) -> Option<[u8; 3309]> = 184_320;
+    sign_internal_87(sk: &[u8; 4896], m_prime: &[u8], rnd: &[u8; 32]) -> Option<[u8; 4627]> = 274_432;
+    signing_key_44(sk: &[u8; 2560]) -> SigningKey44 = 176_128;
+    signing_key_65(sk: &[u8; 4032]) -> SigningKey65 = 266_240;
+    signing_key_87(sk: &[u8; 4896]) -> SigningKey87 = 421_888;
     sign_prepared_44(ssk: &SigningKey44, m: &[u8], ctx: &[u8], rnd: &[u8; 32]) -> Option<[u8; 2420]> = 102_400;
     sign_prepared_65(ssk: &SigningKey65, m: &[u8], ctx: &[u8], rnd: &[u8; 32]) -> Option<[u8; 3309]> = 131_072;
     sign_prepared_87(ssk: &SigningKey87, m: &[u8], ctx: &[u8], rnd: &[u8; 32]) -> Option<[u8; 4627]> = 167_936;
     sign_internal_prepared_44(ssk: &SigningKey44, m_prime: &[u8], rnd: &[u8; 32]) -> Option<[u8; 2420]> = 102_400;
     sign_internal_prepared_65(ssk: &SigningKey65, m_prime: &[u8], rnd: &[u8; 32]) -> Option<[u8; 3309]> = 131_072;
     sign_internal_prepared_87(ssk: &SigningKey87, m_prime: &[u8], rnd: &[u8; 32]) -> Option<[u8; 4627]> = 167_936;
-    sk_is_well_formed_44(sk: &[u8; 2560]) -> bool = 12_288;
-    sk_is_well_formed_65(sk: &[u8; 4032]) -> bool = 16_384;
-    sk_is_well_formed_87(sk: &[u8; 4896]) -> bool = 20_480;
-    pk_from_sk_44(sk: &[u8; 2560]) -> Option<[u8; 1312]> = 86_016;
-    pk_from_sk_65(sk: &[u8; 4032]) -> Option<[u8; 1952]> = 118_784;
-    pk_from_sk_87(sk: &[u8; 4896]) -> Option<[u8; 2592]> = 188_416;
+    sk_is_well_formed_44(sk: &[u8; 2560]) -> bool = 8_192;
+    sk_is_well_formed_65(sk: &[u8; 4032]) -> bool = 8_192;
+    sk_is_well_formed_87(sk: &[u8; 4896]) -> bool = 8_192;
+    pk_from_sk_44(sk: &[u8; 2560]) -> Option<[u8; 1312]> = 90_112;
+    pk_from_sk_65(sk: &[u8; 4032]) -> Option<[u8; 1952]> = 126_976;
+    pk_from_sk_87(sk: &[u8; 4896]) -> Option<[u8; 2592]> = 180_224;
 }
 // END GENERATED BOUNDS
 

@@ -54,8 +54,8 @@ Optional features:
   `zeroize` build is extracted and proved like the default one: the same theorems, and each wipe function proved to leave
   its buffer all zero (docs/assurance.md 1.9). That no secret byte is left in the dead stack is checked by CI, not proved,
   and registers and a few other places are not cleared (docs/limitations.md). It raises peak stack to about the clear size,
-  for example 311 KB for `sign_87`, whose call itself uses about 183 KB in release on x86_64, and 520 KB for `signing_key_87`
-  (164 KB), because the clear is sized for the deepest build measured (`tools/stack/README.md`).
+  for example 291 KB for `sign_87`, whose call itself uses about 206 KB in release on x86_64, and 438 KB for `signing_key_87`
+  (115 KB), because the clear is sized for the deepest build measured (`tools/stack/README.md`).
 - `avx2` is a deprecated no-op, kept so that `features = ["avx2"]` still resolves. The crate has no `unsafe` and detects nothing at run time. See
   "Speed and build flags" below for how to get AVX2 code.
 

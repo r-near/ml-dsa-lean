@@ -1,0 +1,971 @@
+################ painted dev (rustc 1.98.0 (88d9e12ae 2026-08-18))
+command:  cargo  test   --features zeroize --test zeroize_stack
+ZSTACK-ROW aarch64-macos keygen_44 depth 86000 clear 98304 slack 12112 residue 0 top64 0 below 20 FAIL-ENVELOPE
+ZSTACK-ROW aarch64-macos keygen_65 depth 114800 clear 139264 slack 24272 residue 0 top64 0 below 20 OK
+ZSTACK-ROW aarch64-macos keygen_87 depth 156720 clear 208896 slack 51984 residue 0 top64 0 below 20 OK
+ZSTACK-ROW aarch64-macos sign_44 depth 129784 clear 151552 slack 21576 residue 0 top64 0 below 20 OK
+ZSTACK-ROW aarch64-macos sign_87 depth 244808 clear 311296 slack 66296 residue 0 top64 0 below 20 OK
+ZSTACK-ROW aarch64-macos sign_internal_44 depth 128952 clear 147456 slack 18312 residue 0 top64 0 below 20 OK
+ZSTACK-ROW aarch64-macos sign_65 depth 176119 clear 212992 slack 36681 residue 0 top64 0 below 20 OK
+ZSTACK-ROW aarch64-macos sign_internal_87 depth 243992 clear 311296 slack 67112 residue 0 top64 0 below 20 OK
+ZSTACK-ROW aarch64-macos signing_key_44 depth 173008 clear 204800 slack 31600 residue 0 top64 0 below 20 OK
+ZSTACK-ROW aarch64-macos sign_internal_65 depth 175304 clear 212992 slack 37496 residue 0 top64 0 below 20 OK
+ZSTACK-ROW aarch64-macos signing_key_87 depth 416407 clear 520192 slack 103593 residue 0 top64 0 below 20 OK
+ZSTACK-ROW aarch64-macos sign_prepared_44 depth 100776 clear 118784 slack 17816 residue 0 top64 0 below 20 OK
+ZSTACK-ROW aarch64-macos signing_key_65 depth 261088 clear 323584 slack 62304 residue 0 top64 0 below 20 OK
+ZSTACK-ROW aarch64-macos sign_prepared_87 depth 163576 clear 184320 slack 20552 residue 0 top64 0 below 20 OK
+ZSTACK-ROW aarch64-macos sign_internal_prepared_44 depth 99944 clear 118784 slack 18648 residue 0 top64 0 below 20 OK
+ZSTACK-ROW aarch64-macos sk_is_well_formed_44 depth 3712 clear 28672 slack 24768 residue 0 top64 0 below 20 OK
+ZSTACK-ROW aarch64-macos sign_internal_prepared_87 depth 162744 clear 184320 slack 21384 residue 0 top64 0 below 20 OK
+ZSTACK-ROW aarch64-macos pk_from_sk_44 depth 86584 clear 102400 slack 15624 residue 0 top64 0 below 20 FAIL-ENVELOPE
+ZSTACK-ROW lines)
+ZSTACK-ROW aarch64-macos sign_prepared_65 depth 127655 clear 147456 slack 19609 residue 0 top64 0 below 20 OK
+ZSTACK-ROW aarch64-macos sk_is_well_formed_87 depth 3712 clear 36864 slack 32960 residue 0 top64 0 below 20 OK
+ZSTACK-ROW aarch64-macos pk_from_sk_87 depth 175160 clear 204800 slack 29448 residue 0 top64 0 below 20 OK
+ZSTACK-ROW aarch64-macos sign_internal_prepared_65 depth 126840 clear 147456 slack 20424 residue 0 top64 0 below 20 OK
+ZSTACK-ROW aarch64-macos sk_is_well_formed_65 depth 3712 clear 32768 slack 28864 residue 0 top64 0 below 20 OK
+ZSTACK-ROW aarch64-macos pk_from_sk_65 depth 122680 clear 135168 slack 12296 residue 0 top64 0 below 20 FAIL-ENVELOPE
+ZSTACK-ROW lines)
+test result: FAILED. 3 passed; 2 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.43s
+error: test failed, to rerun pass `--test zeroize_stack`
+cell dev: 21 of 24 rows OK, cargo test exit 101
+################ painted dev-cgu1 (rustc 1.98.0 (88d9e12ae 2026-08-18))
+command:  cargo  test  --config profile.dev.package."ml-dsa-lean".codegen-units=1 --features zeroize --test zeroize_stack
+ZSTACK-ROW aarch64-macos keygen_44 depth 86000 clear 98304 slack 12112 residue 0 top64 0 below 20 FAIL-ENVELOPE
+ZSTACK-ROW aarch64-macos keygen_65 depth 114800 clear 139264 slack 24272 residue 0 top64 0 below 20 OK
+ZSTACK-ROW aarch64-macos keygen_87 depth 156720 clear 208896 slack 51984 residue 0 top64 0 below 20 OK
+ZSTACK-ROW aarch64-macos sign_44 depth 129784 clear 151552 slack 21576 residue 0 top64 0 below 20 OK
+ZSTACK-ROW aarch64-macos sign_87 depth 244808 clear 311296 slack 66296 residue 0 top64 0 below 20 OK
+ZSTACK-ROW aarch64-macos sign_internal_44 depth 128952 clear 147456 slack 18312 residue 0 top64 0 below 20 OK
+ZSTACK-ROW aarch64-macos sign_65 depth 176119 clear 212992 slack 36681 residue 0 top64 0 below 20 OK
+ZSTACK-ROW aarch64-macos sign_internal_87 depth 243992 clear 311296 slack 67112 residue 0 top64 0 below 20 OK
+ZSTACK-ROW aarch64-macos signing_key_44 depth 173008 clear 204800 slack 31600 residue 0 top64 0 below 20 OK
+ZSTACK-ROW aarch64-macos sign_internal_65 depth 175304 clear 212992 slack 37496 residue 0 top64 0 below 20 OK
+ZSTACK-ROW aarch64-macos signing_key_87 depth 416407 clear 520192 slack 103593 residue 0 top64 0 below 20 OK
+ZSTACK-ROW aarch64-macos sign_prepared_44 depth 100776 clear 118784 slack 17816 residue 0 top64 0 below 20 OK
+ZSTACK-ROW aarch64-macos signing_key_65 depth 261088 clear 323584 slack 62304 residue 0 top64 0 below 20 OK
+ZSTACK-ROW aarch64-macos sign_prepared_87 depth 163576 clear 184320 slack 20552 residue 0 top64 0 below 20 OK
+ZSTACK-ROW aarch64-macos sign_internal_prepared_44 depth 99944 clear 118784 slack 18648 residue 0 top64 0 below 20 OK
+ZSTACK-ROW aarch64-macos sign_internal_prepared_87 depth 162744 clear 184320 slack 21384 residue 0 top64 0 below 20 OK
+ZSTACK-ROW aarch64-macos sk_is_well_formed_44 depth 3712 clear 28672 slack 24768 residue 0 top64 0 below 20 OK
+ZSTACK-ROW aarch64-macos sign_prepared_65 depth 127655 clear 147456 slack 19609 residue 0 top64 0 below 20 OK
+ZSTACK-ROW aarch64-macos sk_is_well_formed_87 depth 3712 clear 36864 slack 32960 residue 0 top64 0 below 20 OK
+ZSTACK-ROW aarch64-macos pk_from_sk_44 depth 86584 clear 102400 slack 15624 residue 0 top64 0 below 20 FAIL-ENVELOPE
+ZSTACK-ROW lines)
+ZSTACK-ROW aarch64-macos pk_from_sk_87 depth 175160 clear 204800 slack 29448 residue 0 top64 0 below 20 OK
+ZSTACK-ROW aarch64-macos sign_internal_prepared_65 depth 126840 clear 147456 slack 20424 residue 0 top64 0 below 20 OK
+ZSTACK-ROW aarch64-macos sk_is_well_formed_65 depth 3712 clear 32768 slack 28864 residue 0 top64 0 below 20 OK
+ZSTACK-ROW aarch64-macos pk_from_sk_65 depth 122680 clear 135168 slack 12296 residue 0 top64 0 below 20 FAIL-ENVELOPE
+ZSTACK-ROW lines)
+test result: FAILED. 3 passed; 2 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.45s
+error: test failed, to rerun pass `--test zeroize_stack`
+cell dev-cgu1: 21 of 24 rows OK, cargo test exit 101
+################ painted dev-cgu256 (rustc 1.98.0 (88d9e12ae 2026-08-18))
+command:  cargo  test  --config profile.dev.package."ml-dsa-lean".codegen-units=256 --features zeroize --test zeroize_stack
+ZSTACK-ROW aarch64-macos keygen_44 depth 86000 clear 98304 slack 12112 residue 0 top64 0 below 20 FAIL-ENVELOPE
+ZSTACK-ROW aarch64-macos keygen_65 depth 114800 clear 139264 slack 24272 residue 0 top64 0 below 20 OK
+ZSTACK-ROW aarch64-macos keygen_87 depth 156720 clear 208896 slack 51984 residue 0 top64 0 below 20 OK
+ZSTACK-ROW aarch64-macos sign_44 depth 129784 clear 151552 slack 21576 residue 0 top64 0 below 20 OK
+ZSTACK-ROW aarch64-macos sign_87 depth 244808 clear 311296 slack 66296 residue 0 top64 0 below 20 OK
+ZSTACK-ROW aarch64-macos sign_internal_44 depth 128952 clear 147456 slack 18312 residue 0 top64 0 below 20 OK
+ZSTACK-ROW aarch64-macos sign_65 depth 176119 clear 212992 slack 36681 residue 0 top64 0 below 20 OK
+ZSTACK-ROW aarch64-macos sign_internal_87 depth 243992 clear 311296 slack 67112 residue 0 top64 0 below 20 OK
+ZSTACK-ROW aarch64-macos signing_key_44 depth 173008 clear 204800 slack 31600 residue 0 top64 0 below 20 OK
+ZSTACK-ROW aarch64-macos sign_internal_65 depth 175304 clear 212992 slack 37496 residue 0 top64 0 below 20 OK
+ZSTACK-ROW aarch64-macos signing_key_87 depth 416407 clear 520192 slack 103593 residue 0 top64 0 below 20 OK
+ZSTACK-ROW aarch64-macos sign_prepared_44 depth 100776 clear 118784 slack 17816 residue 0 top64 0 below 20 OK
+ZSTACK-ROW aarch64-macos signing_key_65 depth 261088 clear 323584 slack 62304 residue 0 top64 0 below 20 OK
+ZSTACK-ROW aarch64-macos sign_prepared_87 depth 163576 clear 184320 slack 20552 residue 0 top64 0 below 20 OK
+ZSTACK-ROW aarch64-macos sign_internal_prepared_44 depth 99944 clear 118784 slack 18648 residue 0 top64 0 below 20 OK
+ZSTACK-ROW aarch64-macos sk_is_well_formed_44 depth 3712 clear 28672 slack 24768 residue 0 top64 0 below 20 OK
+ZSTACK-ROW aarch64-macos sign_internal_prepared_87 depth 162744 clear 184320 slack 21384 residue 0 top64 0 below 20 OK
+ZSTACK-ROW aarch64-macos pk_from_sk_44 depth 86584 clear 102400 slack 15624 residue 0 top64 0 below 20 FAIL-ENVELOPE
+ZSTACK-ROW aarch64-macos sign_prepared_65 depth 127655 clear 147456 slack 19609 residue 0 top64 0 below 20 OK
+ZSTACK-ROW lines)
+ZSTACK-ROW aarch64-macos sk_is_well_formed_87 depth 3712 clear 36864 slack 32960 residue 0 top64 0 below 20 OK
+ZSTACK-ROW aarch64-macos sign_internal_prepared_65 depth 126840 clear 147456 slack 20424 residue 0 top64 0 below 20 OK
+ZSTACK-ROW aarch64-macos pk_from_sk_87 depth 175160 clear 204800 slack 29448 residue 0 top64 0 below 20 OK
+ZSTACK-ROW aarch64-macos sk_is_well_formed_65 depth 3712 clear 32768 slack 28864 residue 0 top64 0 below 20 OK
+ZSTACK-ROW aarch64-macos pk_from_sk_65 depth 122680 clear 135168 slack 12296 residue 0 top64 0 below 20 FAIL-ENVELOPE
+ZSTACK-ROW lines)
+test result: FAILED. 3 passed; 2 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.43s
+error: test failed, to rerun pass `--test zeroize_stack`
+cell dev-cgu256: 21 of 24 rows OK, cargo test exit 101
+################ painted dev-incr (rustc 1.98.0 (88d9e12ae 2026-08-18))
+command: CARGO_INCREMENTAL=1 cargo  test   --features zeroize --test zeroize_stack
+ZSTACK-ROW aarch64-macos keygen_44 depth 86000 clear 98304 slack 12112 residue 0 top64 0 below 20 FAIL-ENVELOPE
+ZSTACK-ROW aarch64-macos keygen_65 depth 114800 clear 139264 slack 24272 residue 0 top64 0 below 20 OK
+ZSTACK-ROW aarch64-macos keygen_87 depth 156720 clear 208896 slack 51984 residue 0 top64 0 below 20 OK
+ZSTACK-ROW aarch64-macos sign_44 depth 129784 clear 151552 slack 21576 residue 0 top64 0 below 20 OK
+ZSTACK-ROW aarch64-macos sign_87 depth 244808 clear 311296 slack 66296 residue 0 top64 0 below 20 OK
+ZSTACK-ROW aarch64-macos sign_internal_44 depth 128952 clear 147456 slack 18312 residue 0 top64 0 below 20 OK
+ZSTACK-ROW aarch64-macos sign_65 depth 176119 clear 212992 slack 36681 residue 0 top64 0 below 20 OK
+ZSTACK-ROW aarch64-macos sign_internal_87 depth 243992 clear 311296 slack 67112 residue 0 top64 0 below 20 OK
+ZSTACK-ROW aarch64-macos signing_key_44 depth 173008 clear 204800 slack 31600 residue 0 top64 0 below 16 OK
+ZSTACK-ROW aarch64-macos signing_key_87 depth 416407 clear 520192 slack 103593 residue 0 top64 0 below 20 OK
+ZSTACK-ROW aarch64-macos sign_internal_65 depth 175304 clear 212992 slack 37496 residue 0 top64 0 below 20 OK
+ZSTACK-ROW aarch64-macos sign_prepared_44 depth 100776 clear 118784 slack 17816 residue 0 top64 0 below 20 OK
+ZSTACK-ROW aarch64-macos signing_key_65 depth 261088 clear 323584 slack 62304 residue 0 top64 0 below 20 OK
+ZSTACK-ROW aarch64-macos sign_prepared_87 depth 163576 clear 184320 slack 20552 residue 0 top64 0 below 20 OK
+ZSTACK-ROW aarch64-macos sign_internal_prepared_44 depth 99944 clear 118784 slack 18648 residue 0 top64 0 below 20 OK
+ZSTACK-ROW aarch64-macos sk_is_well_formed_44 depth 3712 clear 28672 slack 24768 residue 0 top64 0 below 20 OK
+ZSTACK-ROW aarch64-macos sign_internal_prepared_87 depth 162744 clear 184320 slack 21384 residue 0 top64 0 below 20 OK
+ZSTACK-ROW aarch64-macos pk_from_sk_44 depth 86584 clear 102400 slack 15624 residue 0 top64 0 below 20 FAIL-ENVELOPE
+ZSTACK-ROW lines)
+ZSTACK-ROW aarch64-macos sk_is_well_formed_87 depth 3712 clear 36864 slack 32960 residue 0 top64 0 below 20 OK
+ZSTACK-ROW aarch64-macos sign_prepared_65 depth 127655 clear 147456 slack 19609 residue 0 top64 0 below 20 OK
+ZSTACK-ROW aarch64-macos pk_from_sk_87 depth 175160 clear 204800 slack 29448 residue 0 top64 0 below 20 OK
+ZSTACK-ROW aarch64-macos sign_internal_prepared_65 depth 126840 clear 147456 slack 20424 residue 0 top64 0 below 20 OK
+ZSTACK-ROW aarch64-macos sk_is_well_formed_65 depth 3712 clear 32768 slack 28864 residue 0 top64 0 below 20 OK
+ZSTACK-ROW aarch64-macos pk_from_sk_65 depth 122680 clear 135168 slack 12296 residue 0 top64 0 below 20 FAIL-ENVELOPE
+ZSTACK-ROW lines)
+test result: FAILED. 3 passed; 2 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.44s
+error: test failed, to rerun pass `--test zeroize_stack`
+cell dev-incr: 21 of 24 rows OK, cargo test exit 101
+################ painted o0nd (rustc 1.98.0 (88d9e12ae 2026-08-18))
+command:  cargo  test  --config profile.dev.package."ml-dsa-lean".debug-assertions=false --features zeroize --test zeroize_stack
+ZSTACK-ROW aarch64-macos keygen_44 depth 86000 clear 98304 slack 12112 residue 0 top64 0 below 20 FAIL-ENVELOPE
+ZSTACK-ROW aarch64-macos keygen_65 depth 114800 clear 139264 slack 24272 residue 0 top64 0 below 20 OK
+ZSTACK-ROW aarch64-macos keygen_87 depth 156720 clear 208896 slack 51984 residue 0 top64 0 below 16 OK
+ZSTACK-ROW aarch64-macos sign_44 depth 129784 clear 151552 slack 21576 residue 0 top64 0 below 20 OK
+ZSTACK-ROW aarch64-macos sign_87 depth 244808 clear 311296 slack 66296 residue 0 top64 0 below 16 OK
+ZSTACK-ROW aarch64-macos sign_internal_44 depth 128952 clear 147456 slack 18312 residue 0 top64 0 below 20 OK
+ZSTACK-ROW aarch64-macos sign_internal_87 depth 243992 clear 311296 slack 67112 residue 0 top64 0 below 20 OK
+ZSTACK-ROW aarch64-macos sign_65 depth 176119 clear 212992 slack 36681 residue 0 top64 0 below 20 OK
+ZSTACK-ROW aarch64-macos signing_key_44 depth 173008 clear 204800 slack 31600 residue 0 top64 0 below 16 OK
+ZSTACK-ROW aarch64-macos signing_key_87 depth 416407 clear 520192 slack 103593 residue 0 top64 0 below 20 OK
+ZSTACK-ROW aarch64-macos sign_internal_65 depth 175304 clear 212992 slack 37496 residue 0 top64 0 below 20 OK
+ZSTACK-ROW aarch64-macos sign_prepared_44 depth 100776 clear 118784 slack 17816 residue 0 top64 0 below 20 OK
+ZSTACK-ROW aarch64-macos signing_key_65 depth 261088 clear 323584 slack 62304 residue 0 top64 0 below 20 OK
+ZSTACK-ROW aarch64-macos sign_prepared_87 depth 163576 clear 184320 slack 20552 residue 0 top64 0 below 16 OK
+ZSTACK-ROW aarch64-macos sign_internal_prepared_44 depth 99944 clear 118784 slack 18648 residue 0 top64 0 below 20 OK
+ZSTACK-ROW aarch64-macos sk_is_well_formed_44 depth 3712 clear 28672 slack 24768 residue 0 top64 0 below 20 OK
+ZSTACK-ROW aarch64-macos sign_internal_prepared_87 depth 162744 clear 184320 slack 21384 residue 0 top64 0 below 20 OK
+ZSTACK-ROW aarch64-macos pk_from_sk_44 depth 86584 clear 102400 slack 15624 residue 0 top64 0 below 20 FAIL-ENVELOPE
+ZSTACK-ROW lines)
+ZSTACK-ROW aarch64-macos sk_is_well_formed_87 depth 3712 clear 36864 slack 32960 residue 0 top64 0 below 20 OK
+ZSTACK-ROW aarch64-macos sign_prepared_65 depth 127655 clear 147456 slack 19609 residue 0 top64 0 below 20 OK
+ZSTACK-ROW aarch64-macos pk_from_sk_87 depth 175160 clear 204800 slack 29448 residue 0 top64 0 below 20 OK
+ZSTACK-ROW aarch64-macos sign_internal_prepared_65 depth 126840 clear 147456 slack 20424 residue 0 top64 0 below 20 OK
+ZSTACK-ROW aarch64-macos sk_is_well_formed_65 depth 3712 clear 32768 slack 28864 residue 0 top64 0 below 20 OK
+ZSTACK-ROW aarch64-macos pk_from_sk_65 depth 122680 clear 135168 slack 12296 residue 0 top64 0 below 20 FAIL-ENVELOPE
+ZSTACK-ROW lines)
+test result: FAILED. 3 passed; 2 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.38s
+error: test failed, to rerun pass `--test zeroize_stack`
+cell o0nd: 21 of 24 rows OK, cargo test exit 101
+################ painted o1 (rustc 1.98.0 (88d9e12ae 2026-08-18))
+command:  cargo  test  --config profile.dev.package."ml-dsa-lean".opt-level=1 --features zeroize --test zeroize_stack
+ZSTACK-ROW aarch64-macos keygen_65 depth 81848 clear 139264 slack 57224 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos keygen_44 depth 53112 clear 98304 slack 45000 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos keygen_87 depth 124408 clear 208896 slack 84296 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_44 depth 102552 clear 151552 slack 48808 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_87 depth 211304 clear 311296 slack 99800 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_65 depth 146456 clear 212992 slack 66344 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_internal_44 depth 102024 clear 147456 slack 45240 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_internal_65 depth 145928 clear 212992 slack 66872 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_internal_87 depth 210776 clear 311296 slack 100328 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos signing_key_44 depth 51504 clear 204800 slack 153104 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos signing_key_65 depth 76160 clear 323584 slack 247232 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos signing_key_87 depth 115072 clear 520192 slack 404928 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_prepared_44 depth 73640 clear 118784 slack 44952 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_prepared_87 depth 130152 clear 184320 slack 53976 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_prepared_65 depth 98104 clear 147456 slack 49160 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_internal_prepared_44 depth 73112 clear 118784 slack 45480 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_internal_prepared_87 depth 129624 clear 184320 slack 54504 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_internal_prepared_65 depth 97576 clear 147456 slack 49688 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sk_is_well_formed_44 depth 2216 clear 28672 slack 26264 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sk_is_well_formed_87 depth 2216 clear 36864 slack 34456 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sk_is_well_formed_65 depth 2216 clear 32768 slack 30360 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos pk_from_sk_44 depth 54344 clear 102400 slack 47864 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos pk_from_sk_65 depth 83688 clear 135168 slack 51288 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos pk_from_sk_87 depth 127368 clear 204800 slack 77240 residue 0 top64 0 below 0 OK
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.12s
+cell o1: 24 of 24 rows OK, cargo test exit 0
+################ painted o1-cgu1 (rustc 1.98.0 (88d9e12ae 2026-08-18))
+command:  cargo  test  --config profile.dev.package."ml-dsa-lean".opt-level=1 --config profile.dev.package."ml-dsa-lean".codegen-units=1 --features zeroize --test zeroize_stack
+ZSTACK-ROW aarch64-macos keygen_44 depth 53064 clear 98304 slack 45048 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos keygen_65 depth 81832 clear 139264 slack 57240 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos keygen_87 depth 124344 clear 208896 slack 84360 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_44 depth 97368 clear 151552 slack 53992 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_87 depth 200968 clear 311296 slack 110136 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_65 depth 138712 clear 212992 slack 74088 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_internal_44 depth 96840 clear 147456 slack 50424 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_internal_87 depth 200440 clear 311296 slack 110664 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_internal_65 depth 138184 clear 212992 slack 74616 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos signing_key_44 depth 51519 clear 204800 slack 153089 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos signing_key_87 depth 116080 clear 520192 slack 403920 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos signing_key_65 depth 77168 clear 323584 slack 246224 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_prepared_44 depth 68456 clear 118784 slack 50136 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_prepared_87 depth 119832 clear 184320 slack 64296 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_internal_prepared_44 depth 67928 clear 118784 slack 50664 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_prepared_65 depth 90360 clear 147456 slack 56904 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_internal_prepared_87 depth 119304 clear 184320 slack 64824 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sk_is_well_formed_44 depth 2248 clear 28672 slack 26232 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_internal_prepared_65 depth 89832 clear 147456 slack 57432 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sk_is_well_formed_87 depth 2264 clear 36864 slack 34408 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos pk_from_sk_44 depth 54344 clear 102400 slack 47864 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sk_is_well_formed_65 depth 2264 clear 32768 slack 30312 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos pk_from_sk_87 depth 127400 clear 204800 slack 77208 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos pk_from_sk_65 depth 83736 clear 135168 slack 51240 residue 0 top64 0 below 0 OK
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.12s
+cell o1-cgu1: 24 of 24 rows OK, cargo test exit 0
+################ painted o1-cgu2 (rustc 1.98.0 (88d9e12ae 2026-08-18))
+command:  cargo  test  --config profile.dev.package."ml-dsa-lean".opt-level=1 --config profile.dev.package."ml-dsa-lean".codegen-units=2 --features zeroize --test zeroize_stack
+ZSTACK-ROW aarch64-macos keygen_44 depth 53096 clear 98304 slack 45016 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos keygen_65 depth 81832 clear 139264 slack 57240 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos keygen_87 depth 124328 clear 208896 slack 84376 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_44 depth 102552 clear 151552 slack 48808 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_87 depth 210264 clear 311296 slack 100840 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_65 depth 146456 clear 212992 slack 66344 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_internal_44 depth 102024 clear 147456 slack 45240 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_internal_87 depth 209736 clear 311296 slack 101368 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_internal_65 depth 145928 clear 212992 slack 66872 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos signing_key_44 depth 51519 clear 204800 slack 153089 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos signing_key_87 depth 115072 clear 520192 slack 404928 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos signing_key_65 depth 76176 clear 323584 slack 247216 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_prepared_44 depth 73640 clear 118784 slack 44952 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_prepared_87 depth 129128 clear 184320 slack 55000 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_prepared_65 depth 98104 clear 147456 slack 49160 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_internal_prepared_44 depth 73112 clear 118784 slack 45480 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_internal_prepared_87 depth 128600 clear 184320 slack 55528 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sk_is_well_formed_44 depth 2216 clear 28672 slack 26264 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_internal_prepared_65 depth 97576 clear 147456 slack 49688 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sk_is_well_formed_87 depth 2216 clear 36864 slack 34456 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sk_is_well_formed_65 depth 2216 clear 32768 slack 30360 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos pk_from_sk_44 depth 54344 clear 102400 slack 47864 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos pk_from_sk_87 depth 127336 clear 204800 slack 77272 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos pk_from_sk_65 depth 83704 clear 135168 slack 51272 residue 0 top64 0 below 0 OK
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.11s
+cell o1-cgu2: 24 of 24 rows OK, cargo test exit 0
+################ painted o1-cgu4 (rustc 1.98.0 (88d9e12ae 2026-08-18))
+command:  cargo  test  --config profile.dev.package."ml-dsa-lean".opt-level=1 --config profile.dev.package."ml-dsa-lean".codegen-units=4 --features zeroize --test zeroize_stack
+ZSTACK-ROW aarch64-macos keygen_44 depth 53144 clear 98304 slack 44968 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos keygen_87 depth 124376 clear 208896 slack 84328 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos keygen_65 depth 81872 clear 139264 slack 57200 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_44 depth 101528 clear 151552 slack 49832 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_87 depth 210264 clear 311296 slack 100840 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_65 depth 146456 clear 212992 slack 66344 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_internal_44 depth 101000 clear 147456 slack 46264 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_internal_87 depth 209736 clear 311296 slack 101368 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_internal_65 depth 145928 clear 212992 slack 66872 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos signing_key_44 depth 51519 clear 204800 slack 153089 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos signing_key_87 depth 116064 clear 520192 slack 403936 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos signing_key_65 depth 76176 clear 323584 slack 247216 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_prepared_44 depth 72616 clear 118784 slack 45976 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_prepared_87 depth 129128 clear 184320 slack 55000 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_internal_prepared_44 depth 72088 clear 118784 slack 46504 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_prepared_65 depth 98104 clear 147456 slack 49160 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_internal_prepared_87 depth 128600 clear 184320 slack 55528 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sk_is_well_formed_44 depth 2216 clear 28672 slack 26264 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_internal_prepared_65 depth 97576 clear 147456 slack 49688 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sk_is_well_formed_87 depth 2216 clear 36864 slack 34456 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos pk_from_sk_44 depth 54344 clear 102400 slack 47864 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sk_is_well_formed_65 depth 2216 clear 32768 slack 30360 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos pk_from_sk_87 depth 127352 clear 204800 slack 77256 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos pk_from_sk_65 depth 83704 clear 135168 slack 51272 residue 0 top64 0 below 0 OK
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.11s
+cell o1-cgu4: 24 of 24 rows OK, cargo test exit 0
+################ painted o1-cgu8 (rustc 1.98.0 (88d9e12ae 2026-08-18))
+command:  cargo  test  --config profile.dev.package."ml-dsa-lean".opt-level=1 --config profile.dev.package."ml-dsa-lean".codegen-units=8 --features zeroize --test zeroize_stack
+ZSTACK-ROW aarch64-macos keygen_87 depth 124376 clear 208896 slack 84328 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos keygen_44 depth 53144 clear 98304 slack 44968 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos keygen_65 depth 81872 clear 139264 slack 57200 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_87 depth 233960 clear 311296 slack 77144 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_44 depth 113928 clear 151552 slack 37432 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_65 depth 164008 clear 212992 slack 48792 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_internal_44 depth 113400 clear 147456 slack 33864 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_internal_87 depth 233424 clear 311296 slack 77680 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_internal_65 depth 163480 clear 212992 slack 49320 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos signing_key_44 depth 51503 clear 204800 slack 153105 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos signing_key_87 depth 115056 clear 520192 slack 404944 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos signing_key_65 depth 76160 clear 323584 slack 247232 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_prepared_44 depth 72600 clear 118784 slack 45992 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_prepared_87 depth 129128 clear 184320 slack 55000 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_prepared_65 depth 98104 clear 147456 slack 49160 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_internal_prepared_44 depth 72072 clear 118784 slack 46520 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_internal_prepared_87 depth 128600 clear 184320 slack 55528 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_internal_prepared_65 depth 97576 clear 147456 slack 49688 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sk_is_well_formed_44 depth 2216 clear 28672 slack 26264 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sk_is_well_formed_87 depth 2216 clear 36864 slack 34456 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sk_is_well_formed_65 depth 2216 clear 32768 slack 30360 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos pk_from_sk_44 depth 54344 clear 102400 slack 47864 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos pk_from_sk_87 depth 127336 clear 204800 slack 77272 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos pk_from_sk_65 depth 83688 clear 135168 slack 51288 residue 0 top64 0 below 0 OK
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.10s
+cell o1-cgu8: 24 of 24 rows OK, cargo test exit 0
+################ painted o1-cgu16 (rustc 1.98.0 (88d9e12ae 2026-08-18))
+command:  cargo  test  --config profile.dev.package."ml-dsa-lean".opt-level=1 --config profile.dev.package."ml-dsa-lean".codegen-units=16 --features zeroize --test zeroize_stack
+ZSTACK-ROW aarch64-macos keygen_65 depth 81872 clear 139264 slack 57200 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos keygen_87 depth 124376 clear 208896 slack 84328 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos keygen_44 depth 53144 clear 98304 slack 44968 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_44 depth 113960 clear 151552 slack 37400 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_87 depth 233960 clear 311296 slack 77144 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_65 depth 164024 clear 212992 slack 48776 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_internal_44 depth 113432 clear 147456 slack 33832 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_internal_87 depth 233424 clear 311296 slack 77680 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_internal_65 depth 163496 clear 212992 slack 49304 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos signing_key_44 depth 51519 clear 204800 slack 153089 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos signing_key_87 depth 115072 clear 520192 slack 404928 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos signing_key_65 depth 76176 clear 323584 slack 247216 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_prepared_44 depth 72600 clear 118784 slack 45992 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_prepared_87 depth 129128 clear 184320 slack 55000 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_prepared_65 depth 98104 clear 147456 slack 49160 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_internal_prepared_44 depth 72072 clear 118784 slack 46520 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_internal_prepared_87 depth 128600 clear 184320 slack 55528 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_internal_prepared_65 depth 97576 clear 147456 slack 49688 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sk_is_well_formed_44 depth 2216 clear 28672 slack 26264 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sk_is_well_formed_87 depth 2216 clear 36864 slack 34456 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sk_is_well_formed_65 depth 2216 clear 32768 slack 30360 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos pk_from_sk_44 depth 54344 clear 102400 slack 47864 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos pk_from_sk_87 depth 127352 clear 204800 slack 77256 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos pk_from_sk_65 depth 83704 clear 135168 slack 51272 residue 0 top64 0 below 0 OK
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.10s
+cell o1-cgu16: 24 of 24 rows OK, cargo test exit 0
+################ painted o1-cgu32 (rustc 1.98.0 (88d9e12ae 2026-08-18))
+command:  cargo  test  --config profile.dev.package."ml-dsa-lean".opt-level=1 --config profile.dev.package."ml-dsa-lean".codegen-units=32 --features zeroize --test zeroize_stack
+ZSTACK-ROW aarch64-macos keygen_44 depth 53144 clear 98304 slack 44968 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos keygen_65 depth 81872 clear 139264 slack 57200 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos keygen_87 depth 124376 clear 208896 slack 84328 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_44 depth 113960 clear 151552 slack 37400 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_87 depth 233960 clear 311296 slack 77144 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_65 depth 164024 clear 212992 slack 48776 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_internal_44 depth 113432 clear 147456 slack 33832 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_internal_87 depth 233424 clear 311296 slack 77680 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_internal_65 depth 163496 clear 212992 slack 49304 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos signing_key_44 depth 51519 clear 204800 slack 153089 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos signing_key_87 depth 115072 clear 520192 slack 404928 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos signing_key_65 depth 76176 clear 323584 slack 247216 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_prepared_44 depth 72600 clear 118784 slack 45992 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_prepared_87 depth 129128 clear 184320 slack 55000 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_prepared_65 depth 98104 clear 147456 slack 49160 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_internal_prepared_44 depth 72072 clear 118784 slack 46520 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_internal_prepared_87 depth 128600 clear 184320 slack 55528 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_internal_prepared_65 depth 97576 clear 147456 slack 49688 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sk_is_well_formed_44 depth 2216 clear 28672 slack 26264 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sk_is_well_formed_87 depth 2216 clear 36864 slack 34456 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sk_is_well_formed_65 depth 2216 clear 32768 slack 30360 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos pk_from_sk_44 depth 54344 clear 102400 slack 47864 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos pk_from_sk_87 depth 127352 clear 204800 slack 77256 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos pk_from_sk_65 depth 83704 clear 135168 slack 51272 residue 0 top64 0 below 0 OK
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.10s
+cell o1-cgu32: 24 of 24 rows OK, cargo test exit 0
+################ painted o1-cgu64 (rustc 1.98.0 (88d9e12ae 2026-08-18))
+command:  cargo  test  --config profile.dev.package."ml-dsa-lean".opt-level=1 --config profile.dev.package."ml-dsa-lean".codegen-units=64 --features zeroize --test zeroize_stack
+ZSTACK-ROW aarch64-macos keygen_65 depth 81872 clear 139264 slack 57200 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos keygen_87 depth 124376 clear 208896 slack 84328 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos keygen_44 depth 53144 clear 98304 slack 44968 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_87 depth 233960 clear 311296 slack 77144 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_44 depth 113960 clear 151552 slack 37400 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_65 depth 164024 clear 212992 slack 48776 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_internal_65 depth 163496 clear 212992 slack 49304 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_internal_44 depth 113432 clear 147456 slack 33832 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_internal_87 depth 233424 clear 311296 slack 77680 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos signing_key_44 depth 51519 clear 204800 slack 153089 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos signing_key_65 depth 76176 clear 323584 slack 247216 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos signing_key_87 depth 115072 clear 520192 slack 404928 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_prepared_44 depth 72600 clear 118784 slack 45992 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_prepared_87 depth 129128 clear 184320 slack 55000 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_prepared_65 depth 98104 clear 147456 slack 49160 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_internal_prepared_44 depth 72072 clear 118784 slack 46520 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_internal_prepared_87 depth 128600 clear 184320 slack 55528 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_internal_prepared_65 depth 97576 clear 147456 slack 49688 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sk_is_well_formed_44 depth 2216 clear 28672 slack 26264 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sk_is_well_formed_87 depth 2216 clear 36864 slack 34456 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sk_is_well_formed_65 depth 2216 clear 32768 slack 30360 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos pk_from_sk_44 depth 54344 clear 102400 slack 47864 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos pk_from_sk_87 depth 127352 clear 204800 slack 77256 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos pk_from_sk_65 depth 83704 clear 135168 slack 51272 residue 0 top64 0 below 0 OK
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.10s
+cell o1-cgu64: 24 of 24 rows OK, cargo test exit 0
+################ painted o1-cgu128 (rustc 1.98.0 (88d9e12ae 2026-08-18))
+command:  cargo  test  --config profile.dev.package."ml-dsa-lean".opt-level=1 --config profile.dev.package."ml-dsa-lean".codegen-units=128 --features zeroize --test zeroize_stack
+ZSTACK-ROW aarch64-macos keygen_44 depth 53144 clear 98304 slack 44968 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos keygen_65 depth 81872 clear 139264 slack 57200 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos keygen_87 depth 124376 clear 208896 slack 84328 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_44 depth 113960 clear 151552 slack 37400 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_87 depth 233960 clear 311296 slack 77144 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_65 depth 164024 clear 212992 slack 48776 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_internal_44 depth 113432 clear 147456 slack 33832 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_internal_87 depth 233424 clear 311296 slack 77680 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_internal_65 depth 163496 clear 212992 slack 49304 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos signing_key_44 depth 51519 clear 204800 slack 153089 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos signing_key_87 depth 115072 clear 520192 slack 404928 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos signing_key_65 depth 76176 clear 323584 slack 247216 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_prepared_44 depth 72600 clear 118784 slack 45992 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_prepared_87 depth 129128 clear 184320 slack 55000 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_internal_prepared_44 depth 72072 clear 118784 slack 46520 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_prepared_65 depth 98104 clear 147456 slack 49160 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_internal_prepared_87 depth 128600 clear 184320 slack 55528 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sk_is_well_formed_44 depth 2216 clear 28672 slack 26264 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_internal_prepared_65 depth 97576 clear 147456 slack 49688 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sk_is_well_formed_87 depth 2216 clear 36864 slack 34456 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sk_is_well_formed_65 depth 2216 clear 32768 slack 30360 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos pk_from_sk_44 depth 54344 clear 102400 slack 47864 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos pk_from_sk_87 depth 127352 clear 204800 slack 77256 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos pk_from_sk_65 depth 83704 clear 135168 slack 51272 residue 0 top64 0 below 0 OK
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.10s
+cell o1-cgu128: 24 of 24 rows OK, cargo test exit 0
+################ painted o1-cgu256 (rustc 1.98.0 (88d9e12ae 2026-08-18))
+command:  cargo  test  --config profile.dev.package."ml-dsa-lean".opt-level=1 --config profile.dev.package."ml-dsa-lean".codegen-units=256 --features zeroize --test zeroize_stack
+ZSTACK-ROW aarch64-macos keygen_65 depth 81872 clear 139264 slack 57200 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos keygen_44 depth 53144 clear 98304 slack 44968 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos keygen_87 depth 124376 clear 208896 slack 84328 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_44 depth 113960 clear 151552 slack 37400 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_87 depth 233960 clear 311296 slack 77144 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_65 depth 164024 clear 212992 slack 48776 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_internal_44 depth 113432 clear 147456 slack 33832 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_internal_87 depth 233424 clear 311296 slack 77680 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_internal_65 depth 163496 clear 212992 slack 49304 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos signing_key_44 depth 51519 clear 204800 slack 153089 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos signing_key_87 depth 115072 clear 520192 slack 404928 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos signing_key_65 depth 76176 clear 323584 slack 247216 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_prepared_44 depth 72600 clear 118784 slack 45992 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_prepared_87 depth 129128 clear 184320 slack 55000 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_prepared_65 depth 98104 clear 147456 slack 49160 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_internal_prepared_44 depth 72072 clear 118784 slack 46520 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_internal_prepared_87 depth 128600 clear 184320 slack 55528 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_internal_prepared_65 depth 97576 clear 147456 slack 49688 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sk_is_well_formed_44 depth 2216 clear 28672 slack 26264 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sk_is_well_formed_87 depth 2216 clear 36864 slack 34456 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sk_is_well_formed_65 depth 2216 clear 32768 slack 30360 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos pk_from_sk_44 depth 54344 clear 102400 slack 47864 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos pk_from_sk_87 depth 127352 clear 204800 slack 77256 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos pk_from_sk_65 depth 83704 clear 135168 slack 51272 residue 0 top64 0 below 0 OK
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.10s
+cell o1-cgu256: 24 of 24 rows OK, cargo test exit 0
+################ painted o1-incr (rustc 1.98.0 (88d9e12ae 2026-08-18))
+command: CARGO_INCREMENTAL=1 cargo  test  --config profile.dev.package."ml-dsa-lean".opt-level=1 --features zeroize --test zeroize_stack
+ZSTACK-ROW aarch64-macos keygen_65 depth 81848 clear 139264 slack 57224 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos keygen_44 depth 53112 clear 98304 slack 45000 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos keygen_87 depth 124408 clear 208896 slack 84296 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_44 depth 102552 clear 151552 slack 48808 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_87 depth 211304 clear 311296 slack 99800 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_65 depth 146456 clear 212992 slack 66344 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_internal_44 depth 102024 clear 147456 slack 45240 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_internal_87 depth 210776 clear 311296 slack 100328 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_internal_65 depth 145928 clear 212992 slack 66872 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos signing_key_87 depth 115072 clear 520192 slack 404928 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos signing_key_44 depth 51504 clear 204800 slack 153104 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos signing_key_65 depth 76160 clear 323584 slack 247232 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_prepared_87 depth 130152 clear 184320 slack 53976 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_prepared_44 depth 73640 clear 118784 slack 44952 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_prepared_65 depth 98104 clear 147456 slack 49160 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_internal_prepared_44 depth 73112 clear 118784 slack 45480 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_internal_prepared_87 depth 129624 clear 184320 slack 54504 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_internal_prepared_65 depth 97576 clear 147456 slack 49688 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sk_is_well_formed_44 depth 2216 clear 28672 slack 26264 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sk_is_well_formed_87 depth 2216 clear 36864 slack 34456 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sk_is_well_formed_65 depth 2216 clear 32768 slack 30360 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos pk_from_sk_44 depth 54344 clear 102400 slack 47864 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos pk_from_sk_87 depth 127368 clear 204800 slack 77240 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos pk_from_sk_65 depth 83688 clear 135168 slack 51288 residue 0 top64 0 below 0 OK
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.10s
+cell o1-incr: 24 of 24 rows OK, cargo test exit 0
+################ painted o1-all (rustc 1.98.0 (88d9e12ae 2026-08-18))
+command: CARGO_PROFILE_DEV_OPT_LEVEL=1 cargo  test   --features zeroize --test zeroize_stack
+ZSTACK-ROW aarch64-macos keygen_44 depth 53104 clear 98304 slack 45008 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos keygen_87 depth 124344 clear 208896 slack 84360 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos keygen_65 depth 81864 clear 139264 slack 57208 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_44 depth 101472 clear 151552 slack 49888 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_87 depth 210208 clear 311296 slack 100896 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_65 depth 145376 clear 212992 slack 67424 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_internal_44 depth 100944 clear 147456 slack 46320 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_internal_87 depth 209680 clear 311296 slack 101424 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_internal_65 depth 144848 clear 212992 slack 67952 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos signing_key_44 depth 51512 clear 204800 slack 153096 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos signing_key_87 depth 115064 clear 520192 slack 404936 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos signing_key_65 depth 76152 clear 323584 slack 247240 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_prepared_44 depth 72560 clear 118784 slack 46032 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_prepared_87 depth 129072 clear 184320 slack 55056 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_internal_prepared_44 depth 72032 clear 118784 slack 46560 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_prepared_65 depth 97024 clear 147456 slack 50240 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_internal_prepared_87 depth 128544 clear 184320 slack 55584 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sk_is_well_formed_44 depth 1136 clear 28672 slack 27344 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_internal_prepared_65 depth 96496 clear 147456 slack 50768 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sk_is_well_formed_87 depth 1136 clear 36864 slack 35536 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos pk_from_sk_44 depth 54400 clear 102400 slack 47808 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sk_is_well_formed_65 depth 1136 clear 32768 slack 31440 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos pk_from_sk_87 depth 127320 clear 204800 slack 77288 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos pk_from_sk_65 depth 83800 clear 135168 slack 51176 residue 0 top64 0 below 0 OK
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+cell o1-all: 24 of 24 rows OK, cargo test exit 0
+################ painted release (rustc 1.98.0 (88d9e12ae 2026-08-18))
+command:  cargo  test --release  --features zeroize --test zeroize_stack
+ZSTACK-ROW aarch64-macos keygen_87 depth 123456 clear 208896 slack 85248 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos keygen_65 depth 81968 clear 139264 slack 57104 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos keygen_44 depth 53184 clear 98304 slack 44928 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_44 depth 100704 clear 151552 slack 50656 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_87 depth 205680 clear 311296 slack 105424 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_internal_44 depth 100176 clear 147456 slack 47088 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_65 depth 144232 clear 212992 slack 68568 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_internal_87 depth 205152 clear 311296 slack 105952 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos signing_key_44 depth 51640 clear 204800 slack 152968 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_internal_65 depth 143704 clear 212992 slack 69096 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos signing_key_87 depth 115207 clear 520192 slack 404793 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_prepared_44 depth 59344 clear 118784 slack 59248 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos signing_key_65 depth 76280 clear 323584 slack 247112 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_prepared_87 depth 100816 clear 184320 slack 83312 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_internal_prepared_44 depth 58816 clear 118784 slack 59776 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sk_is_well_formed_44 depth 72 clear 28672 slack 28408 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_internal_prepared_87 depth 100288 clear 184320 slack 83840 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_prepared_65 depth 78296 clear 147456 slack 68968 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos pk_from_sk_44 depth 54544 clear 102400 slack 47664 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sk_is_well_formed_87 depth 104 clear 36864 slack 36568 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_internal_prepared_65 depth 77768 clear 147456 slack 69496 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos pk_from_sk_87 depth 126832 clear 204800 slack 77776 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sk_is_well_formed_65 depth 88 clear 32768 slack 32488 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos pk_from_sk_65 depth 84048 clear 135168 slack 50928 residue 0 top64 0 below 0 OK
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+cell release: 24 of 24 rows OK, cargo test exit 0
+################ painted release-cgu1 (rustc 1.98.0 (88d9e12ae 2026-08-18))
+command:  cargo  test --release --config profile.release.package."ml-dsa-lean".codegen-units=1 --features zeroize --test zeroize_stack
+ZSTACK-ROW aarch64-macos keygen_87 depth 125872 clear 208896 slack 82832 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos keygen_44 depth 55408 clear 98304 slack 42704 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos keygen_65 depth 84208 clear 139264 slack 54864 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_44 depth 88080 clear 151552 slack 63280 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_87 depth 183087 clear 311296 slack 128017 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_internal_44 depth 87536 clear 147456 slack 59728 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_65 depth 124872 clear 212992 slack 87928 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_internal_87 depth 182544 clear 311296 slack 128560 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos signing_key_44 depth 55672 clear 204800 slack 148936 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_internal_65 depth 124328 clear 212992 slack 88472 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos signing_key_87 depth 123351 clear 520192 slack 396649 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_prepared_44 depth 59312 clear 118784 slack 59280 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos signing_key_65 depth 82400 clear 323584 slack 240992 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_prepared_87 depth 102096 clear 184320 slack 82032 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_internal_prepared_44 depth 58768 clear 118784 slack 59824 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_internal_prepared_87 depth 101552 clear 184320 slack 82576 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sk_is_well_formed_44 depth 16 clear 28672 slack 28464 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_prepared_65 depth 76648 clear 147456 slack 70616 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sk_is_well_formed_87 depth 64 clear 36864 slack 36608 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos pk_from_sk_44 depth 54528 clear 102400 slack 47680 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_internal_prepared_65 depth 76104 clear 147456 slack 71160 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos pk_from_sk_87 depth 126912 clear 204800 slack 77696 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sk_is_well_formed_65 depth 48 clear 32768 slack 32528 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos pk_from_sk_65 depth 84032 clear 135168 slack 50944 residue 0 top64 0 below 0 OK
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+cell release-cgu1: 24 of 24 rows OK, cargo test exit 0
+################ painted release-cgu2 (rustc 1.98.0 (88d9e12ae 2026-08-18))
+command:  cargo  test --release --config profile.release.package."ml-dsa-lean".codegen-units=2 --features zeroize --test zeroize_stack
+ZSTACK-ROW aarch64-macos keygen_87 depth 123320 clear 208896 slack 85384 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos keygen_44 depth 53088 clear 98304 slack 45024 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos keygen_65 depth 81880 clear 139264 slack 57192 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_44 depth 100608 clear 151552 slack 50752 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_87 depth 206576 clear 311296 slack 104528 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_internal_44 depth 100063 clear 147456 slack 47201 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_internal_87 depth 206032 clear 311296 slack 105072 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos signing_key_44 depth 51528 clear 204800 slack 153080 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_65 depth 144160 clear 212992 slack 68640 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos signing_key_87 depth 115112 clear 520192 slack 404888 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_prepared_44 depth 59280 clear 118784 slack 59312 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_internal_65 depth 143616 clear 212992 slack 69184 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_prepared_87 depth 101760 clear 184320 slack 82368 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_internal_prepared_44 depth 58736 clear 118784 slack 59856 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos signing_key_65 depth 76184 clear 323584 slack 247208 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sk_is_well_formed_44 depth 72 clear 28672 slack 28408 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_internal_prepared_87 depth 101216 clear 184320 slack 82912 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos pk_from_sk_44 depth 54512 clear 102400 slack 47696 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sk_is_well_formed_87 depth 104 clear 36864 slack 36568 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_prepared_65 depth 78256 clear 147456 slack 69008 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos pk_from_sk_87 depth 126800 clear 204800 slack 77808 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_internal_prepared_65 depth 77712 clear 147456 slack 69552 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sk_is_well_formed_65 depth 88 clear 32768 slack 32488 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos pk_from_sk_65 depth 84024 clear 135168 slack 50952 residue 0 top64 0 below 0 OK
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+cell release-cgu2: 24 of 24 rows OK, cargo test exit 0
+################ painted release-cgu4 (rustc 1.98.0 (88d9e12ae 2026-08-18))
+command:  cargo  test --release --config profile.release.package."ml-dsa-lean".codegen-units=4 --features zeroize --test zeroize_stack
+ZSTACK-ROW aarch64-macos keygen_44 depth 53120 clear 98304 slack 44992 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos keygen_65 depth 81880 clear 139264 slack 57192 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos keygen_87 depth 123312 clear 208896 slack 85392 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_44 depth 100704 clear 151552 slack 50656 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_87 depth 206688 clear 311296 slack 104416 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_internal_44 depth 100176 clear 147456 slack 47088 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_65 depth 144232 clear 212992 slack 68568 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_internal_87 depth 206160 clear 311296 slack 104944 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos signing_key_44 depth 51640 clear 204800 slack 152968 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_internal_65 depth 143704 clear 212992 slack 69096 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos signing_key_87 depth 115207 clear 520192 slack 404793 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_prepared_44 depth 59344 clear 118784 slack 59248 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos signing_key_65 depth 76280 clear 323584 slack 247112 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_prepared_87 depth 101824 clear 184320 slack 82304 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_internal_prepared_44 depth 58816 clear 118784 slack 59776 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sk_is_well_formed_44 depth 72 clear 28672 slack 28408 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_internal_prepared_87 depth 101296 clear 184320 slack 82832 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_prepared_65 depth 78296 clear 147456 slack 68968 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos pk_from_sk_44 depth 54528 clear 102400 slack 47680 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sk_is_well_formed_87 depth 104 clear 36864 slack 36568 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_internal_prepared_65 depth 77768 clear 147456 slack 69496 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos pk_from_sk_87 depth 126784 clear 204800 slack 77824 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sk_is_well_formed_65 depth 88 clear 32768 slack 32488 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos pk_from_sk_65 depth 84024 clear 135168 slack 50952 residue 0 top64 0 below 0 OK
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+cell release-cgu4: 24 of 24 rows OK, cargo test exit 0
+################ painted release-cgu8 (rustc 1.98.0 (88d9e12ae 2026-08-18))
+command:  cargo  test --release --config profile.release.package."ml-dsa-lean".codegen-units=8 --features zeroize --test zeroize_stack
+ZSTACK-ROW aarch64-macos keygen_87 depth 124488 clear 208896 slack 84216 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos keygen_65 depth 81960 clear 139264 slack 57112 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos keygen_44 depth 53168 clear 98304 slack 44944 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_87 depth 207744 clear 311296 slack 103360 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_44 depth 100720 clear 151552 slack 50640 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_internal_87 depth 207216 clear 311296 slack 103888 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_internal_44 depth 100192 clear 147456 slack 47072 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_65 depth 144288 clear 212992 slack 68512 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos signing_key_87 depth 115207 clear 520192 slack 404793 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos signing_key_44 depth 51640 clear 204800 slack 152968 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_internal_65 depth 143759 clear 212992 slack 69041 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_prepared_44 depth 59360 clear 118784 slack 59232 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_prepared_87 depth 102880 clear 184320 slack 81248 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos signing_key_65 depth 76280 clear 323584 slack 247112 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_internal_prepared_44 depth 58832 clear 118784 slack 59760 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_internal_prepared_87 depth 102352 clear 184320 slack 81776 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sk_is_well_formed_44 depth 72 clear 28672 slack 28408 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_prepared_65 depth 78352 clear 147456 slack 68912 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos pk_from_sk_44 depth 54544 clear 102400 slack 47664 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sk_is_well_formed_87 depth 104 clear 36864 slack 36568 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_internal_prepared_65 depth 77824 clear 147456 slack 69440 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos pk_from_sk_87 depth 127912 clear 204800 slack 76696 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sk_is_well_formed_65 depth 88 clear 32768 slack 32488 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos pk_from_sk_65 depth 84056 clear 135168 slack 50920 residue 0 top64 0 below 0 OK
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+cell release-cgu8: 24 of 24 rows OK, cargo test exit 0
+################ painted release-cgu32 (rustc 1.98.0 (88d9e12ae 2026-08-18))
+command:  cargo  test --release --config profile.release.package."ml-dsa-lean".codegen-units=32 --features zeroize --test zeroize_stack
+ZSTACK-ROW aarch64-macos keygen_44 depth 53168 clear 98304 slack 44944 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos keygen_65 depth 81960 clear 139264 slack 57112 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos keygen_87 depth 124488 clear 208896 slack 84216 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_44 depth 100720 clear 151552 slack 50640 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_87 depth 207744 clear 311296 slack 103360 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_internal_44 depth 100192 clear 147456 slack 47072 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_65 depth 144288 clear 212992 slack 68512 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_internal_87 depth 207216 clear 311296 slack 103888 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos signing_key_44 depth 51640 clear 204800 slack 152968 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_internal_65 depth 143759 clear 212992 slack 69041 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos signing_key_87 depth 115207 clear 520192 slack 404793 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_prepared_44 depth 59360 clear 118784 slack 59232 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos signing_key_65 depth 76280 clear 323584 slack 247112 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_prepared_87 depth 102880 clear 184320 slack 81248 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_internal_prepared_44 depth 58832 clear 118784 slack 59760 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sk_is_well_formed_44 depth 72 clear 28672 slack 28408 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_internal_prepared_87 depth 102352 clear 184320 slack 81776 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_prepared_65 depth 78352 clear 147456 slack 68912 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos pk_from_sk_44 depth 54544 clear 102400 slack 47664 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sk_is_well_formed_87 depth 104 clear 36864 slack 36568 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_internal_prepared_65 depth 77824 clear 147456 slack 69440 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos pk_from_sk_87 depth 127912 clear 204800 slack 76696 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sk_is_well_formed_65 depth 88 clear 32768 slack 32488 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos pk_from_sk_65 depth 84056 clear 135168 slack 50920 residue 0 top64 0 below 0 OK
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+cell release-cgu32: 24 of 24 rows OK, cargo test exit 0
+################ painted release-cgu64 (rustc 1.98.0 (88d9e12ae 2026-08-18))
+command:  cargo  test --release --config profile.release.package."ml-dsa-lean".codegen-units=64 --features zeroize --test zeroize_stack
+ZSTACK-ROW aarch64-macos keygen_44 depth 53168 clear 98304 slack 44944 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos keygen_87 depth 124488 clear 208896 slack 84216 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos keygen_65 depth 81960 clear 139264 slack 57112 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_44 depth 100720 clear 151552 slack 50640 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_87 depth 207744 clear 311296 slack 103360 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_internal_44 depth 100192 clear 147456 slack 47072 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_65 depth 144288 clear 212992 slack 68512 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_internal_87 depth 207216 clear 311296 slack 103888 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos signing_key_44 depth 51640 clear 204800 slack 152968 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos signing_key_87 depth 115207 clear 520192 slack 404793 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_internal_65 depth 143759 clear 212992 slack 69041 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_prepared_44 depth 59360 clear 118784 slack 59232 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos signing_key_65 depth 76280 clear 323584 slack 247112 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_prepared_87 depth 102880 clear 184320 slack 81248 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_internal_prepared_44 depth 58832 clear 118784 slack 59760 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sk_is_well_formed_44 depth 72 clear 28672 slack 28408 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_internal_prepared_87 depth 102352 clear 184320 slack 81776 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos pk_from_sk_44 depth 54544 clear 102400 slack 47664 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sk_is_well_formed_87 depth 104 clear 36864 slack 36568 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_prepared_65 depth 78352 clear 147456 slack 68912 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos pk_from_sk_87 depth 127912 clear 204800 slack 76696 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_internal_prepared_65 depth 77824 clear 147456 slack 69440 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sk_is_well_formed_65 depth 88 clear 32768 slack 32488 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos pk_from_sk_65 depth 84056 clear 135168 slack 50920 residue 0 top64 0 below 0 OK
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+cell release-cgu64: 24 of 24 rows OK, cargo test exit 0
+################ painted release-cgu128 (rustc 1.98.0 (88d9e12ae 2026-08-18))
+command:  cargo  test --release --config profile.release.package."ml-dsa-lean".codegen-units=128 --features zeroize --test zeroize_stack
+ZSTACK-ROW aarch64-macos keygen_44 depth 53168 clear 98304 slack 44944 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos keygen_65 depth 81960 clear 139264 slack 57112 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos keygen_87 depth 124488 clear 208896 slack 84216 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_44 depth 100720 clear 151552 slack 50640 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_87 depth 207744 clear 311296 slack 103360 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_internal_44 depth 100192 clear 147456 slack 47072 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_65 depth 144288 clear 212992 slack 68512 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_internal_87 depth 207216 clear 311296 slack 103888 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos signing_key_44 depth 51640 clear 204800 slack 152968 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_internal_65 depth 143759 clear 212992 slack 69041 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos signing_key_87 depth 115207 clear 520192 slack 404793 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_prepared_44 depth 59360 clear 118784 slack 59232 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos signing_key_65 depth 76280 clear 323584 slack 247112 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_prepared_87 depth 102880 clear 184320 slack 81248 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_internal_prepared_44 depth 58832 clear 118784 slack 59760 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sk_is_well_formed_44 depth 72 clear 28672 slack 28408 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_internal_prepared_87 depth 102352 clear 184320 slack 81776 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_prepared_65 depth 78352 clear 147456 slack 68912 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos pk_from_sk_44 depth 54544 clear 102400 slack 47664 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_internal_prepared_65 depth 77824 clear 147456 slack 69440 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sk_is_well_formed_87 depth 104 clear 36864 slack 36568 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sk_is_well_formed_65 depth 88 clear 32768 slack 32488 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos pk_from_sk_87 depth 127912 clear 204800 slack 76696 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos pk_from_sk_65 depth 84056 clear 135168 slack 50920 residue 0 top64 0 below 0 OK
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+cell release-cgu128: 24 of 24 rows OK, cargo test exit 0
+################ painted release-cgu256 (rustc 1.98.0 (88d9e12ae 2026-08-18))
+command:  cargo  test --release --config profile.release.package."ml-dsa-lean".codegen-units=256 --features zeroize --test zeroize_stack
+ZSTACK-ROW aarch64-macos keygen_87 depth 124488 clear 208896 slack 84216 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos keygen_44 depth 53168 clear 98304 slack 44944 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos keygen_65 depth 81960 clear 139264 slack 57112 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_44 depth 100720 clear 151552 slack 50640 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_87 depth 207744 clear 311296 slack 103360 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_internal_44 depth 100192 clear 147456 slack 47072 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_65 depth 144288 clear 212992 slack 68512 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_internal_87 depth 207216 clear 311296 slack 103888 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos signing_key_44 depth 51640 clear 204800 slack 152968 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_internal_65 depth 143759 clear 212992 slack 69041 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos signing_key_87 depth 115207 clear 520192 slack 404793 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_prepared_44 depth 59360 clear 118784 slack 59232 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos signing_key_65 depth 76280 clear 323584 slack 247112 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_prepared_87 depth 102880 clear 184320 slack 81248 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_internal_prepared_44 depth 58832 clear 118784 slack 59760 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sk_is_well_formed_44 depth 72 clear 28672 slack 28408 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_internal_prepared_87 depth 102352 clear 184320 slack 81776 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_prepared_65 depth 78352 clear 147456 slack 68912 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sk_is_well_formed_87 depth 104 clear 36864 slack 36568 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos pk_from_sk_44 depth 54544 clear 102400 slack 47664 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_internal_prepared_65 depth 77824 clear 147456 slack 69440 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos pk_from_sk_87 depth 127912 clear 204800 slack 76696 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sk_is_well_formed_65 depth 88 clear 32768 slack 32488 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos pk_from_sk_65 depth 84056 clear 135168 slack 50920 residue 0 top64 0 below 0 OK
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+cell release-cgu256: 24 of 24 rows OK, cargo test exit 0
+################ painted release-s (rustc 1.98.0 (88d9e12ae 2026-08-18))
+command:  cargo  test --release --config profile.release.package."ml-dsa-lean".opt-level="s" --features zeroize --test zeroize_stack
+ZSTACK-ROW aarch64-macos keygen_44 depth 53040 clear 98304 slack 45072 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos keygen_65 depth 81808 clear 139264 slack 57264 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos keygen_87 depth 124256 clear 208896 slack 84448 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_44 depth 101472 clear 151552 slack 49888 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_87 depth 210192 clear 311296 slack 100912 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_internal_44 depth 100944 clear 147456 slack 46320 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos signing_key_44 depth 51464 clear 204800 slack 153144 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_internal_87 depth 209664 clear 311296 slack 101440 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_65 depth 145376 clear 212992 slack 67424 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_prepared_44 depth 72576 clear 118784 slack 46016 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos signing_key_87 depth 115000 clear 520192 slack 405000 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_internal_65 depth 144848 clear 212992 slack 67952 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_prepared_87 depth 129072 clear 184320 slack 55056 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_internal_prepared_44 depth 72048 clear 118784 slack 46544 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos signing_key_65 depth 76088 clear 323584 slack 247304 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sk_is_well_formed_44 depth 2208 clear 28672 slack 26272 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_internal_prepared_87 depth 128544 clear 184320 slack 55584 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos pk_from_sk_44 depth 54272 clear 102400 slack 47936 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sk_is_well_formed_87 depth 2208 clear 36864 slack 34464 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos pk_from_sk_87 depth 127232 clear 204800 slack 77376 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_prepared_65 depth 97040 clear 147456 slack 50224 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_internal_prepared_65 depth 96512 clear 147456 slack 50752 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sk_is_well_formed_65 depth 2208 clear 32768 slack 30368 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos pk_from_sk_65 depth 83600 clear 135168 slack 51376 residue 0 top64 0 below 0 OK
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+cell release-s: 24 of 24 rows OK, cargo test exit 0
+################ painted release-z (rustc 1.98.0 (88d9e12ae 2026-08-18))
+command:  cargo  test --release --config profile.release.package."ml-dsa-lean".opt-level="z" --features zeroize --test zeroize_stack
+ZSTACK-ROW aarch64-macos keygen_44 depth 60008 clear 98304 slack 38104 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos keygen_65 depth 86928 clear 139264 slack 52144 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos keygen_87 depth 131424 clear 208896 slack 77280 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_44 depth 120575 clear 151552 slack 30785 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_87 depth 273359 clear 311296 slack 37745 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_internal_44 depth 120303 clear 147456 slack 26961 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos signing_key_44 depth 92520 clear 204800 slack 112088 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_65 depth 180368 clear 212992 slack 32432 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_internal_87 depth 273087 clear 311296 slack 38017 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_internal_65 depth 180096 clear 212992 slack 32704 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos signing_key_87 depth 162080 clear 520192 slack 357920 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_prepared_44 depth 67071 clear 118784 slack 51521 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos signing_key_65 depth 139672 clear 323584 slack 183720 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_prepared_87 depth 119487 clear 184320 slack 64641 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_internal_prepared_44 depth 66815 clear 118784 slack 51777 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sk_is_well_formed_44 depth 2208 clear 28672 slack 26272 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_internal_prepared_87 depth 119231 clear 184320 slack 64897 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos pk_from_sk_44 depth 58384 clear 102400 slack 43824 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sk_is_well_formed_87 depth 2208 clear 36864 slack 34464 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_prepared_65 depth 90000 clear 147456 slack 57264 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos pk_from_sk_87 depth 134431 clear 204800 slack 70177 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_internal_prepared_65 depth 89744 clear 147456 slack 57520 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sk_is_well_formed_65 depth 2208 clear 32768 slack 30368 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos pk_from_sk_65 depth 88736 clear 135168 slack 46240 residue 0 top64 0 below 0 OK
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+cell release-z: 24 of 24 rows OK, cargo test exit 0
+################ painted release-thin (rustc 1.98.0 (88d9e12ae 2026-08-18))
+command: CARGO_PROFILE_RELEASE_LTO=thin cargo  test --release  --features zeroize --test zeroize_stack
+ZSTACK-ROW aarch64-macos keygen_44 depth 53184 clear 98304 slack 44928 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos keygen_65 depth 81968 clear 139264 slack 57104 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos keygen_87 depth 123456 clear 208896 slack 85248 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_44 depth 100704 clear 151552 slack 50656 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_87 depth 205680 clear 311296 slack 105424 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_internal_44 depth 100176 clear 147456 slack 47088 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_65 depth 144232 clear 212992 slack 68568 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_internal_87 depth 205152 clear 311296 slack 105952 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos signing_key_44 depth 51640 clear 204800 slack 152968 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_internal_65 depth 143704 clear 212992 slack 69096 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos signing_key_87 depth 115207 clear 520192 slack 404793 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_prepared_44 depth 59344 clear 118784 slack 59248 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos signing_key_65 depth 76280 clear 323584 slack 247112 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_prepared_87 depth 100816 clear 184320 slack 83312 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_internal_prepared_44 depth 58816 clear 118784 slack 59776 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sk_is_well_formed_44 depth 72 clear 28672 slack 28408 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_internal_prepared_87 depth 100288 clear 184320 slack 83840 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_prepared_65 depth 78296 clear 147456 slack 68968 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos pk_from_sk_44 depth 54544 clear 102400 slack 47664 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sk_is_well_formed_87 depth 104 clear 36864 slack 36568 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_internal_prepared_65 depth 77768 clear 147456 slack 69496 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos pk_from_sk_87 depth 126832 clear 204800 slack 77776 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sk_is_well_formed_65 depth 88 clear 32768 slack 32488 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos pk_from_sk_65 depth 84048 clear 135168 slack 50928 residue 0 top64 0 below 0 OK
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+cell release-thin: 24 of 24 rows OK, cargo test exit 0
+################ painted release-fat (rustc 1.98.0 (88d9e12ae 2026-08-18))
+command: CARGO_PROFILE_RELEASE_LTO=fat CARGO_PROFILE_RELEASE_CODEGEN_UNITS=1 cargo  test --release  --features zeroize --test zeroize_stack
+ZSTACK-ROW aarch64-macos keygen_44 depth 55391 clear 98304 slack 42721 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos keygen_65 depth 84192 clear 139264 slack 54880 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos keygen_87 depth 125775 clear 208896 slack 82929 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_44 depth 88032 clear 151552 slack 63328 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_87 depth 183032 clear 311296 slack 128072 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_internal_44 depth 87520 clear 147456 slack 59744 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_65 depth 124864 clear 212992 slack 87936 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_internal_87 depth 182520 clear 311296 slack 128584 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos signing_key_44 depth 51576 clear 204800 slack 153032 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_internal_65 depth 124320 clear 212992 slack 88480 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos signing_key_87 depth 115160 clear 520192 slack 404840 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_prepared_44 depth 59264 clear 118784 slack 59328 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos signing_key_65 depth 76256 clear 323584 slack 247136 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_prepared_87 depth 102040 clear 184320 slack 82088 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_internal_prepared_44 depth 58752 clear 118784 slack 59840 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sk_is_well_formed_44 depth 8 clear 28672 slack 28472 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_internal_prepared_87 depth 101528 clear 184320 slack 82600 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos pk_from_sk_44 depth 54352 clear 102400 slack 47856 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_prepared_65 depth 76640 clear 147456 slack 70624 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sk_is_well_formed_87 depth 40 clear 36864 slack 36632 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_internal_prepared_65 depth 76096 clear 147456 slack 71168 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos pk_from_sk_87 depth 126456 clear 204800 slack 78152 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sk_is_well_formed_65 depth 24 clear 32768 slack 32552 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos pk_from_sk_65 depth 83760 clear 135168 slack 51216 residue 0 top64 0 below 0 OK
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+cell release-fat: 24 of 24 rows OK, cargo test exit 0
+################ painted nearcore (rustc 1.95.0 (59807616e 2026-04-14))
+command: CARGO_PROFILE_RELEASE_OVERFLOW_CHECKS=true CARGO_PROFILE_RELEASE_LTO=fat CARGO_PROFILE_RELEASE_CODEGEN_UNITS=1 cargo +1.95.0 test --release  --features zeroize --test zeroize_stack
+ZSTACK-ROW aarch64-macos keygen_65 depth 84176 clear 139264 slack 54896 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos keygen_44 depth 55375 clear 98304 slack 42737 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos keygen_87 depth 125776 clear 208896 slack 82928 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_44 depth 88016 clear 151552 slack 63344 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_87 depth 183048 clear 311296 slack 128056 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_65 depth 124872 clear 212992 slack 87928 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_internal_44 depth 87504 clear 147456 slack 59760 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_internal_87 depth 182536 clear 311296 slack 128568 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_internal_65 depth 124328 clear 212992 slack 88472 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos signing_key_44 depth 51576 clear 204800 slack 153032 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos signing_key_87 depth 115159 clear 520192 slack 404841 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos signing_key_65 depth 76264 clear 323584 slack 247128 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_prepared_44 depth 59247 clear 118784 slack 59345 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_prepared_87 depth 102056 clear 184320 slack 82072 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_internal_prepared_44 depth 58735 clear 118784 slack 59857 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_prepared_65 depth 76648 clear 147456 slack 70616 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_internal_prepared_87 depth 101544 clear 184320 slack 82584 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sk_is_well_formed_44 depth 8 clear 28672 slack 28472 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_internal_prepared_65 depth 76104 clear 147456 slack 71160 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sk_is_well_formed_87 depth 40 clear 36864 slack 36632 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos pk_from_sk_44 depth 54351 clear 102400 slack 47857 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos pk_from_sk_87 depth 126456 clear 204800 slack 78152 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sk_is_well_formed_65 depth 24 clear 32768 slack 32552 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos pk_from_sk_65 depth 83760 clear 135168 slack 51216 residue 0 top64 0 below 0 OK
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+cell nearcore: 24 of 24 rows OK, cargo test exit 0
+################ painted nightly-dev (rustc 1.101.0-nightly (ea137335b 2026-10-05))
+command:  cargo +nightly-2026-10-06 test   --features zeroize --test zeroize_stack
+ZSTACK-ROW aarch64-macos keygen_44 depth 85992 clear 98304 slack 12120 residue 0 top64 0 below 20 FAIL-ENVELOPE
+ZSTACK-ROW aarch64-macos keygen_65 depth 114792 clear 139264 slack 24280 residue 0 top64 0 below 20 OK
+ZSTACK-ROW aarch64-macos keygen_87 depth 156712 clear 208896 slack 51992 residue 0 top64 0 below 20 OK
+ZSTACK-ROW aarch64-macos sign_44 depth 129776 clear 151552 slack 21584 residue 0 top64 0 below 20 OK
+ZSTACK-ROW aarch64-macos sign_87 depth 244800 clear 311296 slack 66304 residue 0 top64 0 below 20 OK
+ZSTACK-ROW aarch64-macos sign_internal_44 depth 128944 clear 147456 slack 18320 residue 0 top64 0 below 20 OK
+ZSTACK-ROW aarch64-macos sign_internal_87 depth 243984 clear 311296 slack 67120 residue 0 top64 0 below 20 OK
+ZSTACK-ROW aarch64-macos sign_65 depth 176111 clear 212992 slack 36689 residue 0 top64 0 below 20 OK
+ZSTACK-ROW aarch64-macos signing_key_44 depth 173000 clear 204800 slack 31608 residue 0 top64 0 below 20 OK
+ZSTACK-ROW aarch64-macos signing_key_87 depth 416399 clear 520192 slack 103601 residue 0 top64 0 below 20 OK
+ZSTACK-ROW aarch64-macos sign_internal_65 depth 175296 clear 212992 slack 37504 residue 0 top64 0 below 20 OK
+ZSTACK-ROW aarch64-macos sign_prepared_44 depth 100768 clear 118784 slack 17824 residue 0 top64 0 below 20 OK
+ZSTACK-ROW aarch64-macos sign_prepared_87 depth 163568 clear 184320 slack 20560 residue 0 top64 0 below 20 OK
+ZSTACK-ROW aarch64-macos signing_key_65 depth 261080 clear 323584 slack 62312 residue 0 top64 0 below 20 OK
+ZSTACK-ROW aarch64-macos sign_internal_prepared_44 depth 99936 clear 118784 slack 18656 residue 0 top64 0 below 20 OK
+ZSTACK-ROW aarch64-macos sign_internal_prepared_87 depth 162736 clear 184320 slack 21392 residue 0 top64 0 below 20 OK
+ZSTACK-ROW aarch64-macos sk_is_well_formed_44 depth 3704 clear 28672 slack 24776 residue 0 top64 0 below 20 OK
+ZSTACK-ROW aarch64-macos sk_is_well_formed_87 depth 3704 clear 36864 slack 32968 residue 0 top64 0 below 20 OK
+ZSTACK-ROW aarch64-macos pk_from_sk_44 depth 86576 clear 102400 slack 15632 residue 0 top64 0 below 20 FAIL-ENVELOPE
+ZSTACK-ROW lines)
+ZSTACK-ROW aarch64-macos sign_prepared_65 depth 127647 clear 147456 slack 19617 residue 0 top64 0 below 20 OK
+ZSTACK-ROW aarch64-macos sign_internal_prepared_65 depth 126832 clear 147456 slack 20432 residue 0 top64 0 below 20 OK
+ZSTACK-ROW aarch64-macos sk_is_well_formed_65 depth 3704 clear 32768 slack 28872 residue 0 top64 0 below 20 OK
+ZSTACK-ROW aarch64-macos pk_from_sk_87 depth 175152 clear 204800 slack 29456 residue 0 top64 0 below 20 OK
+ZSTACK-ROW aarch64-macos pk_from_sk_65 depth 122672 clear 135168 slack 12304 residue 0 top64 0 below 20 FAIL-ENVELOPE
+ZSTACK-ROW lines)
+test result: FAILED. 3 passed; 2 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.82s
+error: test failed, to rerun pass `--test zeroize_stack`
+cell nightly-dev: 21 of 24 rows OK, cargo test exit 101
+################ painted nightly-o1 (rustc 1.101.0-nightly (ea137335b 2026-10-05))
+command:  cargo +nightly-2026-10-06 test  --config profile.dev.package."ml-dsa-lean".opt-level=1 --features zeroize --test zeroize_stack
+ZSTACK-ROW aarch64-macos keygen_44 depth 53112 clear 98304 slack 45000 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos keygen_65 depth 81848 clear 139264 slack 57224 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos keygen_87 depth 124408 clear 208896 slack 84296 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_44 depth 102552 clear 151552 slack 48808 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_87 depth 211304 clear 311296 slack 99800 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_65 depth 146456 clear 212992 slack 66344 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_internal_44 depth 102024 clear 147456 slack 45240 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_internal_87 depth 210776 clear 311296 slack 100328 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_internal_65 depth 145928 clear 212992 slack 66872 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos signing_key_44 depth 47416 clear 204800 slack 157192 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos signing_key_87 depth 110976 clear 520192 slack 409024 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos signing_key_65 depth 72064 clear 323584 slack 251328 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_prepared_44 depth 73640 clear 118784 slack 44952 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_prepared_87 depth 130152 clear 184320 slack 53976 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_internal_prepared_44 depth 73112 clear 118784 slack 45480 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_prepared_65 depth 98104 clear 147456 slack 49160 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_internal_prepared_87 depth 129624 clear 184320 slack 54504 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_internal_prepared_65 depth 97576 clear 147456 slack 49688 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sk_is_well_formed_44 depth 2216 clear 28672 slack 26264 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sk_is_well_formed_87 depth 2216 clear 36864 slack 34456 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sk_is_well_formed_65 depth 2216 clear 32768 slack 30360 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos pk_from_sk_44 depth 54344 clear 102400 slack 47864 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos pk_from_sk_87 depth 127368 clear 204800 slack 77240 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos pk_from_sk_65 depth 83688 clear 135168 slack 51288 residue 0 top64 0 below 0 OK
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.13s
+cell nightly-o1: 24 of 24 rows OK, cargo test exit 0
+################ painted nightly-release (rustc 1.101.0-nightly (ea137335b 2026-10-05))
+command:  cargo +nightly-2026-10-06 test --release  --features zeroize --test zeroize_stack
+ZSTACK-ROW aarch64-macos keygen_44 depth 53184 clear 98304 slack 44928 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos keygen_87 depth 123456 clear 208896 slack 85248 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos keygen_65 depth 81968 clear 139264 slack 57104 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_44 depth 100720 clear 151552 slack 50640 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_87 depth 205680 clear 311296 slack 105424 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_internal_44 depth 100192 clear 147456 slack 47072 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_65 depth 144248 clear 212992 slack 68552 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_internal_87 depth 205152 clear 311296 slack 105952 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos signing_key_44 depth 51624 clear 204800 slack 152984 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_internal_65 depth 143720 clear 212992 slack 69080 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos signing_key_87 depth 115193 clear 520192 slack 404807 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_prepared_44 depth 59360 clear 118784 slack 59232 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos signing_key_65 depth 76265 clear 323584 slack 247127 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_prepared_87 depth 100816 clear 184320 slack 83312 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_internal_prepared_44 depth 58832 clear 118784 slack 59760 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_internal_prepared_87 depth 100288 clear 184320 slack 83840 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sk_is_well_formed_44 depth 72 clear 28672 slack 28408 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_prepared_65 depth 78312 clear 147456 slack 68952 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sk_is_well_formed_87 depth 104 clear 36864 slack 36568 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos pk_from_sk_44 depth 62751 clear 102400 slack 39457 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos pk_from_sk_87 depth 144583 clear 204800 slack 60025 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sign_internal_prepared_65 depth 77784 clear 147456 slack 69480 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos sk_is_well_formed_65 depth 88 clear 32768 slack 32488 residue 0 top64 0 below 0 OK
+ZSTACK-ROW aarch64-macos pk_from_sk_65 depth 96816 clear 135168 slack 38160 residue 0 top64 0 below 0 OK
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+cell nightly-release: 24 of 24 rows OK, cargo test exit 0
+SWEEP FAIL: see the cells above

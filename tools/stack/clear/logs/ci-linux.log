@@ -1,0 +1,1099 @@
+
+=== STEP test-zeroize: step_test_zeroize ===
+NOTE: skipping the 12 stack_residue_attempt_* scans (they fail at opt-level 0, see the header of this script and Z-1 in docs/assurance.md); running the other 15 scans and the other tests
+   Compiling libc v0.2.191
+   Compiling cmov v0.5.4
+   Compiling find-msvc-tools v0.1.15
+   Compiling typenum v1.20.1
+   Compiling shlex v2.0.1
+   Compiling proc-macro2 v1.0.107
+   Compiling cfg-if v1.0.5
+   Compiling pkg-config v0.3.34
+   Compiling fs_extra v1.3.0
+   Compiling quote v1.0.47
+   Compiling unicode-ident v1.0.27
+   Compiling autocfg v1.5.1
+   Compiling dunce v1.0.5
+   Compiling serde_core v1.0.229
+   Compiling zmij v1.0.23
+   Compiling crc32fast v1.5.3
+   Compiling aws-lc-rs v1.18.2
+   Compiling simd-adler32 v0.3.10
+   Compiling serde_json v1.0.154
+   Compiling adler2 v2.0.1
+   Compiling zeroize v1.9.1
+   Compiling sponge-cursor v0.1.0
+   Compiling serde v1.0.229
+   Compiling memchr v2.8.3
+   Compiling untrusted v0.7.1
+   Compiling itoa v1.0.18
+   Compiling ctutils v0.4.7
+   Compiling num-traits v0.2.19
+   Compiling keccak v0.2.2
+   Compiling miniz_oxide v0.9.1
+   Compiling ml-dsa-lean v0.2.2 (/data/rx/snap/ml_dsa_verified-4092292cb8-expanda-v2-S-ci)
+   Compiling hybrid-array v0.4.15
+   Compiling crypto-common v0.2.2
+   Compiling digest v0.11.3
+   Compiling jobserver v0.1.35
+   Compiling flate2 v1.1.10
+   Compiling shake v0.1.0
+   Compiling signature v3.0.0
+   Compiling cc v1.11.0
+   Compiling cmake v0.1.58
+   Compiling aws-lc-sys v0.46.0
+   Compiling module-lattice v0.2.3
+   Compiling ml-dsa v0.1.1 (https://github.com/RustCrypto/signatures?rev=a3690c4a0bd861fcf2bde0e38b3609e86c3fe89e#a3690c4a)
+   Compiling syn v3.0.9
+   Compiling serde_derive v1.0.229
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 8.65s
+     Running unittests src/lib.rs (target/debug/deps/ml_dsa_lean-6c5197367cd7cd87)
+
+running 5 tests
+test sampling::boundary_tests::cands8_reads_each_candidate_from_the_right_bits ... ok
+test sampling::boundary_tests::first_256_keeps_word_255_and_drops_256 ... ok
+test verify::tests::prefix_eq_compares_exactly_len_bytes ... ok
+test sampling::boundary_tests::lane_step_stops_exactly_at_256 ... ok
+test sampling::boundary_tests::block_parse_matches_scalar_on_boundary_candidates ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/acvp.rs (target/debug/deps/acvp-d6f693260d03330f)
+
+running 4 tests
+test sig_ver ... ok
+test key_gen ... ok
+test vectors_parse ... ok
+test sig_gen ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.83s
+
+     Running tests/api.rs (target/debug/deps/api-8e7aa13fd237969e)
+
+running 3 tests
+test api_44_matches_upstream ... ok
+test api_65_matches_upstream ... ok
+test api_87_matches_upstream ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 4.58s
+
+     Running tests/awslc_diff.rs (target/debug/deps/awslc_diff-34abd4301e7af819)
+
+running 9 tests
+test awslc_lengths ... ok
+test awslc_keygen_and_key_import ... ok
+test awslc_hint_encoding ... ok
+test awslc_valid_cross_signing ... ok
+mbx[progress]: 15s elapsed; 261 hits, 209 misses, 12 bypassed, 16 not looked up; ~19.07s compiler work saved
+test awslc_wycheproof ... ok
+test awslc_edge_keys ... ok
+test awslc_z_bound_and_omega ... ok
+test awslc_ctilde ... ok
+mbx[progress]: 30s elapsed; 261 hits, 209 misses, 12 bypassed, 16 not looked up; ~19.07s compiler work saved
+test awslc_bit_flips ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 20.24s
+
+     Running tests/diff.rs (target/debug/deps/diff-519a9268e6618148)
+
+running 1 test
+test sign_internal_matches_upstream ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.41s
+
+     Running tests/fast_verify.rs (target/debug/deps/fast_verify-bc22020173573d40)
+
+running 4 tests
+test build_has_avx2_when_required ... ok
+test acvp_sigver_through_every_path ... ok
+test random_keys_and_messages_agree_with_scalar ... ok
+test wycheproof_verify_through_every_path ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 5.17s
+
+     Running tests/fast_verify_tr.rs (target/debug/deps/fast_verify_tr-d2061f84305ac37a)
+
+running 2 tests
+test parameter_set_shapes ... ok
+test every_length_around_the_block_edges ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.01s
+
+     Running tests/fast_verify_x4.rs (target/debug/deps/fast_verify_x4-47e31948e113c4a3)
+
+running 1 test
+test x4_matches_scalar ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.37s
+
+     Running tests/keccak4.rs (target/debug/deps/keccak4-f4d726615aee40f5)
+
+running 1 test
+mbx[progress]: 45s elapsed; 261 hits, 209 misses, 12 bypassed, 16 not looked up; ~19.07s compiler work saved
+test x4_matches_four_scalar_permutations ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.38s
+
+     Running tests/keccak4_long.rs (target/debug/deps/keccak4_long-26346628cea5b535)
+
+running 1 test
+test x4_permutation_equals_four_scalar_permutations ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 9.95s
+
+     Running tests/keygen.rs (target/debug/deps/keygen-c575b28d12822237)
+
+running 1 test
+test keygen_internal_matches_upstream ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.74s
+
+     Running tests/leaf.rs (target/debug/deps/leaf-bb352ec898332394)
+
+running 12 tests
+test coeff_from_half_byte_naive ... ok
+test hint_unpack_bottom_cases ... ok
+test hint_unpack_alg21_corner_cases ... ok
+test hint_roundtrip ... ok
+test rej_bounded_poly_discard_path ... ok
+test bit_unpack_pub_matches_bit_unpack ... ok
+test power2round_naive ... ok
+test sig_decode_no_panic ... ok
+test encode_decode_roundtrips_and_expand_s ... ok
+mbx[progress]: 1m elapsed; 261 hits, 209 misses, 12 bypassed, 16 not looked up; ~19.07s compiler work saved
+test poly_use_hint_pub_matches_poly_use_hint_exhaustive ... ok
+test decompose_and_use_hint_exhaustive ... ok
+mbx[progress]: 1m 15s elapsed; 261 hits, 209 misses, 12 bypassed, 16 not looked up; ~19.07s compiler work saved
+test hint_region_differential_vs_upstream ... ok
+
+test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 31.62s
+
+     Running tests/mutants.rs (target/debug/deps/mutants-d6ee05d24438e39f)
+
+running 5 tests
+test infinity_norm_boundary ... ok
+test sign_loop_guard_allows_the_last_attempt ... ok
+test hint_bit_unpack_rejects_count_above_omega ... ok
+test verify_rejects_flipped_last_byte_of_c_tilde ... ok
+mbx[progress]: 1m 30s elapsed; 261 hits, 209 misses, 12 bypassed, 16 not looked up; ~19.07s compiler work saved
+mbx[progress]: 1m 45s elapsed; 261 hits, 209 misses, 12 bypassed, 16 not looked up; ~19.07s compiler work saved
+mbx[progress]: 2m elapsed; 261 hits, 209 misses, 12 bypassed, 16 not looked up; ~19.07s compiler work saved
+test verify_rejects_z_norm_exactly_gamma1_minus_beta ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 36.20s
+
+     Running tests/ntt_fast.rs (target/debug/deps/ntt_fast-274ceb557dced5d7)
+
+running 5 tests
+test tables_match_their_definition ... ok
+test multiply_ntt_matches_reference ... ok
+test ntt_matches_reference ... ok
+test mul_mont_exact ... ok
+test mul_shoup_exact ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.66s
+
+     Running tests/pk_from_sk.rs (target/debug/deps/pk_from_sk-2de269658d38fd0d)
+
+running 8 tests
+test degenerate_keys_are_rejected ... ok
+test out_of_range_s1_or_s2_is_rejected_and_agrees_with_the_range_check ... ok
+test sign_does_not_call_it ... ok
+test derived_pk_verifies_signatures ... ok
+test honest_keys_give_back_keygens_pk ... ok
+test key_k_is_a_free_seed_and_is_accepted ... ok
+test bit_flips_in_s1_or_s2_are_rejected ... ok
+test every_single_bit_flip_of_rho_tr_t0_is_rejected ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 17.83s
+
+     Running tests/prepared.rs (target/debug/deps/prepared-e1af306840be93d4)
+
+running 30 tests
+test p44::size_matches_the_documented_value ... ok
+test p65::size_matches_the_documented_value ... ok
+test p87::size_matches_the_documented_value ... ok
+test s44::malformed_secret_keys_behave_alike ... ok
+test s44::size_matches_the_documented_value ... ok
+test s65::malformed_secret_keys_behave_alike ... ok
+test s65::size_matches_the_documented_value ... ok
+test s87::malformed_secret_keys_behave_alike ... ok
+test p44::random_public_keys_and_signatures ... ok
+test s87::size_matches_the_documented_value ... ok
+test p65::random_public_keys_and_signatures ... ok
+test p87::random_public_keys_and_signatures ... ok
+test p44::one_prepared_key_serves_many_signatures_and_clones_alike ... ok
+test p44::internal_signatures_verify_prepared ... ok
+test p87::one_prepared_key_serves_many_signatures_and_clones_alike ... ok
+test p87::internal_signatures_verify_prepared ... ok
+test p65::internal_signatures_verify_prepared ... ok
+test s44::two_prepared_keys_do_not_interfere ... ok
+test s44::one_prepared_key_serves_many_signatures ... ok
+test s87::two_prepared_keys_do_not_interfere ... ok
+test s65::two_prepared_keys_do_not_interfere ... ok
+test s44::prepared_equals_unprepared ... ok
+test s87::one_prepared_key_serves_many_signatures ... ok
+test p65::one_prepared_key_serves_many_signatures_and_clones_alike ... ok
+test s65::one_prepared_key_serves_many_signatures ... ok
+test s87::prepared_equals_unprepared ... ok
+test s65::prepared_equals_unprepared ... ok
+test p44::prepared_equals_unprepared ... ok
+test p65::prepared_equals_unprepared ... ok
+test p87::prepared_equals_unprepared ... ok
+
+test result: ok. 30 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 10.22s
+
+     Running tests/random_diff.rs (target/debug/deps/random_diff-a1922b0f020f1b9e)
+
+running 3 tests
+test sign_verify_matches_upstream ... ok
+test keygen_matches_upstream ... ok
+test sign_many_matches_upstream ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 20.45s
+
+     Running tests/readme_example.rs (target/debug/deps/readme_example-f9f30da80652db87)
+
+running 2 tests
+test readme_contains_the_example ... ok
+test readme_example_runs ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests/shake_kat.rs (target/debug/deps/shake_kat-87c2a8492db53359)
+
+running 2 tests
+test shake_incremental_squeeze_matches_one_shot ... ok
+test shake_matches_lean_kats ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/shake_lanes.rs (target/debug/deps/shake_lanes-ef3554845b6d35f3)
+
+running 1 test
+test lane_sponge_matches_byte_reference ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.59s
+
+     Running tests/sk_well_formed.rs (target/debug/deps/sk_well_formed-538c969e61ba4c57)
+
+running 6 tests
+test sign_does_not_call_the_check ... ok
+test t0_and_header_bytes_do_not_matter ... ok
+test boundary_values_are_accepted ... ok
+test out_of_range_s1_or_s2_field_is_rejected ... ok
+test honest_keys_are_well_formed ... ok
+test agrees_with_upstream_decoder ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.48s
+
+     Running tests/verify.rs (target/debug/deps/verify-4e5d5dbd79b2d46f)
+
+running 5 tests
+test wrong_length_pk_and_sig_return_false ... ok
+mbx[progress]: 3m elapsed; 261 hits, 209 misses, 12 bypassed, 16 not looked up; ~19.07s compiler work saved
+test no_panic_random_bytes ... ok
+test agrees_with_upstream_44 ... ok
+test agrees_with_upstream_65 ... ok
+test agrees_with_upstream_87 ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 28.99s
+
+     Running tests/verify_arith.rs (target/debug/deps/verify_arith-c36dda76798cb867)
+
+running 5 tests
+test montgomery_constants ... ok
+test bit_pack_pub_matches_bit_pack ... ok
+test mac_row_mont_pub_matches_matrix_vector_row ... ok
+test ntt_pub_matches_ntt ... ok
+test vec_norm_lt_pub_matches_vec_infinity_norm ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.43s
+
+     Running tests/wycheproof.rs (target/debug/deps/wycheproof-15e78b412817d22e)
+
+running 3 tests
+test vectors_parse ... ok
+test ours ... ok
+mbx[progress]: 4m elapsed; 261 hits, 209 misses, 12 bypassed, 16 not looked up; ~19.07s compiler work saved
+test oracle ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 37.52s
+
+     Running tests/zeroize.rs (target/debug/deps/zeroize-a400af96b60277db)
+
+running 19 tests
+test ml_dsa_44::signing_key_drop_wipes ... ok
+test shake_wipe_zeroes_the_sponge ... ok
+test ml_dsa_65::signing_key_drop_wipes ... ok
+test ml_dsa_87::signing_key_drop_wipes ... ok
+test ml_dsa_44::stack_residue_pk_from_sk ... ok
+test ml_dsa_44::stack_residue_keygen ... ok
+test ml_dsa_44::stack_residue_signing_key ... ok
+test ml_dsa_65::stack_residue_signing_key ... ok
+test ml_dsa_65::stack_residue_pk_from_sk ... ok
+test ml_dsa_87::stack_residue_keygen ... ok
+test ml_dsa_87::stack_residue_signing_key ... ok
+test ml_dsa_65::stack_residue_keygen ... ok
+test ml_dsa_87::stack_residue_pk_from_sk ... ok
+test ml_dsa_44::stack_residue_sign_prepared ... ok
+test ml_dsa_44::stack_residue_sign ... ok
+test ml_dsa_65::stack_residue_sign_prepared ... ok
+test ml_dsa_87::stack_residue_sign ... ok
+test ml_dsa_65::stack_residue_sign ... ok
+test ml_dsa_87::stack_residue_sign_prepared ... ok
+
+test result: ok. 19 passed; 0 failed; 0 ignored; 0 measured; 12 filtered out; finished in 45.16s
+
+     Running tests/zeroize_stack.rs (target/debug/deps/zeroize_stack-6edca0c663198f5f)
+
+running 5 tests
+test through_a_function_pointer_the_wrapper_frame_keeps_the_result ... ok
+test wrappers_return_what_the_shims_return ... ok
+test scan_44 ... ok
+test scan_87 ... ok
+test scan_65 ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.62s
+
+   Doc-tests ml_dsa_lean
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+mbx[cache]: 261 hits, 209 misses, 16 not looked up, 13 bypassed; 0 B downloaded, 0 B uploaded, 348.1 MiB stored locally
+mbx[savings]: found 8.0 TiB logical of target/ whose checkouts left long ago. the estate has been settled.
+STEP-RESULT test-zeroize PASS (290s)
+
+=== STEP test-zeroize-release: step_test_zeroize_release ===
+   Compiling libc v0.2.191
+   Compiling cmov v0.5.4
+   Compiling typenum v1.20.1
+   Compiling shlex v2.0.1
+   Compiling find-msvc-tools v0.1.15
+   Compiling proc-macro2 v1.0.107
+   Compiling autocfg v1.5.1
+   Compiling quote v1.0.47
+   Compiling unicode-ident v1.0.27
+   Compiling pkg-config v0.3.34
+   Compiling fs_extra v1.3.0
+   Compiling cfg-if v1.0.5
+   Compiling dunce v1.0.5
+   Compiling serde_core v1.0.229
+   Compiling crc32fast v1.5.3
+   Compiling zmij v1.0.23
+   Compiling serde v1.0.229
+   Compiling zeroize v1.9.1
+   Compiling simd-adler32 v0.3.10
+   Compiling adler2 v2.0.1
+   Compiling serde_json v1.0.154
+   Compiling sponge-cursor v0.1.0
+   Compiling aws-lc-rs v1.18.2
+   Compiling untrusted v0.7.1
+   Compiling itoa v1.0.18
+   Compiling memchr v2.8.3
+   Compiling ctutils v0.4.7
+   Compiling keccak v0.2.2
+   Compiling num-traits v0.2.19
+   Compiling miniz_oxide v0.9.1
+   Compiling ml-dsa-lean v0.2.2 (/data/rx/snap/ml_dsa_verified-4092292cb8-expanda-v2-S-ci)
+   Compiling hybrid-array v0.4.15
+   Compiling crypto-common v0.2.2
+   Compiling flate2 v1.1.10
+   Compiling digest v0.11.3
+   Compiling jobserver v0.1.35
+   Compiling signature v3.0.0
+   Compiling shake v0.1.0
+   Compiling cc v1.11.0
+   Compiling cmake v0.1.58
+   Compiling aws-lc-sys v0.46.0
+   Compiling module-lattice v0.2.3
+   Compiling ml-dsa v0.1.1 (https://github.com/RustCrypto/signatures?rev=a3690c4a0bd861fcf2bde0e38b3609e86c3fe89e#a3690c4a)
+   Compiling syn v3.0.9
+   Compiling serde_derive v1.0.229
+mbx[warning]: build-script result was not stored: local action key already has a different result
+    Finished `release` profile [optimized] target(s) in 8.07s
+     Running unittests src/lib.rs (target/release/deps/ml_dsa_lean-ea5bd17d0b6120f9)
+
+running 5 tests
+test sampling::boundary_tests::cands8_reads_each_candidate_from_the_right_bits ... ok
+test sampling::boundary_tests::first_256_keeps_word_255_and_drops_256 ... ok
+test sampling::boundary_tests::lane_step_stops_exactly_at_256 ... ok
+test verify::tests::prefix_eq_compares_exactly_len_bytes ... ok
+test sampling::boundary_tests::block_parse_matches_scalar_on_boundary_candidates ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/acvp.rs (target/release/deps/acvp-5c13e19af0f0593a)
+
+running 4 tests
+test sig_ver ... ok
+test key_gen ... ok
+test vectors_parse ... ok
+test sig_gen ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
+
+     Running tests/api.rs (target/release/deps/api-230d7d7691cfb596)
+
+running 3 tests
+test api_44_matches_upstream ... ok
+test api_65_matches_upstream ... ok
+test api_87_matches_upstream ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.13s
+
+     Running tests/awslc_diff.rs (target/release/deps/awslc_diff-93f2282365fcfc25)
+
+running 9 tests
+test awslc_lengths ... ok
+test awslc_wycheproof ... ok
+test awslc_keygen_and_key_import ... ok
+mbx[progress]: 15s elapsed; 318 hits, 28 misses, 135 bypassed, 12 not looked up; ~23.25s compiler work saved
+test awslc_valid_cross_signing ... ok
+test awslc_edge_keys ... ok
+mbx[progress]: 30s elapsed; 318 hits, 28 misses, 135 bypassed, 12 not looked up; ~23.25s compiler work saved
+mbx[progress]: 45s elapsed; 318 hits, 28 misses, 135 bypassed, 12 not looked up; ~23.25s compiler work saved
+test awslc_z_bound_and_omega ... ok
+test awslc_hint_encoding ... ok
+mbx[progress]: 1m elapsed; 318 hits, 28 misses, 135 bypassed, 12 not looked up; ~23.25s compiler work saved
+test awslc_bit_flips has been running for over 60 seconds
+test awslc_ctilde has been running for over 60 seconds
+mbx[progress]: 1m 15s elapsed; 318 hits, 28 misses, 135 bypassed, 12 not looked up; ~23.25s compiler work saved
+test awslc_ctilde ... ok
+mbx[progress]: 1m 30s elapsed; 318 hits, 28 misses, 135 bypassed, 12 not looked up; ~23.25s compiler work saved
+mbx[progress]: 1m 45s elapsed; 318 hits, 28 misses, 135 bypassed, 12 not looked up; ~23.25s compiler work saved
+mbx[progress]: 2m elapsed; 318 hits, 28 misses, 135 bypassed, 12 not looked up; ~23.25s compiler work saved
+mbx[progress]: 3m elapsed; 318 hits, 28 misses, 135 bypassed, 12 not looked up; ~23.25s compiler work saved
+mbx[progress]: 4m elapsed; 318 hits, 28 misses, 135 bypassed, 12 not looked up; ~23.25s compiler work saved
+test awslc_bit_flips ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 250.43s
+
+     Running tests/diff.rs (target/release/deps/diff-e1ca2319b42f62bd)
+
+running 1 test
+test sign_internal_matches_upstream ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.10s
+
+     Running tests/fast_verify.rs (target/release/deps/fast_verify-ee699f66d5b5f0b9)
+
+running 4 tests
+test build_has_avx2_when_required ... ok
+test acvp_sigver_through_every_path ... ok
+test wycheproof_verify_through_every_path ... ok
+test random_keys_and_messages_agree_with_scalar ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.70s
+
+     Running tests/fast_verify_tr.rs (target/release/deps/fast_verify_tr-4fa1c15e9a634bc1)
+
+running 2 tests
+test parameter_set_shapes ... ok
+test every_length_around_the_block_edges ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+
+     Running tests/fast_verify_x4.rs (target/release/deps/fast_verify_x4-8a5f832c9aad4713)
+
+running 1 test
+test x4_matches_scalar ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.28s
+
+     Running tests/keccak4.rs (target/release/deps/keccak4-960125b4b1d7d268)
+
+running 1 test
+test x4_matches_four_scalar_permutations ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
+
+     Running tests/keccak4_long.rs (target/release/deps/keccak4_long-412e3e8c44fe9b7d)
+
+running 1 test
+test x4_permutation_equals_four_scalar_permutations ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.47s
+
+     Running tests/keygen.rs (target/release/deps/keygen-71a4b6263ccc4fb8)
+
+running 1 test
+test keygen_internal_matches_upstream ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+
+     Running tests/leaf.rs (target/release/deps/leaf-3e169a38f2d32c17)
+
+running 12 tests
+test coeff_from_half_byte_naive ... ok
+test hint_unpack_alg21_corner_cases ... ok
+test hint_unpack_bottom_cases ... ok
+test hint_roundtrip ... ok
+test rej_bounded_poly_discard_path ... ok
+test power2round_naive ... ok
+test bit_unpack_pub_matches_bit_unpack ... ok
+test encode_decode_roundtrips_and_expand_s ... ok
+test sig_decode_no_panic ... ok
+test poly_use_hint_pub_matches_poly_use_hint_exhaustive ... ok
+test decompose_and_use_hint_exhaustive ... ok
+test hint_region_differential_vs_upstream ... ok
+
+test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.49s
+
+     Running tests/mutants.rs (target/release/deps/mutants-b7b0fab854d7d0d4)
+
+running 5 tests
+test sign_loop_guard_allows_the_last_attempt ... ok
+test infinity_norm_boundary ... ok
+test hint_bit_unpack_rejects_count_above_omega ... ok
+test verify_rejects_flipped_last_byte_of_c_tilde ... ok
+test verify_rejects_z_norm_exactly_gamma1_minus_beta ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.49s
+
+     Running tests/ntt_fast.rs (target/release/deps/ntt_fast-a48f4809f67eb36d)
+
+running 5 tests
+test tables_match_their_definition ... ok
+test multiply_ntt_matches_reference ... ok
+test ntt_matches_reference ... ok
+test mul_mont_exact ... ok
+test mul_shoup_exact ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.07s
+
+     Running tests/pk_from_sk.rs (target/release/deps/pk_from_sk-627e988f0a8322a5)
+
+running 8 tests
+test degenerate_keys_are_rejected ... ok
+test derived_pk_verifies_signatures ... ok
+test sign_does_not_call_it ... ok
+test out_of_range_s1_or_s2_is_rejected_and_agrees_with_the_range_check ... ok
+test honest_keys_give_back_keygens_pk ... ok
+test key_k_is_a_free_seed_and_is_accepted ... ok
+test bit_flips_in_s1_or_s2_are_rejected ... ok
+test every_single_bit_flip_of_rho_tr_t0_is_rejected ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.35s
+
+     Running tests/prepared.rs (target/release/deps/prepared-ee7109e5a19e39b5)
+
+running 30 tests
+test p44::size_matches_the_documented_value ... ok
+test p65::size_matches_the_documented_value ... ok
+test p44::random_public_keys_and_signatures ... ok
+test p87::size_matches_the_documented_value ... ok
+test s44::size_matches_the_documented_value ... ok
+test p65::random_public_keys_and_signatures ... ok
+test s65::size_matches_the_documented_value ... ok
+test s87::size_matches_the_documented_value ... ok
+test p87::random_public_keys_and_signatures ... ok
+test p44::internal_signatures_verify_prepared ... ok
+test s44::two_prepared_keys_do_not_interfere ... ok
+test s65::two_prepared_keys_do_not_interfere ... ok
+test p44::one_prepared_key_serves_many_signatures_and_clones_alike ... ok
+test p65::internal_signatures_verify_prepared ... ok
+test s44::malformed_secret_keys_behave_alike ... ok
+test s87::two_prepared_keys_do_not_interfere ... ok
+test s65::malformed_secret_keys_behave_alike ... ok
+test p87::internal_signatures_verify_prepared ... ok
+test p87::one_prepared_key_serves_many_signatures_and_clones_alike ... ok
+test p65::one_prepared_key_serves_many_signatures_and_clones_alike ... ok
+test s87::malformed_secret_keys_behave_alike ... ok
+test s44::one_prepared_key_serves_many_signatures ... ok
+test s65::one_prepared_key_serves_many_signatures ... ok
+test s87::one_prepared_key_serves_many_signatures ... ok
+test s44::prepared_equals_unprepared ... ok
+test s65::prepared_equals_unprepared ... ok
+test s87::prepared_equals_unprepared ... ok
+test p44::prepared_equals_unprepared ... ok
+test p65::prepared_equals_unprepared ... ok
+test p87::prepared_equals_unprepared ... ok
+
+test result: ok. 30 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.95s
+
+     Running tests/random_diff.rs (target/release/deps/random_diff-617a068bfd504bbd)
+
+running 3 tests
+test keygen_matches_upstream ... ok
+test sign_verify_matches_upstream ... ok
+test sign_many_matches_upstream ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 7.00s
+
+     Running tests/readme_example.rs (target/release/deps/readme_example-6b2fa909dafd6242)
+
+running 2 tests
+test readme_contains_the_example ... ok
+test readme_example_runs ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/shake_kat.rs (target/release/deps/shake_kat-133fd23a1ab10d2b)
+
+running 2 tests
+test shake_incremental_squeeze_matches_one_shot ... ok
+test shake_matches_lean_kats ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/shake_lanes.rs (target/release/deps/shake_lanes-a6b68899a7d0e286)
+
+running 1 test
+test lane_sponge_matches_byte_reference ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+     Running tests/sk_well_formed.rs (target/release/deps/sk_well_formed-d491577f8c2fa1cf)
+
+running 6 tests
+test sign_does_not_call_the_check ... ok
+test t0_and_header_bytes_do_not_matter ... ok
+test boundary_values_are_accepted ... ok
+test out_of_range_s1_or_s2_field_is_rejected ... ok
+test honest_keys_are_well_formed ... ok
+test agrees_with_upstream_decoder ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+     Running tests/verify.rs (target/release/deps/verify-74975ee12b8f6492)
+
+running 5 tests
+test wrong_length_pk_and_sig_return_false ... ok
+test no_panic_random_bytes ... ok
+test agrees_with_upstream_44 ... ok
+test agrees_with_upstream_65 ... ok
+test agrees_with_upstream_87 ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.51s
+
+     Running tests/verify_arith.rs (target/release/deps/verify_arith-d308eb49fa15bc62)
+
+running 5 tests
+test montgomery_constants ... ok
+test bit_pack_pub_matches_bit_pack ... ok
+test mac_row_mont_pub_matches_matrix_vector_row ... ok
+test ntt_pub_matches_ntt ... ok
+test vec_norm_lt_pub_matches_vec_infinity_norm ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.08s
+
+     Running tests/wycheproof.rs (target/release/deps/wycheproof-74e731ce9f58fc7e)
+
+running 3 tests
+test vectors_parse ... ok
+test oracle ... ok
+test ours ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.46s
+
+     Running tests/zeroize.rs (target/release/deps/zeroize-dbc69d3d9aac1ab3)
+
+running 31 tests
+test ml_dsa_44::signing_key_drop_wipes ... ok
+test ml_dsa_65::signing_key_drop_wipes ... ok
+test ml_dsa_87::signing_key_drop_wipes ... ok
+test ml_dsa_44::stack_residue_attempt_sample_in_ball ... ok
+test shake_wipe_zeroes_the_sponge ... ok
+test ml_dsa_65::stack_residue_attempt_sample_in_ball ... ok
+test ml_dsa_87::stack_residue_attempt_sample_in_ball ... ok
+test ml_dsa_44::stack_residue_signing_key ... ok
+test ml_dsa_44::stack_residue_keygen ... ok
+test ml_dsa_44::stack_residue_pk_from_sk ... ok
+test ml_dsa_65::stack_residue_signing_key ... ok
+test ml_dsa_65::stack_residue_keygen ... ok
+test ml_dsa_65::stack_residue_pk_from_sk ... ok
+test ml_dsa_87::stack_residue_signing_key ... ok
+test ml_dsa_87::stack_residue_keygen ... ok
+test ml_dsa_87::stack_residue_pk_from_sk ... ok
+test ml_dsa_44::stack_residue_attempt_rejected_late ... ok
+test ml_dsa_44::stack_residue_attempt_rejected_early ... ok
+test ml_dsa_44::stack_residue_attempt_accepted ... ok
+test ml_dsa_65::stack_residue_attempt_rejected_early ... ok
+test ml_dsa_65::stack_residue_attempt_accepted ... ok
+test ml_dsa_44::stack_residue_sign_prepared ... ok
+test ml_dsa_87::stack_residue_attempt_rejected_early ... ok
+test ml_dsa_87::stack_residue_attempt_accepted ... ok
+test ml_dsa_44::stack_residue_sign ... ok
+test ml_dsa_65::stack_residue_sign_prepared ... ok
+test ml_dsa_65::stack_residue_sign ... ok
+test ml_dsa_87::stack_residue_sign ... ok
+test ml_dsa_87::stack_residue_attempt_rejected_late ... ok
+test ml_dsa_65::stack_residue_attempt_rejected_late ... ok
+test ml_dsa_87::stack_residue_sign_prepared ... ok
+
+test result: ok. 31 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 4.97s
+
+     Running tests/zeroize_stack.rs (target/release/deps/zeroize_stack-c78d757b6088498d)
+
+running 5 tests
+test through_a_function_pointer_the_wrapper_frame_keeps_the_result ... ok
+test wrappers_return_what_the_shims_return ... ok
+test scan_44 ... ok
+test scan_87 ... ok
+test scan_65 ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+   Doc-tests ml_dsa_lean
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+mbx[cache]: 318 hits, 28 misses, 12 not looked up, 136 bypassed; 0 B downloaded, 0 B uploaded, 43.0 MiB stored locally
+mbx[savings]: 10d 16h of compilation avoided across 53137 builds. imagine the fan noise. now stop.
+STEP-RESULT test-zeroize-release PASS (280s)
+
+=== STEP test-stack-clear: step_test_stack_clear ===
+################ painted dev (rustc 1.99.1 (58cf8f9c3 2026-10-13))
+command:  cargo  test   --features zeroize --test zeroize_stack
+ZSTACK-ROW x86_64-linux keygen_44 depth 85608 clear 106496 slack 20696 residue 0 top64 0 below 24 OK
+ZSTACK-ROW x86_64-linux keygen_65 depth 114424 clear 135168 slack 20552 residue 0 top64 0 below 24 OK
+ZSTACK-ROW x86_64-linux keygen_87 depth 156344 clear 176128 slack 19592 residue 0 top64 0 below 24 OK
+ZSTACK-ROW x86_64-linux sign_44 depth 129248 clear 151552 slack 22112 residue 0 top64 0 below 24 OK
+ZSTACK-ROW x86_64-linux sign_87 depth 244256 clear 290816 slack 46368 residue 0 top64 0 below 24 OK
+ZSTACK-ROW x86_64-linux sign_internal_44 depth 128416 clear 147456 slack 18848 residue 0 top64 0 below 24 OK
+ZSTACK-ROW x86_64-linux sign_65 depth 175567 clear 200704 slack 24945 residue 0 top64 0 below 24 OK
+ZSTACK-ROW x86_64-linux sign_internal_87 depth 243424 clear 290816 slack 47200 residue 0 top64 0 below 24 OK
+ZSTACK-ROW x86_64-linux signing_key_44 depth 172696 clear 192512 slack 19624 residue 0 top64 0 below 24 OK
+ZSTACK-ROW x86_64-linux sign_internal_65 depth 174752 clear 200704 slack 25760 residue 0 top64 0 below 24 OK
+ZSTACK-ROW x86_64-linux signing_key_87 depth 416360 clear 438272 slack 21720 residue 0 top64 0 below 24 OK
+ZSTACK-ROW x86_64-linux sign_prepared_44 depth 100256 clear 118784 slack 18336 residue 0 top64 0 below 24 OK
+ZSTACK-ROW x86_64-linux signing_key_65 depth 260776 clear 282624 slack 21656 residue 0 top64 0 below 24 OK
+ZSTACK-ROW x86_64-linux sign_prepared_87 depth 163040 clear 184320 slack 21088 residue 0 top64 0 below 24 OK
+ZSTACK-ROW x86_64-linux sign_internal_prepared_44 depth 99424 clear 118784 slack 19168 residue 0 top64 0 below 24 OK
+ZSTACK-ROW x86_64-linux sign_internal_prepared_87 depth 162208 clear 184320 slack 21920 residue 0 top64 0 below 24 OK
+ZSTACK-ROW x86_64-linux sk_is_well_formed_44 depth 3608 clear 24576 slack 20776 residue 0 top64 0 below 30 OK
+ZSTACK-ROW x86_64-linux sign_prepared_65 depth 127119 clear 147456 slack 20145 residue 0 top64 0 below 24 OK
+ZSTACK-ROW x86_64-linux sk_is_well_formed_87 depth 3608 clear 24576 slack 20776 residue 0 top64 0 below 30 OK
+ZSTACK-ROW x86_64-linux pk_from_sk_44 depth 86256 clear 106496 slack 20048 residue 0 top64 0 below 24 OK
+ZSTACK-ROW x86_64-linux sign_internal_prepared_65 depth 126288 clear 147456 slack 20976 residue 0 top64 0 below 24 OK
+ZSTACK-ROW x86_64-linux pk_from_sk_87 depth 174832 clear 196608 slack 21584 residue 0 top64 0 below 24 OK
+ZSTACK-ROW x86_64-linux sk_is_well_formed_65 depth 3608 clear 24576 slack 20776 residue 0 top64 0 below 30 OK
+ZSTACK-ROW x86_64-linux pk_from_sk_65 depth 122352 clear 143360 slack 20816 residue 0 top64 0 below 24 OK
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.62s
+cell dev: 24 of 24 rows OK, cargo test exit 0
+################ painted o0nd (rustc 1.99.1 (58cf8f9c3 2026-10-13))
+command:  cargo  test  --config profile.dev.package."ml-dsa-lean".debug-assertions=false --features zeroize --test zeroize_stack
+ZSTACK-ROW x86_64-linux keygen_44 depth 85608 clear 106496 slack 20696 residue 0 top64 0 below 24 OK
+ZSTACK-ROW x86_64-linux keygen_65 depth 114424 clear 135168 slack 20552 residue 0 top64 0 below 24 OK
+ZSTACK-ROW x86_64-linux keygen_87 depth 156344 clear 176128 slack 19592 residue 0 top64 0 below 24 OK
+ZSTACK-ROW x86_64-linux sign_44 depth 129248 clear 151552 slack 22112 residue 0 top64 0 below 24 OK
+ZSTACK-ROW x86_64-linux sign_87 depth 244256 clear 290816 slack 46368 residue 0 top64 0 below 24 OK
+ZSTACK-ROW x86_64-linux sign_internal_44 depth 128416 clear 147456 slack 18848 residue 0 top64 0 below 24 OK
+ZSTACK-ROW x86_64-linux sign_65 depth 175567 clear 200704 slack 24945 residue 0 top64 0 below 24 OK
+ZSTACK-ROW x86_64-linux sign_internal_87 depth 243424 clear 290816 slack 47200 residue 0 top64 0 below 24 OK
+ZSTACK-ROW x86_64-linux signing_key_44 depth 172696 clear 192512 slack 19624 residue 0 top64 0 below 24 OK
+ZSTACK-ROW x86_64-linux sign_internal_65 depth 174752 clear 200704 slack 25760 residue 0 top64 0 below 24 OK
+ZSTACK-ROW x86_64-linux signing_key_87 depth 416360 clear 438272 slack 21720 residue 0 top64 0 below 24 OK
+ZSTACK-ROW x86_64-linux sign_prepared_44 depth 100256 clear 118784 slack 18336 residue 0 top64 0 below 24 OK
+ZSTACK-ROW x86_64-linux signing_key_65 depth 260776 clear 282624 slack 21656 residue 0 top64 0 below 24 OK
+ZSTACK-ROW x86_64-linux sign_prepared_87 depth 163040 clear 184320 slack 21088 residue 0 top64 0 below 24 OK
+ZSTACK-ROW x86_64-linux sign_internal_prepared_44 depth 99424 clear 118784 slack 19168 residue 0 top64 0 below 24 OK
+ZSTACK-ROW x86_64-linux sign_internal_prepared_87 depth 162208 clear 184320 slack 21920 residue 0 top64 0 below 24 OK
+ZSTACK-ROW x86_64-linux sk_is_well_formed_44 depth 3608 clear 24576 slack 20776 residue 0 top64 0 below 30 OK
+ZSTACK-ROW x86_64-linux sign_prepared_65 depth 127119 clear 147456 slack 20145 residue 0 top64 0 below 24 OK
+ZSTACK-ROW x86_64-linux sk_is_well_formed_87 depth 3608 clear 24576 slack 20776 residue 0 top64 0 below 30 OK
+ZSTACK-ROW x86_64-linux pk_from_sk_44 depth 86256 clear 106496 slack 20048 residue 0 top64 0 below 24 OK
+ZSTACK-ROW x86_64-linux sign_internal_prepared_65 depth 126288 clear 147456 slack 20976 residue 0 top64 0 below 24 OK
+ZSTACK-ROW x86_64-linux pk_from_sk_87 depth 174832 clear 196608 slack 21584 residue 0 top64 0 below 24 OK
+ZSTACK-ROW x86_64-linux sk_is_well_formed_65 depth 3608 clear 24576 slack 20776 residue 0 top64 0 below 30 OK
+ZSTACK-ROW x86_64-linux pk_from_sk_65 depth 122352 clear 143360 slack 20816 residue 0 top64 0 below 24 OK
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.56s
+cell o0nd: 24 of 24 rows OK, cargo test exit 0
+################ painted o1 (rustc 1.99.1 (58cf8f9c3 2026-10-13))
+command:  cargo  test  --config profile.dev.package."ml-dsa-lean".opt-level=1 --features zeroize --test zeroize_stack
+ZSTACK-ROW x86_64-linux keygen_44 depth 53088 clear 106496 slack 53216 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux keygen_65 depth 81856 clear 135168 slack 53120 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux keygen_87 depth 124320 clear 176128 slack 51616 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_44 depth 102592 clear 151552 slack 48768 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_87 depth 211248 clear 290816 slack 79376 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_65 depth 146544 clear 200704 slack 53968 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_internal_44 depth 102064 clear 147456 slack 45200 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_internal_87 depth 210720 clear 290816 slack 79904 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_internal_65 depth 146016 clear 200704 slack 54496 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux signing_key_44 depth 47424 clear 192512 slack 144896 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux signing_key_87 depth 112000 clear 438272 slack 326080 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux signing_key_65 depth 72064 clear 282624 slack 210368 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_prepared_44 depth 73712 clear 118784 slack 44880 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_prepared_87 depth 130144 clear 184320 slack 53984 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_internal_prepared_44 depth 73184 clear 118784 slack 45408 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_prepared_65 depth 98208 clear 147456 slack 49056 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_internal_prepared_87 depth 129616 clear 184320 slack 54512 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sk_is_well_formed_44 depth 2224 clear 24576 slack 22160 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_internal_prepared_65 depth 97680 clear 147456 slack 49584 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sk_is_well_formed_87 depth 2224 clear 24576 slack 22160 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux pk_from_sk_44 depth 54304 clear 106496 slack 52000 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sk_is_well_formed_65 depth 2224 clear 24576 slack 22160 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux pk_from_sk_87 depth 127312 clear 196608 slack 69104 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux pk_from_sk_65 depth 83664 clear 143360 slack 59504 residue 0 top64 0 below 6 OK
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.18s
+cell o1: 24 of 24 rows OK, cargo test exit 0
+################ painted o1-all (rustc 1.99.1 (58cf8f9c3 2026-10-13))
+command: CARGO_PROFILE_DEV_OPT_LEVEL=1 cargo  test   --features zeroize --test zeroize_stack
+ZSTACK-ROW x86_64-linux keygen_44 depth 53024 clear 106496 slack 53280 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux keygen_65 depth 81792 clear 135168 slack 53184 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux keygen_87 depth 124256 clear 176128 slack 51680 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_44 depth 102464 clear 151552 slack 48896 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_87 depth 211168 clear 290816 slack 79456 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_internal_44 depth 101936 clear 147456 slack 45328 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_internal_87 depth 210640 clear 290816 slack 79984 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_65 depth 146368 clear 200704 slack 54144 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux signing_key_44 depth 47424 clear 192512 slack 144896 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_prepared_44 depth 73584 clear 118784 slack 45008 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux signing_key_87 depth 111984 clear 438272 slack 326096 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_internal_65 depth 145840 clear 200704 slack 54672 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux signing_key_65 depth 72064 clear 282624 slack 210368 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_prepared_87 depth 130064 clear 184320 slack 54064 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_internal_prepared_44 depth 73056 clear 118784 slack 45536 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sk_is_well_formed_44 depth 2144 clear 24576 slack 22240 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_internal_prepared_87 depth 129536 clear 184320 slack 54592 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux pk_from_sk_44 depth 54240 clear 106496 slack 52064 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sk_is_well_formed_87 depth 2144 clear 24576 slack 22240 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_prepared_65 depth 98032 clear 147456 slack 49232 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux pk_from_sk_87 depth 127248 clear 196608 slack 69168 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_internal_prepared_65 depth 97504 clear 147456 slack 49760 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sk_is_well_formed_65 depth 2144 clear 24576 slack 22240 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux pk_from_sk_65 depth 83600 clear 143360 slack 59568 residue 0 top64 0 below 6 OK
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+cell o1-all: 24 of 24 rows OK, cargo test exit 0
+################ painted release (rustc 1.99.1 (58cf8f9c3 2026-10-13))
+command:  cargo  test --release  --features zeroize --test zeroize_stack
+ZSTACK-ROW x86_64-linux keygen_44 depth 53032 clear 106496 slack 53272 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux keygen_65 depth 81800 clear 135168 slack 53176 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux keygen_87 depth 124264 clear 176128 slack 51672 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_44 depth 100312 clear 151552 slack 51048 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_87 depth 206008 clear 290816 slack 84616 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_internal_44 depth 99784 clear 147456 slack 47480 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_internal_87 depth 205480 clear 290816 slack 85144 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux signing_key_44 depth 51704 clear 192512 slack 140616 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_65 depth 143752 clear 200704 slack 56760 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux signing_key_87 depth 115224 clear 438272 slack 322856 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_prepared_44 depth 59016 clear 118784 slack 59576 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_internal_65 depth 143224 clear 200704 slack 57288 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_prepared_87 depth 101224 clear 184320 slack 82904 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux signing_key_65 depth 76296 clear 282624 slack 206136 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_internal_prepared_44 depth 58488 clear 118784 slack 60104 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sk_is_well_formed_44 depth 2200 clear 24576 slack 22184 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_internal_prepared_87 depth 100696 clear 184320 slack 83432 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux pk_from_sk_44 depth 62488 clear 106496 slack 43816 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sk_is_well_formed_87 depth 2216 clear 24576 slack 22168 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_prepared_65 depth 77880 clear 147456 slack 69384 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux pk_from_sk_87 depth 143672 clear 196608 slack 52744 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_internal_prepared_65 depth 77352 clear 147456 slack 69912 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sk_is_well_formed_65 depth 2200 clear 24576 slack 22184 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux pk_from_sk_65 depth 95928 clear 143360 slack 47240 residue 0 top64 0 below 6 OK
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+cell release: 24 of 24 rows OK, cargo test exit 0
+################ painted release-fat (rustc 1.99.1 (58cf8f9c3 2026-10-13))
+command: CARGO_PROFILE_RELEASE_LTO=fat CARGO_PROFILE_RELEASE_CODEGEN_UNITS=1 cargo  test --release  --features zeroize --test zeroize_stack
+ZSTACK-ROW x86_64-linux keygen_44 depth 55216 clear 106496 slack 51088 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux keygen_65 depth 83984 clear 135168 slack 50992 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux keygen_87 depth 126448 clear 176128 slack 49488 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_44 depth 87712 clear 151552 slack 63648 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_internal_44 depth 87200 clear 147456 slack 60064 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_87 depth 184144 clear 290816 slack 106480 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_65 depth 126544 clear 200704 slack 73968 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux signing_key_44 depth 51712 clear 192512 slack 140608 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_internal_65 depth 126016 clear 200704 slack 74496 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_internal_87 depth 183632 clear 290816 slack 106992 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_prepared_44 depth 58944 clear 118784 slack 59648 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux signing_key_65 depth 76336 clear 282624 slack 206096 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux signing_key_87 depth 115232 clear 438272 slack 322848 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_internal_prepared_44 depth 58432 clear 118784 slack 60160 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_prepared_87 depth 103152 clear 184320 slack 80976 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sk_is_well_formed_44 depth 2176 clear 24576 slack 22208 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux pk_from_sk_44 depth 62464 clear 106496 slack 43840 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_prepared_65 depth 78320 clear 147456 slack 68944 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_internal_prepared_87 depth 102640 clear 184320 slack 81488 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_internal_prepared_65 depth 77792 clear 147456 slack 69472 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sk_is_well_formed_87 depth 2208 clear 24576 slack 22176 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sk_is_well_formed_65 depth 2192 clear 24576 slack 22192 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux pk_from_sk_87 depth 143648 clear 196608 slack 52768 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux pk_from_sk_65 depth 95904 clear 143360 slack 47264 residue 0 top64 0 below 6 OK
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+cell release-fat: 24 of 24 rows OK, cargo test exit 0
+SWEEP OK: every cell has 24 clean rows within the envelope
+STEP-RESULT test-stack-clear PASS (31s)
+
+=== STEP nearcore-test-zeroize: step_nearcore_test_zeroize ===
+mbx[savings]: every checkout believes it owns 3.9 TiB of outputs. the disk keeps one copy and says nothing.
+profile ml_dsa_lean build release opt=3 lto=fat cgu=1 overflow_checks=True panic=unwind
+profile zeroize test release opt=3 lto=fat cgu=1 overflow_checks=True panic=unwind
+profile units: 2 violations: 0
+   Compiling libc v0.2.191
+   Compiling cmov v0.5.4
+   Compiling typenum v1.20.1
+   Compiling find-msvc-tools v0.1.15
+   Compiling shlex v2.0.1
+   Compiling proc-macro2 v1.0.107
+   Compiling fs_extra v1.3.0
+   Compiling unicode-ident v1.0.27
+   Compiling autocfg v1.5.1
+   Compiling dunce v1.0.5
+   Compiling quote v1.0.47
+   Compiling pkg-config v0.3.34
+   Compiling cfg-if v1.0.5
+   Compiling serde_core v1.0.229
+   Compiling crc32fast v1.5.3
+   Compiling zmij v1.0.23
+   Compiling simd-adler32 v0.3.10
+   Compiling zeroize v1.9.1
+   Compiling aws-lc-rs v1.18.2
+   Compiling serde_json v1.0.154
+   Compiling adler2 v2.0.1
+   Compiling sponge-cursor v0.1.0
+   Compiling serde v1.0.229
+   Compiling memchr v2.8.3
+   Compiling itoa v1.0.18
+   Compiling untrusted v0.7.1
+   Compiling ctutils v0.4.7
+   Compiling num-traits v0.2.19
+   Compiling keccak v0.2.2
+   Compiling ml-dsa-lean v0.2.2 (/data/rx/snap/ml_dsa_verified-4092292cb8-expanda-v2-S-ci)
+   Compiling miniz_oxide v0.9.1
+   Compiling hybrid-array v0.4.15
+   Compiling crypto-common v0.2.2
+   Compiling digest v0.11.3
+   Compiling flate2 v1.1.10
+   Compiling jobserver v0.1.35
+   Compiling shake v0.1.0
+   Compiling signature v3.0.0
+   Compiling cc v1.11.0
+   Compiling cmake v0.1.58
+   Compiling aws-lc-sys v0.46.0
+   Compiling module-lattice v0.2.3
+   Compiling ml-dsa v0.1.1 (https://github.com/RustCrypto/signatures?rev=a3690c4a0bd861fcf2bde0e38b3609e86c3fe89e#a3690c4a)
+   Compiling syn v3.0.9
+   Compiling serde_derive v1.0.229
+mbx[warning]: build-script result was not stored: local action key already has a different result
+mbx[progress]: 15s elapsed; 402 hits, 2 misses, 135 bypassed, 16 not looked up; ~21.68s compiler work saved
+    Finished `release` profile [optimized] target(s) in 15.50s
+     Running tests/zeroize.rs (target/release/deps/zeroize-476e62cd7a49d9ae)
+
+running 31 tests
+test ml_dsa_44::signing_key_drop_wipes ... ok
+test ml_dsa_65::signing_key_drop_wipes ... ok
+test ml_dsa_44::stack_residue_attempt_sample_in_ball ... ok
+test ml_dsa_65::stack_residue_attempt_sample_in_ball ... ok
+test ml_dsa_87::signing_key_drop_wipes ... ok
+test ml_dsa_87::stack_residue_attempt_sample_in_ball ... ok
+test shake_wipe_zeroes_the_sponge ... ok
+test ml_dsa_44::stack_residue_pk_from_sk ... ok
+test ml_dsa_87::stack_residue_signing_key ... ok
+test ml_dsa_65::stack_residue_attempt_rejected_early ... ok
+test ml_dsa_87::stack_residue_pk_from_sk ... ok
+test ml_dsa_44::stack_residue_signing_key ... ok
+test ml_dsa_44::stack_residue_keygen ... ok
+test ml_dsa_65::stack_residue_keygen ... ok
+test ml_dsa_65::stack_residue_pk_from_sk ... ok
+test ml_dsa_65::stack_residue_signing_key ... ok
+test ml_dsa_44::stack_residue_attempt_rejected_early ... ok
+test ml_dsa_44::stack_residue_sign ... ok
+test ml_dsa_87::stack_residue_keygen ... ok
+test ml_dsa_87::stack_residue_sign ... ok
+test ml_dsa_44::stack_residue_attempt_accepted ... ok
+test ml_dsa_44::stack_residue_attempt_rejected_late ... ok
+test ml_dsa_65::stack_residue_attempt_accepted ... ok
+test ml_dsa_44::stack_residue_sign_prepared ... ok
+test ml_dsa_87::stack_residue_attempt_rejected_early ... ok
+test ml_dsa_87::stack_residue_attempt_accepted ... ok
+test ml_dsa_65::stack_residue_sign ... ok
+test ml_dsa_65::stack_residue_sign_prepared ... ok
+test ml_dsa_87::stack_residue_attempt_rejected_late ... ok
+test ml_dsa_65::stack_residue_attempt_rejected_late ... ok
+test ml_dsa_87::stack_residue_sign_prepared ... ok
+
+test result: ok. 31 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 6.83s
+
+mbx[cache]: 402 hits, 3 misses, 16 not looked up, 135 bypassed; 0 B downloaded, 0 B uploaded, 4.0 MiB stored locally
+mbx[savings]: the running total stands at 10d 17h across 53144 builds. nobody is counting except the box.
+STEP-RESULT nearcore-test-zeroize PASS (23s)
+
+=== STEP nearcore-test-stack-clear: step_nearcore_test_stack_clear ===
+################ painted nearcore (rustc 1.95.0 (59807616e 2026-04-14))
+command: CARGO_PROFILE_RELEASE_OVERFLOW_CHECKS=true CARGO_PROFILE_RELEASE_LTO=fat CARGO_PROFILE_RELEASE_CODEGEN_UNITS=1 RUSTFLAGS=-Ctarget-feature=+sse2,+ssse3,+sse4.1,+sse4.2,+popcnt,+fma,+bmi1,+bmi2,+lzcnt,+movbe,+pclmulqdq -Cforce-unwind-tables=y cargo +1.95.0 test --release  --features zeroize --test zeroize_stack
+ZSTACK-ROW x86_64-linux keygen_44 depth 55216 clear 106496 slack 51088 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux keygen_65 depth 83968 clear 135168 slack 51008 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux keygen_87 depth 126432 clear 176128 slack 49504 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_44 depth 87712 clear 151552 slack 63648 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_87 depth 184128 clear 290816 slack 106496 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_internal_44 depth 87200 clear 147456 slack 60064 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_65 depth 126512 clear 200704 slack 74000 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_internal_87 depth 183616 clear 290816 slack 107008 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux signing_key_44 depth 52128 clear 192512 slack 140192 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_internal_65 depth 126000 clear 200704 slack 74512 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux signing_key_87 depth 115632 clear 438272 slack 322448 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_prepared_44 depth 58944 clear 118784 slack 59648 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux signing_key_65 depth 76720 clear 282624 slack 205712 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_prepared_87 depth 103136 clear 184320 slack 80992 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_internal_prepared_44 depth 58432 clear 118784 slack 60160 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_internal_prepared_87 depth 102624 clear 184320 slack 81504 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sk_is_well_formed_44 depth 2208 clear 24576 slack 22176 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_prepared_65 depth 78288 clear 147456 slack 68976 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sk_is_well_formed_87 depth 2240 clear 24576 slack 22144 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux pk_from_sk_44 depth 54272 clear 106496 slack 52032 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_internal_prepared_65 depth 77776 clear 147456 slack 69488 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux pk_from_sk_87 depth 127376 clear 196608 slack 69040 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sk_is_well_formed_65 depth 2224 clear 24576 slack 22160 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux pk_from_sk_65 depth 83664 clear 143360 slack 59504 residue 0 top64 0 below 6 OK
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+cell nearcore: 24 of 24 rows OK, cargo test exit 0
+################ painted nearcore-avx2 (rustc 1.95.0 (59807616e 2026-04-14))
+command: CARGO_PROFILE_RELEASE_OVERFLOW_CHECKS=true CARGO_PROFILE_RELEASE_LTO=fat CARGO_PROFILE_RELEASE_CODEGEN_UNITS=1 RUSTFLAGS=-Ctarget-feature=+sse2,+ssse3,+sse4.1,+sse4.2,+popcnt,+fma,+bmi1,+bmi2,+lzcnt,+movbe,+pclmulqdq -Cforce-unwind-tables=y -Ctarget-feature=+avx,+avx2 cargo +1.95.0 test --release  --features zeroize --test zeroize_stack
+ZSTACK-ROW x86_64-linux keygen_44 depth 55616 clear 106496 slack 50688 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux keygen_65 depth 84368 clear 135168 slack 50608 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux keygen_87 depth 126816 clear 176128 slack 49120 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_44 depth 87936 clear 151552 slack 63424 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_87 depth 184624 clear 290816 slack 106000 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_65 depth 126240 clear 200704 slack 74272 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_internal_44 depth 87424 clear 147456 slack 59840 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_internal_87 depth 184112 clear 290816 slack 106512 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_internal_65 depth 125728 clear 200704 slack 74784 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux signing_key_44 depth 52128 clear 192512 slack 140192 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux signing_key_87 depth 115648 clear 438272 slack 322432 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux signing_key_65 depth 76736 clear 282624 slack 205696 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_prepared_44 depth 59168 clear 118784 slack 59424 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_prepared_87 depth 103632 clear 184320 slack 80496 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_internal_prepared_44 depth 58656 clear 118784 slack 59936 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_prepared_65 depth 78016 clear 147456 slack 69248 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_internal_prepared_87 depth 103120 clear 184320 slack 81008 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sk_is_well_formed_44 depth 3168 clear 24576 slack 21216 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_internal_prepared_65 depth 77504 clear 147456 slack 69760 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sk_is_well_formed_87 depth 3200 clear 24576 slack 21184 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux pk_from_sk_44 depth 54560 clear 106496 slack 51744 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sk_is_well_formed_65 depth 3184 clear 24576 slack 21200 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux pk_from_sk_87 depth 127664 clear 196608 slack 68752 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux pk_from_sk_65 depth 83952 clear 143360 slack 59216 residue 0 top64 0 below 6 OK
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+cell nearcore-avx2: 24 of 24 rows OK, cargo test exit 0
+SWEEP OK: every cell has 24 clean rows within the envelope
+STEP-RESULT nearcore-test-stack-clear PASS (22s)
+
+=== STEP wasm32-zeroize: step_wasm32_zeroize ===
+   Compiling zeroize v1.9.1
+   Compiling ml-dsa-lean v0.2.2 (/data/rx/snap/ml_dsa_verified-4092292cb8-expanda-v2-S-ci)
+    Finished `release` profile [optimized] target(s) in 4.09s
+mbx[cache]: 1 hits, 1 misses; 0 B downloaded, 0 B uploaded, 1.6 MiB stored locally
+mbx[savings]: your deleted worktrees left 8.0 TiB logical behind. left. past tense.
+STEP-RESULT wasm32-zeroize PASS (5s)
+
+=== STEP stack-clear-inventory: step_stack_clear_inventory ===
+39 api functions: 24 wrapped, 15 re-exported as public-only; 6 of 6 types re-exported
+INVENTORY OK
+BOUNDS OK: the table of 24 functions is derived from the 1968 measurements in depths.tsv
+STEP-RESULT stack-clear-inventory PASS (0s)
+
+=== SUMMARY ===
+test-zeroize                 PASS     290s
+test-zeroize-release         PASS     280s
+test-stack-clear             PASS      31s
+nearcore-test-zeroize        PASS      23s
+nearcore-test-stack-clear    PASS      22s
+wasm32-zeroize               PASS       5s
+stack-clear-inventory        PASS       0s
+NOTE: skipping 12 of 27 stack_residue_* scans (the attempt scans) in test-zeroize (fail at opt-level 0, see the header of this script and Z-1 in docs/assurance.md); test-zeroize-release and nearcore-test-zeroize cover them in release
+CI SUMMARY: 7 passed, 0 failed, 0 skipped (Lean gate not run; pass --lean)

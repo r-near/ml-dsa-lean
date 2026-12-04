@@ -1,0 +1,123 @@
+## macOS sweep (local), started 2026-12-04T18:21:56Z
+uptime: 10:21  up 3 days, 17:47, 2 users, load averages: 15.57 19.74 23.75
+HEAD: 91d8c315bcce4b1a814db121fd349769b63481eb
+git status --short:
+?? PR-BODY.md
+?? bench/results/2026-12-04-expanda-x4-v2/
+?? checkct/results/expanda-x4-v2/
+?? tools/stack/clear/logs/
+sha256 src/*.rs (excluding src/api_cleared.rs):
+eed7e0a6df8d852cee14db8fe27dce56f4c692c21f3127c10f4401a827011e59  src/api.rs
+83fbfd91900c2f32c97a4909e5d65ad15d68102810599e590bbda064e5e95581  src/encode.rs
+c188dbc5d3be07de151f1e367a728ab2cc3ee0d62802e056d92a79e29ffe4a07  src/field.rs
+0ec828e6ddf2bd194ae16247cfab36b7ca0f2805b849638353c7c798f016793f  src/keccak.rs
+29c2c4cf800a104340b3b42f1ed43b17d31f12b945c88c439ed0ee877691fd09  src/keccak4.rs
+bb8fe7b35a715a61f46f5ae9a1165c69b438bd2a948730b8386cdd54f339b462  src/keygen.rs
+b432e79f62ffed3c751508b2e0b240e2a5a415763df3a3adcc18610db906104e  src/lib.rs
+c10ea5d38b89581e34ee011688b32211260641fc1c32603d31b1fb97ed03c025  src/ntt.rs
+dfa6ec5b7e706453be5cadd695648b342773aa719ffbac629971c424cb2badc6  src/params.rs
+cf969ca86f166edc5dd161244d7fa8e9eab26bc93c3e2242547629a3b198c2bc  src/rounding.rs
+638cbf4a8942341c97d41102de6340d3b5c73c6d1d07eb5027b8f93389f96617  src/sampling.rs
+e430a72596c0aea7322e5282c35f3e76223f25c198520ea8d5b1849fce4ece5a  src/sign.rs
+1a718ed4e074e181aa338e061b8768a68ec6452dabe31d519a0e6da53fa1d7c9  src/verify.rs
+15c12549077eb5ef8a598f8f194fe79117b89898e1da179c4e5d2e0f7297e588  src/verify_arith.rs
+604363bad061ae83fd0c1c71bca69ef455fb600325899d6022b5ba42037da6ef  src/wipe.rs
+src/api_cleared.rs (old table, main's): 3665d24f7f2387ab550d6d376613185ee85547e648a89f55b2893db4b156952b  src/api_cleared.rs
+
+macOS sweep pass 1 finished 2026-12-04T18:28:06Z; uptime at end: 10:28  up 3 days, 17:53, 2 users, load averages: 24.89 23.99 24.52
+
+## rx submit expanda-v2-S-walk (pass 1, main's table) 2026-12-04T19:58:45Z
+HEAD: 91d8c315bcce4b1a814db121fd349769b63481eb
+?? PR-BODY.md
+?? bench/results/2026-12-04-expanda-x4-v2/
+?? checkct/results/expanda-x4-v2/
+?? tools/stack/clear/logs/
+src/*.rs sha256 (excluding api_cleared.rs): unchanged from the macOS entry above: f9d5ba19ba16b317 (sha256 of the list)
+src/api_cleared.rs: 3665d24f7f2387ab550d6d376613185ee85547e648a89f55b2893db4b156952b
+
+## rx submit expanda-v2-S-sweep (pass 1, main's table) 2026-12-04T19:58:45Z
+HEAD: 91d8c315bcce4b1a814db121fd349769b63481eb
+?? PR-BODY.md
+?? bench/results/2026-12-04-expanda-x4-v2/
+?? checkct/results/expanda-x4-v2/
+?? tools/stack/clear/logs/
+src/*.rs sha256 (excluding api_cleared.rs): unchanged from the macOS entry above: f9d5ba19ba16b317 (sha256 of the list)
+src/api_cleared.rs: 3665d24f7f2387ab550d6d376613185ee85547e648a89f55b2893db4b156952b
+
+## rx submit expanda-v2-S-walk (pass 2, the table derived from pass 1) 2026-12-04T20:08:42Z
+HEAD: 91d8c315bcce4b1a814db121fd349769b63481eb
+ M src/api_cleared.rs
+ M tools/stack/clear/bounds.md
+ M tools/stack/clear/depths.tsv
+?? PR-BODY.md
+?? bench/results/2026-12-04-expanda-x4-v2/
+?? checkct/results/expanda-x4-v2/
+?? tools/stack/clear/logs/
+src/*.rs other than api_cleared.rs: same as the macOS entry above
+src/api_cleared.rs: 54829c6f2087214ab8d359d566393aae0028c76c3b9783f755afcd4c1bea731e
+
+## rx submit expanda-v2-S-sweep (pass 2, the table derived from pass 1) 2026-12-04T20:08:42Z
+HEAD: 91d8c315bcce4b1a814db121fd349769b63481eb
+ M src/api_cleared.rs
+ M tools/stack/clear/bounds.md
+ M tools/stack/clear/depths.tsv
+?? PR-BODY.md
+?? bench/results/2026-12-04-expanda-x4-v2/
+?? checkct/results/expanda-x4-v2/
+?? tools/stack/clear/logs/
+src/*.rs other than api_cleared.rs: same as the macOS entry above
+src/api_cleared.rs: 54829c6f2087214ab8d359d566393aae0028c76c3b9783f755afcd4c1bea731e
+
+## macOS sweep pass 2 (local, the table derived from pass 1), started 2026-12-04T20:26:25Z
+uptime: 12:26  up 3 days, 19:52, 2 users, load averages: 2.42 3.49 4.84
+HEAD: 91d8c315bcce4b1a814db121fd349769b63481eb
+ M src/api_cleared.rs
+ M tools/stack/README.md
+ M tools/stack/clear/bounds.md
+ M tools/stack/clear/depths.tsv
+?? PR-BODY.md
+?? bench/results/2026-12-04-expanda-x4-v2/
+?? checkct/results/expanda-x4-v2/
+?? tools/stack/clear/logs/
+src/*.rs other than api_cleared.rs: same as the first macOS entry
+src/api_cleared.rs: 54829c6f2087214ab8d359d566393aae0028c76c3b9783f755afcd4c1bea731e
+
+## rx submit expanda-v2-S-ci (scripts/ci.sh steps on the pass-1 table) 2026-12-04T20:26:36Z
+HEAD: 91d8c315bcce4b1a814db121fd349769b63481eb
+ M src/api_cleared.rs
+ M tools/stack/README.md
+ M tools/stack/clear/bounds.md
+ M tools/stack/clear/depths.tsv
+?? PR-BODY.md
+?? bench/results/2026-12-04-expanda-x4-v2/
+?? checkct/results/expanda-x4-v2/
+?? tools/stack/clear/logs/
+src/*.rs other than api_cleared.rs: same as the first macOS entry
+src/api_cleared.rs: 54829c6f2087214ab8d359d566393aae0028c76c3b9783f755afcd4c1bea731e
+
+macOS sweep pass 2 finished 2026-12-04T20:36:28Z: SWEEP OK; uptime at end: 12:36  up 3 days, 20:02, 2 users, load averages: 11.76 7.38 5.90
+
+table.done written 2026-12-04T20:36:32Z: src/api_cleared.rs 54829c6f2087214ab8d359d566393aae0028c76c3b9783f755afcd4c1bea731e
+## macOS scripts/ci.sh --only test-stack-clear (final table) 2026-12-04T20:36:37Z
+git status --short: the same paths as in the expanda-v2-S-ci entry of 20:26:36 above (since then only tools/stack/clear/depths.tsv and bounds.md (the macOS pass-2 merge; src/api_cleared.rs unchanged), tools/stack/README.md, tools/stack/clear/README.md and logs/ changed)
+uptime: 12:36  up 3 days, 20:02, 2 users, load averages: 11.59 7.48 5.95
+HEAD: 91d8c315bcce4b1a814db121fd349769b63481eb
+src/api_cleared.rs: 54829c6f2087214ab8d359d566393aae0028c76c3b9783f755afcd4c1bea731e
+
+## macOS ZSTACK-FNPTR (final table; HEAD 91d8c315bcce4b1a814db121fd349769b63481eb, src/api_cleared.rs 54829c6f2087214ab8d359d566393aae0028c76c3b9783f755afcd4c1bea731e, src/*.rs otherwise as in the first entry) 2026-12-04T20:39:14Z uptime: 12:39  up 3 days, 20:05, 2 users, load averages: 9.05 8.22 6.51
+git status --short: the same paths as in the expanda-v2-S-ci entry of 20:26:36 above (since then only tools/stack/clear/depths.tsv and bounds.md (the macOS pass-2 merge; src/api_cleared.rs unchanged), tools/stack/README.md, tools/stack/clear/README.md and logs/ changed)
+## rx submit expanda-v2-S-ci (stack-clear-inventory at the final depths.tsv/bounds.md) 2026-12-04T20:43:27Z
+HEAD: 91d8c315bcce4b1a814db121fd349769b63481eb
+ M src/api_cleared.rs
+ M tools/stack/README.md
+ M tools/stack/clear/README.md
+ M tools/stack/clear/bounds.md
+ M tools/stack/clear/depths.tsv
+?? PR-BODY.md
+?? bench/results/2026-12-04-expanda-x4-v2/
+?? checkct/results/expanda-x4-v2/
+?? tools/stack/clear/for-J.md
+?? tools/stack/clear/logs/
+src/*.rs other than api_cleared.rs: same as the first macOS entry
+src/api_cleared.rs: 54829c6f2087214ab8d359d566393aae0028c76c3b9783f755afcd4c1bea731e; depths.tsv: 16b210903f4908e37f211130cb52250fb8c3ac77a4c5743ec191b2789700e959; bounds.md: 8649e6896e9e5344c7f00db12ef558087d74d92c7b008930aacbbb6ffee56796
+
