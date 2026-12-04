@@ -10,7 +10,7 @@ request regenerates it, so this check compares them with values a reviewer appro
   * lean/lakefile.toml: only the keys of KEYS, per table (top level, `[[require]]`, `[[lean_lib]]`, `[[lean_exe]]`); an
     unknown key fails, and so do, by name, `moreLeanArgs`, `weakLeanArgs`, `leanOptions`, `moreServerOptions` and
     `precompileModules`. The libraries, the default targets and the one requirement (Aeneas: git URL, tag, subdirectory)
-    are pinned; an executable's root must be a SpecTests module (nothing in Impl, Spec or Proofs is built as a program).
+    are pinned; an executable's root must be a SpecTests module (nothing in Impl, ImplZ, Spec, Proofs or ProofsZ is built as a program).
   * no lean/lakefile.lean: when both files exist Lake reads lakefile.lean and ignores lakefile.toml (see LAKEFILE_LEAN), so a
     Lean-syntax configuration would bypass every rule above.
   * lean/lean-toolchain is TOOLCHAIN. .github/actions/setup-lean installs elan with `--default-toolchain none` (elan then
@@ -55,8 +55,8 @@ FORBIDDEN = {'moreLeanArgs', 'weakLeanArgs', 'leanOptions', 'moreServerOptions',
              'backend', 'platformIndependent', 'packagesDir'}
 
 PACKAGE_NAME = 'MlDsaLean'
-DEFAULT_TARGETS = ['Impl', 'Spec', 'Proofs']
-LIBS = ['Impl', 'Spec', 'Proofs', 'SpecTests']
+DEFAULT_TARGETS = ['Impl', 'ImplZ', 'Spec', 'Proofs', 'ProofsZ']
+LIBS = ['Impl', 'ImplZ', 'Spec', 'Proofs', 'ProofsZ', 'SpecTests']
 EXE_ROOT_PREFIX = 'SpecTests.'
 REQUIRE = {'name': 'aeneas', 'git': 'https://github.com/cryspen/aeneas', 'rev': 'build-183e4f0', 'subDir': 'backends/lean'}
 
@@ -281,7 +281,8 @@ def self_test():
          'reviewed exactly one'),
         ('a forked Aeneas URL', sub('lean/lakefile.toml', 'git = "https://github.com/cryspen/aeneas"', 'git = "https://example.invalid/aeneas"'),
          'the requirements are'),
-        ('defaultTargets without Proofs', sub('lean/lakefile.toml', '"Spec", "Proofs"]', '"Spec"]'), 'defaultTargets is'),
+        ('defaultTargets without Proofs', sub('lean/lakefile.toml', '"Spec", "Proofs", "ProofsZ"]', '"Spec", "ProofsZ"]'), 'defaultTargets is'),
+        ('defaultTargets without ProofsZ', sub('lean/lakefile.toml', '"Proofs", "ProofsZ"]', '"Proofs"]'), 'defaultTargets is'),
         ('a TOML syntax error', sub('lean/lakefile.toml', 'version = "0.1.0"', 'version = "0.1.0'), 'does not parse'),
         ('lakefile.lean next to lakefile.toml', write('lean/lakefile.lean', 'import Lake\nopen Lake DSL\npackage MlDsaLean\n'),
          'lakefile.lean exists'),

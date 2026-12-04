@@ -340,7 +340,7 @@ def sub1(text, old, new):
 def manifest_fixtures(orig):
     """(name, Cargo.toml text, extra files, the one rule it must fire) for the --manifest rules; None = must pass."""
     after_name = 'name = "ml-dsa-lean"\n'
-    zeroize_dep = 'zeroize = { version = "1", default-features = false, optional = true }'
+    zeroize_dep = 'zeroize = { version = "1.9", default-features = false, optional = true }'
     return [
         ('the repository Cargo.toml', orig, {}, None),
         ('default = ["zeroize"]', sub1(orig, 'default = []', 'default = ["zeroize"]'), {}, 'default-features'),
@@ -348,9 +348,9 @@ def manifest_fixtures(orig):
         ('default = ["avx2"] (changes no code, so only this rule can see it)',
          sub1(orig, 'default = []', 'default = ["avx2"]'), {}, 'default-features'),
         ('no default line', sub1(orig, 'default = []\n', ''), {}, 'default-features'),
-        ('a non-optional dependency', sub1(orig, zeroize_dep, 'zeroize = { version = "1", default-features = false }'),
+        ('a non-optional dependency', sub1(orig, zeroize_dep, 'zeroize = { version = "1.9", default-features = false }'),
          {}, 'optional-deps'),
-        ('a dependency given as a version string', sub1(orig, zeroize_dep, 'zeroize = "1"'), {}, 'optional-deps'),
+        ('a dependency given as a version string', sub1(orig, zeroize_dep, 'zeroize = "1.9"'), {}, 'optional-deps'),
         ("a [target.'cfg(unix)'.dependencies] table", orig + "\n[target.'cfg(unix)'.dependencies]\nlibc = \"1\"\n", {},
          'target-table'),
         ('build = "build.rs"', sub1(orig, after_name, after_name + 'build = "build.rs"\n'), {}, 'build-script'),
