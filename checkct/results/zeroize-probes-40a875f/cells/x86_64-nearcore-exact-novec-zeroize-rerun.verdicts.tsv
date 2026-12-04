@@ -1,0 +1,5 @@
+control_early_exit_44	insecure	0	76540	15799/15807	leak jae 0x238ddd checkct/driver/src/extra.rs:221 driver::extra::control_early_exit_fn; leak ja 0x238e7d checkct/driver/src/extra.rs:221 driver::extra::control_early_exit_fn; leak ja 0x238f0d checkct/driver/src/extra.rs:221 driver::extra::control_early_exit_fn
+hint_step_65	secure	0	460413	36856/36856	
+hint_step_87	secure	0	608549	48067/48067	
+expand_s_into_44	insecure	4	5489	319/321	leak jne 0x25c1bf src/sampling.rs:512 driver::sampling::coeff_from_half_byte; leak jne 0x25c1c6 src/sampling.rs:512 driver::sampling::coeff_from_half_byte
+expand_s_into_87	insecure	3	6548	1357/1359	leak jne 0x25c1bf src/sampling.rs:512 driver::sampling::coeff_from_half_byte; leak jne 0x25c1c6 src/sampling.rs:512 driver::sampling::coeff_from_half_byte

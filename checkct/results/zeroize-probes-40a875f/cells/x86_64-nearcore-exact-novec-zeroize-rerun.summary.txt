@@ -1,0 +1,63 @@
+Summary:
+  driver  x86_64-unknown-linux-gnu  driver::extra::control_early_exit_44  insecure
+      sha256: elf 6c0c2f82408ffa0c72b3e5383b827e887102ffba8e5f26c44ef89727b2285652 script f41050ea491c34f6b81f10db7543ddd5d1b9d4672ee6f1c4d020218fbb76c567
+      0x238ddd has control flow leak (0.087s)
+      0x238e7d has control flow leak (3.315s)
+      0x238f0d has control flow leak (15.210s)
+      0x238f9d has control flow leak (39.022s)
+      0x23902d has control flow leak (77.031s)
+      0x2390bd has control flow leak (128.495s)
+      0x23914d has control flow leak (206.711s)
+      0x2391d3 has control flow leak (307.620s)
+      stat: pending paths                    0
+      stat: branching points                 13214
+      stat: visited instructions (unrolled)  76540
+      stat: [checkct:info] 15799 / 15807 control flow checks pass
+      stat: [checkct:info] 28912 / 28912 memory access checks pass
+      stat: [checkct:info] 0 / 0 division checks pass
+      note: 1              failed assertions                0
+      note: 1                unknown        0
+  driver  x86_64-unknown-linux-gnu  driver::signing::hint_step_65  secure
+      sha256: elf 6c0c2f82408ffa0c72b3e5383b827e887102ffba8e5f26c44ef89727b2285652 script f4aff9cce5ca2834f20ac871c367bc8db0967936c527475c9100b239c2f48d2b
+      stat: pending paths                    0
+      stat: branching points                 23441
+      stat: visited instructions (unrolled)  460413
+      stat: [checkct:info] 36856 / 36856 control flow checks pass
+      stat: [checkct:info] 93940 / 93940 memory access checks pass
+      stat: [checkct:info] 0 / 0 division checks pass
+  driver  x86_64-unknown-linux-gnu  driver::signing::hint_step_87  secure
+      sha256: elf 6c0c2f82408ffa0c72b3e5383b827e887102ffba8e5f26c44ef89727b2285652 script fee2984c2e97da253c27bfd3651b6b851b839cbc39bcc4efa9604ea12565fa10
+      stat: pending paths                    0
+      stat: branching points                 30533
+      stat: visited instructions (unrolled)  608549
+      stat: [checkct:info] 48067 / 48067 control flow checks pass
+      stat: [checkct:info] 123811 / 123811 memory access checks pass
+      stat: [checkct:info] 0 / 0 division checks pass
+  driver  x86_64-unknown-linux-gnu  driver::zeroize_probes::expand_s_into_44  insecure
+      sha256: elf 6c0c2f82408ffa0c72b3e5383b827e887102ffba8e5f26c44ef89727b2285652 script 05191eae9e2aae84ee27c50c81ccdeedf08ffc5037a58afc03c2751807bddc18
+      0x25c1bf has control flow leak (14.262s)
+      0x25c1c6 has control flow leak (42.831s)
+      stat: pending paths                    4
+      stat: branching points                 249
+      stat: visited instructions (unrolled)  5489
+      stat: [checkct:info] 319 / 321 control flow checks pass
+      stat: [checkct:info] 2792 / 2792 memory access checks pass
+      stat: [checkct:info] 0 / 0 division checks pass
+      stat: - timeout has left (at least) 4 pending paths (-sse-timeout)
+      note: 1 [checkct:warning] Exploration is incomplete:
+      note: 1              failed assertions                0
+      note: 1                unknown        0
+  driver  x86_64-unknown-linux-gnu  driver::zeroize_probes::expand_s_into_87  insecure
+      sha256: elf 6c0c2f82408ffa0c72b3e5383b827e887102ffba8e5f26c44ef89727b2285652 script 87c5b0f20dee26cec0c6faec9e398a399ccd4d0f95ef6771346a5ba1ec55980e
+      0x25c1bf has control flow leak (0.220s)
+      0x25c1c6 has control flow leak (193.571s)
+      stat: pending paths                    3
+      stat: branching points                 1284
+      stat: visited instructions (unrolled)  6548
+      stat: [checkct:info] 1357 / 1359 control flow checks pass
+      stat: [checkct:info] 3788 / 3788 memory access checks pass
+      stat: [checkct:info] 0 / 0 division checks pass
+      stat: - timeout has left (at least) 3 pending paths (-sse-timeout)
+      note: 1 [checkct:warning] Exploration is incomplete:
+      note: 1              failed assertions                0
+      note: 1                unknown        0

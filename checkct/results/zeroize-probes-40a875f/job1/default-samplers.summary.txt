@@ -1,0 +1,112 @@
+Summary:
+  driver  x86_64-unknown-linux-gnu  driver::zeroize_probes::expand_s_into_44  insecure
+      sha256: elf 560859cd298d78f182dbbbccc4fe175c38a71a6b82f1dedc6b73a9f7a6ef7cc2 script ce861c68d8e154bc0eaeeb9d46f868359a544e9f5511ccdf20e851e113456e6b
+      0x24af53 has control flow leak (7.721s)
+      0x24af5b has control flow leak (46.530s)
+      last: 7194 [sse:step] 0x24af5b jne 0x24afa1             	# <_RNvNtCshaboXtuPwvW_6driver8sampling16rej_bounded_poly> + 0x19b
+      stat: pending paths                    4
+      stat: branching points                 226
+      stat: visited instructions (unrolled)  7194
+      stat: [checkct:info] 294 / 296 control flow checks pass
+      stat: [checkct:info] 3340 / 3340 memory access checks pass
+      stat: [checkct:info] 0 / 0 division checks pass
+      stat: - timeout has left (at least) 4 pending paths (-sse-timeout)
+      note: 1 [sse:debug] trying to load debug symbols at x86_64-unknown-linux-gnu/release/driver.debug
+      note: 1 [sse:debug] trying to load debug symbols at x86_64-unknown-linux-gnu/release/.debug/driver.debug
+      note: 1 [sse:debug] trying to load debug symbols at /usr/lib/debug/x86_64-unknown-linux-gnu/release/driver.debug
+      note: 1 [sse:debug] Running SSE on x86_64-unknown-linux-gnu/release/driver
+      note: 1 [checkct:warning] Exploration is incomplete:
+      note: 1              failed assertions                0
+      note: 1                unknown        0
+  driver  x86_64-unknown-linux-gnu  driver::zeroize_probes::expand_s_into_65  insecure
+      sha256: elf 560859cd298d78f182dbbbccc4fe175c38a71a6b82f1dedc6b73a9f7a6ef7cc2 script 5ebdc393cb27864f9e5bb1f6af5cae44c9d2154eac23ad4f020cb7ff198e7310
+      0x24b083 has control flow leak (0.300s)
+      0x24b088 has control flow leak (2.500s)
+      last: 7317 [sse:step] 0x24b083 jbe 0x24b0a0             	# <_RNvNtCshaboXtuPwvW_6driver8sampling16rej_bounded_poly> + 0x2c3
+      stat: pending paths                    13
+      stat: branching points                 260
+      stat: visited instructions (unrolled)  7317
+      stat: [checkct:info] 319 / 321 control flow checks pass
+      stat: [checkct:info] 3356 / 3356 memory access checks pass
+      stat: [checkct:info] 0 / 0 division checks pass
+      stat: - timeout has left (at least) 13 pending paths (-sse-timeout)
+      note: 1 [sse:debug] trying to load debug symbols at x86_64-unknown-linux-gnu/release/driver.debug
+      note: 1 [sse:debug] trying to load debug symbols at x86_64-unknown-linux-gnu/release/.debug/driver.debug
+      note: 1 [sse:debug] trying to load debug symbols at /usr/lib/debug/x86_64-unknown-linux-gnu/release/driver.debug
+      note: 1 [sse:debug] Running SSE on x86_64-unknown-linux-gnu/release/driver
+      note: 1 [checkct:warning] Exploration is incomplete:
+      note: 1              failed assertions                0
+      note: 1                unknown        0
+  driver  x86_64-unknown-linux-gnu  driver::zeroize_probes::expand_s_into_87  insecure
+      sha256: elf 560859cd298d78f182dbbbccc4fe175c38a71a6b82f1dedc6b73a9f7a6ef7cc2 script 7d2be5324e23d9814a3176d9d3ba41f5300bbe3f326685591aecd111d832afc3
+      0x24af53 has control flow leak (78.880s)
+      0x24af5b has control flow leak (114.355s)
+      last: 9218 [sse:step] 0x24af5b jne 0x24afa1             	# <_RNvNtCshaboXtuPwvW_6driver8sampling16rej_bounded_poly> + 0x19b
+      stat: pending paths                    4
+      stat: branching points                 2164
+      stat: visited instructions (unrolled)  9218
+      stat: [checkct:info] 2238 / 2240 control flow checks pass
+      stat: [checkct:info] 5271 / 5271 memory access checks pass
+      stat: [checkct:info] 0 / 0 division checks pass
+      stat: - timeout has left (at least) 4 pending paths (-sse-timeout)
+      note: 1 [sse:debug] trying to load debug symbols at x86_64-unknown-linux-gnu/release/driver.debug
+      note: 1 [sse:debug] trying to load debug symbols at x86_64-unknown-linux-gnu/release/.debug/driver.debug
+      note: 1 [sse:debug] trying to load debug symbols at /usr/lib/debug/x86_64-unknown-linux-gnu/release/driver.debug
+      note: 1 [sse:debug] Running SSE on x86_64-unknown-linux-gnu/release/driver
+      note: 1 [checkct:warning] Exploration is incomplete:
+      note: 1              failed assertions                0
+      note: 1                unknown        0
+  driver  x86_64-unknown-linux-gnu  driver::zeroize_probes::sample_in_ball_44  insecure
+      sha256: elf 560859cd298d78f182dbbbccc4fe175c38a71a6b82f1dedc6b73a9f7a6ef7cc2 script 02e5e2d3c44f05a422e4c99321697e38d68fa535593a1d9a20ee49c4213d83fe
+      0x24abf8 has control flow leak (0.283s)
+      last: 7097 [sse:step] 0x24abf8 jae 0x24ac19             	# <_RNvNtCshaboXtuPwvW_6driver8sampling14sample_in_ball> + 0x228
+      stat: pending paths                    6
+      stat: branching points                 207
+      stat: visited instructions (unrolled)  7097
+      stat: [checkct:info] 273 / 274 control flow checks pass
+      stat: [checkct:info] 3285 / 3285 memory access checks pass
+      stat: [checkct:info] 0 / 0 division checks pass
+      stat: - timeout has left (at least) 6 pending paths (-sse-timeout)
+      note: 1 [sse:debug] trying to load debug symbols at x86_64-unknown-linux-gnu/release/driver.debug
+      note: 1 [sse:debug] trying to load debug symbols at x86_64-unknown-linux-gnu/release/.debug/driver.debug
+      note: 1 [sse:debug] trying to load debug symbols at /usr/lib/debug/x86_64-unknown-linux-gnu/release/driver.debug
+      note: 1 [sse:debug] Running SSE on x86_64-unknown-linux-gnu/release/driver
+      note: 1 [checkct:warning] Exploration is incomplete:
+      note: 1              failed assertions                0
+      note: 1                unknown        0
+  driver  x86_64-unknown-linux-gnu  driver::zeroize_probes::sample_in_ball_65  insecure
+      sha256: elf 560859cd298d78f182dbbbccc4fe175c38a71a6b82f1dedc6b73a9f7a6ef7cc2 script 187c8c251f0e8dfb9a095f165e1296f44b82862b1a3960062bc191d16ed584d0
+      0x24abf8 has control flow leak (0.273s)
+      last: 7161 [sse:step] 0x24abf8 jae 0x24ac19             	# <_RNvNtCshaboXtuPwvW_6driver8sampling14sample_in_ball> + 0x228
+      stat: pending paths                    7
+      stat: branching points                 222
+      stat: visited instructions (unrolled)  7161
+      stat: [checkct:info] 287 / 288 control flow checks pass
+      stat: [checkct:info] 3302 / 3302 memory access checks pass
+      stat: [checkct:info] 0 / 0 division checks pass
+      stat: - timeout has left (at least) 7 pending paths (-sse-timeout)
+      note: 1 [sse:debug] trying to load debug symbols at x86_64-unknown-linux-gnu/release/driver.debug
+      note: 1 [sse:debug] trying to load debug symbols at x86_64-unknown-linux-gnu/release/.debug/driver.debug
+      note: 1 [sse:debug] trying to load debug symbols at /usr/lib/debug/x86_64-unknown-linux-gnu/release/driver.debug
+      note: 1 [sse:debug] Running SSE on x86_64-unknown-linux-gnu/release/driver
+      note: 1 [checkct:warning] Exploration is incomplete:
+      note: 1              failed assertions                0
+      note: 1                unknown        0
+  driver  x86_64-unknown-linux-gnu  driver::zeroize_probes::sample_in_ball_87  insecure
+      sha256: elf 560859cd298d78f182dbbbccc4fe175c38a71a6b82f1dedc6b73a9f7a6ef7cc2 script 3012e01a564b47e0ebd84bb63f500c2a5746c25d1bd6447f4aba87ee5bcc723f
+      0x24abf8 has control flow leak (0.284s)
+      last: 7239 [sse:step] 0x24abf8 jae 0x24ac19             	# <_RNvNtCshaboXtuPwvW_6driver8sampling14sample_in_ball> + 0x228
+      stat: pending paths                    9
+      stat: branching points                 240
+      stat: visited instructions (unrolled)  7239
+      stat: [checkct:info] 303 / 304 control flow checks pass
+      stat: [checkct:info] 3322 / 3322 memory access checks pass
+      stat: [checkct:info] 0 / 0 division checks pass
+      stat: - timeout has left (at least) 9 pending paths (-sse-timeout)
+      note: 1 [sse:debug] trying to load debug symbols at x86_64-unknown-linux-gnu/release/driver.debug
+      note: 1 [sse:debug] trying to load debug symbols at x86_64-unknown-linux-gnu/release/.debug/driver.debug
+      note: 1 [sse:debug] trying to load debug symbols at /usr/lib/debug/x86_64-unknown-linux-gnu/release/driver.debug
+      note: 1 [sse:debug] Running SSE on x86_64-unknown-linux-gnu/release/driver
+      note: 1 [checkct:warning] Exploration is incomplete:
+      note: 1              failed assertions                0
+      note: 1                unknown        0

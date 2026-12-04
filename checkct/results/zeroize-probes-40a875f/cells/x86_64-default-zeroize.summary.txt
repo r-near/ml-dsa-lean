@@ -1,0 +1,1102 @@
+Summary:
+  driver  x86_64-unknown-linux-gnu  driver::extra::coeff_from_half_byte_eta2  secure
+      sha256: elf 560859cd298d78f182dbbbccc4fe175c38a71a6b82f1dedc6b73a9f7a6ef7cc2 script 8005d8405e639798b1b3451c77eef1211799476f1693598f9cadc3da40ef6d0e
+      stat: pending paths                    0
+      stat: branching points                 0
+      stat: visited instructions (unrolled)  57
+      stat: [checkct:info] 6 / 6 control flow checks pass
+      stat: [checkct:info] 20 / 20 memory access checks pass
+      stat: [checkct:info] 0 / 0 division checks pass
+  driver  x86_64-unknown-linux-gnu  driver::extra::coeff_from_half_byte_eta4  secure
+      sha256: elf 560859cd298d78f182dbbbccc4fe175c38a71a6b82f1dedc6b73a9f7a6ef7cc2 script b09fddc42406e7c5cefb6d164c4cd9978eb43f2b615dd480c05d3d2193aa63f9
+      stat: pending paths                    0
+      stat: branching points                 0
+      stat: visited instructions (unrolled)  51
+      stat: [checkct:info] 6 / 6 control flow checks pass
+      stat: [checkct:info] 20 / 20 memory access checks pass
+      stat: [checkct:info] 0 / 0 division checks pass
+  driver  x86_64-unknown-linux-gnu  driver::extra::compute_t_1x1  secure
+      sha256: elf 560859cd298d78f182dbbbccc4fe175c38a71a6b82f1dedc6b73a9f7a6ef7cc2 script a9f13444b5d1318a4809645311cf9ad1ead4821b8cea8dd7bdf6c5836af9da24
+      stat: pending paths                    0
+      stat: branching points                 3279
+      stat: visited instructions (unrolled)  62806
+      stat: [checkct:info] 6384 / 6384 control flow checks pass
+      stat: [checkct:info] 17917 / 17917 memory access checks pass
+      stat: [checkct:info] 0 / 0 division checks pass
+  driver  x86_64-unknown-linux-gnu  driver::extra::compute_t_44  secure
+      sha256: elf 560859cd298d78f182dbbbccc4fe175c38a71a6b82f1dedc6b73a9f7a6ef7cc2 script c98db55ac4c6fbf993a796e2d4133d53b163ba8226b1671d8222f5a47bc0c691
+      stat: pending paths                    0
+      stat: branching points                 35009
+      stat: visited instructions (unrolled)  442588
+      stat: [checkct:info] 59868 / 59868 control flow checks pass
+      stat: [checkct:info] 140108 / 140108 memory access checks pass
+      stat: [checkct:info] 0 / 0 division checks pass
+  driver  x86_64-unknown-linux-gnu  driver::extra::compute_t_65  secure
+      sha256: elf 560859cd298d78f182dbbbccc4fe175c38a71a6b82f1dedc6b73a9f7a6ef7cc2 script 85baa0dd89582fc8cbd09dec825b85368d685813631ddfaef2b95916700fdaa0
+      stat: pending paths                    0
+      stat: branching points                 59872
+      stat: visited instructions (unrolled)  732935
+      stat: [checkct:info] 102316 / 102316 control flow checks pass
+      stat: [checkct:info] 233891 / 233891 memory access checks pass
+      stat: [checkct:info] 0 / 0 division checks pass
+  driver  x86_64-unknown-linux-gnu  driver::extra::compute_t_87  secure
+      sha256: elf 560859cd298d78f182dbbbccc4fe175c38a71a6b82f1dedc6b73a9f7a6ef7cc2 script dd1dc3f743cf2e7e16af3ecff40d2172b6d194e47fe6b7f98a7d538cc7047b8a
+      stat: pending paths                    0
+      stat: branching points                 102661
+      stat: visited instructions (unrolled)  1231362
+      stat: [checkct:info] 176133 / 176133 control flow checks pass
+      stat: [checkct:info] 394424 / 394424 memory access checks pass
+      stat: [checkct:info] 0 / 0 division checks pass
+  driver  x86_64-unknown-linux-gnu  driver::extra::control_early_exit_44  insecure
+      sha256: elf 560859cd298d78f182dbbbccc4fe175c38a71a6b82f1dedc6b73a9f7a6ef7cc2 script aed26b42241401ec7ca39bc397b5e55a1a4953ddda34b9c967b8c17aac12c2ce
+      0x2136bd has control flow leak (0.092s)
+      0x21375d has control flow leak (6.138s)
+      0x2137ed has control flow leak (24.606s)
+      0x21387d has control flow leak (57.405s)
+      0x21390d has control flow leak (104.296s)
+      0x21399d has control flow leak (174.904s)
+      0x213a2d has control flow leak (268.033s)
+      0x213ab0 has control flow leak (390.189s)
+      stat: pending paths                    0
+      stat: branching points                 13214
+      stat: visited instructions (unrolled)  76541
+      stat: [checkct:info] 15799 / 15807 control flow checks pass
+      stat: [checkct:info] 28912 / 28912 memory access checks pass
+      stat: [checkct:info] 0 / 0 division checks pass
+      note: 1              failed assertions                0
+      note: 1                unknown        0
+  driver  x86_64-unknown-linux-gnu  driver::extra::encode_sk_is_well_formed_44  secure
+      sha256: elf 560859cd298d78f182dbbbccc4fe175c38a71a6b82f1dedc6b73a9f7a6ef7cc2 script 77cbca7080c045eac454403f1232d8dc896dafe727dbcee8b32a5b972e4d5b65
+      stat: pending paths                    0
+      stat: branching points                 14144
+      stat: visited instructions (unrolled)  83888
+      stat: [checkct:info] 19088 / 19088 control flow checks pass
+      stat: [checkct:info] 27593 / 27593 memory access checks pass
+      stat: [checkct:info] 0 / 0 division checks pass
+  driver  x86_64-unknown-linux-gnu  driver::extra::encode_sk_is_well_formed_65  secure
+      sha256: elf 560859cd298d78f182dbbbccc4fe175c38a71a6b82f1dedc6b73a9f7a6ef7cc2 script 058af6589327dd415a7e0b7bf7e692642c76766c876f23601cc098a843156c6b
+      stat: pending paths                    0
+      stat: branching points                 18085
+      stat: visited instructions (unrolled)  110050
+      stat: [checkct:info] 23044 / 23044 control flow checks pass
+      stat: [checkct:info] 32544 / 32544 memory access checks pass
+      stat: [checkct:info] 0 / 0 division checks pass
+  driver  x86_64-unknown-linux-gnu  driver::extra::encode_sk_is_well_formed_87  secure
+      sha256: elf 560859cd298d78f182dbbbccc4fe175c38a71a6b82f1dedc6b73a9f7a6ef7cc2 script 20a37f8526bde589e11ae5c8b46a4d14a991cdb7a46f9008bdca3f94f6e7a468
+      stat: pending paths                    0
+      stat: branching points                 22312
+      stat: visited instructions (unrolled)  131605
+      stat: [checkct:info] 27293 / 27293 control flow checks pass
+      stat: [checkct:info] 39552 / 39552 memory access checks pass
+      stat: [checkct:info] 0 / 0 division checks pass
+  driver  x86_64-unknown-linux-gnu  driver::extra::expand_mask_44  secure
+      sha256: elf 560859cd298d78f182dbbbccc4fe175c38a71a6b82f1dedc6b73a9f7a6ef7cc2 script b46f5cb08b89db1ce287475e0d0837f33a3b7047e243d8e7a237e8a1c9c754e5
+      stat: pending paths                    0
+      stat: branching points                 10567
+      stat: visited instructions (unrolled)  187929
+      stat: [checkct:info] 10685 / 10685 control flow checks pass
+      stat: [checkct:info] 63457 / 63457 memory access checks pass
+      stat: [checkct:info] 0 / 0 division checks pass
+  driver  x86_64-unknown-linux-gnu  driver::extra::expand_mask_65  secure
+      sha256: elf 560859cd298d78f182dbbbccc4fe175c38a71a6b82f1dedc6b73a9f7a6ef7cc2 script b66b15499d635225803199cf63a5dbe8099f545e6613f8e06acb356692999aa9
+      stat: pending paths                    0
+      stat: branching points                 14052
+      stat: visited instructions (unrolled)  240053
+      stat: [checkct:info] 14180 / 14180 control flow checks pass
+      stat: [checkct:info] 79598 / 79598 memory access checks pass
+      stat: [checkct:info] 0 / 0 division checks pass
+  driver  x86_64-unknown-linux-gnu  driver::extra::expand_mask_87  secure
+      sha256: elf 560859cd298d78f182dbbbccc4fe175c38a71a6b82f1dedc6b73a9f7a6ef7cc2 script ad57ae0e257964ee34bf75e0ab7afabb834de1ad982c31db30a2497d6bcd4b04
+      stat: pending paths                    0
+      stat: branching points                 19606
+      stat: visited instructions (unrolled)  335503
+      stat: [checkct:info] 19754 / 19754 control flow checks pass
+      stat: [checkct:info] 111004 / 111004 memory access checks pass
+      stat: [checkct:info] 0 / 0 division checks pass
+  driver  x86_64-unknown-linux-gnu  driver::extra::keygen_seed_hash  secure
+      sha256: elf 560859cd298d78f182dbbbccc4fe175c38a71a6b82f1dedc6b73a9f7a6ef7cc2 script 1afcf322757a7e3f5db1bae93694723caaec38dd75c28a6c5d9bc2f0b71c54c9
+      stat: pending paths                    0
+      stat: branching points                 140
+      stat: visited instructions (unrolled)  7112
+      stat: [checkct:info] 180 / 180 control flow checks pass
+      stat: [checkct:info] 3161 / 3161 memory access checks pass
+      stat: [checkct:info] 0 / 0 division checks pass
+  driver  x86_64-unknown-linux-gnu  driver::extra::matrix_vector_ntt_1x1  secure
+      sha256: elf 560859cd298d78f182dbbbccc4fe175c38a71a6b82f1dedc6b73a9f7a6ef7cc2 script b7e2144c0bf11cdb10d288cec7c6a3b1c247369b3b7d3301ed910948a4969b3d
+      stat: pending paths                    0
+      stat: branching points                 1781
+      stat: visited instructions (unrolled)  22270
+      stat: [checkct:info] 3848 / 3848 control flow checks pass
+      stat: [checkct:info] 7469 / 7469 memory access checks pass
+      stat: [checkct:info] 0 / 0 division checks pass
+  driver  x86_64-unknown-linux-gnu  driver::extra::matrix_vector_ntt_44  secure
+      sha256: elf 560859cd298d78f182dbbbccc4fe175c38a71a6b82f1dedc6b73a9f7a6ef7cc2 script e696e9f45aa10ae56ffe794e4027427358388e7fa3081f649f553fbd4342b601
+      stat: pending paths                    0
+      stat: branching points                 26271
+      stat: visited instructions (unrolled)  277368
+      stat: [checkct:info] 46945 / 46945 control flow checks pass
+      stat: [checkct:info] 93539 / 93539 memory access checks pass
+      stat: [checkct:info] 0 / 0 division checks pass
+  driver  x86_64-unknown-linux-gnu  driver::extra::matrix_vector_ntt_65  secure
+      sha256: elf 560859cd298d78f182dbbbccc4fe175c38a71a6b82f1dedc6b73a9f7a6ef7cc2 script 695598709abf37bc1452104028e688c2bf59c257796407d40c0370edfd5932e0
+      stat: pending paths                    0
+      stat: branching points                 47174
+      stat: visited instructions (unrolled)  501030
+      stat: [checkct:info] 83352 / 83352 control flow checks pass
+      stat: [checkct:info] 167596 / 167596 memory access checks pass
+      stat: [checkct:info] 0 / 0 division checks pass
+  driver  x86_64-unknown-linux-gnu  driver::extra::matrix_vector_ntt_87  secure
+      sha256: elf 560859cd298d78f182dbbbccc4fe175c38a71a6b82f1dedc6b73a9f7a6ef7cc2 script daa190ba3ee7d9d679bbc097122f7e1677eec849fad750ca362229de4b87136a
+      stat: pending paths                    0
+      stat: branching points                 85412
+      stat: visited instructions (unrolled)  916728
+      stat: [checkct:info] 150530 / 150530 control flow checks pass
+      stat: [checkct:info] 304664 / 304664 memory access checks pass
+      stat: [checkct:info] 0 / 0 division checks pass
+  driver  x86_64-unknown-linux-gnu  driver::extra::ntt_vec_44  secure
+      sha256: elf 560859cd298d78f182dbbbccc4fe175c38a71a6b82f1dedc6b73a9f7a6ef7cc2 script 6d196acd67865f2a16a6da17dae6cdbd003384e3c458fa7c8068ed11d62c3bd5
+      stat: pending paths                    0
+      stat: branching points                 4799
+      stat: visited instructions (unrolled)  93470
+      stat: [checkct:info] 8947 / 8947 control flow checks pass
+      stat: [checkct:info] 26163 / 26163 memory access checks pass
+      stat: [checkct:info] 0 / 0 division checks pass
+  driver  x86_64-unknown-linux-gnu  driver::extra::poly_power2round  secure
+      sha256: elf 560859cd298d78f182dbbbccc4fe175c38a71a6b82f1dedc6b73a9f7a6ef7cc2 script b378ba87b249f2ade9fef520e51a26a88e9b608b344879c59ca9f62d3d0df9a5
+      stat: pending paths                    0
+      stat: branching points                 1202
+      stat: visited instructions (unrolled)  9244
+      stat: [checkct:info] 2243 / 2243 control flow checks pass
+      stat: [checkct:info] 4144 / 4144 memory access checks pass
+      stat: [checkct:info] 0 / 0 division checks pass
+  driver  x86_64-unknown-linux-gnu  driver::extra::rej_bounded_poly_eta2  insecure
+      sha256: elf 560859cd298d78f182dbbbccc4fe175c38a71a6b82f1dedc6b73a9f7a6ef7cc2 script bd530a268d4a5da1548a64cb5ae755e4e5a6b8ba3f1983bfb3af787cee6a6a5e
+      0x24af53 has control flow leak (9.264s)
+      0x24af5b has control flow leak (41.610s)
+      stat: pending paths                    4
+      stat: branching points                 226
+      stat: visited instructions (unrolled)  7167
+      stat: [checkct:info] 296 / 298 control flow checks pass
+      stat: [checkct:info] 3305 / 3305 memory access checks pass
+      stat: [checkct:info] 0 / 0 division checks pass
+      stat: - timeout has left (at least) 4 pending paths (-sse-timeout)
+      note: 1 [checkct:warning] Exploration is incomplete:
+      note: 1              failed assertions                0
+      note: 1                unknown        0
+  driver  x86_64-unknown-linux-gnu  driver::extra::rej_bounded_poly_eta4  insecure
+      sha256: elf 560859cd298d78f182dbbbccc4fe175c38a71a6b82f1dedc6b73a9f7a6ef7cc2 script e501d7c49fe0ab6c7785ab0787681496816e4328993ba2e4de365a3cc45eb85e
+      0x24b083 has control flow leak (0.361s)
+      0x24b088 has control flow leak (16.174s)
+      stat: pending paths                    12
+      stat: branching points                 254
+      stat: visited instructions (unrolled)  7265
+      stat: [checkct:info] 316 / 318 control flow checks pass
+      stat: [checkct:info] 3317 / 3317 memory access checks pass
+      stat: [checkct:info] 0 / 0 division checks pass
+      stat: - timeout has left (at least) 12 pending paths (-sse-timeout)
+      note: 1 [checkct:warning] Exploration is incomplete:
+      note: 1              failed assertions                0
+      note: 1                unknown        0
+  driver  x86_64-unknown-linux-gnu  driver::extra::scalar_vector_ntt_inverse_1  secure
+      sha256: elf 560859cd298d78f182dbbbccc4fe175c38a71a6b82f1dedc6b73a9f7a6ef7cc2 script e5b6b0a3b0b31465cb2377339a2b280a430bfd4f094a86d3521b61e6cda1ef4d
+      stat: pending paths                    0
+      stat: branching points                 1687
+      stat: visited instructions (unrolled)  37260
+      stat: [checkct:info] 3751 / 3751 control flow checks pass
+      stat: [checkct:info] 10053 / 10053 memory access checks pass
+      stat: [checkct:info] 0 / 0 division checks pass
+  driver  x86_64-unknown-linux-gnu  driver::extra::sign_rho_pp_hash  secure
+      sha256: elf 560859cd298d78f182dbbbccc4fe175c38a71a6b82f1dedc6b73a9f7a6ef7cc2 script 3eebb2445560c7c80709e3a8efb1e660a75498b6be3f8159512167310f3ec546
+      stat: pending paths                    0
+      stat: branching points                 165
+      stat: visited instructions (unrolled)  7543
+      stat: [checkct:info] 302 / 302 control flow checks pass
+      stat: [checkct:info] 3500 / 3500 memory access checks pass
+      stat: [checkct:info] 0 / 0 division checks pass
+  driver  x86_64-unknown-linux-gnu  driver::extra::sk_is_well_formed_44  secure
+      sha256: elf 560859cd298d78f182dbbbccc4fe175c38a71a6b82f1dedc6b73a9f7a6ef7cc2 script 55cfbdf966e4d7c9f7952883a46bd3731a4b94c3e045b75fb39bfc2ec8e672a4
+      stat: pending paths                    0
+      stat: branching points                 11516
+      stat: visited instructions (unrolled)  69578
+      stat: [checkct:info] 14124 / 14124 control flow checks pass
+      stat: [checkct:info] 20292 / 20292 memory access checks pass
+      stat: [checkct:info] 0 / 0 division checks pass
+  driver  x86_64-unknown-linux-gnu  driver::extra::sk_is_well_formed_65  secure
+      sha256: elf 560859cd298d78f182dbbbccc4fe175c38a71a6b82f1dedc6b73a9f7a6ef7cc2 script 00ff773bda6dcee075eb4545939e0feab3be1e6bf34c307ff5584f51be5ec664
+      stat: pending paths                    0
+      stat: branching points                 17113
+      stat: visited instructions (unrolled)  104756
+      stat: [checkct:info] 21208 / 21208 control flow checks pass
+      stat: [checkct:info] 29843 / 29843 memory access checks pass
+      stat: [checkct:info] 0 / 0 division checks pass
+  driver  x86_64-unknown-linux-gnu  driver::extra::sk_is_well_formed_87  secure
+      sha256: elf 560859cd298d78f182dbbbccc4fe175c38a71a6b82f1dedc6b73a9f7a6ef7cc2 script b91199d8f2ac9d3dd01d7600171d7d03e811a4cf74cd5e7d2b3274edbad5e8cd
+      stat: pending paths                    0
+      stat: branching points                 22312
+      stat: visited instructions (unrolled)  131605
+      stat: [checkct:info] 27293 / 27293 control flow checks pass
+      stat: [checkct:info] 39552 / 39552 memory access checks pass
+      stat: [checkct:info] 0 / 0 division checks pass
+  driver  x86_64-unknown-linux-gnu  driver::extra::vec_power2round_44  secure
+      sha256: elf 560859cd298d78f182dbbbccc4fe175c38a71a6b82f1dedc6b73a9f7a6ef7cc2 script 99cef79e7ecaa2a2a08662ff98788af07ba270088833d4958fbf06c83bd333d6
+      stat: pending paths                    0
+      stat: branching points                 9613
+      stat: visited instructions (unrolled)  42129
+      stat: [checkct:info] 13809 / 13809 control flow checks pass
+      stat: [checkct:info] 24907 / 24907 memory access checks pass
+      stat: [checkct:info] 0 / 0 division checks pass
+  driver  x86_64-unknown-linux-gnu  driver::extra::vec_power2round_87  secure
+      sha256: elf 560859cd298d78f182dbbbccc4fe175c38a71a6b82f1dedc6b73a9f7a6ef7cc2 script 993421d56c8f088e42d3e6a0ceff6be5a25c754db9d8a5cc5793b5dc2cf8ae4f
+      stat: pending paths                    0
+      stat: branching points                 19865
+      stat: visited instructions (unrolled)  84790
+      stat: [checkct:info] 28237 / 28237 control flow checks pass
+      stat: [checkct:info] 50431 / 50431 memory access checks pass
+      stat: [checkct:info] 0 / 0 division checks pass
+  driver  x86_64-unknown-linux-gnu  driver::keygen::zeroize_probes::compute_t_into_1x1  secure
+      sha256: elf 560859cd298d78f182dbbbccc4fe175c38a71a6b82f1dedc6b73a9f7a6ef7cc2 script e5d5175d98a2fdf120b41712245597ce964da8cea4a3a81807c5e502392a8f94
+      stat: pending paths                    0
+      stat: branching points                 3375
+      stat: visited instructions (unrolled)  63888
+      stat: [checkct:info] 6481 / 6481 control flow checks pass
+      stat: [checkct:info] 18701 / 18701 memory access checks pass
+      stat: [checkct:info] 0 / 0 division checks pass
+  driver  x86_64-unknown-linux-gnu  driver::keygen::zeroize_probes::compute_t_into_44  secure
+      sha256: elf 560859cd298d78f182dbbbccc4fe175c38a71a6b82f1dedc6b73a9f7a6ef7cc2 script d90a4eae89f55a81616ef73f5158648d5063915f511ba478934ce0ca5a695338
+      stat: pending paths                    0
+      stat: branching points                 32375
+      stat: visited instructions (unrolled)  443426
+      stat: [checkct:info] 57194 / 57194 control flow checks pass
+      stat: [checkct:info] 137628 / 137628 memory access checks pass
+      stat: [checkct:info] 0 / 0 division checks pass
+  driver  x86_64-unknown-linux-gnu  driver::keygen::zeroize_probes::compute_t_into_65  secure
+      sha256: elf 560859cd298d78f182dbbbccc4fe175c38a71a6b82f1dedc6b73a9f7a6ef7cc2 script 56b54275002898b012f785a974d80f5ac323cae0918de83ad44ab6b68466703a
+      stat: pending paths                    0
+      stat: branching points                 56067
+      stat: visited instructions (unrolled)  733771
+      stat: [checkct:info] 98452 / 98452 control flow checks pass
+      stat: [checkct:info] 229993 / 229993 memory access checks pass
+      stat: [checkct:info] 0 / 0 division checks pass
+  driver  x86_64-unknown-linux-gnu  driver::keygen::zeroize_probes::compute_t_into_87  secure
+      sha256: elf 560859cd298d78f182dbbbccc4fe175c38a71a6b82f1dedc6b73a9f7a6ef7cc2 script 52c43dd6f6733701ca0592c9b2adee4edf8df8f274fe896a854b30a5bafa177b
+      stat: pending paths                    0
+      stat: branching points                 97481
+      stat: visited instructions (unrolled)  1232563
+      stat: [checkct:info] 170874 / 170874 control flow checks pass
+      stat: [checkct:info] 389222 / 389222 memory access checks pass
+      stat: [checkct:info] 0 / 0 division checks pass
+  driver  x86_64-unknown-linux-gnu  driver::keygen::zeroize_probes::vec_power2round_into_44  secure
+      sha256: elf 560859cd298d78f182dbbbccc4fe175c38a71a6b82f1dedc6b73a9f7a6ef7cc2 script 23281402ba04c3157f46038e645d94dd1c46c1e21239f75455861b5c8b41b378
+      stat: pending paths                    0
+      stat: branching points                 5677
+      stat: visited instructions (unrolled)  37566
+      stat: [checkct:info] 9810 / 9810 control flow checks pass
+      stat: [checkct:info] 17885 / 17885 memory access checks pass
+      stat: [checkct:info] 0 / 0 division checks pass
+  driver  x86_64-unknown-linux-gnu  driver::keygen::zeroize_probes::vec_power2round_into_65  secure
+      sha256: elf 560859cd298d78f182dbbbccc4fe175c38a71a6b82f1dedc6b73a9f7a6ef7cc2 script 4ca59f4ddbe62cc647fe877a22493acca41732fcdbb4efa032fc7c1a5dc44db5
+      stat: pending paths                    0
+      stat: branching points                 8578
+      stat: visited instructions (unrolled)  56317
+      stat: [checkct:info] 14767 / 14767 control flow checks pass
+      stat: [checkct:info] 26861 / 26861 memory access checks pass
+      stat: [checkct:info] 0 / 0 division checks pass
+  driver  x86_64-unknown-linux-gnu  driver::keygen::zeroize_probes::vec_power2round_into_87  secure
+      sha256: elf 560859cd298d78f182dbbbccc4fe175c38a71a6b82f1dedc6b73a9f7a6ef7cc2 script 17e300b003f5e4f6f5750c514533b41518f9dedba067c83e4ef85ae0ac971fa2
+      stat: pending paths                    0
+      stat: branching points                 11473
+      stat: visited instructions (unrolled)  75053
+      stat: [checkct:info] 19718 / 19718 control flow checks pass
+      stat: [checkct:info] 35836 / 35836 memory access checks pass
+      stat: [checkct:info] 0 / 0 division checks pass
+  driver  x86_64-unknown-linux-gnu  driver::prepared::control_prepared_branch_44  insecure
+      sha256: elf 560859cd298d78f182dbbbccc4fe175c38a71a6b82f1dedc6b73a9f7a6ef7cc2 script 1eda4790335ea311ee5a2668def3e04dfa94073c4b1a1fe764bc7f917bc3a30e
+      0x21bca8 has control flow leak (2.501s)
+      stat: pending paths                    0
+      stat: branching points                 75214
+      stat: visited instructions (unrolled)  1021812
+      stat: [checkct:info] 77947 / 77948 control flow checks pass
+      stat: [checkct:info] 351461 / 351461 memory access checks pass
+      stat: [checkct:info] 0 / 0 division checks pass
+      note: 1              failed assertions                0
+      note: 1                unknown        0
+  driver  x86_64-unknown-linux-gnu  driver::prepared::control_prepared_index_44  insecure
+      sha256: elf 560859cd298d78f182dbbbccc4fe175c38a71a6b82f1dedc6b73a9f7a6ef7cc2 script b3f72c0363d8492287189aa8aa8874f1e1a8a01b4a3e93ccfcbb4dcb004b2409
+      0x21bb91 has memory access leak (2.893s)
+      stat: pending paths                    0
+      stat: branching points                 74829
+      stat: visited instructions (unrolled)  1017520
+      stat: [checkct:info] 77561 / 77561 control flow checks pass
+      stat: [checkct:info] 348348 / 348349 memory access checks pass
+      stat: [checkct:info] 0 / 0 division checks pass
+      note: 1              failed assertions                0
+      note: 1                unknown        0
+  driver  x86_64-unknown-linux-gnu  driver::prepared::prepare_sk_1x1_44  secure
+      sha256: elf 560859cd298d78f182dbbbccc4fe175c38a71a6b82f1dedc6b73a9f7a6ef7cc2 script 139c03be310e203e065f1f592b431b2cd6b2a611cdb1a16fa5942b058b4d456a
+      stat: pending paths                    0
+      stat: branching points                 12240
+      stat: visited instructions (unrolled)  132529
+      stat: [checkct:info] 14758 / 14758 control flow checks pass
+      stat: [checkct:info] 43439 / 43439 memory access checks pass
+      stat: [checkct:info] 0 / 0 division checks pass
+  driver  x86_64-unknown-linux-gnu  driver::prepared::prepare_sk_1x1_65  secure
+      sha256: elf 560859cd298d78f182dbbbccc4fe175c38a71a6b82f1dedc6b73a9f7a6ef7cc2 script 2e3d25dcd82520db2773e93cacb3ee428bb44c6a57630e392b414ab798a20960
+      stat: pending paths                    0
+      stat: branching points                 14208
+      stat: visited instructions (unrolled)  142691
+      stat: [checkct:info] 18198 / 18198 control flow checks pass
+      stat: [checkct:info] 48472 / 48472 memory access checks pass
+      stat: [checkct:info] 0 / 0 division checks pass
+  driver  x86_64-unknown-linux-gnu  driver::prepared::prepare_sk_44  secure
+      sha256: elf 560859cd298d78f182dbbbccc4fe175c38a71a6b82f1dedc6b73a9f7a6ef7cc2 script 65e9a5587695fa98ba02c31d97eaa03bca4cc2549f88505b10264649c28b6d4d
+      stat: pending paths                    0
+      stat: branching points                 74829
+      stat: visited instructions (unrolled)  1017510
+      stat: [checkct:info] 77561 / 77561 control flow checks pass
+      stat: [checkct:info] 348342 / 348342 memory access checks pass
+      stat: [checkct:info] 0 / 0 division checks pass
+  driver  x86_64-unknown-linux-gnu  driver::prepared::prepare_sk_65  secure
+      sha256: elf 560859cd298d78f182dbbbccc4fe175c38a71a6b82f1dedc6b73a9f7a6ef7cc2 script e36716672f656255c0af9838d62d13d4233322001cb9e68ebb1c3806adf3b725
+      stat: pending paths                    0
+      stat: branching points                 129175
+      stat: visited instructions (unrolled)  1778397
+      stat: [checkct:info] 133557 / 133557 control flow checks pass
+      stat: [checkct:info] 618364 / 618364 memory access checks pass
+      stat: [checkct:info] 0 / 0 division checks pass
+  driver  x86_64-unknown-linux-gnu  driver::prepared::prepare_sk_87  secure
+      sha256: elf 560859cd298d78f182dbbbccc4fe175c38a71a6b82f1dedc6b73a9f7a6ef7cc2 script fe7f1fd1b234bf4a0e3885d4ba9bc2a6ddb0674ec424e147ac22225f2ba6812b
+      stat: pending paths                    0
+      stat: branching points                 218914
+      stat: visited instructions (unrolled)  3084243
+      stat: [checkct:info] 224406 / 224406 control flow checks pass
+      stat: [checkct:info] 1092330 / 1092330 memory access checks pass
+      stat: [checkct:info] 0 / 0 division checks pass
+  driver  x86_64-unknown-linux-gnu  driver::prepared::signing_key_44  secure
+      sha256: elf 560859cd298d78f182dbbbccc4fe175c38a71a6b82f1dedc6b73a9f7a6ef7cc2 script c243c07e88564643a7789dd806d7a19026995d56be9b15c4598efb978e031a3b
+      stat: pending paths                    0
+      stat: branching points                 78812
+      stat: visited instructions (unrolled)  1025417
+      stat: [checkct:info] 81547 / 81547 control flow checks pass
+      stat: [checkct:info] 355048 / 355048 memory access checks pass
+      stat: [checkct:info] 0 / 0 division checks pass
+  driver  x86_64-unknown-linux-gnu  driver::prepared::signing_key_65  secure
+      sha256: elf 560859cd298d78f182dbbbccc4fe175c38a71a6b82f1dedc6b73a9f7a6ef7cc2 script b0bd3ccb637f57afba11fbe056f7f66a54c47be8d04afa8828d384072bb2d58c
+      stat: pending paths                    0
+      stat: branching points                 135750
+      stat: visited instructions (unrolled)  1790506
+      stat: [checkct:info] 140135 / 140135 control flow checks pass
+      stat: [checkct:info] 628782 / 628782 memory access checks pass
+      stat: [checkct:info] 0 / 0 division checks pass
+  driver  x86_64-unknown-linux-gnu  driver::prepared::signing_key_87  secure
+      sha256: elf 560859cd298d78f182dbbbccc4fe175c38a71a6b82f1dedc6b73a9f7a6ef7cc2 script 6d09267c2de2646e359156b9ec6d5b8737b9783e626d98ae7bcd23cad986e8ef
+      stat: pending paths                    0
+      stat: branching points                 229777
+      stat: visited instructions (unrolled)  3102572
+      stat: [checkct:info] 235272 / 235272 control flow checks pass
+      stat: [checkct:info] 1108380 / 1108380 memory access checks pass
+      stat: [checkct:info] 0 / 0 division checks pass
+  driver  x86_64-unknown-linux-gnu  driver::probes::barrett_reduce  secure
+      sha256: elf 560859cd298d78f182dbbbccc4fe175c38a71a6b82f1dedc6b73a9f7a6ef7cc2 script 9900d6596b5b578151d525c528ff4458ed959867cda141b086591fdbe6e223db
+      stat: pending paths                    0
+      stat: branching points                 0
+      stat: visited instructions (unrolled)  92
+      stat: [checkct:info] 13 / 13 control flow checks pass
+      stat: [checkct:info] 33 / 33 memory access checks pass
+      stat: [checkct:info] 0 / 0 division checks pass
+  driver  x86_64-unknown-linux-gnu  driver::probes::bit_pack_13  secure
+      sha256: elf 560859cd298d78f182dbbbccc4fe175c38a71a6b82f1dedc6b73a9f7a6ef7cc2 script 898167c1a8e483cc46d79af76e545830d001da4072f74b7366eef262ca42d809
+      stat: pending paths                    0
+      stat: branching points                 1641
+      stat: visited instructions (unrolled)  17232
+      stat: [checkct:info] 2676 / 2676 control flow checks pass
+      stat: [checkct:info] 3885 / 3885 memory access checks pass
+      stat: [checkct:info] 0 / 0 division checks pass
+  driver  x86_64-unknown-linux-gnu  driver::probes::bit_pack_18  secure
+      sha256: elf 560859cd298d78f182dbbbccc4fe175c38a71a6b82f1dedc6b73a9f7a6ef7cc2 script 3c4d6dbe6678b26bfbbd921b38391aeeda94763042149d01bbb27a5d56d6c76f
+      stat: pending paths                    0
+      stat: branching points                 1961
+      stat: visited instructions (unrolled)  18512
+      stat: [checkct:info] 2996 / 2996 control flow checks pass
+      stat: [checkct:info] 4045 / 4045 memory access checks pass
+      stat: [checkct:info] 0 / 0 division checks pass
+  driver  x86_64-unknown-linux-gnu  driver::probes::bit_pack_20  secure
+      sha256: elf 560859cd298d78f182dbbbccc4fe175c38a71a6b82f1dedc6b73a9f7a6ef7cc2 script 9ccc4b5b7eae684e6c473129be72a44a0757ecbc16de03b1d55a97868dafa034
+      stat: pending paths                    0
+      stat: branching points                 2089
+      stat: visited instructions (unrolled)  19024
+      stat: [checkct:info] 3124 / 3124 control flow checks pass
+      stat: [checkct:info] 4109 / 4109 memory access checks pass
+      stat: [checkct:info] 0 / 0 division checks pass
+  driver  x86_64-unknown-linux-gnu  driver::probes::bit_pack_3  secure
+      sha256: elf 560859cd298d78f182dbbbccc4fe175c38a71a6b82f1dedc6b73a9f7a6ef7cc2 script 4391e1a18f08c635892d8dacb9e3f83b198d3a375d68aab03d856c757d266f3b
+      stat: pending paths                    0
+      stat: branching points                 1257
+      stat: visited instructions (unrolled)  12624
+      stat: [checkct:info] 2292 / 2292 control flow checks pass
+      stat: [checkct:info] 3565 / 3565 memory access checks pass
+      stat: [checkct:info] 0 / 0 division checks pass
+  driver  x86_64-unknown-linux-gnu  driver::probes::bit_pack_4  secure
+      sha256: elf 560859cd298d78f182dbbbccc4fe175c38a71a6b82f1dedc6b73a9f7a6ef7cc2 script 66a0fc35f8b59ba31814e03d56da4ad077ad5f7ac1bae07843200764551fa802
+      stat: pending paths                    0
+      stat: branching points                 1321
+      stat: visited instructions (unrolled)  13392
+      stat: [checkct:info] 2356 / 2356 control flow checks pass
+      stat: [checkct:info] 3597 / 3597 memory access checks pass
+      stat: [checkct:info] 0 / 0 division checks pass
+  driver  x86_64-unknown-linux-gnu  driver::probes::ct_lt_mask  secure
+      sha256: elf 560859cd298d78f182dbbbccc4fe175c38a71a6b82f1dedc6b73a9f7a6ef7cc2 script b20227366706adc49c0e43f7b8985875326b90e24d0cdd29fa484149171f6c39
+      stat: pending paths                    0
+      stat: branching points                 0
+      stat: visited instructions (unrolled)  135
+      stat: [checkct:info] 21 / 21 control flow checks pass
+      stat: [checkct:info] 53 / 53 memory access checks pass
+      stat: [checkct:info] 0 / 0 division checks pass
+  driver  x86_64-unknown-linux-gnu  driver::probes::ct_select  secure
+      sha256: elf 560859cd298d78f182dbbbccc4fe175c38a71a6b82f1dedc6b73a9f7a6ef7cc2 script 3aabb45b2ac3c82ac3bf2520829156b283e25fa514f8069c7cfad042b51baac1
+      stat: pending paths                    0
+      stat: branching points                 0
+      stat: visited instructions (unrolled)  96
+      stat: [checkct:info] 17 / 17 control flow checks pass
+      stat: [checkct:info] 44 / 44 memory access checks pass
+      stat: [checkct:info] 0 / 0 division checks pass
+  driver  x86_64-unknown-linux-gnu  driver::probes::decompose_44  secure
+      sha256: elf 560859cd298d78f182dbbbccc4fe175c38a71a6b82f1dedc6b73a9f7a6ef7cc2 script 560959f25939909012f36f8e86ff9094a12c5c6495db6374c817c3b7cba13e3a
+      stat: pending paths                    0
+      stat: branching points                 0
+      stat: visited instructions (unrolled)  101
+      stat: [checkct:info] 9 / 9 control flow checks pass
+      stat: [checkct:info] 28 / 28 memory access checks pass
+      stat: [checkct:info] 0 / 0 division checks pass
+  driver  x86_64-unknown-linux-gnu  driver::probes::decompose_65_87  secure
+      sha256: elf 560859cd298d78f182dbbbccc4fe175c38a71a6b82f1dedc6b73a9f7a6ef7cc2 script e760b1899d81615adf595a6e68983713dbca9d0beb713ea7ef611efb3e287b4d
+      stat: pending paths                    0
+      stat: branching points                 0
+      stat: visited instructions (unrolled)  101
+      stat: [checkct:info] 9 / 9 control flow checks pass
+      stat: [checkct:info] 28 / 28 memory access checks pass
+      stat: [checkct:info] 0 / 0 division checks pass
+  driver  x86_64-unknown-linux-gnu  driver::probes::field_mont_reduce  secure
+      sha256: elf 560859cd298d78f182dbbbccc4fe175c38a71a6b82f1dedc6b73a9f7a6ef7cc2 script 3e04ef1e74497d6d60d3ab31a86eadc6dca1520bfd4ad892ba9561b6e620ddff
+      stat: pending paths                    0
+      stat: branching points                 0
+      stat: visited instructions (unrolled)  87
+      stat: [checkct:info] 13 / 13 control flow checks pass
+      stat: [checkct:info] 33 / 33 memory access checks pass
+      stat: [checkct:info] 0 / 0 division checks pass
+  driver  x86_64-unknown-linux-gnu  driver::probes::field_mul  secure
+      sha256: elf 560859cd298d78f182dbbbccc4fe175c38a71a6b82f1dedc6b73a9f7a6ef7cc2 script 27a71068b04a5405c0bf16d7365d09b392400bbd3ae1903adaed3a1741b267a0
+      stat: pending paths                    0
+      stat: branching points                 0
+      stat: visited instructions (unrolled)  92
+      stat: [checkct:info] 13 / 13 control flow checks pass
+      stat: [checkct:info] 33 / 33 memory access checks pass
+      stat: [checkct:info] 0 / 0 division checks pass
+  driver  x86_64-unknown-linux-gnu  driver::probes::field_mul_mont  secure
+      sha256: elf 560859cd298d78f182dbbbccc4fe175c38a71a6b82f1dedc6b73a9f7a6ef7cc2 script 0c2c77aea4ff5ce0a1b934f85ca8371e0a600ee3bc1d2ce618477bcef5aeb6fa
+      stat: pending paths                    0
+      stat: branching points                 0
+      stat: visited instructions (unrolled)  96
+      stat: [checkct:info] 13 / 13 control flow checks pass
+      stat: [checkct:info] 33 / 33 memory access checks pass
+      stat: [checkct:info] 0 / 0 division checks pass
+  driver  x86_64-unknown-linux-gnu  driver::probes::field_mul_shoup  secure
+      sha256: elf 560859cd298d78f182dbbbccc4fe175c38a71a6b82f1dedc6b73a9f7a6ef7cc2 script 4eb03e6c13d29a04a80928364e29f48a72256a3425f154ee3fe0f541da38a6b4
+      stat: pending paths                    0
+      stat: branching points                 0
+      stat: visited instructions (unrolled)  68
+      stat: [checkct:info] 9 / 9 control flow checks pass
+      stat: [checkct:info] 25 / 25 memory access checks pass
+      stat: [checkct:info] 0 / 0 division checks pass
+  driver  x86_64-unknown-linux-gnu  driver::probes::field_neg  secure
+      sha256: elf 560859cd298d78f182dbbbccc4fe175c38a71a6b82f1dedc6b73a9f7a6ef7cc2 script 0264864ac622139601f525ad64d9d1f1c4eb6d43a9caf0be5e5e6a9047988e4b
+      stat: pending paths                    0
+      stat: branching points                 0
+      stat: visited instructions (unrolled)  64
+      stat: [checkct:info] 9 / 9 control flow checks pass
+      stat: [checkct:info] 25 / 25 memory access checks pass
+      stat: [checkct:info] 0 / 0 division checks pass
+  driver  x86_64-unknown-linux-gnu  driver::probes::field_small_reduce  secure
+      sha256: elf 560859cd298d78f182dbbbccc4fe175c38a71a6b82f1dedc6b73a9f7a6ef7cc2 script 1891d23f65b261f7e251f0de72b203eaa84180c1858aea2ec1fc89b1e673c132
+      stat: pending paths                    0
+      stat: branching points                 0
+      stat: visited instructions (unrolled)  86
+      stat: [checkct:info] 13 / 13 control flow checks pass
+      stat: [checkct:info] 33 / 33 memory access checks pass
+      stat: [checkct:info] 0 / 0 division checks pass
+  driver  x86_64-unknown-linux-gnu  driver::probes::field_sub  secure
+      sha256: elf 560859cd298d78f182dbbbccc4fe175c38a71a6b82f1dedc6b73a9f7a6ef7cc2 script 102cdf368b1a64f3a8e5cd03af3c562f69b385e309019c0563ebf5f057b025a1
+      stat: pending paths                    0
+      stat: branching points                 0
+      stat: visited instructions (unrolled)  86
+      stat: [checkct:info] 13 / 13 control flow checks pass
+      stat: [checkct:info] 33 / 33 memory access checks pass
+      stat: [checkct:info] 0 / 0 division checks pass
+  driver  x86_64-unknown-linux-gnu  driver::probes::high_bits_44  secure
+      sha256: elf 560859cd298d78f182dbbbccc4fe175c38a71a6b82f1dedc6b73a9f7a6ef7cc2 script 703526edef47ce205d7b4825ff1f6a26dbe430ff186ad9472a586a53c7e8bf7f
+      stat: pending paths                    0
+      stat: branching points                 0
+      stat: visited instructions (unrolled)  93
+      stat: [checkct:info] 9 / 9 control flow checks pass
+      stat: [checkct:info] 27 / 27 memory access checks pass
+      stat: [checkct:info] 0 / 0 division checks pass
+  driver  x86_64-unknown-linux-gnu  driver::probes::high_bits_65_87  secure
+      sha256: elf 560859cd298d78f182dbbbccc4fe175c38a71a6b82f1dedc6b73a9f7a6ef7cc2 script 9bc917b2ea14e15ed81599dbd7c690554a5b77770383f38b6a059949fa61b5aa
+      stat: pending paths                    0
+      stat: branching points                 0
+      stat: visited instructions (unrolled)  93
+      stat: [checkct:info] 9 / 9 control flow checks pass
+      stat: [checkct:info] 27 / 27 memory access checks pass
+      stat: [checkct:info] 0 / 0 division checks pass
+  driver  x86_64-unknown-linux-gnu  driver::probes::infinity_norm  secure
+      sha256: elf 560859cd298d78f182dbbbccc4fe175c38a71a6b82f1dedc6b73a9f7a6ef7cc2 script 4a070f13f0d496cc4c5510032b5223ade8032673c508a8c76bf49a7c6e666717
+      stat: pending paths                    0
+      stat: branching points                 0
+      stat: visited instructions (unrolled)  63
+      stat: [checkct:info] 9 / 9 control flow checks pass
+      stat: [checkct:info] 25 / 25 memory access checks pass
+      stat: [checkct:info] 0 / 0 division checks pass
+  driver  x86_64-unknown-linux-gnu  driver::probes::keccak_f1600  secure
+      sha256: elf 560859cd298d78f182dbbbccc4fe175c38a71a6b82f1dedc6b73a9f7a6ef7cc2 script b24339070fbac91095d021c095308149722efee3983bd9266414abc96ac002fa
+      stat: pending paths                    0
+      stat: branching points                 77
+      stat: visited instructions (unrolled)  7623
+      stat: [checkct:info] 285 / 285 control flow checks pass
+      stat: [checkct:info] 3237 / 3237 memory access checks pass
+      stat: [checkct:info] 0 / 0 division checks pass
+  driver  x86_64-unknown-linux-gnu  driver::probes::low_bits_44  secure
+      sha256: elf 560859cd298d78f182dbbbccc4fe175c38a71a6b82f1dedc6b73a9f7a6ef7cc2 script c04a8a85f47f8aa3ca5cd81fab5c070959005debaf13284fbb05917bc4d0bb86
+      stat: pending paths                    0
+      stat: branching points                 0
+      stat: visited instructions (unrolled)  94
+      stat: [checkct:info] 9 / 9 control flow checks pass
+      stat: [checkct:info] 27 / 27 memory access checks pass
+      stat: [checkct:info] 0 / 0 division checks pass
+  driver  x86_64-unknown-linux-gnu  driver::probes::low_bits_65_87  secure
+      sha256: elf 560859cd298d78f182dbbbccc4fe175c38a71a6b82f1dedc6b73a9f7a6ef7cc2 script 47270f3f1e2f24a99fb988446744aa9d55a81db911a17d1cb13d58a4428a9152
+      stat: pending paths                    0
+      stat: branching points                 0
+      stat: visited instructions (unrolled)  94
+      stat: [checkct:info] 9 / 9 control flow checks pass
+      stat: [checkct:info] 27 / 27 memory access checks pass
+      stat: [checkct:info] 0 / 0 division checks pass
+  driver  x86_64-unknown-linux-gnu  driver::probes::make_hint_44  secure
+      sha256: elf 560859cd298d78f182dbbbccc4fe175c38a71a6b82f1dedc6b73a9f7a6ef7cc2 script 181d820ebe70317505deb1a27f62d4c220323d4f07595fa5260c1011fa2dbdb1
+      stat: pending paths                    0
+      stat: branching points                 0
+      stat: visited instructions (unrolled)  154
+      stat: [checkct:info] 13 / 13 control flow checks pass
+      stat: [checkct:info] 37 / 37 memory access checks pass
+      stat: [checkct:info] 0 / 0 division checks pass
+  driver  x86_64-unknown-linux-gnu  driver::probes::make_hint_65_87  secure
+      sha256: elf 560859cd298d78f182dbbbccc4fe175c38a71a6b82f1dedc6b73a9f7a6ef7cc2 script 7349916aaf728c977e372b755e85676ec87bc494b0656135f8594759f8516963
+      stat: pending paths                    0
+      stat: branching points                 0
+      stat: visited instructions (unrolled)  154
+      stat: [checkct:info] 13 / 13 control flow checks pass
+      stat: [checkct:info] 37 / 37 memory access checks pass
+      stat: [checkct:info] 0 / 0 division checks pass
+  driver  x86_64-unknown-linux-gnu  driver::probes::multiply_ntt  secure
+      sha256: elf 560859cd298d78f182dbbbccc4fe175c38a71a6b82f1dedc6b73a9f7a6ef7cc2 script 55f10c7e097f3316efa87cd7ce172fb0c3b084e106dfbed9ff27833fca028bb7
+      stat: pending paths                    0
+      stat: branching points                 1161
+      stat: visited instructions (unrolled)  19446
+      stat: [checkct:info] 3220 / 3220 control flow checks pass
+      stat: [checkct:info] 5785 / 5785 memory access checks pass
+      stat: [checkct:info] 0 / 0 division checks pass
+  driver  x86_64-unknown-linux-gnu  driver::probes::ntt  secure
+      sha256: elf 560859cd298d78f182dbbbccc4fe175c38a71a6b82f1dedc6b73a9f7a6ef7cc2 script bceda5ada300b265e9a28b4e969ebfbd969dc729748cf9c385703ed56e2df26d
+      stat: pending paths                    0
+      stat: branching points                 841
+      stat: visited instructions (unrolled)  22989
+      stat: [checkct:info] 1877 / 1877 control flow checks pass
+      stat: [checkct:info] 5937 / 5937 memory access checks pass
+      stat: [checkct:info] 0 / 0 division checks pass
+  driver  x86_64-unknown-linux-gnu  driver::probes::ntt_inverse  secure
+      sha256: elf 560859cd298d78f182dbbbccc4fe175c38a71a6b82f1dedc6b73a9f7a6ef7cc2 script 819fbd176629717ff0891b3a932e64240d3127d233772e3f78a6d4ab68a5b7f6
+      stat: pending paths                    0
+      stat: branching points                 881
+      stat: visited instructions (unrolled)  23793
+      stat: [checkct:info] 1917 / 1917 control flow checks pass
+      stat: [checkct:info] 6460 / 6460 memory access checks pass
+      stat: [checkct:info] 0 / 0 division checks pass
+  driver  x86_64-unknown-linux-gnu  driver::probes::power2round  secure
+      sha256: elf 560859cd298d78f182dbbbccc4fe175c38a71a6b82f1dedc6b73a9f7a6ef7cc2 script 8d7714c6794089bbe554d558b6fd00b3f246f9d4f07fdc41903525d24ecfb79b
+      stat: pending paths                    0
+      stat: branching points                 0
+      stat: visited instructions (unrolled)  71
+      stat: [checkct:info] 9 / 9 control flow checks pass
+      stat: [checkct:info] 26 / 26 memory access checks pass
+      stat: [checkct:info] 0 / 0 division checks pass
+  driver  x86_64-unknown-linux-gnu  driver::probes::sk_decode_44  secure
+      sha256: elf 560859cd298d78f182dbbbccc4fe175c38a71a6b82f1dedc6b73a9f7a6ef7cc2 script 561e038460327aa4153a06ca646c01386e778393682b40ed6e092a194ad95f5c
+      stat: pending paths                    0
+      stat: branching points                 19099
+      stat: visited instructions (unrolled)  95283
+      stat: [checkct:info] 21695 / 21695 control flow checks pass
+      stat: [checkct:info] 26473 / 26473 memory access checks pass
+      stat: [checkct:info] 0 / 0 division checks pass
+  driver  x86_64-unknown-linux-gnu  driver::probes::sk_decode_65  secure
+      sha256: elf 560859cd298d78f182dbbbccc4fe175c38a71a6b82f1dedc6b73a9f7a6ef7cc2 script cc9a069cd10ed41f2d81d369c4bf06b368bd500dbaa5db68746abc44138dd5c6
+      stat: pending paths                    0
+      stat: branching points                 28027
+      stat: visited instructions (unrolled)  142961
+      stat: [checkct:info] 32105 / 32105 control flow checks pass
+      stat: [checkct:info] 38831 / 38831 memory access checks pass
+      stat: [checkct:info] 0 / 0 division checks pass
+  driver  x86_64-unknown-linux-gnu  driver::probes::sk_decode_87  secure
+      sha256: elf 560859cd298d78f182dbbbccc4fe175c38a71a6b82f1dedc6b73a9f7a6ef7cc2 script 4c8cdfc11601e8c3f6b7b0e222ac49da5f78ff006f0bc8bb91539b59b51fd553
+      stat: pending paths                    0
+      stat: branching points                 36113
+      stat: visited instructions (unrolled)  182329
+      stat: [checkct:info] 41067 / 41067 control flow checks pass
+      stat: [checkct:info] 50093 / 50093 memory access checks pass
+      stat: [checkct:info] 0 / 0 division checks pass
+  driver  x86_64-unknown-linux-gnu  driver::probes::sk_encode_44  secure
+      sha256: elf 560859cd298d78f182dbbbccc4fe175c38a71a6b82f1dedc6b73a9f7a6ef7cc2 script 1f5e2f3e14f7d4f1c168a4eacd47401f02d1c6d98eb858e3892773dcd3a15c69
+      stat: pending paths                    0
+      stat: branching points                 22061
+      stat: visited instructions (unrolled)  185005
+      stat: [checkct:info] 34568 / 34568 control flow checks pass
+      stat: [checkct:info] 49376 / 49376 memory access checks pass
+      stat: [checkct:info] 0 / 0 division checks pass
+  driver  x86_64-unknown-linux-gnu  driver::probes::sk_encode_65  secure
+      sha256: elf 560859cd298d78f182dbbbccc4fe175c38a71a6b82f1dedc6b73a9f7a6ef7cc2 script 4457418bcf3f11bf33558e7081898667a1b22b797a139b4241bfc56b1bfd6772
+      stat: pending paths                    0
+      stat: branching points                 31784
+      stat: visited instructions (unrolled)  273293
+      stat: [checkct:info] 49441 / 49441 control flow checks pass
+      stat: [checkct:info] 69732 / 69732 memory access checks pass
+      stat: [checkct:info] 0 / 0 division checks pass
+  driver  x86_64-unknown-linux-gnu  driver::probes::sk_encode_87  secure
+      sha256: elf 560859cd298d78f182dbbbccc4fe175c38a71a6b82f1dedc6b73a9f7a6ef7cc2 script c2db27f383be81ffd63e0ffd6fdd483c623cad674c95415ed59557ff31f97d01
+      stat: pending paths                    0
+      stat: branching points                 41665
+      stat: visited instructions (unrolled)  356816
+      stat: [checkct:info] 65502 / 65502 control flow checks pass
+      stat: [checkct:info] 92743 / 92743 memory access checks pass
+      stat: [checkct:info] 0 / 0 division checks pass
+  driver  x86_64-unknown-linux-gnu  driver::probes::vec_infinity_norm  secure
+      sha256: elf 560859cd298d78f182dbbbccc4fe175c38a71a6b82f1dedc6b73a9f7a6ef7cc2 script 4dd4f5037c6d4a2f4b3390c9c5f4a512e205c82d97b6349340193725d85a5e20
+      stat: pending paths                    0
+      stat: branching points                 3483
+      stat: visited instructions (unrolled)  45727
+      stat: [checkct:info] 7603 / 7603 control flow checks pass
+      stat: [checkct:info] 14264 / 14264 memory access checks pass
+      stat: [checkct:info] 0 / 0 division checks pass
+  driver  x86_64-unknown-linux-gnu  driver::signing::hint_step_1_44  secure
+      sha256: elf 560859cd298d78f182dbbbccc4fe175c38a71a6b82f1dedc6b73a9f7a6ef7cc2 script 0de884a23d6fa530450773c38d04db25f70808737da9e1eb9c952e521a5bbb3b
+      stat: pending paths                    0
+      stat: branching points                 2497
+      stat: visited instructions (unrolled)  75510
+      stat: [checkct:info] 5844 / 5844 control flow checks pass
+      stat: [checkct:info] 16993 / 16993 memory access checks pass
+      stat: [checkct:info] 0 / 0 division checks pass
+  driver  x86_64-unknown-linux-gnu  driver::signing::hint_step_1_65  secure
+      sha256: elf 560859cd298d78f182dbbbccc4fe175c38a71a6b82f1dedc6b73a9f7a6ef7cc2 script 0e6340260ff4842dbffc230b91a18da0d3d13b9db5d8194a226b192fd7fd5f19
+      stat: pending paths                    0
+      stat: branching points                 2497
+      stat: visited instructions (unrolled)  75510
+      stat: [checkct:info] 5844 / 5844 control flow checks pass
+      stat: [checkct:info] 16993 / 16993 memory access checks pass
+      stat: [checkct:info] 0 / 0 division checks pass
+  driver  x86_64-unknown-linux-gnu  driver::signing::hint_step_44  secure
+      sha256: elf 560859cd298d78f182dbbbccc4fe175c38a71a6b82f1dedc6b73a9f7a6ef7cc2 script 0ff7f8ddecca22d6a6bc16f599428291bdefa7f5a6bcc12437612b2f78bc1e10
+      stat: pending paths                    0
+      stat: branching points                 11780
+      stat: visited instructions (unrolled)  282563
+      stat: [checkct:info] 22096 / 22096 control flow checks pass
+      stat: [checkct:info] 64835 / 64835 memory access checks pass
+      stat: [checkct:info] 0 / 0 division checks pass
+  driver  x86_64-unknown-linux-gnu  driver::signing::hint_step_65  secure
+      sha256: elf 560859cd298d78f182dbbbccc4fe175c38a71a6b82f1dedc6b73a9f7a6ef7cc2 script b40668ab7e77a96abac8fcdace28e6952d661b9cec1b1cfe5778a530e4c4109e
+      stat: pending paths                    0
+      stat: branching points                 17592
+      stat: visited instructions (unrolled)  419913
+      stat: [checkct:info] 32542 / 32542 control flow checks pass
+      stat: [checkct:info] 96114 / 96114 memory access checks pass
+      stat: [checkct:info] 0 / 0 division checks pass
+  driver  x86_64-unknown-linux-gnu  driver::signing::hint_step_87  secure
+      sha256: elf 560859cd298d78f182dbbbccc4fe175c38a71a6b82f1dedc6b73a9f7a6ef7cc2 script adcfc46837734416f2a6a782fb7d471433df599f5f507e6018dceb048988920f
+      stat: pending paths                    0
+      stat: branching points                 23413
+      stat: visited instructions (unrolled)  557281
+      stat: [checkct:info] 42997 / 42997 control flow checks pass
+      stat: [checkct:info] 127390 / 127390 memory access checks pass
+      stat: [checkct:info] 0 / 0 division checks pass
+  driver  x86_64-unknown-linux-gnu  driver::signing::response_1x1_44  secure
+      sha256: elf 560859cd298d78f182dbbbccc4fe175c38a71a6b82f1dedc6b73a9f7a6ef7cc2 script 6261e5e07b6b86fb7ade1275383918b6c80f06b40fb600436791ca3a15427ede
+      stat: pending paths                    0
+      stat: branching points                 6031
+      stat: visited instructions (unrolled)  104803
+      stat: [checkct:info] 11203 / 11203 control flow checks pass
+      stat: [checkct:info] 28887 / 28887 memory access checks pass
+      stat: [checkct:info] 0 / 0 division checks pass
+  driver  x86_64-unknown-linux-gnu  driver::signing::response_1x1_65  secure
+      sha256: elf 560859cd298d78f182dbbbccc4fe175c38a71a6b82f1dedc6b73a9f7a6ef7cc2 script 5960dcc7954454c52a060a1f602b778277802958db7c08265a866b5db2f4ae6b
+      stat: pending paths                    0
+      stat: branching points                 6031
+      stat: visited instructions (unrolled)  104803
+      stat: [checkct:info] 11203 / 11203 control flow checks pass
+      stat: [checkct:info] 28887 / 28887 memory access checks pass
+      stat: [checkct:info] 0 / 0 division checks pass
+  driver  x86_64-unknown-linux-gnu  driver::signing::response_44  secure
+      sha256: elf 560859cd298d78f182dbbbccc4fe175c38a71a6b82f1dedc6b73a9f7a6ef7cc2 script 2d359c105e8d8d4b6122c4fbcf647c722cfa8c8512f6fda597456abb7a68310f
+      stat: pending paths                    0
+      stat: branching points                 26034
+      stat: visited instructions (unrolled)  398547
+      stat: [checkct:info] 43622 / 43622 control flow checks pass
+      stat: [checkct:info] 112735 / 112735 memory access checks pass
+      stat: [checkct:info] 0 / 0 division checks pass
+  driver  x86_64-unknown-linux-gnu  driver::signing::response_65  secure
+      sha256: elf 560859cd298d78f182dbbbccc4fe175c38a71a6b82f1dedc6b73a9f7a6ef7cc2 script 35b83970481b445dfa00ba0abfdfcaa523d7b57b5a83a406bf2dae8f88f08a31
+      stat: pending paths                    0
+      stat: branching points                 37087
+      stat: visited instructions (unrolled)  551991
+      stat: [checkct:info] 60877 / 60877 control flow checks pass
+      stat: [checkct:info] 157005 / 157005 memory access checks pass
+      stat: [checkct:info] 0 / 0 division checks pass
+  driver  x86_64-unknown-linux-gnu  driver::signing::response_87  secure
+      sha256: elf 560859cd298d78f182dbbbccc4fe175c38a71a6b82f1dedc6b73a9f7a6ef7cc2 script 8743427b89b74e004f6766fc7b9a1d8a13a9daf70a1100aac22caee333218420
+      stat: pending paths                    0
+      stat: branching points                 50413
+      stat: visited instructions (unrolled)  747677
+      stat: [checkct:info] 82465 / 82465 control flow checks pass
+      stat: [checkct:info] 212860 / 212860 memory access checks pass
+      stat: [checkct:info] 0 / 0 division checks pass
+  driver  x86_64-unknown-linux-gnu  driver::split::split_compute_t_44_2x2  secure
+      sha256: elf 560859cd298d78f182dbbbccc4fe175c38a71a6b82f1dedc6b73a9f7a6ef7cc2 script 0d74517750406e929cb855abc02460bea3bed0a7d29339c25cfd38e400a535e2
+      stat: pending paths                    0
+      stat: branching points                 11558
+      stat: visited instructions (unrolled)  159422
+      stat: [checkct:info] 19862 / 19862 control flow checks pass
+      stat: [checkct:info] 49624 / 49624 memory access checks pass
+      stat: [checkct:info] 0 / 0 division checks pass
+  driver  x86_64-unknown-linux-gnu  driver::split::split_compute_t_44_col  secure
+      sha256: elf 560859cd298d78f182dbbbccc4fe175c38a71a6b82f1dedc6b73a9f7a6ef7cc2 script aff8e3dac9c62b0b178e8ce840994203a1a36aa6e44d403c864a75e2367c46ae
+      stat: pending paths                    0
+      stat: branching points                 14085
+      stat: visited instructions (unrolled)  187036
+      stat: [checkct:info] 23423 / 23423 control flow checks pass
+      stat: [checkct:info] 59412 / 59412 memory access checks pass
+      stat: [checkct:info] 0 / 0 division checks pass
+  driver  x86_64-unknown-linux-gnu  driver::split::split_compute_t_44_row  secure
+      sha256: elf 560859cd298d78f182dbbbccc4fe175c38a71a6b82f1dedc6b73a9f7a6ef7cc2 script 5331f9a5ba9b6e43f25e7a81d33b3bb3a7069454c35cc9e22fc2d9411df04b9a
+      stat: pending paths                    0
+      stat: branching points                 11547
+      stat: visited instructions (unrolled)  179946
+      stat: [checkct:info] 20873 / 20873 control flow checks pass
+      stat: [checkct:info] 53460 / 53460 memory access checks pass
+      stat: [checkct:info] 0 / 0 division checks pass
+  driver  x86_64-unknown-linux-gnu  driver::split::split_ntt_vec_into_1  secure
+      sha256: elf 560859cd298d78f182dbbbccc4fe175c38a71a6b82f1dedc6b73a9f7a6ef7cc2 script d640f60fb36ae71881d49056bc5155405f18193b65f3991e84bf430a0edc2551
+      stat: pending paths                    0
+      stat: branching points                 1004
+      stat: visited instructions (unrolled)  23489
+      stat: [checkct:info] 2042 / 2042 control flow checks pass
+      stat: [checkct:info] 6450 / 6450 memory access checks pass
+      stat: [checkct:info] 0 / 0 division checks pass
+  driver  x86_64-unknown-linux-gnu  driver::split::split_ntt_vec_into_7  secure
+      sha256: elf 560859cd298d78f182dbbbccc4fe175c38a71a6b82f1dedc6b73a9f7a6ef7cc2 script f0359b01e61514191b8e28c32f246e4d38f7c0f8e5964d7dc25a1d666c7e773b
+      stat: pending paths                    0
+      stat: branching points                 8698
+      stat: visited instructions (unrolled)  165979
+      stat: [checkct:info] 15940 / 15940 control flow checks pass
+      stat: [checkct:info] 47642 / 47642 memory access checks pass
+      stat: [checkct:info] 0 / 0 division checks pass
+  driver  x86_64-unknown-linux-gnu  driver::split::split_ntt_vec_into_8  secure
+      sha256: elf 560859cd298d78f182dbbbccc4fe175c38a71a6b82f1dedc6b73a9f7a6ef7cc2 script 0d328d8e6d1a23cf82c2c587310d661ba6542d80b4a671ebfcb51b643b2deed2
+      stat: pending paths                    0
+      stat: branching points                 9958
+      stat: visited instructions (unrolled)  189690
+      stat: [checkct:info] 18233 / 18233 control flow checks pass
+      stat: [checkct:info] 54459 / 54459 memory access checks pass
+      stat: [checkct:info] 0 / 0 division checks pass
+  driver  x86_64-unknown-linux-gnu  driver::split::split_prepare_sk_44_col  secure
+      sha256: elf 560859cd298d78f182dbbbccc4fe175c38a71a6b82f1dedc6b73a9f7a6ef7cc2 script ddf572e8dac42558c258988e23a632d0baa9dca5d5727e5eac7445e7a142f41a
+      stat: pending paths                    0
+      stat: branching points                 34637
+      stat: visited instructions (unrolled)  412316
+      stat: [checkct:info] 37246 / 37246 control flow checks pass
+      stat: [checkct:info] 132534 / 132534 memory access checks pass
+      stat: [checkct:info] 0 / 0 division checks pass
+  driver  x86_64-unknown-linux-gnu  driver::split::split_prepare_sk_44_row  secure
+      sha256: elf 560859cd298d78f182dbbbccc4fe175c38a71a6b82f1dedc6b73a9f7a6ef7cc2 script 41b3cd39f809a8ac070183761214ba97742d3d0bd9c79b13b37e5ef72c7f9cd2
+      stat: pending paths                    0
+      stat: branching points                 26664
+      stat: visited instructions (unrolled)  335494
+      stat: [checkct:info] 29233 / 29233 control flow checks pass
+      stat: [checkct:info] 111138 / 111138 memory access checks pass
+      stat: [checkct:info] 0 / 0 division checks pass
+  driver  x86_64-unknown-linux-gnu  driver::split::split_prepare_sk_65_col  secure
+      sha256: elf 560859cd298d78f182dbbbccc4fe175c38a71a6b82f1dedc6b73a9f7a6ef7cc2 script fcd0b4469edba759ec0a257c3bdbb08639dfed8426edb766c0d7fb1496251588
+      stat: pending paths                    0
+      stat: branching points                 51691
+      stat: visited instructions (unrolled)  611118
+      stat: [checkct:info] 55822 / 55822 control flow checks pass
+      stat: [checkct:info] 196594 / 196594 memory access checks pass
+      stat: [checkct:info] 0 / 0 division checks pass
+  driver  x86_64-unknown-linux-gnu  driver::split::split_prepare_sk_65_row  secure
+      sha256: elf 560859cd298d78f182dbbbccc4fe175c38a71a6b82f1dedc6b73a9f7a6ef7cc2 script 14c7ffc8555e5db8de8de27fe88f106c51c4f87754a55f8f1531930c3fc77e1a
+      stat: pending paths                    0
+      stat: branching points                 33696
+      stat: visited instructions (unrolled)  415251
+      stat: [checkct:info] 37756 / 37756 control flow checks pass
+      stat: [checkct:info] 138878 / 138878 memory access checks pass
+      stat: [checkct:info] 0 / 0 division checks pass
+  driver  x86_64-unknown-linux-gnu  driver::split::split_prepare_sk_87_2x1  secure
+      sha256: elf 560859cd298d78f182dbbbccc4fe175c38a71a6b82f1dedc6b73a9f7a6ef7cc2 script ea92ba155811a058e42b2c974891da260a3cda2e1ec6c26e3832a8303db5e6cc
+      stat: pending paths                    0
+      stat: branching points                 22793
+      stat: visited instructions (unrolled)  240687
+      stat: [checkct:info] 27689 / 27689 control flow checks pass
+      stat: [checkct:info] 81571 / 81571 memory access checks pass
+      stat: [checkct:info] 0 / 0 division checks pass
+  driver  x86_64-unknown-linux-gnu  driver::split::split_prepare_sk_87_4x1  secure
+      sha256: elf 560859cd298d78f182dbbbccc4fe175c38a71a6b82f1dedc6b73a9f7a6ef7cc2 script 2f04f05bb53dedab6bba5f007ee0daef16b6c78fc0052100611a19882d5c3300
+      stat: pending paths                    0
+      stat: branching points                 37557
+      stat: visited instructions (unrolled)  426918
+      stat: [checkct:info] 42502 / 42502 control flow checks pass
+      stat: [checkct:info] 140419 / 140419 memory access checks pass
+      stat: [checkct:info] 0 / 0 division checks pass
+  driver  x86_64-unknown-linux-gnu  driver::split::split_prepare_sk_87_6x1  secure
+      sha256: elf 560859cd298d78f182dbbbccc4fe175c38a71a6b82f1dedc6b73a9f7a6ef7cc2 script ebcd26f8759db86e893b44b2327da849c8f0658ac32ac7aa5b3e65a7a889c22a
+      stat: pending paths                    0
+      stat: branching points                 52323
+      stat: visited instructions (unrolled)  613160
+      stat: [checkct:info] 57318 / 57318 control flow checks pass
+      stat: [checkct:info] 199287 / 199287 memory access checks pass
+      stat: [checkct:info] 0 / 0 division checks pass
+  driver  x86_64-unknown-linux-gnu  driver::split::split_prepare_sk_87_7x1  secure
+      sha256: elf 560859cd298d78f182dbbbccc4fe175c38a71a6b82f1dedc6b73a9f7a6ef7cc2 script 9cacd1dc1039a8f220c46e785f82f23f41ba81320370fdc1f0d19b2d40e95d94
+      stat: pending paths                    0
+      stat: branching points                 59724
+      stat: visited instructions (unrolled)  706384
+      stat: [checkct:info] 64743 / 64743 control flow checks pass
+      stat: [checkct:info] 228751 / 228751 memory access checks pass
+      stat: [checkct:info] 0 / 0 division checks pass
+  driver  x86_64-unknown-linux-gnu  driver::split::split_prepare_sk_87_col  secure
+      sha256: elf 560859cd298d78f182dbbbccc4fe175c38a71a6b82f1dedc6b73a9f7a6ef7cc2 script cb16562b43ab0f5fc58d4cc8ed7144320da00bf88e3e9f272b4ca341b850ace0
+      stat: pending paths                    0
+      stat: branching points                 67106
+      stat: visited instructions (unrolled)  799493
+      stat: [checkct:info] 72149 / 72149 control flow checks pass
+      stat: [checkct:info] 258177 / 258177 memory access checks pass
+      stat: [checkct:info] 0 / 0 division checks pass
+  driver  x86_64-unknown-linux-gnu  driver::split::split_prepare_sk_87_row  secure
+      sha256: elf 560859cd298d78f182dbbbccc4fe175c38a71a6b82f1dedc6b73a9f7a6ef7cc2 script 05b82ff238cb893eb1f8d1cbcdfd8ff67fda52d467dd5179ad08c2dcb5c8c841
+      stat: pending paths                    0
+      stat: branching points                 44039
+      stat: visited instructions (unrolled)  553704
+      stat: [checkct:info] 48997 / 48997 control flow checks pass
+      stat: [checkct:info] 186791 / 186791 memory access checks pass
+      stat: [checkct:info] 0 / 0 division checks pass
+  driver  x86_64-unknown-linux-gnu  driver::split::split_vec_power2round_1  secure
+      sha256: elf 560859cd298d78f182dbbbccc4fe175c38a71a6b82f1dedc6b73a9f7a6ef7cc2 script 5932daf6bfa8f70f43ef6fdbe7d820dd049e908fa61fe160bb6705989acde0a7
+      stat: pending paths                    0
+      stat: branching points                 1464
+      stat: visited instructions (unrolled)  9544
+      stat: [checkct:info] 2509 / 2509 control flow checks pass
+      stat: [checkct:info] 4662 / 4662 memory access checks pass
+      stat: [checkct:info] 0 / 0 division checks pass
+  driver  x86_64-unknown-linux-gnu  driver::split::split_vec_power2round_2  secure
+      sha256: elf 560859cd298d78f182dbbbccc4fe175c38a71a6b82f1dedc6b73a9f7a6ef7cc2 script 233a5e0033aeef4bc28dd304ab1f07dcaacda7c13c41bc2793d07bb47924447c
+      stat: pending paths                    0
+      stat: branching points                 4360
+      stat: visited instructions (unrolled)  20648
+      stat: [checkct:info] 6462 / 6462 control flow checks pass
+      stat: [checkct:info] 12023 / 12023 memory access checks pass
+      stat: [checkct:info] 0 / 0 division checks pass
+  driver  x86_64-unknown-linux-gnu  driver::split::split_vec_power2round_3  secure
+      sha256: elf 560859cd298d78f182dbbbccc4fe175c38a71a6b82f1dedc6b73a9f7a6ef7cc2 script 41ada748cfc38c806f153b4ade08909581b83e8e1a507bb7acec9b88ca3fba4e
+      stat: pending paths                    0
+      stat: branching points                 6598
+      stat: visited instructions (unrolled)  30968
+      stat: [checkct:info] 9744 / 9744 control flow checks pass
+      stat: [checkct:info] 18079 / 18079 memory access checks pass
+      stat: [checkct:info] 0 / 0 division checks pass
+  driver  x86_64-unknown-linux-gnu  driver::split::split_vec_power2round_4  secure
+      sha256: elf 560859cd298d78f182dbbbccc4fe175c38a71a6b82f1dedc6b73a9f7a6ef7cc2 script 12e516a283caa957ed9c88138da8f3e45511155be70ebfe4d734037fa3645033
+      stat: pending paths                    0
+      stat: branching points                 8836
+      stat: visited instructions (unrolled)  41285
+      stat: [checkct:info] 13026 / 13026 control flow checks pass
+      stat: [checkct:info] 24133 / 24133 memory access checks pass
+      stat: [checkct:info] 0 / 0 division checks pass
+  driver  x86_64-unknown-linux-gnu  driver::split::split_vec_power2round_5  secure
+      sha256: elf 560859cd298d78f182dbbbccc4fe175c38a71a6b82f1dedc6b73a9f7a6ef7cc2 script 90918842cc0dfaf00d2228991f2e094b097c342c932e4d93f05b6617a5991252
+      stat: pending paths                    0
+      stat: branching points                 11082
+      stat: visited instructions (unrolled)  51618
+      stat: [checkct:info] 16316 / 16316 control flow checks pass
+      stat: [checkct:info] 30188 / 30188 memory access checks pass
+      stat: [checkct:info] 0 / 0 division checks pass
+  driver  x86_64-unknown-linux-gnu  driver::split::split_vec_power2round_6  secure
+      sha256: elf 560859cd298d78f182dbbbccc4fe175c38a71a6b82f1dedc6b73a9f7a6ef7cc2 script b90e7eab46136efb33038bb9396d5582c3212afd008393648cbd8076539da00b
+      stat: pending paths                    0
+      stat: branching points                 13321
+      stat: visited instructions (unrolled)  61935
+      stat: [checkct:info] 19599 / 19599 control flow checks pass
+      stat: [checkct:info] 36242 / 36242 memory access checks pass
+      stat: [checkct:info] 0 / 0 division checks pass
+  driver  x86_64-unknown-linux-gnu  driver::split::split_vec_power2round_7  secure
+      sha256: elf 560859cd298d78f182dbbbccc4fe175c38a71a6b82f1dedc6b73a9f7a6ef7cc2 script db283624bcc094567a15db9771b2950836c9bbe1c3a96fa77da8d8c1aa98414c
+      stat: pending paths                    0
+      stat: branching points                 15561
+      stat: visited instructions (unrolled)  72256
+      stat: [checkct:info] 22883 / 22883 control flow checks pass
+      stat: [checkct:info] 42297 / 42297 memory access checks pass
+      stat: [checkct:info] 0 / 0 division checks pass
+  driver  x86_64-unknown-linux-gnu  driver::split::split_vec_power2round_8_hi  secure
+      sha256: elf 560859cd298d78f182dbbbccc4fe175c38a71a6b82f1dedc6b73a9f7a6ef7cc2 script 80b1ebf1849645727d7f4d0d352a45c0c489d3cccfd2612b71b365bab2bba973
+      stat: pending paths                    0
+      stat: branching points                 14510
+      stat: visited instructions (unrolled)  73823
+      stat: [checkct:info] 22816 / 22816 control flow checks pass
+      stat: [checkct:info] 40551 / 40551 memory access checks pass
+      stat: [checkct:info] 0 / 0 division checks pass
+  driver  x86_64-unknown-linux-gnu  driver::split::split_vec_power2round_8_lo  secure
+      sha256: elf 560859cd298d78f182dbbbccc4fe175c38a71a6b82f1dedc6b73a9f7a6ef7cc2 script 5090aef611b735eb3e5a604722d4bb135954b09203bd41fa11cbf0bd6b4cc131
+      stat: pending paths                    0
+      stat: branching points                 14513
+      stat: visited instructions (unrolled)  73846
+      stat: [checkct:info] 22821 / 22821 control flow checks pass
+      stat: [checkct:info] 40553 / 40553 memory access checks pass
+      stat: [checkct:info] 0 / 0 division checks pass
+  driver  x86_64-unknown-linux-gnu  driver::split::split_vec_power2round_8_q0  secure
+      sha256: elf 560859cd298d78f182dbbbccc4fe175c38a71a6b82f1dedc6b73a9f7a6ef7cc2 script 662d4d9e19ea6c234c30606d832156f1cfc746b3d028e4b20559393d44c9a4ac
+      stat: pending paths                    0
+      stat: branching points                 12865
+      stat: visited instructions (unrolled)  69440
+      stat: [checkct:info] 21141 / 21141 control flow checks pass
+      stat: [checkct:info] 36650 / 36650 memory access checks pass
+      stat: [checkct:info] 0 / 0 division checks pass
+  driver  x86_64-unknown-linux-gnu  driver::split::split_vec_power2round_8_q1  secure
+      sha256: elf 560859cd298d78f182dbbbccc4fe175c38a71a6b82f1dedc6b73a9f7a6ef7cc2 script e379cca2597543719839ca52d22d729c37744ca9a00d37ae7d3bd0576ab966d8
+      stat: pending paths                    0
+      stat: branching points                 12871
+      stat: visited instructions (unrolled)  69492
+      stat: [checkct:info] 21151 / 21151 control flow checks pass
+      stat: [checkct:info] 36654 / 36654 memory access checks pass
+      stat: [checkct:info] 0 / 0 division checks pass
+  driver  x86_64-unknown-linux-gnu  driver::split::split_vec_power2round_8_q2  secure
+      sha256: elf 560859cd298d78f182dbbbccc4fe175c38a71a6b82f1dedc6b73a9f7a6ef7cc2 script d9aeac2b12161039e4db6efac6a54c26b7e279a201906a8dec6b35c9b05081a6
+      stat: pending paths                    0
+      stat: branching points                 12871
+      stat: visited instructions (unrolled)  69492
+      stat: [checkct:info] 21151 / 21151 control flow checks pass
+      stat: [checkct:info] 36654 / 36654 memory access checks pass
+      stat: [checkct:info] 0 / 0 division checks pass
+  driver  x86_64-unknown-linux-gnu  driver::split::split_vec_power2round_8_q3  secure
+      sha256: elf 560859cd298d78f182dbbbccc4fe175c38a71a6b82f1dedc6b73a9f7a6ef7cc2 script eb48c23a0be1e4e02bf2598f6c6edb652aad52e757ed3cceb868717256009245
+      stat: pending paths                    0
+      stat: branching points                 12862
+      stat: visited instructions (unrolled)  69416
+      stat: [checkct:info] 21136 / 21136 control flow checks pass
+      stat: [checkct:info] 36648 / 36648 memory access checks pass
+      stat: [checkct:info] 0 / 0 division checks pass
+  driver  x86_64-unknown-linux-gnu  driver::zeroize_probes::expand_s_into_44  insecure
+      sha256: elf 560859cd298d78f182dbbbccc4fe175c38a71a6b82f1dedc6b73a9f7a6ef7cc2 script ce861c68d8e154bc0eaeeb9d46f868359a544e9f5511ccdf20e851e113456e6b
+      0x24af53 has control flow leak (7.901s)
+      0x24af5b has control flow leak (39.681s)
+      stat: pending paths                    4
+      stat: branching points                 226
+      stat: visited instructions (unrolled)  7194
+      stat: [checkct:info] 294 / 296 control flow checks pass
+      stat: [checkct:info] 3340 / 3340 memory access checks pass
+      stat: [checkct:info] 0 / 0 division checks pass
+      stat: - timeout has left (at least) 4 pending paths (-sse-timeout)
+      note: 1 [checkct:warning] Exploration is incomplete:
+      note: 1              failed assertions                0
+      note: 1                unknown        0
+  driver  x86_64-unknown-linux-gnu  driver::zeroize_probes::expand_s_into_65  insecure
+      sha256: elf 560859cd298d78f182dbbbccc4fe175c38a71a6b82f1dedc6b73a9f7a6ef7cc2 script 5ebdc393cb27864f9e5bb1f6af5cae44c9d2154eac23ad4f020cb7ff198e7310
+      0x24b083 has control flow leak (0.265s)
+      0x24b088 has control flow leak (2.412s)
+      stat: pending paths                    13
+      stat: branching points                 260
+      stat: visited instructions (unrolled)  7317
+      stat: [checkct:info] 319 / 321 control flow checks pass
+      stat: [checkct:info] 3356 / 3356 memory access checks pass
+      stat: [checkct:info] 0 / 0 division checks pass
+      stat: - timeout has left (at least) 13 pending paths (-sse-timeout)
+      note: 1 [checkct:warning] Exploration is incomplete:
+      note: 1              failed assertions                0
+      note: 1                unknown        0
+  driver  x86_64-unknown-linux-gnu  driver::zeroize_probes::expand_s_into_87  insecure
+      sha256: elf 560859cd298d78f182dbbbccc4fe175c38a71a6b82f1dedc6b73a9f7a6ef7cc2 script 7d2be5324e23d9814a3176d9d3ba41f5300bbe3f326685591aecd111d832afc3
+      0x24af53 has control flow leak (69.840s)
+      0x24af5b has control flow leak (101.624s)
+      stat: pending paths                    4
+      stat: branching points                 2164
+      stat: visited instructions (unrolled)  9218
+      stat: [checkct:info] 2238 / 2240 control flow checks pass
+      stat: [checkct:info] 5271 / 5271 memory access checks pass
+      stat: [checkct:info] 0 / 0 division checks pass
+      stat: - timeout has left (at least) 4 pending paths (-sse-timeout)
+      note: 1 [checkct:warning] Exploration is incomplete:
+      note: 1              failed assertions                0
+      note: 1                unknown        0
+  driver  x86_64-unknown-linux-gnu  driver::zeroize_probes::sample_in_ball_44  insecure
+      sha256: elf 560859cd298d78f182dbbbccc4fe175c38a71a6b82f1dedc6b73a9f7a6ef7cc2 script 02e5e2d3c44f05a422e4c99321697e38d68fa535593a1d9a20ee49c4213d83fe
+      0x24abf8 has control flow leak (0.354s)
+      stat: pending paths                    6
+      stat: branching points                 207
+      stat: visited instructions (unrolled)  7097
+      stat: [checkct:info] 273 / 274 control flow checks pass
+      stat: [checkct:info] 3285 / 3285 memory access checks pass
+      stat: [checkct:info] 0 / 0 division checks pass
+      stat: - timeout has left (at least) 6 pending paths (-sse-timeout)
+      note: 1 [checkct:warning] Exploration is incomplete:
+      note: 1              failed assertions                0
+      note: 1                unknown        0
+  driver  x86_64-unknown-linux-gnu  driver::zeroize_probes::sample_in_ball_65  insecure
+      sha256: elf 560859cd298d78f182dbbbccc4fe175c38a71a6b82f1dedc6b73a9f7a6ef7cc2 script 187c8c251f0e8dfb9a095f165e1296f44b82862b1a3960062bc191d16ed584d0
+      0x24abf8 has control flow leak (0.242s)
+      stat: pending paths                    7
+      stat: branching points                 222
+      stat: visited instructions (unrolled)  7161
+      stat: [checkct:info] 287 / 288 control flow checks pass
+      stat: [checkct:info] 3302 / 3302 memory access checks pass
+      stat: [checkct:info] 0 / 0 division checks pass
+      stat: - timeout has left (at least) 7 pending paths (-sse-timeout)
+      note: 1 [checkct:warning] Exploration is incomplete:
+      note: 1              failed assertions                0
+      note: 1                unknown        0
+  driver  x86_64-unknown-linux-gnu  driver::zeroize_probes::sample_in_ball_87  insecure
+      sha256: elf 560859cd298d78f182dbbbccc4fe175c38a71a6b82f1dedc6b73a9f7a6ef7cc2 script 3012e01a564b47e0ebd84bb63f500c2a5746c25d1bd6447f4aba87ee5bcc723f
+      0x24abf8 has control flow leak (0.249s)
+      stat: pending paths                    9
+      stat: branching points                 240
+      stat: visited instructions (unrolled)  7239
+      stat: [checkct:info] 303 / 304 control flow checks pass
+      stat: [checkct:info] 3322 / 3322 memory access checks pass
+      stat: [checkct:info] 0 / 0 division checks pass
+      stat: - timeout has left (at least) 9 pending paths (-sse-timeout)
+      note: 1 [checkct:warning] Exploration is incomplete:
+      note: 1              failed assertions                0
+      note: 1                unknown        0
+  driver  x86_64-unknown-linux-gnu  driver::zeroize_probes::shake_wipe  secure
+      sha256: elf 560859cd298d78f182dbbbccc4fe175c38a71a6b82f1dedc6b73a9f7a6ef7cc2 script 52a1fd50b94bc3b5fa451298069b55f853499d6bff726d3ae4db74904ac58170
+      stat: pending paths                    0
+      stat: branching points                 118
+      stat: visited instructions (unrolled)  7061
+      stat: [checkct:info] 193 / 193 control flow checks pass
+      stat: [checkct:info] 3260 / 3260 memory access checks pass
+      stat: [checkct:info] 0 / 0 division checks pass
+  driver  x86_64-unknown-linux-gnu  driver::zeroize_probes::zeroize_u8_66  secure
+      sha256: elf 560859cd298d78f182dbbbccc4fe175c38a71a6b82f1dedc6b73a9f7a6ef7cc2 script 582a7fbbdd17c21ed7301519bd3464a56ef9e53f5bf55115132eecc183b8ea04
+      stat: pending paths                    0
+      stat: branching points                 0
+      stat: visited instructions (unrolled)  239
+      stat: [checkct:info] 71 / 71 control flow checks pass
+      stat: [checkct:info] 231 / 231 memory access checks pass
+      stat: [checkct:info] 0 / 0 division checks pass
+  driver  x86_64-unknown-linux-gnu  driver::zeroize_probes::zeroize_u8_8  secure
+      sha256: elf 560859cd298d78f182dbbbccc4fe175c38a71a6b82f1dedc6b73a9f7a6ef7cc2 script 9a422609f76f6fe0ba5947ab7be1dbf46b78739af26d4cc7a8fc1e3e675da656
+      stat: pending paths                    0
+      stat: branching points                 0
+      stat: visited instructions (unrolled)  60
+      stat: [checkct:info] 13 / 13 control flow checks pass
+      stat: [checkct:info] 41 / 41 memory access checks pass
+      stat: [checkct:info] 0 / 0 division checks pass

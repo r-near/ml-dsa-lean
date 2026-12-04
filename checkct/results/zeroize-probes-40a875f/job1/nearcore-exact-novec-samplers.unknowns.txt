@@ -1,0 +1,48 @@
+
+driver::zeroize_probes::expand_s_into_44  insecure
+   leak  0x25c1bf  jne    25c1e0 <driver::sampling::rej_bounded_poly+0x210>   [src/sampling.rs:512]   in driver::sampling::coeff_from_half_byte
+   leak  0x25c1c6  jne    25c210 <driver::sampling::rej_bounded_poly+0x240>   [src/sampling.rs:512]   in driver::sampling::coeff_from_half_byte
+   last  after 5489 steps: 0x25c1c6  jne    25c210 <driver::sampling::rej_bounded_poly+0x240>   [src/sampling.rs:512]   in driver::sampling::coeff_from_half_byte   prev: shr    $0x4,%al ; cmp    $0xf,%al
+   stat: pending paths                    4
+   stat: visited instructions (unrolled)  5489
+   stat: [checkct:info] 319 / 321 control flow checks pass
+
+driver::zeroize_probes::expand_s_into_65  insecure
+   leak  0x25c11f  jbe    25c130 <driver::sampling::rej_bounded_poly+0x160>   [src/sampling.rs:515]   in driver::sampling::coeff_from_half_byte
+   leak  0x25c123  jbe    25c148 <driver::sampling::rej_bounded_poly+0x178>   [src/sampling.rs:515]   in driver::sampling::coeff_from_half_byte
+   last  after 5647 steps: 0x25c123  jbe    25c148 <driver::sampling::rej_bounded_poly+0x178>   [src/sampling.rs:515]   in driver::sampling::coeff_from_half_byte   prev: jbe    25c130 <driver::sampling::rej_bounded_poly+0x160> ; cmp    $0x8f,%al
+   stat: pending paths                    10
+   stat: visited instructions (unrolled)  5647
+   stat: [checkct:info] 343 / 345 control flow checks pass
+
+driver::zeroize_probes::expand_s_into_87  insecure
+   leak  0x25c1bf  jne    25c1e0 <driver::sampling::rej_bounded_poly+0x210>   [src/sampling.rs:512]   in driver::sampling::coeff_from_half_byte
+   leak  0x25c1c6  jne    25c210 <driver::sampling::rej_bounded_poly+0x240>   [src/sampling.rs:512]   in driver::sampling::coeff_from_half_byte
+   last  after 6548 steps: 0x25c1bf  jne    25c1e0 <driver::sampling::rej_bounded_poly+0x210>   [src/sampling.rs:512]   in driver::sampling::coeff_from_half_byte   prev: and    $0xf,%cl ; cmp    $0xf,%cl
+   stat: pending paths                    3
+   stat: visited instructions (unrolled)  6548
+   stat: [checkct:info] 1357 / 1359 control flow checks pass
+
+driver::zeroize_probes::sample_in_ball_44  insecure
+   leak  0x25be0b  jae    25bdc0 <driver::sampling::sample_in_ball+0x140>   [src/sampling.rs:36]   in driver::sampling::sample_in_ball
+   leak  0x25be57  jae    25bdc0 <driver::sampling::sample_in_ball+0x140>   [src/sampling.rs:36]   in driver::sampling::sample_in_ball
+   last  after 5356 steps: 0x25be57  jae    25bdc0 <driver::sampling::sample_in_ball+0x140>   [src/sampling.rs:36]   in driver::sampling::sample_in_ball   prev: movzbl %cl,%ecx ; cmp    %rcx,%rbp
+   stat: pending paths                    5
+   stat: visited instructions (unrolled)  5356
+   stat: [checkct:info] 284 / 286 control flow checks pass
+
+driver::zeroize_probes::sample_in_ball_65  insecure
+   leak  0x25be0b  jae    25bdc0 <driver::sampling::sample_in_ball+0x140>   [src/sampling.rs:36]   in driver::sampling::sample_in_ball
+   leak  0x25be57  jae    25bdc0 <driver::sampling::sample_in_ball+0x140>   [src/sampling.rs:36]   in driver::sampling::sample_in_ball
+   last  after 5397 steps: 0x25be57  jae    25bdc0 <driver::sampling::sample_in_ball+0x140>   [src/sampling.rs:36]   in driver::sampling::sample_in_ball   prev: movzbl %cl,%ecx ; cmp    %rcx,%rbp
+   stat: pending paths                    4
+   stat: visited instructions (unrolled)  5397
+   stat: [checkct:info] 298 / 300 control flow checks pass
+
+driver::zeroize_probes::sample_in_ball_87  insecure
+   leak  0x25be0b  jae    25bdc0 <driver::sampling::sample_in_ball+0x140>   [src/sampling.rs:36]   in driver::sampling::sample_in_ball
+   leak  0x25be57  jae    25bdc0 <driver::sampling::sample_in_ball+0x140>   [src/sampling.rs:36]   in driver::sampling::sample_in_ball
+   last  after 5464 steps: 0x25be57  jae    25bdc0 <driver::sampling::sample_in_ball+0x140>   [src/sampling.rs:36]   in driver::sampling::sample_in_ball   prev: movzbl %cl,%ecx ; cmp    %rcx,%rbp
+   stat: pending paths                    5
+   stat: visited instructions (unrolled)  5464
+   stat: [checkct:info] 316 / 318 control flow checks pass

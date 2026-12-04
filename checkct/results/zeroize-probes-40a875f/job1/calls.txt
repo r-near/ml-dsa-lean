@@ -1,0 +1,138 @@
+== default-samplers: functions and their call targets
+driver::zeroize_probes::shake_wipe
+    calls <__checkct_public_rand>
+    calls <__checkct_private_rand>
+    calls <<driver::keccak::Shake>::absorb>
+    calls <driver::keccak::keccak_f1600>
+    calls *0x72951(%rip)        # 27ee40 <memset+0x1050>
+    calls <core::panicking::panic_bounds_check>
+driver::zeroize_probes::zeroize_u8_8
+    calls <__checkct_public_rand>
+    calls <__checkct_private_rand>
+driver::zeroize_probes::zeroize_u8_66
+    calls <__checkct_public_rand>
+    calls <__checkct_private_rand>
+driver::zeroize_probes::expand_s_into_44
+    calls <__checkct_public_rand>
+    calls <__checkct_private_rand>
+    calls <driver::sampling::expand_s_into::<4, 4>>
+    calls *%r12
+driver::zeroize_probes::expand_s_into_65
+    calls <__checkct_public_rand>
+    calls <__checkct_private_rand>
+    calls <driver::sampling::expand_s_into::<6, 5>>
+    calls *%r12
+driver::zeroize_probes::expand_s_into_87
+    calls <__checkct_public_rand>
+    calls <__checkct_private_rand>
+    calls *%r15
+    calls <driver::sampling::expand_s_into::<8, 7>>
+    calls *%r12
+driver::zeroize_probes::sample_in_ball_44
+    calls <__checkct_public_rand>
+    calls <driver::zeroize_probes::sample_in_ball_fn>
+driver::zeroize_probes::sample_in_ball_65
+    calls <__checkct_public_rand>
+    calls <driver::zeroize_probes::sample_in_ball_fn>
+driver::zeroize_probes::sample_in_ball_87
+    calls <__checkct_public_rand>
+    calls <driver::zeroize_probes::sample_in_ball_fn>
+driver::zeroize_probes::sample_in_ball_fn
+    calls <__checkct_private_rand>
+    calls <driver::sampling::sample_in_ball>
+    calls <core::slice::index::slice_index_fail>
+driver::extra::rej_bounded_poly_eta2
+    calls <__checkct_public_rand>
+    calls <__checkct_private_rand>
+    calls <driver::sampling::rej_bounded_poly>
+driver::extra::rej_bounded_poly_eta4
+    calls <__checkct_public_rand>
+    calls <__checkct_private_rand>
+    calls <driver::sampling::rej_bounded_poly>
+driver::sampling::expand_s_into::<4, 4>
+    calls <driver::sampling::rej_bounded_poly>
+    calls *%rbp
+driver::sampling::expand_s_into::<6, 5>
+    calls <driver::sampling::rej_bounded_poly>
+    calls *%rbp
+driver::sampling::expand_s_into::<8, 7>
+    calls <driver::sampling::rej_bounded_poly>
+    calls *%rbp
+driver::sampling::sample_in_ball
+    calls *0x3443e(%rip)        # 27ee38 <memset+0x1048>
+    calls <<driver::keccak::Shake>::absorb>
+    calls <driver::keccak::keccak_f1600>
+    calls <core::panicking::panic_bounds_check>
+driver::sampling::rej_bounded_poly
+    calls *0x34055(%rip)        # 27ee38 <memset+0x1048>
+    calls <<driver::keccak::Shake>::absorb>
+    calls <driver::keccak::keccak_f1600>
+    calls <core::panicking::panic_bounds_check>
+== nearcore-exact-novec-samplers: functions and their call targets
+driver::sampling::expand_s_into::<4, 4>
+    calls <driver::sampling::rej_bounded_poly>
+    calls *%r13
+driver::zeroize_probes::shake_wipe
+    calls <__checkct_public_rand>
+    calls <__checkct_private_rand>
+    calls <<driver::keccak::Shake>::absorb>
+    calls <driver::keccak::keccak_f1600>
+    calls <<driver::keccak::Shake>::squeeze>
+    calls <core::panicking::panic_bounds_check>
+    calls <core::panicking::panic>
+driver::zeroize_probes::zeroize_u8_8
+    calls <__checkct_public_rand>
+    calls <__checkct_private_rand>
+driver::zeroize_probes::zeroize_u8_66
+    calls <__checkct_public_rand>
+    calls <__checkct_private_rand>
+driver::zeroize_probes::expand_s_into_44
+    calls <__checkct_public_rand>
+    calls <__checkct_private_rand>
+    calls <driver::sampling::expand_s_into::<4, 4>>
+    calls *%r15
+driver::zeroize_probes::expand_s_into_65
+    calls <__checkct_public_rand>
+    calls <__checkct_private_rand>
+    calls <driver::sampling::rej_bounded_poly>
+    calls *%rbp
+driver::zeroize_probes::expand_s_into_87
+    calls <__checkct_public_rand>
+    calls <__checkct_private_rand>
+    calls *0x38c3b(%rip)        # 266468 <memset+0x1048>
+    calls <driver::sampling::rej_bounded_poly>
+    calls *%r12
+driver::zeroize_probes::sample_in_ball_44
+    calls <__checkct_public_rand>
+    calls <driver::zeroize_probes::sample_in_ball_fn>
+driver::zeroize_probes::sample_in_ball_65
+    calls <__checkct_public_rand>
+    calls <driver::zeroize_probes::sample_in_ball_fn>
+driver::zeroize_probes::sample_in_ball_87
+    calls <__checkct_public_rand>
+    calls <driver::zeroize_probes::sample_in_ball_fn>
+driver::zeroize_probes::sample_in_ball_fn
+    calls <__checkct_private_rand>
+    calls <driver::sampling::sample_in_ball>
+driver::extra::rej_bounded_poly_eta2
+    calls <__checkct_public_rand>
+    calls <__checkct_private_rand>
+    calls <driver::sampling::rej_bounded_poly>
+driver::extra::rej_bounded_poly_eta4
+    calls <__checkct_public_rand>
+    calls <__checkct_private_rand>
+    calls <driver::sampling::rej_bounded_poly>
+driver::sampling::sample_in_ball
+    calls *0xa7be(%rip)        # 266468 <memset+0x1048>
+    calls <<driver::keccak::Shake>::absorb>
+    calls <driver::keccak::keccak_f1600>
+    calls <<driver::keccak::Shake>::squeeze>
+    calls <core::panicking::panic_bounds_check>
+    calls <core::panicking::panic>
+driver::sampling::rej_bounded_poly
+    calls *0xa474(%rip)        # 266468 <memset+0x1048>
+    calls <<driver::keccak::Shake>::absorb>
+    calls <driver::keccak::keccak_f1600>
+    calls <<driver::keccak::Shake>::squeeze>
+    calls <core::panicking::panic_bounds_check>
+    calls <core::panicking::panic>

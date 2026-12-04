@@ -71,12 +71,13 @@ found and fixed. The limits:
   NTT probes of `avx2` and `nearcore-avx2` are new cells). The `unknown` cells are the known ones (cut paths at VEX instructions in `nearcore-exact` and the `avx2` profiles, solver stalls on riscv32imac and
   AArch64), and the whole-Sign censuses that did not finish or were not run are listed in that section. The `avx2` profiles are covered by their NTT probes only, and BINSEC cannot lift most of the vector code.
 - The two `zeroize` cells (x86_64 `default` and `nearcore-exact-novec` with `ZEROIZE=1`) were rerun in full at 7b5485d, with
-  the same verdicts as at 1d8b5c5 (`../checkct/results/sweep-7b5485d/`). Of the zeroize-only code added in between, their
-  probes run (from the source) only the wipe in `encode::pack_signed`, through the `sk_encode_*` probes. Three pieces have no probe of their own:
-  `keygen::compute_t_into`, `keygen::vec_power2round_into` and `sampling::expand_s_into`. The `compute_t` and
-  `vec_power2round` probes run copies of the default-build functions (`../checkct/driver/src/extra.rs`). The wipe in
-  `sampling::sample_in_ball` has no verdict either. Nor do the other changed functions of the zeroize driver that only the
-  whole-Sign censuses reach (`encode::sig_encode`, `sign::sign_prepared_internal`): the zeroize cells exclude the censuses.
+  the same verdicts as at 1d8b5c5 (`../checkct/results/sweep-7b5485d/`). The zeroize-only code added in between has its own
+  probes since (`../checkct/results/zeroize-probes-40a875f/`): `keygen::compute_t_into`, `keygen::vec_power2round_into` and
+  the wipes are secure in both cells; `sampling::expand_s_into` and `sampling::sample_in_ball` are insecure only at their
+  rejection tests, as expected. BINSEC stops at that first test, so the `sample_in_ball` wipe has a verdict only from its
+  standalone probes (secure) and from reading the object code. The other changed functions of the zeroize driver that only
+  the whole-Sign censuses reach (`encode::sig_encode`, `sign::sign_prepared_internal`) still have none: the zeroize cells
+  exclude the censuses.
 - The whole KeyGen, Sign and `pk_from_sk` functions have no verdict, and the glue between steps is covered by code reading
   only. ExpandS is covered only through its per-nibble helper; its sampler loop branches on its public accept/reject
   outcome.

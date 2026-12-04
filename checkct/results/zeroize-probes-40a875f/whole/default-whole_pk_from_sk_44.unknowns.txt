@@ -1,0 +1,7 @@
+
+driver::keygen::zeroize_probes::whole_pk_from_sk_44  unknown
+   last  after 1286902 steps: 0x25ffa1  movmskps %xmm0,%eax   [checkct/target/x86_64-unknown-linux-gnu/release/build/driver/d185a1d4a81b2f42/out/keygen.rs:264]   in driver::keygen::pk_check::<4, 4>   prev: por    %xmm1,%xmm0 ; pslld  $0x1f,%xmm0
+   stat: pending paths                    0
+   stat: visited instructions (unrolled)  1286902
+   stat: [checkct:info] 104598 / 104598 control flow checks pass
+   cut   0x25ffa1  movmskps %xmm0,%eax   [checkct/target/x86_64-unknown-linux-gnu/release/build/driver/d185a1d4a81b2f42/out/keygen.rs:264]   in driver::keygen::pk_check::<4, 4>
