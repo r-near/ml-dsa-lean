@@ -39,7 +39,7 @@ input.
   `keygen::vec_power2round_into`, `sampling::expand_s_into`, the in-place NTTs). So its `api` functions carry the same
   theorems (536 names, `lean/headline-theorems-zeroize.txt`; [assurance.md](assurance.md) section 1.9). Each wipe function is
   proved to return its buffers all zero, and the extracted bodies show where they are called. Outside the extraction
-  (`cfg(not(miri))`), and changing no value: the volatile writes after each wipe, the `Drop` impl of the prepared signing key
+  (`cfg(not(miri))`), and changing no value: the optimization barrier and the volatile writes after each wipe, the `Drop` impl of the prepared signing key
   (Aeneas has no `Drop`), and the stack clear of the `api` wrappers. **Not a theorem:** that no copy of a secret stays in a
   dead stack frame, a register or anywhere else in memory. The model has values, not frames. The dead stack is checked by CI
   (next section, and [assurance.md](assurance.md) section 5).
