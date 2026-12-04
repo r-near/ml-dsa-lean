@@ -260,7 +260,7 @@ per attempt about 55 KB. Verify 87 and KeyGen 87 would fall from about 115 and 1
 With `zeroize`, each of the 24 `api` functions that handle secret data runs the call and then zeroes N bytes below the
 caller's stack pointer (`src/api_cleared.rs`, `clear/README.md`). **Peak stack is therefore about N + 8 bytes in every build,
 whatever the call itself used: every `zeroize` user pays for the deepest build measured.** The depth columns are the painted
-depth of the uncleared call of the zeroize build, from the sweeps on c53ee71, the final source (`clear/sweep.sh`, `ZSTACK-ROW`
+depth of the uncleared call of the zeroize build, from the sweeps on c53ee71 (`clear/sweep.sh`, `ZSTACK-ROW`
 lines; x86_64 Linux rustc 1.99.1, aarch64 macOS rustc 1.98.0, nearcore's release profile on 1.95.0). N is the same on every
 target. The 15 public-only functions (verify and the verifying-key calls) are not wrapped; their numbers are the ones above.
 

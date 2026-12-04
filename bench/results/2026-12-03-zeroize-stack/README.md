@@ -13,7 +13,7 @@ control. The cost in stack is in `tools/stack/README.md` ("With the `zeroize` fe
 
 - **old:** main before the branch (413f29e, v0.2.2). main's `src/` is the same at d6e352d.
 - **new:** the branch.
-  - Linux: built at the branch head, whose `src/` is that of c53ee71. c53ee71 adds `zeroize::optimization_barrier` (an
+  - Linux: built at 616c86e, whose `src/` is that of c53ee71. c53ee71 adds `zeroize::optimization_barrier` (an
     empty `asm!`) between each wipe's assignment and its volatile writes. That puts back the sign-bit wipe of
     `sample_in_ball`, which LLVM 22 had deleted, plus one store in `expand_s_into`
     (`checkct/results/zeroize-stack-b53758e/`).
@@ -50,13 +50,13 @@ is kept (`linux/`).
 
 ## Results
 
-Generated tables: `summary-linux-final.md` (Linux, final source), `summary-linux.md` (Linux, b53758e) and
+Generated tables: `summary-linux-final.md` (Linux, c53ee71's source), `summary-linux.md` (Linux, b53758e) and
 `summary-macos.md` (macOS, b53758e). Per-pass TSVs: `linux-final/`, `linux/` and `macos/`. The Linux columns below are the
-final-source run.
+c53ee71 run.
 
 ### What the branch adds to the `zeroize` build (old-z vs new-z)
 
-| | Linux x86_64, final source (control ≤ 3.5%) | macOS aarch64, b53758e (control 2.3%) |
+| | Linux x86_64, c53ee71 (control ≤ 3.5%) | macOS aarch64, b53758e (control 2.3%) |
 |---|---|---|
 | keygen 44 / 65 / 87 | +3.2% / −0.0% / +1.8%, ~ | +2.9% (slower) / +1.8% / +2.6% |
 | pk_from_sk | +1.2% / −0.3% / +1.8%, ~ | +4.2% / +1.6% / +2.9% |
@@ -70,7 +70,7 @@ Unmarked macOS cells are "~". The largest added cost is in `signing_key`, whose 
 stack), at 4 to 8%. The other operations change by under about 4%, which on Linux is within the control. Verify, which is
 not wrapped, does not change.
 
-On Linux, against the b53758e run in `linux/`, the final source moves Sign from under 2% to 2 to 4% and `pk_from_sk` from
+On Linux, against the b53758e run in `linux/`, c53ee71's source moves Sign from under 2% to 2 to 4% and `pk_from_sk` from
 up to 2.7% to under 2%. The two runs were on different cores at different loads, so this comparison is not paired and
 shows no effect of the barrier beyond the run-to-run spread.
 
@@ -81,7 +81,7 @@ No cell resolves in either Linux run or on macOS (controls 2.0% Linux final, 0.2
 
 ### The whole `zeroize` feature on the branch (new vs new-z)
 
-| | Linux x86_64, final source | macOS aarch64, b53758e |
+| | Linux x86_64, c53ee71 | macOS aarch64, b53758e |
 |---|---|---|
 | keygen 44 / 65 / 87 | +8.7% / +4.6% / +6.2% | +16.4% / +13.3% / +14.4% |
 | pk_from_sk | +10.2% / +8.5% / +7.7% | +24.3% / +21.4% / +18.4% |

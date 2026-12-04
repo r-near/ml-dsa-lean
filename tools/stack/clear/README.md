@@ -62,4 +62,4 @@ build does not compile `src/api_cleared.rs`.
 Then rerun the checks with the new table. `--update` keeps, for each build and function, the deeper of the old and the new
 depth, so the table only grows and slack stays at least MARGIN for every build in `depths.tsv`. After a change to `src/` that
 moves stack use, start from an empty `depths.tsv` (its two header lines) and measure every build again, or the table keeps
-the depths of code that no longer exists; the current table was measured that way on the final source.
+the depths of code that no longer exists; the current table was measured that way on c53ee71 (later, the merge 481ad85 changed only verify, which is not wrapped).
