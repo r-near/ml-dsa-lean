@@ -77,13 +77,15 @@ KINDS = [
     ('prepared', lambda n: 'prepared' in n),
     ('correct', lambda n: 'correct' in n),
     ('Corr', lambda n: n.startswith('Corr.')),
-    ('optional_checks', lambda n: 'well_formed' in n or 'WellFormed' in n or 'pk_from_sk' in n),
+    ('optional_checks', lambda n: any(k in n for k in ('well_formed', 'WellFormed', 'SkWF', 'pk_from_sk', 'pk_check',
+                                                       'skConsistent'))),
 ]
 BY_NAME = re.compile(
     r'By name, the (?P<total>\d+) include (?P<exact>\d+) `\*_exact` \((?P<exact_one_shot>\d+) for the one-shot functions, '
     r'(?P<exact_prepared>\d+) for prepared keys\), (?P<div_iff>\d+) `\*_div_iff`, (?P<partial>\d+) `\*_partial`, '
     r'(?P<prepared>\d+) containing `prepared`, (?P<correct>\d+) containing `correct`, (?P<Corr>\d+) `Corr\.\*` and '
-    r'(?P<optional_checks>\d+) containing `well_formed`, `WellFormed` or `pk_from_sk`')
+    r'(?P<optional_checks>\d+) naming one of the two optional checks of 1\.4, that is containing `well_formed`, `WellFormed`, '
+    r'`SkWF`, `pk_from_sk`, `pk_check` or `skConsistent`')
 SECTIONS = re.compile(r'the `Proofs\.SkWellFormed` and `Proofs\.PkFromSk` sections of the list hold (\d+) names')
 SECTION_MODULES = ('Proofs.SkWellFormed', 'Proofs.PkFromSk')
 
@@ -157,7 +159,8 @@ def assurance_self_test():
     table = ''.join(f'| `{l}` | {n} | x | y |\n' for l, n in sizes.items())
     good = ('## 1. What is proved\n\n| List | Names |\n|---|---|\n' + table + '\nThe README states 4 and 3 (2 + 1); x. By name, the 4\n'
             'include 2 `*_exact` (1 for the one-shot functions, 1 for prepared keys), 1 `*_div_iff`, 0 `*_partial`, 1 containing\n'
-            '`prepared`, 1 containing `correct`, 1 `Corr.*` and 1 containing `well_formed`, `WellFormed` or `pk_from_sk` (z; the\n'
+            '`prepared`, 1 containing `correct`, 1 `Corr.*` and 1 naming one of the two optional checks of 1.4, that is\n'
+            'containing `well_formed`, `WellFormed`, `SkWF`, `pk_from_sk`, `pk_check` or `skConsistent` (the\n'
             '`Proofs.SkWellFormed` and `Proofs.PkFromSk` sections of the list hold 2 names).\n'
             '## 2. Pins\n')
     errs = []
@@ -169,7 +172,8 @@ def assurance_self_test():
              ('a stale total', good.replace('By name, the 4\ninclude', 'By name, the 5\ninclude')),
              ('a stale kind count', good.replace('1 `*_div_iff`', '2 `*_div_iff`')),
              ('a stale split of `*_exact`', good.replace('1 for the one-shot', '2 for the one-shot')),
-             ('a stale last kind', good.replace('1 containing `well_formed`', '2 containing `well_formed`')),
+             ('a stale last kind', good.replace('1 naming one of', '2 naming one of')),
+             ('a narrowed last kind', good.replace('`pk_check` or `skConsistent`', '`pk_check`')),
              ('a reworded sentence', good.replace('By name', 'By their names')),
              ('a stale section count', good.replace('hold 2 names', 'hold 3 names')),
              ('no section 1', good.replace('## 1. What is proved', '## 1. Proofs'))]

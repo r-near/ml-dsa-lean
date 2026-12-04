@@ -29,8 +29,9 @@ into `lean/Impl` and modeled there (`RustM` = `ok`, `fail` or `div`).
 
 The README states 412 and 85 (79 + 6); `scripts/check-readme-counts.py` fails if they drift from the lists. By name, the 412 include
 30 `*_exact` (18 for the one-shot functions, 12 for prepared keys), 37 `*_div_iff`, 37 `*_partial`, 40 containing `prepared`, 38
-containing `correct`, 33 `Corr.*` and 27 containing `well_formed`, `WellFormed` or `pk_from_sk` (the optional checks of 1.4; the
-`Proofs.SkWellFormed` and `Proofs.PkFromSk` sections of the list hold 35 names, helper lemmas included). A name can be in several of
+containing `correct`, 33 `Corr.*` and 32 naming one of the two optional checks of 1.4, that is containing `well_formed`,
+`WellFormed`, `SkWF`, `pk_from_sk`, `pk_check` or `skConsistent` (the `Proofs.SkWellFormed` and `Proofs.PkFromSk` sections of the
+list hold 35 names, generic helper lemmas included). A name can be in several of
 these counts, and each is of the name without its `Proofs.` prefix; the rest are leaf and step specifications (history §1.6 maps
 modules to content). The `assurance-counts` repository check (`scripts/check-readme-counts.py --assurance`) fails if a number in
 this paragraph or in the table drifts from the lists.
@@ -183,8 +184,8 @@ address-masked comparison, not a verdict. The rebuilt 1d8b5c5 drivers have the S
 `ZEROIZE=1` cells were rerun at 7b5485d (`checkct/results/sweep-7b5485d/`), and again at 40a875f with probes of the zeroize-only
 code (`checkct/results/zeroize-probes-40a875f/`; the default-build drivers with those probes added are still identical). Since 7b5485d, `src/` has changed only in comments <!-- ct-sweep-claim: 7b5485d75acb3d57306f5693e36245120748d9f9 -->
 (the `ct-sweep-claim` repository check compares it with `checkct/results/sweep-7b5485d/src-code.json` on every pull request; it
-covers `src/` only, and of the other inputs that comparison hashed only the package version in `Cargo.toml` and `Cargo.lock` has
-changed). The sweep's probes are the secret-touching steps of KeyGen
+covers `src/` only; of the other inputs that comparison hashed, `Cargo.toml` and `Cargo.lock` differed at 0.2.2 only in the package
+version, which no code reads). The sweep's probes are the secret-touching steps of KeyGen
 and Sign (`checkct/README.md`) on x86_64 (`default`, `nearcore`, `nearcore-novec`, `nearcore-exact`, `nearcore-exact-novec`, and
 `ZEROIZE=1` builds), thumbv7em, riscv32imac and AArch64 without NEON. Secure / expected insecure: 109/5 of 114 probes on x86_64
 `default`, 108/5 of 113 on `nearcore`, `nearcore-novec` and `nearcore-exact-novec`, 110/4 of 114 on thumbv7em; riscv32imac 101/6 with 7
