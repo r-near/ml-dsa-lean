@@ -93,7 +93,7 @@ def params.ML_DSA_44 : RustM Impl.params.Params := do
     }
 
 /-- [ml_dsa_lean::wipe::wipe_bytes]:
-    Source: 'src/wipe.rs', lines 10:0-14:1 -/
+    Source: 'src/wipe.rs', lines 16:0-23:1 -/
 def wipe.wipe_bytes
   {N : Std.Usize} (x : Array Std.U8 N) : RustM (Array Std.U8 N) := do
   ok (Array.repeat N 0#u8)
@@ -534,7 +534,7 @@ def keccak.store_lane
   Slice.update out7 i21 i22
 
 /-- [ml_dsa_lean::keccak::{ml_dsa_lean::keccak::Shake}::squeeze]: loop body 0:
-    Source: 'src/keccak.rs', lines 205:8-216:9
+    Source: 'src/keccak.rs', lines 206:8-217:9
     Visibility: public -/
 @[rust_loop_body]
 def keccak.Shake.squeeze_loop.body
@@ -571,7 +571,7 @@ def keccak.Shake.squeeze_loop.body
   else ok (done (self, out))
 
 /-- [ml_dsa_lean::keccak::{ml_dsa_lean::keccak::Shake}::squeeze]: loop 0:
-    Source: 'src/keccak.rs', lines 205:8-216:9
+    Source: 'src/keccak.rs', lines 206:8-217:9
     Visibility: public -/
 @[rust_loop]
 def keccak.Shake.squeeze_loop
@@ -583,7 +583,7 @@ def keccak.Shake.squeeze_loop
     (self, out, i)
 
 /-- [ml_dsa_lean::keccak::{ml_dsa_lean::keccak::Shake}::squeeze]:
-    Source: 'src/keccak.rs', lines 203:4-217:5
+    Source: 'src/keccak.rs', lines 204:4-218:5
     Visibility: public -/
 @[reducible]
 def keccak.Shake.squeeze
@@ -593,7 +593,7 @@ def keccak.Shake.squeeze
   keccak.Shake.squeeze_loop self out 0#usize
 
 /-- [ml_dsa_lean::keccak::{ml_dsa_lean::keccak::Shake}::wipe]:
-    Source: 'src/keccak.rs', lines 193:4-201:5
+    Source: 'src/keccak.rs', lines 193:4-202:5
     Visibility: public -/
 def keccak.Shake.wipe (self : Impl.keccak.Shake) : RustM Impl.keccak.Shake := do
   let a := Array.repeat 25#usize 0#u64
@@ -1122,7 +1122,7 @@ def sampling.expand_a
   sampling.expand_a_loop0 rho a2 0#usize
 
 /-- [ml_dsa_lean::wipe::wipe_vec]:
-    Source: 'src/wipe.rs', lines 24:0-28:1 -/
+    Source: 'src/wipe.rs', lines 36:0-43:1 -/
 def wipe.wipe_vec
   {K : Std.Usize} (x : Array (Array Std.U32 256#usize) K) :
   RustM (Array (Array Std.U32 256#usize) K)
@@ -1154,7 +1154,7 @@ def keygen.wipe_keygen
   ok (expanded1, rho_prime1, key1, s11, s21, t01, t1)
 
 /-- [ml_dsa_lean::wipe::wipe_poly]:
-    Source: 'src/wipe.rs', lines 17:0-21:1 -/
+    Source: 'src/wipe.rs', lines 26:0-33:1 -/
 def wipe.wipe_poly
   (x : Array Std.U32 256#usize) : RustM (Array Std.U32 256#usize) := do
   ok (Array.repeat 256#usize 0#u32)
@@ -2735,7 +2735,7 @@ def sign.more_attempts (L : Std.Usize) (kappa : Std.U32) : RustM Bool := do
   ok (i2 <= 65535#u32)
 
 /-- [ml_dsa_lean::wipe::wipe_hint]:
-    Source: 'src/wipe.rs', lines 31:0-35:1 -/
+    Source: 'src/wipe.rs', lines 46:0-53:1 -/
 def wipe.wipe_hint
   {K : Std.Usize} (x : Array (Array Bool 256#usize) K) :
   RustM (Array (Array Bool 256#usize) K)

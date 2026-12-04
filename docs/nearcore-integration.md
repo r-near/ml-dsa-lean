@@ -184,13 +184,16 @@ already on the stack when verification starts. For `ml_dsa_verify` those include
      and where the stacks are largest (the dev-profile table in section 3).
 
   Our stack figures are measured for release and for opt-level 0, not for 1. The `zeroize` feature's stack-residue tests
-  (`tests/zeroize.rs`: 24 scan tests, eight per parameter set) pass in release (24 of 24). At opt-level 0, now that the
+  (`tests/zeroize.rs`: 27 scan tests, nine per parameter set) pass in release (27 of 27, also under nearcore's profile on
+  1.95.0). At opt-level 0, now that the
   `api` clears its stack with `zeroize`, the 15 that go through the `api` pass and the 9 that call a single Sign attempt
   directly fail (x86_64 Linux, three runs; Z-1 in `docs/assurance.md` §6). Before that, 21 of the 24 failed at opt-level 0.
   Run with `CARGO_PROFILE_DEV_OPT_LEVEL=1` (the whole crate and test at opt-level 1, which approximates case 1) all 28 tests
-  of the file passed on a Linux x86_64 machine on the tree with the extended KeyGen wipes (before them, 26 of 28: `keygen_44` and
-  `keygen_65` failed), and all 28 on an aarch64 macOS machine (before and after that change). `scripts/ci.sh` runs the 3 scans
-  that pass at opt-level 0 (all but the attempt scans) in `test-zeroize` and all 24 in release (`test-zeroize-release`, and `nearcore-test-zeroize` under
+  of the file then passed on a Linux x86_64 machine on the tree with the extended KeyGen wipes (before them, 26 of 28: `keygen_44` and
+  `keygen_65` failed), and all 28 on an aarch64 macOS machine (before and after that change). The 3 scans of `sample_in_ball`'s
+  sign bits added since (a regression test for a wipe that LLVM 22, nearcore's 1.95.0, deleted before c53ee71) fail at opt-level 1
+  on both machines: a register-allocator copy of the bits (Z-1); through the `api` the stack clear covers it. `scripts/ci.sh`
+  runs the 15 scans that pass at opt-level 0 (all but the attempt scans) in `test-zeroize` and all 27 in release (`test-zeroize-release`, and `nearcore-test-zeroize` under
   nearcore's profile). So the wipe behavior documented in `src/api.rs` should be read as a property of optimized builds on
   the measured toolchain; drop and the explicit wipes (`signing_key_*` drop, `Shake::wipe`, the decoded-key wipes) are not
   affected, which the `signing_key_drop_wipes` and `shake_wipe_zeroes_the_sponge` tests check, and they pass at opt-level 0

@@ -129,12 +129,14 @@
 # a whitelist that is empty (scripts/check-feature-independence.sh). SKIP when the tools are missing.
 #
 # NOTE: test-zeroize skips the stack_residue_attempt_* scans, which fail at opt-level 0. test-zeroize runs the zeroize
-# feature's tests in the dev profile (opt-level 0) without the 9 scans of a single Sign attempt (`sign::attempt` called
-# directly, which no stack-clearing api wrapper covers; accepted, rejected early and rejected late, for 44/65/87) and with
-# the other 15 scans (keygen, pk_from_sk, signing_key, sign and sign_prepared, through the api wrappers), which pass since the
-# api clears its stack; the drop and SHAKE wipe tests run too. test-zeroize-release and nearcore-test-zeroize run the full
-# suite, all 24 scans, in release. Counts on a Linux x86_64 machine (rustc 1.99.1), three runs each: at opt-level 0, 19 of
-# the 28 tests pass and the same 9 attempt scans fail; all 28 pass at dev opt-level 1 and in release. Reproducer:
+# feature's tests in the dev profile (opt-level 0) without the 12 scans of a piece of a Sign attempt called directly, which no
+# stack-clearing api wrapper covers (`sign::attempt`: accepted, rejected early and rejected late; and `sample_in_ball`'s sign
+# bits; for 44/65/87), and with the other 15 scans (keygen, pk_from_sk, signing_key, sign and sign_prepared, through the api
+# wrappers), which pass since the api clears its stack; the drop and SHAKE wipe tests run too. test-zeroize-release and
+# nearcore-test-zeroize run the full suite, all 27 scans, in release. Counts on a Linux x86_64 machine (rustc 1.99.1): at
+# opt-level 0, 19 of the 31 tests pass and the 12 attempt scans fail (the 9 `sign::attempt` ones in three runs each); at dev
+# opt-level 1, 28 of 31 pass: the 3 `sample_in_ball` scans find h, the u64 built from the sign bits, in a stack slot the
+# register allocator gives it (Z-1); in release and under nearcore's profile (1.95.0) all 31 pass. Reproducer:
 # cargo test --features zeroize --test zeroize stack_residue
 #
 # "nearcore-*" steps reproduce nearcore's release build as read at nearcore cd5a94457: toolchain 1.95.0
@@ -244,7 +246,7 @@ need_toolchain() {
 
 step_test_default() { cargo test; }
 step_test_zeroize() {
-  echo "NOTE: skipping the 9 stack_residue_attempt_* scans (they fail at opt-level 0, see the header of this script and Z-1 in docs/assurance.md); running the other 15 scans and the other tests"
+  echo "NOTE: skipping the 12 stack_residue_attempt_* scans (they fail at opt-level 0, see the header of this script and Z-1 in docs/assurance.md); running the other 15 scans and the other tests"
   ZEROIZE_SKIPPED=1
   # `--skip` matches substrings of the full test path (ml_dsa_44::stack_residue_attempt_accepted, ...).
   cargo test --features zeroize -- --skip stack_residue_attempt_
@@ -359,7 +361,7 @@ step_nearcore_test_avx2() {
   ML_DSA_REQUIRE_AVX2=1 NEARCORE_RUSTFLAGS="$NEARCORE_RUSTFLAGS -Ctarget-feature=+avx,+avx2" nearcore_env cargo "+$NEARCORE_TC" test --release --features avx2
 }
 step_nearcore_test_zeroize() {
-  # The zeroize feature (tests/zeroize.rs, including all 24 stack-residue scans) under nearcore's release profile.
+  # The zeroize feature (tests/zeroize.rs, including all 27 stack-residue scans) under nearcore's release profile.
   need_toolchain "$NEARCORE_TC" || return $?
   nearcore_profile_check test --features zeroize --test zeroize || { echo "profile check failed"; return 1; }
   nearcore_env cargo "+$NEARCORE_TC" test --release --features zeroize --test zeroize
@@ -541,7 +543,7 @@ for i in "${!NAMES[@]}"; do
 done
 if [ "$STRICT" -eq 1 ] && [ "$skip" -gt 0 ]; then fail=$((fail+skip)); fi
 if [ "$ZEROIZE_SKIPPED" -eq 1 ]; then
-  echo "NOTE: skipping 9 of 24 stack_residue_* scans (the attempt scans) in test-zeroize (fail at opt-level 0, see the header of this script and Z-1 in docs/assurance.md); test-zeroize-release and nearcore-test-zeroize cover them in release"
+  echo "NOTE: skipping 12 of 27 stack_residue_* scans (the attempt scans) in test-zeroize (fail at opt-level 0, see the header of this script and Z-1 in docs/assurance.md); test-zeroize-release and nearcore-test-zeroize cover them in release"
 fi
 if [ "${#NAMES[@]}" -eq 0 ]; then
   echo "no step ran (--only matched nothing that was enabled)"; fail=$((fail+1))

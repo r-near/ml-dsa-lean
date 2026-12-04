@@ -207,12 +207,15 @@ def move_zeroize_stmt(t):
 
 
 def wipe_volatile_dropped(t):
-    """The zeroize build's most likely regression: the volatile writes of `wipe_bytes` dropped, which leaves only the
-    assignment of zeros the optimizer may remove as a dead store. The shipped text then equals the zeroize extraction's,
-    so the reviewed difference vanishes."""
+    """The zeroize build's most likely regression: the barrier and the volatile writes of `wipe_bytes` dropped, which
+    leaves only the assignment of zeros the optimizer may remove as a dead store. The shipped text then equals the zeroize
+    extraction's, so the reviewed difference vanishes."""
     sub(t / 'src/wipe.rs', '''    *x = [0u8; N];
     #[cfg(not(miri))]
-    zeroize::Zeroize::zeroize(x);
+    {
+        zeroize::optimization_barrier(x);
+        zeroize::Zeroize::zeroize(x);
+    }
 ''', '''    *x = [0u8; N];
 ''')
 

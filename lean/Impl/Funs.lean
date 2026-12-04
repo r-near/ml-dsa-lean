@@ -528,7 +528,7 @@ def keccak.store_lane
   Slice.update out7 i21 i22
 
 /-- [ml_dsa_lean::keccak::{ml_dsa_lean::keccak::Shake}::squeeze]: loop body 0:
-    Source: 'src/keccak.rs', lines 205:8-216:9
+    Source: 'src/keccak.rs', lines 206:8-217:9
     Visibility: public -/
 @[rust_loop_body]
 def keccak.Shake.squeeze_loop.body
@@ -565,7 +565,7 @@ def keccak.Shake.squeeze_loop.body
   else ok (done (self, out))
 
 /-- [ml_dsa_lean::keccak::{ml_dsa_lean::keccak::Shake}::squeeze]: loop 0:
-    Source: 'src/keccak.rs', lines 205:8-216:9
+    Source: 'src/keccak.rs', lines 206:8-217:9
     Visibility: public -/
 @[rust_loop]
 def keccak.Shake.squeeze_loop
@@ -577,7 +577,7 @@ def keccak.Shake.squeeze_loop
     (self, out, i)
 
 /-- [ml_dsa_lean::keccak::{ml_dsa_lean::keccak::Shake}::squeeze]:
-    Source: 'src/keccak.rs', lines 203:4-217:5
+    Source: 'src/keccak.rs', lines 204:4-218:5
     Visibility: public -/
 @[reducible]
 def keccak.Shake.squeeze
