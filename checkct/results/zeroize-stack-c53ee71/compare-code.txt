@@ -1,0 +1,569 @@
+mbx[target]: copied 8 registry build units from /data/rx/snap/ml_dsa_verified-eedfacec57-zstack-6/scripts/cfg-expanded
+warning: unexpected `cfg` condition value: `internals`
+   --> driver/src/../../../src/ntt.rs:291:16
+    |
+291 | #[cfg_attr(not(feature = "internals"), allow(dead_code))]
+    |                ^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: expected values for `feature` are: `experiments`
+    = help: consider adding `internals` as a feature in `Cargo.toml`
+    = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+    = note: `#[warn(unexpected_cfgs)]` on by default
+
+warning: unexpected `cfg` condition value: `zeroize`
+   --> driver/src/../../../src/ntt.rs:342:12
+    |
+342 | #[cfg_attr(feature = "zeroize", allow(dead_code))]
+    |            ^^^^^^^^^^^^^^^^^^^
+    |
+    = note: expected values for `feature` are: `experiments`
+    = help: consider adding `zeroize` as a feature in `Cargo.toml`
+    = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+
+warning: unexpected `cfg` condition value: `zeroize`
+   --> driver/src/../../../src/ntt.rs:276:24
+    |
+276 |         #[cfg_attr(not(feature = "zeroize"), allow(unused_mut))]
+    |                        ^^^^^^^^^^^^^^^^^^^
+    |
+    = note: expected values for `feature` are: `experiments`
+    = help: consider adding `zeroize` as a feature in `Cargo.toml`
+    = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+
+warning: unexpected `cfg` condition value: `zeroize`
+   --> driver/src/../../../src/ntt.rs:280:15
+    |
+280 |         #[cfg(feature = "zeroize")]
+    |               ^^^^^^^^^^^^^^^^^^^
+    |
+    = note: expected values for `feature` are: `experiments`
+    = help: consider adding `zeroize` as a feature in `Cargo.toml`
+    = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+
+warning: unexpected `cfg` condition value: `zeroize`
+   --> driver/src/../../../src/ntt.rs:311:23
+    |
+311 |             #[cfg(not(feature = "zeroize"))]
+    |                       ^^^^^^^^^^^^^^^^^^^
+    |
+    = note: expected values for `feature` are: `experiments`
+    = help: consider adding `zeroize` as a feature in `Cargo.toml`
+    = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+
+warning: unexpected `cfg` condition value: `zeroize`
+   --> driver/src/../../../src/ntt.rs:315:19
+    |
+315 |             #[cfg(feature = "zeroize")]
+    |                   ^^^^^^^^^^^^^^^^^^^
+    |
+    = note: expected values for `feature` are: `experiments`
+    = help: consider adding `zeroize` as a feature in `Cargo.toml`
+    = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+
+warning: unexpected `cfg` condition value: `zeroize`
+   --> driver/src/../../../src/ntt.rs:365:15
+    |
+365 |         #[cfg(feature = "zeroize")]
+    |               ^^^^^^^^^^^^^^^^^^^
+    |
+    = note: expected values for `feature` are: `experiments`
+    = help: consider adding `zeroize` as a feature in `Cargo.toml`
+    = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+
+warning: unexpected `cfg` condition value: `zeroize`
+   --> driver/src/../../../src/keccak.rs:190:11
+    |
+190 |     #[cfg(feature = "zeroize")]
+    |           ^^^^^^^^^^^^^^^^^^^
+    |
+    = note: expected values for `feature` are: `experiments`
+    = help: consider adding `zeroize` as a feature in `Cargo.toml`
+    = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+
+warning: unexpected `cfg` condition value: `internals`
+   --> driver/src/../../../src/encode.rs:294:16
+    |
+294 | #[cfg_attr(not(feature = "internals"), allow(dead_code))]
+    |                ^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: expected values for `feature` are: `experiments`
+    = help: consider adding `internals` as a feature in `Cargo.toml`
+    = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+
+warning: unexpected `cfg` condition value: `zeroize`
+   --> driver/src/../../../src/encode.rs:129:11
+    |
+129 |     #[cfg(feature = "zeroize")]
+    |           ^^^^^^^^^^^^^^^^^^^
+    |
+    = note: expected values for `feature` are: `experiments`
+    = help: consider adding `zeroize` as a feature in `Cargo.toml`
+    = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+
+warning: unexpected `cfg` condition value: `zeroize`
+   --> driver/src/../../../src/encode.rs:141:20
+    |
+141 |     #[cfg_attr(not(feature = "zeroize"), allow(unused_mut))]
+    |                    ^^^^^^^^^^^^^^^^^^^
+    |
+    = note: expected values for `feature` are: `experiments`
+    = help: consider adding `zeroize` as a feature in `Cargo.toml`
+    = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+
+warning: unexpected `cfg` condition value: `zeroize`
+   --> driver/src/../../../src/encode.rs:148:11
+    |
+148 |     #[cfg(feature = "zeroize")]
+    |           ^^^^^^^^^^^^^^^^^^^
+    |
+    = note: expected values for `feature` are: `experiments`
+    = help: consider adding `zeroize` as a feature in `Cargo.toml`
+    = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+
+warning: unexpected `cfg` condition value: `zeroize`
+   --> driver/src/../../../src/encode.rs:332:11
+    |
+332 |     #[cfg(feature = "zeroize")]
+    |           ^^^^^^^^^^^^^^^^^^^
+    |
+    = note: expected values for `feature` are: `experiments`
+    = help: consider adding `zeroize` as a feature in `Cargo.toml`
+    = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+
+warning: unexpected `cfg` condition value: `internals`
+   --> driver/src/../../../src/sampling.rs:230:16
+    |
+230 | #[cfg_attr(not(feature = "internals"), allow(dead_code))]
+    |                ^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: expected values for `feature` are: `experiments`
+    = help: consider adding `internals` as a feature in `Cargo.toml`
+    = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+
+warning: unexpected `cfg` condition value: `internals`
+   --> driver/src/../../../src/sampling.rs:265:16
+    |
+265 | #[cfg_attr(not(feature = "internals"), allow(dead_code))]
+    |                ^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: expected values for `feature` are: `experiments`
+    = help: consider adding `internals` as a feature in `Cargo.toml`
+    = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+
+warning: unexpected `cfg` condition value: `zeroize`
+   --> driver/src/../../../src/sampling.rs:559:12
+    |
+559 | #[cfg_attr(feature = "zeroize", allow(dead_code))]
+    |            ^^^^^^^^^^^^^^^^^^^
+    |
+    = note: expected values for `feature` are: `experiments`
+    = help: consider adding `zeroize` as a feature in `Cargo.toml`
+    = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+
+warning: unexpected `cfg` condition value: `zeroize`
+   --> driver/src/../../../src/sampling.rs:605:7
+    |
+605 | #[cfg(feature = "zeroize")]
+    |       ^^^^^^^^^^^^^^^^^^^
+    |
+    = note: expected values for `feature` are: `experiments`
+    = help: consider adding `zeroize` as a feature in `Cargo.toml`
+    = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+
+warning: unexpected `cfg` condition value: `zeroize`
+  --> driver/src/../../../src/sampling.rs:47:11
+   |
+47 |     #[cfg(feature = "zeroize")]
+   |           ^^^^^^^^^^^^^^^^^^^
+   |
+   = note: expected values for `feature` are: `experiments`
+   = help: consider adding `zeroize` as a feature in `Cargo.toml`
+   = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+
+warning: unexpected `cfg` condition value: `zeroize`
+   --> driver/src/../../../src/sampling.rs:500:11
+    |
+500 |     #[cfg(feature = "zeroize")]
+    |           ^^^^^^^^^^^^^^^^^^^
+    |
+    = note: expected values for `feature` are: `experiments`
+    = help: consider adding `zeroize` as a feature in `Cargo.toml`
+    = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+
+warning: unexpected `cfg` condition value: `zeroize`
+   --> driver/src/../../../src/sampling.rs:484:24
+    |
+484 |         #[cfg_attr(not(feature = "zeroize"), allow(unused_mut))]
+    |                        ^^^^^^^^^^^^^^^^^^^
+    |
+    = note: expected values for `feature` are: `experiments`
+    = help: consider adding `zeroize` as a feature in `Cargo.toml`
+    = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+
+warning: unexpected `cfg` condition value: `zeroize`
+   --> driver/src/../../../src/sampling.rs:492:15
+    |
+492 |         #[cfg(feature = "zeroize")]
+    |               ^^^^^^^^^^^^^^^^^^^
+    |
+    = note: expected values for `feature` are: `experiments`
+    = help: consider adding `zeroize` as a feature in `Cargo.toml`
+    = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+
+warning: unexpected `cfg` condition value: `zeroize`
+   --> driver/src/../../../src/sampling.rs:551:11
+    |
+551 |     #[cfg(feature = "zeroize")]
+    |           ^^^^^^^^^^^^^^^^^^^
+    |
+    = note: expected values for `feature` are: `experiments`
+    = help: consider adding `zeroize` as a feature in `Cargo.toml`
+    = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+
+warning: unexpected `cfg` condition value: `zeroize`
+   --> driver/src/../../../src/sampling.rs:591:11
+    |
+591 |     #[cfg(feature = "zeroize")]
+    |           ^^^^^^^^^^^^^^^^^^^
+    |
+    = note: expected values for `feature` are: `experiments`
+    = help: consider adding `zeroize` as a feature in `Cargo.toml`
+    = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+
+warning: `driver` (bin "driver") generated 23 warnings (23 duplicates)
+warning: `driver` (bin "driver") generated 23 warnings (23 duplicates)
+warning: `driver` (bin "driver") generated 23 warnings
+    Finished `release` profile [optimized + debuginfo] target(s) in 2.64s
+mbx[cache]: 28 hits, 0 misses, 3 bypassed; 0 B downloaded, 0 B uploaded, 0 B stored locally
+mbx[savings]: 10d 9h refunded over 49368 builds. no receipt necessary.
+total 16036
+-rwxrwxr-x 1 dev dev 5528056 Dec  4 07:15 driver-riscv32imac-unknown-none-elf
+-rwxrwxr-x 1 dev dev 5713244 Dec  4 07:15 driver-thumbv7em-none-eabihf
+-rwxrwxr-x 1 dev dev 5176872 Dec  4 07:15 driver-x86_64-unknown-linux-gnu
+mbx[target]: copied 16 registry build units from /data/rx/scratch/zstack5/job-c53ee71/cc-old/checkct
+warning: unexpected `cfg` condition value: `zeroize`
+  --> driver/src/main.rs:40:11
+   |
+40 | #[cfg(not(feature = "zeroize"))]
+   |           ^^^^^^^^^^^^^^^^^^^
+   |
+   = note: expected values for `feature` are: `experiments`
+   = help: consider adding `zeroize` as a feature in `Cargo.toml`
+   = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+   = note: `#[warn(unexpected_cfgs)]` on by default
+
+warning: unexpected `cfg` condition value: `zeroize`
+  --> driver/src/main.rs:46:7
+   |
+46 | #[cfg(feature = "zeroize")]
+   |       ^^^^^^^^^^^^^^^^^^^
+   |
+   = note: expected values for `feature` are: `experiments`
+   = help: consider adding `zeroize` as a feature in `Cargo.toml`
+   = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+
+warning: unexpected `cfg` condition value: `zeroize`
+  --> driver/src/main.rs:60:11
+   |
+60 | #[cfg(not(feature = "zeroize"))]
+   |           ^^^^^^^^^^^^^^^^^^^
+   |
+   = note: expected values for `feature` are: `experiments`
+   = help: consider adding `zeroize` as a feature in `Cargo.toml`
+   = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+
+warning: unexpected `cfg` condition value: `zeroize`
+  --> driver/src/main.rs:68:7
+   |
+68 | #[cfg(feature = "zeroize")]
+   |       ^^^^^^^^^^^^^^^^^^^
+   |
+   = note: expected values for `feature` are: `experiments`
+   = help: consider adding `zeroize` as a feature in `Cargo.toml`
+   = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+
+warning: unexpected `cfg` condition value: `zeroize`
+  --> driver/src/main.rs:72:7
+   |
+72 | #[cfg(feature = "zeroize")]
+   |       ^^^^^^^^^^^^^^^^^^^
+   |
+   = note: expected values for `feature` are: `experiments`
+   = help: consider adding `zeroize` as a feature in `Cargo.toml`
+   = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+
+warning: unexpected `cfg` condition value: `zeroize`
+  --> driver/src/main.rs:76:7
+   |
+76 | #[cfg(feature = "zeroize")]
+   |       ^^^^^^^^^^^^^^^^^^^
+   |
+   = note: expected values for `feature` are: `experiments`
+   = help: consider adding `zeroize` as a feature in `Cargo.toml`
+   = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+
+warning: unexpected `cfg` condition value: `zeroize`
+  --> driver/src/main.rs:89:7
+   |
+89 | #[cfg(feature = "zeroize")]
+   |       ^^^^^^^^^^^^^^^^^^^
+   |
+   = note: expected values for `feature` are: `experiments`
+   = help: consider adding `zeroize` as a feature in `Cargo.toml`
+   = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+
+warning: unexpected `cfg` condition value: `zeroize`
+   --> driver/src/../../../src/rounding.rs:243:7
+    |
+243 | #[cfg(feature = "zeroize")]
+    |       ^^^^^^^^^^^^^^^^^^^
+    |
+    = note: expected values for `feature` are: `experiments`
+    = help: consider adding `zeroize` as a feature in `Cargo.toml`
+    = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+
+warning: unexpected `cfg` condition value: `internals`
+   --> driver/src/../../../src/ntt.rs:288:16
+    |
+288 | #[cfg_attr(not(feature = "internals"), allow(dead_code))]
+    |                ^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: expected values for `feature` are: `experiments`
+    = help: consider adding `internals` as a feature in `Cargo.toml`
+    = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+
+warning: unexpected `cfg` condition value: `zeroize`
+   --> driver/src/../../../src/ntt.rs:338:12
+    |
+338 | #[cfg_attr(feature = "zeroize", allow(dead_code))]
+    |            ^^^^^^^^^^^^^^^^^^^
+    |
+    = note: expected values for `feature` are: `experiments`
+    = help: consider adding `zeroize` as a feature in `Cargo.toml`
+    = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+
+warning: unexpected `cfg` condition value: `zeroize`
+   --> driver/src/../../../src/ntt.rs:276:24
+    |
+276 |         #[cfg_attr(not(feature = "zeroize"), allow(unused_mut))]
+    |                        ^^^^^^^^^^^^^^^^^^^
+    |
+    = note: expected values for `feature` are: `experiments`
+    = help: consider adding `zeroize` as a feature in `Cargo.toml`
+    = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+
+warning: unexpected `cfg` condition value: `zeroize`
+   --> driver/src/../../../src/ntt.rs:280:15
+    |
+280 |         #[cfg(feature = "zeroize")]
+    |               ^^^^^^^^^^^^^^^^^^^
+    |
+    = note: expected values for `feature` are: `experiments`
+    = help: consider adding `zeroize` as a feature in `Cargo.toml`
+    = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+
+warning: unexpected `cfg` condition value: `zeroize`
+   --> driver/src/../../../src/ntt.rs:308:23
+    |
+308 |             #[cfg(not(feature = "zeroize"))]
+    |                       ^^^^^^^^^^^^^^^^^^^
+    |
+    = note: expected values for `feature` are: `experiments`
+    = help: consider adding `zeroize` as a feature in `Cargo.toml`
+    = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+
+warning: unexpected `cfg` condition value: `zeroize`
+   --> driver/src/../../../src/ntt.rs:312:19
+    |
+312 |             #[cfg(feature = "zeroize")]
+    |                   ^^^^^^^^^^^^^^^^^^^
+    |
+    = note: expected values for `feature` are: `experiments`
+    = help: consider adding `zeroize` as a feature in `Cargo.toml`
+    = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+
+warning: unexpected `cfg` condition value: `zeroize`
+   --> driver/src/../../../src/ntt.rs:361:15
+    |
+361 |         #[cfg(feature = "zeroize")]
+    |               ^^^^^^^^^^^^^^^^^^^
+    |
+    = note: expected values for `feature` are: `experiments`
+    = help: consider adding `zeroize` as a feature in `Cargo.toml`
+    = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+
+warning: unexpected `cfg` condition value: `zeroize`
+   --> driver/src/../../../src/keccak.rs:192:11
+    |
+192 |     #[cfg(feature = "zeroize")]
+    |           ^^^^^^^^^^^^^^^^^^^
+    |
+    = note: expected values for `feature` are: `experiments`
+    = help: consider adding `zeroize` as a feature in `Cargo.toml`
+    = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+
+warning: unexpected `cfg` condition value: `internals`
+   --> driver/src/../../../src/encode.rs:288:16
+    |
+288 | #[cfg_attr(not(feature = "internals"), allow(dead_code))]
+    |                ^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: expected values for `feature` are: `experiments`
+    = help: consider adding `internals` as a feature in `Cargo.toml`
+    = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+
+warning: unexpected `cfg` condition value: `zeroize`
+   --> driver/src/../../../src/encode.rs:129:11
+    |
+129 |     #[cfg(feature = "zeroize")]
+    |           ^^^^^^^^^^^^^^^^^^^
+    |
+    = note: expected values for `feature` are: `experiments`
+    = help: consider adding `zeroize` as a feature in `Cargo.toml`
+    = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+
+warning: unexpected `cfg` condition value: `zeroize`
+   --> driver/src/../../../src/encode.rs:138:20
+    |
+138 |     #[cfg_attr(not(feature = "zeroize"), allow(unused_mut))]
+    |                    ^^^^^^^^^^^^^^^^^^^
+    |
+    = note: expected values for `feature` are: `experiments`
+    = help: consider adding `zeroize` as a feature in `Cargo.toml`
+    = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+
+warning: unexpected `cfg` condition value: `zeroize`
+   --> driver/src/../../../src/encode.rs:145:11
+    |
+145 |     #[cfg(feature = "zeroize")]
+    |           ^^^^^^^^^^^^^^^^^^^
+    |
+    = note: expected values for `feature` are: `experiments`
+    = help: consider adding `zeroize` as a feature in `Cargo.toml`
+    = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+
+warning: unexpected `cfg` condition value: `zeroize`
+   --> driver/src/../../../src/encode.rs:326:11
+    |
+326 |     #[cfg(feature = "zeroize")]
+    |           ^^^^^^^^^^^^^^^^^^^
+    |
+    = note: expected values for `feature` are: `experiments`
+    = help: consider adding `zeroize` as a feature in `Cargo.toml`
+    = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+
+warning: unexpected `cfg` condition value: `internals`
+   --> driver/src/../../../src/sampling.rs:229:16
+    |
+229 | #[cfg_attr(not(feature = "internals"), allow(dead_code))]
+    |                ^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: expected values for `feature` are: `experiments`
+    = help: consider adding `internals` as a feature in `Cargo.toml`
+    = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+
+warning: unexpected `cfg` condition value: `internals`
+   --> driver/src/../../../src/sampling.rs:264:16
+    |
+264 | #[cfg_attr(not(feature = "internals"), allow(dead_code))]
+    |                ^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: expected values for `feature` are: `experiments`
+    = help: consider adding `internals` as a feature in `Cargo.toml`
+    = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+
+warning: unexpected `cfg` condition value: `zeroize`
+   --> driver/src/../../../src/sampling.rs:554:12
+    |
+554 | #[cfg_attr(feature = "zeroize", allow(dead_code))]
+    |            ^^^^^^^^^^^^^^^^^^^
+    |
+    = note: expected values for `feature` are: `experiments`
+    = help: consider adding `zeroize` as a feature in `Cargo.toml`
+    = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+
+warning: unexpected `cfg` condition value: `zeroize`
+   --> driver/src/../../../src/sampling.rs:599:7
+    |
+599 | #[cfg(feature = "zeroize")]
+    |       ^^^^^^^^^^^^^^^^^^^
+    |
+    = note: expected values for `feature` are: `experiments`
+    = help: consider adding `zeroize` as a feature in `Cargo.toml`
+    = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+
+warning: unexpected `cfg` condition value: `zeroize`
+  --> driver/src/../../../src/sampling.rs:47:11
+   |
+47 |     #[cfg(feature = "zeroize")]
+   |           ^^^^^^^^^^^^^^^^^^^
+   |
+   = note: expected values for `feature` are: `experiments`
+   = help: consider adding `zeroize` as a feature in `Cargo.toml`
+   = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+
+warning: unexpected `cfg` condition value: `zeroize`
+   --> driver/src/../../../src/sampling.rs:498:11
+    |
+498 |     #[cfg(feature = "zeroize")]
+    |           ^^^^^^^^^^^^^^^^^^^
+    |
+    = note: expected values for `feature` are: `experiments`
+    = help: consider adding `zeroize` as a feature in `Cargo.toml`
+    = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+
+warning: unexpected `cfg` condition value: `zeroize`
+   --> driver/src/../../../src/sampling.rs:483:24
+    |
+483 |         #[cfg_attr(not(feature = "zeroize"), allow(unused_mut))]
+    |                        ^^^^^^^^^^^^^^^^^^^
+    |
+    = note: expected values for `feature` are: `experiments`
+    = help: consider adding `zeroize` as a feature in `Cargo.toml`
+    = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+
+warning: unexpected `cfg` condition value: `zeroize`
+   --> driver/src/../../../src/sampling.rs:491:15
+    |
+491 |         #[cfg(feature = "zeroize")]
+    |               ^^^^^^^^^^^^^^^^^^^
+    |
+    = note: expected values for `feature` are: `experiments`
+    = help: consider adding `zeroize` as a feature in `Cargo.toml`
+    = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+
+warning: unexpected `cfg` condition value: `zeroize`
+   --> driver/src/../../../src/sampling.rs:546:11
+    |
+546 |     #[cfg(feature = "zeroize")]
+    |           ^^^^^^^^^^^^^^^^^^^
+    |
+    = note: expected values for `feature` are: `experiments`
+    = help: consider adding `zeroize` as a feature in `Cargo.toml`
+    = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+
+warning: unexpected `cfg` condition value: `zeroize`
+   --> driver/src/../../../src/sampling.rs:586:11
+    |
+586 |     #[cfg(feature = "zeroize")]
+    |           ^^^^^^^^^^^^^^^^^^^
+    |
+    = note: expected values for `feature` are: `experiments`
+    = help: consider adding `zeroize` as a feature in `Cargo.toml`
+    = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+
+warning: `driver` (bin "driver") generated 31 warnings (31 duplicates)
+warning: `driver` (bin "driver") generated 31 warnings (31 duplicates)
+warning: `driver` (bin "driver") generated 31 warnings
+    Finished `release` profile [optimized + debuginfo] target(s) in 2.68s
+mbx[cache]: 24 hits, 0 misses, 3 bypassed; 0 B downloaded, 0 B uploaded, 0 B stored locally
+mbx[savings]: 10d 9h unspent across 49369 builds. compounding, in a sense.
+total 16036
+-rwxrwxr-x 1 dev dev 5527952 Dec  4 07:15 driver-riscv32imac-unknown-none-elf
+-rwxrwxr-x 1 dev dev 5713188 Dec  4 07:15 driver-thumbv7em-none-eabihf
+-rwxrwxr-x 1 dev dev 5176816 Dec  4 07:15 driver-x86_64-unknown-linux-gnu
+none  riscv32imac-unknown-none-elf   functions 234 / 234: identical 234, differ 0, only in A 0, only in B 0
+none  thumbv7em-none-eabihf          functions 239 / 239: identical 239, differ 0, only in A 0, only in B 0
+none  x86_64-unknown-linux-gnu       functions 234 / 234: identical 234, differ 0, only in A 0, only in B 0
+COMPARE OK: every function of all 3 binaries is identical after masking
+compare-code exit 0

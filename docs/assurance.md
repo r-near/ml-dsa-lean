@@ -218,7 +218,7 @@ None of this is proof. "Differential" means two implementations agreed on the sa
 | Extracted Lean against native Rust (`scripts/impl-eval.sh`) | 345,360 cases, 100% agreement, 4 injected bugs detected (section 3, item 2) |
 | Proof mutation testing | 29 semantic mutants of `src`: each breaks the Lean build at the spec theorem of the mutated function. `cargo test` missed 5; regression tests now kill four. **The harness is not committed; this cannot be re-run** |
 | 4-way verify against the scalar functions (`tests/keccak4_long.rs`, `fast_verify*.rs`, `verify_arith.rs`) | more than 150,000 whole permutation states; ACVP sigVer, Wycheproof and random valid, corrupted and wrong-length inputs, all sets; run in the default build and with `-C target-feature=+avx2`. Tests the compilation of the proved source (section 3, item 3); not part of the proof |
-| zeroize (`tests/zeroize.rs`) | stack scans below `keygen`, `pk_from_sk`, `signing_key`, `sign`, `sign_prepared` and single Sign attempts for residue of secrets. Release and dev opt-level 1 builds pass 28 of 28 on the recorded x86_64 Linux and aarch64 macOS machines. At opt-level 0, with the stack clearing of the `api` wrappers, 19 of 28 pass on x86_64 Linux (three runs); the 9 scans of a single Sign attempt, called directly, fail (Z-1) |
+| zeroize (`tests/zeroize.rs`) | stack scans below `keygen`, `pk_from_sk`, `signing_key`, `sign`, `sign_prepared` and single Sign attempts for residue of secrets, and since c53ee71 `sample_in_ball`'s sign bits (a regression test for the wipe that LLVM 22 deleted; it fails under nearcore's profile on rustc 1.95.0 without the barrier of `src/wipe.rs`). Release builds pass 31 of 31 on x86_64 Linux (rustc 1.99.1, and nearcore's profile on 1.95.0) and aarch64 macOS. At dev opt-level 1, 28 of 31: the 3 `sample_in_ball` scans find a register-allocator copy (Z-1). At opt-level 0, with the stack clearing of the `api` wrappers, 19 of 31 pass on x86_64 Linux; the 12 scans of a piece of a Sign attempt, called directly, fail (Z-1) |
 | Stack clearing (`zeroize`; `tests/zeroize_stack.rs`, `tools/stack/clear/`) | Needle-free: zero-paint a 1 MiB window, call each of the 24 cleared `api` functions, read the window back. In the confirm runs of the final table, 864 calls in 36 builds on x86_64 Linux and 816 in 34 builds on aarch64 macOS (codegen units 1 to 256, opt-level 0, 1, 3, s and z, incremental, thin and fat LTO, nearcore's profile on 1.95.0) left 0 nonzero bytes in the region the uncleared call used, below its top 64 bytes; the smallest slack over the 16 KiB margin was 17,392 bytes. The static walk (10 builds) and 48 lone-wrapper LTO binaries pass `check-bound.py` with sound walks. A measured envelope, not a proof (section 5) |
 | Rust CI (`scripts/ci.sh`) | default, `zeroize` (with the stack-clearing residue scan in six builds and in nearcore's profile, the wrapper inventory and the table derivation) and AVX2-target-feature runs; thumbv7em; wasm32; MSRV 1.86; nearcore's release profile on 1.95.0; `cargo deny`; macOS arm64 default and release-zeroize suites. Last green on GitHub at `d28ede8` (2026-11-11), `lean` job included |
 
@@ -236,15 +236,16 @@ to completion and found no secret-dependent branch, memory address or division o
 Verify handles only public data, so it has no probes; the property matters for KeyGen and Sign.
 
 The latest full sweep is at tree 1d8b5c5. Since then, `src/` has changed beyond comments only in `zeroize`-gated code (1d104f4, and
-b53758e: the wipes as a zero assignment plus `zeroize`, and the stack-clearing `api` wrappers). Two address-masked comparisons, not
-verdicts, carry the sweep's default-build verdicts to the b53758e source. For each of the ten default-build cells, the 7b5485d
+b53758e: the wipes as a zero assignment plus `zeroize`, and the stack-clearing `api` wrappers; c53ee71: an optimization barrier in
+each wipe). Two address-masked comparisons, not verdicts, carry the sweep's default-build verdicts to the c53ee71 source. For each of the ten default-build cells, the 7b5485d
 driver is identical, function by function, to the 1d8b5c5 driver, and the rebuilt 1d8b5c5 drivers have the SHA-256 of the ELFs
-the sweep analyzed (`checkct/results/sweep-7b5485d/`). The b53758e driver is in turn identical, function by function, to the
-rebuilt 7b5485d driver, which has the hash recorded there (`checkct/results/zeroize-stack-b53758e/`; `checkct/compare-code.sh`
-agrees for the three default-profile cells). The two `ZEROIZE=1` cells were rerun in full on the b53758e source, in the same
-directory: 122/11 of 133 and 121/11 of 132 probes secure / expected insecure, no `unknown` or `error`. Since b53758e, `src/` has changed only in comments <!-- ct-sweep-claim: b53758e677c4768fe731194182a3640819cd08a8 -->
-(the `ct-sweep-claim` repository check compares it with `checkct/results/zeroize-stack-b53758e/src-code.json` on every pull
-request; it covers `src/` only; the comparisons and reruns above were built with the `Cargo.toml` and `Cargo.lock` of b53758e). The sweep's probes are the secret-touching steps of KeyGen
+the sweep analyzed (`checkct/results/sweep-7b5485d/`). The c53ee71 driver is in turn identical, function by function, to the
+rebuilt 7b5485d driver, which has the hash recorded there (`checkct/results/zeroize-stack-c53ee71/`, as
+`checkct/results/zeroize-stack-b53758e/` did for b53758e; `checkct/compare-code.sh` agrees for the three default-profile cells).
+The two `ZEROIZE=1` cells were rerun in full on the c53ee71 source, in the same directory: 122/11 of 133 and 121/11 of 132 probes
+secure / expected insecure, no `unknown` or `error`. Since c53ee71, `src/` has changed only in comments <!-- ct-sweep-claim: c53ee71d5a81ee5dc6be64da9317be7e47543cc0 -->
+(the `ct-sweep-claim` repository check compares it with `checkct/results/zeroize-stack-c53ee71/src-code.json` on every pull
+request; it covers `src/` only; the comparisons and reruns above were built with the `Cargo.toml` and `Cargo.lock` of c53ee71). The sweep's probes are the secret-touching steps of KeyGen
 and Sign (`checkct/README.md`) on x86_64 (`default`, `nearcore`, `nearcore-novec`, `nearcore-exact`, `nearcore-exact-novec`, and
 `ZEROIZE=1` builds), thumbv7em, riscv32imac and AArch64 without NEON. Secure / expected insecure: 109/5 of 114 probes on x86_64
 `default`, 108/5 of 113 on `nearcore`, `nearcore-novec` and `nearcore-exact-novec`, 110/4 of 114 on thumbv7em; riscv32imac 101/6 with 7
@@ -263,23 +264,24 @@ controls. Limits:
   few riscv32imac and AArch64 probes are solver stalls.
 - ExpandS is covered only through its per-nibble helper: a probe of the whole of it stops at its public accept test. Verdicts hold
   for the builds measured; the sweep binaries are built without `zeroize`.
-- **`zeroize` builds** (`checkct/results/zeroize-stack-b53758e/`): two x86_64 cells (`default`, `nearcore-exact-novec`), rerun in
-  full on the b53758e source with the probes of the zeroize-only code: 122/11 of 133 and 121/11 of 132 secure / expected
-  insecure, no verdict changed from the 40a875f runs (`checkct/results/zeroize-probes-40a875f/`). `compute_t_into`,
+- **`zeroize` builds** (`checkct/results/zeroize-stack-c53ee71/`): two x86_64 cells (`default`, `nearcore-exact-novec`), rerun in
+  full on the c53ee71 source with the probes of the zeroize-only code: 122/11 of 133 and 121/11 of 132 secure / expected
+  insecure, no verdict changed from the b53758e runs (`checkct/results/zeroize-stack-b53758e/`) or the 40a875f runs
+  (`checkct/results/zeroize-probes-40a875f/`). `compute_t_into`,
   `vec_power2round_into`, `Shake::wipe`, the byte-array `Zeroize` and the `wipe_poly`, `wipe_vec` and `wipe_hint` of `src/wipe.rs`
   are secure in both, and whole `pk_from_sk` is secure under `nearcore-exact-novec` (`unknown` under `default`, cut at a vector
   instruction). `expand_s_into` and whole KeyGen stop at a rejection test on a value that is public or ends up in pk (as
   `rej_bounded_poly` and ExpandA). `sample_in_ball`, with c-tilde secret as for a rejected attempt whose c-tilde is never
   published, is insecure at its accept test, a leak of that unpublished value, and is analyzed no further. So the samplers' wipes
-  have no verdict in context: they have secure standalone probes and an object-code reading only. That reading finds the 8 stores
-  that wipe `sample_in_ball`'s sign bits in the `default` ELF (nightly, LLVM 23). The rustc 1.95.0 ELFs (`nearcore-exact`,
-  the shipped nearcore configuration, and `nearcore-exact-novec`) have none: a full disassembly of the function shows no store
-  to them after the first squeeze, through %rsp or any other register, and the function ends with the 26 stores that wipe the
-  sponge's lanes and position. The cause is LLVM 22.1.2's dead-store elimination, which deletes volatile byte stores that
-  follow a plain store to the same 8 bytes. `wipe_bytes` sets up exactly that: for the 8-byte `s`, its assignment of zeros
-  compiles to one such plain store. The other wipes are at least 32 bytes and assigned through `memset`, which is not
-  affected. A proposed fix (`zeroize::optimization_barrier` between the assignment and the volatile writes) restores the
-  stores (`checkct/results/zeroize-stack-b53758e/README.md`, section 3). A missing store has no constant-time consequence.
+  have no verdict in context: they have secure standalone probes and an object-code reading only. The rustc 1.95.0 builds of
+  b53758e (`nearcore-exact`, the shipped nearcore configuration, and `nearcore-exact-novec`) did not wipe `sample_in_ball`'s
+  sign bits. LLVM 22.1.2's dead-store elimination deleted the volatile byte writes that followed `wipe_bytes`'s plain 8-byte
+  assignment of zeros (`checkct/results/zeroize-stack-b53758e/README.md`, section 3). c53ee71 puts
+  `zeroize::optimization_barrier` between each wipe's assignment and its volatile writes. The c53ee71 ELFs of all three x86_64
+  zeroize builds (`default` on nightly with LLVM 23, `nearcore-exact` and `nearcore-exact-novec` on rustc 1.95.0) end
+  `sample_in_ball` with the 8 byte stores to the sign bits, after the 26 stores that wipe the sponge. Under `default` those 26 are
+  in a call to `Shake::wipe`. `tests/zeroize.rs` has a regression test for this wipe. A missing store has no constant-time
+  consequence.
 - **The stack-clearing `api` wrappers** (`src/api_cleared.rs`): in the zeroize cells, the probes that enter through `api` run
   them, so `sk_is_well_formed_{44,65,87}` and `signing_key_{44,65,87}` cover the shim, the `black_box` of the result and the
   whole `zeroize_stack::<N>` (N from 28,672 to 520,192 bytes); all six are secure in both cells. The other wrappers have no
@@ -333,7 +335,7 @@ Three real leaks were found and fixed (CT-1, CT-2, CT-3). The sweep tables, reru
 |---|---|---|
 | E-4 | open, accepted | Out-of-range secret keys are accepted: six Wycheproof sign vectors (two per set) use an expanded secret key with an s1 or s2 coefficient outside [−η, η] and expect signing to fail. This crate and the Lean spec both sign with them (FIPS 204 Algorithm 25 allows such coefficients "if input is malformed"; Section 7.2 says skDecode should run only on trusted input); RustCrypto panics. A hardening gap for callers who load untrusted expanded keys; `api::sk_is_well_formed_NN` is a separate proved check |
 | E-1 | open | `sign_internal` and `keygen_internal` panic on wrong-length slices, and `verify_internal` on a `Params` inconsistent with its `K`/`L`. Reachable only with the `internals` feature |
-| Z-1 | open, narrowed | At opt-level 0, the 9 stack-residue scans of `tests/zeroize.rs` that call a single Sign attempt directly (`sign::attempt` through `internals`, which no stack-clearing `api` wrapper covers) find copies of secrets in dead stack frames, in each of three runs on x86_64 Linux (rustc 1.99.1). The other 15 scans, which go through the `api`, pass since the `api` clears its stack; before that, 21 of 24 failed at opt-level 0 (at 7b5485d, on that machine and on aarch64 macOS). At dev opt-level 1 and in release, 28 of 28 pass (three runs). The opt-level 0 count was not rerun on macOS |
+| Z-1 | open, narrowed | At opt-level 0, the 9 stack-residue scans of `tests/zeroize.rs` that call a single Sign attempt directly (`sign::attempt` through `internals`, which no stack-clearing `api` wrapper covers) find copies of secrets in dead stack frames, in each of three runs on x86_64 Linux (rustc 1.99.1). The other 15 scans, which go through the `api`, pass since the `api` clears its stack; before that, 21 of 24 failed at opt-level 0 (at 7b5485d, on that machine and on aarch64 macOS). At dev opt-level 1 and in release those 24 pass (three runs). The 3 `sample_in_ball` scans added at c53ee71 fail at opt-level 0 and at dev opt-level 1 to 3 (and in release with overflow checks on rustc 1.99.1), x86_64 Linux and aarch64 macOS: h, the u64 built from the sign bits, sits in a stack slot of its own that the source cannot name (a `zeroize` of h moved the hit, not removed it); they pass in release and under nearcore's profile. Through the `api` the stack clear covers these copies. The opt-level 0 count was not rerun on macOS |
 | T-8, T-9 | tool limits | A BINSEC probe killed at the container's memory cap shows only `error` (presumed out of memory unless the kernel log shows no kill); BINSEC 0.11.3 cannot lift AVX/VEX instructions, and overflow-check guards on secret values stalled it |
 | CT-1 | fixed | riscv32imac: the mask-select idiom was turned back into branches on secret data; fixed with a RISC-V-only `black_box` barrier (identity under `cfg(miri)`) |
 | CT-2 | fixed | x86_64: LLVM turned the `diff == q − 1` select in `rounding::decompose` into a branch; fixed by `field::opaque_u32` (about 2–3% in Sign) |

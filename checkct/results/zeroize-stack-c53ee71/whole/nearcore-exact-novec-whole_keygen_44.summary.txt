@@ -1,0 +1,19 @@
+Summary:
+  driver  x86_64-unknown-linux-gnu  driver::zeroize_probes::whole_keygen_44  insecure
+      sha256: elf d2c7fabc5f5e24dff261ce442da41ffefd70f7c469f0680b118f31e4e570b75b script c6c9c408e3b8b4ff9b483f3f51eab187d5c616b2700eb00f13fe10decefaa8d2
+      0x22b743 has control flow leak (687.515s)
+      last: 13199 [sse:step] 0x22b743 jae 0x22b610             	# <_RINvNtCshGV2KsPgh69_6driver8sampling8expand_aKj4_KBI_EB4_> + 0x3f3
+      stat: pending paths                    6
+      stat: branching points                 2981
+      stat: visited instructions (unrolled)  13199
+      stat: [checkct:info] 3024 / 3025 control flow checks pass
+      stat: [checkct:info] 7637 / 7637 memory access checks pass
+      stat: [checkct:info] 0 / 0 division checks pass
+      stat: - timeout has left (at least) 6 pending paths (-sse-timeout)
+      note: 1 [sse:debug] trying to load debug symbols at x86_64-unknown-linux-gnu/release/driver.debug
+      note: 1 [sse:debug] trying to load debug symbols at x86_64-unknown-linux-gnu/release/.debug/driver.debug
+      note: 1 [sse:debug] trying to load debug symbols at /usr/lib/debug/x86_64-unknown-linux-gnu/release/driver.debug
+      note: 1 [sse:debug] Running SSE on x86_64-unknown-linux-gnu/release/driver
+      note: 1 [checkct:warning] Exploration is incomplete:
+      note: 1              failed assertions                0
+      note: 1                unknown        0

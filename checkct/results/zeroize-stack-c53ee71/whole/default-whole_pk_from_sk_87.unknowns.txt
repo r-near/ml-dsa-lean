@@ -1,0 +1,7 @@
+
+driver::keygen::zeroize_probes::whole_pk_from_sk_87  unknown
+   last  after 3798237 steps: 0x21c870  movmskps %xmm2,%ebx   [checkct/target/x86_64-unknown-linux-gnu/release/build/driver/d185a1d4a81b2f42/out/keygen.rs:270]   in driver::keygen::pk_check::<8, 7>   prev: movdqa 0x1da0(%rsp),%xmm1 ; pcmpeqb 0x40(%rsp),%xmm1
+   stat: pending paths                    0
+   stat: visited instructions (unrolled)  3798237
+   stat: [checkct:info] 313681 / 313681 control flow checks pass
+   cut   0x21c870  movmskps %xmm2,%ebx   [checkct/target/x86_64-unknown-linux-gnu/release/build/driver/d185a1d4a81b2f42/out/keygen.rs:270]   in driver::keygen::pk_check::<8, 7>

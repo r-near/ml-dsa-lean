@@ -83,7 +83,7 @@ values, and its self-test), `xspec-sync` (`scripts/xspec/sync-ours.sh`: the vend
 states against `lean/*-theorems.txt`), `assurance-counts` (`scripts/check-readme-counts.py --assurance`: the list sizes in the table of
 section 1 of `docs/assurance.md` and the per-kind counts of the headline list there, each kind a rule on the name), `ct-sweep-claim`
 (`scripts/check-ct-sweep-claim.py`: `src/`, comments and whitespace aside, is the tree of the latest constant-time evidence,
-`checkct/results/zeroize-stack-b53758e/src-code.json`, and the docs sentence that says so carries that record's
+`checkct/results/zeroize-stack-c53ee71/src-code.json`, and the docs sentence that says so carries that record's
 `<!-- ct-sweep-claim: COMMIT -->` marker; and its self-test) and `ci-selftest` (`scripts/ci-selftest.sh`: the `--only lean` path of
 `ci.sh` and `lean-check.sh` against stub gates, so the feature-independence check cannot be skipped silently, and the
 `LEAN_CHECK_SKIP_SELFTESTS` switch of `lean-check.sh`; `checkct/compare_code.py --self-test`; and the self-test of
