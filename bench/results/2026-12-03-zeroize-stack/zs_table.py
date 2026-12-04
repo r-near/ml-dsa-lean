@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Tables of the zeroize vs zeroize-stack A/B made by zsab.sh run: ../2026-12-03-zeroize-fix/zab_table.py (same statistic
+"""Tables of the A/B runs made by zsab.sh run (main against this branch, each with and without `zeroize`): ../2026-12-03-zeroize-fix/zab_table.py (same statistic
 and verdict rules, see its docstring) with the cells of this comparison.
 
-Usage: zs_table.py DIR TAG[,TAG...] A:B      e.g. zs_table.py linux pad0,pad672,pad2752 nc-z:nc-zs
+Usage: zs_table.py DIR TAG[,TAG...] A:B      e.g. zs_table.py linux pad0,pad672,pad2752 old-nc-z:new-nc-z
 """
 import importlib.util
 import sys
