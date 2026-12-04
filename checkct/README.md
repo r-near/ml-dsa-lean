@@ -23,7 +23,7 @@ crate's workspace and the main `Cargo.toml` needed no `exclude`. `src/` is not e
 
 > **Round 13 (the sweep of this tree).** `src/ntt.rs` has its safe `dispatch` wrapper module again (no choice inside), and the driver of the default release profile is
 > identical to fv-p11's in every function on riscv32imac, thumbv7em and x86_64 (234, 239, 234; `compare-code.sh compare p11 p13f`). The full sweep was rerun on the tree of 1d8b5c5
-> (until 1d104f4, later commits changed documents only; `results/sweep-7b5485d/` shows the default-build drivers of 7b5485d identical to these in every function and reruns the two `ZEROIZE=1` cells): every profile of the "Profiles" table except the removed dispatch ones, on x86_64 (`default`, `nearcore`,
+> (until 1d104f4, later commits changed documents only, except fa5df5c, which changed only verify's files and left every cell's driver byte-identical, `results/verify-mont-fa5df5c/`; `results/sweep-7b5485d/` shows the default-build drivers of 7b5485d identical to these in every function and reruns the two `ZEROIZE=1` cells): every profile of the "Profiles" table except the removed dispatch ones, on x86_64 (`default`, `nearcore`,
 > `nearcore-novec`, `nearcore-exact`, `nearcore-exact-novec`, the `ZEROIZE=1` builds of `default` and `nearcore-exact-novec`, and the NTT probes of `avx2` and `nearcore-avx2`),
 > thumbv7em, riscv32imac and AArch64 `NONEON=1`, plus the whole-Sign censuses that finished. The per-cell files (`*.verdicts.tsv`, `*.summary.txt` with the SHA-256 of each analyzed
 > ELF and script, `*.header.txt`, `*.unknowns.txt`, `driver-sha256.txt`, the compared verdicts) are in `results/sweep-1d8b5c5/`; `docs/assurance-history.md` section 4, "Round 13", reads them. `sweep-compare.py`

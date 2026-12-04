@@ -1,14 +1,17 @@
 import Proofs.NTTOps
+import Proofs.CorrNTT
 
 /-!
 # The verify-only lazy NTT and NTT⁻¹ equal FIPS 204 Algorithms 41 and 42
 
-`verify_arith.ntt_pub` and `verify_arith.ntt_inverse_pub` skip the per-butterfly reductions of `ntt.ntt` and
+`verify_arith.ntt_pub` and `verify_arith.ntt_inverse_mont_pub` skip the per-butterfly reductions of `ntt.ntt` and
 `ntt.ntt_inverse`: Shoup multiplication accepts any 32-bit input and returns a value in `[0, 2q)`, so a forward layer
 grows every coefficient by at most `2q` and an inverse layer doubles the bound. The coefficients stay below `17q` (forward,
 reduced once at the end) and `256q` (inverse, finished by the exact `mul_shoup` scaling), so no `u32` operation wraps.
 The statements have the shape of `ntt_spec` and `ntt_inverse_spec` (canonical in, canonical out, `toZq` equals
-`Spec.NTT`/`Spec.NTTInv`), so everything built on those holds for the lazy versions.
+`Spec.NTT`/`Spec.NTTInv`), so everything built on those holds for the lazy versions. The inverse ends with the factor
+`2³² · 256⁻¹` instead of `256⁻¹`, so it is `Spec.NTTInv` of `2³²` times its input: verify runs it on
+`mac_row_mont_pub`'s output, which is the row times `2⁻³²` (`Proofs/VerifyArith.lean`).
 -/
 
 open Aeneas Aeneas.Std RustM
@@ -646,26 +649,56 @@ theorem lazy_inv_layer_spec (LEN ITER : Usize) (hLEN : 0 < LEN.val) (hprod : LEN
   simp only at h2 h3 ⊢
   rw [h3, h2, blockFoldInv_fst]
 
-/-! ## The scaling pass and the whole inverse -/
+/-! ## The scaling pass and the whole inverse (times 2³²) -/
 
-theorem scale_pub_loop (w0 : Array U32 256#usize) :
-    verify_arith.ntt_inverse_pub_in_place_loop w0 0#usize ⦃ w => Canonical w ∧
-      toZq w = (List.range' 0 256).foldl scaleF (toZq w0) ⦄ := by
-  unfold verify_arith.ntt_inverse_pub_in_place_loop
+/-- One iteration of the final scaling loop of `ntt_inverse_mont_pub`: the factor `F_MONT = 2²⁴ mod q`, which is
+`256⁻¹ · 2³² mod q`, in place of Algorithm 42's `256⁻¹ = 8347681`. -/
+def scaleFM (b : Poly) (a : Nat) : Poly := Vector.set! b a (16382 * b[a]!)
+
+theorem scaleFM_fold (x : Poly) : ∀ n, n ≤ 256 → ∀ k, ((List.range' 0 n).foldl scaleFM x)[k]! =
+    if k < n then 16382 * x[k]! else x[k]! := by
+  intro n
+  induction n with
+  | zero => intro _ k; simp
+  | succ n ih =>
+    intro hn k
+    have ih := ih (by omega)
+    rw [List.range'_concat, List.foldl_append, List.foldl_cons, List.foldl_nil]
+    simp only [scaleFM, Corr.get!_set!, ih, Nat.zero_add, Nat.one_mul]
+    grind
+
+theorem scaleFM_eq (x : Poly) : (List.range' 0 256).foldl scaleFM x = Corr.pscale 16382 x := by
+  apply Corr.poly_ext
+  intro k hk
+  rw [scaleFM_fold x 256 le_rfl, Corr.get!_pscale, if_pos hk]
+
+theorem f_mont_val : verify_arith.F_MONT.val = 16382 := by
+  unfold verify_arith.F_MONT; rfl
+
+theorem f_mont_shoup_eq : verify_arith.F_MONT_SHOUP.val = verify_arith.F_MONT.val * 4294967296 / 8380417 := by
+  rw [f_mont_val]; unfold verify_arith.F_MONT_SHOUP; rfl
+
+/-- `F_MONT = 2³² · 256⁻¹` in `Zq`. -/
+theorem f_mont_zq : (4294967296 : Zq) * 8347681 = 16382 := by decide
+
+theorem scale_mont_pub_loop (w0 : Array U32 256#usize) :
+    verify_arith.ntt_inverse_mont_pub_in_place_loop w0 0#usize ⦃ w => Canonical w ∧
+      toZq w = (List.range' 0 256).foldl scaleFM (toZq w0) ⦄ := by
+  unfold verify_arith.ntt_inverse_mont_pub_in_place_loop
   apply loop.spec_decr_nat
     (fun (p : Array U32 256#usize × Usize) => 256 - p.2.val)
     (fun p => p.2.val ≤ 256 ∧ (∀ k x, k < p.2.val → p.1.val[k]? = some x → x.val < 8380417) ∧
-       toZq p.1 = (List.range' 0 p.2.val).foldl scaleF (toZq w0))
+       toZq p.1 = (List.range' 0 p.2.val).foldl scaleFM (toZq w0))
   · rintro ⟨w, j⟩ ⟨h1, hc, h2⟩
     dsimp only at h1 hc h2
-    simp only [verify_arith.ntt_inverse_pub_in_place_loop.body]
+    simp only [verify_arith.ntt_inverse_mont_pub_in_place_loop.body]
     split
     · rename_i hi
       have hj : j.val < 256 := by scalar_tac
       step*
       all_goals try subst_vars
       all_goals try first
-        | exact f_shoup_eq
+        | exact f_mont_shoup_eq
         | scalar_tac
       refine ⟨by scalar_tac, ?_, ?_, by scalar_tac⟩
       · intro k x hk hkx
@@ -675,7 +708,7 @@ theorem scale_pub_loop (w0 : Array U32 256#usize) :
         · rw [if_neg hkj] at hkx; exact hc k x (by omega) hkx
       · have hW := toZq_getElem w j.val i
         rw [toZq_set _ _ _ hj, i1_post2, j1_post, List.range'_concat, List.foldl_append,
-          List.foldl_cons, List.foldl_nil, ← h2, scaleF, zero_add, one_mul, hW]
+          List.foldl_cons, List.foldl_nil, ← h2, scaleFM, zero_add, one_mul, hW, f_mont_val]
         rfl
     · rename_i hi
       have hj : j.val = 256 := by scalar_tac
@@ -692,11 +725,14 @@ theorem cast_q_eq_zero (b : U32) (n : Nat) (h : b.val = n * 8380417) : ((b.val :
   have hq0 : ((8380417 : Nat) : ZMod 8380417) = 0 := ZMod.natCast_self _
   rw [h, Nat.cast_mul, hq0, mul_zero]
 
-/-- `ntt_inverse_pub_in_place` is `Spec.NTTInv` on canonical input, with canonical output. -/
-theorem ntt_inverse_pub_in_place_spec (w : Array U32 256#usize) (hw : Canonical w) :
-    verify_arith.ntt_inverse_pub_in_place w ⦃ r => Canonical r ∧ toZq r = Spec.NTTInv (toZq w) ⦄ := by
+/-- `ntt_inverse_mont_pub_in_place` is `Spec.NTTInv` of `2³²` times its canonical input, with canonical output: on
+`mac_row_mont_pub`'s output (the row times `2⁻³²`) it is `Spec.NTTInv` of the row. Every entry stays below `256q`
+through the eight lazy layers, so no `u32` operation wraps. -/
+theorem ntt_inverse_mont_pub_in_place_spec (w : Array U32 256#usize) (hw : Canonical w) :
+    verify_arith.ntt_inverse_mont_pub_in_place w ⦃ r => Canonical r ∧
+      toZq r = Spec.NTTInv (Corr.pscale 4294967296 (toZq w)) ⦄ := by
   have hw0 : LazyBounded 8380417 w := hw
-  unfold verify_arith.ntt_inverse_pub_in_place
+  unfold verify_arith.ntt_inverse_mont_pub_in_place
   simp only [Q_eq]
   step with lazy_inv_layer_spec 1#usize 128#usize (by scalar_tac) (by scalar_tac) w 8380417#u32 hw0 (cast_q_eq_zero _ 1 (by scalar_tac)) (by scalar_tac) (by scalar_tac) 256#usize (by scalar_tac) (by scalar_tac)
   step
@@ -713,17 +749,22 @@ theorem ntt_inverse_pub_in_place_spec (w : Array U32 256#usize) (hw : Canonical 
   step with lazy_inv_layer_spec 64#usize 2#usize (by scalar_tac) (by scalar_tac) w6 i5 (bounded_mono (by scalar_tac) w6_post1) (cast_q_eq_zero _ 64 (by scalar_tac)) (by scalar_tac) (by scalar_tac) m5 (by scalar_tac) (by scalar_tac)
   step
   step with lazy_inv_layer_spec 128#usize 1#usize (by scalar_tac) (by scalar_tac) w7 i6 (bounded_mono (by scalar_tac) w7_post1) (cast_q_eq_zero _ 128 (by scalar_tac)) (by scalar_tac) (by scalar_tac) m6 (by scalar_tac) (by scalar_tac)
-  apply WP.spec_mono (scale_pub_loop w8)
+  apply WP.spec_mono (scale_mont_pub_loop w8)
   rintro r ⟨h1, h2⟩
   refine ⟨h1, ?_⟩
-  rw [h2, NTTInv_eq_layers]
-  simp only [← w1_post3, ← w2_post3, ← w3_post3, ← w4_post3, ← w5_post3,
-    ← w6_post3, ← w7_post3, ← w8_post3]
+  -- the eight layers are those of Algorithm 42 on `toZq w`; only the final factor differs
+  have hL : Spec.NTTInv (toZq w) = (List.range' 0 256).foldl scaleF (toZq w8) := by
+    rw [NTTInv_eq_layers]
+    simp only [← w1_post3, ← w2_post3, ← w3_post3, ← w4_post3, ← w5_post3,
+      ← w6_post3, ← w7_post3, ← w8_post3]
+  have hSF : scaleF = Corr.scaleF := rfl
+  rw [h2, scaleFM_eq, Corr.NTTInv_smul, hL, hSF, Corr.scale_eq, Corr.pscale_pscale, f_mont_zq]
 
 @[step]
-theorem ntt_inverse_pub_spec (w : Array U32 256#usize) (hw : Canonical w) :
-    verify_arith.ntt_inverse_pub w ⦃ r => Canonical r ∧ toZq r = Spec.NTTInv (toZq w) ⦄ := by
-  unfold verify_arith.ntt_inverse_pub
-  exact ntt_inverse_pub_in_place_spec w hw
+theorem ntt_inverse_mont_pub_spec (w : Array U32 256#usize) (hw : Canonical w) :
+    verify_arith.ntt_inverse_mont_pub w ⦃ r => Canonical r ∧
+      toZq r = Spec.NTTInv (Corr.pscale 4294967296 (toZq w)) ⦄ := by
+  unfold verify_arith.ntt_inverse_mont_pub
+  exact ntt_inverse_mont_pub_in_place_spec w hw
 
 end Proofs

@@ -1,0 +1,119 @@
+diff --git a/src/verify.rs b/src/verify.rs
+index bc0d3f7..89404fd 100644
+--- a/src/verify.rs
++++ b/src/verify.rs
+@@ -2,7 +2,7 @@
+ 
+ use crate::encode::{pk_decode, sig_decode, w1_encode_pub};
+ use crate::keccak::Shake;
+-use crate::verify_arith::{mac_row_mont_pub, ntt_inverse_mont_pub, ntt_pub, ntt_vec_pub};
++use crate::verify_arith::{mac_row_pub, ntt_inverse_pub, ntt_pub, ntt_vec_pub};
+ use crate::params::{pk_len, sig_len, Params};
+ use crate::rounding::{poly_use_hint_pub, vec_norm_lt_pub};
+ use crate::sampling::{expand_a, expand_a_tr_into_x4, rej_ntt_poly, sample_in_ball};
+@@ -233,9 +233,8 @@ fn verify_core<const K: usize, const L: usize>(
+     let w1 = &mut scratch.w1;
+     let mut i = 0;
+     while i < K {
+-        // The row times 2^-32 (one Montgomery reduction per coefficient); NTT⁻¹ multiplies the 2^32 back in.
+-        let w_hat = mac_row_mont_pub::<L>(&vk.a_hat[i], &z_hat, &c_hat, &vk.t1_2d_hat[i]);
+-        let w_approx = ntt_inverse_mont_pub(&w_hat);
++        let w_hat = mac_row_pub::<L>(&vk.a_hat[i], &z_hat, &c_hat, &vk.t1_2d_hat[i]);
++        let w_approx = ntt_inverse_pub(&w_hat);
+         // 11: w′1 ← UseHint(h, w′_Approx)
+         w1[i] = poly_use_hint_pub(p, &h[i], &w_approx);
+         i += 1;
+diff --git a/src/verify_arith.rs b/src/verify_arith.rs
+index 730022d..89c98a8 100644
+--- a/src/verify_arith.rs
++++ b/src/verify_arith.rs
+@@ -1,30 +1,23 @@
+ //! Verify-only arithmetic on public data: the fused multiply-accumulate row for `Â ∘ NTT(z) − NTT(c) ∘ NTT(t1 · 2^d)`
+ //! and the lazy-reduction NTT. Each is proved to compute exactly what the shared constant-time functions of `ntt.rs`
+-//! compute, except that the row comes out times 2^-32 and the NTT⁻¹ that verify runs on it multiplies by 2^32, so the
+-//! pair is exactly NTT⁻¹ of the row (`Proofs/VerifyArith.lean`, `Proofs/NTTPub.lean`). Only verify calls them;
+-//! signing and key generation keep the shared functions. They are plain integer code: no intrinsics, no `unsafe`.
+-//! LLVM vectorizes them with the target features of the build (SSE2 by default, 256-bit code with
+-//! `-C target-feature=+avx2`); nothing at run time chooses, and the compiled code computes the proved source either way.
++//! compute (`Proofs/VerifyArith.lean`) and is called only on verify's path; signing and key generation keep the shared
++//! functions. They are plain integer code: no intrinsics, no `unsafe`. LLVM vectorizes them with
++//! the target features of the build (SSE2 by default, 256-bit code with `-C target-feature=+avx2`); nothing at run time
++//! chooses, and the compiled code computes the proved source either way.
+ 
+ use crate::field::{mont_reduce, mul_shoup, small_reduce, Q};
+-use crate::ntt::{ZETAS, ZETAS_NEG_SHOUP, ZETAS_SHOUP};
++use crate::ntt::{F_SHOUP, ZETAS, ZETAS_NEG_SHOUP, ZETAS_SHOUP};
+ 
++/// 2^64 mod q.
++const R2: u64 = 2_365_951;
+ /// q².
+ const QQ: u64 = (Q as u64) * (Q as u64);
+-/// 2^24 mod q, which is 256⁻¹ · 2^32 mod q: NTT⁻¹'s final factor 256⁻¹ times the 2^32 that `mac_row_mont_pub` leaves out.
+-const F_MONT: u32 = 16_382;
+-/// floor(F_MONT · 2^32 / q), the Shoup companion of `F_MONT`.
+-const F_MONT_SHOUP: u32 = 8_395_782;
+ 
+-/// `(Σ_l a_l ∘ z_l − c ∘ t) · 2^-32` for one row, coefficient by coefficient (`a_l` and `z_l` are the row of Â and the
+-/// entries of NTT(z)), canonical. The products are summed before the one Montgomery reduction: `q² − c·t` stands for
+-/// `−c·t`, every product is below q², so the sum `s` of the `L + 1` terms is below `(L + 1)·q²`, which is below
+-/// `2^32·q` (the input range of `field::mont_reduce`) for `L ≤ 511` and below `2^64` with it; for the parameter sets
+-/// (`L ≤ 7`) `s < 8·q² < 2^50`. `mont_reduce(s)` is below `2q` and congruent to `s · 2^-32`, and `small_reduce` makes it
+-/// canonical. The factor `2^-32` is not cancelled here (as the second reduction of `field::mul_mont` would):
+-/// `ntt_inverse_mont_pub` multiplies it back in with its final scaling.
++/// `Σ_l a_l ∘ z_l − c ∘ t` for one row, coefficient by coefficient (`a_l` and `z_l` are the row of Â and the entries of
++/// NTT(z)), with the products summed before the Montgomery reduction: `q² − c·t` stands for `−c·t`, and the sum of
++/// `L + 1` products below `q²` is below `2^32·q`, so two reductions finish it as in `field::mul_mont`.
+ #[inline(always)]
+-pub fn mac_row_mont_pub<const L: usize>(a: &[[u32; 256]; L], z: &[[u32; 256]; L], c: &[u32; 256], t: &[u32; 256]) -> [u32; 256] {
++pub fn mac_row_pub<const L: usize>(a: &[[u32; 256]; L], z: &[[u32; 256]; L], c: &[u32; 256], t: &[u32; 256]) -> [u32; 256] {
+     let mut out = [0u32; 256];
+     let mut j = 0;
+     while j < 256 {
+@@ -34,7 +27,8 @@ pub fn mac_row_mont_pub<const L: usize>(a: &[[u32; 256]; L], z: &[[u32; 256]; L]
+             s = s.wrapping_add((a[l][j] as u64).wrapping_mul(z[l][j] as u64));
+             l += 1;
+         }
+-        out[j] = small_reduce(mont_reduce(s));
++        let p = mont_reduce(s);
++        out[j] = small_reduce(mont_reduce((p as u64).wrapping_mul(R2)));
+         j += 1;
+     }
+     out
+@@ -136,12 +130,9 @@ fn ntt_inverse_lazy_layer<const LEN: usize, const ITERATIONS: usize>(w: &mut [u3
+     }
+ }
+ 
+-/// `NTT⁻¹(ŵ) · 2^32` (Algorithm 42, times 2^32 mod q) for canonical `ŵ`, in place: lazy layers, then the final scaling by
+-/// `F_MONT = 256⁻¹ · 2^32 mod q` instead of 256⁻¹ as the only reduction. After the eight layers every entry is below
+-/// `256q < 2^32` (each layer at most doubles the bound `b`), and `mul_shoup` takes any `x`. On `mac_row_mont_pub`'s
+-/// output, which is `2^-32` times the row, the result is NTT⁻¹ of the row.
++/// Algorithm 42 NTT⁻¹(ŵ) for canonical `ŵ`, in place: lazy layers and the 256⁻¹ scaling as the only reduction.
+ #[inline(always)]
+-pub fn ntt_inverse_mont_pub_in_place(w: &mut [u32; 256]) {
++pub fn ntt_inverse_pub_in_place(w: &mut [u32; 256]) {
+     let mut m = 256;
+     ntt_inverse_lazy_layer::<1, 128>(w, &mut m, Q);
+     ntt_inverse_lazy_layer::<2, 64>(w, &mut m, 2 * Q);
+@@ -151,17 +142,18 @@ pub fn ntt_inverse_mont_pub_in_place(w: &mut [u32; 256]) {
+     ntt_inverse_lazy_layer::<32, 4>(w, &mut m, 32 * Q);
+     ntt_inverse_lazy_layer::<64, 2>(w, &mut m, 64 * Q);
+     ntt_inverse_lazy_layer::<128, 1>(w, &mut m, 128 * Q);
++    let f = 8_347_681; // 256⁻¹ mod q
+     let mut j = 0;
+     while j < 256 {
+-        w[j] = mul_shoup(F_MONT, F_MONT_SHOUP, w[j]);
++        w[j] = mul_shoup(f, F_SHOUP, w[j]);
+         j += 1;
+     }
+ }
+ 
+-/// `NTT⁻¹(ŵ) · 2^32` for canonical `ŵ`.
++/// Algorithm 42 NTT⁻¹(ŵ) for canonical `ŵ`.
+ #[inline(always)]
+-pub fn ntt_inverse_mont_pub(w_hat: &[u32; 256]) -> [u32; 256] {
++pub fn ntt_inverse_pub(w_hat: &[u32; 256]) -> [u32; 256] {
+     let mut o = *w_hat;
+-    ntt_inverse_mont_pub_in_place(&mut o);
++    ntt_inverse_pub_in_place(&mut o);
+     o
+ }

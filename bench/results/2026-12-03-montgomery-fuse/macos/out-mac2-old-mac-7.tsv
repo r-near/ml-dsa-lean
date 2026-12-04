@@ -1,0 +1,29 @@
+# bench label: mfab-old-mac
+# build: opt-level=3 debug_assertions=false target_cpu_native_flag=[none]
+# cpu: ? (reported ? MHz)
+# cpus_allowed: ?
+# running on cpu: ?
+# loadavg: 
+# steal jiffies: 0 of 0
+# measured core clock: 0.00 GHz (dependent add chain)
+# avx2: false
+# inputs: 256 messages of 64 bytes, empty ctx, 64 keygen seeds, one key pair per set; rounds=7 lat_passes=3
+ROW	label	set	op	impl	median_ns	mean_ns	min_ns	max_ns	call_p10	call_p50	call_p90	call_p99	rounds	reps	n
+ROW	mfab-old-mac	44	keygen	aws-lc-rs	13529.5	13789.9	13013.6	15309.2	12754.1	12917.0	13083.0	19950.0	7	119	64
+ROW	mfab-old-mac	44	verify	ours	17165.9	17114.5	16641.0	17592.5	17083.0	17125.0	17209.0	19513.9	7	26	256
+ROW	mfab-old-mac	44	verify	ours+prepared-vk	7140.2	7161.4	7082.3	7278.5	6875.0	6917.0	7042.0	27179.0	7	69	256
+ROW	mfab-old-mac	44	verify	aws-lc-rs	12447.9	12467.8	12255.7	12804.2	11875.0	11959.0	14662.5	36263.9	7	39	256
+ROW	mfab-old-mac	44	verifying-key	ours+verifying-key	10734.4	10748.2	10597.1	10915.8	10333.0	10375.0	10500.0	10914.8	7	46	256
+ROW	mfab-old-mac	65	keygen	aws-lc-rs	23219.8	23239.2	22684.3	23985.9	21625.0	21770.5	21953.9	32340.8	7	64	64
+ROW	mfab-old-mac	65	verify	ours	26296.9	27510.5	26029.9	32447.2	26375.0	26542.0	35646.4	74971.8	7	19	256
+ROW	mfab-old-mac	65	verify	ours+prepared-vk	9314.3	9319.5	9152.5	9660.0	8541.0	8584.0	9345.6	24498.7	7	36	256
+ROW	mfab-old-mac	65	verify	aws-lc-rs	25014.8	24976.1	24542.2	25343.7	20666.0	23667.0	35516.9	56325.8	7	18	256
+ROW	mfab-old-mac	65	verifying-key	ours+verifying-key	20742.3	21294.3	19659.6	22981.6	18083.0	18166.0	19554.3	41124.5	7	19	256
+ROW	mfab-old-mac	87	keygen	aws-lc-rs	36807.7	38454.7	35507.6	41889.1	33667.0	34291.5	49991.7	57326.2	7	52	64
+ROW	mfab-old-mac	87	verify	ours	43752.3	43609.4	41681.9	46166.6	42417.0	42584.0	43950.0	64250.0	7	11	256
+ROW	mfab-old-mac	87	verify	ours+prepared-vk	11783.4	11943.7	11503.0	12576.6	11208.0	11250.0	11334.0	12693.9	7	37	256
+ROW	mfab-old-mac	87	verify	aws-lc-rs	33891.2	34145.2	33338.2	36004.3	32458.0	32625.0	33054.3	43634.8	7	14	256
+ROW	mfab-old-mac	87	verifying-key	ours+verifying-key	31456.0	31346.8	30471.3	32110.5	29958.0	30125.0	32637.3	53439.4	7	16	256
+# steal jiffies during run: 0 of 0
+# loadavg at end: 
+# measured core clock at end: 0.00 GHz

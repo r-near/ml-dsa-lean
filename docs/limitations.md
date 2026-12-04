@@ -63,10 +63,12 @@ found and fixed. The limits:
 
 - Verify, including the 4-way verify, handles only public data (public key, message, signature), so it has no probes and
   needs none. Sign and KeyGen do not call the 4-way body or the verify-only `poly_use_hint_pub` and `bit_unpack_pub`. The
-  full sweep was last rerun in round 13, at 1d8b5c5 (assurance-history.md section 4, "Round 13 BINSEC sweep"). Since then `src/` has changed beyond comments only in `zeroize`-gated code. At 7b5485d the
+  full sweep was last rerun in round 13, at 1d8b5c5 (assurance-history.md section 4, "Round 13 BINSEC sweep"). Since then `src/` has changed beyond comments only in `zeroize`-gated code and in verify's arithmetic (below). At 7b5485d the
   driver of each of that sweep's ten default-build cells is identical, function by function, to the rebuilt 1d8b5c5 driver, and every rebuilt driver has the hash of the ELF the sweep analyzed
-  (`../checkct/results/sweep-7b5485d/`; an address-masked comparison, not a verdict). Since 7b5485d, `src/` has changed only in comments <!-- ct-sweep-claim: 7b5485d75acb3d57306f5693e36245120748d9f9 -->
-  (checked on every pull request against `../checkct/results/sweep-7b5485d/src-code.json` by `scripts/check-ct-sweep-claim.py`). In the 1d8b5c5 sweep, the default-build code of the checkct driver is identical to fv-p11's in every
+  (`../checkct/results/sweep-7b5485d/`; an address-masked comparison, not a verdict). Since 7b5485d, `src/` has changed beyond comments only in `src/verify.rs` and
+  `src/verify_arith.rs` (fa5df5c), on public data that no probe reaches, and every cell's driver built from fa5df5c is byte-identical to the one built before it
+  (`../checkct/results/verify-mont-fa5df5c/`; not a verdict). Since fa5df5c, `src/` has changed only in comments <!-- ct-sweep-claim: fa5df5ca7a6270b8585338b5ee31062e60922966 -->
+  (checked on every pull request against `../checkct/results/verify-mont-fa5df5c/src-code.json` by `scripts/check-ct-sweep-claim.py`). In the 1d8b5c5 sweep, the default-build code of the checkct driver is identical to fv-p11's in every
   function (`ntt::dispatch` was restored; an address-masked comparison, not a verdict), and every probe of the nine cells that have a counterpart in the earlier sweep has the verdict it had
   there (`default`, `nearcore`, `nearcore-exact`, `nearcore-exact-novec`, the two `zeroize` builds, thumbv7em, riscv32imac, AArch64 without NEON; `nearcore-novec` and the
   NTT probes of `avx2` and `nearcore-avx2` are new cells). The `unknown` cells are the known ones (cut paths at VEX instructions in `nearcore-exact` and the `avx2` profiles, solver stalls on riscv32imac and

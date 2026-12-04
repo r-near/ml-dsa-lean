@@ -1,0 +1,29 @@
+# bench label: mfab-new-avx2
+# build: opt-level=3 debug_assertions=false target_cpu_native_flag=[-Ctarget-feature=+sse2,+ssse3,+sse4.1,+sse4.2,+popcnt,+fma,+bmi1,+bmi2,+lzcnt,+movbe,+pclmulqdq -Cforce-unwind-tables=y -Ctarget-feature=+avx,+avx2]
+# cpu: AMD EPYC 9B14 (reported 2599.994 MHz)
+# cpus_allowed: 15
+# running on cpu: 15
+# loadavg: 31.86 33.01 31.18 30/1634 2787774
+# steal jiffies: 0 of 141116518
+# measured core clock: 3.41 GHz (dependent add chain)
+# avx2: true
+# inputs: 256 messages of 64 bytes, empty ctx, 64 keygen seeds, one key pair per set; rounds=7 lat_passes=3
+ROW	label	set	op	impl	median_ns	mean_ns	min_ns	max_ns	call_p10	call_p50	call_p90	call_p99	rounds	reps	n
+ROW	mfab-new-avx2	44	keygen	aws-lc-rs	29741.8	29912.1	27734.9	31139.3	28996.0	30305.0	30894.0	44320.0	7	79	64
+ROW	mfab-new-avx2	44	verify	ours	31820.8	32089.8	31417.6	32779.9	31520.0	31830.0	32343.0	46275.8	7	15	256
+ROW	mfab-new-avx2	44	verify	ours+prepared-vk	12399.5	12291.4	11925.9	12553.2	12100.0	12290.0	12550.0	25761.7	7	39	256
+ROW	mfab-new-avx2	44	verify	aws-lc-rs	27340.2	27471.3	26768.7	28202.1	27290.0	27580.0	28130.0	41796.6	7	18	256
+ROW	mfab-new-avx2	44	verifying-key	ours+verifying-key	19869.6	19891.4	19687.7	20188.2	19180.0	19370.0	19650.0	32136.2	7	15	256
+ROW	mfab-new-avx2	65	keygen	aws-lc-rs	52959.8	52298.3	50900.5	53233.6	49972.0	50485.0	54895.0	64761.8	7	36	64
+ROW	mfab-new-avx2	65	verify	ours	38799.3	42408.3	38090.7	48817.0	37410.0	37510.0	38308.0	47443.0	7	10	256
+ROW	mfab-new-avx2	65	verify	ours+prepared-vk	10945.3	11049.0	10824.4	11449.0	10600.0	10650.0	10740.0	16384.7	7	43	256
+ROW	mfab-new-avx2	65	verify	aws-lc-rs	36642.3	36599.7	36332.2	36981.3	35700.0	35865.0	43966.0	55529.8	7	13	256
+ROW	mfab-new-avx2	65	verifying-key	ours+verifying-key	27864.2	27957.5	27832.8	28288.3	27390.0	27440.0	27560.0	36779.3	7	17	256
+ROW	mfab-new-avx2	87	keygen	aws-lc-rs	63161.6	63520.5	63081.0	64449.3	61224.0	62385.0	66415.0	82869.0	7	30	64
+ROW	mfab-new-avx2	87	verify	ours	60473.0	60552.1	60251.0	61143.0	59270.0	59420.0	62943.0	70116.3	7	8	256
+ROW	mfab-new-avx2	87	verify	ours+prepared-vk	14712.0	14739.7	14643.1	14935.4	14350.0	14430.0	14610.0	23643.0	7	33	256
+ROW	mfab-new-avx2	87	verify	aws-lc-rs	57228.9	57435.2	57168.6	58222.9	56170.0	56390.0	59902.0	72369.0	7	9	256
+ROW	mfab-new-avx2	87	verifying-key	ours+verifying-key	46281.1	46684.1	46264.7	48120.3	45570.0	45640.0	46923.0	55100.0	7	10	256
+# steal jiffies during run: 0 of 108358
+# loadavg at end: 31.99 32.98 31.20 30/1653 2791822
+# measured core clock at end: 3.41 GHz

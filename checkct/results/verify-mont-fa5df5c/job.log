@@ -1,0 +1,226 @@
+job start 2026-12-04 02:14:57
+patching file src/verify.rs
+patching file src/verify_arith.rs
+old: CT SWEEP CLAIM OK: src/ (14 files) is the code swept at 7b5485d75acb3d57306f5693e36245120748d9f9, comments and whitespace aside
+new: CT SWEEP CLAIM OK: src/ (14 files) is the code swept at fa5df5ca7a6270b8585338b5ee31062e60922966, comments and whitespace aside
+build inputs that differ between the trees (expect src/verify.rs and src/verify_arith.rs only):
+  Files $S/old/src/verify.rs and $S/new/src/verify.rs differ
+  Files $S/old/src/verify_arith.rs and $S/new/src/verify_arith.rs differ
+build old default exit 0 ::   driver  riscv32imac-unknown-none-elf  driver::probes::ct_select  secure   driver  thumbv7em-none-eabihf  driver::probes::ct_select  secure   driver  x86_64-unknown-linux-gnu  driver::probes::ct_select  secure 
+build old nearcore-novec exit 0 ::   driver  x86_64-unknown-linux-gnu  driver::probes::ct_select  secure 
+build old nearcore-exact exit 0 ::   driver  x86_64-unknown-linux-gnu  driver::probes::ct_select  secure 
+build old nearcore exit 0 ::   driver  x86_64-unknown-linux-gnu  driver::probes::ct_select  secure 
+build old nearcore-exact-novec exit 0 ::   driver  x86_64-unknown-linux-gnu  driver::probes::ct_select  secure 
+build old avx2 exit 0 ::   driver  x86_64-unknown-linux-gnu  driver::probes::ct_select  secure 
+build old nearcore-avx2 exit 0 ::   driver  x86_64-unknown-linux-gnu  driver::probes::ct_select  secure 
+build old aarch64-noneon exit 0 ::   driver  aarch64-unknown-linux-gnu  driver::ct_select  secure 
+build new default exit 0 ::   driver  riscv32imac-unknown-none-elf  driver::probes::ct_select  secure   driver  thumbv7em-none-eabihf  driver::probes::ct_select  secure   driver  x86_64-unknown-linux-gnu  driver::probes::ct_select  secure 
+build old default-zeroize exit 0 ::   driver  x86_64-unknown-linux-gnu  driver::probes::ct_select  secure 
+build old nearcore-exact-novec-zeroize exit 0 ::   driver  x86_64-unknown-linux-gnu  driver::probes::ct_select  secure 
+build new nearcore exit 0 ::   driver  x86_64-unknown-linux-gnu  driver::probes::ct_select  secure 
+build new nearcore-exact exit 0 ::   driver  x86_64-unknown-linux-gnu  driver::probes::ct_select  secure 
+build new nearcore-novec exit 0 ::   driver  x86_64-unknown-linux-gnu  driver::probes::ct_select  secure 
+build new nearcore-exact-novec exit 0 ::   driver  x86_64-unknown-linux-gnu  driver::probes::ct_select  secure 
+build new aarch64-noneon exit 0 ::   driver  aarch64-unknown-linux-gnu  driver::ct_select  secure 
+build new avx2 exit 0 ::   driver  x86_64-unknown-linux-gnu  driver::probes::ct_select  secure 
+build new nearcore-avx2 exit 0 ::   driver  x86_64-unknown-linux-gnu  driver::probes::ct_select  secure 
+build new default-zeroize exit 0 ::   driver  x86_64-unknown-linux-gnu  driver::probes::ct_select  secure 
+build new nearcore-exact-novec-zeroize exit 0 ::   driver  x86_64-unknown-linux-gnu  driver::probes::ct_select  secure 
+== build headers (toolchain lines)
+-- build-new-aarch64-noneon.log
+    Finished `release` profile [optimized + debuginfo] target(s) in 19.82s
+-- build-new-avx2.log
+toolchain for PROFILE=avx2 (checkct/rust-toolchain.toml: channel = "nightly-2026-10-06", RUSTC_BOOTSTRAP=unset):
+  rustc 1.101.0-nightly (ea137335b 2026-10-05)
+  LLVM version: 23.1.3
+x86_64 rustflags: -C linker=rust-lld -C linker-flavor=ld.lld -C relocation-model=static -C target-feature=+avx2; CARGO_PROFILE_RELEASE_*: 
+driver .comment (x86_64-unknown-linux-gnu): rustc version 1.101.0-nightly (ea137335b 2026-10-05)|Linker: LLD 23.1.3 (/checkout/src/llvm-project/llvm aab11ee0ea5ea9a1d462ad0bc1fae9d9bb643019)|
+-- build-new-default-zeroize.log
+toolchain for PROFILE=default (checkct/rust-toolchain.toml: channel = "nightly-2026-10-06", RUSTC_BOOTSTRAP=unset):
+  rustc 1.101.0-nightly (ea137335b 2026-10-05)
+  LLVM version: 23.1.3
+x86_64 rustflags: (checkct/.cargo/config.toml); CARGO_PROFILE_RELEASE_*: 
+zeroize feature enabled (zeroize =1.9.1); driver manifest: zeroize = { version = "=1.9.1", default-features = false, optional = true } zeroize = ["dep:zeroize"] default = ["zeroize"] 
+driver .comment (x86_64-unknown-linux-gnu): rustc version 1.101.0-nightly (ea137335b 2026-10-05)|Linker: LLD 23.1.3 (/checkout/src/llvm-project/llvm aab11ee0ea5ea9a1d462ad0bc1fae9d9bb643019)|
+-- build-new-default.log
+toolchain for PROFILE=default (checkct/rust-toolchain.toml: channel = "nightly-2026-10-06", RUSTC_BOOTSTRAP=unset):
+  rustc 1.101.0-nightly (ea137335b 2026-10-05)
+  LLVM version: 23.1.3
+x86_64 rustflags: (checkct/.cargo/config.toml); CARGO_PROFILE_RELEASE_*: 
+driver .comment (x86_64-unknown-linux-gnu): rustc version 1.101.0-nightly (ea137335b 2026-10-05)|Linker: LLD 23.1.3 (/checkout/src/llvm-project/llvm aab11ee0ea5ea9a1d462ad0bc1fae9d9bb643019)|
+-- build-new-nearcore-avx2.log
+toolchain for PROFILE=nearcore-avx2 (checkct/rust-toolchain.toml: channel = "nightly-2026-10-06", RUSTC_BOOTSTRAP=unset):
+  rustc 1.101.0-nightly (ea137335b 2026-10-05)
+  LLVM version: 23.1.3
+x86_64 rustflags: -C linker=rust-lld -C linker-flavor=ld.lld -C relocation-model=static -C target-feature=+avx2; CARGO_PROFILE_RELEASE_*: CARGO_PROFILE_RELEASE_PANIC=abort CARGO_PROFILE_RELEASE_OPT_LEVEL=3 CARGO_PROFILE_RELEASE_LTO=fat CARGO_PROFILE_RELEASE_CODEGEN_UNITS=1 
+driver .comment (x86_64-unknown-linux-gnu): rustc version 1.101.0-nightly (ea137335b 2026-10-05)|Linker: LLD 23.1.3 (/checkout/src/llvm-project/llvm aab11ee0ea5ea9a1d462ad0bc1fae9d9bb643019)|
+-- build-new-nearcore-exact-novec-zeroize.log
+driver package override appended to checkct/.cargo/config.toml: [profile.release.package.driver] overflow-checks = true 
+toolchain for PROFILE=nearcore-exact-novec (checkct/rust-toolchain.toml: channel = "1.95.0", RUSTC_BOOTSTRAP=1):
+  rustc 1.95.0 (59807616e 2026-04-14)
+  LLVM version: 22.1.2
+x86_64 rustflags: -C linker=rust-lld -C linker-flavor=ld.lld -C relocation-model=static -C target-feature=+sse2,+ssse3,+sse4.1,+sse4.2,+popcnt,+fma,+bmi1,+bmi2,+lzcnt,+movbe,+pclmulqdq -C force-unwind-tables=y -C llvm-args=-vectorize-loops=false -C llvm-args=-vectorize-slp=false; CARGO_PROFILE_RELEASE_*: CARGO_PROFILE_RELEASE_PANIC=abort CARGO_PROFILE_RELEASE_DEBUG_ASSERTIONS=false CARGO_PROFILE_RELEASE_OPT_LEVEL=3 CARGO_PROFILE_RELEASE_LTO=fat CARGO_PROFILE_RELEASE_CODEGEN_UNITS=1 
+zeroize feature enabled (zeroize =1.9.1); driver manifest: zeroize = { version = "=1.9.1", default-features = false, optional = true } zeroize = ["dep:zeroize"] default = ["zeroize"] 
+driver .comment (x86_64-unknown-linux-gnu): rustc version 1.95.0 (59807616e 2026-04-14)|Linker: LLD 22.1.2 (/checkout/src/llvm-project/llvm 1cb4e3833c1919c2e6fb579a23ac0e2b22587b7e)|
+-- build-new-nearcore-exact-novec.log
+driver package override appended to checkct/.cargo/config.toml: [profile.release.package.driver] overflow-checks = true 
+toolchain for PROFILE=nearcore-exact-novec (checkct/rust-toolchain.toml: channel = "1.95.0", RUSTC_BOOTSTRAP=1):
+  rustc 1.95.0 (59807616e 2026-04-14)
+  LLVM version: 22.1.2
+x86_64 rustflags: -C linker=rust-lld -C linker-flavor=ld.lld -C relocation-model=static -C target-feature=+sse2,+ssse3,+sse4.1,+sse4.2,+popcnt,+fma,+bmi1,+bmi2,+lzcnt,+movbe,+pclmulqdq -C force-unwind-tables=y -C llvm-args=-vectorize-loops=false -C llvm-args=-vectorize-slp=false; CARGO_PROFILE_RELEASE_*: CARGO_PROFILE_RELEASE_PANIC=abort CARGO_PROFILE_RELEASE_DEBUG_ASSERTIONS=false CARGO_PROFILE_RELEASE_OPT_LEVEL=3 CARGO_PROFILE_RELEASE_LTO=fat CARGO_PROFILE_RELEASE_CODEGEN_UNITS=1 
+driver .comment (x86_64-unknown-linux-gnu): rustc version 1.95.0 (59807616e 2026-04-14)|Linker: LLD 22.1.2 (/checkout/src/llvm-project/llvm 1cb4e3833c1919c2e6fb579a23ac0e2b22587b7e)|
+-- build-new-nearcore-exact.log
+driver package override appended to checkct/.cargo/config.toml: [profile.release.package.driver] overflow-checks = true 
+toolchain for PROFILE=nearcore-exact (checkct/rust-toolchain.toml: channel = "1.95.0", RUSTC_BOOTSTRAP=1):
+  rustc 1.95.0 (59807616e 2026-04-14)
+  LLVM version: 22.1.2
+x86_64 rustflags: -C linker=rust-lld -C linker-flavor=ld.lld -C relocation-model=static -C target-feature=+sse2,+ssse3,+sse4.1,+sse4.2,+popcnt,+fma,+bmi1,+bmi2,+lzcnt,+movbe,+pclmulqdq -C force-unwind-tables=y; CARGO_PROFILE_RELEASE_*: CARGO_PROFILE_RELEASE_PANIC=abort CARGO_PROFILE_RELEASE_DEBUG_ASSERTIONS=false CARGO_PROFILE_RELEASE_OPT_LEVEL=3 CARGO_PROFILE_RELEASE_LTO=fat CARGO_PROFILE_RELEASE_CODEGEN_UNITS=1 
+driver .comment (x86_64-unknown-linux-gnu): rustc version 1.95.0 (59807616e 2026-04-14)|Linker: LLD 22.1.2 (/checkout/src/llvm-project/llvm 1cb4e3833c1919c2e6fb579a23ac0e2b22587b7e)|
+-- build-new-nearcore-novec.log
+toolchain for PROFILE=nearcore-novec (checkct/rust-toolchain.toml: channel = "nightly-2026-10-06", RUSTC_BOOTSTRAP=unset):
+  rustc 1.101.0-nightly (ea137335b 2026-10-05)
+  LLVM version: 23.1.3
+x86_64 rustflags: -C linker=rust-lld -C linker-flavor=ld.lld -C relocation-model=static -C llvm-args=-vectorize-loops=false -C llvm-args=-vectorize-slp=false; CARGO_PROFILE_RELEASE_*: CARGO_PROFILE_RELEASE_PANIC=abort CARGO_PROFILE_RELEASE_OPT_LEVEL=3 CARGO_PROFILE_RELEASE_LTO=fat CARGO_PROFILE_RELEASE_CODEGEN_UNITS=1 
+driver .comment (x86_64-unknown-linux-gnu): rustc version 1.101.0-nightly (ea137335b 2026-10-05)|Linker: LLD 23.1.3 (/checkout/src/llvm-project/llvm aab11ee0ea5ea9a1d462ad0bc1fae9d9bb643019)|
+-- build-new-nearcore.log
+toolchain for PROFILE=nearcore (checkct/rust-toolchain.toml: channel = "nightly-2026-10-06", RUSTC_BOOTSTRAP=unset):
+  rustc 1.101.0-nightly (ea137335b 2026-10-05)
+  LLVM version: 23.1.3
+x86_64 rustflags: (checkct/.cargo/config.toml); CARGO_PROFILE_RELEASE_*: CARGO_PROFILE_RELEASE_PANIC=abort CARGO_PROFILE_RELEASE_OPT_LEVEL=3 CARGO_PROFILE_RELEASE_LTO=fat CARGO_PROFILE_RELEASE_CODEGEN_UNITS=1 
+driver .comment (x86_64-unknown-linux-gnu): rustc version 1.101.0-nightly (ea137335b 2026-10-05)|Linker: LLD 23.1.3 (/checkout/src/llvm-project/llvm aab11ee0ea5ea9a1d462ad0bc1fae9d9bb643019)|
+-- build-old-aarch64-noneon.log
+    Finished `release` profile [optimized + debuginfo] target(s) in 26.82s
+-- build-old-avx2.log
+toolchain for PROFILE=avx2 (checkct/rust-toolchain.toml: channel = "nightly-2026-10-06", RUSTC_BOOTSTRAP=unset):
+  rustc 1.101.0-nightly (ea137335b 2026-10-05)
+  LLVM version: 23.1.3
+x86_64 rustflags: -C linker=rust-lld -C linker-flavor=ld.lld -C relocation-model=static -C target-feature=+avx2; CARGO_PROFILE_RELEASE_*: 
+driver .comment (x86_64-unknown-linux-gnu): rustc version 1.101.0-nightly (ea137335b 2026-10-05)|Linker: LLD 23.1.3 (/checkout/src/llvm-project/llvm aab11ee0ea5ea9a1d462ad0bc1fae9d9bb643019)|
+-- build-old-default-zeroize.log
+toolchain for PROFILE=default (checkct/rust-toolchain.toml: channel = "nightly-2026-10-06", RUSTC_BOOTSTRAP=unset):
+  rustc 1.101.0-nightly (ea137335b 2026-10-05)
+  LLVM version: 23.1.3
+x86_64 rustflags: (checkct/.cargo/config.toml); CARGO_PROFILE_RELEASE_*: 
+zeroize feature enabled (zeroize =1.9.1); driver manifest: zeroize = { version = "=1.9.1", default-features = false, optional = true } zeroize = ["dep:zeroize"] default = ["zeroize"] 
+driver .comment (x86_64-unknown-linux-gnu): rustc version 1.101.0-nightly (ea137335b 2026-10-05)|Linker: LLD 23.1.3 (/checkout/src/llvm-project/llvm aab11ee0ea5ea9a1d462ad0bc1fae9d9bb643019)|
+-- build-old-default.log
+toolchain for PROFILE=default (checkct/rust-toolchain.toml: channel = "nightly-2026-10-06", RUSTC_BOOTSTRAP=unset):
+  rustc 1.101.0-nightly (ea137335b 2026-10-05)
+  LLVM version: 23.1.3
+x86_64 rustflags: (checkct/.cargo/config.toml); CARGO_PROFILE_RELEASE_*: 
+driver .comment (x86_64-unknown-linux-gnu): rustc version 1.101.0-nightly (ea137335b 2026-10-05)|Linker: LLD 23.1.3 (/checkout/src/llvm-project/llvm aab11ee0ea5ea9a1d462ad0bc1fae9d9bb643019)|
+-- build-old-nearcore-avx2.log
+toolchain for PROFILE=nearcore-avx2 (checkct/rust-toolchain.toml: channel = "nightly-2026-10-06", RUSTC_BOOTSTRAP=unset):
+  rustc 1.101.0-nightly (ea137335b 2026-10-05)
+  LLVM version: 23.1.3
+x86_64 rustflags: -C linker=rust-lld -C linker-flavor=ld.lld -C relocation-model=static -C target-feature=+avx2; CARGO_PROFILE_RELEASE_*: CARGO_PROFILE_RELEASE_PANIC=abort CARGO_PROFILE_RELEASE_OPT_LEVEL=3 CARGO_PROFILE_RELEASE_LTO=fat CARGO_PROFILE_RELEASE_CODEGEN_UNITS=1 
+driver .comment (x86_64-unknown-linux-gnu): rustc version 1.101.0-nightly (ea137335b 2026-10-05)|Linker: LLD 23.1.3 (/checkout/src/llvm-project/llvm aab11ee0ea5ea9a1d462ad0bc1fae9d9bb643019)|
+-- build-old-nearcore-exact-novec-zeroize.log
+driver package override appended to checkct/.cargo/config.toml: [profile.release.package.driver] overflow-checks = true 
+toolchain for PROFILE=nearcore-exact-novec (checkct/rust-toolchain.toml: channel = "1.95.0", RUSTC_BOOTSTRAP=1):
+  rustc 1.95.0 (59807616e 2026-04-14)
+  LLVM version: 22.1.2
+x86_64 rustflags: -C linker=rust-lld -C linker-flavor=ld.lld -C relocation-model=static -C target-feature=+sse2,+ssse3,+sse4.1,+sse4.2,+popcnt,+fma,+bmi1,+bmi2,+lzcnt,+movbe,+pclmulqdq -C force-unwind-tables=y -C llvm-args=-vectorize-loops=false -C llvm-args=-vectorize-slp=false; CARGO_PROFILE_RELEASE_*: CARGO_PROFILE_RELEASE_PANIC=abort CARGO_PROFILE_RELEASE_DEBUG_ASSERTIONS=false CARGO_PROFILE_RELEASE_OPT_LEVEL=3 CARGO_PROFILE_RELEASE_LTO=fat CARGO_PROFILE_RELEASE_CODEGEN_UNITS=1 
+zeroize feature enabled (zeroize =1.9.1); driver manifest: zeroize = { version = "=1.9.1", default-features = false, optional = true } zeroize = ["dep:zeroize"] default = ["zeroize"] 
+driver .comment (x86_64-unknown-linux-gnu): rustc version 1.95.0 (59807616e 2026-04-14)|Linker: LLD 22.1.2 (/checkout/src/llvm-project/llvm 1cb4e3833c1919c2e6fb579a23ac0e2b22587b7e)|
+-- build-old-nearcore-exact-novec.log
+driver package override appended to checkct/.cargo/config.toml: [profile.release.package.driver] overflow-checks = true 
+toolchain for PROFILE=nearcore-exact-novec (checkct/rust-toolchain.toml: channel = "1.95.0", RUSTC_BOOTSTRAP=1):
+  rustc 1.95.0 (59807616e 2026-04-14)
+  LLVM version: 22.1.2
+x86_64 rustflags: -C linker=rust-lld -C linker-flavor=ld.lld -C relocation-model=static -C target-feature=+sse2,+ssse3,+sse4.1,+sse4.2,+popcnt,+fma,+bmi1,+bmi2,+lzcnt,+movbe,+pclmulqdq -C force-unwind-tables=y -C llvm-args=-vectorize-loops=false -C llvm-args=-vectorize-slp=false; CARGO_PROFILE_RELEASE_*: CARGO_PROFILE_RELEASE_PANIC=abort CARGO_PROFILE_RELEASE_DEBUG_ASSERTIONS=false CARGO_PROFILE_RELEASE_OPT_LEVEL=3 CARGO_PROFILE_RELEASE_LTO=fat CARGO_PROFILE_RELEASE_CODEGEN_UNITS=1 
+driver .comment (x86_64-unknown-linux-gnu): rustc version 1.95.0 (59807616e 2026-04-14)|Linker: LLD 22.1.2 (/checkout/src/llvm-project/llvm 1cb4e3833c1919c2e6fb579a23ac0e2b22587b7e)|
+-- build-old-nearcore-exact.log
+driver package override appended to checkct/.cargo/config.toml: [profile.release.package.driver] overflow-checks = true 
+toolchain for PROFILE=nearcore-exact (checkct/rust-toolchain.toml: channel = "1.95.0", RUSTC_BOOTSTRAP=1):
+  rustc 1.95.0 (59807616e 2026-04-14)
+  LLVM version: 22.1.2
+x86_64 rustflags: -C linker=rust-lld -C linker-flavor=ld.lld -C relocation-model=static -C target-feature=+sse2,+ssse3,+sse4.1,+sse4.2,+popcnt,+fma,+bmi1,+bmi2,+lzcnt,+movbe,+pclmulqdq -C force-unwind-tables=y; CARGO_PROFILE_RELEASE_*: CARGO_PROFILE_RELEASE_PANIC=abort CARGO_PROFILE_RELEASE_DEBUG_ASSERTIONS=false CARGO_PROFILE_RELEASE_OPT_LEVEL=3 CARGO_PROFILE_RELEASE_LTO=fat CARGO_PROFILE_RELEASE_CODEGEN_UNITS=1 
+driver .comment (x86_64-unknown-linux-gnu): rustc version 1.95.0 (59807616e 2026-04-14)|Linker: LLD 22.1.2 (/checkout/src/llvm-project/llvm 1cb4e3833c1919c2e6fb579a23ac0e2b22587b7e)|
+-- build-old-nearcore-novec.log
+toolchain for PROFILE=nearcore-novec (checkct/rust-toolchain.toml: channel = "nightly-2026-10-06", RUSTC_BOOTSTRAP=unset):
+  rustc 1.101.0-nightly (ea137335b 2026-10-05)
+  LLVM version: 23.1.3
+x86_64 rustflags: -C linker=rust-lld -C linker-flavor=ld.lld -C relocation-model=static -C llvm-args=-vectorize-loops=false -C llvm-args=-vectorize-slp=false; CARGO_PROFILE_RELEASE_*: CARGO_PROFILE_RELEASE_PANIC=abort CARGO_PROFILE_RELEASE_OPT_LEVEL=3 CARGO_PROFILE_RELEASE_LTO=fat CARGO_PROFILE_RELEASE_CODEGEN_UNITS=1 
+driver .comment (x86_64-unknown-linux-gnu): rustc version 1.101.0-nightly (ea137335b 2026-10-05)|Linker: LLD 23.1.3 (/checkout/src/llvm-project/llvm aab11ee0ea5ea9a1d462ad0bc1fae9d9bb643019)|
+-- build-old-nearcore.log
+toolchain for PROFILE=nearcore (checkct/rust-toolchain.toml: channel = "nightly-2026-10-06", RUSTC_BOOTSTRAP=unset):
+  rustc 1.101.0-nightly (ea137335b 2026-10-05)
+  LLVM version: 23.1.3
+x86_64 rustflags: (checkct/.cargo/config.toml); CARGO_PROFILE_RELEASE_*: CARGO_PROFILE_RELEASE_PANIC=abort CARGO_PROFILE_RELEASE_OPT_LEVEL=3 CARGO_PROFILE_RELEASE_LTO=fat CARGO_PROFILE_RELEASE_CODEGEN_UNITS=1 
+driver .comment (x86_64-unknown-linux-gnu): rustc version 1.101.0-nightly (ea137335b 2026-10-05)|Linker: LLD 23.1.3 (/checkout/src/llvm-project/llvm aab11ee0ea5ea9a1d462ad0bc1fae9d9bb643019)|
+4b7cade494dc60ec80b1fca1b1a91c74cc4cfd0b6ce9f7338df00a1de704cc9e  new/aarch64-noneon/aarch64-unknown-linux-gnu.driver
+9a5ff78b714d996b491c7db96f956314ce6092c52cc759b648d5fee142f42187  new/avx2/x86_64-unknown-linux-gnu.driver
+7d0fad2afab65518cde18891cd3d08d9a6e4977aa21048b9bc53e50396ccfa1d  new/default-zeroize/x86_64-unknown-linux-gnu.driver
+b1faa4d7800a11c8f2e0605be52fbfeed493937c79c3ae66c2050cb4b4377ead  new/default/riscv32imac-unknown-none-elf.driver
+01da0fd83dae6ffef4ee890c098fe0a1d2f170fca26863947f70844882535a65  new/default/thumbv7em-none-eabihf.driver
+e988f273240ebf82d49ded3806693bac55cec6d614469e2c8a6b9d3f401bff3a  new/default/x86_64-unknown-linux-gnu.driver
+651895f625907fbf4294ac742404d0b24115fca3d5e677364dc7121cb3c2659b  new/nearcore-avx2/x86_64-unknown-linux-gnu.driver
+6c0c2f82408ffa0c72b3e5383b827e887102ffba8e5f26c44ef89727b2285652  new/nearcore-exact-novec-zeroize/x86_64-unknown-linux-gnu.driver
+2181bc7c78519d65fd83f287b63c41cc0206e7c7c2dae27e883a142176102ba8  new/nearcore-exact-novec/x86_64-unknown-linux-gnu.driver
+7bf601f64beca2e1c1a9b7a21590449ad2a4b2e9efb7ff630fb30b467860b209  new/nearcore-exact/x86_64-unknown-linux-gnu.driver
+78ab2398e0904b92797099f8e4cb50ce52d77dffcfa6d107186e12430e97af67  new/nearcore-novec/x86_64-unknown-linux-gnu.driver
+2e1ab559d0fa27cc676acb3a90f550753b6c23a0ce685030c50fa9295f76647e  new/nearcore/x86_64-unknown-linux-gnu.driver
+4b7cade494dc60ec80b1fca1b1a91c74cc4cfd0b6ce9f7338df00a1de704cc9e  old/aarch64-noneon/aarch64-unknown-linux-gnu.driver
+9a5ff78b714d996b491c7db96f956314ce6092c52cc759b648d5fee142f42187  old/avx2/x86_64-unknown-linux-gnu.driver
+7d0fad2afab65518cde18891cd3d08d9a6e4977aa21048b9bc53e50396ccfa1d  old/default-zeroize/x86_64-unknown-linux-gnu.driver
+b1faa4d7800a11c8f2e0605be52fbfeed493937c79c3ae66c2050cb4b4377ead  old/default/riscv32imac-unknown-none-elf.driver
+01da0fd83dae6ffef4ee890c098fe0a1d2f170fca26863947f70844882535a65  old/default/thumbv7em-none-eabihf.driver
+e988f273240ebf82d49ded3806693bac55cec6d614469e2c8a6b9d3f401bff3a  old/default/x86_64-unknown-linux-gnu.driver
+651895f625907fbf4294ac742404d0b24115fca3d5e677364dc7121cb3c2659b  old/nearcore-avx2/x86_64-unknown-linux-gnu.driver
+6c0c2f82408ffa0c72b3e5383b827e887102ffba8e5f26c44ef89727b2285652  old/nearcore-exact-novec-zeroize/x86_64-unknown-linux-gnu.driver
+2181bc7c78519d65fd83f287b63c41cc0206e7c7c2dae27e883a142176102ba8  old/nearcore-exact-novec/x86_64-unknown-linux-gnu.driver
+7bf601f64beca2e1c1a9b7a21590449ad2a4b2e9efb7ff630fb30b467860b209  old/nearcore-exact/x86_64-unknown-linux-gnu.driver
+78ab2398e0904b92797099f8e4cb50ce52d77dffcfa6d107186e12430e97af67  old/nearcore-novec/x86_64-unknown-linux-gnu.driver
+2e1ab559d0fa27cc676acb3a90f550753b6c23a0ce685030c50fa9295f76647e  old/nearcore/x86_64-unknown-linux-gnu.driver
+== x86_64-default (x86_64-unknown-linux-gnu, build default)
+   d6e352d e988f273240ebf82d49ded3806693bac55cec6d614469e2c8a6b9d3f401bff3a
+   fa5df5c e988f273240ebf82d49ded3806693bac55cec6d614469e2c8a6b9d3f401bff3a
+   CELL IDENTICAL: the d6e352d and fa5df5c drivers are byte-identical
+== thumbv7em (thumbv7em-none-eabihf, build default)
+   d6e352d 01da0fd83dae6ffef4ee890c098fe0a1d2f170fca26863947f70844882535a65
+   fa5df5c 01da0fd83dae6ffef4ee890c098fe0a1d2f170fca26863947f70844882535a65
+   CELL IDENTICAL: the d6e352d and fa5df5c drivers are byte-identical
+== riscv32imac (riscv32imac-unknown-none-elf, build default)
+   d6e352d b1faa4d7800a11c8f2e0605be52fbfeed493937c79c3ae66c2050cb4b4377ead
+   fa5df5c b1faa4d7800a11c8f2e0605be52fbfeed493937c79c3ae66c2050cb4b4377ead
+   CELL IDENTICAL: the d6e352d and fa5df5c drivers are byte-identical
+== x86_64-nearcore (x86_64-unknown-linux-gnu, build nearcore)
+   d6e352d 2e1ab559d0fa27cc676acb3a90f550753b6c23a0ce685030c50fa9295f76647e
+   fa5df5c 2e1ab559d0fa27cc676acb3a90f550753b6c23a0ce685030c50fa9295f76647e
+   CELL IDENTICAL: the d6e352d and fa5df5c drivers are byte-identical
+== x86_64-nearcore-novec (x86_64-unknown-linux-gnu, build nearcore-novec)
+   d6e352d 78ab2398e0904b92797099f8e4cb50ce52d77dffcfa6d107186e12430e97af67
+   fa5df5c 78ab2398e0904b92797099f8e4cb50ce52d77dffcfa6d107186e12430e97af67
+   CELL IDENTICAL: the d6e352d and fa5df5c drivers are byte-identical
+== x86_64-nearcore-exact (x86_64-unknown-linux-gnu, build nearcore-exact)
+   d6e352d 7bf601f64beca2e1c1a9b7a21590449ad2a4b2e9efb7ff630fb30b467860b209
+   fa5df5c 7bf601f64beca2e1c1a9b7a21590449ad2a4b2e9efb7ff630fb30b467860b209
+   CELL IDENTICAL: the d6e352d and fa5df5c drivers are byte-identical
+== x86_64-nearcore-exact-novec (x86_64-unknown-linux-gnu, build nearcore-exact-novec)
+   d6e352d 2181bc7c78519d65fd83f287b63c41cc0206e7c7c2dae27e883a142176102ba8
+   fa5df5c 2181bc7c78519d65fd83f287b63c41cc0206e7c7c2dae27e883a142176102ba8
+   CELL IDENTICAL: the d6e352d and fa5df5c drivers are byte-identical
+== x86_64-avx2 (x86_64-unknown-linux-gnu, build avx2)
+   d6e352d 9a5ff78b714d996b491c7db96f956314ce6092c52cc759b648d5fee142f42187
+   fa5df5c 9a5ff78b714d996b491c7db96f956314ce6092c52cc759b648d5fee142f42187
+   CELL IDENTICAL: the d6e352d and fa5df5c drivers are byte-identical
+== x86_64-nearcore-avx2 (x86_64-unknown-linux-gnu, build nearcore-avx2)
+   d6e352d 651895f625907fbf4294ac742404d0b24115fca3d5e677364dc7121cb3c2659b
+   fa5df5c 651895f625907fbf4294ac742404d0b24115fca3d5e677364dc7121cb3c2659b
+   CELL IDENTICAL: the d6e352d and fa5df5c drivers are byte-identical
+== aarch64-noneon (aarch64-unknown-linux-gnu, build aarch64-noneon)
+   d6e352d 4b7cade494dc60ec80b1fca1b1a91c74cc4cfd0b6ce9f7338df00a1de704cc9e
+   fa5df5c 4b7cade494dc60ec80b1fca1b1a91c74cc4cfd0b6ce9f7338df00a1de704cc9e
+   CELL IDENTICAL: the d6e352d and fa5df5c drivers are byte-identical
+== x86_64-default-zeroize (x86_64-unknown-linux-gnu, build default-zeroize)
+   d6e352d 7d0fad2afab65518cde18891cd3d08d9a6e4977aa21048b9bc53e50396ccfa1d
+   fa5df5c 7d0fad2afab65518cde18891cd3d08d9a6e4977aa21048b9bc53e50396ccfa1d
+   CELL IDENTICAL: the d6e352d and fa5df5c drivers are byte-identical
+== x86_64-nearcore-exact-novec-zeroize (x86_64-unknown-linux-gnu, build nearcore-exact-novec-zeroize)
+   d6e352d 6c0c2f82408ffa0c72b3e5383b827e887102ffba8e5f26c44ef89727b2285652
+   fa5df5c 6c0c2f82408ffa0c72b3e5383b827e887102ffba8e5f26c44ef89727b2285652
+   CELL IDENTICAL: the d6e352d and fa5df5c drivers are byte-identical
+CELLS DONE: 12 cells, 0 with a code difference or an error
+== kernel OOM kills since 2026-12-04 02:14:57: 0
+JOB END 2026-12-04 02:18:51

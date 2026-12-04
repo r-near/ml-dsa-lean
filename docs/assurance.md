@@ -23,11 +23,11 @@ into `lean/Impl` and modeled there (`RustM` = `ok`, `fail` or `div`).
 |---|---|---|---|
 | `lean/headline-theorems.txt` | 412 | the API theorems of 1.1 to 1.4 and the arithmetic, codec, sampler and Keccak/SHAKE lemmas under them | `scripts/lean-check.sh` |
 | `lean/keccak4-theorems.txt` | 6 | the 4-way Keccak-f[1600] equals four scalar permutations | `scripts/lean-check.sh` |
-| `lean/fast-verify-theorems.txt` | 79 | the 4-way SHAKE128 sampler, ExpandA and Verify body against their scalar counterparts (1.5) | `scripts/lean-check.sh` |
+| `lean/fast-verify-theorems.txt` | 82 | the 4-way SHAKE128 sampler, ExpandA and Verify body against their scalar counterparts (1.5) | `scripts/lean-check.sh` |
 | `lean/witness-theorems.txt` | 146 | non-vacuity witnesses for the premises (1.6) | `scripts/witness-check.sh` |
 | `xspec/headline-theorems.txt` | 144 | `lean/Spec` equals an independent transcription (1.7); a separate Lean project | `scripts/xspec/check-axioms.sh` |
 
-The README states 412 and 85 (79 + 6); `scripts/check-readme-counts.py` fails if they drift from the lists. By name, the 412 include
+The README states 412 and 88 (82 + 6); `scripts/check-readme-counts.py` fails if they drift from the lists. By name, the 412 include
 30 `*_exact` (18 for the one-shot functions, 12 for prepared keys), 37 `*_div_iff`, 37 `*_partial`, 40 containing `prepared`, 38
 containing `correct`, 33 `Corr.*` and 32 naming one of the two optional checks of 1.4, that is containing `well_formed`,
 `WellFormed`, `SkWF`, `pk_from_sk`, `pk_check` or `skConsistent` (the `Proofs.SkWellFormed` and `Proofs.PkFromSk` sections of the
@@ -178,12 +178,16 @@ to completion and found no secret-dependent branch, memory address or division o
 "instructions take operand-independent time" are trusted; hardware timing (variable latency, speculation, power) is outside the model.
 Verify handles only public data, so it has no probes; the property matters for KeyGen and Sign.
 
-The latest full sweep is at tree 1d8b5c5. Since then, `src/` has changed beyond comments only in `zeroize`-gated code (1d104f4). At
-7b5485d the driver of every default-build cell of that sweep is identical, function by function, to the 1d8b5c5 driver. This is an
+The latest full sweep is at tree 1d8b5c5. Since then, `src/` has changed beyond comments only in `zeroize`-gated code (1d104f4) and in
+verify's arithmetic (fa5df5c, below). At 7b5485d the driver of every default-build cell of that sweep is identical, function by function, to the 1d8b5c5 driver. This is an
 address-masked comparison, not a verdict. The rebuilt 1d8b5c5 drivers have the SHA-256 of the ELFs the sweep analyzed. The two
 `ZEROIZE=1` cells were rerun at 7b5485d (`checkct/results/sweep-7b5485d/`), and again at 40a875f with probes of the zeroize-only
-code (`checkct/results/zeroize-probes-40a875f/`; the default-build drivers with those probes added are still identical). Since 7b5485d, `src/` has changed only in comments <!-- ct-sweep-claim: 7b5485d75acb3d57306f5693e36245120748d9f9 -->
-(the `ct-sweep-claim` repository check compares it with `checkct/results/sweep-7b5485d/src-code.json` on every pull request; it
+code (`checkct/results/zeroize-probes-40a875f/`; the default-build drivers with those probes added are still identical). Since 7b5485d, `src/` has changed beyond comments
+only in `src/verify.rs` and `src/verify_arith.rs` (fa5df5c: one Montgomery reduction per coefficient in verify's matrix-vector row), on
+public data that no probe reaches; the driver of every cell above, the ten default-build ones and the two `ZEROIZE=1` ones with the
+zeroize-only probes, built from fa5df5c is byte-identical to the one built from the tree before it (`checkct/results/verify-mont-fa5df5c/`;
+a comparison of compiled files, not a verdict). Since fa5df5c, `src/` has changed only in comments <!-- ct-sweep-claim: fa5df5ca7a6270b8585338b5ee31062e60922966 -->
+(the `ct-sweep-claim` repository check compares it with `checkct/results/verify-mont-fa5df5c/src-code.json` on every pull request; it
 covers `src/` only; of the other inputs that comparison hashed, `Cargo.toml` and `Cargo.lock` differed at 0.2.2 only in the package
 version, which no code reads). The sweep's probes are the secret-touching steps of KeyGen
 and Sign (`checkct/README.md`) on x86_64 (`default`, `nearcore`, `nearcore-novec`, `nearcore-exact`, `nearcore-exact-novec`, and

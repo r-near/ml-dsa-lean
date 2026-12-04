@@ -2,7 +2,7 @@
 """Gate for the documentation claim that `src/` has changed only in comments since the latest full BINSEC sweep.
 
 Wired as the `ct-sweep-claim` step of scripts/ci.sh (a repository check of .github/workflows/ci.yml), with the record
-checkct/results/sweep-7b5485d/src-code.json and the markers in docs/assurance.md (section 4.1) and docs/limitations.md.
+checkct/results/verify-mont-fa5df5c/src-code.json (before it, checkct/results/sweep-7b5485d/src-code.json) and the markers in docs/assurance.md (section 4.1) and docs/limitations.md.
 
 The claim. docs/assurance.md (section 4.1) and docs/limitations.md state the constant-time verdicts of the latest full sweep
 (checkct/results/sweep-<commit>/) and say that src/ has changed since only in comments, so the verdicts still describe the
@@ -34,7 +34,7 @@ the record's commit (a doc that names another sweep, or no marker in any named d
 vacuous when the sentence is reworded). `--verify-record` recomputes the record from git at its commit (needs full
 history; run it when the record changes).
 
-Wiring (done for the evidence at 7b5485d; repeat it for the next sweep):
+Wiring (done for the evidence at 7b5485d, then for the driver comparison at fa5df5c; repeat it for the next sweep):
   1. after the next sweep (or now, for the sweep at the commit the docs name), write the record with --record as above
      and commit it next to the sweep's other results;
   2. put the marker `<!-- ct-sweep-claim: <full commit> -->` next to each sentence that makes the claim (assurance.md

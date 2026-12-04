@@ -79,8 +79,8 @@
 #                         per-kind counts of the headline list "by name") against the lists (scripts/check-readme-counts.py
 #                         --assurance, with its self-test).
 #   ct-sweep-claim        docs/assurance.md and docs/limitations.md say that src/ has changed only in comments since the
-#                         constant-time evidence at 7b5485d: scripts/check-ct-sweep-claim.py compares src/ (comments and
-#                         whitespace dropped) with the record checkct/results/sweep-7b5485d/src-code.json and requires the
+#                         constant-time evidence at fa5df5c: scripts/check-ct-sweep-claim.py compares src/ (comments and
+#                         whitespace dropped) with the record checkct/results/verify-mont-fa5df5c/src-code.json and requires the
 #                         `<!-- ct-sweep-claim: COMMIT -->` marker of that record next to the sentence; then its self-test. A
 #                         pull request that changes code in src/ fails it until the sweep evidence is redone (a new record)
 #                         or the sentence is reworded.
@@ -425,7 +425,7 @@ step_xspec_sync() { gate_ok "vendored Spec is identical to lean/Spec" bash scrip
 step_readme_counts() { python3 -I scripts/check-readme-counts.py; }
 step_assurance_counts() { gate_ok "ASSURANCE COUNTS OK:" python3 -I scripts/check-readme-counts.py --assurance; }
 # The record of the latest constant-time evidence and the documents whose sentence it backs (see the header).
-CT_SWEEP_RECORD=checkct/results/sweep-7b5485d/src-code.json
+CT_SWEEP_RECORD=checkct/results/verify-mont-fa5df5c/src-code.json
 step_ct_sweep_claim() {
   gate_ok "CT SWEEP CLAIM OK:" python3 -I scripts/check-ct-sweep-claim.py --check --record-file "$CT_SWEEP_RECORD" \
       --docs docs/assurance.md docs/limitations.md && \

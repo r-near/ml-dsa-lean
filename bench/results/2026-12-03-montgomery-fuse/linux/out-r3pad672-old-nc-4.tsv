@@ -1,0 +1,29 @@
+# bench label: mfab-old-nc
+# build: opt-level=3 debug_assertions=false target_cpu_native_flag=[-Ctarget-feature=+sse2,+ssse3,+sse4.1,+sse4.2,+popcnt,+fma,+bmi1,+bmi2,+lzcnt,+movbe,+pclmulqdq -Cforce-unwind-tables=y]
+# cpu: AMD EPYC 9B14 (reported 2599.994 MHz)
+# cpus_allowed: 24
+# running on cpu: 24
+# loadavg: 18.13 18.33 22.44 41/1401 294235
+# steal jiffies: 0 of 190807919
+# measured core clock: 3.41 GHz (dependent add chain)
+# avx2: true
+# inputs: 256 messages of 64 bytes, empty ctx, 64 keygen seeds, one key pair per set; rounds=7 lat_passes=3
+ROW	label	set	op	impl	median_ns	mean_ns	min_ns	max_ns	call_p10	call_p50	call_p90	call_p99	rounds	reps	n
+ROW	mfab-old-nc	44	keygen	aws-lc-rs	24394.7	24427.1	24280.8	24649.0	23061.0	24070.0	24180.0	33252.5	7	78	64
+ROW	mfab-old-nc	44	verify	ours	38790.2	38859.3	38777.2	39099.9	38190.0	38250.0	38670.0	47452.8	7	13	256
+ROW	mfab-old-nc	44	verify	ours+prepared-vk	12311.9	12311.4	12304.4	12317.1	12110.0	12140.0	12203.0	21536.5	7	39	256
+ROW	mfab-old-nc	44	verify	aws-lc-rs	22688.0	22688.3	22667.2	22700.4	22240.0	22340.0	22533.0	31812.8	7	21	256
+ROW	mfab-old-nc	44	verifying-key	ours+verifying-key	26521.1	26520.0	26510.4	26532.0	26150.0	26180.0	26243.0	35156.6	7	18	256
+ROW	mfab-old-nc	65	keygen	aws-lc-rs	41858.1	41854.6	41786.4	41934.1	41100.0	41240.0	43290.0	50942.6	7	45	64
+ROW	mfab-old-nc	65	verify	ours	58086.9	58100.2	58036.6	58252.4	57080.0	57190.0	60705.0	66999.8	7	9	256
+ROW	mfab-old-nc	65	verify	ours+prepared-vk	14771.7	14793.3	14753.4	14892.1	14520.0	14570.0	14650.0	24006.6	7	32	256
+ROW	mfab-old-nc	65	verify	aws-lc-rs	36619.6	36613.6	36580.8	36637.7	35960.0	36080.0	36456.0	46353.3	7	13	256
+ROW	mfab-old-nc	65	verifying-key	ours+verifying-key	43886.4	43896.2	43861.6	43954.8	43200.0	43250.0	44161.0	52893.3	7	11	256
+ROW	mfab-old-nc	87	keygen	aws-lc-rs	63587.5	63596.9	63544.4	63633.7	61856.0	62850.0	67183.0	73697.1	7	30	64
+ROW	mfab-old-nc	87	verify	ours	95460.4	95469.6	95407.6	95586.0	93790.0	94000.0	99668.0	105704.4	7	5	256
+ROW	mfab-old-nc	87	verify	ours+prepared-vk	20337.3	20353.3	20307.9	20418.5	19970.0	20020.0	20150.0	29396.6	7	24	256
+ROW	mfab-old-nc	87	verify	aws-lc-rs	58340.1	71654.7	56732.5	91217.0	84535.0	90605.0	97663.0	105568.6	7	9	256
+ROW	mfab-old-nc	87	verifying-key	ours+verifying-key	112226.5	112122.0	111381.4	112388.1	96640.0	111370.0	120508.0	130848.8	7	5	256
+# steal jiffies during run: 0 of 113696
+# loadavg at end: 21.52 19.14 22.60 33/1188 296174
+# measured core clock at end: 3.41 GHz

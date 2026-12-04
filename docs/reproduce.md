@@ -83,7 +83,7 @@ values, and its self-test), `xspec-sync` (`scripts/xspec/sync-ours.sh`: the vend
 states against `lean/*-theorems.txt`), `assurance-counts` (`scripts/check-readme-counts.py --assurance`: the list sizes in the table of
 section 1 of `docs/assurance.md` and the per-kind counts of the headline list there, each kind a rule on the name), `ct-sweep-claim`
 (`scripts/check-ct-sweep-claim.py`: `src/`, comments and whitespace aside, is the tree of the latest constant-time evidence,
-`checkct/results/sweep-7b5485d/src-code.json`, and the docs sentence that says so carries that record's
+`checkct/results/verify-mont-fa5df5c/src-code.json`, and the docs sentence that says so carries that record's
 `<!-- ct-sweep-claim: COMMIT -->` marker; and its self-test) and `ci-selftest` (`scripts/ci-selftest.sh`: the `--only lean` path of
 `ci.sh` and `lean-check.sh` against stub gates, so the feature-independence check cannot be skipped silently, and the
 `LEAN_CHECK_SKIP_SELFTESTS` switch of `lean-check.sh`; `checkct/compare_code.py --self-test`; and the self-test of
@@ -268,7 +268,8 @@ It runs weekly and on dispatch (`.github/workflows/lean.yml`, job `kernel-rechec
 
 These need Linux and Docker. The sweep of round 13 (`checkct/results/sweep-1d8b5c5/`, assurance-history.md section 4, "Round 13 BINSEC sweep") is the current one. For
 7b5485d, `checkct/results/sweep-7b5485d/` shows that the default-build drivers of all its cells have unchanged code and reruns its two `ZEROIZE=1` cells. Its `job.sh`
-rebuilds each cell's driver on both trees, checks the 1d8b5c5 drivers against the sweep's recorded SHA-256, and runs `cmp-cells.py` (per-cell `compare_code.py`). The
+rebuilds each cell's driver on both trees, checks the 1d8b5c5 drivers against the sweep's recorded SHA-256, and runs `cmp-cells.py` (per-cell `compare_code.py`).
+`checkct/results/verify-mont-fa5df5c/job.sh` does the same for fa5df5c, which changed only verify's files, against the tree before it (every cell byte-identical). The
 harness (`checkct/driver`, which includes the `src/` files by `#[path]`) builds on this tree. `bash checkct/compare-code.sh build NAME` and `compare A B` compare the driver's machine code between two checkouts; `checkct/sweep-post.sh CELL` and `checkct/sweep-compare.py OLD NEW` turn a cell's log into its files and compare two cells. The image builds BINSEC and the Rust toolchains (about 10 minutes):
 
 ```sh
