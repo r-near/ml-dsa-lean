@@ -1,0 +1,41 @@
+# bench label: zsab-new-nc
+# build: opt-level=3 debug_assertions=false target_cpu_native_flag=[-Ctarget-feature=+sse2,+ssse3,+sse4.1,+sse4.2,+popcnt,+fma,+bmi1,+bmi2,+lzcnt,+movbe,+pclmulqdq -Cforce-unwind-tables=y]
+# cpu: AMD EPYC 9B14 (reported 2599.994 MHz)
+# cpus_allowed: 24
+# running on cpu: 24
+# loadavg: 7.40 8.12 9.50 9/1031 356181
+# steal jiffies: 0 of 395109906
+# measured core clock: 3.41 GHz (dependent add chain)
+# avx2: true
+# inputs: 256 messages of 64 bytes, empty ctx, 64 keygen seeds, one key pair per set; rounds=7 lat_passes=3
+ROW	label	set	op	impl	median_ns	mean_ns	min_ns	max_ns	call_p10	call_p50	call_p90	call_p99	rounds	reps	n
+ROW	zsab-new-nc	44	keygen	ours	67720.2	67753.1	67700.1	67919.3	66054.0	67075.0	70909.0	77960.7	7	28	64
+ROW	zsab-new-nc	44	keygen	aws-lc-rs	24627.4	24638.8	24613.7	24729.2	24149.0	24425.0	24728.0	33909.3	7	77	64
+ROW	zsab-new-nc	44	sign-det	ours	262290.2	262309.4	262060.6	262673.7	107868.0	200245.0	498216.0	920869.8	7	2	256
+ROW	zsab-new-nc	44	sign-hedged	ours	250570.3	250641.2	250479.8	251116.9	108000.0	199195.0	413395.0	916789.9	7	2	256
+ROW	zsab-new-nc	44	sign-hedged	aws-lc-rs	102307.5	102051.0	100157.7	103436.3	53720.0	84590.0	174237.0	297153.3	7	5	256
+ROW	zsab-new-nc	44	verify	ours	38634.6	38634.4	38594.5	38699.1	38000.0	38060.0	38966.0	47436.3	7	13	256
+ROW	zsab-new-nc	44	verify	aws-lc-rs	22667.4	22671.9	22659.1	22712.6	22277.0	22320.0	22443.0	31809.0	7	21	256
+ROW	zsab-new-nc	65	keygen	ours	144883.6	144886.1	144804.8	144998.7	142171.0	143105.0	151396.0	154753.5	7	13	64
+ROW	zsab-new-nc	65	keygen	aws-lc-rs	41670.8	41676.8	41654.0	41723.7	40950.0	41050.0	41289.0	51052.4	7	45	64
+ROW	zsab-new-nc	65	sign-det	ours	408432.5	408336.4	407924.2	408497.3	166459.0	335695.0	738174.0	1381535.2	7	2	256
+ROW	zsab-new-nc	65	sign-hedged	ours	396947.1	396986.0	396643.4	397444.7	167265.0	286545.0	749121.3	1394180.5	7	2	256
+ROW	zsab-new-nc	65	sign-hedged	aws-lc-rs	154169.8	154545.7	151268.2	158075.0	83317.0	131905.0	253382.0	422643.8	7	3	256
+ROW	zsab-new-nc	65	verify	ours	58332.4	58334.1	58258.5	58433.7	57330.0	57430.0	61546.0	68669.1	7	9	256
+ROW	zsab-new-nc	65	verify	aws-lc-rs	36896.4	36911.5	36879.0	36960.9	36270.0	36350.0	37156.0	47043.1	7	13	256
+ROW	zsab-new-nc	87	keygen	ours	191484.1	191506.8	191420.3	191643.9	187863.0	189300.0	199164.0	203110.2	7	10	64
+ROW	zsab-new-nc	87	keygen	aws-lc-rs	64618.8	64597.2	64544.1	64678.9	62680.0	63850.0	67975.0	74907.5	7	29	64
+ROW	zsab-new-nc	87	sign-det	ours	524332.3	524381.3	524200.8	524539.0	263140.0	432360.0	848978.0	1750394.3	7	1	256
+ROW	zsab-new-nc	87	sign-hedged	ours	475141.7	475175.9	475019.9	475496.4	262940.0	360020.0	775664.0	1502850.4	7	1	256
+ROW	zsab-new-nc	87	sign-hedged	aws-lc-rs	209141.2	208363.8	204692.7	212040.1	133160.0	182275.0	324251.7	489296.1	7	3	256
+ROW	zsab-new-nc	87	verify	ours	95553.0	95554.6	95473.2	95665.1	93840.0	94025.0	100619.0	105659.8	7	5	256
+ROW	zsab-new-nc	87	verify	aws-lc-rs	57760.6	57757.1	57728.3	57781.9	56670.0	56850.0	60900.0	67776.3	7	9	256
+# steal jiffies during run: 0 of 180634
+# loadavg at end: 8.23 8.25 9.49 9/1044 358656
+# measured core clock at end: 3.40 GHz
+ROW	zsab-new-nc	44	pk-from-sk	ours	59166.5	59154.5	58920.8	59396.5	58435.0	58980.0	62320.0	68674.3	7	127	16
+ROW	zsab-new-nc	44	signing-key	ours	48177.7	48167.5	48090.1	48218.4	47290.0	47385.0	48139.0	57802.1	7	154	16
+ROW	zsab-new-nc	65	pk-from-sk	ours	102637.0	102630.1	102512.7	102756.8	100764.0	101415.0	108074.0	111470.8	7	74	16
+ROW	zsab-new-nc	65	signing-key	ours	85562.7	85548.6	85497.3	85590.6	83920.0	84405.0	88888.0	95441.3	7	89	16
+ROW	zsab-new-nc	87	pk-from-sk	ours	173624.2	173647.3	173529.1	173845.0	170449.0	171410.0	180727.0	186053.7	7	44	16
+ROW	zsab-new-nc	87	signing-key	ours	150042.9	150041.3	149981.2	150090.4	147312.0	148030.0	158288.0	161940.3	7	50	16
