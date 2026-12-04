@@ -1,0 +1,116 @@
+# xbench label: nearcore
+# build: profile=nearcore opt-level=3 target=aarch64-apple-darwin rustflags='' debug_assertions=false
+# rustc: rustc 1.98.0 (88d9e12ae 2026-08-18)
+# versions: aws-lc-rs 1.18.2, aws-lc-sys 0.46.0, cc 1.13.0, cmake 0.1.58, fips204 0.5.0, libcrux-ml-dsa 0.0.11, libcrux-ml-dsa 0.0.12, ml-dsa 0.1.1 (git, crosscheck's pin), ml-dsa 0.1.2, ml-dsa-lean 0.2.2, oqs-sys 0.11.0+liboqs-0.13.0, pqcrypto-mldsa 0.1.2
+# cpu: Apple M5 Pro
+# os: macOS 27.0.1
+# loadavg: { 70.92 79.09 69.71 }
+# backends picked at run time: libcrux-neon, pqcrypto-aarch64, liboqs-ref, mldsa-native avx2 no (portable only)
+# interop ML-DSA-44: 1272 checks passed; byte-identical keygen and signatures (rnd = 0 and given rnd, |ctx| 0/1/255): rustcrypto, libcrux-portable, libcrux-neon, fips204, liboqs-ref, mldsa-native-portable, aws-lc-rs (keygen; empty ctx only); cross-verify incl. pqcrypto-aarch64 and pqcrypto-clean (keys and signatures from their own RNG) and aws-lc-rs (hedged, own RNG)
+# interop ML-DSA-65: 1272 checks passed; byte-identical keygen and signatures (rnd = 0 and given rnd, |ctx| 0/1/255): rustcrypto, libcrux-portable, libcrux-neon, fips204, liboqs-ref, mldsa-native-portable, aws-lc-rs (keygen; empty ctx only); cross-verify incl. pqcrypto-aarch64 and pqcrypto-clean (keys and signatures from their own RNG) and aws-lc-rs (hedged, own RNG)
+# interop ML-DSA-87: 1272 checks passed; byte-identical keygen and signatures (rnd = 0 and given rnd, |ctx| 0/1/255): rustcrypto, libcrux-portable, libcrux-neon, fips204, liboqs-ref, mldsa-native-portable, aws-lc-rs (keygen; empty ctx only); cross-verify incl. pqcrypto-aarch64 and pqcrypto-clean (keys and signatures from their own RNG) and aws-lc-rs (hedged, own RNG)
+# INTEROP OK sets=[44, 65, 87]
+STACK	label	set	op	impl	bytes
+STACK	nearcore	44	keygen	ours	66224
+STACK	nearcore	44	sign-det	ours	85408
+STACK	nearcore	44	verify	ours	55936
+STACK	nearcore	44	keygen	rustcrypto	86480
+STACK	nearcore	44	sign-det	rustcrypto	103816
+STACK	nearcore	44	verify	rustcrypto	50792
+STACK	nearcore	44	keygen	libcrux-portable	54440
+STACK	nearcore	44	sign-det	libcrux-portable	87720
+STACK	nearcore	44	verify	libcrux-portable	42552
+STACK	nearcore	44	keygen	libcrux-neon	50944
+STACK	nearcore	44	sign-det	libcrux-neon	80352
+STACK	nearcore	44	verify	libcrux-neon	41216
+STACK	nearcore	44	keygen	fips204	102952
+STACK	nearcore	44	sign-det	fips204	123472
+STACK	nearcore	44	verify	fips204	100760
+STACK	nearcore	44	keygen	liboqs-ref	46464
+STACK	nearcore	44	sign-det	liboqs-ref	57424
+STACK	nearcore	44	verify	liboqs-ref	36720
+STACK	nearcore	44	keygen	mldsa-native-portable	40760
+STACK	nearcore	44	sign-det	mldsa-native-portable	57752
+STACK	nearcore	44	verify	mldsa-native-portable	30360
+STACK	nearcore	44	keygen	pqcrypto-aarch64	48640
+STACK	nearcore	44	sign-hedged	pqcrypto-aarch64	60688
+STACK	nearcore	44	verify	pqcrypto-aarch64	41264
+STACK	nearcore	44	keygen	pqcrypto-clean	47768
+STACK	nearcore	44	sign-hedged	pqcrypto-clean	57256
+STACK	nearcore	44	verify	pqcrypto-clean	36600
+STACK	nearcore	44	keygen	aws-lc-rs	37696
+STACK	nearcore	44	sign-hedged	aws-lc-rs	61216
+STACK	nearcore	44	verify	aws-lc-rs	31712
+STACK	nearcore	44	build-vk	ours+verifying-key	64128
+STACK	nearcore	44	build-sk	ours+signing-key	59320
+STACK	nearcore	44	verify	ours+prepared-vk	30272
+STACK	nearcore	44	sign-det	ours+prepared-sk	56304
+STACK	nearcore	65	keygen	ours	102192
+STACK	nearcore	65	sign-det	ours	125552
+STACK	nearcore	65	verify	ours	82592
+STACK	nearcore	65	keygen	rustcrypto	122448
+STACK	nearcore	65	sign-det	rustcrypto	142664
+STACK	nearcore	65	verify	rustcrypto	66184
+STACK	nearcore	65	keygen	libcrux-portable	81240
+STACK	nearcore	65	sign-det	libcrux-portable	126200
+STACK	nearcore	65	verify	libcrux-portable	62008
+STACK	nearcore	65	keygen	libcrux-neon	77696
+STACK	nearcore	65	sign-det	libcrux-neon	118784
+STACK	nearcore	65	verify	libcrux-neon	64048
+STACK	nearcore	65	keygen	fips204	157192
+STACK	nearcore	65	sign-det	fips204	177472
+STACK	nearcore	65	verify	fips204	157176
+STACK	nearcore	65	keygen	liboqs-ref	73216
+STACK	nearcore	65	sign-det	liboqs-ref	86864
+STACK	nearcore	65	verify	liboqs-ref	58256
+STACK	nearcore	65	keygen	mldsa-native-portable	63864
+STACK	nearcore	65	sign-det	mldsa-native-portable	85400
+STACK	nearcore	65	verify	mldsa-native-portable	46968
+STACK	nearcore	65	keygen	pqcrypto-aarch64	76032
+STACK	nearcore	65	sign-hedged	pqcrypto-aarch64	91568
+STACK	nearcore	65	verify	pqcrypto-aarch64	64320
+STACK	nearcore	65	keygen	pqcrypto-clean	75160
+STACK	nearcore	65	sign-hedged	pqcrypto-clean	86664
+STACK	nearcore	65	verify	pqcrypto-clean	58136
+STACK	nearcore	65	keygen	aws-lc-rs	58944
+STACK	nearcore	65	sign-hedged	aws-lc-rs	89152
+STACK	nearcore	65	verify	aws-lc-rs	48512
+STACK	nearcore	65	build-vk	ours+verifying-key	105152
+STACK	nearcore	65	build-sk	ours+signing-key	98248
+STACK	nearcore	65	verify	ours+prepared-vk	37408
+STACK	nearcore	65	sign-det	ours+prepared-sk	76992
+STACK	nearcore	87	keygen	ours	145152
+STACK	nearcore	87	sign-det	ours	183088
+STACK	nearcore	87	verify	ours	123616
+STACK	nearcore	87	keygen	rustcrypto	150752
+STACK	nearcore	87	sign-det	rustcrypto	182952
+STACK	nearcore	87	verify	rustcrypto	73592
+STACK	nearcore	87	keygen	libcrux-portable	120568
+STACK	nearcore	87	sign-det	libcrux-portable	182840
+STACK	nearcore	87	verify	libcrux-portable	95032
+STACK	nearcore	87	keygen	libcrux-neon	117024
+STACK	nearcore	87	sign-det	libcrux-neon	175344
+STACK	nearcore	87	verify	libcrux-neon	98128
+STACK	nearcore	87	keygen	fips204	235032
+STACK	nearcore	87	sign-det	fips204	269968
+STACK	nearcore	87	verify	fips204	254520
+STACK	nearcore	87	keygen	liboqs-ref	113136
+STACK	nearcore	87	sign-det	liboqs-ref	132544
+STACK	nearcore	87	verify	liboqs-ref	93424
+STACK	nearcore	87	keygen	mldsa-native-portable	95832
+STACK	nearcore	87	sign-det	mldsa-native-portable	123384
+STACK	nearcore	87	verify	mldsa-native-portable	74680
+STACK	nearcore	87	keygen	pqcrypto-aarch64	116544
+STACK	nearcore	87	sign-hedged	pqcrypto-aarch64	138080
+STACK	nearcore	87	verify	pqcrypto-aarch64	101392
+STACK	nearcore	87	keygen	pqcrypto-clean	115720
+STACK	nearcore	87	sign-hedged	pqcrypto-clean	132360
+STACK	nearcore	87	verify	pqcrypto-clean	93288
+STACK	nearcore	87	keygen	aws-lc-rs	89184
+STACK	nearcore	87	sign-hedged	aws-lc-rs	124672
+STACK	nearcore	87	verify	aws-lc-rs	75744
+STACK	nearcore	87	build-vk	ours+verifying-key	170560
+STACK	nearcore	87	build-sk	ours+signing-key	163784
+STACK	nearcore	87	verify	ours+prepared-vk	48672
+STACK	nearcore	87	sign-det	ours+prepared-sk	101760
+# STACK DONE
