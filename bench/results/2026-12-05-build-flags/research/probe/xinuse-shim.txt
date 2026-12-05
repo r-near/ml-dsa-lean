@@ -1,0 +1,174 @@
+## SHIM_VZU=0
+shim: at load xinuse=0xa2 vzu=0
+shim: at load xinuse=0xa2 vzu=0
+shim: at load xinuse=0xa2 vzu=0
+shim: clock_gettime #0 xinuse=0xa2
+shim: clock_gettime #1 xinuse=0xa2
+shim: clock_gettime #2 xinuse=0xa2
+shim: clock_gettime #3 xinuse=0xa2
+shim: clock_gettime #4 xinuse=0xa2
+shim: clock_gettime #8 xinuse=0xa2
+shim: bit 2 SET at clock_gettime #10, caller ?+0x555555b71993 (offset 0x61d993 in $SCRATCH/r1/xbench-release)
+shim:   frame 0 offset 0x1354 in rxo/probe/xinuse_shim.so
+shim:   frame 1 offset 0x61d993 in $SCRATCH/r1/xbench-release
+shim:   frame 2 offset 0x157adc in $SCRATCH/r1/xbench-release
+shim:   frame 3 offset 0x14426a in $SCRATCH/r1/xbench-release
+shim:   frame 4 offset 0x14177d in $SCRATCH/r1/xbench-release
+shim:   frame 5 offset 0x1570eb in $SCRATCH/r1/xbench-release
+shim:   frame 6 offset 0x191549 in $SCRATCH/r1/xbench-release
+shim:   frame 7 offset 0x633f29 in $SCRATCH/r1/xbench-release
+shim:   frame 8 offset 0x1457c5 in $SCRATCH/r1/xbench-release
+shim:   frame 9 offset 0x2a1ca in /lib/x86_64-linux-gnu/libc.so.6
+shim:   frame 10 offset 0x2a28b in /lib/x86_64-linux-gnu/libc.so.6
+shim:   frame 11 offset 0x110665 in $SCRATCH/r1/xbench-release
+shim: clock_gettime #16 xinuse=0xa6
+shim: clock_gettime #32 xinuse=0xa6
+shim: clock_gettime #64 xinuse=0xa6
+shim: clock_gettime #128 xinuse=0xa6
+ML-DSA-65 ours keygen: 168.0 us
+shim: clock_gettime #256 xinuse=0xa6
+shim: clock_gettime #512 xinuse=0xa6
+ML-DSA-65 ours sign-det: 790.0 us
+shim: clock_gettime #1024 xinuse=0xa6
+ML-DSA-65 ours sign-hedged: 765.0 us
+ML-DSA-65 ours verify: 115.3 us
+shim: clock_gettime #2048 xinuse=0xa6
+ML-DSA-65 ours sign-rng: 795.5 us
+ML-DSA-65 ours+verifying-key build-vk: 82.4 us
+ML-DSA-65 ours+signing-key build-sk: 110.5 us
+shim: clock_gettime #4096 xinuse=0xa6
+ML-DSA-65 ours+prepared-vk verify: 33.3 us
+ML-DSA-65 ours+prepared-sk sign-det: 678.8 us
+ML-DSA-65 ours+prepared-sk sign-hedged: 656.8 us
+ML-DSA-65 ours+prepared-sk sign-rng: 659.7 us
+## SHIM_VZU=1
+shim: at load xinuse=0xa2 vzu=1
+shim: at load xinuse=0xa2 vzu=1
+shim: at load xinuse=0xa2 vzu=1
+shim: clock_gettime #0 xinuse=0xa2
+shim: clock_gettime #1 xinuse=0xa2
+shim: clock_gettime #2 xinuse=0xa2
+shim: clock_gettime #3 xinuse=0xa2
+shim: clock_gettime #4 xinuse=0xa2
+shim: clock_gettime #8 xinuse=0xa2
+shim: bit 2 SET at clock_gettime #10, caller ?+0x555555b71993 (offset 0x61d993 in $SCRATCH/r1/xbench-release)
+shim:   frame 0 offset 0x1354 in rxo/probe/xinuse_shim.so
+shim:   frame 1 offset 0x61d993 in $SCRATCH/r1/xbench-release
+shim:   frame 2 offset 0x157adc in $SCRATCH/r1/xbench-release
+shim:   frame 3 offset 0x14426a in $SCRATCH/r1/xbench-release
+shim:   frame 4 offset 0x14177d in $SCRATCH/r1/xbench-release
+shim:   frame 5 offset 0x1570eb in $SCRATCH/r1/xbench-release
+shim:   frame 6 offset 0x191549 in $SCRATCH/r1/xbench-release
+shim:   frame 7 offset 0x633f29 in $SCRATCH/r1/xbench-release
+shim:   frame 8 offset 0x1457c5 in $SCRATCH/r1/xbench-release
+shim:   frame 9 offset 0x2a1ca in /lib/x86_64-linux-gnu/libc.so.6
+shim:   frame 10 offset 0x2a28b in /lib/x86_64-linux-gnu/libc.so.6
+shim:   frame 11 offset 0x110665 in $SCRATCH/r1/xbench-release
+shim: bit 2 cleared at clock_gettime #11, caller ?+0x555555b71993 (offset 0x61d993 in $SCRATCH/r1/xbench-release)
+shim: clock_gettime #16 xinuse=0xa2
+shim: clock_gettime #32 xinuse=0xa2
+shim: clock_gettime #64 xinuse=0xa2
+shim: clock_gettime #128 xinuse=0xa2
+shim: clock_gettime #256 xinuse=0xa2
+ML-DSA-65 ours keygen: 128.5 us
+shim: clock_gettime #512 xinuse=0xa2
+ML-DSA-65 ours sign-det: 557.3 us
+shim: clock_gettime #1024 xinuse=0xa2
+ML-DSA-65 ours sign-hedged: 539.3 us
+ML-DSA-65 ours verify: 71.6 us
+shim: clock_gettime #2048 xinuse=0xa2
+ML-DSA-65 ours sign-rng: 558.0 us
+ML-DSA-65 ours+verifying-key build-vk: 50.3 us
+ML-DSA-65 ours+signing-key build-sk: 65.9 us
+shim: clock_gettime #4096 xinuse=0xa2
+ML-DSA-65 ours+prepared-vk verify: 21.5 us
+ML-DSA-65 ours+prepared-sk sign-det: 494.8 us
+ML-DSA-65 ours+prepared-sk sign-hedged: 479.7 us
+ML-DSA-65 ours+prepared-sk sign-rng: 497.4 us
+## SHIM_VZU=0
+shim: at load xinuse=0xa2 vzu=0
+shim: at load xinuse=0xa2 vzu=0
+shim: at load xinuse=0xa2 vzu=0
+shim: clock_gettime #0 xinuse=0xa2
+shim: clock_gettime #1 xinuse=0xa2
+shim: clock_gettime #2 xinuse=0xa2
+shim: clock_gettime #3 xinuse=0xa2
+shim: clock_gettime #4 xinuse=0xa2
+shim: clock_gettime #8 xinuse=0xa2
+shim: bit 2 SET at clock_gettime #10, caller ?+0x555555b71993 (offset 0x61d993 in $SCRATCH/r1/xbench-release)
+shim:   frame 0 offset 0x1354 in rxo/probe/xinuse_shim.so
+shim:   frame 1 offset 0x61d993 in $SCRATCH/r1/xbench-release
+shim:   frame 2 offset 0x157adc in $SCRATCH/r1/xbench-release
+shim:   frame 3 offset 0x14426a in $SCRATCH/r1/xbench-release
+shim:   frame 4 offset 0x14177d in $SCRATCH/r1/xbench-release
+shim:   frame 5 offset 0x1570eb in $SCRATCH/r1/xbench-release
+shim:   frame 6 offset 0x191549 in $SCRATCH/r1/xbench-release
+shim:   frame 7 offset 0x633f29 in $SCRATCH/r1/xbench-release
+shim:   frame 8 offset 0x1457c5 in $SCRATCH/r1/xbench-release
+shim:   frame 9 offset 0x2a1ca in /lib/x86_64-linux-gnu/libc.so.6
+shim:   frame 10 offset 0x2a28b in /lib/x86_64-linux-gnu/libc.so.6
+shim:   frame 11 offset 0x110665 in $SCRATCH/r1/xbench-release
+shim: clock_gettime #16 xinuse=0xa6
+shim: clock_gettime #32 xinuse=0xa6
+shim: clock_gettime #64 xinuse=0xa6
+shim: clock_gettime #128 xinuse=0xa6
+ML-DSA-65 ours keygen: 167.3 us
+shim: clock_gettime #256 xinuse=0xa6
+shim: clock_gettime #512 xinuse=0xa6
+ML-DSA-65 ours sign-det: 789.1 us
+shim: clock_gettime #1024 xinuse=0xa6
+ML-DSA-65 ours sign-hedged: 764.4 us
+ML-DSA-65 ours verify: 115.4 us
+shim: clock_gettime #2048 xinuse=0xa6
+ML-DSA-65 ours sign-rng: 795.0 us
+ML-DSA-65 ours+verifying-key build-vk: 82.5 us
+ML-DSA-65 ours+signing-key build-sk: 111.0 us
+shim: clock_gettime #4096 xinuse=0xa6
+ML-DSA-65 ours+prepared-vk verify: 33.3 us
+ML-DSA-65 ours+prepared-sk sign-det: 678.7 us
+ML-DSA-65 ours+prepared-sk sign-hedged: 656.6 us
+ML-DSA-65 ours+prepared-sk sign-rng: 659.7 us
+## SHIM_VZU=1
+shim: at load xinuse=0xa2 vzu=1
+shim: at load xinuse=0xa2 vzu=1
+shim: at load xinuse=0xa2 vzu=1
+shim: clock_gettime #0 xinuse=0xa2
+shim: clock_gettime #1 xinuse=0xa2
+shim: clock_gettime #2 xinuse=0xa2
+shim: clock_gettime #3 xinuse=0xa2
+shim: clock_gettime #4 xinuse=0xa2
+shim: clock_gettime #8 xinuse=0xa2
+shim: bit 2 SET at clock_gettime #10, caller ?+0x555555b71993 (offset 0x61d993 in $SCRATCH/r1/xbench-release)
+shim:   frame 0 offset 0x1354 in rxo/probe/xinuse_shim.so
+shim:   frame 1 offset 0x61d993 in $SCRATCH/r1/xbench-release
+shim:   frame 2 offset 0x157adc in $SCRATCH/r1/xbench-release
+shim:   frame 3 offset 0x14426a in $SCRATCH/r1/xbench-release
+shim:   frame 4 offset 0x14177d in $SCRATCH/r1/xbench-release
+shim:   frame 5 offset 0x1570eb in $SCRATCH/r1/xbench-release
+shim:   frame 6 offset 0x191549 in $SCRATCH/r1/xbench-release
+shim:   frame 7 offset 0x633f29 in $SCRATCH/r1/xbench-release
+shim:   frame 8 offset 0x1457c5 in $SCRATCH/r1/xbench-release
+shim:   frame 9 offset 0x2a1ca in /lib/x86_64-linux-gnu/libc.so.6
+shim:   frame 10 offset 0x2a28b in /lib/x86_64-linux-gnu/libc.so.6
+shim:   frame 11 offset 0x110665 in $SCRATCH/r1/xbench-release
+shim: bit 2 cleared at clock_gettime #11, caller ?+0x555555b71993 (offset 0x61d993 in $SCRATCH/r1/xbench-release)
+shim: clock_gettime #16 xinuse=0xa2
+shim: clock_gettime #32 xinuse=0xa2
+shim: clock_gettime #64 xinuse=0xa2
+shim: clock_gettime #128 xinuse=0xa2
+shim: clock_gettime #256 xinuse=0xa2
+ML-DSA-65 ours keygen: 128.3 us
+shim: clock_gettime #512 xinuse=0xa2
+ML-DSA-65 ours sign-det: 557.1 us
+shim: clock_gettime #1024 xinuse=0xa2
+ML-DSA-65 ours sign-hedged: 539.3 us
+ML-DSA-65 ours verify: 71.7 us
+shim: clock_gettime #2048 xinuse=0xa2
+ML-DSA-65 ours sign-rng: 558.5 us
+ML-DSA-65 ours+verifying-key build-vk: 50.3 us
+ML-DSA-65 ours+signing-key build-sk: 66.0 us
+shim: clock_gettime #4096 xinuse=0xa2
+ML-DSA-65 ours+prepared-vk verify: 21.5 us
+ML-DSA-65 ours+prepared-sk sign-det: 496.4 us
+ML-DSA-65 ours+prepared-sk sign-hedged: 480.2 us
+ML-DSA-65 ours+prepared-sk sign-rng: 497.4 us

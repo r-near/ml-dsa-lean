@@ -1,0 +1,105 @@
+function	insns	vex	spill_stores	pmuludq	pmuldq	pmulld	pmulhw	pshufd	pblendvb	blendvps	pblendw	pshufb	punpckldq	punpckhdq	punpcklqdq	punpckhqdq	shufps	psrlq	psllq	psrad	psrld	paddd	psubd	pand	pandn	por	pxor	pcmpgtd	pcmpeqd	pminsd	pmaxsd	pminud	pabsd	movdqa	movaps	pternlogd	rorx	andn
+<ml_dsa_lean::keccak::Shake>::absorb	82	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+<ml_dsa_lean::keccak::Shake>::finalize	35	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+<ml_dsa_lean::keccak::Shake>::squeeze	82	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+ml_dsa_lean::api::keygen_44	44	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+ml_dsa_lean::api::keygen_65	47	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+ml_dsa_lean::api::keygen_87	47	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+ml_dsa_lean::api::pk_from_sk_44	44	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+ml_dsa_lean::api::pk_from_sk_65	44	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+ml_dsa_lean::api::pk_from_sk_87	44	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+ml_dsa_lean::api::sign_44	88	25	24	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+ml_dsa_lean::api::sign_65	88	25	24	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+ml_dsa_lean::api::sign_87	91	25	24	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+ml_dsa_lean::api::sign_prepared_44	88	25	24	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+ml_dsa_lean::api::sign_prepared_65	88	25	24	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+ml_dsa_lean::api::sign_prepared_87	91	25	24	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+ml_dsa_lean::api::signing_key_44	53	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+ml_dsa_lean::api::signing_key_65	37	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+ml_dsa_lean::api::signing_key_87	37	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+ml_dsa_lean::api::sk_is_well_formed_44	16	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+ml_dsa_lean::api::sk_is_well_formed_65	16	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+ml_dsa_lean::api::sk_is_well_formed_87	16	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+ml_dsa_lean::api::verify_44	9483	7591	1912	480	0	480	0	553	0	6	0	64	122	100	16	16	10	108	84	2	55	859	235	29	104	169	317	0	56	0	0	131	0	549	280	0	0	0
+ml_dsa_lean::api::verify_65	9914	8050	1591	482	0	479	0	551	0	3	0	232	206	92	42	16	202	108	85	0	58	892	234	19	100	264	315	0	60	0	0	160	0	407	331	0	0	0
+ml_dsa_lean::api::verify_87	10654	8715	1647	486	0	479	0	555	0	3	0	296	238	92	57	16	266	108	84	0	80	956	234	19	100	326	320	0	82	0	0	224	0	414	386	0	0	0
+ml_dsa_lean::api::verify_prepared_44	4928	4496	816	364	0	360	0	419	0	6	0	24	93	77	6	12	7	0	0	2	51	677	177	25	4	61	8	0	52	0	0	131	0	192	72	0	0	0
+ml_dsa_lean::api::verify_prepared_65	5967	5560	1017	366	0	359	0	417	0	3	0	192	177	69	31	12	199	0	0	0	54	710	176	13	0	152	5	0	56	0	0	160	0	171	260	0	0	0
+ml_dsa_lean::api::verify_prepared_87	6607	6209	1089	370	0	359	0	421	0	3	0	256	209	69	39	12	263	0	0	0	76	774	176	12	0	215	7	0	78	0	0	224	0	179	324	0	0	0
+ml_dsa_lean::api::verifying_key_44	4664	3137	1116	116	0	120	0	134	0	0	0	40	29	23	10	4	3	108	84	0	4	182	58	4	100	108	309	0	4	0	0	0	0	356	229	0	0	0
+ml_dsa_lean::api::verifying_key_65	4038	2534	596	116	0	120	0	134	0	0	0	40	29	23	11	4	3	108	85	0	4	182	58	6	100	112	310	0	4	0	0	0	0	236	93	0	0	0
+ml_dsa_lean::api::verifying_key_87	4144	2550	580	116	0	120	0	134	0	0	0	40	29	23	18	4	3	108	84	0	4	182	58	7	100	111	313	0	4	0	0	0	0	235	84	0	0	0
+ml_dsa_lean::encode::pk_decode::<4>	813	347	12	0	0	0	0	0	0	0	0	0	16	16	0	0	0	0	0	0	12	0	0	12	0	16	0	0	0	0	0	0	0	0	0	0	0	0
+ml_dsa_lean::encode::pk_decode::<6>	1051	519	18	0	0	0	0	0	0	0	0	0	24	24	0	0	0	0	0	0	18	0	0	18	0	24	0	0	0	0	0	0	0	0	0	0	0	0
+ml_dsa_lean::encode::pk_decode::<8>	492	92	6	0	0	0	0	0	0	0	0	0	4	4	0	0	0	0	0	0	3	0	0	3	0	4	0	0	0	0	0	0	0	0	0	0	0	0
+ml_dsa_lean::encode::pk_encode::<4>	465	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+ml_dsa_lean::encode::pk_encode::<6>	573	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+ml_dsa_lean::encode::pk_encode::<8>	665	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+ml_dsa_lean::encode::sig_decode::<4, 4>	372	9	6	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+ml_dsa_lean::encode::sig_decode::<6, 5>	452	9	6	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+ml_dsa_lean::encode::sig_decode::<8, 7>	366	9	6	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+ml_dsa_lean::encode::sig_encode::<4, 4>	1292	797	140	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	128	128	128	0	0	1	0	128	0	0	0	0	0	0	0	0	0
+ml_dsa_lean::encode::sig_encode::<6, 5>	1593	992	175	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	160	160	160	0	0	1	0	160	0	0	0	0	0	0	0	0	0
+ml_dsa_lean::encode::sig_encode::<8, 7>	624	215	38	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	32	32	32	0	0	1	0	32	0	0	0	0	0	0	0	0	0
+ml_dsa_lean::encode::sk_decode_into::<4, 4>	3133	2351	36	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	384	384	384	0	0	0	0	384	0	0	0	0	0	0	0	0	0
+ml_dsa_lean::encode::sk_decode_into::<6, 5>	4356	3326	51	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	544	544	544	0	0	0	0	544	0	0	0	0	0	0	0	0	0
+ml_dsa_lean::encode::sk_decode_into::<8, 7>	944	598	11	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	96	96	96	0	0	0	0	96	0	0	0	0	0	0	0	0	0
+ml_dsa_lean::encode::sk_encode::<4, 4>	3179	2351	420	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	384	384	384	0	0	0	0	384	0	0	0	0	0	0	0	0	0
+ml_dsa_lean::encode::sk_encode::<6, 5>	4403	3326	595	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	544	544	544	0	0	0	0	544	0	0	0	0	0	0	0	0	0
+ml_dsa_lean::encode::sk_encode::<8, 7>	959	600	109	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	96	96	96	0	0	0	0	96	0	0	0	0	0	0	0	0	0
+ml_dsa_lean::encode::sk_is_well_formed::<4, 4>	472	361	54	0	0	0	0	2	0	0	0	0	0	0	0	0	0	0	0	0	1	64	64	64	0	34	0	0	32	0	0	0	0	4	0	0	0	0
+ml_dsa_lean::encode::sk_is_well_formed::<6, 5>	472	361	54	0	0	0	0	2	0	0	0	0	0	0	0	0	0	0	0	0	1	64	64	64	0	34	0	0	32	0	0	0	0	4	0	0	0	0
+ml_dsa_lean::encode::sk_is_well_formed::<8, 7>	472	361	54	0	0	0	0	2	0	0	0	0	0	0	0	0	0	0	0	0	1	64	64	64	0	34	0	0	32	0	0	0	0	4	0	0	0	0
+ml_dsa_lean::encode::unpack_signed	719	452	0	0	0	0	0	0	0	0	0	0	9	9	0	0	0	0	0	0	7	32	32	39	0	14	0	0	32	0	0	0	0	0	0	0	0	0
+ml_dsa_lean::encode::w1_encode::<4>	251	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+ml_dsa_lean::encode::w1_encode::<6>	367	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+ml_dsa_lean::encode::w1_encode::<8>	468	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+ml_dsa_lean::keccak::keccak_f1600	375	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+ml_dsa_lean::keccak::load_lane	70	10	0	0	0	0	0	1	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	3	0	0	0	0	0	0	0	0	0	0	0	0
+ml_dsa_lean::keygen::compute_t::<4, 4>	1166	1084	304	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	256	0	128	0	0	0	0	128	0	0	0	0	10	0	0	0	0
+ml_dsa_lean::keygen::compute_t::<6, 5>	1725	1627	456	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	384	0	192	0	0	0	0	192	0	0	0	0	17	0	0	0	0
+ml_dsa_lean::keygen::compute_t::<8, 7>	2300	2170	608	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	512	0	256	0	0	0	0	256	0	0	0	0	24	0	0	0	0
+ml_dsa_lean::keygen::keygen_internal::<4, 4>	372	27	24	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+ml_dsa_lean::keygen::keygen_internal::<6, 5>	387	27	24	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+ml_dsa_lean::keygen::keygen_internal::<8, 7>	521	60	38	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	1	3	1	3	0	0	3	1	1	0	0	0	0	0	0	0	0	0
+ml_dsa_lean::keygen::pk_from_sk::<4, 4>	776	537	143	0	0	0	0	0	0	0	0	1	0	0	0	0	0	0	0	0	0	0	0	0	0	128	130	0	129	0	0	0	0	0	0	0	0	0
+ml_dsa_lean::keygen::pk_from_sk::<6, 5>	1046	793	207	0	0	0	0	0	0	0	0	1	0	0	0	0	0	0	0	0	0	0	0	0	0	192	194	0	193	0	0	0	0	0	0	0	0	0
+ml_dsa_lean::keygen::pk_from_sk::<8, 7>	1948	1590	793	0	0	0	0	0	0	0	0	1	0	0	0	0	0	0	0	0	1	3	1	3	0	256	258	1	258	0	0	0	0	0	0	0	0	0
+ml_dsa_lean::keygen::vec_power2round::<4>	306	81	20	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	4	12	4	12	0	0	0	4	4	0	0	0	0	0	0	0	0	0
+ml_dsa_lean::keygen::vec_power2round::<6>	434	119	30	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	6	18	6	18	0	0	0	6	6	0	0	0	0	0	0	0	0	0
+ml_dsa_lean::ntt::matrix_vector_ntt_into::<4, 4>	1297	1210	307	48	0	0	0	0	0	4	0	0	0	0	0	0	4	8	0	0	0	260	0	128	0	0	3	0	128	0	0	0	0	0	0	0	0	0
+ml_dsa_lean::ntt::matrix_vector_ntt_into::<6, 5>	1606	1509	382	60	0	0	0	0	0	5	0	0	0	0	0	0	5	10	0	0	0	325	0	160	0	0	4	0	160	0	0	0	0	0	0	0	0	0
+ml_dsa_lean::ntt::matrix_vector_ntt_into::<8, 7>	2224	2107	532	84	0	0	0	0	0	7	0	0	0	0	0	0	7	14	0	0	0	455	0	224	0	0	6	0	224	0	0	0	0	0	0	0	0	0
+ml_dsa_lean::ntt::ntt_body_mut	2338	2305	11	128	0	128	0	163	0	0	0	0	35	31	6	4	11	0	0	0	0	384	64	192	0	0	0	0	192	0	0	0	0	2	0	0	0	0
+ml_dsa_lean::ntt::ntt_inverse_body_mut	2029	1959	15	102	0	102	0	146	0	0	0	0	35	31	6	4	8	0	0	0	0	305	53	155	0	0	0	0	155	0	0	0	0	0	0	0	0	0
+ml_dsa_lean::ntt::scalar_vector_ntt_inverse_into::<4>	256	158	24	48	0	0	0	0	0	4	0	0	0	0	0	0	4	8	0	0	0	4	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+ml_dsa_lean::ntt::scalar_vector_ntt_inverse_into::<5>	312	196	30	60	0	0	0	0	0	5	0	0	0	0	0	0	5	10	0	0	0	5	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+ml_dsa_lean::ntt::scalar_vector_ntt_inverse_into::<6>	368	234	36	72	0	0	0	0	0	6	0	0	0	0	0	0	6	12	0	0	0	6	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+ml_dsa_lean::ntt::scalar_vector_ntt_inverse_into::<7>	424	272	42	84	0	0	0	0	0	7	0	0	0	0	0	0	7	14	0	0	0	7	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+ml_dsa_lean::ntt::scalar_vector_ntt_inverse_into::<8>	480	310	48	96	0	0	0	0	0	8	0	0	0	0	0	0	8	16	0	0	0	8	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+ml_dsa_lean::rounding::vec_infinity_norm::<4>	92	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+ml_dsa_lean::rounding::vec_infinity_norm::<6>	130	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+ml_dsa_lean::rounding::vec_infinity_norm::<8>	168	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+ml_dsa_lean::sampling::expand_a_hat_into::<4, 4>	1000	570	171	0	0	0	0	0	0	0	0	4	0	0	0	0	0	54	42	0	0	0	0	0	50	54	152	0	0	0	0	0	0	21	0	0	0	0
+ml_dsa_lean::sampling::expand_a_hat_into::<6, 5>	1072	601	177	0	0	0	0	0	0	0	0	4	0	0	0	0	0	54	42	0	0	0	0	2	50	56	152	0	0	0	0	0	0	24	3	0	0	0
+ml_dsa_lean::sampling::expand_a_hat_into::<8, 7>	1084	609	177	0	0	0	0	0	0	0	0	4	0	0	0	0	0	54	42	0	0	0	0	3	50	57	152	0	0	0	0	0	0	26	3	0	0	0
+ml_dsa_lean::sampling::expand_mask::<4>	1214	816	40	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	128	128	128	0	0	4	0	128	0	0	0	0	0	0	0	0	0
+ml_dsa_lean::sampling::expand_mask::<5>	385	218	20	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	32	32	32	0	0	1	0	32	0	0	0	0	0	0	0	0	0
+ml_dsa_lean::sampling::expand_mask::<7>	385	218	20	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	32	32	32	0	0	1	0	32	0	0	0	0	0	0	0	0	0
+ml_dsa_lean::sampling::expand_s::<4, 4>	129	4	2	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+ml_dsa_lean::sampling::expand_s::<6, 5>	147	4	2	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+ml_dsa_lean::sampling::expand_s::<8, 7>	182	4	2	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+ml_dsa_lean::sampling::rej_bounded_poly	210	8	7	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+ml_dsa_lean::sampling::sample_in_ball	153	8	7	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+ml_dsa_lean::sign::prepare_sk_into::<4, 4>	188	11	7	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+ml_dsa_lean::sign::prepare_sk_into::<6, 5>	249	11	7	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+ml_dsa_lean::sign::prepare_sk_into::<8, 7>	301	11	7	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+ml_dsa_lean::sign::sign_internal::<4, 4>	208	12	11	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+ml_dsa_lean::sign::sign_internal::<6, 5>	256	12	11	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+ml_dsa_lean::sign::sign_internal::<8, 7>	321	12	11	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+ml_dsa_lean::sign::sign_prepared_internal::<4, 4>	2311	1076	303	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	288	16	144	0	0	3	0	144	0	0	0	0	0	0	0	0	0
+ml_dsa_lean::sign::sign_prepared_internal::<6, 5>	2101	1198	361	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	328	4	164	0	0	3	0	164	0	0	0	0	0	0	0	0	0
+ml_dsa_lean::sign::sign_prepared_internal::<8, 7>	2610	1646	489	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	456	4	228	0	0	3	0	228	0	0	0	0	0	0	0	0	0
+ml_dsa_lean::verify::hash_mu	128	14	11	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+ml_dsa_lean::verify::scale_vec_by_2d::<6>	605	576	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+ml_dsa_lean::verify::scale_vec_by_2d::<8>	793	768	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0

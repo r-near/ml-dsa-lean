@@ -97,7 +97,7 @@ cells are checked too: after each parameter set, every output of a compared cell
 - **One process per implementation.** Each pass runs the interop gate in its own process, then every implementation
   (ours, rustcrypto, libcrux-avx2, ...) in its own fresh process with only its own cells (`--skip-gate --exclusive
   --only IMPL`), the implementations in an order shuffled per pass and the cells within a process shuffled too
-  (`--shuffle PASS`). See "Process state" below for why.
+  (`--shuffle PASS`). The process builds only that implementation's cells. See "Process state" below for why.
 - **Ratios across processes.** "× ours" divides by ours from the same pass of the same binary on the same core, a few
   seconds to minutes apart.
 - **Placement.** On Linux each variant runs on its own idle physical core (its hyper-thread sibling idle too at the
@@ -119,7 +119,8 @@ cells are checked too: after each parameter set, every output of a compared cell
   prints as "n/r", next to the time if the time itself is resolved. The
   control is aws-lc-rs keygen and verify, the same C code in every variant: `xtable.py control` prints its spread and the
   number of dropped cell-passes.
-- **Completeness check.** `xtable.py check` fails unless every TSV is one complete pass: the gate process ends with
+- **Completeness and state check.** `xtable.py check` fails unless every TSV is one complete pass, timed in a clean
+  upper state where that matters (see "Process state" below): the gate process ends with
   `INTEROP OK`; every later process ends with `TIME DONE` and times one implementation, each once; every pass has the
   same cells as the variant's other passes; and, where present, the `# PASS DONE impls=...` line that `xb.sh` writes
   after every implementation's process has succeeded lists exactly the implementations timed. A pass cut off after some
@@ -127,15 +128,34 @@ cells are checked too: after each parameter set, every output of a compared cell
 
 ### Process state: why one process per implementation
 
-On x86_64, the baseline (SSE2) builds of the Rust crates run in two speed states, depending on which code ran earlier in
-the process. [`bench/results/2026-11-06.md`](../results/2026-11-06.md) ("Process state") found that after mldsa-native's
-AVX2 code has run in a process, our default build signs about 1.35 times faster, almost all of it in the NTT, while
-VEX-encoded builds (any AVX target feature, including `+fma`) are unaffected; the mechanism is not known. In one process
-that times every library, the interop gate and the AVX2 libraries' cells flip that state back and forth, so the same cell
-read, for example, 559 or 790 µs (our ML-DSA-65 sign) from pass to pass with an idle sibling
-(`../results/2026-12-04-cross-library/linux-inprocess/`, the first full run). A fresh process per implementation is the
-state a program that uses one ML-DSA library starts in, and it is the same for every library. The `nearcore` variants
-were not affected.
+On x86_64, a build of a Rust crate with no target features is all legacy-SSE code, and it runs about 1.4 times slower
+when the upper halves of the ymm registers are "in use": after AVX code has returned without `vzeroupper`, every
+legacy-SSE instruction that writes a register merges with that register's old upper bits, which turns independent
+instructions into one dependency chain on Zen 4. VEX-encoded builds (any AVX target feature, including `+fma`) are
+immune. aws-lc's AVX2 assembly returns without `vzeroupper`; gcc-compiled AVX2 C (PQClean, liboqs, mldsa-native's
+backend) ends its functions with it, which cleans the state again. The evidence, and the step-by-step codegen of each
+flag set, are in [`../results/2026-12-05-build-flags/research/`](../results/2026-12-05-build-flags/research/README.md).
+
+That explains the two speed states that [`bench/results/2026-11-06.md`](../results/2026-11-06.md) ("Process state") and
+the first full cross-library run saw: in one process that times every library, aws-lc-rs dirtied the state and the
+gcc-compiled AVX2 C cleaned it, so the same cell read, for example, 559 or 790 µs (our ML-DSA-65 sign) from pass to pass
+(`../results/2026-12-04-cross-library/linux-inprocess/`). Running each implementation in its own process was not
+enough: until 2026-12-05 every process built every library's cells first, and building aws-lc-rs's cached key pair runs
+aws-lc's assembly, so every `release` process timed in the slow state. Now:
+
+- **One process per implementation, and only its cells.** With `--exclusive --only IMPL`, `xbench` builds only that
+  implementation's cells, so no other library's code runs in the process, setup included. aws-lc-rs's cached key pair is
+  built on the cell's first (warm-up) call. A fresh process is the state a program that uses one ML-DSA library starts in.
+- **The upper-state guard.** Every timing process prints whether its Rust code is VEX (`# vex build:`), and every ROW
+  records XINUSE (`xgetbv` with ECX = 1, `src/upper.rs`) at the start and the end of the cell (`xinuse_start`,
+  `xinuse_end`). For a non-VEX build, `xtable.py check` fails if the first cell of a process starts with the upper state
+  dirty (YMM_Hi128 or ZMM_Hi256 in use), or if a cell starts dirty when no earlier cell of the same implementation
+  dirtied it: only the timed implementation's own code may dirty it, even in a process that times several (a
+  hand-run `--only a,b` or a run without `--exclusive`). It prints which implementations' own cells did (in the
+  `release` run, only aws-lc-rs). Output from before the guard fails `check`.
+- **Proof that the guard works.** `--eager-setup` (diagnostic) builds every library's cells and the aws-lc-rs key pair up
+  front, as before. In a `release` pass run that way, `check` rejects every process; the same pass without it passes
+  (`../results/2026-12-05-build-flags/guard/`).
 
 ### Why the contention monitor
 
@@ -160,7 +180,9 @@ RUSTFLAGS reach the C libraries only partly:
 
 - **cc-built C.** `cc` 1.13 (PQClean and mldsa-native) maps `-Ctarget-feature=+x` to `-mx` on x86, so the `nearcore`
   variants compile that C with SSE4.1, BMI2 and the rest. It does not pass on `-Ctarget-cpu`.
-- **CMake-built C.** liboqs and aws-lc-sys are built by CMake in Release mode.
+- **aws-lc-sys and liboqs.** liboqs is built by CMake in Release mode. aws-lc-sys's build follows `-Ctarget-feature`
+  too: its SSE4 and VEX instruction counts rise with `+sse4.1` and `+avx` (`../results/2026-12-05-build-flags/research/`,
+  "How to read the control").
 - **SIMD paths.** The SIMD code of every C library (PQClean avx2, liboqs avx2, mldsa-native AVX2 and NEON, AWS-LC) is
   compiled with its own flags; PQClean, liboqs and AWS-LC pick it at run time, and the harness checks for AVX2 before it
   calls mldsa-native's AVX2 build. Rust code (ours, RustCrypto, libcrux, fips204) is compiled with the variant's flags.

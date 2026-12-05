@@ -6,6 +6,9 @@
 //!
 //! Options of `time`: --rounds N (7) --lat N (per-call latency passes, 1) --sets 44,65,87 --only SUBSTR[,SUBSTR...]
 //!   --round-secs S (0.12) --warm-secs S (0.3) --label TEXT --shuffle SEED (cell order within a set; 0 keeps the fixed order)
+//!   --exclusive (with --only: build and time only the named implementations' cells) --skip-gate (no interop gate here)
+//!   --eager-setup (diagnostic: build every library's cells and aws-lc-rs's key pair up front, as before 2026-12-05; the
+//!   upper-state guard in `xtable.py check` must reject its output for a non-VEX build)
 #![allow(deprecated)]
 
 mod common;
@@ -13,6 +16,7 @@ mod libs;
 mod mn;
 mod oqsrng;
 mod stack;
+mod upper;
 
 use libs::*;
 use crate::common::{measure, Rng};
@@ -39,6 +43,9 @@ fn header(label: &str) {
         cfg!(debug_assertions)
     );
     println!("# rustc: {}", env!("XB_RUSTC"));
+    // the upper-state guard (src/upper.rs): whether this build's Rust code is VEX, and the state at process start
+    println!("# vex build: {}", upper::vex_build());
+    println!("# xinuse at start: {}", upper::field(upper::xinuse()));
     println!("# versions: {}", env!("XB_VERSIONS"));
     if cfg!(target_os = "linux") {
         for l in crate::common::sysinfo() {
@@ -91,7 +98,7 @@ fn main() {
         // the implementations this binary times on this machine, one per line (xb.sh runs each in its own process)
         let d = s65::build();
         let mut names: Vec<String> = vec![];
-        for c in s65::cells(&d) {
+        for c in s65::cells(&d, &|_| true, false) {
             let base = c.imp.split('+').next().unwrap().to_string();
             if !names.contains(&base) {
                 names.push(base);
@@ -147,10 +154,23 @@ fn time(args: &[String], sets: &[u32], label: &str) {
     let only = opt("--only");
     // --exclusive: time only the cells --only names (ours too only if named), so one process runs one implementation
     let exclusive = args.iter().any(|a| a == "--exclusive");
+    let eager = args.iter().any(|a| a == "--eager-setup");
+    if eager {
+        println!("# eager setup: every library's cells and aws-lc-rs's key pair built up front (diagnostic)");
+    }
+    // which implementations' cells to build: with --exclusive only the named ones (base name before '+'), so the process
+    // runs no other library's code, setup included; otherwise all of them
+    let keep = |imp: &str| -> bool {
+        if eager || !exclusive {
+            return true;
+        }
+        let base = imp.split('+').next().unwrap();
+        only.as_deref().is_some_and(|o| o.split(',').any(|p| p == base))
+    };
     println!("# inputs: {NMSG} messages of {MSG_LEN} bytes, empty context, {NSEED} keygen seeds, one key pair per set; rounds={rounds} lat_passes={lat} round_secs={round_secs} warm_secs={warm_secs} shuffle={shuffle}");
     let mon = Monitor::new();
     println!("# contention monitor: {}", mon.describe());
-    println!("ROW\tlabel\tset\top\timpl\tmedian_ns\tmean_ns\tmin_ns\tmax_ns\tcall_p10\tcall_p50\tcall_p90\tcall_p99\trounds\treps\tn\tsibling_busy_pct\tsteal_jiffies");
+    println!("ROW\tlabel\tset\top\timpl\tmedian_ns\tmean_ns\tmin_ns\tmax_ns\tcall_p10\tcall_p50\tcall_p90\tcall_p99\trounds\treps\tn\tsibling_busy_pct\tsteal_jiffies\txinuse_start\txinuse_end");
     for &set in sets {
         let d = match set {
             44 => s44::build(),
@@ -158,9 +178,9 @@ fn time(args: &[String], sets: &[u32], label: &str) {
             _ => s87::build(),
         };
         let mut cells = match set {
-            44 => s44::cells(&d),
-            65 => s65::cells(&d),
-            _ => s87::cells(&d),
+            44 => s44::cells(&d, &keep, eager),
+            65 => s65::cells(&d, &keep, eager),
+            _ => s87::cells(&d, &keep, eager),
         };
         // every cell, ours included, in a per-set shuffled order; outputs are compared with ours after the loop
         if shuffle != 0 {
@@ -182,15 +202,18 @@ fn time(args: &[String], sets: &[u32], label: &str) {
             }
             // fresh randomness every call: longer rounds, so each round averages over more rejection-loop attempts
             let rs = if c.op == "sign-rng" { round_secs * 4.0 } else { round_secs };
+            let x0 = upper::xinuse();
             let before = mon.snap();
             let (st, out) = measure(c.n, rounds, lat, warm_secs, rs, &mut *c.f);
             let (sib_busy, steal) = mon.since(&before);
+            let x1 = upper::xinuse();
             if c.compare {
                 outs.entry(c.op).or_default().push((c.imp.clone(), out));
             }
             println!(
-                "ROW\t{label}\t{set}\t{}\t{}\t{:.1}\t{:.1}\t{:.1}\t{:.1}\t{:.1}\t{:.1}\t{:.1}\t{:.1}\t{}\t{}\t{}\t{:.1}\t{}",
-                c.op, c.imp, st.median, st.mean, st.min, st.max, st.p10, st.p50, st.p90, st.p99, st.rounds, st.reps, c.n, sib_busy, steal
+                "ROW\t{label}\t{set}\t{}\t{}\t{:.1}\t{:.1}\t{:.1}\t{:.1}\t{:.1}\t{:.1}\t{:.1}\t{:.1}\t{}\t{}\t{}\t{:.1}\t{}\t{}\t{}",
+                c.op, c.imp, st.median, st.mean, st.min, st.max, st.p10, st.p50, st.p90, st.p99, st.rounds, st.reps, c.n, sib_busy, steal,
+                upper::field(x0), upper::field(x1)
             );
             eprintln!("ML-DSA-{set} {name}: {:.1} us", st.median / 1e3);
         }

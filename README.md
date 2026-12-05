@@ -66,18 +66,58 @@ Requires Rust 1.86 or newer.
 How this compares with RustCrypto `ml-dsa`, libcrux, fips204, PQClean, liboqs, mldsa-native and aws-lc-rs, with the method
 and each library's own assurance claims: [BENCHMARKS.md](https://github.com/r-near/ml-dsa-lean/blob/main/BENCHMARKS.md).
 
-Verify always runs a 4-way code path (four Keccak states side by side, plain Rust, proved equal to the scalar verify in Lean). What the compiler makes of it
-depends on the flags you build with, not on the CPU the binary happens to run on. One-shot verify on an AMD EPYC 9B14 (Zen 4), rustc 1.99.1, µs per call, ML-DSA-44 / 65 / 87:
+The crate is plain Rust with no `unsafe` and no run-time CPU detection, so on x86_64 its speed is decided by the target
+features it is compiled with, not by the CPU it runs on. ML-DSA-65, µs per call, AMD EPYC 9B14 (Zen 4), rustc 1.99.1,
+with the upper register state clean (see below; one run, 7 passes, `bench/results/2026-12-05-build-flags/research/`, r2):
 
-| Build flags | `verify_NN` (4-way) | the scalar functions it replaced, same flags |
-|---|---|---|
-| none (baseline x86-64) | 76.6 / 115.7 / 190.0 | 75.8 / 122.4 / 202.7 |
-| nearcore's current flags (`-Ctarget-feature=+sse2,+ssse3,+sse4.1,+sse4.2,+popcnt,+fma,+bmi1,+bmi2,+lzcnt,+movbe,+pclmulqdq`, no AVX2) | 38.6 / 57.9 / 96.2 | 52.5 / 88.4 / 152.6 |
-| nearcore's flags plus `-C target-feature=+avx,+avx2` | 26.1 / 38.4 / 60.7 | 49.5 / 85.9 / 149.8 |
+| Build | keygen | sign | verify |
+|---|---|---|---|
+| no flags (baseline x86-64, SSE2) | 127.7 | 557.5 | 71.5 |
+| `-C target-feature=+fma` (the same machine code as `+avx`) | 103.8 | 423.0 | 57.8 |
+| nearcore's profile and x86_64 flags (`+sse2,+ssse3,+sse4.1,+sse4.2,+popcnt,+fma,+bmi1,+bmi2,+lzcnt,+movbe,+pclmulqdq`) | 117.8 | 384.5 | 57.7 |
+| nearcore's profile and flags plus `-C target-feature=+avx,+avx2` | 95.5 | 305.7 | 38.2 |
+| `-C target-cpu=x86-64-v3` | 78.0 | 302.3 | 38.0 |
+| `-C target-cpu=x86-64-v2` (not recommended, see below) | 122.7 | 479.8 | 64.3 |
 
-Under nearcore's current flags fast verify runs at 38.6 / 57.9 / 96.2 µs. The 26.1 / 38.4 / 60.7 µs figures need `+avx2` (or `-C target-cpu=x86-64-v3`) at compile time, and
-a binary built that way runs only on a CPU with AVX2. This README does not claim that the CPU features in nearcore's list (FMA, BMI2, MOVBE and the others) guarantee AVX2 on
-the machines that run it. On aarch64 the 4-way verify is 42 to 61 % faster than scalar with no flags. Measurements and method: `bench/results/2026-11-09-p12.md`.
+Rows use cargo's `release` profile except nearcore's two, which use its `[profile.release]` (fat LTO, one codegen unit);
+with that profile and no flags it is 147.5 / 556.2 / 71.7 µs. ML-DSA-44 and 87 and the other operations are in the same
+directory. What to take from it:
+
+- **`+fma` is `+avx`.** The crate's arithmetic is integer, so it has no FMA instruction to use; LLVM's `fma` feature
+  implies `avx`, and that implies SSE4.2 and below. The disassembly of every crate function is identical under the two.
+  The gain over no flags comes from SSE4.1 (`pmulld` and unsigned min/max in the NTT), SSE4.2 (`pcmpgtq`, which lets LLVM
+  vectorize the pointwise Montgomery product) and VEX's three-operand forms.
+- **Do not use `-C target-cpu=x86-64-v2`.** Its tuning turns every rotate in the scalar Keccak-f into `shldq`, which
+  nearly doubles the permutation on Zen 4 (666 against 356 ns), so it is slower than `-C target-feature=+sse4.2`
+  (sign −14 % against −23 %).
+- **nearcore's flags already include the VEX and BMI gains** (`+fma` brings AVX; BMI1/BMI2 bring `andn` and `rorx` to
+  Keccak). The remaining choice is AVX2 (`+avx,+avx2`, or `x86-64-v3`): sign 384.5 to 305.7 µs and verify 57.7 to 38.2 µs,
+  and the binary then runs only on CPUs with AVX2. This README does not claim that the CPU features in nearcore's list
+  guarantee AVX2 on the machines that run it.
+- **Builds with no flags are about 1.4 times slower in a thread where AVX code has returned without `vzeroupper`**
+  (sign 557 → 787 µs, verify 71.5 → 115 µs). That leaves the upper halves of the ymm registers in use, and from then on
+  every legacy-SSE instruction that writes a register waits for that register's old value. aws-lc's AVX2 assembly (its
+  ML-DSA and ML-KEM routines among them) is such code, and in the cross-library benchmark aws-lc-rs was the only library
+  whose calls left the state dirty. liboqs, PQClean and mldsa-native's AVX2 backend have inner routines that skip
+  `vzeroupper` too, but their compiled C callers end with one, so their calls returned with the state clean there. Any
+  build with AVX (`+fma`, `+avx`, nearcore's flags, `x86-64-v3`) is immune. The state
+  depends on what ran earlier in the thread, not on the data, so it is not a timing channel. The earlier no-flags figures
+  here (115.7 µs verify, `bench/results/2026-11-09-p12.md`) match the slow state and were likely measured in it.
+- **Constant-time coverage differs by flag set.** BINSEC 0.11.3 cannot lift VEX instructions (`docs/assurance.md` §4.1):
+  - no target features (the checkct cells `default` and `nearcore`, the latter nearcore's profile without its flags):
+    every secret-touching probe has a verdict;
+  - nearcore's exact flags (`nearcore-exact`): 49 of 113 probes are `unknown`, 46 of them cut at VEX instructions, so the
+    NTT, `hint_step` and `response` have no verdict there; `nearcore-exact-novec` covers a different, non-vectorized binary;
+  - `+avx2` (`avx2`, `nearcore-avx2`): NTT probes only, which end `unknown` at the vector code;
+  - `+fma`, `+avx` and `x86-64-v3` on their own have no cell, and as VEX builds they can have at most the partial
+    coverage of `nearcore-exact`; `+sse4.1`, `+sse4.2` and `x86-64-v2` have no cell either (not VEX, untested).
+
+  What changes between the flag sets is branch-free instruction selection, and no crate function gains a conditional jump
+  under any of them (a count per function, not a proof; `bench/results/2026-12-05-build-flags/research/`, "Constant time").
+
+Verify always runs a 4-way code path (four Keccak states side by side, plain Rust, proved equal to the scalar verify in
+Lean); what the compiler makes of it depends on the flags, as above. On aarch64 the 4-way verify is 42 to 61 % faster than
+scalar with no flags (`bench/results/2026-11-09-p12.md`).
 
 Stack: the 4-way verify uses more stack than the scalar one did. One-shot `verify_NN` 64 / 90 / 132 KB (63 / 90 / 131 KB under fat LTO), `verifying_key_NN` 50 / 74 / 111 KB (ML-DSA-44 / 65 / 87), measured; see `src/api.rs`
 and `bench/results/2026-11-09-p13.md`. On 32-bit targets (Cortex-M4, riscv32imac) the 4-way verify executes 17 to 23 % fewer instructions than the scalar one (instruction counts under an emulator, not cycles).

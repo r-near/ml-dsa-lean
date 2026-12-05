@@ -1,0 +1,21 @@
+## lazy aws-lc, no vzeroupper shim action, run 1
+ML-DSA-65 ours keygen: 128.0 us
+shim: clock_gettime #512 xinuse=0xa2
+ML-DSA-65 ours sign-det: 557.9 us
+shim: clock_gettime #1024 xinuse=0xa2
+ML-DSA-65 ours verify: 71.6 us
+shim: clock_gettime #2048 xinuse=0xa2
+## lazy aws-lc, no vzeroupper shim action, run 2
+ML-DSA-65 ours keygen: 127.9 us
+shim: clock_gettime #512 xinuse=0xa2
+ML-DSA-65 ours sign-det: 558.0 us
+shim: clock_gettime #1024 xinuse=0xa2
+ML-DSA-65 ours verify: 71.6 us
+shim: clock_gettime #2048 xinuse=0xa2
+## lazy aws-lc, no vzeroupper shim action, run 3
+ML-DSA-65 ours keygen: 128.0 us
+shim: clock_gettime #512 xinuse=0xa2
+ML-DSA-65 ours sign-det: 557.5 us
+shim: clock_gettime #1024 xinuse=0xa2
+ML-DSA-65 ours verify: 71.9 us
+shim: clock_gettime #2048 xinuse=0xa2

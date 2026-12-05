@@ -1,0 +1,413 @@
+# xbench label: release
+# build: profile=release opt-level=3 target=x86_64-unknown-linux-gnu rustflags='' debug_assertions=false
+# rustc: rustc 1.99.1 (58cf8f9c3 2026-10-13)
+# vex build: false
+# xinuse at start: 0xa2
+# versions: aws-lc-rs 1.19.0, aws-lc-sys 0.47.0, cc 1.13.0, cmake 0.1.58, fips204 0.5.0, libcrux-ml-dsa 0.0.12, ml-dsa 0.1.2, ml-dsa-lean 0.3.0, oqs-sys 0.11.0+liboqs-0.13.0, pqcrypto-mldsa 0.1.2, mldsa-native 2.1.0 (vendored)
+# cpu: AMD EPYC 9B14 (reported 2599.998 MHz)
+# cpus_allowed: 2
+# running on cpu: 2
+# loadavg: 3.17 4.91 7.14 3/818 2808155
+# steal jiffies: 0 of 57654020
+# measured core clock: 3.40 GHz (dependent add chain)
+# avx2: true
+# backends picked at run time: libcrux-avx2, pqcrypto-avx2, liboqs-avx2, mldsa-native portable + avx2
+# interop ML-DSA-44: 1432 checks passed; byte-identical keygen and signatures (rnd = 0 and given rnd, |ctx| 0/1/255): rustcrypto, libcrux-portable, libcrux-avx2, fips204, liboqs-avx2, mldsa-native-portable, mldsa-native-avx2, aws-lc-rs (keygen; empty ctx only); cross-verify incl. pqcrypto-avx2 and pqcrypto-clean (keys and signatures from their own RNG) and aws-lc-rs (hedged, own RNG)
+# interop ML-DSA-65: 1432 checks passed; byte-identical keygen and signatures (rnd = 0 and given rnd, |ctx| 0/1/255): rustcrypto, libcrux-portable, libcrux-avx2, fips204, liboqs-avx2, mldsa-native-portable, mldsa-native-avx2, aws-lc-rs (keygen; empty ctx only); cross-verify incl. pqcrypto-avx2 and pqcrypto-clean (keys and signatures from their own RNG) and aws-lc-rs (hedged, own RNG)
+# interop ML-DSA-87: 1432 checks passed; byte-identical keygen and signatures (rnd = 0 and given rnd, |ctx| 0/1/255): rustcrypto, libcrux-portable, libcrux-avx2, fips204, liboqs-avx2, mldsa-native-portable, mldsa-native-avx2, aws-lc-rs (keygen; empty ctx only); cross-verify incl. pqcrypto-avx2 and pqcrypto-clean (keys and signatures from their own RNG) and aws-lc-rs (hedged, own RNG)
+# INTEROP OK sets=[44, 65, 87]
+# xbench label: release
+# build: profile=release opt-level=3 target=x86_64-unknown-linux-gnu rustflags='' debug_assertions=false
+# rustc: rustc 1.99.1 (58cf8f9c3 2026-10-13)
+# vex build: false
+# xinuse at start: 0xa2
+# versions: aws-lc-rs 1.19.0, aws-lc-sys 0.47.0, cc 1.13.0, cmake 0.1.58, fips204 0.5.0, libcrux-ml-dsa 0.0.12, ml-dsa 0.1.2, ml-dsa-lean 0.3.0, oqs-sys 0.11.0+liboqs-0.13.0, pqcrypto-mldsa 0.1.2, mldsa-native 2.1.0 (vendored)
+# cpu: AMD EPYC 9B14 (reported 2599.998 MHz)
+# cpus_allowed: 2
+# running on cpu: 2
+# loadavg: 3.15 4.88 7.11 3/818 2808195
+# steal jiffies: 0 of 57678129
+# measured core clock: 3.40 GHz (dependent add chain)
+# avx2: true
+# backends picked at run time: libcrux-avx2, pqcrypto-avx2, liboqs-avx2, mldsa-native portable + avx2
+# no interop gate in this process
+# inputs: 256 messages of 64 bytes, empty context, 64 keygen seeds, one key pair per set; rounds=7 lat_passes=1 round_secs=0.12 warm_secs=0.3 shuffle=2
+# contention monitor: cpu 2, hyper-thread sibling 32
+ROW	label	set	op	impl	median_ns	mean_ns	min_ns	max_ns	call_p10	call_p50	call_p90	call_p99	rounds	reps	n	sibling_busy_pct	steal_jiffies	xinuse_start	xinuse_end
+ROW	release	44	verify	mldsa-native-avx2	21934.5	21939.2	21912.6	22002.2	21570.0	21615.0	21865.0	30425.0	7	22	256	0.0	0	0xa2	0xa2
+ROW	release	44	sign-hedged	mldsa-native-avx2	64067.0	64066.4	63968.6	64148.9	29385.0	52310.0	104725.0	205601.5	7	8	256	0.0	0	0xa2	0xa2
+ROW	release	44	keygen	mldsa-native-avx2	20723.7	20734.2	20713.7	20771.1	20400.0	20500.0	20734.0	25608.3	7	91	64	0.0	0	0xa2	0xa2
+ROW	release	44	sign-det	mldsa-native-avx2	67347.9	67370.0	67336.8	67454.5	29405.0	53500.0	133685.0	210039.5	7	7	256	0.0	0	0xa2	0xa2
+ROW	release	65	sign-hedged	mldsa-native-avx2	98404.1	98451.3	98386.5	98588.7	44620.0	74745.0	183035.0	322414.0	7	5	256	0.0	0	0xa2	0xa2
+ROW	release	65	sign-det	mldsa-native-avx2	100978.1	100982.1	100867.6	101125.4	44570.0	80525.0	172655.0	322951.5	7	5	256	0.0	0	0xa2	0xa2
+ROW	release	65	verify	mldsa-native-avx2	36067.6	36079.2	36039.5	36167.9	35440.0	35515.0	36515.0	45455.5	7	13	256	0.0	0	0xa2	0xa2
+ROW	release	65	keygen	mldsa-native-avx2	36021.1	36029.6	36002.8	36064.4	35440.0	35540.0	35640.0	43903.5	7	52	64	0.0	0	0xa2	0xa2
+ROW	release	87	verify	mldsa-native-avx2	55814.9	55803.6	55757.6	55830.1	54850.0	55005.0	58325.0	64511.5	7	9	256	0.0	0	0xa2	0xa2
+ROW	release	87	keygen	mldsa-native-avx2	57035.0	57026.1	56995.0	57059.4	55892.0	56260.0	57049.0	66621.9	7	33	64	0.0	0	0xa2	0xa2
+ROW	release	87	sign-det	mldsa-native-avx2	123229.5	123123.8	122670.5	123308.8	68050.0	104625.0	193490.0	381673.5	7	4	256	0.0	0	0xa2	0xa2
+ROW	release	87	sign-hedged	mldsa-native-avx2	112367.1	112302.2	112042.9	112478.2	67925.0	91040.0	182450.0	320660.5	7	5	256	0.0	0	0xa2	0xa2
+# loadavg at end: 3.20 4.80 7.05
+# TIME DONE
+# xbench label: release
+# build: profile=release opt-level=3 target=x86_64-unknown-linux-gnu rustflags='' debug_assertions=false
+# rustc: rustc 1.99.1 (58cf8f9c3 2026-10-13)
+# vex build: false
+# xinuse at start: 0xa2
+# versions: aws-lc-rs 1.19.0, aws-lc-sys 0.47.0, cc 1.13.0, cmake 0.1.58, fips204 0.5.0, libcrux-ml-dsa 0.0.12, ml-dsa 0.1.2, ml-dsa-lean 0.3.0, oqs-sys 0.11.0+liboqs-0.13.0, pqcrypto-mldsa 0.1.2, mldsa-native 2.1.0 (vendored)
+# cpu: AMD EPYC 9B14 (reported 2599.998 MHz)
+# cpus_allowed: 2
+# running on cpu: 2
+# loadavg: 3.20 4.80 7.05 3/817 2808342
+# steal jiffies: 0 of 57786038
+# measured core clock: 3.40 GHz (dependent add chain)
+# avx2: true
+# backends picked at run time: libcrux-avx2, pqcrypto-avx2, liboqs-avx2, mldsa-native portable + avx2
+# no interop gate in this process
+# inputs: 256 messages of 64 bytes, empty context, 64 keygen seeds, one key pair per set; rounds=7 lat_passes=1 round_secs=0.12 warm_secs=0.3 shuffle=2
+# contention monitor: cpu 2, hyper-thread sibling 32
+ROW	label	set	op	impl	median_ns	mean_ns	min_ns	max_ns	call_p10	call_p50	call_p90	call_p99	rounds	reps	n	sibling_busy_pct	steal_jiffies	xinuse_start	xinuse_end
+ROW	release	44	keygen	aws-lc-rs+no-sk-export	25314.0	25309.8	25268.2	25350.2	24963.0	25070.0	25201.0	34031.7	7	75	64	0.0	0	0xa2	0xa6
+ROW	release	44	sign-rng	aws-lc-rs+cached-sk	93036.8	92492.1	90220.7	93856.2	37150.0	69875.0	183455.5	273324.0	7	19	256	0.0	0	0xa6	0xa6
+ROW	release	44	sign-rng	aws-lc-rs	110991.5	111283.5	110413.5	112358.2	56610.0	89045.0	192395.0	357206.5	7	17	256	0.0	0	0xa6	0xa6
+ROW	release	44	keygen	aws-lc-rs	25974.2	25983.0	25962.9	26013.2	24875.0	25735.0	26479.0	35110.9	7	73	64	0.0	0	0xa6	0xa6
+ROW	release	44	verify	aws-lc-rs	23556.6	23563.5	23532.9	23601.8	23040.0	23200.0	23910.0	32477.5	7	20	256	0.0	0	0xa6	0xa6
+ROW	release	44	build-sk	aws-lc-rs+key-pair	19541.6	19536.3	19512.4	19562.9	19190.0	19230.0	19315.0	28718.5	7	24	256	0.0	0	0xa6	0xa6
+ROW	release	65	keygen	aws-lc-rs+no-sk-export	43505.1	43518.7	43478.6	43573.1	42753.0	42890.0	44312.0	52038.7	7	44	64	0.0	0	0xa6	0xa6
+ROW	release	65	sign-rng	aws-lc-rs	167205.7	167008.1	163986.4	168538.5	86950.0	130160.0	275550.0	408629.0	7	12	256	0.0	0	0xa6	0xa6
+ROW	release	65	verify	aws-lc-rs	37735.4	37737.0	37685.7	37807.4	36980.0	37085.0	39170.0	46863.5	7	13	256	0.0	0	0xa6	0xa6
+ROW	release	65	sign-rng	aws-lc-rs+cached-sk	131930.5	131851.4	130106.0	133118.6	53450.0	95480.0	229315.0	381889.0	7	15	256	0.0	0	0xa6	0xa6
+ROW	release	65	build-sk	aws-lc-rs+key-pair	34072.5	34079.3	34047.1	34121.2	33470.0	33510.0	34320.0	43000.0	7	14	256	0.0	0	0xa6	0xa6
+ROW	release	65	keygen	aws-lc-rs	43954.3	43955.2	43850.4	44052.0	43263.0	43410.0	43754.0	53258.1	7	43	64	0.0	0	0xa6	0xa6
+ROW	release	87	sign-rng	aws-lc-rs	219134.7	219581.7	217473.4	221793.2	137430.0	195445.0	338840.0	516250.0	7	9	256	0.0	0	0xa6	0xa6
+ROW	release	87	build-sk	aws-lc-rs+key-pair	54787.0	54800.2	54762.6	54846.7	53820.0	53910.0	57470.0	64529.5	7	9	256	0.0	0	0xa6	0xa6
+ROW	release	87	verify	aws-lc-rs	58348.7	58371.3	58311.1	58463.9	57260.0	57460.0	60860.0	66972.0	7	9	256	0.0	0	0xa6	0xa6
+ROW	release	87	keygen	aws-lc-rs	66942.6	66949.5	66903.5	67024.7	64798.0	66020.0	69613.0	74557.4	7	29	64	0.0	0	0xa6	0xa6
+ROW	release	87	keygen	aws-lc-rs+no-sk-export	65865.3	65862.6	65761.6	66013.6	63979.0	65055.0	68901.0	74237.3	7	29	64	0.0	0	0xa6	0xa6
+ROW	release	87	sign-rng	aws-lc-rs+cached-sk	163677.3	164253.5	162780.1	166511.3	83320.0	137830.0	270765.0	401531.5	7	12	256	0.0	0	0xa6	0xa6
+# loadavg at end: 3.24 4.61 6.89
+# TIME DONE
+# xbench label: release
+# build: profile=release opt-level=3 target=x86_64-unknown-linux-gnu rustflags='' debug_assertions=false
+# rustc: rustc 1.99.1 (58cf8f9c3 2026-10-13)
+# vex build: false
+# xinuse at start: 0xa2
+# versions: aws-lc-rs 1.19.0, aws-lc-sys 0.47.0, cc 1.13.0, cmake 0.1.58, fips204 0.5.0, libcrux-ml-dsa 0.0.12, ml-dsa 0.1.2, ml-dsa-lean 0.3.0, oqs-sys 0.11.0+liboqs-0.13.0, pqcrypto-mldsa 0.1.2, mldsa-native 2.1.0 (vendored)
+# cpu: AMD EPYC 9B14 (reported 2599.998 MHz)
+# cpus_allowed: 2
+# running on cpu: 2
+# loadavg: 3.24 4.61 6.89 3/818 2808666
+# steal jiffies: 0 of 58030791
+# measured core clock: 3.40 GHz (dependent add chain)
+# avx2: true
+# backends picked at run time: libcrux-avx2, pqcrypto-avx2, liboqs-avx2, mldsa-native portable + avx2
+# no interop gate in this process
+# inputs: 256 messages of 64 bytes, empty context, 64 keygen seeds, one key pair per set; rounds=7 lat_passes=1 round_secs=0.12 warm_secs=0.3 shuffle=2
+# contention monitor: cpu 2, hyper-thread sibling 32
+ROW	label	set	op	impl	median_ns	mean_ns	min_ns	max_ns	call_p10	call_p50	call_p90	call_p99	rounds	reps	n	sibling_busy_pct	steal_jiffies	xinuse_start	xinuse_end
+ROW	release	44	verify	libcrux-avx2	40486.8	40506.3	40475.4	40554.5	39790.0	39900.0	40905.0	49470.0	7	12	256	0.0	0	0xa2	0xa2
+ROW	release	44	sign-hedged	libcrux-avx2	100384.8	100426.2	100348.0	100570.0	47310.0	82190.0	168915.0	319193.5	7	5	256	0.0	0	0xa2	0xa2
+ROW	release	44	keygen	libcrux-avx2	35095.8	35092.7	35036.9	35133.4	34277.0	34710.0	35686.0	43422.2	7	54	64	0.0	0	0xa2	0xa2
+ROW	release	44	sign-det	libcrux-avx2	105167.0	105168.3	105079.2	105306.5	47275.0	81735.0	189475.0	320511.5	7	5	256	0.0	0	0xa2	0xa2
+ROW	release	65	sign-hedged	libcrux-avx2	158432.9	158499.4	158357.4	158802.7	76575.0	117850.0	278045.0	515089.5	7	3	256	0.0	0	0xa2	0xa2
+ROW	release	65	sign-det	libcrux-avx2	162699.8	162866.0	162389.0	163566.9	76455.0	136450.0	275050.0	497453.5	7	3	256	0.0	0	0xa2	0xa2
+ROW	release	65	verify	libcrux-avx2	68322.2	68347.0	68291.6	68502.1	67010.0	67255.0	71535.0	77912.0	7	7	256	0.0	0	0xa2	0xa2
+ROW	release	65	keygen	libcrux-avx2	65564.2	65564.0	65505.0	65638.5	64370.0	64620.0	68416.0	73828.0	7	29	64	0.0	0	0xa2	0xa2
+ROW	release	87	verify	libcrux-avx2	110179.5	110160.8	109925.7	110273.7	108135.0	108855.0	116380.0	119285.5	7	5	256	0.0	0	0xa2	0xa2
+ROW	release	87	keygen	libcrux-avx2	114148.8	114162.6	114040.3	114301.4	112243.0	112750.0	120435.0	123171.1	7	17	64	0.0	0	0xa2	0xa2
+ROW	release	87	sign-det	libcrux-avx2	219637.5	219628.3	219334.9	219853.8	124075.0	184140.0	339570.0	654310.0	7	3	256	0.0	0	0xa2	0xa2
+ROW	release	87	sign-hedged	libcrux-avx2	201401.2	201427.9	201263.6	201678.2	123765.0	163935.0	312440.0	560969.5	7	3	256	0.0	0	0xa2	0xa2
+# loadavg at end: 3.25 4.52 6.81
+# TIME DONE
+# xbench label: release
+# build: profile=release opt-level=3 target=x86_64-unknown-linux-gnu rustflags='' debug_assertions=false
+# rustc: rustc 1.99.1 (58cf8f9c3 2026-10-13)
+# vex build: false
+# xinuse at start: 0xa2
+# versions: aws-lc-rs 1.19.0, aws-lc-sys 0.47.0, cc 1.13.0, cmake 0.1.58, fips204 0.5.0, libcrux-ml-dsa 0.0.12, ml-dsa 0.1.2, ml-dsa-lean 0.3.0, oqs-sys 0.11.0+liboqs-0.13.0, pqcrypto-mldsa 0.1.2, mldsa-native 2.1.0 (vendored)
+# cpu: AMD EPYC 9B14 (reported 2599.998 MHz)
+# cpus_allowed: 2
+# running on cpu: 2
+# loadavg: 3.25 4.52 6.81 3/818 2808817
+# steal jiffies: 0 of 58144041
+# measured core clock: 3.40 GHz (dependent add chain)
+# avx2: true
+# backends picked at run time: libcrux-avx2, pqcrypto-avx2, liboqs-avx2, mldsa-native portable + avx2
+# no interop gate in this process
+# inputs: 256 messages of 64 bytes, empty context, 64 keygen seeds, one key pair per set; rounds=7 lat_passes=1 round_secs=0.12 warm_secs=0.3 shuffle=2
+# contention monitor: cpu 2, hyper-thread sibling 32
+ROW	label	set	op	impl	median_ns	mean_ns	min_ns	max_ns	call_p10	call_p50	call_p90	call_p99	rounds	reps	n	sibling_busy_pct	steal_jiffies	xinuse_start	xinuse_end
+ROW	release	44	verify	fips204+cached-vk	87414.3	87419.3	87345.1	87516.8	85670.0	86050.0	90650.0	96533.0	7	6	256	0.0	0	0xa2	0xa2
+ROW	release	44	sign-hedged	fips204	409932.2	409881.0	409240.1	410217.8	174000.0	322385.0	675185.0	1407387.5	7	2	256	0.0	0	0xa2	0xa2
+ROW	release	44	sign-det	fips204	430759.7	431204.7	430475.8	432919.0	173005.0	323905.0	826070.0	1411208.0	7	2	256	0.0	0	0xa2	0xa2
+ROW	release	44	keygen	fips204	177850.8	177884.0	177675.0	178089.9	174070.0	175520.0	184144.3	185953.1	7	11	64	0.0	0	0xa2	0xa2
+ROW	release	44	sign-hedged	fips204+cached-sk	377152.4	377021.1	376467.7	377466.8	140375.0	289490.0	646930.0	1376296.9	7	2	256	0.0	0	0xa2	0xa2
+ROW	release	44	verify	fips204	105265.8	105303.1	105160.0	105472.6	103270.0	103620.0	111910.0	120838.5	7	5	256	0.0	0	0xa2	0xa2
+ROW	release	44	sign-det	fips204+cached-sk	397413.1	397569.1	397326.6	397856.5	141155.0	290495.0	787855.0	1380073.0	7	2	256	0.0	0	0xa2	0xa2
+ROW	release	65	sign-hedged	fips204	642979.1	643151.7	642455.3	644021.1	261590.0	457270.0	1225090.0	2288480.0	7	1	256	0.0	0	0xa2	0xa2
+ROW	release	65	sign-det	fips204	662402.4	662224.7	661857.1	662561.1	260780.0	546255.0	1185040.0	2229338.5	7	1	256	0.0	0	0xa2	0xa2
+ROW	release	65	sign-hedged	fips204+cached-sk	597863.1	598267.1	597775.2	599040.3	214865.0	412845.0	1187019.5	2240339.5	7	1	256	0.0	0	0xa2	0xa2
+ROW	release	65	verify	fips204	171310.2	171260.6	171059.7	171439.7	168200.0	168805.0	178260.0	182840.0	7	3	256	0.0	0	0xa2	0xa2
+ROW	release	65	verify	fips204+cached-vk	145993.7	146023.7	145892.5	146195.4	143385.0	144140.0	152910.0	156654.5	7	4	256	0.0	0	0xa2	0xa2
+ROW	release	65	keygen	fips204	289139.5	289255.4	289046.7	289578.9	284071.0	286315.0	298151.0	306456.9	7	7	64	0.0	0	0xa2	0xa2
+ROW	release	65	sign-det	fips204+cached-sk	617889.1	617941.0	617555.7	618584.1	214455.0	498520.0	1137705.0	2186093.5	7	1	256	0.0	0	0xa2	0xa2
+ROW	release	87	sign-hedged	fips204+cached-sk	678340.5	678335.2	677409.9	679161.6	336470.0	484850.0	1155335.0	2280856.5	7	1	256	0.0	0	0xa2	0xa2
+ROW	release	87	keygen	fips204	419905.9	420094.7	419779.5	420528.7	412938.0	418455.0	429058.0	431449.6	7	5	64	0.0	0	0xa2	0xa2
+ROW	release	87	sign-hedged	fips204	740626.9	740632.5	739945.2	741244.6	397000.0	543405.0	1214140.0	2345849.5	7	1	256	0.0	0	0xa2	0xa2
+ROW	release	87	sign-det	fips204	821839.1	821803.9	821014.7	822727.9	400225.0	674040.0	1350030.0	2768521.0	7	1	256	0.0	0	0xa2	0xa2
+ROW	release	87	verify	fips204	281553.1	281672.0	281379.8	282301.1	276860.0	278700.0	290335.0	303643.5	7	2	256	0.0	0	0xa2	0xa2
+ROW	release	87	verify	fips204+cached-vk	249124.2	249237.5	248834.4	249651.2	244990.0	246720.0	256305.0	259342.5	7	2	256	0.0	0	0xa2	0xa2
+ROW	release	87	sign-det	fips204+cached-sk	759068.9	759438.2	758805.1	760271.6	339065.0	611380.0	1285935.0	2702482.0	7	1	256	0.0	0	0xa2	0xa2
+# loadavg at end: 3.20 4.34 6.65
+# TIME DONE
+# xbench label: release
+# build: profile=release opt-level=3 target=x86_64-unknown-linux-gnu rustflags='' debug_assertions=false
+# rustc: rustc 1.99.1 (58cf8f9c3 2026-10-13)
+# vex build: false
+# xinuse at start: 0xa2
+# versions: aws-lc-rs 1.19.0, aws-lc-sys 0.47.0, cc 1.13.0, cmake 0.1.58, fips204 0.5.0, libcrux-ml-dsa 0.0.12, ml-dsa 0.1.2, ml-dsa-lean 0.3.0, oqs-sys 0.11.0+liboqs-0.13.0, pqcrypto-mldsa 0.1.2, mldsa-native 2.1.0 (vendored)
+# cpu: AMD EPYC 9B14 (reported 2599.998 MHz)
+# cpus_allowed: 2
+# running on cpu: 2
+# loadavg: 3.20 4.34 6.65 3/817 2809127
+# steal jiffies: 0 of 58377403
+# measured core clock: 3.40 GHz (dependent add chain)
+# avx2: true
+# backends picked at run time: libcrux-avx2, pqcrypto-avx2, liboqs-avx2, mldsa-native portable + avx2
+# no interop gate in this process
+# inputs: 256 messages of 64 bytes, empty context, 64 keygen seeds, one key pair per set; rounds=7 lat_passes=1 round_secs=0.12 warm_secs=0.3 shuffle=2
+# contention monitor: cpu 2, hyper-thread sibling 32
+ROW	label	set	op	impl	median_ns	mean_ns	min_ns	max_ns	call_p10	call_p50	call_p90	call_p99	rounds	reps	n	sibling_busy_pct	steal_jiffies	xinuse_start	xinuse_end
+ROW	release	44	verify	libcrux-portable	77110.5	77085.9	76989.5	77148.9	75650.0	75850.0	81380.0	87591.5	7	7	256	0.0	0	0xa2	0xa2
+ROW	release	44	sign-hedged	libcrux-portable	302513.5	302541.3	302233.7	302915.4	121775.0	236880.0	504845.0	1064895.5	7	2	256	0.0	0	0xa2	0xa2
+ROW	release	44	keygen	libcrux-portable	71388.0	71405.2	71353.5	71531.2	70149.0	70560.0	75713.0	80821.7	7	27	64	0.0	0	0xa2	0xa2
+ROW	release	44	sign-det	libcrux-portable	318047.1	318148.9	317956.2	318489.0	122345.0	238120.0	611390.0	1065564.0	7	2	256	0.0	0	0xa2	0xa2
+ROW	release	65	sign-hedged	libcrux-portable	492970.2	493174.8	492730.6	494245.8	192340.0	351840.0	953135.0	1790841.5	7	1	256	0.0	0	0xa2	0xa2
+ROW	release	65	sign-det	libcrux-portable	508388.5	508408.3	507986.0	509059.6	190690.0	413590.0	912620.0	1739302.0	7	1	256	0.0	0	0xa2	0xa2
+ROW	release	65	verify	libcrux-portable	130002.2	130105.0	129924.2	130460.3	127620.0	128019.5	136560.0	141138.0	7	4	256	0.0	0	0xa2	0xa2
+ROW	release	65	keygen	libcrux-portable	140847.3	140895.7	140553.5	141315.0	138305.0	138840.0	147364.0	150424.6	7	14	64	0.0	0	0xa2	0xa2
+ROW	release	87	verify	libcrux-portable	209009.4	209065.2	208804.7	209445.5	205450.0	206690.0	217730.0	222258.5	7	3	256	0.0	0	0xa2	0xa2
+ROW	release	87	keygen	libcrux-portable	205535.2	205600.7	205432.7	205897.1	201064.0	203195.0	214011.0	216012.2	7	10	64	0.0	0	0xa2	0xa2
+ROW	release	87	sign-det	libcrux-portable	635591.7	635583.1	634819.3	636265.0	291800.0	517415.0	1067545.0	2214241.0	7	1	256	0.0	0	0xa2	0xa2
+ROW	release	87	sign-hedged	libcrux-portable	569792.1	569868.8	569162.9	570634.7	290795.0	418620.0	954354.5	1879060.4	7	1	256	0.0	0	0xa2	0xa2
+# loadavg at end: 3.30 4.29 6.59
+# TIME DONE
+# xbench label: release
+# build: profile=release opt-level=3 target=x86_64-unknown-linux-gnu rustflags='' debug_assertions=false
+# rustc: rustc 1.99.1 (58cf8f9c3 2026-10-13)
+# vex build: false
+# xinuse at start: 0xa2
+# versions: aws-lc-rs 1.19.0, aws-lc-sys 0.47.0, cc 1.13.0, cmake 0.1.58, fips204 0.5.0, libcrux-ml-dsa 0.0.12, ml-dsa 0.1.2, ml-dsa-lean 0.3.0, oqs-sys 0.11.0+liboqs-0.13.0, pqcrypto-mldsa 0.1.2, mldsa-native 2.1.0 (vendored)
+# cpu: AMD EPYC 9B14 (reported 2599.998 MHz)
+# cpus_allowed: 2
+# running on cpu: 2
+# loadavg: 3.30 4.29 6.59 4/815 2809298
+# steal jiffies: 0 of 58503353
+# measured core clock: 3.40 GHz (dependent add chain)
+# avx2: true
+# backends picked at run time: libcrux-avx2, pqcrypto-avx2, liboqs-avx2, mldsa-native portable + avx2
+# no interop gate in this process
+# inputs: 256 messages of 64 bytes, empty context, 64 keygen seeds, one key pair per set; rounds=7 lat_passes=1 round_secs=0.12 warm_secs=0.3 shuffle=2
+# contention monitor: cpu 2, hyper-thread sibling 32
+ROW	label	set	op	impl	median_ns	mean_ns	min_ns	max_ns	call_p10	call_p50	call_p90	call_p99	rounds	reps	n	sibling_busy_pct	steal_jiffies	xinuse_start	xinuse_end
+ROW	release	44	verify	pqcrypto-avx2	23149.2	23150.4	23129.0	23179.1	22720.0	22780.0	23460.0	32083.5	7	21	256	0.0	0	0xa2	0xa2
+ROW	release	44	sign-rng	pqcrypto-avx2	64238.9	63978.4	63272.9	64433.1	28915.0	50525.0	119695.0	197658.0	7	28	256	0.0	0	0xa2	0xa2
+ROW	release	44	keygen	pqcrypto-avx2	21544.0	21542.9	21510.8	21567.9	20977.0	21295.0	21832.0	25914.3	7	88	64	0.0	0	0xa2	0xa2
+ROW	release	65	sign-rng	pqcrypto-avx2	103150.5	103362.7	102809.0	104073.5	44760.0	87335.0	188800.0	366504.0	7	19	256	0.0	0	0xa2	0xa2
+ROW	release	65	verify	pqcrypto-avx2	37049.2	37058.5	37015.3	37148.0	36420.0	36510.0	37470.0	46064.0	7	13	256	0.0	0	0xa2	0xa2
+ROW	release	65	keygen	pqcrypto-avx2	36776.9	36787.5	36765.2	36827.4	36130.0	36260.0	37018.0	45682.1	7	51	64	0.0	0	0xa2	0xa2
+ROW	release	87	verify	pqcrypto-avx2	57461.0	57471.4	57424.1	57513.7	56475.0	56605.0	60040.0	68214.5	7	9	256	0.0	0	0xa2	0xa2
+ROW	release	87	keygen	pqcrypto-avx2	57508.3	57577.8	57448.8	57868.5	56443.0	56730.0	66669.0	70368.0	7	33	64	0.0	0	0xa2	0xa2
+ROW	release	87	sign-rng	pqcrypto-avx2	118876.1	118667.2	117031.7	119902.3	67060.0	108175.0	206225.0	285036.0	7	17	256	0.0	0	0xa2	0xa2
+# loadavg at end: 3.20 4.19 6.49
+# TIME DONE
+# xbench label: release
+# build: profile=release opt-level=3 target=x86_64-unknown-linux-gnu rustflags='' debug_assertions=false
+# rustc: rustc 1.99.1 (58cf8f9c3 2026-10-13)
+# vex build: false
+# xinuse at start: 0xa2
+# versions: aws-lc-rs 1.19.0, aws-lc-sys 0.47.0, cc 1.13.0, cmake 0.1.58, fips204 0.5.0, libcrux-ml-dsa 0.0.12, ml-dsa 0.1.2, ml-dsa-lean 0.3.0, oqs-sys 0.11.0+liboqs-0.13.0, pqcrypto-mldsa 0.1.2, mldsa-native 2.1.0 (vendored)
+# cpu: AMD EPYC 9B14 (reported 2599.998 MHz)
+# cpus_allowed: 2
+# running on cpu: 2
+# loadavg: 3.20 4.19 6.49 3/812 2809473
+# steal jiffies: 0 of 58634637
+# measured core clock: 3.40 GHz (dependent add chain)
+# avx2: true
+# backends picked at run time: libcrux-avx2, pqcrypto-avx2, liboqs-avx2, mldsa-native portable + avx2
+# no interop gate in this process
+# inputs: 256 messages of 64 bytes, empty context, 64 keygen seeds, one key pair per set; rounds=7 lat_passes=1 round_secs=0.12 warm_secs=0.3 shuffle=2
+# contention monitor: cpu 2, hyper-thread sibling 32
+ROW	label	set	op	impl	median_ns	mean_ns	min_ns	max_ns	call_p10	call_p50	call_p90	call_p99	rounds	reps	n	sibling_busy_pct	steal_jiffies	xinuse_start	xinuse_end
+ROW	release	44	verify	mldsa-native-portable	74683.5	74724.7	74628.2	74924.8	73400.0	73620.0	77775.0	83945.0	7	7	256	0.0	0	0xa2	0xa2
+ROW	release	44	sign-hedged	mldsa-native-portable	296857.2	296919.3	296349.9	297356.9	128485.0	241130.0	490845.0	983884.0	7	2	256	0.0	0	0xa2	0xa2
+ROW	release	44	keygen	mldsa-native-portable	65238.4	65270.8	65202.2	65425.5	63577.0	64435.0	68322.0	75676.9	7	29	64	0.0	0	0xa2	0xa2
+ROW	release	44	sign-det	mldsa-native-portable	313164.5	313159.3	312912.3	313460.8	128695.0	246450.0	616700.0	1015491.5	7	2	256	0.0	0	0xa2	0xa2
+ROW	release	65	sign-hedged	mldsa-native-portable	458068.1	458061.0	457846.5	458249.7	189735.0	339595.0	887850.0	1549767.0	7	2	256	0.0	0	0xa2	0xa2
+ROW	release	65	sign-det	mldsa-native-portable	470384.2	470359.6	468980.0	471905.9	188850.0	365450.0	857475.0	1624935.5	7	1	256	0.0	0	0xa2	0xa2
+ROW	release	65	verify	mldsa-native-portable	116409.3	116442.2	116321.8	116621.9	114410.0	114835.0	122810.0	127088.5	7	5	256	0.0	0	0xa2	0xa2
+ROW	release	65	keygen	mldsa-native-portable	121235.8	121254.3	121153.6	121427.4	119069.0	119660.0	126927.0	129207.0	7	16	64	0.0	0	0xa2	0xa2
+ROW	release	87	verify	mldsa-native-portable	187152.8	187188.6	186918.4	187493.1	184115.0	185050.0	194555.0	200007.0	7	3	256	0.0	0	0xa2	0xa2
+ROW	release	87	keygen	mldsa-native-portable	177581.2	177600.4	177264.7	178070.5	174880.0	175345.0	185115.0	187894.3	7	11	64	0.0	0	0xa2	0xa2
+ROW	release	87	sign-det	mldsa-native-portable	570762.7	570705.8	570116.3	571358.6	283425.0	482095.0	935155.0	1928608.5	7	1	256	0.0	0	0xa2	0xa2
+ROW	release	87	sign-hedged	mldsa-native-portable	514359.2	514585.2	513972.7	515271.1	283825.0	411755.0	862255.0	1606843.0	7	1	256	0.0	0	0xa2	0xa2
+# loadavg at end: 3.20 4.12 6.42
+# TIME DONE
+# xbench label: release
+# build: profile=release opt-level=3 target=x86_64-unknown-linux-gnu rustflags='' debug_assertions=false
+# rustc: rustc 1.99.1 (58cf8f9c3 2026-10-13)
+# vex build: false
+# xinuse at start: 0xa2
+# versions: aws-lc-rs 1.19.0, aws-lc-sys 0.47.0, cc 1.13.0, cmake 0.1.58, fips204 0.5.0, libcrux-ml-dsa 0.0.12, ml-dsa 0.1.2, ml-dsa-lean 0.3.0, oqs-sys 0.11.0+liboqs-0.13.0, pqcrypto-mldsa 0.1.2, mldsa-native 2.1.0 (vendored)
+# cpu: AMD EPYC 9B14 (reported 2599.998 MHz)
+# cpus_allowed: 2
+# running on cpu: 2
+# loadavg: 3.20 4.12 6.42 3/814 2809676
+# steal jiffies: 0 of 58761756
+# measured core clock: 3.40 GHz (dependent add chain)
+# avx2: true
+# backends picked at run time: libcrux-avx2, pqcrypto-avx2, liboqs-avx2, mldsa-native portable + avx2
+# no interop gate in this process
+# inputs: 256 messages of 64 bytes, empty context, 64 keygen seeds, one key pair per set; rounds=7 lat_passes=1 round_secs=0.12 warm_secs=0.3 shuffle=2
+# contention monitor: cpu 2, hyper-thread sibling 32
+ROW	label	set	op	impl	median_ns	mean_ns	min_ns	max_ns	call_p10	call_p50	call_p90	call_p99	rounds	reps	n	sibling_busy_pct	steal_jiffies	xinuse_start	xinuse_end
+ROW	release	44	verify	liboqs-avx2	23604.4	23615.7	23589.3	23665.1	23220.0	23270.0	23700.0	32640.0	7	20	256	0.0	0	0xa2	0xa2
+ROW	release	44	sign-hedged	liboqs-avx2	61632.5	61658.5	61611.4	61768.4	29825.0	49910.0	98315.0	196656.5	7	8	256	0.0	0	0xa2	0xa2
+ROW	release	44	keygen	liboqs-avx2	23356.8	23361.8	23326.5	23399.4	22533.0	23115.0	23264.0	42951.4	7	81	64	0.0	0	0xa2	0xa2
+ROW	release	44	sign-det	liboqs-avx2	64560.6	64576.3	64491.8	64675.2	29770.0	51655.0	120855.0	195999.0	7	8	256	0.0	0	0xa2	0xa2
+ROW	release	65	sign-hedged	liboqs-avx2	98546.1	98560.1	98522.9	98632.7	47600.0	75445.0	176820.0	313168.5	7	5	256	0.0	0	0xa2	0xa2
+ROW	release	65	sign-det	liboqs-avx2	100926.7	100952.9	100874.2	101052.3	47575.0	83820.0	170685.0	307656.5	7	5	256	0.0	0	0xa2	0xa2
+ROW	release	65	verify	liboqs-avx2	39966.8	39975.3	39940.5	40039.1	39220.0	39440.0	40435.0	49498.5	7	12	256	0.0	0	0xa2	0xa2
+ROW	release	65	keygen	liboqs-avx2	41122.3	41123.3	41041.4	41198.8	40403.0	40585.0	41597.0	49716.9	7	46	64	0.0	0	0xa2	0xa2
+ROW	release	87	verify	liboqs-avx2	64190.4	64186.6	64120.2	64275.9	63095.0	63270.0	66780.0	72298.0	7	8	256	0.0	0	0xa2	0xa2
+ROW	release	87	keygen	liboqs-avx2	65905.2	65912.0	65872.8	65999.6	64509.0	65080.0	68551.0	73883.5	7	29	64	0.0	0	0xa2	0xa2
+ROW	release	87	sign-det	liboqs-avx2	130132.9	130152.7	130039.0	130350.4	76220.0	111370.0	199540.0	380464.0	7	4	256	0.0	0	0xa2	0xa2
+ROW	release	87	sign-hedged	liboqs-avx2	119803.6	119835.5	119729.3	120022.1	76210.0	102650.0	187315.0	320266.5	7	4	256	0.0	0	0xa2	0xa2
+# loadavg at end: 3.16 4.07 6.36
+# TIME DONE
+# xbench label: release
+# build: profile=release opt-level=3 target=x86_64-unknown-linux-gnu rustflags='' debug_assertions=false
+# rustc: rustc 1.99.1 (58cf8f9c3 2026-10-13)
+# vex build: false
+# xinuse at start: 0xa2
+# versions: aws-lc-rs 1.19.0, aws-lc-sys 0.47.0, cc 1.13.0, cmake 0.1.58, fips204 0.5.0, libcrux-ml-dsa 0.0.12, ml-dsa 0.1.2, ml-dsa-lean 0.3.0, oqs-sys 0.11.0+liboqs-0.13.0, pqcrypto-mldsa 0.1.2, mldsa-native 2.1.0 (vendored)
+# cpu: AMD EPYC 9B14 (reported 2599.998 MHz)
+# cpus_allowed: 2
+# running on cpu: 2
+# loadavg: 3.16 4.07 6.36 3/814 2809823
+# steal jiffies: 0 of 58869794
+# measured core clock: 3.40 GHz (dependent add chain)
+# avx2: true
+# backends picked at run time: libcrux-avx2, pqcrypto-avx2, liboqs-avx2, mldsa-native portable + avx2
+# no interop gate in this process
+# inputs: 256 messages of 64 bytes, empty context, 64 keygen seeds, one key pair per set; rounds=7 lat_passes=1 round_secs=0.12 warm_secs=0.3 shuffle=2
+# contention monitor: cpu 2, hyper-thread sibling 32
+ROW	label	set	op	impl	median_ns	mean_ns	min_ns	max_ns	call_p10	call_p50	call_p90	call_p99	rounds	reps	n	sibling_busy_pct	steal_jiffies	xinuse_start	xinuse_end
+ROW	release	44	verify	pqcrypto-clean	98148.0	98161.2	98076.9	98263.1	96465.0	96770.0	103505.0	106553.5	7	5	256	0.0	0	0xa2	0xa2
+ROW	release	44	sign-rng	pqcrypto-clean	402986.4	406352.2	393129.7	421998.0	164510.0	365875.0	800865.0	1545626.0	7	5	256	0.0	0	0xa2	0xa2
+ROW	release	44	keygen	pqcrypto-clean	87602.0	87605.1	87522.0	87730.0	85629.0	86615.0	93668.0	96272.9	7	22	64	0.0	0	0xa2	0xa2
+ROW	release	65	sign-rng	pqcrypto-clean	643755.8	654438.4	637179.4	679773.2	246850.0	548675.0	1222835.0	2177105.5	7	3	256	0.0	0	0xa2	0xa2
+ROW	release	65	verify	pqcrypto-clean	157725.6	157818.0	157657.7	158076.5	155170.0	155585.0	164595.0	169228.5	7	3	256	0.0	0	0xa2	0xa2
+ROW	release	65	keygen	pqcrypto-clean	159633.0	159647.3	159405.9	159874.1	156830.0	157425.0	166591.0	171243.7	7	12	64	0.0	0	0xa2	0xa2
+ROW	release	87	verify	pqcrypto-clean	253527.4	253331.2	252847.2	253762.9	248900.0	250265.0	261300.0	265486.5	7	2	256	0.0	0	0xa2	0xa2
+ROW	release	87	keygen	pqcrypto-clean	237736.4	237842.8	237621.5	238359.8	233412.7	235640.0	246731.0	259332.0	7	8	64	0.0	0	0xa2	0xa2
+ROW	release	87	sign-rng	pqcrypto-clean	789647.4	786126.8	744483.7	811247.4	376175.0	650595.0	1287020.0	2432309.0	7	3	256	0.0	0	0xa2	0xa2
+# loadavg at end: 3.10 3.98 6.27
+# TIME DONE
+# xbench label: release
+# build: profile=release opt-level=3 target=x86_64-unknown-linux-gnu rustflags='' debug_assertions=false
+# rustc: rustc 1.99.1 (58cf8f9c3 2026-10-13)
+# vex build: false
+# xinuse at start: 0xa2
+# versions: aws-lc-rs 1.19.0, aws-lc-sys 0.47.0, cc 1.13.0, cmake 0.1.58, fips204 0.5.0, libcrux-ml-dsa 0.0.12, ml-dsa 0.1.2, ml-dsa-lean 0.3.0, oqs-sys 0.11.0+liboqs-0.13.0, pqcrypto-mldsa 0.1.2, mldsa-native 2.1.0 (vendored)
+# cpu: AMD EPYC 9B14 (reported 2599.998 MHz)
+# cpus_allowed: 2
+# running on cpu: 2
+# loadavg: 3.10 3.98 6.27 3/814 2810014
+# steal jiffies: 0 of 59015283
+# measured core clock: 3.40 GHz (dependent add chain)
+# avx2: true
+# backends picked at run time: libcrux-avx2, pqcrypto-avx2, liboqs-avx2, mldsa-native portable + avx2
+# no interop gate in this process
+# inputs: 256 messages of 64 bytes, empty context, 64 keygen seeds, one key pair per set; rounds=7 lat_passes=1 round_secs=0.12 warm_secs=0.3 shuffle=2
+# contention monitor: cpu 2, hyper-thread sibling 32
+ROW	label	set	op	impl	median_ns	mean_ns	min_ns	max_ns	call_p10	call_p50	call_p90	call_p99	rounds	reps	n	sibling_busy_pct	steal_jiffies	xinuse_start	xinuse_end
+ROW	release	44	sign-hedged	rustcrypto	833757.8	833940.4	833439.8	834737.8	329255.0	641000.0	1405625.0	2986452.0	7	1	256	0.0	0	0xa2	0xa2
+ROW	release	44	keygen	rustcrypto+seed-only	203827.7	203822.1	203666.5	204046.7	200496.0	201270.0	213992.0	229354.6	7	10	64	0.0	0	0xa2	0xa2
+ROW	release	44	sign-hedged	rustcrypto+cached-sk	725524.3	725740.2	725237.2	726493.6	220610.0	533900.0	1295140.0	2867353.0	7	1	256	0.0	0	0xa2	0xa2
+ROW	release	44	sign-det	rustcrypto+cached-sk	769814.5	769800.5	769528.1	770193.2	221475.0	536975.0	1595285.0	2872333.0	7	1	256	0.0	0	0xa2	0xa2
+ROW	release	44	verify	rustcrypto	159237.4	159292.1	159142.1	159605.3	156665.0	157140.0	165975.0	170764.0	7	3	256	0.0	0	0xa2	0xa2
+ROW	release	44	verify	rustcrypto+cached-vk	96164.1	96190.1	96097.5	96305.6	94615.5	94900.0	102530.0	105327.0	7	5	256	0.0	0	0xa2	0xa2
+ROW	release	44	keygen	rustcrypto	222496.1	222477.9	222193.6	222772.0	219030.0	219595.0	230078.0	233887.7	7	9	64	0.0	0	0xa2	0xa2
+ROW	release	44	sign-det	rustcrypto	878726.4	878661.8	878111.9	879143.2	327305.0	642040.0	1709975.0	2984816.5	7	1	256	0.0	0	0xa2	0xa2
+ROW	release	65	sign-det	rustcrypto+cached-sk	1195361.8	1195450.2	1194707.7	1196061.5	309595.0	945995.0	2327200.0	4656987.0	7	1	256	0.0	0	0xa2	0xa2
+ROW	release	65	verify	rustcrypto+cached-vk	135799.3	135866.4	135777.6	136008.9	133650.0	134045.0	142240.0	146744.0	7	4	256	0.0	0	0xa2	0xa2
+ROW	release	65	keygen	rustcrypto+seed-only	327786.6	327786.6	327366.7	328197.3	322650.0	324730.0	336670.0	339074.0	7	6	64	0.0	0	0xa2	0xa2
+ROW	release	65	sign-det	rustcrypto	1363756.4	1363594.4	1362923.3	1363986.0	479110.0	1112950.0	2495860.0	4818157.5	7	1	256	0.0	0	0xa2	0xa2
+ROW	release	65	verify	rustcrypto	245004.6	245113.7	244887.5	245528.3	241120.0	242135.0	253360.0	255744.0	7	2	256	0.0	0	0xa2	0xa2
+ROW	release	65	sign-hedged	rustcrypto+cached-sk	1152488.2	1152640.4	1152032.8	1153578.8	311145.0	741315.0	2439000.0	4772023.0	7	1	256	0.0	0	0xa2	0xa2
+ROW	release	65	sign-hedged	rustcrypto	1321007.6	1321124.4	1320715.9	1321764.3	483165.0	911285.0	2611785.0	4937953.5	7	1	256	0.0	0	0xa2	0xa2
+ROW	release	65	keygen	rustcrypto	356331.9	356472.4	356179.2	357129.9	350848.0	353165.0	363816.0	366563.3	7	6	64	0.0	0	0xa2	0xa2
+ROW	release	87	verify	rustcrypto+cached-vk	198875.0	198841.7	198673.1	199007.2	195680.0	196409.5	206740.0	209904.0	7	3	256	0.0	0	0xa2	0xa2
+ROW	release	87	sign-det	rustcrypto	1663878.6	1663915.3	1662950.3	1664845.7	705590.0	1321505.0	2859580.0	6144388.4	7	1	256	0.0	0	0xa2	0xa2
+ROW	release	87	sign-det	rustcrypto+cached-sk	1400396.2	1400490.5	1399886.2	1401267.0	438210.0	1058180.0	2601855.0	5874243.5	7	1	256	0.0	0	0xa2	0xa2
+ROW	release	87	keygen	rustcrypto+seed-only	476923.3	477049.6	476579.2	477664.3	470579.0	478059.5	491649.0	509941.5	7	4	64	0.0	0	0xa2	0xa2
+ROW	release	87	verify	rustcrypto	380247.0	380319.1	380009.4	380631.6	374380.0	378380.0	387840.0	391554.5	7	2	256	0.0	0	0xa2	0xa2
+ROW	release	87	keygen	rustcrypto	513288.2	513491.6	513064.2	514221.7	505583.0	513995.0	519041.0	528552.5	7	4	64	0.0	0	0xa2	0xa2
+ROW	release	87	sign-hedged	rustcrypto+cached-sk	1213835.5	1213528.2	1212202.1	1214475.1	437565.0	756805.0	2309950.0	4912469.5	7	1	256	0.0	0	0xa2	0xa2
+ROW	release	87	sign-hedged	rustcrypto	1477292.4	1477630.2	1476870.7	1479482.0	705925.0	1018680.0	2560625.0	5151326.0	7	1	256	0.0	0	0xa2	0xa2
+# loadavg at end: 3.13 3.84 6.09
+# TIME DONE
+# xbench label: release
+# build: profile=release opt-level=3 target=x86_64-unknown-linux-gnu rustflags='' debug_assertions=false
+# rustc: rustc 1.99.1 (58cf8f9c3 2026-10-13)
+# vex build: false
+# xinuse at start: 0xa2
+# versions: aws-lc-rs 1.19.0, aws-lc-sys 0.47.0, cc 1.13.0, cmake 0.1.58, fips204 0.5.0, libcrux-ml-dsa 0.0.12, ml-dsa 0.1.2, ml-dsa-lean 0.3.0, oqs-sys 0.11.0+liboqs-0.13.0, pqcrypto-mldsa 0.1.2, mldsa-native 2.1.0 (vendored)
+# cpu: AMD EPYC 9B14 (reported 2599.998 MHz)
+# cpus_allowed: 2
+# running on cpu: 2
+# loadavg: 3.13 3.84 6.09 3/814 2810465
+# steal jiffies: 0 of 59354096
+# measured core clock: 3.40 GHz (dependent add chain)
+# avx2: true
+# backends picked at run time: libcrux-avx2, pqcrypto-avx2, liboqs-avx2, mldsa-native portable + avx2
+# no interop gate in this process
+# inputs: 256 messages of 64 bytes, empty context, 64 keygen seeds, one key pair per set; rounds=7 lat_passes=1 round_secs=0.12 warm_secs=0.3 shuffle=2
+# contention monitor: cpu 2, hyper-thread sibling 32
+ROW	label	set	op	impl	median_ns	mean_ns	min_ns	max_ns	call_p10	call_p50	call_p90	call_p99	rounds	reps	n	sibling_busy_pct	steal_jiffies	xinuse_start	xinuse_end
+ROW	release	44	sign-det	ours+prepared-sk	307308.2	307320.2	307018.0	307516.4	84835.0	218140.0	651235.0	1154158.0	7	2	256	0.0	0	0xa2	0xa2
+ROW	release	44	sign-hedged	ours+prepared-sk	288054.5	288199.0	287978.7	288730.3	84605.5	214840.0	525830.0	1150772.0	7	2	256	0.0	0	0xa2	0xa2
+ROW	release	44	build-vk	ours+verifying-key	30334.6	30328.9	30286.6	30399.2	29850.0	29940.0	33890.0	40348.5	7	16	256	0.0	0	0xa2	0xa2
+ROW	release	44	sign-rng	ours+prepared-sk	293769.3	294977.5	286635.8	301711.4	84715.0	207870.0	546000.0	1035706.4	7	7	256	0.0	0	0xa2	0xa2
+ROW	release	44	sign-hedged	ours	325743.9	326259.9	325503.3	329370.7	121490.0	250835.0	551800.0	1182531.5	7	2	256	0.0	0	0xa2	0xa2
+ROW	release	44	verify	ours	48408.5	48454.6	48363.9	48690.0	47720.0	47895.0	51110.0	56769.0	7	10	256	0.0	0	0xa2	0xa2
+ROW	release	44	keygen	ours	67579.4	67608.8	67561.4	67706.4	65699.0	66660.0	69904.0	77620.5	7	28	64	0.0	0	0xa2	0xa2
+ROW	release	44	sign-rng	ours	332149.4	331784.7	322635.2	342408.3	124175.0	250895.0	663890.0	1099250.5	7	6	256	0.0	0	0xa2	0xa2
+ROW	release	44	build-sk	ours+signing-key	37375.6	37390.0	37354.5	37469.1	36710.0	36800.0	37195.0	46678.0	7	13	256	0.0	0	0xa2	0xa2
+ROW	release	44	verify	ours+prepared-vk	17946.3	17960.6	17943.9	17995.3	17600.0	17710.0	17835.0	25551.0	7	26	256	0.0	0	0xa2	0xa2
+ROW	release	44	sign-det	ours	344883.0	344834.5	344459.7	345133.3	121935.0	252110.0	683935.0	1197546.5	7	2	256	0.0	0	0xa2	0xa2
+ROW	release	65	keygen	ours	127904.7	128072.3	127774.4	128962.6	125252.0	126225.0	135251.0	137980.1	7	15	64	0.0	0	0xa2	0xa2
+ROW	release	65	sign-hedged	ours	538667.3	538792.0	538364.1	539477.4	186295.0	369905.0	1076020.0	2062169.5	7	1	256	0.0	0	0xa2	0xa2
+ROW	release	65	build-vk	ours+verifying-key	50321.6	50333.5	50304.5	50420.4	49420.0	49560.0	52750.0	60775.0	7	10	256	0.0	0	0xa2	0xa2
+ROW	release	65	sign-det	ours	556191.2	556639.9	555840.7	558958.8	185610.0	445255.0	1025240.0	1997479.0	7	1	256	0.0	0	0xa2	0xa2
+ROW	release	65	build-sk	ours+signing-key	66407.9	66429.7	66372.8	66547.4	65280.0	65470.0	69070.0	74762.5	7	8	256	0.0	0	0xa2	0xa2
+ROW	release	65	verify	ours	71565.8	71583.7	71502.4	71685.0	70310.0	70480.0	74330.0	80736.0	7	7	256	0.0	0	0xa2	0xa2
+ROW	release	65	sign-rng	ours	557615.3	561140.3	554637.7	576580.6	190390.0	449695.0	1079300.0	1810011.5	7	4	256	0.0	0	0xa2	0xa2
+ROW	release	65	sign-rng	ours+prepared-sk	494995.8	490466.6	464821.0	507754.2	122955.0	383435.0	1103040.0	1859245.5	7	4	256	0.0	0	0xa2	0xa2
+ROW	release	65	sign-hedged	ours+prepared-sk	479326.9	479470.4	479150.3	479862.5	123460.0	307895.0	1028330.0	2022546.5	7	1	256	0.0	0	0xa2	0xa2
+ROW	release	65	sign-det	ours+prepared-sk	495179.4	495019.9	494247.8	495843.7	122735.0	382659.5	977060.0	1948439.5	7	1	256	0.0	0	0xa2	0xa2
+ROW	release	65	verify	ours+prepared-vk	21425.8	21424.4	21404.8	21448.0	21060.0	21110.0	21235.0	32011.5	7	22	256	0.0	0	0xa2	0xa2
+ROW	release	87	build-vk	ours+verifying-key	87335.9	87364.2	87276.5	87540.7	85740.0	86065.0	90520.0	96349.5	7	6	256	0.0	0	0xa2	0xa2
+ROW	release	87	sign-det	ours+prepared-sk	592582.1	592758.6	592243.8	593956.3	176760.0	446570.0	1115785.0	2530241.5	7	1	256	0.0	0	0xa2	0xa2
+ROW	release	87	sign-hedged	ours+prepared-sk	508524.2	508740.4	508485.8	509503.0	175335.0	317565.0	983370.0	2099079.5	7	1	256	0.0	0	0xa2	0xa2
+ROW	release	87	verify	ours	114694.9	114725.3	114572.0	114899.8	112585.0	113015.0	121955.0	136009.0	7	5	256	0.0	0	0xa2	0xa2
+ROW	release	87	keygen	ours	176109.8	176256.8	176060.4	176627.0	172997.0	174535.0	182260.0	188177.7	7	11	64	0.0	0	0xa2	0xa2
+ROW	release	87	sign-hedged	ours	612738.8	612857.6	612456.0	613689.2	276715.0	423285.0	1083645.0	2186404.5	7	1	256	0.0	0	0xa2	0xa2
+ROW	release	87	verify	ours+prepared-vk	29132.8	29147.8	29120.3	29198.2	28620.0	28710.0	29390.0	37196.0	7	17	256	0.0	0	0xa2	0xa2
+ROW	release	87	sign-det	ours	692800.6	693067.9	692385.7	694488.2	277965.0	548445.0	1213985.0	2614186.5	7	1	256	0.0	0	0xa2	0xa2
+ROW	release	87	build-sk	ours+signing-key	103581.2	103591.6	103544.4	103648.3	101810.0	102220.0	109990.0	113440.0	7	5	256	0.0	0	0xa2	0xa2
+ROW	release	87	sign-rng	ours+prepared-sk	561521.5	557300.2	539022.3	571768.6	175480.0	435290.0	1157290.0	2295555.4	7	4	256	0.0	0	0xa2	0xa2
+ROW	release	87	sign-rng	ours	654837.7	662472.4	642489.3	690912.2	278295.0	542685.0	1204410.0	2125302.5	7	3	256	0.0	0	0xa2	0xa2
+# loadavg at end: 3.12 3.69 5.87
+# TIME DONE
+# PASS DONE impls=mldsa-native-avx2,aws-lc-rs,libcrux-avx2,fips204,libcrux-portable,pqcrypto-avx2,mldsa-native-portable,liboqs-avx2,pqcrypto-clean,rustcrypto,ours

@@ -1,0 +1,104 @@
+# xbench label: fma
+# build: profile=release opt-level=3 target=x86_64-unknown-linux-gnu rustflags='-Ctarget-feature=+fma' debug_assertions=false
+# rustc: rustc 1.99.1 (58cf8f9c3 2026-10-13)
+# versions: aws-lc-rs 1.19.0, aws-lc-sys 0.47.0, cc 1.13.0, cmake 0.1.58, fips204 0.5.0, libcrux-ml-dsa 0.0.12, ml-dsa 0.1.2, ml-dsa-lean 0.3.0, oqs-sys 0.11.0+liboqs-0.13.0, pqcrypto-mldsa 0.1.2, mldsa-native 2.1.0 (vendored)
+# cpu: AMD EPYC 9B14 (reported 2599.998 MHz)
+# cpus_allowed: 13
+# running on cpu: 13
+# loadavg: 11.77 11.59 11.79 19/936 2520799
+# steal jiffies: 0 of 42547208
+# measured core clock: 3.41 GHz (dependent add chain)
+# avx2: true
+# backends picked at run time: libcrux-avx2, pqcrypto-avx2, liboqs-avx2, mldsa-native portable + avx2
+# interop ML-DSA-44: 1432 checks passed; byte-identical keygen and signatures (rnd = 0 and given rnd, |ctx| 0/1/255): rustcrypto, libcrux-portable, libcrux-avx2, fips204, liboqs-avx2, mldsa-native-portable, mldsa-native-avx2, aws-lc-rs (keygen; empty ctx only); cross-verify incl. pqcrypto-avx2 and pqcrypto-clean (keys and signatures from their own RNG) and aws-lc-rs (hedged, own RNG)
+# interop ML-DSA-65: 1432 checks passed; byte-identical keygen and signatures (rnd = 0 and given rnd, |ctx| 0/1/255): rustcrypto, libcrux-portable, libcrux-avx2, fips204, liboqs-avx2, mldsa-native-portable, mldsa-native-avx2, aws-lc-rs (keygen; empty ctx only); cross-verify incl. pqcrypto-avx2 and pqcrypto-clean (keys and signatures from their own RNG) and aws-lc-rs (hedged, own RNG)
+# interop ML-DSA-87: 1432 checks passed; byte-identical keygen and signatures (rnd = 0 and given rnd, |ctx| 0/1/255): rustcrypto, libcrux-portable, libcrux-avx2, fips204, liboqs-avx2, mldsa-native-portable, mldsa-native-avx2, aws-lc-rs (keygen; empty ctx only); cross-verify incl. pqcrypto-avx2 and pqcrypto-clean (keys and signatures from their own RNG) and aws-lc-rs (hedged, own RNG)
+# INTEROP OK sets=[44, 65, 87]
+# xbench label: fma
+# build: profile=release opt-level=3 target=x86_64-unknown-linux-gnu rustflags='-Ctarget-feature=+fma' debug_assertions=false
+# rustc: rustc 1.99.1 (58cf8f9c3 2026-10-13)
+# versions: aws-lc-rs 1.19.0, aws-lc-sys 0.47.0, cc 1.13.0, cmake 0.1.58, fips204 0.5.0, libcrux-ml-dsa 0.0.12, ml-dsa 0.1.2, ml-dsa-lean 0.3.0, oqs-sys 0.11.0+liboqs-0.13.0, pqcrypto-mldsa 0.1.2, mldsa-native 2.1.0 (vendored)
+# cpu: AMD EPYC 9B14 (reported 2599.998 MHz)
+# cpus_allowed: 13
+# running on cpu: 13
+# loadavg: 12.03 11.64 11.80 15/948 2520923
+# steal jiffies: 0 of 42569921
+# measured core clock: 3.41 GHz (dependent add chain)
+# avx2: true
+# backends picked at run time: libcrux-avx2, pqcrypto-avx2, liboqs-avx2, mldsa-native portable + avx2
+# no interop gate in this process
+# inputs: 256 messages of 64 bytes, empty context, 64 keygen seeds, one key pair per set; rounds=7 lat_passes=1 round_secs=0.12 warm_secs=0.3 shuffle=6
+# contention monitor: cpu 13, hyper-thread sibling 43
+ROW	label	set	op	impl	median_ns	mean_ns	min_ns	max_ns	call_p10	call_p50	call_p90	call_p99	rounds	reps	n	sibling_busy_pct	steal_jiffies
+ROW	fma	44	sign-rng	aws-lc-rs	101527.0	101638.0	101016.1	102607.4	53365.0	83930.0	174420.0	271962.0	7	19	256	0.0	0
+ROW	fma	44	keygen	aws-lc-rs	25070.1	25073.3	25057.6	25101.4	24027.0	24890.0	25011.0	30856.3	7	75	64	0.0	0
+ROW	fma	44	verify	aws-lc-rs	22546.9	22541.4	22528.7	22550.7	22190.0	22230.0	22410.0	31280.5	7	21	256	0.0	0
+ROW	fma	44	build-sk	aws-lc-rs+key-pair	19386.7	19387.2	19381.0	19390.6	19080.0	19120.0	19195.0	28532.0	7	25	256	0.0	0
+ROW	fma	44	sign-rng	aws-lc-rs+cached-sk	82637.9	82544.5	81922.5	83260.5	34300.0	62190.0	149995.0	310471.5	7	22	256	0.0	0
+ROW	fma	44	keygen	aws-lc-rs+no-sk-export	24462.2	24462.1	24449.1	24476.0	24209.0	24315.0	24584.0	34527.2	7	77	64	0.0	0
+ROW	fma	65	sign-rng	aws-lc-rs+cached-sk	120334.4	120228.5	118729.7	121307.6	49870.0	99300.0	227405.0	410471.0	7	15	256	0.0	0
+ROW	fma	65	keygen	aws-lc-rs	42654.4	42668.4	42634.1	42740.2	41976.0	42120.0	44130.0	52674.5	7	44	64	0.0	0
+ROW	fma	65	keygen	aws-lc-rs+no-sk-export	41924.3	41927.8	41907.8	41953.5	41230.0	41340.0	41709.0	51965.5	7	45	64	0.0	0
+ROW	fma	65	verify	aws-lc-rs	36984.5	36983.7	36964.5	36998.2	36400.0	36480.0	36965.0	45737.0	7	13	256	0.0	0
+ROW	fma	65	sign-rng	aws-lc-rs	153651.2	153407.7	151594.6	154798.7	82715.0	124405.0	243540.0	419589.5	7	13	256	0.0	0
+ROW	fma	65	build-sk	aws-lc-rs+key-pair	33070.3	33068.2	33054.7	33077.2	32510.0	32590.0	32950.0	42822.5	7	15	256	0.0	0
+ROW	fma	87	keygen	aws-lc-rs	65499.1	65506.7	65479.7	65547.2	63766.0	64770.0	69151.0	75162.0	7	29	64	0.0	0
+ROW	fma	87	keygen	aws-lc-rs+no-sk-export	64531.8	64544.8	64509.9	64600.5	62891.0	63870.0	67342.0	72883.3	7	30	64	0.0	0
+ROW	fma	87	build-sk	aws-lc-rs+key-pair	54057.0	54053.3	54035.5	54067.4	53270.0	53360.0	56575.0	62987.0	7	9	256	0.0	0
+ROW	fma	87	verify	aws-lc-rs	57515.3	57516.8	57503.0	57531.2	56550.0	56720.0	59965.0	67773.0	7	9	256	0.0	0
+ROW	fma	87	sign-rng	aws-lc-rs	205359.2	206179.9	203329.7	209024.3	131995.0	180495.0	300465.5	424011.5	7	10	256	0.0	0
+ROW	fma	87	sign-rng	aws-lc-rs+cached-sk	151747.9	152151.6	150115.1	154084.6	78325.0	139965.0	267620.0	411845.0	7	13	256	0.0	0
+# loadavg at end: 13.15 12.00 11.92
+# TIME DONE
+# xbench label: fma
+# build: profile=release opt-level=3 target=x86_64-unknown-linux-gnu rustflags='-Ctarget-feature=+fma' debug_assertions=false
+# rustc: rustc 1.99.1 (58cf8f9c3 2026-10-13)
+# versions: aws-lc-rs 1.19.0, aws-lc-sys 0.47.0, cc 1.13.0, cmake 0.1.58, fips204 0.5.0, libcrux-ml-dsa 0.0.12, ml-dsa 0.1.2, ml-dsa-lean 0.3.0, oqs-sys 0.11.0+liboqs-0.13.0, pqcrypto-mldsa 0.1.2, mldsa-native 2.1.0 (vendored)
+# cpu: AMD EPYC 9B14 (reported 2599.998 MHz)
+# cpus_allowed: 13
+# running on cpu: 13
+# loadavg: 13.15 12.00 11.92 13/1144 2558551
+# steal jiffies: 0 of 42812478
+# measured core clock: 3.41 GHz (dependent add chain)
+# avx2: true
+# backends picked at run time: libcrux-avx2, pqcrypto-avx2, liboqs-avx2, mldsa-native portable + avx2
+# no interop gate in this process
+# inputs: 256 messages of 64 bytes, empty context, 64 keygen seeds, one key pair per set; rounds=7 lat_passes=1 round_secs=0.12 warm_secs=0.3 shuffle=6
+# contention monitor: cpu 13, hyper-thread sibling 43
+ROW	label	set	op	impl	median_ns	mean_ns	min_ns	max_ns	call_p10	call_p50	call_p90	call_p99	rounds	reps	n	sibling_busy_pct	steal_jiffies
+ROW	fma	44	verify	ours+prepared-vk	12104.0	12091.2	12063.7	12108.7	11940.0	11990.0	12070.0	17969.5	7	39	256	0.0	0
+ROW	fma	44	build-vk	ours+verifying-key	26416.7	26418.5	26409.1	26433.1	26065.0	26110.0	26225.0	34628.5	7	18	256	0.0	0
+ROW	fma	44	verify	ours	38487.1	38496.5	38465.9	38557.4	37880.0	37950.0	38685.0	47503.0	7	13	256	0.0	0
+ROW	fma	44	sign-hedged	ours	256836.4	256897.2	256678.7	257221.6	99660.0	201635.0	434970.0	920083.5	7	2	256	0.0	0
+ROW	fma	44	sign-det	ours	270594.1	270626.8	270473.9	270794.4	99750.0	199550.0	529110.0	918786.0	7	2	256	0.0	0
+ROW	fma	44	sign-hedged	ours+prepared-sk	224369.2	224379.1	224308.6	224457.0	67820.0	165790.0	405610.0	888989.5	7	3	256	0.0	0
+ROW	fma	44	sign-det	ours+prepared-sk	238308.5	238297.4	238189.7	238448.8	67910.0	166855.0	494710.0	892341.5	7	2	256	0.0	0
+ROW	fma	44	build-sk	ours+signing-key	32119.8	32144.0	32105.1	32310.8	31670.0	31730.0	31950.0	40900.0	7	15	256	0.0	0
+ROW	fma	44	sign-rng	ours+prepared-sk	227821.3	228563.2	223467.0	234827.6	67860.0	171540.0	503650.0	853025.5	7	9	256	0.0	0
+ROW	fma	44	keygen	ours	55352.1	55368.1	55342.6	55475.1	54031.0	54845.0	56282.0	65469.0	7	34	64	0.0	0
+ROW	fma	44	sign-rng	ours	257168.4	257628.4	250688.6	266973.0	99235.0	238300.0	562565.0	954724.0	7	8	256	0.0	0
+ROW	fma	65	sign-det	ours+prepared-sk	364751.1	364758.9	364357.8	365161.9	94100.0	283220.0	706760.0	1409382.9	7	2	256	0.0	0
+ROW	fma	65	verify	ours+prepared-vk	14348.0	14351.9	14340.2	14371.9	14140.0	14200.0	14280.0	22168.5	7	33	256	0.0	0
+ROW	fma	65	sign-hedged	ours+prepared-sk	351251.8	351268.8	351219.6	351351.9	94125.0	226370.0	748240.0	1443774.5	7	2	256	0.0	0
+ROW	fma	65	sign-rng	ours+prepared-sk	359643.0	360198.9	341861.2	374968.5	94230.0	286580.0	871520.0	1418580.5	7	5	256	0.0	0
+ROW	fma	65	sign-det	ours	423027.1	423006.1	422898.2	423047.0	150280.0	340865.0	769915.0	1478350.5	7	2	256	0.0	0
+ROW	fma	65	sign-hedged	ours	409890.5	409904.0	409847.4	410004.9	150480.0	286155.0	809365.0	1508128.0	7	2	256	0.0	0
+ROW	fma	65	verify	ours	57676.9	57678.8	57654.6	57697.2	56870.0	56950.0	60225.0	67005.0	7	9	256	0.0	0
+ROW	fma	65	keygen	ours	103784.9	103798.4	103656.4	104131.6	102190.0	102945.0	107049.0	112270.3	7	19	64	0.0	0
+ROW	fma	65	build-sk	ours+signing-key	57490.5	57490.7	57472.8	57512.8	56730.0	56840.0	60125.0	66115.0	7	9	256	0.0	0
+ROW	fma	65	build-vk	ours+verifying-key	43924.2	43918.2	43892.8	43936.7	43340.0	43390.0	43565.0	52372.5	7	11	256	0.0	0
+ROW	fma	65	sign-rng	ours	418111.3	417682.3	412456.2	422278.7	148900.0	343775.0	741590.0	1301275.0	7	5	256	0.0	0
+ROW	fma	87	verify	ours+prepared-vk	19637.3	19636.9	19625.9	19644.5	19350.0	19410.0	19560.0	27825.0	7	24	256	0.0	0
+ROW	fma	87	sign-rng	ours+prepared-sk	400514.5	400865.5	385362.4	423760.9	130720.0	315365.0	861860.0	1342196.0	7	5	256	0.0	0
+ROW	fma	87	sign-hedged	ours+prepared-sk	363482.7	363466.0	363405.4	363537.4	130790.0	232500.0	699599.5	1472360.0	7	2	256	0.0	0
+ROW	fma	87	sign-det	ours+prepared-sk	418286.8	418295.2	418175.8	418442.8	130600.0	317995.0	779465.0	1757157.0	7	2	256	0.0	0
+ROW	fma	87	build-vk	ours+verifying-key	76994.7	77063.5	76985.4	77214.4	75980.0	76110.0	79480.0	84967.5	7	7	256	0.0	0
+ROW	fma	87	sign-det	ours	506128.9	506251.8	506006.2	506732.2	218904.5	405400.0	864575.0	1836705.4	7	1	256	0.0	0
+ROW	fma	87	build-sk	ours+signing-key	91109.3	91109.3	91082.0	91151.4	89925.0	90030.0	94735.0	102133.5	7	6	256	0.0	0
+ROW	fma	87	verify	ours	94816.1	94817.9	94786.9	94861.2	93390.0	93530.0	98910.0	105189.5	7	5	256	0.0	0
+ROW	fma	87	keygen	ours	139950.1	139953.2	139872.2	140034.6	137368.0	138375.0	147041.0	148323.9	7	14	64	0.0	0
+ROW	fma	87	sign-rng	ours	479157.8	484172.6	474922.4	500117.5	218725.0	391255.0	772390.0	1435848.5	7	4	256	0.0	0
+ROW	fma	87	sign-hedged	ours	451405.2	451659.3	450728.1	452968.1	218690.0	324404.5	837200.0	1536769.0	7	2	256	0.0	0
+# loadavg at end: 13.10 12.21 12.00
+# TIME DONE
+# PASS DONE impls=aws-lc-rs,ours

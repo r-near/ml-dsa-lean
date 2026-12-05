@@ -1,0 +1,104 @@
+# xbench label: avx2
+# build: profile=release opt-level=3 target=x86_64-unknown-linux-gnu rustflags='-Ctarget-feature=+avx2' debug_assertions=false
+# rustc: rustc 1.99.1 (58cf8f9c3 2026-10-13)
+# versions: aws-lc-rs 1.19.0, aws-lc-sys 0.47.0, cc 1.13.0, cmake 0.1.58, fips204 0.5.0, libcrux-ml-dsa 0.0.12, ml-dsa 0.1.2, ml-dsa-lean 0.3.0, oqs-sys 0.11.0+liboqs-0.13.0, pqcrypto-mldsa 0.1.2, mldsa-native 2.1.0 (vendored)
+# cpu: AMD EPYC 9B14 (reported 2599.998 MHz)
+# cpus_allowed: 17
+# running on cpu: 17
+# loadavg: 11.75 9.08 11.43 15/892 2514199
+# steal jiffies: 0 of 39763638
+# measured core clock: 3.41 GHz (dependent add chain)
+# avx2: true
+# backends picked at run time: libcrux-avx2, pqcrypto-avx2, liboqs-avx2, mldsa-native portable + avx2
+# interop ML-DSA-44: 1432 checks passed; byte-identical keygen and signatures (rnd = 0 and given rnd, |ctx| 0/1/255): rustcrypto, libcrux-portable, libcrux-avx2, fips204, liboqs-avx2, mldsa-native-portable, mldsa-native-avx2, aws-lc-rs (keygen; empty ctx only); cross-verify incl. pqcrypto-avx2 and pqcrypto-clean (keys and signatures from their own RNG) and aws-lc-rs (hedged, own RNG)
+# interop ML-DSA-65: 1432 checks passed; byte-identical keygen and signatures (rnd = 0 and given rnd, |ctx| 0/1/255): rustcrypto, libcrux-portable, libcrux-avx2, fips204, liboqs-avx2, mldsa-native-portable, mldsa-native-avx2, aws-lc-rs (keygen; empty ctx only); cross-verify incl. pqcrypto-avx2 and pqcrypto-clean (keys and signatures from their own RNG) and aws-lc-rs (hedged, own RNG)
+# interop ML-DSA-87: 1432 checks passed; byte-identical keygen and signatures (rnd = 0 and given rnd, |ctx| 0/1/255): rustcrypto, libcrux-portable, libcrux-avx2, fips204, liboqs-avx2, mldsa-native-portable, mldsa-native-avx2, aws-lc-rs (keygen; empty ctx only); cross-verify incl. pqcrypto-avx2 and pqcrypto-clean (keys and signatures from their own RNG) and aws-lc-rs (hedged, own RNG)
+# INTEROP OK sets=[44, 65, 87]
+# xbench label: avx2
+# build: profile=release opt-level=3 target=x86_64-unknown-linux-gnu rustflags='-Ctarget-feature=+avx2' debug_assertions=false
+# rustc: rustc 1.99.1 (58cf8f9c3 2026-10-13)
+# versions: aws-lc-rs 1.19.0, aws-lc-sys 0.47.0, cc 1.13.0, cmake 0.1.58, fips204 0.5.0, libcrux-ml-dsa 0.0.12, ml-dsa 0.1.2, ml-dsa-lean 0.3.0, oqs-sys 0.11.0+liboqs-0.13.0, pqcrypto-mldsa 0.1.2, mldsa-native 2.1.0 (vendored)
+# cpu: AMD EPYC 9B14 (reported 2599.998 MHz)
+# cpus_allowed: 17
+# running on cpu: 17
+# loadavg: 11.85 9.14 11.43 13/893 2514242
+# steal jiffies: 0 of 39786066
+# measured core clock: 3.41 GHz (dependent add chain)
+# avx2: true
+# backends picked at run time: libcrux-avx2, pqcrypto-avx2, liboqs-avx2, mldsa-native portable + avx2
+# no interop gate in this process
+# inputs: 256 messages of 64 bytes, empty context, 64 keygen seeds, one key pair per set; rounds=7 lat_passes=1 round_secs=0.12 warm_secs=0.3 shuffle=2
+# contention monitor: cpu 17, hyper-thread sibling 47
+ROW	label	set	op	impl	median_ns	mean_ns	min_ns	max_ns	call_p10	call_p50	call_p90	call_p99	rounds	reps	n	sibling_busy_pct	steal_jiffies
+ROW	avx2	44	sign-rng	aws-lc-rs+cached-sk	82666.2	82698.4	82453.9	82995.7	34325.0	62915.0	145660.0	227598.0	7	25	256	0.0	0
+ROW	avx2	44	keygen	aws-lc-rs+no-sk-export	24160.7	24159.4	24147.8	24174.9	23137.0	23990.0	24087.0	33126.5	7	78	64	0.0	0
+ROW	avx2	44	build-sk	aws-lc-rs+key-pair	18837.2	18836.8	18825.3	18846.4	18535.0	18570.0	18645.0	26738.0	7	25	256	0.0	0
+ROW	avx2	44	sign-rng	aws-lc-rs	100761.7	100835.0	99894.5	101687.0	52310.0	79740.0	169205.0	276081.5	7	18	256	0.0	0
+ROW	avx2	44	keygen	aws-lc-rs	24589.1	24594.5	24572.3	24629.9	24320.0	24415.0	24484.0	29685.8	7	77	64	0.0	0
+ROW	avx2	44	verify	aws-lc-rs	22538.1	22546.3	22503.9	22599.8	22190.0	22260.0	22510.0	30818.5	7	21	256	0.0	0
+ROW	avx2	65	verify	aws-lc-rs	36239.8	36246.1	36223.4	36293.9	35680.0	35770.0	36355.0	47515.0	7	13	256	0.0	0
+ROW	avx2	65	sign-rng	aws-lc-rs	152920.2	152994.0	150739.5	155980.0	81605.0	131420.0	243475.0	397620.0	7	13	256	0.0	0
+ROW	avx2	65	keygen	aws-lc-rs+no-sk-export	41146.8	41152.4	41088.5	41245.1	40423.0	40520.0	40967.0	49204.5	7	46	64	0.0	0
+ROW	avx2	65	build-sk	aws-lc-rs+key-pair	32243.4	32243.8	32237.8	32258.6	31750.0	31800.0	31930.0	41057.0	7	15	256	0.0	0
+ROW	avx2	65	keygen	aws-lc-rs	41845.7	41854.0	41817.2	41936.0	41152.7	41305.0	43993.0	50433.5	7	45	64	0.0	0
+ROW	avx2	65	sign-rng	aws-lc-rs+cached-sk	120095.0	119684.9	118331.9	121282.6	49575.0	101420.0	230955.0	385863.5	7	17	256	0.0	0
+ROW	avx2	87	verify	aws-lc-rs	56182.3	56181.7	56161.5	56218.3	55200.0	55360.0	59350.0	65429.5	7	9	256	0.0	0
+ROW	avx2	87	keygen	aws-lc-rs+no-sk-export	63390.8	63397.6	63382.1	63422.6	61429.0	62650.0	66057.0	72371.6	7	30	64	0.0	0
+ROW	avx2	87	keygen	aws-lc-rs	64621.9	64611.2	64551.3	64665.5	63115.0	63915.0	66983.0	73000.3	7	30	64	0.0	0
+ROW	avx2	87	build-sk	aws-lc-rs+key-pair	52665.6	52667.3	52635.5	52695.8	51860.0	51930.0	55435.0	62019.5	7	9	256	0.0	0
+ROW	avx2	87	sign-rng	aws-lc-rs+cached-sk	150583.5	150563.1	148635.4	152932.3	76695.0	125560.0	239750.0	419016.0	7	13	256	0.0	0
+ROW	avx2	87	sign-rng	aws-lc-rs	202017.1	202413.6	200810.5	204165.6	129060.0	175460.0	321925.0	492579.0	7	9	256	0.0	0
+# loadavg at end: 12.41 9.63 11.50
+# TIME DONE
+# xbench label: avx2
+# build: profile=release opt-level=3 target=x86_64-unknown-linux-gnu rustflags='-Ctarget-feature=+avx2' debug_assertions=false
+# rustc: rustc 1.99.1 (58cf8f9c3 2026-10-13)
+# versions: aws-lc-rs 1.19.0, aws-lc-sys 0.47.0, cc 1.13.0, cmake 0.1.58, fips204 0.5.0, libcrux-ml-dsa 0.0.12, ml-dsa 0.1.2, ml-dsa-lean 0.3.0, oqs-sys 0.11.0+liboqs-0.13.0, pqcrypto-mldsa 0.1.2, mldsa-native 2.1.0 (vendored)
+# cpu: AMD EPYC 9B14 (reported 2599.998 MHz)
+# cpus_allowed: 17
+# running on cpu: 17
+# loadavg: 12.41 9.63 11.50 13/890 2514604
+# steal jiffies: 0 of 40028989
+# measured core clock: 3.41 GHz (dependent add chain)
+# avx2: true
+# backends picked at run time: libcrux-avx2, pqcrypto-avx2, liboqs-avx2, mldsa-native portable + avx2
+# no interop gate in this process
+# inputs: 256 messages of 64 bytes, empty context, 64 keygen seeds, one key pair per set; rounds=7 lat_passes=1 round_secs=0.12 warm_secs=0.3 shuffle=2
+# contention monitor: cpu 17, hyper-thread sibling 47
+ROW	label	set	op	impl	median_ns	mean_ns	min_ns	max_ns	call_p10	call_p50	call_p90	call_p99	rounds	reps	n	sibling_busy_pct	steal_jiffies
+ROW	avx2	44	sign-det	ours+prepared-sk	203807.2	203848.3	203774.4	204122.3	59205.0	145445.0	424780.0	759464.5	7	3	256	0.0	0
+ROW	avx2	44	sign-hedged	ours	214331.1	214351.5	214293.5	214447.6	81045.0	166450.0	366220.0	773503.0	7	3	256	0.6	0
+ROW	avx2	44	build-vk	ours+verifying-key	16407.7	16407.4	16389.4	16423.5	16165.0	16210.0	16290.0	24109.0	7	29	256	0.0	0
+ROW	avx2	44	keygen	ours	43865.8	43853.3	43802.7	43882.0	42398.7	43215.0	44298.0	52999.6	7	43	64	0.0	0
+ROW	avx2	44	verify	ours+prepared-vk	9581.1	9578.2	9568.3	9585.5	9420.0	9460.0	9520.0	15473.0	7	49	256	0.0	0
+ROW	avx2	44	sign-rng	ours+prepared-sk	196857.6	195967.2	189701.2	198871.9	59250.0	174165.0	419940.0	723881.0	7	10	256	0.0	0
+ROW	avx2	44	verify	ours	25812.6	25812.7	25801.7	25819.3	25410.0	25470.0	25710.0	35469.0	7	19	256	0.0	0
+ROW	avx2	44	sign-rng	ours	216259.7	214819.8	206601.6	220604.3	80250.0	164190.0	363495.0	661580.0	7	9	256	0.0	0
+ROW	avx2	44	sign-det	ours	226276.3	226328.0	226175.9	226474.9	81110.0	166310.0	454990.0	773114.0	7	3	256	0.0	0
+ROW	avx2	44	sign-hedged	ours+prepared-sk	191939.8	191936.9	191864.6	192056.4	59180.0	143825.0	341695.0	754629.0	7	3	256	0.0	0
+ROW	avx2	44	build-sk	ours+signing-key	21905.1	21907.4	21900.2	21916.3	21570.0	21630.0	21720.0	30528.5	7	22	256	0.0	0
+ROW	avx2	65	sign-hedged	ours+prepared-sk	294090.1	294086.8	293947.3	294187.0	80890.0	191925.0	621680.0	1199596.5	7	2	256	0.0	0
+ROW	avx2	65	build-vk	ours+verifying-key	29102.6	29103.4	29098.8	29115.3	28590.0	28720.0	28925.0	37638.5	7	17	256	0.0	0
+ROW	avx2	65	sign-det	ours	338755.1	338763.1	338659.4	338918.7	116765.0	268915.0	629535.0	1201123.0	7	2	256	0.0	0
+ROW	avx2	65	keygen	ours	81610.6	81588.5	81338.5	81721.9	80133.0	80765.0	84196.0	89486.2	7	24	64	0.0	0
+ROW	avx2	65	sign-hedged	ours	327981.8	327992.6	327873.3	328116.5	116870.0	228700.0	653735.0	1226449.0	7	2	256	0.0	0
+ROW	avx2	65	sign-rng	ours+prepared-sk	304097.0	299891.7	291560.0	305883.2	80715.0	241235.0	593525.0	1118231.5	7	6	256	0.0	0
+ROW	avx2	65	sign-rng	ours	342283.6	341912.2	332863.4	350967.8	116875.0	276530.0	653165.5	1134039.0	7	6	256	0.0	0
+ROW	avx2	65	sign-det	ours+prepared-sk	304839.6	305052.1	304706.6	305684.7	80795.0	236760.0	594620.0	1174179.0	7	2	256	0.0	0
+ROW	avx2	65	verify	ours+prepared-vk	11033.8	11034.9	11031.3	11043.0	10870.0	10910.0	10980.0	16624.0	7	43	256	0.0	0
+ROW	avx2	65	build-sk	ours+signing-key	39252.9	39249.1	39229.6	39272.9	38630.0	38750.0	39600.0	48457.5	7	12	256	0.0	0
+ROW	avx2	65	verify	ours	38711.3	38710.4	38685.3	38728.0	38110.0	38200.0	39205.0	48585.5	7	13	256	0.0	0
+ROW	avx2	87	build-sk	ours+signing-key	60146.9	60147.1	60130.2	60167.9	59280.0	59400.0	63090.0	70809.5	7	8	256	0.0	0
+ROW	avx2	87	sign-rng	ours+prepared-sk	336087.1	336621.9	326573.1	349234.2	112040.0	262100.0	686525.0	1243117.5	7	6	256	0.0	0
+ROW	avx2	87	build-vk	ours+verifying-key	47510.9	47506.5	47487.2	47521.7	46780.0	46860.0	47185.0	56089.5	7	10	256	0.0	0
+ROW	avx2	87	sign-rng	ours	384872.2	386269.0	378194.9	394126.8	168080.0	316455.0	696480.0	1223090.5	7	6	256	0.0	0
+ROW	avx2	87	sign-det	ours	403439.9	403440.1	403327.7	403542.6	167920.0	320930.0	697740.0	1503518.5	7	2	256	0.0	0
+ROW	avx2	87	verify	ours+prepared-vk	14876.9	14879.6	14873.3	14892.2	14620.0	14690.0	15095.0	23994.5	7	32	256	0.0	0
+ROW	avx2	87	sign-det	ours+prepared-sk	352716.5	352732.7	352564.2	352887.6	112575.0	271460.0	655540.0	1473288.5	7	2	256	0.0	0
+ROW	avx2	87	sign-hedged	ours	358616.2	358642.2	358586.0	358714.9	167940.0	254080.0	631510.0	1260514.0	7	2	256	0.0	0
+ROW	avx2	87	keygen	ours	98345.7	98327.9	98226.0	98397.9	96386.0	97405.0	103475.0	107410.3	7	20	64	0.0	0
+ROW	avx2	87	sign-hedged	ours+prepared-sk	305622.8	305721.5	305508.0	306146.4	112065.0	199230.0	583330.0	1216251.0	7	2	256	0.0	0
+ROW	avx2	87	verify	ours	61410.9	61448.5	61395.5	61624.4	60335.0	60440.0	64670.0	70554.5	7	8	256	0.0	0
+# loadavg at end: 12.80 10.29 11.61
+# TIME DONE
+# PASS DONE impls=aws-lc-rs,ours

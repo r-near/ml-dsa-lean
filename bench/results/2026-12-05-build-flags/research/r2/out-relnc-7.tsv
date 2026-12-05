@@ -1,0 +1,104 @@
+# xbench label: relnc
+# build: profile=release opt-level=3 target=x86_64-unknown-linux-gnu rustflags='-Ctarget-feature=+sse2,+ssse3,+sse4.1,+sse4.2,+popcnt,+fma,+bmi1,+bmi2,+lzcnt,+movbe,+pclmulqdq -Cforce-unwind-tables=y' debug_assertions=false
+# rustc: rustc 1.99.1 (58cf8f9c3 2026-10-13)
+# versions: aws-lc-rs 1.19.0, aws-lc-sys 0.47.0, cc 1.13.0, cmake 0.1.58, fips204 0.5.0, libcrux-ml-dsa 0.0.12, ml-dsa 0.1.2, ml-dsa-lean 0.3.0, oqs-sys 0.11.0+liboqs-0.13.0, pqcrypto-mldsa 0.1.2, mldsa-native 2.1.0 (vendored)
+# cpu: AMD EPYC 9B14 (reported 2599.998 MHz)
+# cpus_allowed: 11
+# running on cpu: 11
+# loadavg: 12.45 12.09 11.96 14/868 2564854
+# steal jiffies: 0 of 43242719
+# measured core clock: 3.40 GHz (dependent add chain)
+# avx2: true
+# backends picked at run time: libcrux-avx2, pqcrypto-avx2, liboqs-avx2, mldsa-native portable + avx2
+# interop ML-DSA-44: 1432 checks passed; byte-identical keygen and signatures (rnd = 0 and given rnd, |ctx| 0/1/255): rustcrypto, libcrux-portable, libcrux-avx2, fips204, liboqs-avx2, mldsa-native-portable, mldsa-native-avx2, aws-lc-rs (keygen; empty ctx only); cross-verify incl. pqcrypto-avx2 and pqcrypto-clean (keys and signatures from their own RNG) and aws-lc-rs (hedged, own RNG)
+# interop ML-DSA-65: 1432 checks passed; byte-identical keygen and signatures (rnd = 0 and given rnd, |ctx| 0/1/255): rustcrypto, libcrux-portable, libcrux-avx2, fips204, liboqs-avx2, mldsa-native-portable, mldsa-native-avx2, aws-lc-rs (keygen; empty ctx only); cross-verify incl. pqcrypto-avx2 and pqcrypto-clean (keys and signatures from their own RNG) and aws-lc-rs (hedged, own RNG)
+# interop ML-DSA-87: 1432 checks passed; byte-identical keygen and signatures (rnd = 0 and given rnd, |ctx| 0/1/255): rustcrypto, libcrux-portable, libcrux-avx2, fips204, liboqs-avx2, mldsa-native-portable, mldsa-native-avx2, aws-lc-rs (keygen; empty ctx only); cross-verify incl. pqcrypto-avx2 and pqcrypto-clean (keys and signatures from their own RNG) and aws-lc-rs (hedged, own RNG)
+# INTEROP OK sets=[44, 65, 87]
+# xbench label: relnc
+# build: profile=release opt-level=3 target=x86_64-unknown-linux-gnu rustflags='-Ctarget-feature=+sse2,+ssse3,+sse4.1,+sse4.2,+popcnt,+fma,+bmi1,+bmi2,+lzcnt,+movbe,+pclmulqdq -Cforce-unwind-tables=y' debug_assertions=false
+# rustc: rustc 1.99.1 (58cf8f9c3 2026-10-13)
+# versions: aws-lc-rs 1.19.0, aws-lc-sys 0.47.0, cc 1.13.0, cmake 0.1.58, fips204 0.5.0, libcrux-ml-dsa 0.0.12, ml-dsa 0.1.2, ml-dsa-lean 0.3.0, oqs-sys 0.11.0+liboqs-0.13.0, pqcrypto-mldsa 0.1.2, mldsa-native 2.1.0 (vendored)
+# cpu: AMD EPYC 9B14 (reported 2599.998 MHz)
+# cpus_allowed: 11
+# running on cpu: 11
+# loadavg: 12.50 12.11 11.97 13/870 2564932
+# steal jiffies: 0 of 43265292
+# measured core clock: 3.40 GHz (dependent add chain)
+# avx2: true
+# backends picked at run time: libcrux-avx2, pqcrypto-avx2, liboqs-avx2, mldsa-native portable + avx2
+# no interop gate in this process
+# inputs: 256 messages of 64 bytes, empty context, 64 keygen seeds, one key pair per set; rounds=7 lat_passes=1 round_secs=0.12 warm_secs=0.3 shuffle=7
+# contention monitor: cpu 11, hyper-thread sibling 41
+ROW	label	set	op	impl	median_ns	mean_ns	min_ns	max_ns	call_p10	call_p50	call_p90	call_p99	rounds	reps	n	sibling_busy_pct	steal_jiffies
+ROW	relnc	44	sign-det	ours	241034.4	241050.7	240977.3	241174.2	91435.0	182050.0	467165.0	820185.5	7	2	256	0.0	0
+ROW	relnc	44	sign-hedged	ours	229002.7	228992.2	228866.7	229060.6	90785.0	176170.0	385410.0	825386.0	7	3	256	0.0	0
+ROW	relnc	44	sign-rng	ours	234274.8	232724.8	225618.4	236706.1	90935.0	180165.0	429790.0	896111.0	7	9	256	0.0	0
+ROW	relnc	44	sign-rng	ours+prepared-sk	201578.3	200653.9	194186.6	203630.6	58940.0	180665.0	433525.0	744111.5	7	10	256	0.0	0
+ROW	relnc	44	verify	ours	37995.5	37994.7	37981.7	38008.1	37390.0	37460.0	38315.0	47358.0	7	13	256	0.0	0
+ROW	relnc	44	build-vk	ours+verifying-key	26556.6	26559.0	26542.9	26582.5	26150.0	26190.0	26615.0	34972.0	7	18	256	0.0	0
+ROW	relnc	44	verify	ours+prepared-vk	11604.2	11598.9	11566.9	11635.8	11360.0	11410.0	11485.0	17387.0	7	41	256	0.0	0
+ROW	relnc	44	sign-det	ours+prepared-sk	208501.4	208557.9	208428.5	208710.8	58980.0	147190.0	436950.0	786474.9	7	3	256	0.0	0
+ROW	relnc	44	keygen	ours	54210.3	54200.2	54134.7	54244.8	52662.0	53565.0	56564.0	63159.3	7	35	64	0.0	0
+ROW	relnc	44	sign-hedged	ours+prepared-sk	196298.2	196298.0	196022.7	196608.1	58925.0	146020.0	348195.0	779732.5	7	3	256	0.0	0
+ROW	relnc	44	build-sk	ours+signing-key	31970.2	31979.4	31961.5	32019.3	31515.0	31580.0	32050.0	40928.5	7	15	256	0.0	0
+ROW	relnc	65	build-sk	ours+signing-key	57345.5	57351.3	57333.6	57406.8	56550.0	56650.0	59925.0	65662.5	7	9	256	0.0	0
+ROW	relnc	65	sign-rng	ours	381951.4	381658.0	371856.8	391374.6	138470.0	308800.0	720115.0	1246554.5	7	6	256	0.0	0
+ROW	relnc	65	keygen	ours	100544.5	100557.4	100509.3	100624.9	98704.0	99250.0	107168.0	109484.7	7	19	64	0.0	0
+ROW	relnc	65	build-vk	ours+verifying-key	43729.6	43727.2	43706.0	43749.6	43100.0	43150.0	44010.0	52401.0	7	11	256	0.0	0
+ROW	relnc	65	verify	ours+prepared-vk	13871.7	13871.7	13867.4	13876.2	13680.0	13720.0	13800.0	22343.0	7	34	256	0.0	0
+ROW	relnc	65	sign-hedged	ours	375141.0	375184.0	375041.0	375536.4	139470.0	261140.0	736770.0	1389540.5	7	2	256	0.0	0
+ROW	relnc	65	sign-rng	ours+prepared-sk	328789.0	324004.6	314893.4	330567.1	83930.0	258650.0	642990.0	1221818.0	7	6	256	0.0	0
+ROW	relnc	65	sign-det	ours	387167.0	387266.3	386939.6	388035.7	139435.0	313360.0	705550.0	1360115.0	7	2	256	0.0	0
+ROW	relnc	65	sign-hedged	ours+prepared-sk	316065.3	316045.6	315939.3	316125.4	83615.0	202355.0	672350.0	1312804.0	7	2	256	0.0	0
+ROW	relnc	65	verify	ours	56886.9	56887.1	56872.2	56898.7	56050.0	56135.0	59610.0	65730.0	7	9	256	0.0	0
+ROW	relnc	65	sign-det	ours+prepared-sk	327717.9	327709.4	327587.6	327792.9	83550.0	255720.0	635680.0	1278617.5	7	2	256	0.0	0
+ROW	relnc	87	sign-hedged	ours+prepared-sk	328169.2	328160.9	328106.6	328201.1	116730.0	206960.0	627950.0	1333067.5	7	2	256	0.0	0
+ROW	relnc	87	sign-det	ours	463879.2	463869.6	463712.4	463999.2	203620.0	374970.0	790255.0	1668262.5	7	2	256	0.0	0
+ROW	relnc	87	verify	ours	94200.8	94205.0	94167.1	94253.6	92795.0	92920.0	98245.0	103149.5	7	5	256	0.0	0
+ROW	relnc	87	build-sk	ours+signing-key	90803.4	90793.6	90762.8	90814.4	89540.0	89675.0	94050.0	100070.5	7	6	256	0.0	0
+ROW	relnc	87	verify	ours+prepared-vk	19019.6	19021.1	19014.8	19028.9	18740.0	18800.0	18925.0	27366.5	7	25	256	0.0	0
+ROW	relnc	87	build-vk	ours+verifying-key	76247.0	76249.5	76207.2	76280.8	75215.5	75300.0	79215.0	85226.0	7	7	256	0.0	0
+ROW	relnc	87	sign-rng	ours	441308.2	444777.6	438346.8	462500.4	204075.0	368465.0	787295.0	1391022.0	7	5	256	0.2	0
+ROW	relnc	87	sign-det	ours+prepared-sk	378289.5	378283.2	378195.3	378389.4	116695.0	283755.0	700365.0	1586635.5	7	2	256	0.0	0
+ROW	relnc	87	keygen	ours	137830.7	137822.6	137773.9	137861.3	135379.0	136240.0	144957.0	146105.3	7	14	64	0.0	0
+ROW	relnc	87	sign-hedged	ours	414014.3	414148.2	413895.7	414655.1	203510.0	295360.0	710310.0	1396146.5	7	2	256	0.0	0
+ROW	relnc	87	sign-rng	ours+prepared-sk	359354.6	359705.1	348535.7	373447.9	115920.0	282075.0	735795.0	1344370.5	7	6	256	0.0	0
+# loadavg at end: 12.90 12.31 12.05
+# TIME DONE
+# xbench label: relnc
+# build: profile=release opt-level=3 target=x86_64-unknown-linux-gnu rustflags='-Ctarget-feature=+sse2,+ssse3,+sse4.1,+sse4.2,+popcnt,+fma,+bmi1,+bmi2,+lzcnt,+movbe,+pclmulqdq -Cforce-unwind-tables=y' debug_assertions=false
+# rustc: rustc 1.99.1 (58cf8f9c3 2026-10-13)
+# versions: aws-lc-rs 1.19.0, aws-lc-sys 0.47.0, cc 1.13.0, cmake 0.1.58, fips204 0.5.0, libcrux-ml-dsa 0.0.12, ml-dsa 0.1.2, ml-dsa-lean 0.3.0, oqs-sys 0.11.0+liboqs-0.13.0, pqcrypto-mldsa 0.1.2, mldsa-native 2.1.0 (vendored)
+# cpu: AMD EPYC 9B14 (reported 2599.998 MHz)
+# cpus_allowed: 11
+# running on cpu: 11
+# loadavg: 12.90 12.31 12.05 13/867 2566074
+# steal jiffies: 0 of 43674962
+# measured core clock: 3.41 GHz (dependent add chain)
+# avx2: true
+# backends picked at run time: libcrux-avx2, pqcrypto-avx2, liboqs-avx2, mldsa-native portable + avx2
+# no interop gate in this process
+# inputs: 256 messages of 64 bytes, empty context, 64 keygen seeds, one key pair per set; rounds=7 lat_passes=1 round_secs=0.12 warm_secs=0.3 shuffle=7
+# contention monitor: cpu 11, hyper-thread sibling 41
+ROW	label	set	op	impl	median_ns	mean_ns	min_ns	max_ns	call_p10	call_p50	call_p90	call_p99	rounds	reps	n	sibling_busy_pct	steal_jiffies
+ROW	relnc	44	keygen	aws-lc-rs+no-sk-export	24498.5	24499.8	24493.6	24507.5	23512.0	24325.0	24430.0	29976.6	7	77	64	0.0	0
+ROW	relnc	44	verify	aws-lc-rs	22580.8	22582.6	22574.6	22590.4	22230.0	22280.0	22480.0	31243.5	7	21	256	0.0	0
+ROW	relnc	44	sign-rng	aws-lc-rs	101996.9	102046.2	101198.4	103692.8	53300.0	82060.0	156795.0	244816.5	7	20	256	0.0	0
+ROW	relnc	44	build-sk	aws-lc-rs+key-pair	19415.1	19415.5	19404.8	19423.3	19125.0	19150.0	19230.0	27426.5	7	25	256	0.0	0
+ROW	relnc	44	keygen	aws-lc-rs	25132.5	25127.1	25100.6	25137.4	24593.0	24960.0	25087.0	34279.0	7	75	64	0.0	0
+ROW	relnc	44	sign-rng	aws-lc-rs+cached-sk	82668.7	82452.2	81274.3	83359.2	34365.0	74525.0	154640.0	270696.5	7	23	256	0.0	0
+ROW	relnc	65	build-sk	aws-lc-rs+key-pair	33237.5	33236.4	33212.9	33257.7	32730.0	32790.0	33130.0	42353.0	7	15	256	0.0	0
+ROW	relnc	65	verify	aws-lc-rs	37039.7	37034.0	37001.2	37052.2	36415.0	36510.0	36855.0	45696.0	7	13	256	0.0	0
+ROW	relnc	65	sign-rng	aws-lc-rs	154292.2	154026.4	151693.6	155496.0	82845.0	131155.0	235085.0	416793.0	7	12	256	0.0	0
+ROW	relnc	65	keygen	aws-lc-rs+no-sk-export	42146.0	42141.1	42126.7	42152.0	41453.0	41610.0	41740.0	50858.7	7	45	64	0.0	0
+ROW	relnc	65	keygen	aws-lc-rs	42636.7	42631.9	42600.8	42648.0	41933.0	42045.0	42270.0	50718.3	7	44	64	0.0	0
+ROW	relnc	65	sign-rng	aws-lc-rs+cached-sk	121129.0	120698.3	118638.2	122607.6	50015.0	85490.0	221675.0	462099.5	7	16	256	0.0	0
+ROW	relnc	87	keygen	aws-lc-rs+no-sk-export	64673.5	64739.4	64634.5	65094.1	62865.0	63940.0	67893.0	74282.9	7	30	64	0.0	0
+ROW	relnc	87	verify	aws-lc-rs	57558.5	57565.4	57541.7	57615.3	56590.0	56770.0	60220.0	66122.5	7	9	256	0.0	0
+ROW	relnc	87	build-sk	aws-lc-rs+key-pair	54274.9	54299.1	54254.4	54390.9	53440.0	53510.0	57095.0	63698.5	7	9	256	0.0	0
+ROW	relnc	87	sign-rng	aws-lc-rs	206940.5	206866.7	204625.2	208477.3	132175.0	181480.0	307310.0	534602.5	7	10	256	0.0	0
+ROW	relnc	87	keygen	aws-lc-rs	65722.6	65735.2	65717.5	65783.1	63813.0	65000.0	68381.0	76098.4	7	29	64	0.0	0
+ROW	relnc	87	sign-rng	aws-lc-rs+cached-sk	152265.1	152014.1	148972.7	153915.2	78210.0	133395.0	272065.0	405097.0	7	13	256	0.0	0
+# loadavg at end: 12.71 12.35 12.08
+# TIME DONE
+# PASS DONE impls=ours,aws-lc-rs

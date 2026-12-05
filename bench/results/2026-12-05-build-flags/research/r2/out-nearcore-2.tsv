@@ -1,0 +1,104 @@
+# xbench label: nearcore
+# build: profile=nearcore opt-level=3 target=x86_64-unknown-linux-gnu rustflags='-Ctarget-feature=+sse2,+ssse3,+sse4.1,+sse4.2,+popcnt,+fma,+bmi1,+bmi2,+lzcnt,+movbe,+pclmulqdq -Cforce-unwind-tables=y' debug_assertions=false
+# rustc: rustc 1.99.1 (58cf8f9c3 2026-10-13)
+# versions: aws-lc-rs 1.19.0, aws-lc-sys 0.47.0, cc 1.13.0, cmake 0.1.58, fips204 0.5.0, libcrux-ml-dsa 0.0.12, ml-dsa 0.1.2, ml-dsa-lean 0.3.0, oqs-sys 0.11.0+liboqs-0.13.0, pqcrypto-mldsa 0.1.2, mldsa-native 2.1.0 (vendored)
+# cpu: AMD EPYC 9B14 (reported 2599.998 MHz)
+# cpus_allowed: 5
+# running on cpu: 5
+# loadavg: 11.75 9.08 11.43 15/892 2514199
+# steal jiffies: 0 of 39763642
+# measured core clock: 3.41 GHz (dependent add chain)
+# avx2: true
+# backends picked at run time: libcrux-avx2, pqcrypto-avx2, liboqs-avx2, mldsa-native portable + avx2
+# interop ML-DSA-44: 1432 checks passed; byte-identical keygen and signatures (rnd = 0 and given rnd, |ctx| 0/1/255): rustcrypto, libcrux-portable, libcrux-avx2, fips204, liboqs-avx2, mldsa-native-portable, mldsa-native-avx2, aws-lc-rs (keygen; empty ctx only); cross-verify incl. pqcrypto-avx2 and pqcrypto-clean (keys and signatures from their own RNG) and aws-lc-rs (hedged, own RNG)
+# interop ML-DSA-65: 1432 checks passed; byte-identical keygen and signatures (rnd = 0 and given rnd, |ctx| 0/1/255): rustcrypto, libcrux-portable, libcrux-avx2, fips204, liboqs-avx2, mldsa-native-portable, mldsa-native-avx2, aws-lc-rs (keygen; empty ctx only); cross-verify incl. pqcrypto-avx2 and pqcrypto-clean (keys and signatures from their own RNG) and aws-lc-rs (hedged, own RNG)
+# interop ML-DSA-87: 1432 checks passed; byte-identical keygen and signatures (rnd = 0 and given rnd, |ctx| 0/1/255): rustcrypto, libcrux-portable, libcrux-avx2, fips204, liboqs-avx2, mldsa-native-portable, mldsa-native-avx2, aws-lc-rs (keygen; empty ctx only); cross-verify incl. pqcrypto-avx2 and pqcrypto-clean (keys and signatures from their own RNG) and aws-lc-rs (hedged, own RNG)
+# INTEROP OK sets=[44, 65, 87]
+# xbench label: nearcore
+# build: profile=nearcore opt-level=3 target=x86_64-unknown-linux-gnu rustflags='-Ctarget-feature=+sse2,+ssse3,+sse4.1,+sse4.2,+popcnt,+fma,+bmi1,+bmi2,+lzcnt,+movbe,+pclmulqdq -Cforce-unwind-tables=y' debug_assertions=false
+# rustc: rustc 1.99.1 (58cf8f9c3 2026-10-13)
+# versions: aws-lc-rs 1.19.0, aws-lc-sys 0.47.0, cc 1.13.0, cmake 0.1.58, fips204 0.5.0, libcrux-ml-dsa 0.0.12, ml-dsa 0.1.2, ml-dsa-lean 0.3.0, oqs-sys 0.11.0+liboqs-0.13.0, pqcrypto-mldsa 0.1.2, mldsa-native 2.1.0 (vendored)
+# cpu: AMD EPYC 9B14 (reported 2599.998 MHz)
+# cpus_allowed: 5
+# running on cpu: 5
+# loadavg: 11.85 9.14 11.43 14/893 2514267
+# steal jiffies: 0 of 39786456
+# measured core clock: 3.41 GHz (dependent add chain)
+# avx2: true
+# backends picked at run time: libcrux-avx2, pqcrypto-avx2, liboqs-avx2, mldsa-native portable + avx2
+# no interop gate in this process
+# inputs: 256 messages of 64 bytes, empty context, 64 keygen seeds, one key pair per set; rounds=7 lat_passes=1 round_secs=0.12 warm_secs=0.3 shuffle=2
+# contention monitor: cpu 5, hyper-thread sibling 35
+ROW	label	set	op	impl	median_ns	mean_ns	min_ns	max_ns	call_p10	call_p50	call_p90	call_p99	rounds	reps	n	sibling_busy_pct	steal_jiffies
+ROW	nearcore	44	sign-rng	aws-lc-rs+cached-sk	82457.5	82483.9	81948.8	83248.1	34410.0	72450.0	170275.0	280216.5	7	25	256	0.0	0
+ROW	nearcore	44	keygen	aws-lc-rs+no-sk-export	24297.2	24303.9	24287.3	24332.1	23282.0	24070.0	24157.0	29869.9	7	78	64	0.0	0
+ROW	nearcore	44	build-sk	aws-lc-rs+key-pair	18962.4	18957.9	18940.4	18969.8	18620.0	18660.0	18730.0	28035.0	7	25	256	0.0	0
+ROW	nearcore	44	sign-rng	aws-lc-rs	101550.7	101408.5	99835.4	102407.8	53320.0	93830.0	179640.0	257373.0	7	19	256	0.0	0
+ROW	nearcore	44	keygen	aws-lc-rs	24930.5	24930.2	24913.6	24943.8	23871.0	24710.0	25335.0	33749.4	7	76	64	0.0	0
+ROW	nearcore	44	verify	aws-lc-rs	22614.2	22611.0	22584.9	22632.5	22230.0	22285.0	22500.0	31534.5	7	21	256	0.8	0
+ROW	nearcore	65	verify	aws-lc-rs	36475.1	36472.7	36455.2	36488.2	35880.0	35980.0	36950.0	46036.0	7	13	256	0.0	0
+ROW	nearcore	65	sign-rng	aws-lc-rs	154284.9	153812.4	150968.3	154883.0	82380.0	120380.0	234770.0	419332.5	7	13	256	0.0	0
+ROW	nearcore	65	keygen	aws-lc-rs+no-sk-export	41377.8	41380.1	41354.0	41448.7	40636.0	40730.0	41195.0	49839.3	7	46	64	0.0	0
+ROW	nearcore	65	build-sk	aws-lc-rs+key-pair	32831.5	32828.4	32809.9	32840.4	32290.0	32370.0	33375.0	41302.5	7	15	256	0.0	0
+ROW	nearcore	65	keygen	aws-lc-rs	42096.9	42098.7	42046.8	42139.9	41360.0	41430.0	41558.0	49875.7	7	45	64	0.0	0
+ROW	nearcore	65	sign-rng	aws-lc-rs+cached-sk	119841.6	119854.8	118359.6	121170.7	49470.0	84785.0	208950.0	328808.0	7	15	256	0.0	0
+ROW	nearcore	87	verify	aws-lc-rs	57460.6	57451.1	57414.0	57473.0	56425.0	56580.0	60270.0	66374.0	7	9	256	0.0	0
+ROW	nearcore	87	keygen	aws-lc-rs+no-sk-export	63870.2	63865.4	63839.1	63887.2	61758.0	63030.0	67204.0	71845.4	7	30	64	0.0	0
+ROW	nearcore	87	keygen	aws-lc-rs	64774.6	64769.9	64690.9	64834.7	62921.0	64055.0	67417.0	74276.6	7	29	64	0.0	0
+ROW	nearcore	87	build-sk	aws-lc-rs+key-pair	54498.2	54492.9	54447.0	54528.5	53580.0	53640.0	56950.0	63107.0	7	9	256	0.0	0
+ROW	nearcore	87	sign-rng	aws-lc-rs+cached-sk	152270.9	152151.7	149976.2	154133.9	77755.5	125160.0	234615.0	358202.5	7	13	256	0.0	0
+ROW	nearcore	87	sign-rng	aws-lc-rs	206024.1	205571.5	202081.1	207570.0	130815.0	177325.0	326935.0	605807.0	7	9	256	0.0	0
+# loadavg at end: 12.41 9.63 11.50
+# TIME DONE
+# xbench label: nearcore
+# build: profile=nearcore opt-level=3 target=x86_64-unknown-linux-gnu rustflags='-Ctarget-feature=+sse2,+ssse3,+sse4.1,+sse4.2,+popcnt,+fma,+bmi1,+bmi2,+lzcnt,+movbe,+pclmulqdq -Cforce-unwind-tables=y' debug_assertions=false
+# rustc: rustc 1.99.1 (58cf8f9c3 2026-10-13)
+# versions: aws-lc-rs 1.19.0, aws-lc-sys 0.47.0, cc 1.13.0, cmake 0.1.58, fips204 0.5.0, libcrux-ml-dsa 0.0.12, ml-dsa 0.1.2, ml-dsa-lean 0.3.0, oqs-sys 0.11.0+liboqs-0.13.0, pqcrypto-mldsa 0.1.2, mldsa-native 2.1.0 (vendored)
+# cpu: AMD EPYC 9B14 (reported 2599.998 MHz)
+# cpus_allowed: 5
+# running on cpu: 5
+# loadavg: 12.41 9.63 11.50 13/890 2514605
+# steal jiffies: 0 of 40029360
+# measured core clock: 3.41 GHz (dependent add chain)
+# avx2: true
+# backends picked at run time: libcrux-avx2, pqcrypto-avx2, liboqs-avx2, mldsa-native portable + avx2
+# no interop gate in this process
+# inputs: 256 messages of 64 bytes, empty context, 64 keygen seeds, one key pair per set; rounds=7 lat_passes=1 round_secs=0.12 warm_secs=0.3 shuffle=2
+# contention monitor: cpu 5, hyper-thread sibling 35
+ROW	label	set	op	impl	median_ns	mean_ns	min_ns	max_ns	call_p10	call_p50	call_p90	call_p99	rounds	reps	n	sibling_busy_pct	steal_jiffies
+ROW	nearcore	44	sign-det	ours+prepared-sk	212795.6	212822.3	212722.4	212943.0	59925.0	152285.0	450080.0	795998.0	7	3	256	0.0	0
+ROW	nearcore	44	sign-hedged	ours	232105.8	232082.0	231923.6	232184.4	91185.0	182695.0	391000.0	825000.0	7	3	256	0.0	0
+ROW	nearcore	44	build-vk	ours+verifying-key	26689.7	26690.9	26675.8	26708.5	26280.0	26320.0	27045.0	35376.5	7	18	256	0.0	0
+ROW	nearcore	44	keygen	ours	51720.1	51739.8	51645.6	51844.1	50040.0	51180.0	52635.0	60028.7	7	37	64	0.0	0
+ROW	nearcore	44	verify	ours+prepared-vk	12079.3	12079.4	12071.9	12088.5	11880.0	11920.0	11980.0	20593.0	7	39	256	0.0	0
+ROW	nearcore	44	sign-rng	ours+prepared-sk	205635.5	204679.1	198116.8	207735.1	59895.0	185060.0	447420.0	762614.0	7	10	256	0.0	0
+ROW	nearcore	44	verify	ours	38658.4	38661.9	38638.5	38699.2	38040.0	38100.0	38975.0	47859.0	7	13	256	0.0	0
+ROW	nearcore	44	sign-rng	ours	235551.5	235865.7	229427.2	244278.7	92825.0	218495.0	515270.0	858726.5	7	8	256	0.0	0
+ROW	nearcore	44	sign-det	ours	244437.3	244337.4	243998.9	244571.5	91395.0	184750.0	480090.0	829954.0	7	2	256	0.0	0
+ROW	nearcore	44	sign-hedged	ours+prepared-sk	200481.2	200496.7	200436.2	200631.4	59860.0	146985.0	362955.0	790612.5	7	3	256	0.0	0
+ROW	nearcore	44	build-sk	ours+signing-key	32454.2	32460.7	32429.8	32494.7	31910.0	32020.0	32660.0	40549.0	7	15	256	0.0	0
+ROW	nearcore	65	sign-hedged	ours+prepared-sk	313072.1	313057.3	312952.6	313148.1	82820.0	203155.0	667790.0	1300352.0	7	2	256	0.0	0
+ROW	nearcore	65	build-vk	ours+verifying-key	43976.1	43985.6	43966.2	44034.1	43270.0	43330.0	44090.0	52242.5	7	11	256	0.0	0
+ROW	nearcore	65	sign-det	ours	386906.2	386918.7	386835.0	387087.3	139525.0	312065.0	707450.0	1346349.5	7	2	256	0.0	0
+ROW	nearcore	65	keygen	ours	118009.3	118001.1	117882.0	118078.4	115787.0	116720.0	124401.0	127038.3	7	16	64	0.0	0
+ROW	nearcore	65	sign-hedged	ours	374828.8	374749.1	374404.9	374934.6	140325.0	258515.0	736880.0	1384674.5	7	2	256	0.0	0
+ROW	nearcore	65	sign-rng	ours+prepared-sk	325448.9	320753.9	311739.0	327339.8	83275.0	256775.0	639725.0	1208338.0	7	6	256	0.0	0
+ROW	nearcore	65	sign-rng	ours	389936.7	389626.6	384818.3	394129.5	140385.0	316355.5	683360.0	1210125.0	7	5	256	0.0	0
+ROW	nearcore	65	sign-det	ours+prepared-sk	324990.8	325168.3	324965.2	325795.9	82750.0	252035.0	635920.0	1278456.9	7	2	256	0.0	0
+ROW	nearcore	65	verify	ours+prepared-vk	14342.9	14345.0	14335.6	14360.3	14110.0	14150.0	14260.0	22657.0	7	33	256	0.0	0
+ROW	nearcore	65	build-sk	ours+signing-key	56213.5	56237.3	56183.4	56359.8	55005.0	55310.0	58725.0	65183.0	7	9	256	0.0	0
+ROW	nearcore	65	verify	ours	57806.1	57804.8	57778.8	57849.4	56760.0	56870.0	60890.0	66965.5	7	9	256	0.0	0
+ROW	nearcore	87	build-sk	ours+signing-key	91058.5	91048.9	90964.1	91123.0	89610.0	89820.0	97015.0	103121.5	7	6	256	0.0	0
+ROW	nearcore	87	sign-rng	ours+prepared-sk	361562.8	362234.3	351024.5	376089.3	116645.0	281130.0	759925.0	1348417.4	7	6	256	0.0	0
+ROW	nearcore	87	build-vk	ours+verifying-key	76001.9	75985.9	75932.5	76027.4	74760.0	74880.0	79370.0	84408.0	7	7	256	0.0	0
+ROW	nearcore	87	sign-rng	ours	442885.4	446566.2	440280.4	464552.8	203880.0	369790.0	790505.0	1402808.5	7	5	256	0.0	0
+ROW	nearcore	87	sign-det	ours	466093.4	466085.2	465948.1	466211.5	204480.0	373375.0	791735.0	1674942.5	7	2	256	0.0	0
+ROW	nearcore	87	verify	ours+prepared-vk	19704.2	19708.1	19698.3	19721.1	19380.0	19430.0	19765.0	28777.5	7	24	256	0.0	0
+ROW	nearcore	87	sign-det	ours+prepared-sk	376595.4	376669.4	376508.9	376977.8	116215.0	282595.0	701265.0	1580671.0	7	2	256	0.0	0
+ROW	nearcore	87	sign-hedged	ours	415716.8	415738.8	415677.4	415888.3	204370.0	301115.0	712235.0	1401518.9	7	2	256	0.0	0
+ROW	nearcore	87	keygen	ours	133855.6	133892.1	133749.8	134091.3	131130.0	132490.0	140431.0	142229.4	7	14	64	0.0	0
+ROW	nearcore	87	sign-hedged	ours+prepared-sk	326842.9	326858.2	326721.6	326969.9	116300.0	210500.0	621910.0	1325805.5	7	2	256	0.0	0
+ROW	nearcore	87	verify	ours	94815.6	94831.0	94785.4	94925.1	93190.0	93380.0	99490.0	103153.5	7	5	256	0.0	0
+# loadavg at end: 12.34 10.24 11.58
+# TIME DONE
+# PASS DONE impls=aws-lc-rs,ours

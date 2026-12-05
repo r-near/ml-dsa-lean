@@ -1,0 +1,40 @@
+# xbench label: t
+# build: profile=release opt-level=3 target=x86_64-unknown-linux-gnu rustflags='' debug_assertions=false
+# rustc: rustc 1.99.1 (58cf8f9c3 2026-10-13)
+# versions: aws-lc-rs 1.19.0, aws-lc-sys 0.47.0, cc 1.13.0, cmake 0.1.58, fips204 0.5.0, libcrux-ml-dsa 0.0.12, ml-dsa 0.1.2, ml-dsa-lean 0.3.0, oqs-sys 0.11.0+liboqs-0.13.0, pqcrypto-mldsa 0.1.2, mldsa-native 2.1.0 (vendored)
+# cpu: AMD EPYC 9B14 (reported 2599.998 MHz)
+# cpus_allowed: 7
+# running on cpu: 7
+# loadavg: 1.69 6.92 9.96 1/840 2570479
+# steal jiffies: 0 of 45145544
+# measured core clock: 3.40 GHz (dependent add chain)
+# avx2: true
+# backends picked at run time: libcrux-avx2, pqcrypto-avx2, liboqs-avx2, mldsa-native portable + avx2
+# no interop gate in this process
+# inputs: 256 messages of 64 bytes, empty context, 64 keygen seeds, one key pair per set; rounds=5 lat_passes=1 round_secs=0.12 warm_secs=0.3 shuffle=0
+# contention monitor: cpu 7, hyper-thread sibling 37
+ROW	label	set	op	impl	median_ns	mean_ns	min_ns	max_ns	call_p10	call_p50	call_p90	call_p99	rounds	reps	n	sibling_busy_pct	steal_jiffies
+ROW	t	65	keygen	ours	174595.4	174593.4	174487.9	174691.8	171249.0	172580.0	181187.0	190764.0	5	11	64	0.0	0
+ML-DSA-65 ours keygen: 174.6 us
+ROW	t	65	sign-det	ours	818580.3	818616.3	818258.6	818972.9	282695.0	660395.0	1502105.0	2899030.0	5	1	256	0.0	0
+ML-DSA-65 ours sign-det: 818.6 us
+ROW	t	65	sign-hedged	ours	792878.3	792849.9	792586.8	793216.7	284160.5	550425.0	1571825.0	2969956.5	5	1	256	0.0	0
+ML-DSA-65 ours sign-hedged: 792.9 us
+ROW	t	65	verify	ours	119508.4	119519.7	119484.4	119556.5	117550.0	117770.0	126160.0	131012.0	5	4	256	0.0	0
+ML-DSA-65 ours verify: 119.5 us
+ROW	t	65	sign-rng	ours	820041.8	817360.3	792970.9	831529.2	282240.0	654330.0	1563430.0	2489258.5	5	3	256	0.0	0
+ML-DSA-65 ours sign-rng: 820.0 us
+ROW	t	65	build-vk	ours+verifying-key	85493.6	85493.6	85462.8	85521.7	84130.0	84235.0	89805.0	94078.0	5	6	256	0.0	0
+ML-DSA-65 ours+verifying-key build-vk: 85.5 us
+ROW	t	65	build-sk	ours+signing-key	114106.9	114104.3	114044.2	114136.3	112260.0	112455.0	120310.0	125592.0	5	5	256	0.0	0
+ML-DSA-65 ours+signing-key build-sk: 114.1 us
+ROW	t	65	verify	ours+prepared-vk	34562.1	34564.1	34549.1	34581.0	33990.0	34070.0	34650.0	44483.0	5	14	256	0.0	0
+ML-DSA-65 ours+prepared-vk verify: 34.6 us
+ROW	t	65	sign-det	ours+prepared-sk	699924.0	699943.8	699644.4	700253.3	169780.0	542685.5	1380490.0	2761233.0	5	1	256	0.0	0
+ML-DSA-65 ours+prepared-sk sign-det: 699.9 us
+ROW	t	65	sign-hedged	ours+prepared-sk	677766.7	677781.9	677627.6	677891.1	170685.0	430675.0	1453065.0	2850976.5	5	1	256	0.0	0
+ML-DSA-65 ours+prepared-sk sign-hedged: 677.8 us
+ROW	t	65	sign-rng	ours+prepared-sk	680442.4	686227.0	653847.9	719982.9	170535.0	554110.0	1642910.0	3048578.0	5	3	256	0.0	0
+ML-DSA-65 ours+prepared-sk sign-rng: 680.4 us
+# loadavg at end: 1.49 6.53 9.77
+# TIME DONE
