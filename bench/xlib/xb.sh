@@ -44,14 +44,20 @@ variant() { # name -> sets PROFILE and RF
 # One pass of one variant: the interop gate in its own process, then every implementation in its own process (in an order
 # shuffled per pass), all appended to OUT/out-VARIANT-PASS.tsv. One process per implementation, because on x86_64 the
 # baseline (SSE2) Rust builds run in two speed states depending on which other libraries' code ran earlier in the process
-# (bench/results/2026-11-06.md, "Process state"); a fresh process is the state a program using one library is in.
+# (bench/results/2026-11-06.md, "Process state"); a fresh process is the state a program using one library is in. The
+# pass ends with "# PASS DONE impls=..." once every process has succeeded.
 onepass() { # variant pass [command prefix...]
   local v=$1 p=$2; shift 2
   local f="$OUT/out-$v-$p.tsv"
   "$@" "$OUT/xbench-$v" interop --label "$v" >"$f" 2>/dev/null || return 1
-  for imp in $("$OUT/xbench-$v" impls | python3 -c "import random,sys; l=sys.stdin.read().split(); random.Random($p).shuffle(l); print(' '.join(l))"); do
+  local imps
+  imps=$("$OUT/xbench-$v" impls | python3 -c "import random,sys; l=sys.stdin.read().split(); random.Random($p).shuffle(l); print(' '.join(l))") || return 1
+  [ -n "$imps" ] || return 1
+  for imp in $imps; do
     "$@" "$OUT/xbench-$v" time --label "$v" --shuffle "$p" --skip-gate --exclusive --only "$imp" $TIME_ARGS >>"$f" 2>/dev/null || return 1
   done
+  # Pass-level completion marker, only after every implementation's process succeeded (xtable.py check).
+  echo "# PASS DONE impls=$(echo $imps | tr ' ' ',')" >>"$f"
 }
 case "$1" in
 build)

@@ -5,19 +5,21 @@ Usage: xtable.py time DIR VARIANT [SET...]     comparison and extras tables for 
        xtable.py doc DIR VARIANT SET           the BENCHMARKS.md tables: µs and ratio for SET, ratios for all sets
        xtable.py stack DIR VARIANT             peak stack per operation, KB
        xtable.py control DIR VARIANT           the aws-lc-rs control and the number of dropped cell-passes
-       xtable.py check DIR VARIANT...          every out-*.tsv has INTEROP OK and TIME DONE; prints XTABLE CHECK OK
+       xtable.py check DIR VARIANT...          every out-*.tsv is a complete pass (see check()); prints XTABLE CHECK OK
 
 Statistic per cell (set, operation, implementation): each pass gives one median over its rounds. A pass is dropped for a
 cell when
   - its own rounds differ by more than CLEAN (3%; 10% for sign-rng, whose rounds average a random number of attempts), or
   - the core's hyper-thread sibling was more than SIB_MAX (5%) busy during the cell, or the core had steal time
     (xbench's contention monitor; another job shared the core, which slows every round alike for seconds).
-The table shows the median over the kept passes (microseconds) and, as "x ours", the median over the passes of the
-per-pass ratio to ours (same binary, same pass, so drift between passes cancels). spread is the min-to-max range of the
-kept per-pass medians as a percentage of their median; n is the number of kept passes.
+The table shows the median over the kept passes (microseconds) and, as "x ours", the median over the paired passes of
+the per-pass ratio to ours (same binary, same pass, so drift between passes cancels). A paired pass is one in which both
+the cell and ours were kept. spread is the min-to-max range of the kept per-pass medians as a percentage of their median;
+n is the number of kept passes. A ratio has its own n (paired passes) and spread (of the per-pass ratios).
 
 Acceptance (as in bench/results/2026-12-03-zeroize-fix): a cell is resolved only with at least MIN_PASSES (3) kept passes
-and a spread of at most SPREAD_MAX (3%; 5% for sign-rng). The control is aws-lc-rs keygen and verify: the same C code in
+and a spread of at most SPREAD_MAX (3%; 5% for sign-rng). A ratio is shown only when the same rule holds for its paired
+passes (at least MIN_PASSES, ratio spread at most SPREAD_MAX); otherwise it prints as n/r next to a resolved time. The control is aws-lc-rs keygen and verify: the same C code in
 every variant and pass, so their spread is the noise floor of the run (`control` prints it). Unresolved cells print as
 "not resolved".
 """
@@ -68,39 +70,47 @@ def load(d, variant):
 
 
 def stat(cells, key, ref=None):
-    """(median us, ratio to ref or None, spread %, n kept) or None."""
+    """(median us, ratio to ref or None, spread %, n kept, n paired, ratio spread %) or None."""
     c = cells.get(key)
     if not c:
         return None
     kept = {p: v for p, (v, ok) in c.items() if ok}
     if not kept:
-        return ("n/a", None, None, 0)
+        return ("n/a", None, None, 0, 0, None)
     med = statistics.median(kept.values())
     spread = (max(kept.values()) - min(kept.values())) / med * 100
-    ratio = None
+    ratio, npair, rspread = None, 0, None
     if ref is not None and ref in cells:
         r = {p: v for p, (v, ok) in cells[ref].items() if ok}
         pairs = [kept[p] / r[p] for p in kept if p in r]
         if pairs:
             ratio = statistics.median(pairs)
-    return (med, ratio, spread, len(kept))
+            npair = len(pairs)
+            rspread = (max(pairs) - min(pairs)) / ratio * 100
+    return (med, ratio, spread, len(kept), npair, rspread)
 
 
 def resolved(s, op):
     return s is not None and s[0] != "n/a" and s[3] >= MIN_PASSES and s[2] <= SPREAD_MAX.get(op, 3.0)
 
 
+def ratio_ok(s, op):
+    """The ratio passes the acceptance rule on its own paired passes (and the time itself is resolved)."""
+    return (resolved(s, op) and s[1] is not None and s[4] >= MIN_PASSES
+            and s[5] <= SPREAD_MAX.get(op, 3.0))
+
+
 def fmt(s, with_ratio=True, op=None):
     if s is None:
         return "–"
-    med, ratio, spread, n = s
+    med, ratio, spread, n = s[:4]
     if med == "n/a":
         return "not resolved (no clean pass)"
     if op is not None and not resolved(s, op):
         return f"not resolved ({n} pass{'' if n == 1 else 'es'}, spread {spread:.1f}%)"
     out = f"{med:.1f}" if med < 1000 else f"{med:.0f}"
     if with_ratio and ratio is not None:
-        out += f" ({ratio:.2f}×)"
+        out += f" ({ratio:.2f}×)" if op is None or ratio_ok(s, op) else " (× n/r)"
     return out
 
 
@@ -135,7 +145,7 @@ def time_tables(d, variant, sets):
                     why = "no clean pass" if s[0] == "n/a" else f"{s[3]} pass{'' if s[3] == 1 else 'es'}, spread {s[2]:.1f}%"
                     rows.append(f"| {imp} | {op} | not resolved ({why}) | | | |")
                     continue
-                ratio = f"{s[1]:.2f}×" if s[1] is not None else "–"
+                ratio = f"{s[1]:.2f}×" if ratio_ok(s, op) else ("n/r" if s[1] is not None else "–")
                 rows.append(f"| {imp} | {op} | {s[0]:.1f} | {ratio} (one-shot ours {REF_OP.get(op, op)}) | {s[2]:.1f}% | {s[3]} |")
         if rows:
             print(f"\n**ML-DSA-{st}, prepared and cached keys** (key object built once, outside the timed call)\n")
@@ -186,10 +196,8 @@ def doc_tables(d, variant, main_set):
                 rop = "sign-rng" if mark else ("sign-det" if op == "sign" else op)
                 if not s:
                     vals.append("–")
-                elif s[1] is None:
-                    vals.append("n/r")  # no pass where both this cell and ours were kept
-                elif not resolved(s, rop):
-                    vals.append("n/r")
+                elif not ratio_ok(s, rop):
+                    vals.append("n/r")  # the time or its paired ratio is not resolved
                 else:
                     vals.append(f"{s[1]:.2f}{mark.strip() and '†'}")
             cols.append(" / ".join(vals))
@@ -236,16 +244,72 @@ def control(d, variant):
     print(f"control {variant}: worst {worst:.2f}%; {dropped} of {total} cell-passes dropped by the round and contention filters")
 
 
+def blocks(text):
+    """Split one out-*.tsv into its processes: (lines, ROW keys (set, op, impl)). Each process starts with its header."""
+    out, cur = [], None
+    for line in text.splitlines():
+        if line.startswith("# xbench label:"):
+            cur = ([], set())
+            out.append(cur)
+        if cur is None:
+            continue
+        cur[0].append(line)
+        f = line.split("\t")
+        if f[0] == "ROW" and f[1] != "label":
+            cur[1].add((int(f[2]), f[3], f[4]))
+    return out
+
+
 def check(d, variants):
+    """Every out-VARIANT-PASS.tsv must be one complete pass:
+      - the first process is the interop gate and ends with INTEROP OK;
+      - every later process ends with TIME DONE, has ROW lines, and times one implementation (its cells share the base
+        name before "+"), each implementation once;
+      - if the pass ends with xb.sh's "# PASS DONE impls=..." marker (written only after every implementation process
+        succeeded), the implementations timed are exactly those it lists; the marker must then be in every pass;
+      - every pass has the same set of cells (set, operation, implementation) as the variant's other passes, so a pass
+        cut off after some of its processes fails even without the marker."""
     bad = []
     for v in variants:
-        files = sorted(Path(d).glob(f"out-{v}-*.tsv"))
+        files = sorted(Path(d).glob(f"out-{v}-*.tsv"), key=lambda p: int(p.stem.rsplit("-", 1)[1]))
+        files = [p for p in files if re.fullmatch(rf"out-{re.escape(v)}-\d+", p.stem)]
         if not files:
             bad.append(f"{v}: no out files")
+        keys, marked = {}, {}
         for p in files:
-            t = p.read_text()
-            if "# INTEROP OK" not in t or "# TIME DONE" not in t:
-                bad.append(f"{p.name}: missing INTEROP OK or TIME DONE")
+            text = p.read_text()
+            bl = blocks(text)
+            gate = [l for l in bl[0][0] if l] if bl else []
+            if not gate or not gate[-1].startswith("# INTEROP OK"):
+                bad.append(f"{p.name}: the first process is not a passed interop gate")
+                continue
+            seen, ks = [], set()
+            for i, (lines, k) in enumerate(bl[1:], 2):
+                body = [l for l in lines if l and not l.startswith("# PASS DONE")]
+                if not body or body[-1] != "# TIME DONE":
+                    bad.append(f"{p.name}: process {i} did not finish (no TIME DONE at its end)")
+                if not k:
+                    bad.append(f"{p.name}: process {i} has no timing rows")
+                    continue
+                bases = {imp.split("+")[0] for _, _, imp in k}
+                if len(bases) != 1:
+                    bad.append(f"{p.name}: process {i} times several implementations: {sorted(bases)}")
+                seen += sorted(bases)
+                ks |= k
+            if len(seen) != len(set(seen)):
+                bad.append(f"{p.name}: an implementation was timed twice")
+            m = re.search(r"^# PASS DONE impls=(\S+)$", text, re.M)
+            marked[p.name] = m is not None
+            if m and sorted(m.group(1).split(",")) != sorted(seen):
+                bad.append(f"{p.name}: PASS DONE lists {m.group(1)} but the pass timed {','.join(sorted(seen))}")
+            keys[p.name] = ks
+        if any(marked.values()) and not all(marked.values()):
+            bad.append(f"{v}: some passes lack the PASS DONE marker: {sorted(n for n, x in marked.items() if not x)}")
+        union = set().union(*keys.values()) if keys else set()
+        for n, ks in keys.items():
+            if ks != union:
+                miss = sorted({imp for _, _, imp in union - ks})
+                bad.append(f"{n}: incomplete pass, {len(union - ks)} of {len(union)} cells missing (from {', '.join(miss)})")
     for b in bad:
         print(b)
     if not bad:

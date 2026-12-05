@@ -110,13 +110,20 @@ cells are checked too: after each parameter set, every output of a compared cell
 
 - **Pass filter.** A pass is dropped for a cell when its own rounds differ by more than 3% (10% for "fresh rnd"), or when
   the sibling was more than 5% busy or the core had steal time during the cell.
-- **Reported values.** The median over the kept passes, in µs. The ratio is the median over passes of the per-pass ratio
-  to ours, from the same binary and the same pass. The spread is the min-to-max range of the kept passes.
+- **Reported values.** The median over the kept passes, in µs. The ratio is the median of the per-pass ratio to ours,
+  from the same binary and the same pass, over the paired passes: those in which both the cell and ours were kept. The
+  spread is the min-to-max range of the kept passes; a ratio has its own spread, over its paired passes.
 - **Acceptance.** As in [the zeroize-fix run](../results/2026-12-03-zeroize-fix/README.md): a cell is resolved only with
-  at least 3 kept passes and a spread of at most 3% (5% for "fresh rnd"); otherwise it prints as "not resolved". The
+  at least 3 kept passes and a spread of at most 3% (5% for "fresh rnd"); otherwise it prints as "not resolved". A ratio
+  is shown only when its paired passes meet the same rule (at least 3, ratio spread within the same bound); otherwise it
+  prints as "n/r", next to the time if the time itself is resolved. The
   control is aws-lc-rs keygen and verify, the same C code in every variant: `xtable.py control` prints its spread and the
   number of dropped cell-passes.
-- **Gate check.** `xtable.py check` fails unless every TSV has `INTEROP OK` and `TIME DONE`.
+- **Completeness check.** `xtable.py check` fails unless every TSV is one complete pass: the gate process ends with
+  `INTEROP OK`; every later process ends with `TIME DONE` and times one implementation, each once; every pass has the
+  same cells as the variant's other passes; and, where present, the `# PASS DONE impls=...` line that `xb.sh` writes
+  after every implementation's process has succeeded lists exactly the implementations timed. A pass cut off after some
+  of its processes fails.
 
 ### Process state: why one process per implementation
 

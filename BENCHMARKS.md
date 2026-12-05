@@ -113,10 +113,11 @@ The full method, with the wrapper audit, is in [`bench/xlib/README.md`](bench/xl
   ([diagnostic](bench/xlib/README.md#why-the-contention-monitor)).
 - **Statistic and acceptance.** 7 passes; each gives one median over 7 rounds of about 0.12 s. A pass is dropped for a
   cell when its rounds differ by more than 3% (10% for †), the sibling was more than 5% busy, or there was steal time.
-  The tables show the median over the kept passes and, as "× ours", the median of the per-pass ratios to ours. As in the
+  The tables show the median over the kept passes and, as "× ours", the median of the per-pass ratios to ours over the
+  paired passes (both the cell and ours kept). As in the
   [zeroize-fix run](bench/results/2026-12-03-zeroize-fix/README.md), a cell is reported only with at least 3 kept passes
   and a spread (min to max over passes) of at most 3% (5% for †); otherwise it reads "not resolved" ("n/r" in the
-  ratio tables). The control is aws-lc-rs keygen and verify, the same C code in every variant: its spread was at most
+  ratio tables). A ratio must pass the same rule on its own paired passes, or it reads "n/r". The control is aws-lc-rs keygen and verify, the same C code in every variant: its spread was at most
   1.0% under nearcore's flags, 1.7% with AVX2 and 3.7% in the default build. That 3.7% cell (ML-DSA-44 verify) would
   itself fail the 3% bound; the other release control cells are at most 1.2%. So in the release build, ML-DSA-44
   differences of a few percent are within the noise.

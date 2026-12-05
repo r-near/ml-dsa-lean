@@ -11,7 +11,9 @@ ml-dsa-lean is main at 41a4e35, which is tag v0.3.0, used as a path dependency.
   interop gate in its own process, then each implementation in its own fresh process, in an order shuffled per pass.
   - Files: `out-VARIANT-PASS.tsv`. Each holds the gate's header, with machine, build, versions and the interop result,
     then the ROW lines of every implementation's process.
-  - `python3 -I bench/xlib/xtable.py check linux release nearcore nearcore-avx2` prints `XTABLE CHECK OK`.
+  - `python3 -I bench/xlib/xtable.py check linux release nearcore nearcore-avx2` prints `XTABLE CHECK OK`: every pass is
+    complete (one finished process per implementation, the same cells as the other passes). These files predate the
+    `# PASS DONE` marker that `xb.sh` now appends, so `check` relies on the per-process and cross-pass checks here.
   - `control linux VARIANT` reports the aws-lc-rs control's worst spread: release 3.66% (one cell, ML-DSA-44 verify; the
     others are at most 1.15%), nearcore 1.02%, nearcore-avx2 1.67%. Of 1218 cell-passes per variant, the round and
     contention filters dropped 157, 169 and 146.
