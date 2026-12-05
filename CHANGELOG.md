@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.3.1](https://github.com/r-near/ml-dsa-lean/compare/v0.3.0...v0.3.1) - 2026-12-05
+
+### Other
+
+- fix the no-flags timing state, rerun, and document build flags ([#24](https://github.com/r-near/ml-dsa-lean/pull/24))
+- BENCHMARKS.md, ml-dsa-lean 0.3.0 against other ML-DSA libraries ([#22](https://github.com/r-near/ml-dsa-lean/pull/22))
+
 ## [0.3.0](https://github.com/r-near/ml-dsa-lean/compare/v0.2.2...v0.3.0) - 2026-12-05
 
 No public API change. Outputs (keys, signatures, verdicts) are identical to 0.2.2.
