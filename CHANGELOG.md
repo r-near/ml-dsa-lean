@@ -9,11 +9,30 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [0.3.0](https://github.com/r-near/ml-dsa-lean/compare/v0.2.2...v0.3.0) - 2026-12-05
 
-### Other
+No public API change. Outputs (keys, signatures, verdicts) are identical to 0.2.2.
 
-- 4-way ExpandA in keygen, pk_from_sk and sign ([#21](https://github.com/r-near/ml-dsa-lean/pull/21))
-- prove the zeroize build and clear the stack of every secret-handling api call ([#20](https://github.com/r-near/ml-dsa-lean/pull/20))
-- one Montgomery reduction per coefficient in verify's matrix-vector row ([#18](https://github.com/r-near/ml-dsa-lean/pull/18))
+### Changed
+
+- `zeroize`: each of the 24 `api` functions that handle secret data now also clears the stack region its call used,
+  before it returns (`zeroize::zeroize_stack`). This raises peak stack with the feature to about the clear size, for
+  example 291 KB for `sign_87` and 438 KB for `signing_key_87`, and adds the cost of writing that many zeros per call.
+  The feature now requires zeroize 1.9. ([#20](https://github.com/r-near/ml-dsa-lean/pull/20))
+- `zeroize`: the feature-on build is now extracted to Lean and proved like the default build, including that each wipe
+  leaves its buffer all zero. ([#20](https://github.com/r-near/ml-dsa-lean/pull/20))
+
+### Fixed
+
+- `zeroize`: with rustc 1.95 (LLVM 22.1), the wipe of `sample_in_ball`'s sign bits in 0.2.2 was deleted as a dead
+  store. Every wipe now puts an optimization barrier between its proved assignment of zeros and zeroize's volatile
+  writes, and a regression test covers this wipe. ([#20](https://github.com/r-near/ml-dsa-lean/pull/20))
+
+### Performance
+
+- KeyGen, `pk_from_sk` and the key half of Sign use the 4-way Keccak ExpandA that verify already used: on x86_64 with
+  nearcore's flags, keygen 21-30% faster, `pk_from_sk` 27-34%, `signing_key` 31-51% and sign 7-13%.
+  ([#21](https://github.com/r-near/ml-dsa-lean/pull/21))
+- Verify does one Montgomery reduction per coefficient in its matrix-vector row, about 2-3% faster under nearcore's
+  flags. ([#18](https://github.com/r-near/ml-dsa-lean/pull/18))
 
 ## [0.2.2](https://github.com/r-near/ml-dsa-lean/compare/v0.2.1...v0.2.2) - 2026-12-03
 
