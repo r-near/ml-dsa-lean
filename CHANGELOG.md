@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.3.0](https://github.com/r-near/ml-dsa-lean/compare/v0.2.2...v0.3.0) - 2026-12-05
+
+### Other
+
+- 4-way ExpandA in keygen, pk_from_sk and sign ([#21](https://github.com/r-near/ml-dsa-lean/pull/21))
+- prove the zeroize build and clear the stack of every secret-handling api call ([#20](https://github.com/r-near/ml-dsa-lean/pull/20))
+- one Montgomery reduction per coefficient in verify's matrix-vector row ([#18](https://github.com/r-near/ml-dsa-lean/pull/18))
+
 ## [0.2.2](https://github.com/r-near/ml-dsa-lean/compare/v0.2.1...v0.2.2) - 2026-12-03
 
 ### Fixed
