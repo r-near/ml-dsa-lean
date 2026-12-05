@@ -5,7 +5,7 @@
 set -o pipefail
 OUT=${1:?OUT}; REPS=${2:-2}; shift 2
 VARS=${*:-base sse41 sse42 avx avx2}
-mkdir -p "$OUT"
+mkdir -p "$OUT" && OUT=$(cd "$OUT" && pwd) || exit 1   # absolute, since the build below runs in bench/
 rf() { case $1 in base) echo "";; sse41) echo "-Ctarget-feature=+sse4.1";; sse42) echo "-Ctarget-feature=+sse4.2";;
   avx) echo "-Ctarget-feature=+avx";; fma) echo "-Ctarget-feature=+fma";; avx2) echo "-Ctarget-feature=+avx2";; *) echo "bad $1" >&2; exit 2;; esac; }
 for v in $VARS; do

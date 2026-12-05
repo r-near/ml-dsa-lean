@@ -16,6 +16,10 @@
 # options, env -i / setarch -R / taskset placement, contention monitor and TSV format are xb.sh's.
 set -o pipefail
 ROOT=$(cd "$(dirname "$0")/../../../.." && pwd)
+# OUT ($2) and PRELOAD are taken relative to the caller's directory, so resolve them before the cd below.
+abspath() { case $1 in /*) printf '%s\n' "$1" ;; *) printf '%s/%s\n' "$PWD" "$1" ;; esac; }
+if [ -n "${2:-}" ]; then set -- "$1" "$(abspath "$2")" "${@:3}"; fi
+if [ -n "${PRELOAD:-}" ]; then PRELOAD=$(abspath "$PRELOAD"); fi
 cd "$ROOT/bench/xlib" || exit 1
 NC="-Ctarget-feature=+sse2,+ssse3,+sse4.1,+sse4.2,+popcnt,+fma,+bmi1,+bmi2,+lzcnt,+movbe,+pclmulqdq -Cforce-unwind-tables=y"
 TIME_ARGS=${TIME_ARGS:---rounds 7 --round-secs 0.12 --warm-secs 0.3 --lat 1}
