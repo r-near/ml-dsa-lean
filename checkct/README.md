@@ -45,6 +45,18 @@ crate's workspace and the main `Cargo.toml` needed no `exclude`. `src/` is not e
 > 481ad85, which differ in code only in verify's two files: 11 of 12 are byte-identical, and the `ZEROIZE=1` `default` driver has
 > the same code and data (its symbol table differs in the names of five local constants). Every rebuilt c53ee71 driver has a hash
 > that `results/zeroize-stack-c53ee71/` records, so its verdicts carry over.
+>
+> **The 4-way ExpandA in KeyGen, `pk_from_sk` and Sign's key half, and `small_reduce_barrier` (aa6d889, 8fe32a9; the current
+> record).** `results/expanda-x4-v2/` builds every cell's driver from main's b3a6444 (whose drivers have the 481ad85 hashes) and
+> from this source. Every probe that reaches a function whose code changed was rerun with the sweep's settings, and so were the
+> zeroize-only and whole-function probes; the others keep main's verdicts. In all 12 cells every probe has main's verdict or a
+> better one, except that riscv32imac's positive control `control_prepared_branch_44` needs a 2 h run alone to report its leak.
+> Seven riscv32imac probes are `secure` at 1 h that were not: `prepare_sk_{44,65,87}`, `vec_power2round_87` and
+> `split_vec_power2round_7` had no verdict, and `split_vec_power2round_{5,6}` needed 2 h alone. The riscv32imac `hint_step_*` / `response_*` verdicts
+> depend on `small_reduce_barrier`: without it they end `unknown`. On every other target the barrier leaves `.text`,
+> `.rodata` and `.data` unchanged. `whole_keygen_44` stays `insecure` at ExpandA's public-ρ sampler, now at the 4-way
+> sampler's store (`sampling.rs:104`). That directory's README has the per-cell table, the whole-Sign censuses and the gaps;
+> its `src-code.json` is the record of the `ct-sweep-claim` check.
 
 ## Running
 
@@ -510,12 +522,13 @@ instruction of every probe.
 These probes are already known to end with no verdict. Don't rerun them unless one of these changed: the code
 under test (`src/` or the probe), the per-probe timeout, the memory cap, or how the probe is split. A rerun that
 changes nothing costs hours and gives the same result (about 1.6 h went to such reruns on 2026-11-01). Each entry
-says what was tried. When an entry gets a verdict, move it out of this list.
+says what was tried. When an entry gets a verdict, move it out of this list. (With the 4-way ExpandA and
+`small_reduce_barrier`, `results/expanda-x4-v2/`: riscv32imac `prepare_sk_{44,65,87}`, `vec_power2round_87` and
+`split_vec_power2round_{5,6,7}` are `secure` at 1 h, so their rows were removed. riscv32imac `control_prepared_branch_44` needs
+more than the hour to report its leak there; alone at 7200 s it does.)
 
 | probe | target / profile | outcome | already tried |
 |---|---|---|---|
-| `vec_power2round_87` (full size) | riscv32imac default | unknown, 1 pending path | 1 h and 2 h on the previous tree, 1 h at 15b4ce2 (190,098 instructions) and at 1a72d9e (177,574 instructions), still 1 pending path. Covered by the split windows `split_vec_power2round_8_*` (secure) |
-| `split_vec_power2round_7` | riscv32imac | unknown, 1 pending path | 1 h, again 1 h at 15b4ce2 and 1a72d9e, 2 h alone at 1d8b5c5 (212,780 instructions); capacity probing only, the 8-wide windows cover the loop. `split_vec_power2round_{5,6}` are `secure` at 2 h (7200 s, 20 GB, alone, at 1d8b5c5; `unknown` at 1 h) |
 | `census_sign_internal_44` | riscv32imac default | unknown, 4 pending paths | 1 h and 2 h on the previous tree |
 | `compute_t_44`, `prepare_sk_{44,65,87}`, `signing_key_{44,65,87}`, `census_sign_internal_44`, `census_sign_prepared_44` | AArch64 `NONEON=1` | unknown: one pending path stuck in one solver query (instruction count identical at 300, 600, 3600 and 7200 s; upstream log U-42) | 1 h and 2 h on the previous tree, 1 h again at 15b4ce2 and at 1a72d9e (same probes, `control_prepared_*` too). Pieces covered by split probes, except the K = 8 glue of `prepare_sk_87` / `signing_key_87` |
 | `split_prepare_sk_87_7x1`, `split_prepare_sk_87_8x1` | AArch64 `NONEON=1` | unknown, same stall | 1 h (round 2 of `split-run.sh`), again 1 h at 15b4ce2 and 1a72d9e (`split_prepare_sk_87_col` is the `_8x1` probe) |
@@ -527,7 +540,8 @@ says what was tried. When an entry gets a verdict, move it out of this list.
 | `control_prepared_branch_44`, `control_prepared_index_44` | AArch64 `NONEON=1` | no verdict | 1 h and 2 h |
 | 49 probes: `ntt`, `ntt_inverse`, `multiply_ntt`, `ntt_vec_44`, `compute_t_*`, `matrix_vector_ntt_*`, `scalar_vector_ntt_inverse_1`, `prepare_sk_*`, `signing_key_*`, `prepare_sk_1x1_*`, `control_prepared_*`, `hint_step_*`, `response_*`, 16 `split_*` (list in "`nearcore-exact` and `nearcore-exact-dispatch` at 1a72d9e") | x86_64 `nearcore-exact`, `nearcore-exact-dispatch` | unknown: 48 are cut paths at VEX instructions BINSEC 0.11.3 cannot lift (`vinsertps`, `vblendvps`, `vblendps ymm`), 0 pending paths, stopped in 0.08 to 1.4 s; `prepare_sk_1x1_65` is a solver stall (1 pending path) | 600 s for all, 3600 s with `TRACE=1` for `prepare_sk_1x1_65`. A longer timeout cannot help a cut path. What helps: a build without the vectorizers (`PROFILE=nearcore-exact-novec`: 47 `secure`, the two prepared controls `insecure`) or a BINSEC that lifts VEX (U-44) |
 | `census_sign_internal_44`, `census_sign_prepared_44` | x86_64 `nearcore-exact`, `nearcore-exact-dispatch` | unknown: cut at `vinsertps` (`ntt.rs:111`) after 726,927 / 82,072 instructions (`nearcore-exact`) | `JOBS=1`, 3600 s at 15b4ce2 (110 GB) and at 1a72d9e (12 GB; cut within 2 s). `nearcore-exact-novec` has a result for the internal census: `insecure`, only the public `sampling.rs:35` leak |
-| `prepare_sk_{44,65,87}` | riscv32imac default | unknown, 1 pending path, stuck at `0x0497de sw t6,-8(a6)` (`_44`) / `0x049704 sw s1,0(a7)` (`_65`, `_87`) in `ntt_body_mut` (new at 1a72d9e; `secure` at 15b4ce2) | 3600 s (sweep), 600 s with `TRACE=1`, 7200 s with `TRACE=1` and `JOBS=2` (`_44`, `_65`): the same instruction counts every time; the same driver on the `src/` of 15b4ce2 is `secure`. Covered by `signing_key_{44,65,87}`, `prepare_sk_1x1_*` and the split pieces, which are `secure` |
+| `prepare_sk_44`, `signing_key_44` | x86_64 `nearcore-exact` | unknown, 1 pending path after 84,536 instructions, every check passing (with the 4-way ExpandA; cut paths at VEX at 1d8b5c5). On the earlier branch, a `TRACE=1` rerun stopped at the same count in `ntt::ntt_body_mut`: a solver stall in the NTT | 600 s (cell, `results/expanda-x4-v2/`). `nearcore-exact-novec` has both `secure` |
+| `census_sign_internal_44` | x86_64 `nearcore-exact` | unknown: cut at `vextractf128` in `keccak4::round25` (`keccak4.rs:35`) after 8,856 instructions, 0 pending paths. With the 4-way ExpandA, the 4-way Keccak compiles to 256-bit VEX under these flags, and the census's setup (`api::keygen_44`) runs it first, so the census presumably no longer reaches Sign. The row above has the earlier cut in the NTT | `JOBS=1`, 3600 s, 12 GB (`results/expanda-x4-v2/`). A longer timeout cannot help a cut path |
 
 ## Probes
 

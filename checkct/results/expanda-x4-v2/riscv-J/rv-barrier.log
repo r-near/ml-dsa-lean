@@ -1,0 +1,254 @@
+toolchain for PROFILE=default (checkct/rust-toolchain.toml: channel = "nightly-2026-10-06", RUSTC_BOOTSTRAP=unset):
+  rustc 1.101.0-nightly (ea137335b 2026-10-05)
+  binary: rustc
+  commit-hash: ea137335b78829b4514bf1b4c16302f74fab8581
+  commit-date: 2026-10-05
+  host: x86_64-unknown-linux-gnu
+  release: 1.101.0-nightly
+  LLVM version: 23.1.3
+x86_64 rustflags: (checkct/.cargo/config.toml); CARGO_PROFILE_RELEASE_*: 
+selected 27 probes
+done riscv32imac-unknown-none-elf driver::probes::power2round secure
+done riscv32imac-unknown-none-elf driver::extra::poly_power2round secure
+done riscv32imac-unknown-none-elf driver::extra::vec_power2round_44 secure
+done riscv32imac-unknown-none-elf driver::signing::hint_step_1_65 secure
+done riscv32imac-unknown-none-elf driver::signing::hint_step_1_44 secure
+done riscv32imac-unknown-none-elf driver::extra::vec_power2round_87 secure
+done riscv32imac-unknown-none-elf driver::signing::response_1x1_44 secure
+done riscv32imac-unknown-none-elf driver::signing::hint_step_44 secure
+done riscv32imac-unknown-none-elf driver::signing::response_1x1_65 secure
+done riscv32imac-unknown-none-elf driver::split::split_vec_power2round_1 secure
+done riscv32imac-unknown-none-elf driver::split::split_vec_power2round_2 secure
+done riscv32imac-unknown-none-elf driver::split::split_vec_power2round_3 secure
+done riscv32imac-unknown-none-elf driver::signing::hint_step_65 secure
+done riscv32imac-unknown-none-elf driver::split::split_vec_power2round_4 secure
+done riscv32imac-unknown-none-elf driver::split::split_vec_power2round_5 secure
+done riscv32imac-unknown-none-elf driver::signing::response_44 secure
+done riscv32imac-unknown-none-elf driver::split::split_vec_power2round_6 secure
+done riscv32imac-unknown-none-elf driver::split::split_vec_power2round_7 secure
+done riscv32imac-unknown-none-elf driver::split::split_vec_power2round_8_hi secure
+done riscv32imac-unknown-none-elf driver::split::split_vec_power2round_8_q0 secure
+done riscv32imac-unknown-none-elf driver::split::split_vec_power2round_8_lo secure
+done riscv32imac-unknown-none-elf driver::signing::hint_step_87 secure
+done riscv32imac-unknown-none-elf driver::split::split_vec_power2round_8_q1 secure
+done riscv32imac-unknown-none-elf driver::split::split_vec_power2round_8_q2 secure
+done riscv32imac-unknown-none-elf driver::signing::response_65 secure
+done riscv32imac-unknown-none-elf driver::split::split_vec_power2round_8_q3 secure
+done riscv32imac-unknown-none-elf driver::signing::response_87 secure
+Summary:
+  driver  riscv32imac-unknown-none-elf  driver::extra::poly_power2round  secure
+      sha256: elf b59cd5efc905ec8966908797e43aa32df2518d1a6fd5d3c2fb67d60bd2457357 script 55b7c4d950f32524f200f38bd70240513dc210380a37998867bb8d5b29b3ddb8
+      stat: pending paths                    0
+      stat: branching points                 1814
+      stat: visited instructions (unrolled)  25072
+      stat: [checkct:info] 3887 / 3887 control flow checks pass
+      stat: [checkct:info] 7207 / 7207 memory access checks pass
+      stat: [checkct:info] 0 / 0 division checks pass
+  driver  riscv32imac-unknown-none-elf  driver::extra::vec_power2round_44  secure
+      sha256: elf b59cd5efc905ec8966908797e43aa32df2518d1a6fd5d3c2fb67d60bd2457357 script 0eef01781af5df91c0bc40b5cf951929f2006d4cc3534b073f518134718e9162
+      stat: pending paths                    0
+      stat: branching points                 17359
+      stat: visited instructions (unrolled)  149278
+      stat: [checkct:info] 25689 / 25689 control flow checks pass
+      stat: [checkct:info] 47973 / 47973 memory access checks pass
+      stat: [checkct:info] 0 / 0 division checks pass
+  driver  riscv32imac-unknown-none-elf  driver::extra::vec_power2round_87  secure
+      sha256: elf b59cd5efc905ec8966908797e43aa32df2518d1a6fd5d3c2fb67d60bd2457357 script d3d8a117e80ee53af0605d4c369424b5c612bc8f62af28770f1a027effe1ff9c
+      stat: pending paths                    0
+      stat: branching points                 34955
+      stat: visited instructions (unrolled)  299103
+      stat: [checkct:info] 51593 / 51593 control flow checks pass
+      stat: [checkct:info] 96175 / 96175 memory access checks pass
+      stat: [checkct:info] 0 / 0 division checks pass
+  driver  riscv32imac-unknown-none-elf  driver::probes::power2round  secure
+      sha256: elf b59cd5efc905ec8966908797e43aa32df2518d1a6fd5d3c2fb67d60bd2457357 script 748a463fdc321db275a64ce45ae1a2aa653f59a50a18675b022a11a38f2d8ef0
+      stat: pending paths                    0
+      stat: branching points                 0
+      stat: visited instructions (unrolled)  131
+      stat: [checkct:info] 19 / 19 control flow checks pass
+      stat: [checkct:info] 28 / 28 memory access checks pass
+      stat: [checkct:info] 0 / 0 division checks pass
+  driver  riscv32imac-unknown-none-elf  driver::signing::hint_step_1_44  secure
+      sha256: elf b59cd5efc905ec8966908797e43aa32df2518d1a6fd5d3c2fb67d60bd2457357 script 5bc52272f56a0479129c2c38f1dd79673b525cb92788a475ccc1366e41865ca8
+      stat: pending paths                    0
+      stat: branching points                 5024
+      stat: visited instructions (unrolled)  122798
+      stat: [checkct:info] 11207 / 11207 control flow checks pass
+      stat: [checkct:info] 26967 / 26967 memory access checks pass
+      stat: [checkct:info] 0 / 0 division checks pass
+  driver  riscv32imac-unknown-none-elf  driver::signing::hint_step_1_65  secure
+      sha256: elf b59cd5efc905ec8966908797e43aa32df2518d1a6fd5d3c2fb67d60bd2457357 script 61cfbd523446cf93257f4b694bc6254b740ee2b4e552e787a300029b0d4eefd5
+      stat: pending paths                    0
+      stat: branching points                 5024
+      stat: visited instructions (unrolled)  122798
+      stat: [checkct:info] 11207 / 11207 control flow checks pass
+      stat: [checkct:info] 26967 / 26967 memory access checks pass
+      stat: [checkct:info] 0 / 0 division checks pass
+  driver  riscv32imac-unknown-none-elf  driver::signing::hint_step_44  secure
+      sha256: elf b59cd5efc905ec8966908797e43aa32df2518d1a6fd5d3c2fb67d60bd2457357 script 54c4c69fdb3db87053d032a5cbd874cea40ad3b5cca6caa570283e88bf4361d4
+      stat: pending paths                    0
+      stat: branching points                 18021
+      stat: visited instructions (unrolled)  450577
+      stat: [checkct:info] 36551 / 36551 control flow checks pass
+      stat: [checkct:info] 107680 / 107680 memory access checks pass
+      stat: [checkct:info] 0 / 0 division checks pass
+  driver  riscv32imac-unknown-none-elf  driver::signing::hint_step_65  secure
+      sha256: elf b59cd5efc905ec8966908797e43aa32df2518d1a6fd5d3c2fb67d60bd2457357 script 53aec4d08954bfa29aca97add9009ac347dfd8e6a42b607bacdf5f295f794b85
+      stat: pending paths                    0
+      stat: branching points                 27021
+      stat: visited instructions (unrolled)  675186
+      stat: [checkct:info] 53775 / 53775 control flow checks pass
+      stat: [checkct:info] 161469 / 161469 memory access checks pass
+      stat: [checkct:info] 0 / 0 division checks pass
+  driver  riscv32imac-unknown-none-elf  driver::signing::hint_step_87  secure
+      sha256: elf b59cd5efc905ec8966908797e43aa32df2518d1a6fd5d3c2fb67d60bd2457357 script b26681c622847508f13878451c8b669208f924485793356fb484313fb6206ece
+      stat: pending paths                    0
+      stat: branching points                 36029
+      stat: visited instructions (unrolled)  897757
+      stat: [checkct:info] 71007 / 71007 control flow checks pass
+      stat: [checkct:info] 215263 / 215263 memory access checks pass
+      stat: [checkct:info] 0 / 0 division checks pass
+  driver  riscv32imac-unknown-none-elf  driver::signing::response_1x1_44  secure
+      sha256: elf b59cd5efc905ec8966908797e43aa32df2518d1a6fd5d3c2fb67d60bd2457357 script 87d41a6dd5c08a102105a47e1801bcdde062ed0af7c75461f70332b78e7cc553
+      stat: pending paths                    0
+      stat: branching points                 10569
+      stat: visited instructions (unrolled)  182338
+      stat: [checkct:info] 20881 / 20881 control flow checks pass
+      stat: [checkct:info] 39937 / 39937 memory access checks pass
+      stat: [checkct:info] 0 / 0 division checks pass
+  driver  riscv32imac-unknown-none-elf  driver::signing::response_1x1_65  secure
+      sha256: elf b59cd5efc905ec8966908797e43aa32df2518d1a6fd5d3c2fb67d60bd2457357 script 2b459385739e25ebbc036f53908f7994ff8906503d71c31ceb1b2c2202bedbda
+      stat: pending paths                    0
+      stat: branching points                 10569
+      stat: visited instructions (unrolled)  182338
+      stat: [checkct:info] 20881 / 20881 control flow checks pass
+      stat: [checkct:info] 39937 / 39937 memory access checks pass
+      stat: [checkct:info] 0 / 0 division checks pass
+  driver  riscv32imac-unknown-none-elf  driver::signing::response_44  secure
+      sha256: elf b59cd5efc905ec8966908797e43aa32df2518d1a6fd5d3c2fb67d60bd2457357 script d06e6fe20bdd089b8aa07a31db400a3d3218fbc757beae5f598f38798a8fca08
+      stat: pending paths                    0
+      stat: branching points                 44818
+      stat: visited instructions (unrolled)  714715
+      stat: [checkct:info] 79861 / 79861 control flow checks pass
+      stat: [checkct:info] 164170 / 164170 memory access checks pass
+      stat: [checkct:info] 0 / 0 division checks pass
+  driver  riscv32imac-unknown-none-elf  driver::signing::response_65  secure
+      sha256: elf b59cd5efc905ec8966908797e43aa32df2518d1a6fd5d3c2fb67d60bd2457357 script da6bd1f0de967b359b8b76e1ef721fedfabc5fccd2d2378cde50c77cb3656b85
+      stat: pending paths                    0
+      stat: branching points                 62577
+      stat: visited instructions (unrolled)  992252
+      stat: [checkct:info] 109975 / 109975 control flow checks pass
+      stat: [checkct:info] 229690 / 229690 memory access checks pass
+      stat: [checkct:info] 0 / 0 division checks pass
+  driver  riscv32imac-unknown-none-elf  driver::signing::response_87  secure
+      sha256: elf b59cd5efc905ec8966908797e43aa32df2518d1a6fd5d3c2fb67d60bd2457357 script ca281566d95e48a3d5c121764ee7abc846b7bf128600117c679352f613b6f279
+      stat: pending paths                    0
+      stat: branching points                 85234
+      stat: visited instructions (unrolled)  1346512
+      stat: [checkct:info] 149102 / 149102 control flow checks pass
+      stat: [checkct:info] 311948 / 311948 memory access checks pass
+      stat: [checkct:info] 0 / 0 division checks pass
+  driver  riscv32imac-unknown-none-elf  driver::split::split_vec_power2round_1  secure
+      sha256: elf b59cd5efc905ec8966908797e43aa32df2518d1a6fd5d3c2fb67d60bd2457357 script ba7bcf4c8a46cecf22e8c550e419188616d7734f45dbe65b78576ceb79ad7775
+      stat: pending paths                    0
+      stat: branching points                 3114
+      stat: visited instructions (unrolled)  31584
+      stat: [checkct:info] 5197 / 5197 control flow checks pass
+      stat: [checkct:info] 9757 / 9757 memory access checks pass
+      stat: [checkct:info] 0 / 0 division checks pass
+  driver  riscv32imac-unknown-none-elf  driver::split::split_vec_power2round_2  secure
+      sha256: elf b59cd5efc905ec8966908797e43aa32df2518d1a6fd5d3c2fb67d60bd2457357 script f4492e370c9d90425b33e356f45fbc690ecc5fec30b9572ed50590e7800a213d
+      stat: pending paths                    0
+      stat: branching points                 8561
+      stat: visited instructions (unrolled)  74350
+      stat: [checkct:info] 12737 / 12737 control flow checks pass
+      stat: [checkct:info] 23867 / 23867 memory access checks pass
+      stat: [checkct:info] 0 / 0 division checks pass
+  driver  riscv32imac-unknown-none-elf  driver::split::split_vec_power2round_3  secure
+      sha256: elf b59cd5efc905ec8966908797e43aa32df2518d1a6fd5d3c2fb67d60bd2457357 script 7ab5afd152fc38e3e159b8b3bf3f0f510a6002dd28515e32c0185a784f668290
+      stat: pending paths                    0
+      stat: branching points                 12960
+      stat: visited instructions (unrolled)  111810
+      stat: [checkct:info] 19211 / 19211 control flow checks pass
+      stat: [checkct:info] 35901 / 35901 memory access checks pass
+      stat: [checkct:info] 0 / 0 division checks pass
+  driver  riscv32imac-unknown-none-elf  driver::split::split_vec_power2round_4  secure
+      sha256: elf b59cd5efc905ec8966908797e43aa32df2518d1a6fd5d3c2fb67d60bd2457357 script 7f200a3975a97d45dab22a9486f21399d56cf31093b8b1e6bfd5614786ea2105
+      stat: pending paths                    0
+      stat: branching points                 17359
+      stat: visited instructions (unrolled)  149278
+      stat: [checkct:info] 25689 / 25689 control flow checks pass
+      stat: [checkct:info] 47973 / 47973 memory access checks pass
+      stat: [checkct:info] 0 / 0 division checks pass
+  driver  riscv32imac-unknown-none-elf  driver::split::split_vec_power2round_5  secure
+      sha256: elf b59cd5efc905ec8966908797e43aa32df2518d1a6fd5d3c2fb67d60bd2457357 script aad6007c17df4b055eb6a5b26640ea575243d2b38741c74fd647fad369ce5845
+      stat: pending paths                    0
+      stat: branching points                 21758
+      stat: visited instructions (unrolled)  186734
+      stat: [checkct:info] 32165 / 32165 control flow checks pass
+      stat: [checkct:info] 60023 / 60023 memory access checks pass
+      stat: [checkct:info] 0 / 0 division checks pass
+  driver  riscv32imac-unknown-none-elf  driver::split::split_vec_power2round_6  secure
+      sha256: elf b59cd5efc905ec8966908797e43aa32df2518d1a6fd5d3c2fb67d60bd2457357 script 8ed1a6eddcb79826fe3a7d245ddb3cd1038f3ac2446e89a677c03203d60b3efa
+      stat: pending paths                    0
+      stat: branching points                 26157
+      stat: visited instructions (unrolled)  224191
+      stat: [checkct:info] 38641 / 38641 control flow checks pass
+      stat: [checkct:info] 72073 / 72073 memory access checks pass
+      stat: [checkct:info] 0 / 0 division checks pass
+  driver  riscv32imac-unknown-none-elf  driver::split::split_vec_power2round_7  secure
+      sha256: elf b59cd5efc905ec8966908797e43aa32df2518d1a6fd5d3c2fb67d60bd2457357 script e1c3c26c20345f17df18d9c14dcd9acdce5b33cf552364c72c100e97905dc6b0
+      stat: pending paths                    0
+      stat: branching points                 30556
+      stat: visited instructions (unrolled)  261648
+      stat: [checkct:info] 45117 / 45117 control flow checks pass
+      stat: [checkct:info] 84125 / 84125 memory access checks pass
+      stat: [checkct:info] 0 / 0 division checks pass
+  driver  riscv32imac-unknown-none-elf  driver::split::split_vec_power2round_8_hi  secure
+      sha256: elf b59cd5efc905ec8966908797e43aa32df2518d1a6fd5d3c2fb67d60bd2457357 script 795953d1d65958551dd08d6e283ae18f27bc43bcadd8bf36b339b7e49f10ab95
+      stat: pending paths                    0
+      stat: branching points                 27643
+      stat: visited instructions (unrolled)  225332
+      stat: [checkct:info] 44189 / 44189 control flow checks pass
+      stat: [checkct:info] 68459 / 68459 memory access checks pass
+      stat: [checkct:info] 0 / 0 division checks pass
+  driver  riscv32imac-unknown-none-elf  driver::split::split_vec_power2round_8_lo  secure
+      sha256: elf b59cd5efc905ec8966908797e43aa32df2518d1a6fd5d3c2fb67d60bd2457357 script 49c8e81c4a6880e64334c0c796585658ac2aa6f80b92476e47225826b2e265ab
+      stat: pending paths                    0
+      stat: branching points                 27647
+      stat: visited instructions (unrolled)  225358
+      stat: [checkct:info] 44195 / 44195 control flow checks pass
+      stat: [checkct:info] 68455 / 68455 memory access checks pass
+      stat: [checkct:info] 0 / 0 division checks pass
+  driver  riscv32imac-unknown-none-elf  driver::split::split_vec_power2round_8_q0  secure
+      sha256: elf b59cd5efc905ec8966908797e43aa32df2518d1a6fd5d3c2fb67d60bd2457357 script 156475c27936064bd1a027f808b989a025971a81249061cedc43036e5c7cbd82
+      stat: pending paths                    0
+      stat: branching points                 23987
+      stat: visited instructions (unrolled)  188436
+      stat: [checkct:info] 40487 / 40487 control flow checks pass
+      stat: [checkct:info] 54589 / 54589 memory access checks pass
+      stat: [checkct:info] 0 / 0 division checks pass
+  driver  riscv32imac-unknown-none-elf  driver::split::split_vec_power2round_8_q1  secure
+      sha256: elf b59cd5efc905ec8966908797e43aa32df2518d1a6fd5d3c2fb67d60bd2457357 script e9fd8c133b904cae27053aa1afbc00e7acc89a87ad949a563455912afad734aa
+      stat: pending paths                    0
+      stat: branching points                 23995
+      stat: visited instructions (unrolled)  188494
+      stat: [checkct:info] 40499 / 40499 control flow checks pass
+      stat: [checkct:info] 54599 / 54599 memory access checks pass
+      stat: [checkct:info] 0 / 0 division checks pass
+  driver  riscv32imac-unknown-none-elf  driver::split::split_vec_power2round_8_q2  secure
+      sha256: elf b59cd5efc905ec8966908797e43aa32df2518d1a6fd5d3c2fb67d60bd2457357 script 8e5802901909c5ba02660d2bdfffdc5e091a9ae1c706e2955980e1bcdf100315
+      stat: pending paths                    0
+      stat: branching points                 23995
+      stat: visited instructions (unrolled)  188493
+      stat: [checkct:info] 40499 / 40499 control flow checks pass
+      stat: [checkct:info] 54597 / 54597 memory access checks pass
+      stat: [checkct:info] 0 / 0 division checks pass
+  driver  riscv32imac-unknown-none-elf  driver::split::split_vec_power2round_8_q3  secure
+      sha256: elf b59cd5efc905ec8966908797e43aa32df2518d1a6fd5d3c2fb67d60bd2457357 script a9aff40afba9c3518107b3d9a6fc99c49962e6cdd310b5fa490a705b13d0b8b6
+      stat: pending paths                    0
+      stat: branching points                 23983
+      stat: visited instructions (unrolled)  188415
+      stat: [checkct:info] 40481 / 40481 control flow checks pass
+      stat: [checkct:info] 54595 / 54595 memory access checks pass
+      stat: [checkct:info] 0 / 0 division checks pass

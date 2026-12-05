@@ -1,0 +1,59 @@
+== x86_64-default (x86_64-unknown-linux-gnu, build default)
+   new                       ebcead58216e7210934caee51e1bb6a4e243926f32605ba7e098b62ba00f743d  
+   fin                       03a0e9ea38b61735d8dcd19738f16f410382b2dbdf1581576576ccb38d083fad  
+   functions 227 / 227: identical 227, differ 0, only in new 0, only in fin 0
+   of the 0 that differ: 0 in displacements only, 0 in code
+   CELL CODE SAME: every function identical after masking (the bytes differ elsewhere: debug info, data)
+== thumbv7em (thumbv7em-none-eabihf, build default)
+   new                       32d2ae9b7f08309e1a0e53e3d74e1b9b8bd43e35fe80892948822148ea2a32e8  
+   fin                       9e92fa143924c09df643f992e20a89ec2f978aca9faf97d73d29b0832b120e29  
+   functions 232 / 232: identical 232, differ 0, only in new 0, only in fin 0
+   of the 0 that differ: 0 in displacements only, 0 in code
+   CELL CODE SAME: every function identical after masking (the bytes differ elsewhere: debug info, data)
+== riscv32imac (riscv32imac-unknown-none-elf, build default)
+   new                       b59cd5efc905ec8966908797e43aa32df2518d1a6fd5d3c2fb67d60bd2457357  
+   fin                       0819604ca01161af1d216b5623f83cb99b09d05385c3a331016074018889ceb8  
+   functions 230 / 230: identical 230, differ 0, only in new 0, only in fin 0
+   of the 0 that differ: 0 in displacements only, 0 in code
+   CELL CODE SAME: every function identical after masking (the bytes differ elsewhere: debug info, data)
+== x86_64-nearcore (x86_64-unknown-linux-gnu, build nearcore)
+   new                       123fe315f3b59c557127347358e2104e0bc81976d3a6e6d1db03a5f3065135b7  
+   fin                       123fe315f3b59c557127347358e2104e0bc81976d3a6e6d1db03a5f3065135b7  
+   CELL IDENTICAL: the new and fin drivers are byte-identical
+== x86_64-nearcore-novec (x86_64-unknown-linux-gnu, build nearcore-novec)
+   new                       c09f99645dd15c4f400c845216b6a8d08f69c1def794a54a5aa4e5e8202c7ccc  
+   fin                       c09f99645dd15c4f400c845216b6a8d08f69c1def794a54a5aa4e5e8202c7ccc  
+   CELL IDENTICAL: the new and fin drivers are byte-identical
+== x86_64-nearcore-exact (x86_64-unknown-linux-gnu, build nearcore-exact)
+   new                       d084dfb24992a74fc636ff0bba60b7375f86ab8ea04b5c89b3ff8225bb8ae409  
+   fin                       d084dfb24992a74fc636ff0bba60b7375f86ab8ea04b5c89b3ff8225bb8ae409  
+   CELL IDENTICAL: the new and fin drivers are byte-identical
+== x86_64-nearcore-exact-novec (x86_64-unknown-linux-gnu, build nearcore-exact-novec)
+   new                       b123255f0a28ff72e474c57d138f269b26f9878f772c246821189e3f8c0e057f  
+   fin                       b123255f0a28ff72e474c57d138f269b26f9878f772c246821189e3f8c0e057f  
+   CELL IDENTICAL: the new and fin drivers are byte-identical
+== x86_64-avx2 (x86_64-unknown-linux-gnu, build avx2)
+   new                       8a25a349900ba6d4ccc798e83545593f3ba42eb3ed9b1b65ec910814747f7233  
+   fin                       8b9c8cb8def4845056d5cdcafe92c6e143a690505885877f7d8cca06c3866fbf  
+   functions 226 / 226: identical 226, differ 0, only in new 0, only in fin 0
+   of the 0 that differ: 0 in displacements only, 0 in code
+   CELL CODE SAME: every function identical after masking (the bytes differ elsewhere: debug info, data)
+== x86_64-nearcore-avx2 (x86_64-unknown-linux-gnu, build nearcore-avx2)
+   new                       d2cef6462c03a09c4a8e09b003b9807645a39cc0c5a461437a80eb21635a11de  
+   fin                       d2cef6462c03a09c4a8e09b003b9807645a39cc0c5a461437a80eb21635a11de  
+   CELL IDENTICAL: the new and fin drivers are byte-identical
+== aarch64-noneon (aarch64-unknown-linux-gnu, build aarch64-noneon)
+   new                       c601a2d912e3fe44eaeaf626569c2d54479e93c272757d3d9909a1f8f4f4ddec  
+   fin                       d02d965fc62ccf97b242a90bc0adfc92aa3363fab5036daf5acf555f0f044fe3  
+   functions 227 / 227: identical 227, differ 0, only in new 0, only in fin 0
+   of the 0 that differ: 0 in displacements only, 0 in code
+   CELL CODE SAME: every function identical after masking (the bytes differ elsewhere: debug info, data)
+== x86_64-default-zeroize (x86_64-unknown-linux-gnu, build default-zeroize)
+   new                       None  
+   fin                       2d7c16c19aa6991ebbfaf146bb01eaef16849e40069a273d547bd2fc29bb9916  
+   CELL ERROR: a driver is missing
+== x86_64-nearcore-exact-novec-zeroize (x86_64-unknown-linux-gnu, build nearcore-exact-novec-zeroize)
+   new                       None  
+   fin                       04d58072e3513594eb346ce16ce8f9254f94cf754d3c4ecd64d597cb3eb73c3d  
+   CELL ERROR: a driver is missing
+CELLS DONE (new vs fin): 12 cells, 2 with a code difference or an error

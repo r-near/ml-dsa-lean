@@ -1,0 +1,7 @@
+
+driver::extra::census_sign_internal_44  insecure
+   leak  0x20d21b  jae    20d23c <driver::sign::sign_prepared_internal::<4, 4>+0x118c>   [src/sampling.rs:36]   in driver::sampling::sample_in_ball
+   last  after 2123669 steps: 0x20d21b  jae    20d23c <driver::sign::sign_prepared_internal::<4, 4>+0x118c>   [src/sampling.rs:36]   in driver::sampling::sample_in_ball   prev: movzbl %al,%eax ; cmp    %rax,%rbp
+   stat: pending paths                    1
+   stat: visited instructions (unrolled)  2123669
+   stat: [checkct:info] 145372 / 145373 control flow checks pass

@@ -1,0 +1,28 @@
+
+driver::extra::rej_bounded_poly_eta4  insecure
+   leak  0x26424f  jbe    264260 <driver::sampling::rej_bounded_poly+0x160>   [src/sampling.rs:520]   in driver::sampling::coeff_from_half_byte
+   leak  0x264253  jbe    264278 <driver::sampling::rej_bounded_poly+0x178>   [src/sampling.rs:520]   in driver::sampling::coeff_from_half_byte
+   last  after 5582 steps: 0x264253  jbe    264278 <driver::sampling::rej_bounded_poly+0x178>   [src/sampling.rs:520]   in driver::sampling::coeff_from_half_byte   prev: jbe    264260 <driver::sampling::rej_bounded_poly+0x160> ; cmp    $0x8f,%al
+   stat: pending paths                    8
+   stat: visited instructions (unrolled)  5582
+   stat: [checkct:info] 337 / 339 control flow checks pass
+
+driver::signing::hint_step_65  secure
+   last  after 461457 steps: 0xffffffff8badf00d  ?   [?]   in ?
+   stat: pending paths                    0
+   stat: visited instructions (unrolled)  461457
+   stat: [checkct:info] 37782 / 37782 control flow checks pass
+
+driver::signing::hint_step_87  secure
+   last  after 609773 steps: 0xffffffff8badf00d  ?   [?]   in ?
+   stat: pending paths                    0
+   stat: visited instructions (unrolled)  609773
+   stat: [checkct:info] 49131 / 49131 control flow checks pass
+
+driver::zeroize_probes::expand_s_into_44  insecure
+   leak  0x2642ef  jne    264310 <driver::sampling::rej_bounded_poly+0x210>   [src/sampling.rs:517]   in driver::sampling::coeff_from_half_byte
+   leak  0x2642f6  jne    264340 <driver::sampling::rej_bounded_poly+0x240>   [src/sampling.rs:517]   in driver::sampling::coeff_from_half_byte
+   last  after 5501 steps: 0x2642f6  jne    264340 <driver::sampling::rej_bounded_poly+0x240>   [src/sampling.rs:517]   in driver::sampling::coeff_from_half_byte   prev: shr    $0x4,%al ; cmp    $0xf,%al
+   stat: pending paths                    4
+   stat: visited instructions (unrolled)  5501
+   stat: [checkct:info] 319 / 321 control flow checks pass

@@ -1,0 +1,33 @@
+coeff_from_half_byte_eta2	secure	0	57	6/6	
+coeff_from_half_byte_eta4	secure	0	51	6/6	
+keygen_seed_hash	secure	0	7112	180/180	
+rej_bounded_poly_eta2	insecure	5	7190	301/303	leak jne 0x241003 src/sampling.rs:507 driver::sampling::coeff_from_half_byte; leak jne 0x24100b src/sampling.rs:507 driver::sampling::coeff_from_half_byte
+rej_bounded_poly_eta4	insecure	12	7265	316/318	leak jbe 0x241133 src/sampling.rs:510 driver::sampling::coeff_from_half_byte; leak jbe 0x241138 src/sampling.rs:510 driver::sampling::coeff_from_half_byte
+sign_rho_pp_hash	secure	0	7545	302/302	
+barrett_reduce	secure	0	92	13/13	
+ct_lt_mask	secure	0	135	21/21	
+ct_select	secure	0	92	17/17	
+decompose_44	secure	0	111	10/10	
+decompose_65_87	secure	0	111	10/10	
+field_mont_reduce	secure	0	87	13/13	
+field_mul	secure	0	92	13/13	
+field_mul_mont	secure	0	96	13/13	
+field_mul_shoup	secure	0	68	9/9	
+field_neg	secure	0	65	9/9	
+field_small_reduce	secure	0	86	13/13	
+field_sub	secure	0	86	13/13	
+high_bits_44	secure	0	103	10/10	
+high_bits_65_87	secure	0	103	10/10	
+infinity_norm	secure	0	63	9/9	
+low_bits_44	secure	0	104	10/10	
+low_bits_65_87	secure	0	104	10/10	
+make_hint_44	secure	0	173	14/14	
+make_hint_65_87	secure	0	173	14/14	
+power2round	secure	0	71	9/9	
+split_ntt_vec_into_1	secure	0	23505	2043/2043	
+split_vec_power2round_1	secure	0	9544	2509/2509	
+split_vec_power2round_2	secure	0	20802	6595/6595	
+split_vec_power2round_3	secure	0	31429	10143/10143	
+shake_wipe	secure	0	7079	194/194	
+zeroize_u8_66	secure	0	301	71/71	
+zeroize_u8_8	secure	0	60	13/13	

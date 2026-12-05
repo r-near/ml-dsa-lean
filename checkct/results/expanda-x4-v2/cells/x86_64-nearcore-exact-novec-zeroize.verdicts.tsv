@@ -1,0 +1,39 @@
+rej_bounded_poly_eta2	insecure	4	5470	321/323	leak jne 0x2642ef src/sampling.rs:517 driver::sampling::coeff_from_half_byte; leak jne 0x2642f6 src/sampling.rs:517 driver::sampling::coeff_from_half_byte
+rej_bounded_poly_eta4	error				leak jbe 0x26424f src/sampling.rs:520 driver::sampling::coeff_from_half_byte; leak jbe 0x264253 src/sampling.rs:520 driver::sampling::coeff_from_half_byte
+sk_is_well_formed_44	secure	0	85372	19457/19457	
+sk_is_well_formed_65	secure	0	122141	27035/27035	
+sk_is_well_formed_87	secure	0	157865	33983/33983	
+compute_t_into_1x1	secure	0	88951	8614/8614	
+compute_t_into_44	secure	0	562083	71241/71241	
+compute_t_into_65	secure	0	902422	120606/120606	
+compute_t_into_87	secure	0	1479404	206266/206266	
+control_prepared_branch_44	insecure	1	885502	58980/58981	leak jne 0x263c4e checkct/driver/src/prepared.rs:76 driver::prepared::control_prepared_branch_fn
+control_prepared_index_44	insecure	0	890846	60725/60725	leak mov 0x263b47 checkct/driver/src/prepared.rs:96 driver::prepared::control_prepared_index_fn
+prepare_sk_1x1_44	secure	0	235600	17390/17390	
+prepare_sk_1x1_65	secure	0	245504	20830/20830	
+prepare_sk_44	secure	0	890836	60725/60725	
+prepare_sk_65	secure	0	1544321	97597/97597	
+prepare_sk_87	secure	0	2452026	145250/145250	
+signing_key_44	secure	0	927723	93789/93789	
+signing_key_65	secure	0	1599630	147543/147543	
+signing_key_87	secure	0	2537771	223754/223754	
+hint_step_44	secure	0	309699	25032/25032	
+hint_step_65	error				
+hint_step_87	error				
+response_87	secure	0	942996	97652/97652	
+split_prepare_sk_44_col	secure	0	459283	39700/39700	
+split_prepare_sk_44_row	secure	0	337931	27917/27917	
+split_prepare_sk_65_col	secure	0	737909	61672/61672	
+split_prepare_sk_65_row	secure	0	496878	38046/38046	
+split_prepare_sk_87_2x1	secure	0	322172	29648/29648	
+split_prepare_sk_87_4x1	secure	0	473885	44956/44956	
+split_prepare_sk_87_6x1	secure	0	740847	63168/63168	
+split_prepare_sk_87_7x1	secure	0	804565	68425/68425	
+split_prepare_sk_87_col	secure	0	877641	75328/75328	
+split_prepare_sk_87_row	secure	0	567340	46298/46298	
+expand_s_into_44	error				leak jne 0x2642ef src/sampling.rs:517 driver::sampling::coeff_from_half_byte
+expand_s_into_65	insecure	10	5647	343/345	leak jbe 0x26424f src/sampling.rs:520 driver::sampling::coeff_from_half_byte; leak jbe 0x264253 src/sampling.rs:520 driver::sampling::coeff_from_half_byte
+expand_s_into_87	insecure	3	6548	1357/1359	leak jne 0x2642ef src/sampling.rs:517 driver::sampling::coeff_from_half_byte; leak jne 0x2642f6 src/sampling.rs:517 driver::sampling::coeff_from_half_byte
+sample_in_ball_44	insecure	5	5356	284/286	leak jae 0x263eeb src/sampling.rs:36 driver::sampling::sample_in_ball; leak jae 0x263f37 src/sampling.rs:36 driver::sampling::sample_in_ball
+sample_in_ball_65	insecure	4	5397	298/300	leak jae 0x263eeb src/sampling.rs:36 driver::sampling::sample_in_ball; leak jae 0x263f37 src/sampling.rs:36 driver::sampling::sample_in_ball
+sample_in_ball_87	insecure	5	5464	316/318	leak jae 0x263eeb src/sampling.rs:36 driver::sampling::sample_in_ball; leak jae 0x263f37 src/sampling.rs:36 driver::sampling::sample_in_ball

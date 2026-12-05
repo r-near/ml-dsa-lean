@@ -1,0 +1,7 @@
+
+driver::extra::census_sign_internal_44  insecure
+   leak  0x229fc8  jae    229fe6 <driver::sampling::sample_in_ball+0x246>   [src/sampling.rs:36]   in driver::sampling::sample_in_ball
+   last  after 2155819 steps: 0x229fc8  jae    229fe6 <driver::sampling::sample_in_ball+0x246>   [src/sampling.rs:36]   in driver::sampling::sample_in_ball   prev: movzbl %al,%eax ; cmp    %rax,%r12
+   stat: pending paths                    1
+   stat: visited instructions (unrolled)  2155819
+   stat: [checkct:info] 152536 / 152537 control flow checks pass

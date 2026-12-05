@@ -1,0 +1,50 @@
+compute_t_44	secure	0	430320	57937/57937	
+compute_t_65	secure	0	710256	98977/98977	
+control_early_exit_44	insecure	0	76541	15799/15807	leak ja 0x233c5d checkct/driver/src/extra.rs:221 driver::extra::control_early_exit_fn; leak ja 0x233ced checkct/driver/src/extra.rs:221 driver::extra::control_early_exit_fn; leak ja 0x233d7d checkct/driver/src/extra.rs:221 driver::extra::control_early_exit_fn
+encode_sk_is_well_formed_44	secure	0	68977	17798/17798	
+encode_sk_is_well_formed_65	secure	0	86385	20919/20919	
+encode_sk_is_well_formed_87	secure	0	103025	24259/24259	
+expand_mask_44	secure	0	172766	9928/9928	
+expand_mask_65	secure	0	219304	13533/13533	
+expand_mask_87	secure	0	306817	18879/18879	
+keygen_seed_hash	secure	0	7158	180/180	
+matrix_vector_ntt_44	secure	0	264979	44887/44887	
+matrix_vector_ntt_65	secure	0	478227	79885/79885	
+rej_bounded_poly_eta2	insecure	4	7213	296/298	leak jne 0x24f9f3 src/sampling.rs:517 driver::sampling::coeff_from_half_byte; leak jne 0x24f9fb src/sampling.rs:517 driver::sampling::coeff_from_half_byte
+rej_bounded_poly_eta4	insecure	11	7309	316/318	leak jbe 0x24fb23 src/sampling.rs:520 driver::sampling::coeff_from_half_byte; leak jbe 0x24fb28 src/sampling.rs:520 driver::sampling::coeff_from_half_byte
+sign_rho_pp_hash	secure	0	7589	302/302	
+sk_is_well_formed_44	secure	0	54670	12834/12834	
+sk_is_well_formed_65	secure	0	81094	19083/19083	
+sk_is_well_formed_87	secure	0	103026	24259/24259	
+control_prepared_branch_44	insecure	0	627391	40894/40895	leak jne 0x24f833 checkct/driver/src/prepared.rs:76 driver::prepared::control_prepared_branch_fn
+control_prepared_index_44	insecure	0	627381	40893/40893	leak mov 0x24f702 checkct/driver/src/prepared.rs:96 driver::prepared::control_prepared_index_fn
+prepare_sk_1x1_44	secure	0	167355	13317/13317	
+prepare_sk_1x1_65	secure	0	177131	16693/16693	
+prepare_sk_44	secure	0	631036	44512/44512	
+prepare_sk_65	secure	0	1107831	74049/74049	
+prepare_sk_87	secure	0	1774008	112741/112741	
+signing_key_44	secure	0	631036	44512/44512	
+signing_key_65	secure	0	1107835	74050/74050	
+signing_key_87	secure	0	1774012	112742/112742	
+bit_pack_13	secure	0	17232	2676/2676	
+bit_pack_18	secure	0	18512	2996/2996	
+bit_pack_20	secure	0	19024	3124/3124	
+bit_pack_3	secure	0	12624	2292/2292	
+bit_pack_4	secure	0	13392	2356/2356	
+sk_decode_44	secure	0	83018	20437/20437	
+sk_decode_65	secure	0	123636	30038/30038	
+sk_decode_87	secure	0	158739	38751/38751	
+sk_encode_44	secure	0	176453	33038/33038	
+sk_encode_65	secure	0	258982	47235/47235	
+sk_encode_87	secure	0	338461	62581/62581	
+response_44	secure	0	386439	43375/43375	
+split_prepare_sk_44_col	secure	0	303897	27847/27847	
+split_prepare_sk_44_row	secure	0	231359	20213/20213	
+split_prepare_sk_65_col	secure	0	495146	43296/43296	
+split_prepare_sk_65_row	secure	0	350806	28852/28852	
+split_prepare_sk_87_2x1	secure	0	227139	23608/23608	
+split_prepare_sk_87_4x1	secure	0	318499	33103/33103	
+split_prepare_sk_87_6x1	secure	0	498532	45016/45016	
+split_prepare_sk_87_7x1	secure	0	540775	49338/49338	
+split_prepare_sk_87_col	secure	0	585202	53668/53668	
+split_prepare_sk_87_row	secure	0	396174	34357/34357	

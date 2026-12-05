@@ -1,0 +1,12 @@
+
+driver::extra::census_sign_internal_44  unknown
+   stat: pending paths                    0
+   stat: visited instructions (unrolled)  8856
+   stat: [checkct:info] 3483 / 3483 control flow checks pass
+   cut   0x22694c  vextractf128 $0x1,%ymm3,%xmm11   [src/keccak4.rs:35]   in driver::keccak4::round25
+
+driver::prepared::census_sign_prepared_44  unknown
+   stat: pending paths                    0
+   stat: visited instructions (unrolled)  85688
+   stat: [checkct:info] 22363 / 22363 control flow checks pass
+   cut   0x235d90  vinsertps $0x68,%xmm10,%xmm14,%xmm14   [src/ntt.rs:110]   in driver::ntt::ntt_layer::<8, 16>

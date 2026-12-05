@@ -1,0 +1,520 @@
+== x86_64-nearcore (x86_64-unknown-linux-gnu, build nearcore): 115 probe functions; call-graph edges 438 (base) / 446 (x4)
+   CHANGED extra::census_sign_internal_44 (reaches 23 / 23 functions)
+      differs: _RINvNtC6driver3ntt22matrix_vector_ntt_intoKj4_KBS_EB4_
+      differs: _RINvNtC6driver4sign13response_intoKj4_KBK_EB4_
+      differs: _RINvNtC6driver4sign15prepare_sk_intoKj4_KBM_EB4_
+      differs: _RINvNtC6driver4sign22sign_prepared_internalKj4_KBT_EB4_
+      differs: _RINvNtC6driver6encode14sk_decode_intoKj4_KBN_EB4_
+      differs: __rustc::rust_begin_unwind
+      differs: driver::extra::census_sign_internal_44
+      reached only in base: _RINvNtC6driver8sampling8expand_aKj4_KBI_EB4_
+      reached only in x4: _RINvNtC6driver8sampling17expand_a_hat_intoKj4_KBS_EB4_
+   SAME    extra::coeff_from_half_byte_eta2 (reaches 3 functions, all identical after masking)
+   SAME    extra::coeff_from_half_byte_eta4 (reaches 3 functions, all identical after masking)
+   SAME    extra::compute_t_1x1 (reaches 5 functions, all identical after masking)
+   CHANGED extra::compute_t_44 (reaches 8 / 8 functions)
+      differs: _RINvNtC6driver3ntt22matrix_vector_ntt_intoKj4_KBS_EB4_
+   CHANGED extra::compute_t_65 (reaches 9 / 9 functions)
+      differs: driver::ntt::matrix_vector_ntt_into::<6: usize, 5: usize>
+   SAME    extra::compute_t_87 (reaches 8 functions, all identical after masking)
+   CHANGED extra::control_early_exit_44 (reaches 7 / 7 functions)
+      differs: __rustc::rust_begin_unwind
+   CHANGED extra::encode_sk_is_well_formed_44 (reaches 7 / 7 functions)
+      differs: __rustc::rust_begin_unwind
+   CHANGED extra::encode_sk_is_well_formed_65 (reaches 7 / 7 functions)
+      differs: __rustc::rust_begin_unwind
+   CHANGED extra::encode_sk_is_well_formed_87 (reaches 7 / 7 functions)
+      differs: __rustc::rust_begin_unwind
+   CHANGED extra::expand_mask_44 (reaches 10 / 10 functions)
+      differs: __rustc::rust_begin_unwind
+   CHANGED extra::expand_mask_65 (reaches 9 / 9 functions)
+      differs: __rustc::rust_begin_unwind
+   CHANGED extra::expand_mask_87 (reaches 9 / 9 functions)
+      differs: __rustc::rust_begin_unwind
+   CHANGED extra::keygen_seed_hash (reaches 9 / 9 functions)
+      differs: __rustc::rust_begin_unwind
+   SAME    extra::matrix_vector_ntt_1x1 (reaches 3 functions, all identical after masking)
+   CHANGED extra::matrix_vector_ntt_44 (reaches 6 / 6 functions)
+      differs: _RINvNtC6driver3ntt22matrix_vector_ntt_intoKj4_KBS_EB4_
+   CHANGED extra::matrix_vector_ntt_65 (reaches 6 / 6 functions)
+      differs: driver::ntt::matrix_vector_ntt_into::<6: usize, 5: usize>
+   SAME    extra::matrix_vector_ntt_87 (reaches 5 functions, all identical after masking)
+   SAME    extra::ntt_vec_44 (reaches 5 functions, all identical after masking)
+   SAME    extra::poly_power2round (reaches 3 functions, all identical after masking)
+   CHANGED extra::rej_bounded_poly_eta2 (reaches 10 / 10 functions)
+      differs: __rustc::rust_begin_unwind
+   CHANGED extra::rej_bounded_poly_eta4 (reaches 10 / 10 functions)
+      differs: __rustc::rust_begin_unwind
+   SAME    extra::scalar_vector_ntt_inverse_1 (reaches 4 functions, all identical after masking)
+   CHANGED extra::sign_rho_pp_hash (reaches 9 / 9 functions)
+      differs: __rustc::rust_begin_unwind
+   CHANGED extra::sk_is_well_formed_44 (reaches 7 / 7 functions)
+      differs: __rustc::rust_begin_unwind
+   CHANGED extra::sk_is_well_formed_65 (reaches 7 / 7 functions)
+      differs: __rustc::rust_begin_unwind
+   CHANGED extra::sk_is_well_formed_87 (reaches 7 / 7 functions)
+      differs: __rustc::rust_begin_unwind
+   SAME    extra::vec_power2round_44 (reaches 4 functions, all identical after masking)
+   SAME    extra::vec_power2round_87 (reaches 4 functions, all identical after masking)
+   CHANGED prepared::census_sign_prepared_44 (reaches 22 / 22 functions)
+      differs: _RINvNtC6driver3ntt22matrix_vector_ntt_intoKj4_KBS_EB4_
+      differs: _RINvNtC6driver4sign13response_intoKj4_KBK_EB4_
+      differs: _RINvNtC6driver4sign15prepare_sk_intoKj4_KBM_EB4_
+      differs: _RINvNtC6driver4sign22sign_prepared_internalKj4_KBT_EB4_
+      differs: _RINvNtC6driver6encode14sk_decode_intoKj4_KBN_EB4_
+      differs: __rustc::rust_begin_unwind
+      differs: driver::prepared::census_sign_prepared_44
+      reached only in base: _RINvNtC6driver8sampling8expand_aKj4_KBI_EB4_
+      reached only in x4: _RINvNtC6driver8sampling17expand_a_hat_intoKj4_KBS_EB4_
+   CHANGED prepared::control_prepared_branch_44 (reaches 13 / 12 functions)
+      differs: _RINvNtC6driver4sign15prepare_sk_intoKj4_KBM_EB4_
+      differs: _RINvNtC6driver6encode14sk_decode_intoKj4_KBN_EB4_
+      differs: __rustc::rust_begin_unwind
+      differs: driver::prepared::control_prepared_branch_44
+      reached only in base: _RINvNtC6driver8sampling8expand_aKj4_KBI_EB4_
+      reached only in base: driver::keccak::keccak_f1600
+      reached only in x4: _RINvNtC6driver8sampling17expand_a_hat_intoKj4_KBS_EB4_
+   CHANGED prepared::control_prepared_index_44 (reaches 13 / 12 functions)
+      differs: _RINvNtC6driver4sign15prepare_sk_intoKj4_KBM_EB4_
+      differs: _RINvNtC6driver6encode14sk_decode_intoKj4_KBN_EB4_
+      differs: __rustc::rust_begin_unwind
+      differs: driver::prepared::control_prepared_index_44
+      reached only in base: _RINvNtC6driver8sampling8expand_aKj4_KBI_EB4_
+      reached only in base: driver::keccak::keccak_f1600
+      reached only in x4: _RINvNtC6driver8sampling17expand_a_hat_intoKj4_KBS_EB4_
+   CHANGED prepared::prepare_sk_1x1_44 (reaches 11 / 11 functions)
+      differs: _RINvNtC6driver4sign15prepare_sk_intoKj1_KBM_EB4_
+      differs: __rustc::rust_begin_unwind
+      differs: driver::prepared::prepare_sk_1x1_44
+      reached only in base: driver::keccak::keccak_f1600
+      reached only in x4: _RINvNtC6driver8sampling17expand_a_hat_intoKj1_KBS_EB4_
+   CHANGED prepared::prepare_sk_1x1_65 (reaches 11 / 11 functions)
+      differs: _RINvNtC6driver4sign15prepare_sk_intoKj1_KBM_EB4_
+      differs: __rustc::rust_begin_unwind
+      differs: driver::prepared::prepare_sk_1x1_65
+      reached only in base: driver::keccak::keccak_f1600
+      reached only in x4: _RINvNtC6driver8sampling17expand_a_hat_intoKj1_KBS_EB4_
+   CHANGED prepared::prepare_sk_44 (reaches 13 / 12 functions)
+      differs: _RINvNtC6driver4sign15prepare_sk_intoKj4_KBM_EB4_
+      differs: _RINvNtC6driver6encode14sk_decode_intoKj4_KBN_EB4_
+      differs: __rustc::rust_begin_unwind
+      differs: driver::prepared::prepare_sk_44
+      reached only in base: _RINvNtC6driver8sampling8expand_aKj4_KBI_EB4_
+      reached only in base: driver::keccak::keccak_f1600
+      reached only in x4: _RINvNtC6driver8sampling17expand_a_hat_intoKj4_KBS_EB4_
+   CHANGED prepared::prepare_sk_65 (reaches 12 / 12 functions)
+      differs: __rustc::rust_begin_unwind
+      differs: driver::encode::sk_decode_into::<6: usize, 5: usize>
+      differs: driver::prepared::prepare_sk_65
+      differs: driver::sign::prepare_sk_into::<6: usize, 5: usize>
+      reached only in base: driver::keccak::keccak_f1600
+      reached only in x4: driver::sampling::expand_a_hat_into::<6: usize, 5: usize>
+   CHANGED prepared::prepare_sk_87 (reaches 12 / 12 functions)
+      differs: __rustc::rust_begin_unwind
+      differs: driver::encode::sk_decode_into::<8: usize, 7: usize>
+      differs: driver::prepared::prepare_sk_87
+      differs: driver::sign::prepare_sk_into::<8: usize, 7: usize>
+      reached only in base: driver::keccak::keccak_f1600
+      reached only in x4: driver::sampling::expand_a_hat_into::<8: usize, 7: usize>
+   CHANGED prepared::signing_key_44 (reaches 13 / 12 functions)
+      differs: _RINvNtC6driver4sign15prepare_sk_intoKj4_KBM_EB4_
+      differs: _RINvNtC6driver6encode14sk_decode_intoKj4_KBN_EB4_
+      differs: __rustc::rust_begin_unwind
+      differs: driver::prepared::signing_key_44
+      reached only in base: _RINvNtC6driver8sampling8expand_aKj4_KBI_EB4_
+      reached only in base: driver::keccak::keccak_f1600
+      reached only in x4: _RINvNtC6driver8sampling17expand_a_hat_intoKj4_KBS_EB4_
+   CHANGED prepared::signing_key_65 (reaches 12 / 12 functions)
+      differs: __rustc::rust_begin_unwind
+      differs: driver::encode::sk_decode_into::<6: usize, 5: usize>
+      differs: driver::prepared::signing_key_65
+      differs: driver::sign::prepare_sk_into::<6: usize, 5: usize>
+      reached only in base: driver::keccak::keccak_f1600
+      reached only in x4: driver::sampling::expand_a_hat_into::<6: usize, 5: usize>
+   CHANGED prepared::signing_key_87 (reaches 12 / 12 functions)
+      differs: __rustc::rust_begin_unwind
+      differs: driver::encode::sk_decode_into::<8: usize, 7: usize>
+      differs: driver::prepared::signing_key_87
+      differs: driver::sign::prepare_sk_into::<8: usize, 7: usize>
+      reached only in base: driver::keccak::keccak_f1600
+      reached only in x4: driver::sampling::expand_a_hat_into::<8: usize, 7: usize>
+   SAME    probes::barrett_reduce (reaches 3 functions, all identical after masking)
+   CHANGED probes::bit_pack_13 (reaches 7 / 7 functions)
+      differs: __rustc::rust_begin_unwind
+   CHANGED probes::bit_pack_18 (reaches 7 / 7 functions)
+      differs: __rustc::rust_begin_unwind
+   CHANGED probes::bit_pack_20 (reaches 7 / 7 functions)
+      differs: __rustc::rust_begin_unwind
+   CHANGED probes::bit_pack_3 (reaches 7 / 7 functions)
+      differs: __rustc::rust_begin_unwind
+   CHANGED probes::bit_pack_4 (reaches 7 / 7 functions)
+      differs: __rustc::rust_begin_unwind
+   SAME    probes::ct_lt_mask (reaches 3 functions, all identical after masking)
+   SAME    probes::ct_select (reaches 3 functions, all identical after masking)
+   SAME    probes::decompose_44 (reaches 3 functions, all identical after masking)
+   SAME    probes::decompose_65_87 (reaches 3 functions, all identical after masking)
+   SAME    probes::field_mont_reduce (reaches 3 functions, all identical after masking)
+   SAME    probes::field_mul (reaches 3 functions, all identical after masking)
+   SAME    probes::field_mul_mont (reaches 3 functions, all identical after masking)
+   SAME    probes::field_mul_shoup (reaches 3 functions, all identical after masking)
+   SAME    probes::field_neg (reaches 3 functions, all identical after masking)
+   SAME    probes::field_small_reduce (reaches 3 functions, all identical after masking)
+   SAME    probes::field_sub (reaches 3 functions, all identical after masking)
+   SAME    probes::high_bits_44 (reaches 3 functions, all identical after masking)
+   SAME    probes::high_bits_65_87 (reaches 3 functions, all identical after masking)
+   SAME    probes::infinity_norm (reaches 3 functions, all identical after masking)
+   SAME    probes::keccak_f1600 (reaches 4 functions, all identical after masking)
+   SAME    probes::low_bits_44 (reaches 3 functions, all identical after masking)
+   SAME    probes::low_bits_65_87 (reaches 3 functions, all identical after masking)
+   SAME    probes::make_hint_44 (reaches 3 functions, all identical after masking)
+   SAME    probes::make_hint_65_87 (reaches 3 functions, all identical after masking)
+   SAME    probes::multiply_ntt (reaches 3 functions, all identical after masking)
+   SAME    probes::ntt (reaches 4 functions, all identical after masking)
+   SAME    probes::ntt_inverse (reaches 4 functions, all identical after masking)
+   SAME    probes::power2round (reaches 3 functions, all identical after masking)
+   CHANGED probes::sk_decode_44 (reaches 8 / 8 functions)
+      differs: _RINvNtC6driver6encode14sk_decode_intoKj4_KBN_EB4_
+      differs: __rustc::rust_begin_unwind
+   CHANGED probes::sk_decode_65 (reaches 8 / 8 functions)
+      differs: __rustc::rust_begin_unwind
+      differs: driver::encode::sk_decode_into::<6: usize, 5: usize>
+   CHANGED probes::sk_decode_87 (reaches 8 / 8 functions)
+      differs: __rustc::rust_begin_unwind
+      differs: driver::encode::sk_decode_into::<8: usize, 7: usize>
+   CHANGED probes::sk_encode_44 (reaches 9 / 9 functions)
+      differs: __rustc::rust_begin_unwind
+   CHANGED probes::sk_encode_65 (reaches 9 / 9 functions)
+      differs: __rustc::rust_begin_unwind
+   CHANGED probes::sk_encode_87 (reaches 9 / 9 functions)
+      differs: __rustc::rust_begin_unwind
+   SAME    probes::vec_infinity_norm (reaches 5 functions, all identical after masking)
+   SAME    signing::hint_step_1_44 (reaches 5 functions, all identical after masking)
+   SAME    signing::hint_step_1_65 (reaches 5 functions, all identical after masking)
+   SAME    signing::hint_step_44 (reaches 8 functions, all identical after masking)
+   SAME    signing::hint_step_65 (reaches 7 functions, all identical after masking)
+   SAME    signing::hint_step_87 (reaches 7 functions, all identical after masking)
+   SAME    signing::response_1x1_44 (reaches 5 functions, all identical after masking)
+   SAME    signing::response_1x1_65 (reaches 5 functions, all identical after masking)
+   CHANGED signing::response_44 (reaches 8 / 8 functions)
+      differs: _RINvNtC6driver4sign13response_intoKj4_KBK_EB4_
+   SAME    signing::response_65 (reaches 8 functions, all identical after masking)
+   SAME    signing::response_87 (reaches 8 functions, all identical after masking)
+   SAME    split::split_compute_t_44_2x2 (reaches 6 functions, all identical after masking)
+   SAME    split::split_compute_t_44_col (reaches 6 functions, all identical after masking)
+   SAME    split::split_compute_t_44_row (reaches 6 functions, all identical after masking)
+   SAME    split::split_ntt_vec_into_1 (reaches 4 functions, all identical after masking)
+   SAME    split::split_ntt_vec_into_7 (reaches 5 functions, all identical after masking)
+   SAME    split::split_ntt_vec_into_8 (reaches 5 functions, all identical after masking)
+   CHANGED split::split_prepare_sk_44_col (reaches 11 / 11 functions)
+      differs: __rustc::rust_begin_unwind
+      differs: driver::sign::prepare_sk_into::<4: usize, 1: usize>
+      reached only in base: driver::keccak::keccak_f1600
+      reached only in x4: driver::sampling::expand_a_hat_into::<4: usize, 1: usize>
+   CHANGED split::split_prepare_sk_44_row (reaches 10 / 10 functions)
+      differs: __rustc::rust_begin_unwind
+      differs: driver::split::split_prepare_sk_44_row
+      reached only in base: driver::keccak::keccak_f1600
+      reached only in x4: driver::sampling::expand_a_hat_into::<1: usize, 4: usize>
+   CHANGED split::split_prepare_sk_65_col (reaches 11 / 11 functions)
+      differs: __rustc::rust_begin_unwind
+      differs: driver::sign::prepare_sk_into::<6: usize, 1: usize>
+      reached only in base: driver::keccak::keccak_f1600
+      reached only in x4: driver::sampling::expand_a_hat_into::<6: usize, 1: usize>
+   CHANGED split::split_prepare_sk_65_row (reaches 10 / 10 functions)
+      differs: __rustc::rust_begin_unwind
+      differs: driver::split::split_prepare_sk_65_row
+      reached only in base: driver::keccak::keccak_f1600
+      reached only in x4: driver::sampling::expand_a_hat_into::<1: usize, 5: usize>
+   CHANGED split::split_prepare_sk_87_2x1 (reaches 10 / 10 functions)
+      differs: __rustc::rust_begin_unwind
+      differs: driver::split::split_prepare_sk_87_2x1
+      reached only in base: driver::keccak::keccak_f1600
+      reached only in x4: driver::sampling::expand_a_hat_into::<2: usize, 1: usize>
+   CHANGED split::split_prepare_sk_87_4x1 (reaches 11 / 11 functions)
+      differs: __rustc::rust_begin_unwind
+      differs: driver::sign::prepare_sk_into::<4: usize, 1: usize>
+      reached only in base: driver::keccak::keccak_f1600
+      reached only in x4: driver::sampling::expand_a_hat_into::<4: usize, 1: usize>
+   CHANGED split::split_prepare_sk_87_6x1 (reaches 11 / 11 functions)
+      differs: __rustc::rust_begin_unwind
+      differs: driver::sign::prepare_sk_into::<6: usize, 1: usize>
+      reached only in base: driver::keccak::keccak_f1600
+      reached only in x4: driver::sampling::expand_a_hat_into::<6: usize, 1: usize>
+   CHANGED split::split_prepare_sk_87_7x1 (reaches 10 / 10 functions)
+      differs: __rustc::rust_begin_unwind
+      differs: driver::split::split_prepare_sk_87_7x1
+      reached only in base: driver::keccak::keccak_f1600
+      reached only in x4: driver::sampling::expand_a_hat_into::<7: usize, 1: usize>
+   CHANGED split::split_prepare_sk_87_col (reaches 10 / 10 functions)
+      differs: __rustc::rust_begin_unwind
+      differs: driver::split::split_prepare_sk_87_col
+      reached only in base: driver::keccak::keccak_f1600
+      reached only in x4: driver::sampling::expand_a_hat_into::<8: usize, 1: usize>
+   CHANGED split::split_prepare_sk_87_row (reaches 10 / 10 functions)
+      differs: __rustc::rust_begin_unwind
+      differs: driver::split::split_prepare_sk_87_row
+      reached only in base: driver::keccak::keccak_f1600
+      reached only in x4: driver::sampling::expand_a_hat_into::<1: usize, 7: usize>
+   SAME    split::split_vec_power2round_1 (reaches 3 functions, all identical after masking)
+   SAME    split::split_vec_power2round_2 (reaches 4 functions, all identical after masking)
+   SAME    split::split_vec_power2round_3 (reaches 3 functions, all identical after masking)
+   SAME    split::split_vec_power2round_5 (reaches 4 functions, all identical after masking)
+   SAME    split::split_vec_power2round_6 (reaches 4 functions, all identical after masking)
+   SAME    split::split_vec_power2round_7 (reaches 4 functions, all identical after masking)
+   SAME    split::split_vec_power2round_8_hi (reaches 4 functions, all identical after masking)
+   SAME    split::split_vec_power2round_8_lo (reaches 4 functions, all identical after masking)
+   SAME    split::split_vec_power2round_8_q0 (reaches 4 functions, all identical after masking)
+   SAME    split::split_vec_power2round_8_q1 (reaches 4 functions, all identical after masking)
+   SAME    split::split_vec_power2round_8_q2 (reaches 4 functions, all identical after masking)
+   SAME    split::split_vec_power2round_8_q3 (reaches 4 functions, all identical after masking)
+CELL REACH x86_64-nearcore: 115 probe functions, 63 SAME, 52 CHANGED: census_sign_internal_44 compute_t_44 compute_t_65 control_early_exit_44 encode_sk_is_well_formed_44 encode_sk_is_well_formed_65 encode_sk_is_well_formed_87 expand_mask_44 expand_mask_65 expand_mask_87 keygen_seed_hash matrix_vector_ntt_44 matrix_vector_ntt_65 rej_bounded_poly_eta2 rej_bounded_poly_eta4 sign_rho_pp_hash sk_is_well_formed_44 sk_is_well_formed_65 sk_is_well_formed_87 census_sign_prepared_44 control_prepared_branch_44 control_prepared_index_44 prepare_sk_1x1_44 prepare_sk_1x1_65 prepare_sk_44 prepare_sk_65 prepare_sk_87 signing_key_44 signing_key_65 signing_key_87 bit_pack_13 bit_pack_18 bit_pack_20 bit_pack_3 bit_pack_4 sk_decode_44 sk_decode_65 sk_decode_87 sk_encode_44 sk_encode_65 sk_encode_87 response_44 split_prepare_sk_44_col split_prepare_sk_44_row split_prepare_sk_65_col split_prepare_sk_65_row split_prepare_sk_87_2x1 split_prepare_sk_87_4x1 split_prepare_sk_87_6x1 split_prepare_sk_87_7x1 split_prepare_sk_87_col split_prepare_sk_87_row
+== x86_64-nearcore-exact-novec (x86_64-unknown-linux-gnu, build nearcore-exact-novec): 115 probe functions; call-graph edges 498 (base) / 496 (x4)
+   CHANGED extra::census_sign_internal_44 (reaches 26 / 26 functions)
+      differs: _RINvNtC6driver4sign15prepare_sk_intoKj4_KBM_EB4_
+      differs: driver::extra::census_sign_internal_44
+      reached only in base: _RINvNtC6driver8sampling8expand_aKj4_KBI_EB4_
+      reached only in x4: _RINvNtC6driver8sampling17expand_a_hat_intoKj4_KBS_EB4_
+   SAME    extra::coeff_from_half_byte_eta2 (reaches 3 functions, all identical after masking)
+   SAME    extra::coeff_from_half_byte_eta4 (reaches 3 functions, all identical after masking)
+   SAME    extra::compute_t_1x1 (reaches 5 functions, all identical after masking)
+   SAME    extra::compute_t_44 (reaches 8 functions, all identical after masking)
+   SAME    extra::compute_t_65 (reaches 9 functions, all identical after masking)
+   SAME    extra::compute_t_87 (reaches 8 functions, all identical after masking)
+   SAME    extra::control_early_exit_44 (reaches 7 functions, all identical after masking)
+   SAME    extra::encode_sk_is_well_formed_44 (reaches 9 functions, all identical after masking)
+   SAME    extra::encode_sk_is_well_formed_65 (reaches 9 functions, all identical after masking)
+   SAME    extra::encode_sk_is_well_formed_87 (reaches 9 functions, all identical after masking)
+   SAME    extra::expand_mask_44 (reaches 12 functions, all identical after masking)
+   SAME    extra::expand_mask_65 (reaches 11 functions, all identical after masking)
+   SAME    extra::expand_mask_87 (reaches 11 functions, all identical after masking)
+   SAME    extra::keygen_seed_hash (reaches 11 functions, all identical after masking)
+   SAME    extra::matrix_vector_ntt_1x1 (reaches 3 functions, all identical after masking)
+   SAME    extra::matrix_vector_ntt_44 (reaches 6 functions, all identical after masking)
+   SAME    extra::matrix_vector_ntt_65 (reaches 6 functions, all identical after masking)
+   SAME    extra::matrix_vector_ntt_87 (reaches 5 functions, all identical after masking)
+   SAME    extra::ntt_vec_44 (reaches 5 functions, all identical after masking)
+   SAME    extra::poly_power2round (reaches 3 functions, all identical after masking)
+   SAME    extra::rej_bounded_poly_eta2 (reaches 12 functions, all identical after masking)
+   SAME    extra::rej_bounded_poly_eta4 (reaches 12 functions, all identical after masking)
+   SAME    extra::scalar_vector_ntt_inverse_1 (reaches 4 functions, all identical after masking)
+   SAME    extra::sign_rho_pp_hash (reaches 11 functions, all identical after masking)
+   SAME    extra::sk_is_well_formed_44 (reaches 9 functions, all identical after masking)
+   SAME    extra::sk_is_well_formed_65 (reaches 9 functions, all identical after masking)
+   SAME    extra::sk_is_well_formed_87 (reaches 9 functions, all identical after masking)
+   SAME    extra::vec_power2round_44 (reaches 4 functions, all identical after masking)
+   SAME    extra::vec_power2round_87 (reaches 4 functions, all identical after masking)
+   CHANGED prepared::census_sign_prepared_44 (reaches 25 / 25 functions)
+      differs: _RINvNtC6driver4sign15prepare_sk_intoKj4_KBM_EB4_
+      differs: driver::prepared::census_sign_prepared_44
+      reached only in base: _RINvNtC6driver8sampling8expand_aKj4_KBI_EB4_
+      reached only in x4: _RINvNtC6driver8sampling17expand_a_hat_intoKj4_KBS_EB4_
+   CHANGED prepared::control_prepared_branch_44 (reaches 15 / 13 functions)
+      differs: _RINvNtC6driver4sign15prepare_sk_intoKj4_KBM_EB4_
+      differs: driver::prepared::control_prepared_branch_44
+      reached only in base: _RINvNtC6driver8sampling8expand_aKj4_KBI_EB4_
+      reached only in base: core::panicking::panic
+      reached only in base: driver::keccak::keccak_f1600
+      reached only in x4: _RINvNtC6driver8sampling17expand_a_hat_intoKj4_KBS_EB4_
+   CHANGED prepared::control_prepared_index_44 (reaches 15 / 13 functions)
+      differs: _RINvNtC6driver4sign15prepare_sk_intoKj4_KBM_EB4_
+      differs: driver::prepared::control_prepared_index_44
+      reached only in base: _RINvNtC6driver8sampling8expand_aKj4_KBI_EB4_
+      reached only in base: core::panicking::panic
+      reached only in base: driver::keccak::keccak_f1600
+      reached only in x4: _RINvNtC6driver8sampling17expand_a_hat_intoKj4_KBS_EB4_
+   CHANGED prepared::prepare_sk_1x1_44 (reaches 13 / 13 functions)
+      differs: _RINvNtC6driver4sign15prepare_sk_intoKj1_KBM_EB4_
+      differs: driver::prepared::prepare_sk_1x1_44
+      reached only in base: driver::keccak::keccak_f1600
+      reached only in x4: _RINvNtC6driver8sampling17expand_a_hat_intoKj1_KBS_EB4_
+   CHANGED prepared::prepare_sk_1x1_65 (reaches 13 / 13 functions)
+      differs: _RINvNtC6driver4sign15prepare_sk_intoKj1_KBM_EB4_
+      differs: driver::prepared::prepare_sk_1x1_65
+      reached only in base: driver::keccak::keccak_f1600
+      reached only in x4: _RINvNtC6driver8sampling17expand_a_hat_intoKj1_KBS_EB4_
+   CHANGED prepared::prepare_sk_44 (reaches 15 / 13 functions)
+      differs: _RINvNtC6driver4sign15prepare_sk_intoKj4_KBM_EB4_
+      differs: driver::prepared::prepare_sk_44
+      reached only in base: _RINvNtC6driver8sampling8expand_aKj4_KBI_EB4_
+      reached only in base: core::panicking::panic
+      reached only in base: driver::keccak::keccak_f1600
+      reached only in x4: _RINvNtC6driver8sampling17expand_a_hat_intoKj4_KBS_EB4_
+   CHANGED prepared::prepare_sk_65 (reaches 14 / 13 functions)
+      differs: driver::prepared::prepare_sk_65
+      differs: driver::sign::prepare_sk_into::<6: usize, 5: usize>
+      reached only in base: core::panicking::panic
+      reached only in base: driver::keccak::keccak_f1600
+      reached only in x4: driver::sampling::expand_a_hat_into::<6: usize, 5: usize>
+   CHANGED prepared::prepare_sk_87 (reaches 14 / 13 functions)
+      differs: driver::prepared::prepare_sk_87
+      differs: driver::sign::prepare_sk_into::<8: usize, 7: usize>
+      reached only in base: core::panicking::panic
+      reached only in base: driver::keccak::keccak_f1600
+      reached only in x4: driver::sampling::expand_a_hat_into::<8: usize, 7: usize>
+   CHANGED prepared::signing_key_44 (reaches 15 / 13 functions)
+      differs: _RINvNtC6driver4sign15prepare_sk_intoKj4_KBM_EB4_
+      differs: driver::prepared::signing_key_44
+      reached only in base: _RINvNtC6driver8sampling8expand_aKj4_KBI_EB4_
+      reached only in base: core::panicking::panic
+      reached only in base: driver::keccak::keccak_f1600
+      reached only in x4: _RINvNtC6driver8sampling17expand_a_hat_intoKj4_KBS_EB4_
+   CHANGED prepared::signing_key_65 (reaches 14 / 13 functions)
+      differs: driver::prepared::signing_key_65
+      differs: driver::sign::prepare_sk_into::<6: usize, 5: usize>
+      reached only in base: core::panicking::panic
+      reached only in base: driver::keccak::keccak_f1600
+      reached only in x4: driver::sampling::expand_a_hat_into::<6: usize, 5: usize>
+   CHANGED prepared::signing_key_87 (reaches 14 / 13 functions)
+      differs: driver::prepared::signing_key_87
+      differs: driver::sign::prepare_sk_into::<8: usize, 7: usize>
+      reached only in base: core::panicking::panic
+      reached only in base: driver::keccak::keccak_f1600
+      reached only in x4: driver::sampling::expand_a_hat_into::<8: usize, 7: usize>
+   SAME    probes::barrett_reduce (reaches 3 functions, all identical after masking)
+   CHANGED probes::bit_pack_13 (reaches 7 / 7 functions)
+      differs: driver::probes::bit_pack_13
+   CHANGED probes::bit_pack_18 (reaches 7 / 7 functions)
+      differs: driver::probes::bit_pack_18
+   CHANGED probes::bit_pack_20 (reaches 7 / 7 functions)
+      differs: driver::probes::bit_pack_20
+   CHANGED probes::bit_pack_3 (reaches 7 / 7 functions)
+      differs: driver::probes::bit_pack_3
+   CHANGED probes::bit_pack_4 (reaches 7 / 7 functions)
+      differs: driver::probes::bit_pack_4
+   SAME    probes::ct_lt_mask (reaches 3 functions, all identical after masking)
+   SAME    probes::ct_select (reaches 3 functions, all identical after masking)
+   SAME    probes::decompose_44 (reaches 8 functions, all identical after masking)
+   SAME    probes::decompose_65_87 (reaches 8 functions, all identical after masking)
+   SAME    probes::field_add (reaches 3 functions, all identical after masking)
+   SAME    probes::field_mont_reduce (reaches 3 functions, all identical after masking)
+   SAME    probes::field_mul_mont (reaches 3 functions, all identical after masking)
+   SAME    probes::field_mul_shoup (reaches 3 functions, all identical after masking)
+   SAME    probes::field_neg (reaches 3 functions, all identical after masking)
+   SAME    probes::field_small_reduce (reaches 7 functions, all identical after masking)
+   SAME    probes::field_sub (reaches 3 functions, all identical after masking)
+   SAME    probes::high_bits_44 (reaches 8 functions, all identical after masking)
+   SAME    probes::high_bits_65_87 (reaches 8 functions, all identical after masking)
+   SAME    probes::infinity_norm (reaches 3 functions, all identical after masking)
+   SAME    probes::keccak_f1600 (reaches 4 functions, all identical after masking)
+   SAME    probes::low_bits_44 (reaches 8 functions, all identical after masking)
+   SAME    probes::low_bits_65_87 (reaches 8 functions, all identical after masking)
+   SAME    probes::make_hint_44 (reaches 8 functions, all identical after masking)
+   SAME    probes::make_hint_65_87 (reaches 8 functions, all identical after masking)
+   CHANGED probes::multiply_ntt (reaches 3 / 3 functions)
+      differs: driver::probes::multiply_ntt
+   CHANGED probes::ntt (reaches 4 / 4 functions)
+      differs: driver::probes::ntt
+   CHANGED probes::ntt_inverse (reaches 4 / 4 functions)
+      differs: driver::probes::ntt_inverse
+   SAME    probes::power2round (reaches 3 functions, all identical after masking)
+   CHANGED probes::sk_decode_44 (reaches 9 / 9 functions)
+      differs: driver::probes::sk_decode_44
+   CHANGED probes::sk_decode_65 (reaches 9 / 9 functions)
+      differs: driver::probes::sk_decode_65
+   CHANGED probes::sk_decode_87 (reaches 9 / 9 functions)
+      differs: driver::probes::sk_decode_87
+   CHANGED probes::sk_encode_44 (reaches 10 / 10 functions)
+      differs: driver::probes::sk_encode_44
+   CHANGED probes::sk_encode_65 (reaches 9 / 9 functions)
+      differs: driver::probes::sk_encode_65
+   CHANGED probes::sk_encode_87 (reaches 9 / 9 functions)
+      differs: driver::probes::sk_encode_87
+   SAME    probes::vec_infinity_norm (reaches 5 functions, all identical after masking)
+   SAME    signing::hint_step_1_44 (reaches 9 functions, all identical after masking)
+   SAME    signing::hint_step_1_65 (reaches 9 functions, all identical after masking)
+   CHANGED signing::hint_step_44 (reaches 12 / 12 functions)
+      differs: driver::signing::hint_step_44
+   CHANGED signing::hint_step_65 (reaches 11 / 11 functions)
+      differs: driver::signing::hint_step_65
+   CHANGED signing::hint_step_87 (reaches 11 / 11 functions)
+      differs: driver::signing::hint_step_87
+   SAME    signing::response_1x1_44 (reaches 9 functions, all identical after masking)
+   SAME    signing::response_1x1_65 (reaches 9 functions, all identical after masking)
+   CHANGED signing::response_44 (reaches 8 / 8 functions)
+      differs: driver::signing::response_44
+   CHANGED signing::response_65 (reaches 8 / 8 functions)
+      differs: driver::signing::response_65
+   CHANGED signing::response_87 (reaches 8 / 8 functions)
+      differs: driver::signing::response_87
+   SAME    split::split_compute_t_44_2x2 (reaches 6 functions, all identical after masking)
+   SAME    split::split_compute_t_44_col (reaches 6 functions, all identical after masking)
+   SAME    split::split_compute_t_44_row (reaches 6 functions, all identical after masking)
+   SAME    split::split_ntt_vec_into_1 (reaches 4 functions, all identical after masking)
+   SAME    split::split_ntt_vec_into_7 (reaches 5 functions, all identical after masking)
+   SAME    split::split_ntt_vec_into_8 (reaches 5 functions, all identical after masking)
+   CHANGED split::split_prepare_sk_44_col (reaches 12 / 11 functions)
+      differs: driver::sign::prepare_sk_into::<4: usize, 1: usize>
+      reached only in base: core::panicking::panic
+      reached only in base: driver::keccak::keccak_f1600
+      reached only in x4: driver::sampling::expand_a_hat_into::<4: usize, 1: usize>
+   CHANGED split::split_prepare_sk_44_row (reaches 11 / 10 functions)
+      differs: driver::split::split_prepare_sk_44_row
+      reached only in base: core::panicking::panic
+      reached only in base: driver::keccak::keccak_f1600
+      reached only in x4: driver::sampling::expand_a_hat_into::<1: usize, 4: usize>
+   CHANGED split::split_prepare_sk_65_col (reaches 13 / 13 functions)
+      differs: driver::sign::prepare_sk_into::<6: usize, 1: usize>
+      reached only in base: driver::keccak::keccak_f1600
+      reached only in x4: driver::sampling::expand_a_hat_into::<6: usize, 1: usize>
+   CHANGED split::split_prepare_sk_65_row (reaches 11 / 10 functions)
+      differs: driver::split::split_prepare_sk_65_row
+      reached only in base: core::panicking::panic
+      reached only in base: driver::keccak::keccak_f1600
+      reached only in x4: driver::sampling::expand_a_hat_into::<1: usize, 5: usize>
+   CHANGED split::split_prepare_sk_87_2x1 (reaches 11 / 10 functions)
+      differs: driver::split::split_prepare_sk_87_2x1
+      reached only in base: core::panicking::panic
+      reached only in base: driver::keccak::keccak_f1600
+      reached only in x4: driver::sampling::expand_a_hat_into::<2: usize, 1: usize>
+   CHANGED split::split_prepare_sk_87_4x1 (reaches 12 / 11 functions)
+      differs: driver::sign::prepare_sk_into::<4: usize, 1: usize>
+      differs: driver::split::split_prepare_sk_87_4x1
+      reached only in base: core::panicking::panic
+      reached only in base: driver::keccak::keccak_f1600
+      reached only in x4: driver::sampling::expand_a_hat_into::<4: usize, 1: usize>
+   CHANGED split::split_prepare_sk_87_6x1 (reaches 13 / 13 functions)
+      differs: driver::sign::prepare_sk_into::<6: usize, 1: usize>
+      differs: driver::split::split_prepare_sk_87_6x1
+      reached only in base: driver::keccak::keccak_f1600
+      reached only in x4: driver::sampling::expand_a_hat_into::<6: usize, 1: usize>
+   CHANGED split::split_prepare_sk_87_7x1 (reaches 11 / 10 functions)
+      differs: driver::split::split_prepare_sk_87_7x1
+      reached only in base: core::panicking::panic
+      reached only in base: driver::keccak::keccak_f1600
+      reached only in x4: driver::sampling::expand_a_hat_into::<7: usize, 1: usize>
+   CHANGED split::split_prepare_sk_87_col (reaches 11 / 10 functions)
+      differs: driver::split::split_prepare_sk_87_col
+      reached only in base: core::panicking::panic
+      reached only in base: driver::keccak::keccak_f1600
+      reached only in x4: driver::sampling::expand_a_hat_into::<8: usize, 1: usize>
+   CHANGED split::split_prepare_sk_87_row (reaches 11 / 10 functions)
+      differs: driver::split::split_prepare_sk_87_row
+      reached only in base: core::panicking::panic
+      reached only in base: driver::keccak::keccak_f1600
+      reached only in x4: driver::sampling::expand_a_hat_into::<1: usize, 7: usize>
+   CHANGED split::split_vec_power2round_1 (reaches 3 / 3 functions)
+      differs: driver::split::split_vec_power2round_1
+   CHANGED split::split_vec_power2round_2 (reaches 4 / 4 functions)
+      differs: driver::split::split_vec_power2round_2
+   CHANGED split::split_vec_power2round_3 (reaches 3 / 3 functions)
+      differs: driver::split::split_vec_power2round_3
+   CHANGED split::split_vec_power2round_5 (reaches 4 / 4 functions)
+      differs: driver::split::split_vec_power2round_5
+   CHANGED split::split_vec_power2round_6 (reaches 4 / 4 functions)
+      differs: driver::split::split_vec_power2round_6
+   CHANGED split::split_vec_power2round_7 (reaches 4 / 4 functions)
+      differs: driver::split::split_vec_power2round_7
+   CHANGED split::split_vec_power2round_8_hi (reaches 4 / 4 functions)
+      differs: driver::split::split_vec_power2round_8_hi
+   CHANGED split::split_vec_power2round_8_lo (reaches 4 / 4 functions)
+      differs: driver::split::split_vec_power2round_8_lo
+   CHANGED split::split_vec_power2round_8_q0 (reaches 4 / 4 functions)
+      differs: driver::split::split_vec_power2round_8_q0
+   CHANGED split::split_vec_power2round_8_q1 (reaches 4 / 4 functions)
+      differs: driver::split::split_vec_power2round_8_q1
+   CHANGED split::split_vec_power2round_8_q2 (reaches 4 / 4 functions)
+      differs: driver::split::split_vec_power2round_8_q2
+   CHANGED split::split_vec_power2round_8_q3 (reaches 4 / 4 functions)
+      differs: driver::split::split_vec_power2round_8_q3
+CELL REACH x86_64-nearcore-exact-novec: 115 probe functions, 61 SAME, 54 CHANGED: census_sign_internal_44 census_sign_prepared_44 control_prepared_branch_44 control_prepared_index_44 prepare_sk_1x1_44 prepare_sk_1x1_65 prepare_sk_44 prepare_sk_65 prepare_sk_87 signing_key_44 signing_key_65 signing_key_87 bit_pack_13 bit_pack_18 bit_pack_20 bit_pack_3 bit_pack_4 multiply_ntt ntt ntt_inverse sk_decode_44 sk_decode_65 sk_decode_87 sk_encode_44 sk_encode_65 sk_encode_87 hint_step_44 hint_step_65 hint_step_87 response_44 response_65 response_87 split_prepare_sk_44_col split_prepare_sk_44_row split_prepare_sk_65_col split_prepare_sk_65_row split_prepare_sk_87_2x1 split_prepare_sk_87_4x1 split_prepare_sk_87_6x1 split_prepare_sk_87_7x1 split_prepare_sk_87_col split_prepare_sk_87_row split_vec_power2round_1 split_vec_power2round_2 split_vec_power2round_3 split_vec_power2round_5 split_vec_power2round_6 split_vec_power2round_7 split_vec_power2round_8_hi split_vec_power2round_8_lo split_vec_power2round_8_q0 split_vec_power2round_8_q1 split_vec_power2round_8_q2 split_vec_power2round_8_q3
+REACH DONE: 106 changed probe functions in all; 0 errors

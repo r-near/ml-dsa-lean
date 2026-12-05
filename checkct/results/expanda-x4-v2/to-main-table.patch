@@ -1,0 +1,71 @@
+diff --git a/src/api.rs b/src/api.rs
+index 1f620b0..05c41cb 100644
+--- a/src/api.rs
++++ b/src/api.rs
+@@ -30,12 +30,12 @@
+ //! `zeroize` feature, dropping one wipes ŝ1, ŝ2, t̂0 and K (the `Drop` impl is outside the extraction; the wipe it calls is proved).
+ //!
+ //! Stack, worst case below the caller's frame in a release build (`tools/stack/run.sh`, painted stack and static walk, x86_64;
+-//! thumbv7em and riscv32imac agree within 4%; ML-DSA-44 / 65 / 87, in KB): the one-shot `verify_*` take 64 / 90 / 132
++//! thumbv7em and riscv32imac agree within 4% for the functions quoted here; ML-DSA-44 / 65 / 87, in KB): the one-shot `verify_*` take 64 / 90 / 132
+ //! (the key is built in place, `verify::prepare_vk_into_x4`, and verify always runs the 4-way ExpandA) and `verifying_key_*`
+ //! 50 / 74 / 111, plus the returned key in the caller's frame (20.5 / 36.9 / 65.6); the 87 figure of `verifying_key_*` includes
+ //! a second copy of the key that the compiler does not elide (it was 26 KB before the 4-way verify).
+-//! `signing_key_*` 59 / 98 / 164, plus the returned key (28.8 / 48.2 / 81.0); `verify_prepared_*` 31 / 38 / 50 and
+-//! `sign_prepared_*` 57 / 73 / 103 (their `_internal_` variants are 0.3 to 0.5 KB smaller); `sign_*` 99 / 140 / 209.
++//! `signing_key_*` 53 / 77 / 116, plus the returned key (28.8 / 48.2 / 81.0); `verify_prepared_*` 31 / 38 / 50 and
++//! `sign_prepared_*` 54 / 72 / 95 (their `_internal_` variants are 0.3 to 0.5 KB smaller); `sign_*` 96 / 139 / 201.
+ //! Results vary by about 5% with the toolchain and inlining, and by more for `verifying_key_*` and `verify_*` under LTO;
+ //! `tools/stack/README.md` and `bench/results/2026-11-09-p13.md` have the full tables.
+ //!
+diff --git a/src/api_cleared.rs b/src/api_cleared.rs
+index 707ba63..7fad277 100644
+--- a/src/api_cleared.rs
++++ b/src/api_cleared.rs
+@@ -96,30 +96,30 @@ macro_rules! cleared_api {
+ // `python3 -I tools/stack/clear/derive-bounds.py --write`.
+ // BEGIN GENERATED BOUNDS
+ cleared_api! {
+-    keygen_44(xi: &[u8; 32]) -> ([u8; 1312], [u8; 2560]) = 81_920;
+-    keygen_65(xi: &[u8; 32]) -> ([u8; 1952], [u8; 4032]) = 122_880;
+-    keygen_87(xi: &[u8; 32]) -> ([u8; 2592], [u8; 4896]) = 192_512;
++    keygen_44(xi: &[u8; 32]) -> ([u8; 1312], [u8; 2560]) = 90_112;
++    keygen_65(xi: &[u8; 32]) -> ([u8; 1952], [u8; 4032]) = 118_784;
++    keygen_87(xi: &[u8; 32]) -> ([u8; 2592], [u8; 4896]) = 159_744;
+     sign_44(sk: &[u8; 2560], m: &[u8], ctx: &[u8], rnd: &[u8; 32]) -> Option<[u8; 2420]> = 135_168;
+-    sign_65(sk: &[u8; 4032], m: &[u8], ctx: &[u8], rnd: &[u8; 32]) -> Option<[u8; 3309]> = 196_608;
+-    sign_87(sk: &[u8; 4896], m: &[u8], ctx: &[u8], rnd: &[u8; 32]) -> Option<[u8; 4627]> = 294_912;
++    sign_65(sk: &[u8; 4032], m: &[u8], ctx: &[u8], rnd: &[u8; 32]) -> Option<[u8; 3309]> = 184_320;
++    sign_87(sk: &[u8; 4896], m: &[u8], ctx: &[u8], rnd: &[u8; 32]) -> Option<[u8; 4627]> = 274_432;
+     sign_internal_44(sk: &[u8; 2560], m_prime: &[u8], rnd: &[u8; 32]) -> Option<[u8; 2420]> = 131_072;
+-    sign_internal_65(sk: &[u8; 4032], m_prime: &[u8], rnd: &[u8; 32]) -> Option<[u8; 3309]> = 196_608;
+-    sign_internal_87(sk: &[u8; 4896], m_prime: &[u8], rnd: &[u8; 32]) -> Option<[u8; 4627]> = 294_912;
+-    signing_key_44(sk: &[u8; 2560]) -> SigningKey44 = 188_416;
+-    signing_key_65(sk: &[u8; 4032]) -> SigningKey65 = 307_200;
+-    signing_key_87(sk: &[u8; 4896]) -> SigningKey87 = 503_808;
++    sign_internal_65(sk: &[u8; 4032], m_prime: &[u8], rnd: &[u8; 32]) -> Option<[u8; 3309]> = 184_320;
++    sign_internal_87(sk: &[u8; 4896], m_prime: &[u8], rnd: &[u8; 32]) -> Option<[u8; 4627]> = 274_432;
++    signing_key_44(sk: &[u8; 2560]) -> SigningKey44 = 176_128;
++    signing_key_65(sk: &[u8; 4032]) -> SigningKey65 = 266_240;
++    signing_key_87(sk: &[u8; 4896]) -> SigningKey87 = 421_888;
+     sign_prepared_44(ssk: &SigningKey44, m: &[u8], ctx: &[u8], rnd: &[u8; 32]) -> Option<[u8; 2420]> = 102_400;
+     sign_prepared_65(ssk: &SigningKey65, m: &[u8], ctx: &[u8], rnd: &[u8; 32]) -> Option<[u8; 3309]> = 131_072;
+     sign_prepared_87(ssk: &SigningKey87, m: &[u8], ctx: &[u8], rnd: &[u8; 32]) -> Option<[u8; 4627]> = 167_936;
+     sign_internal_prepared_44(ssk: &SigningKey44, m_prime: &[u8], rnd: &[u8; 32]) -> Option<[u8; 2420]> = 102_400;
+     sign_internal_prepared_65(ssk: &SigningKey65, m_prime: &[u8], rnd: &[u8; 32]) -> Option<[u8; 3309]> = 131_072;
+     sign_internal_prepared_87(ssk: &SigningKey87, m_prime: &[u8], rnd: &[u8; 32]) -> Option<[u8; 4627]> = 167_936;
+-    sk_is_well_formed_44(sk: &[u8; 2560]) -> bool = 12_288;
+-    sk_is_well_formed_65(sk: &[u8; 4032]) -> bool = 16_384;
+-    sk_is_well_formed_87(sk: &[u8; 4896]) -> bool = 20_480;
+-    pk_from_sk_44(sk: &[u8; 2560]) -> Option<[u8; 1312]> = 86_016;
+-    pk_from_sk_65(sk: &[u8; 4032]) -> Option<[u8; 1952]> = 118_784;
+-    pk_from_sk_87(sk: &[u8; 4896]) -> Option<[u8; 2592]> = 188_416;
++    sk_is_well_formed_44(sk: &[u8; 2560]) -> bool = 8_192;
++    sk_is_well_formed_65(sk: &[u8; 4032]) -> bool = 8_192;
++    sk_is_well_formed_87(sk: &[u8; 4896]) -> bool = 8_192;
++    pk_from_sk_44(sk: &[u8; 2560]) -> Option<[u8; 1312]> = 90_112;
++    pk_from_sk_65(sk: &[u8; 4032]) -> Option<[u8; 1952]> = 126_976;
++    pk_from_sk_87(sk: &[u8; 4896]) -> Option<[u8; 2592]> = 180_224;
+ }
+ // END GENERATED BOUNDS
+ 

@@ -1,0 +1,14 @@
+
+driver::zeroize_probes::whole_keygen_44  insecure
+   leak  0x25644d  mov    %r11d,0x528(%rsp,%rdi,4)   [src/sampling.rs:104]   in driver::sampling::push_candidate
+   leak  0x256479  mov    %r10d,0x528(%rsp,%rdi,4)   [src/sampling.rs:104]   in driver::sampling::push_candidate
+   leak  0x2564a7  mov    %r10d,0x528(%rsp,%rdi,4)   [src/sampling.rs:104]   in driver::sampling::push_candidate
+   leak  0x2564d5  mov    %r10d,0x528(%rsp,%rdi,4)   [src/sampling.rs:104]   in driver::sampling::push_candidate
+   leak  0x256501  mov    %r9d,0x528(%rsp,%rdi,4)   [src/sampling.rs:104]   in driver::sampling::push_candidate
+   leak  0x25652f  mov    %r9d,0x528(%rsp,%rdi,4)   [src/sampling.rs:104]   in driver::sampling::push_candidate
+   leak  0x256559  mov    %esi,0x528(%rsp,%rdi,4)   [src/sampling.rs:104]   in driver::sampling::push_candidate
+   leak  0x25641f  mov    %r11d,0x528(%rsp,%rdi,4)   [src/sampling.rs:104]   in driver::sampling::push_candidate
+   last  after 26298 steps: 0x2563f7  ja     256ba7 <driver::sampling::expand_a_hat_into::<4, 4>+0x17c7>   [src/sampling.rs:104]   in driver::sampling::push_candidate   prev: data16 data16 data16 data16 cs nopw 0x0(%rax,%rax,1) ; cmp    $0x137,%rdi
+   stat: pending paths                    1
+   stat: visited instructions (unrolled)  26298
+   stat: [checkct:info] 3537 / 3537 control flow checks pass

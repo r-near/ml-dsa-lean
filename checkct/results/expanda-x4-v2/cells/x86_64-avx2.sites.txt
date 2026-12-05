@@ -1,0 +1,47 @@
+SAME   compute_t_1x1: unknown -> unknown
+        base: cut vinsertps src/ntt.rs:110 driver::ntt::ntt_layer<8, 16>
+SAME   compute_t_44: unknown -> unknown
+        base: cut vinsertps src/ntt.rs:110 driver::ntt::ntt_layer<8, 16>
+SAME   compute_t_65: unknown -> unknown
+        base: cut vinsertps src/ntt.rs:110 driver::ntt::ntt_layer<8, 16>
+SAME   compute_t_87: unknown -> unknown
+        base: cut vinsertps src/ntt.rs:110 driver::ntt::ntt_layer<8, 16>
+SAME   hint_step_1_44: unknown -> unknown
+        base: cut vpermpd src/field.rs:65 driver::field::mont_reduce
+SAME   hint_step_1_65: unknown -> unknown
+        base: cut vpermpd src/field.rs:65 driver::field::mont_reduce
+SAME   hint_step_44: unknown -> unknown
+        base: cut vpermpd src/field.rs:65 driver::field::mont_reduce
+SAME   hint_step_65: unknown -> unknown
+        base: cut vpermpd src/field.rs:65 driver::field::mont_reduce
+SAME   hint_step_87: unknown -> unknown
+        base: cut vpermpd src/field.rs:65 driver::field::mont_reduce
+SAME   matrix_vector_ntt_1x1: unknown -> unknown
+        base: cut vpermpd src/field.rs:65 driver::field::mont_reduce
+SAME   matrix_vector_ntt_44: unknown -> unknown
+        base: cut vpermpd src/field.rs:65 driver::field::mont_reduce
+SAME   matrix_vector_ntt_65: unknown -> unknown
+        base: cut vpermpd src/field.rs:65 driver::field::mont_reduce
+SAME   matrix_vector_ntt_87: unknown -> unknown
+        base: cut vpermpd src/field.rs:65 driver::field::mont_reduce
+SAME   multiply_ntt: unknown -> unknown
+        base: cut vpermpd src/field.rs:65 driver::field::mont_reduce
+SAME   ntt: unknown -> unknown
+        base: cut vinsertps src/ntt.rs:110 driver::ntt::ntt_layer<8, 16>
+SAME   ntt_inverse: unknown -> unknown
+        base: cut vinsertps src/ntt.rs:128 driver::ntt::ntt_inverse_layer<8, 16>
+SAME   ntt_vec_44: unknown -> unknown
+        base: cut vinsertps src/ntt.rs:110 driver::ntt::ntt_layer<8, 16>
+SAME   response_1x1_44: unknown -> unknown
+        base: cut vpermpd src/field.rs:65 driver::field::mont_reduce
+SAME   response_1x1_65: unknown -> unknown
+        base: cut vpermpd src/field.rs:65 driver::field::mont_reduce
+SAME   response_44: unknown -> unknown
+        base: cut vpermpd src/field.rs:65 driver::field::mont_reduce
+SAME   response_65: unknown -> unknown
+        base: cut vpermpd src/field.rs:65 driver::field::mont_reduce
+SAME   response_87: unknown -> unknown
+        base: cut vpermpd src/field.rs:65 driver::field::mont_reduce
+SAME   scalar_vector_ntt_inverse_1: unknown -> unknown
+        base: cut vpermpd src/field.rs:65 driver::field::mont_reduce
+SITES: 23 probes not secure in one of the tables, 0 MOVED (a different verdict, or sites beyond line numbers)

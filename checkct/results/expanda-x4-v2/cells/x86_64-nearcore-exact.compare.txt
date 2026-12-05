@@ -1,0 +1,80 @@
+COUNTS   control_prepared_branch_44: unknown   old: 0 82051 18754/18754; new: 0 85661 22351/22351
+COUNTS   control_prepared_index_44: unknown   old: 0 82072 18762/18762; new: 0 85683 22359/22359
+COUNTS   prepare_sk_44: unknown   old: 0 82052 18754/18754; new: 1 84536 22369/22369
+COUNTS   prepare_sk_65: unknown   old: 0 127096 34068/34068; new: 0 127055 34056/34056
+COUNTS   prepare_sk_87: unknown   old: 0 164978 46256/46256; new: 0 164909 46236/46236
+COUNTS   signing_key_44: unknown   old: 0 82052 18754/18754; new: 1 84536 22369/22369
+COUNTS   signing_key_65: unknown   old: 0 127100 34069/34069; new: 0 127059 34057/34057
+COUNTS   signing_key_87: unknown   old: 0 164982 46257/46257; new: 0 164913 46237/46237
+COUNTS   split_prepare_sk_44_col: unknown   old: 0 84515 18824/18824; new: 0 84801 18824/18824
+COUNTS   split_prepare_sk_44_row: unknown   old: 0 51241 12840/12840; new: 0 51334 12840/12840
+COUNTS   split_prepare_sk_65_col: unknown   old: 0 132346 29255/29255; new: 0 132344 29255/29255
+COUNTS   split_prepare_sk_65_row: unknown   old: 0 66274 17493/17493; new: 0 66381 17485/17485
+COUNTS   split_prepare_sk_87_2x1: unknown   old: 0 67880 17788/17788; new: 0 67878 17788/17788
+COUNTS   split_prepare_sk_87_4x1: unknown   old: 0 99117 24080/24080; new: 0 99403 24080/24080
+COUNTS   split_prepare_sk_87_6x1: unknown   old: 0 135284 30751/30751; new: 0 135282 30751/30751
+COUNTS   split_prepare_sk_87_7x1: unknown   old: 0 139585 31934/31934; new: 0 139961 31932/31932
+COUNTS   split_prepare_sk_87_col: unknown   old: 0 154339 34770/34770; new: 0 154327 34767/34767
+COUNTS   split_prepare_sk_87_row: unknown   old: 0 78606 21530/21530; new: 0 78885 21528/21528
+ONLY-OLD barrett_reduce: secure
+ONLY-OLD coeff_from_half_byte_eta2: secure
+ONLY-OLD coeff_from_half_byte_eta4: secure
+ONLY-OLD compute_t_1x1: unknown
+ONLY-OLD compute_t_87: unknown
+ONLY-OLD control_early_exit_44: insecure
+ONLY-OLD ct_lt_mask: secure
+ONLY-OLD ct_select: secure
+ONLY-OLD decompose_44: secure
+ONLY-OLD decompose_65_87: secure
+ONLY-OLD encode_sk_is_well_formed_44: secure
+ONLY-OLD encode_sk_is_well_formed_65: secure
+ONLY-OLD encode_sk_is_well_formed_87: secure
+ONLY-OLD expand_mask_44: secure
+ONLY-OLD expand_mask_65: secure
+ONLY-OLD expand_mask_87: secure
+ONLY-OLD field_add: secure
+ONLY-OLD field_mont_reduce: secure
+ONLY-OLD field_mul_mont: secure
+ONLY-OLD field_mul_shoup: secure
+ONLY-OLD field_neg: secure
+ONLY-OLD field_small_reduce: secure
+ONLY-OLD field_sub: secure
+ONLY-OLD high_bits_44: secure
+ONLY-OLD high_bits_65_87: secure
+ONLY-OLD hint_step_1_44: unknown
+ONLY-OLD hint_step_1_65: unknown
+ONLY-OLD infinity_norm: secure
+ONLY-OLD keccak_f1600: secure
+ONLY-OLD keygen_seed_hash: secure
+ONLY-OLD low_bits_44: secure
+ONLY-OLD low_bits_65_87: secure
+ONLY-OLD make_hint_44: secure
+ONLY-OLD make_hint_65_87: secure
+ONLY-OLD matrix_vector_ntt_1x1: unknown
+ONLY-OLD matrix_vector_ntt_87: unknown
+ONLY-OLD ntt_vec_44: unknown
+ONLY-OLD poly_power2round: secure
+ONLY-OLD power2round: secure
+ONLY-OLD rej_bounded_poly_eta2: insecure
+ONLY-OLD rej_bounded_poly_eta4: insecure
+ONLY-OLD response_1x1_44: unknown
+ONLY-OLD response_1x1_65: unknown
+ONLY-OLD scalar_vector_ntt_inverse_1: unknown
+ONLY-OLD sign_rho_pp_hash: secure
+ONLY-OLD sk_is_well_formed_44: secure
+ONLY-OLD sk_is_well_formed_65: secure
+ONLY-OLD sk_is_well_formed_87: secure
+ONLY-OLD split_compute_t_44_2x2: unknown
+ONLY-OLD split_compute_t_44_col: unknown
+ONLY-OLD split_compute_t_44_row: unknown
+ONLY-OLD split_ntt_vec_into_1: unknown
+ONLY-OLD split_ntt_vec_into_7: unknown
+ONLY-OLD split_ntt_vec_into_8: unknown
+ONLY-OLD split_vec_power2round_1: secure
+ONLY-OLD split_vec_power2round_2: secure
+ONLY-OLD split_vec_power2round_3: secure
+ONLY-OLD split_vec_power2round_5: secure
+ONLY-OLD vec_infinity_norm: secure
+ONLY-OLD vec_power2round_44: secure
+ONLY-OLD vec_power2round_87: secure
+52 probes in both: 34 identical in verdict and counts, 18 same verdict with different counts, 0 different verdict; only in old 61, only in new 0

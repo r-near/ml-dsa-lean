@@ -1,0 +1,4 @@
+MOVED  whole_keygen_44: insecure -> insecure
+        base: leak jae src/sampling.rs:15 driver::sampling::coeff_from_three_bytes
+        new:  leak mov src/sampling.rs:104 driver::sampling::push_candidate
+SITES: 1 probes not secure in one of the tables, 1 MOVED (a different verdict, or sites beyond line numbers)

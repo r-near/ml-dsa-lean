@@ -1,0 +1,26 @@
+compute_t_1x1	unknown	0	22853	4392/4392	cut vinsertps 0x27d13d src/ntt.rs:110 driver::ntt::ntt_layer::<8, 16>
+compute_t_44	unknown	0	169634	39588/39588	cut vinsertps 0x27d13d src/ntt.rs:110 driver::ntt::ntt_layer::<8, 16>
+compute_t_65	unknown	0	287630	68314/68314	cut vinsertps 0x27d13d src/ntt.rs:110 driver::ntt::ntt_layer::<8, 16>
+compute_t_87	unknown	0	494666	118546/118546	cut vinsertps 0x27d13d src/ntt.rs:110 driver::ntt::ntt_layer::<8, 16>
+field_mont_reduce	secure	0	83	13/13	
+field_mul_mont	secure	0	92	13/13	
+field_mul_shoup	secure	0	63	9/9	
+hint_step_1_44	unknown	0	20919	4376/4376	cut vpermpd 0x250067 src/field.rs:65 driver::field::mont_reduce
+hint_step_1_65	unknown	0	20919	4376/4376	cut vpermpd 0x250067 src/field.rs:65 driver::field::mont_reduce
+hint_step_44	unknown	0	65281	14575/14575	cut vpermpd 0x278fb9 src/field.rs:65 driver::field::mont_reduce
+hint_step_65	unknown	0	94715	21335/21335	cut vpermpd 0x279a99 src/field.rs:65 driver::field::mont_reduce
+hint_step_87	unknown	0	124159	28095/28095	cut vpermpd 0x27a9f9 src/field.rs:65 driver::field::mont_reduce
+matrix_vector_ntt_1x1	unknown	0	13832	2963/2963	cut vpermpd 0x2935ec src/field.rs:65 driver::field::mont_reduce
+matrix_vector_ntt_44	unknown	0	139598	34151/34151	cut vpermpd 0x26f719 src/field.rs:65 driver::field::mont_reduce
+matrix_vector_ntt_65	unknown	0	243426	60046/60046	cut vpermpd 0x2734e9 src/field.rs:65 driver::field::mont_reduce
+matrix_vector_ntt_87	unknown	0	436278	107440/107440	cut vpermpd 0x275b29 src/field.rs:65 driver::field::mont_reduce
+multiply_ntt	unknown	0	14341	2963/2963	cut vpermpd 0x2693e5 src/field.rs:65 driver::field::mont_reduce
+ntt	unknown	0	9229	1566/1566	cut vinsertps 0x27d13d src/ntt.rs:110 driver::ntt::ntt_layer::<8, 16>
+ntt_inverse	unknown	0	10322	1578/1578	cut vinsertps 0x27f0f8 src/ntt.rs:128 driver::ntt::ntt_inverse_layer::<8, 16>
+ntt_vec_44	unknown	0	31335	6599/6599	cut vinsertps 0x27d13d src/ntt.rs:110 driver::ntt::ntt_layer::<8, 16>
+response_1x1_44	unknown	0	35355	7468/7468	cut vpermpd 0x24f137 src/field.rs:65 driver::field::mont_reduce
+response_1x1_65	unknown	0	35355	7468/7468	cut vpermpd 0x24f137 src/field.rs:65 driver::field::mont_reduce
+response_44	unknown	0	125141	28899/28899	cut vpermpd 0x278fb9 src/field.rs:65 driver::field::mont_reduce
+response_65	unknown	0	169838	39588/39588	cut vpermpd 0x279499 src/field.rs:65 driver::field::mont_reduce
+response_87	unknown	0	229378	53753/53753	cut vpermpd 0x27a1b9 src/field.rs:65 driver::field::mont_reduce
+scalar_vector_ntt_inverse_1	unknown	0	13834	2963/2963	cut vpermpd 0x29507c src/field.rs:65 driver::field::mont_reduce

@@ -1,0 +1,89 @@
+COUNTS   control_prepared_branch_44: insecure   old: 0 1121427 75791/75792; new: 0 969904 49246/49247
+COUNTS   control_prepared_index_44: insecure   old: 0 1121417 75790/75790; new: 0 969894 49245/49245
+COUNTS   prepare_sk_1x1_44: secure   old: 0 159953 16039/16039; new: 0 259150 15405/15405
+COUNTS   prepare_sk_1x1_65: secure   old: 0 169729 19415/19415; new: 0 268926 18781/18781
+COUNTS   prepare_sk_44: secure   old: 0 1121408 75790/75790; new: 0 973549 52864/52864
+COUNTS   prepare_sk_65: secure   old: 0 1935396 140976/140976; new: 0 1767129 86161/86161
+COUNTS   prepare_sk_87: secure   old: 0 3303776 234966/234966; new: 0 2853027 129509/129509
+COUNTS   signing_key_44: secure   old: 0 1121408 75790/75790; new: 0 973549 52864/52864
+COUNTS   signing_key_65: secure   old: 0 1935400 140977/140977; new: 0 1767133 86162/86162
+COUNTS   signing_key_87: secure   old: 0 3303780 234967/234967; new: 0 2853031 129510/129510
+COUNTS   split_prepare_sk_44_col: secure   old: 0 494530 41411/41411; new: 0 462477 33871/33871
+COUNTS   split_prepare_sk_44_row: secure   old: 0 388883 31801/31801; new: 0 356693 24269/24269
+COUNTS   split_prepare_sk_65_col: secure   old: 0 731439 61673/61673; new: 0 756941 52064/52064
+COUNTS   split_prepare_sk_65_row: secure   old: 0 476191 40567/40567; new: 0 546119 33684/33684
+COUNTS   split_prepare_sk_87_2x1: secure   old: 0 285958 29940/29940; new: 0 341348 27008/27008
+COUNTS   split_prepare_sk_87_4x1: secure   old: 0 509132 46667/46667; new: 0 477079 39127/39127
+COUNTS   split_prepare_sk_87_6x1: secure   old: 0 734953 63393/63393; new: 0 760327 53784/53784
+COUNTS   split_prepare_sk_87_7x1: secure   old: 0 844094 71754/71754; new: 0 824729 59418/59418
+COUNTS   split_prepare_sk_87_col: secure   old: 0 955843 80122/80122; new: 0 891336 65060/65060
+COUNTS   split_prepare_sk_87_row: secure   old: 0 633310 52838/52838; new: 0 613652 40501/40501
+ONLY-OLD barrett_reduce: secure
+ONLY-OLD coeff_from_half_byte_eta2: secure
+ONLY-OLD coeff_from_half_byte_eta4: secure
+ONLY-OLD compute_t_1x1: secure
+ONLY-OLD compute_t_44: secure
+ONLY-OLD compute_t_65: secure
+ONLY-OLD compute_t_87: secure
+ONLY-OLD ct_lt_mask: secure
+ONLY-OLD ct_select: secure
+ONLY-OLD decompose_44: secure
+ONLY-OLD decompose_65_87: secure
+ONLY-OLD field_mont_reduce: secure
+ONLY-OLD field_mul: secure
+ONLY-OLD field_mul_mont: secure
+ONLY-OLD field_mul_shoup: secure
+ONLY-OLD field_neg: secure
+ONLY-OLD field_small_reduce: secure
+ONLY-OLD field_sub: secure
+ONLY-OLD high_bits_44: secure
+ONLY-OLD high_bits_65_87: secure
+ONLY-OLD hint_step_1_44: secure
+ONLY-OLD hint_step_1_65: secure
+ONLY-OLD hint_step_44: secure
+ONLY-OLD hint_step_65: secure
+ONLY-OLD hint_step_87: secure
+ONLY-OLD infinity_norm: secure
+ONLY-OLD keccak_f1600: secure
+ONLY-OLD low_bits_44: secure
+ONLY-OLD low_bits_65_87: secure
+ONLY-OLD make_hint_44: secure
+ONLY-OLD make_hint_65_87: secure
+ONLY-OLD matrix_vector_ntt_1x1: secure
+ONLY-OLD matrix_vector_ntt_44: secure
+ONLY-OLD matrix_vector_ntt_65: secure
+ONLY-OLD matrix_vector_ntt_87: secure
+ONLY-OLD multiply_ntt: secure
+ONLY-OLD ntt: secure
+ONLY-OLD ntt_inverse: secure
+ONLY-OLD ntt_vec_44: secure
+ONLY-OLD poly_power2round: secure
+ONLY-OLD power2round: secure
+ONLY-OLD response_1x1_44: secure
+ONLY-OLD response_1x1_65: secure
+ONLY-OLD response_44: secure
+ONLY-OLD response_65: secure
+ONLY-OLD response_87: secure
+ONLY-OLD scalar_vector_ntt_inverse_1: secure
+ONLY-OLD split_compute_t_44_2x2: secure
+ONLY-OLD split_compute_t_44_col: secure
+ONLY-OLD split_compute_t_44_row: secure
+ONLY-OLD split_ntt_vec_into_1: secure
+ONLY-OLD split_ntt_vec_into_7: secure
+ONLY-OLD split_ntt_vec_into_8: secure
+ONLY-OLD split_vec_power2round_1: secure
+ONLY-OLD split_vec_power2round_2: secure
+ONLY-OLD split_vec_power2round_3: secure
+ONLY-OLD split_vec_power2round_5: secure
+ONLY-OLD split_vec_power2round_6: secure
+ONLY-OLD split_vec_power2round_7: secure
+ONLY-OLD split_vec_power2round_8_hi: secure
+ONLY-OLD split_vec_power2round_8_lo: secure
+ONLY-OLD split_vec_power2round_8_q0: secure
+ONLY-OLD split_vec_power2round_8_q1: secure
+ONLY-OLD split_vec_power2round_8_q2: secure
+ONLY-OLD split_vec_power2round_8_q3: secure
+ONLY-OLD vec_infinity_norm: secure
+ONLY-OLD vec_power2round_44: secure
+ONLY-OLD vec_power2round_87: secure
+45 probes in both: 25 identical in verdict and counts, 20 same verdict with different counts, 0 different verdict; only in old 68, only in new 0

@@ -67,18 +67,22 @@ found and fixed. The limits:
 - Verify, including the 4-way verify, handles only public data (public key, message, signature), so it has no probes and
   needs none. Sign and KeyGen do not call the 4-way body or the verify-only `poly_use_hint_pub` and `bit_unpack_pub`. The
   full sweep was last rerun in round 13, at 1d8b5c5 (assurance-history.md section 4, "Round 13 BINSEC sweep"). Since then `src/` has changed beyond comments only in `zeroize`-gated code (b53758e: the wipes
-  and the stack-clearing `api` wrappers; last in c53ee71: an optimization barrier in each wipe) and in verify's arithmetic (fa5df5c, merged at 481ad85). For each of that sweep's ten default-build cells, the c53ee71 driver is identical, function by function, to the rebuilt
+  and the stack-clearing `api` wrappers; last in c53ee71: an optimization barrier in each wipe) in verify's arithmetic (fa5df5c, merged at 481ad85), and in KeyGen, `pk_from_sk` and Sign's key half (the 4-way ExpandA, aa6d889, and `small_reduce_barrier`, 8fe32a9). For each of that sweep's ten default-build cells, the c53ee71 driver is identical, function by function, to the rebuilt
   7b5485d driver (`../checkct/results/zeroize-stack-c53ee71/`), and the 7b5485d driver to the rebuilt 1d8b5c5 driver, whose hash is that of the ELF the sweep analyzed
   (`../checkct/results/sweep-7b5485d/`): two address-masked comparisons, not verdicts. Built from 481ad85, whose code differs from c53ee71's only in `src/verify.rs` and
   `src/verify_arith.rs`, every cell's driver has the code and data of the c53ee71 one (byte-identical in 11 of 12 cells; in the `ZEROIZE=1` `default` cell only five
-  local symbol names differ), `../checkct/results/zeroize-verify-mont-481ad85/` (not a verdict). Since 481ad85, `src/` has changed only in comments <!-- ct-sweep-claim: 481ad8543864b782f998c011981a0f00a94abf1b -->
-  (checked on every pull request against `../checkct/results/zeroize-verify-mont-481ad85/src-code.json` by `scripts/check-ct-sweep-claim.py`). In the 1d8b5c5 sweep, the default-build code of the checkct driver is identical to fv-p11's in every
+  local symbol names differ), `../checkct/results/zeroize-verify-mont-481ad85/` (not a verdict). For the 4-way ExpandA, `../checkct/results/expanda-x4-v2/` compares
+  every cell's driver with main's b3a6444 one, function by function, and reruns every probe that reaches changed code, plus the zeroize-only and whole-function
+  probes: every probe has its earlier verdict or a better one (seven riscv32imac probes went from `unknown` to `secure`). Since f0d1edb, `src/` has changed only in comments <!-- ct-sweep-claim: f0d1edba8b38ab442c416b35d628337b7fe4529b -->
+  (checked on every pull request against `../checkct/results/expanda-x4-v2/src-code.json` by `scripts/check-ct-sweep-claim.py`). In the 1d8b5c5 sweep, the default-build code of the checkct driver is identical to fv-p11's in every
   function (`ntt::dispatch` was restored; an address-masked comparison, not a verdict), and every probe of the nine cells that have a counterpart in the earlier sweep has the verdict it had
   there (`default`, `nearcore`, `nearcore-exact`, `nearcore-exact-novec`, the two `zeroize` builds, thumbv7em, riscv32imac, AArch64 without NEON; `nearcore-novec` and the
-  NTT probes of `avx2` and `nearcore-avx2` are new cells). The `unknown` cells are the known ones (cut paths at VEX instructions in `nearcore-exact` and the `avx2` profiles, solver stalls on riscv32imac and
-  AArch64), and the whole-Sign censuses that did not finish or were not run are listed in that section. The `avx2` profiles are covered by their NTT probes only, and BINSEC cannot lift most of the vector code.
+  NTT probes of `avx2` and `nearcore-avx2` are new cells). The `unknown` cells are the known ones (cut paths at VEX instructions in `nearcore-exact` and the `avx2` profiles, solver stalls on AArch64 and in three
+  `nearcore-exact` probes; riscv32imac has none left), and the whole-Sign censuses that did not finish or were not run are listed in that section and in
+  `../checkct/results/expanda-x4-v2/` section 4. The `avx2` profiles are covered by their NTT probes only, and BINSEC cannot lift most of the vector code.
 - The two `zeroize` cells (x86_64 `default` and `nearcore-exact-novec` with `ZEROIZE=1`) were rerun in full on the c53ee71
-  source (`../checkct/results/zeroize-stack-c53ee71/`): 122/11 of 133 and 121/11 of 132 probes secure / expected insecure, no
+  source (`../checkct/results/zeroize-stack-c53ee71/`), and their changed probes again with the 4-way ExpandA
+  (`../checkct/results/expanda-x4-v2/`, the same verdicts): 122/11 of 133 and 121/11 of 132 probes secure / expected insecure, no
   `unknown` or `error`, and no verdict changed from the b53758e runs (`../checkct/results/zeroize-stack-b53758e/`) or the 40a875f
   runs (`../checkct/results/zeroize-probes-40a875f/`). Their
   probes of the zeroize-only code: `keygen::compute_t_into`, `keygen::vec_power2round_into` and the wipes (`Shake::wipe`, the

@@ -1,0 +1,57 @@
+Summary:
+  driver  x86_64-unknown-linux-gnu  driver::extra::rej_bounded_poly_eta4  insecure
+      sha256: elf 04d58072e3513594eb346ce16ce8f9254f94cf754d3c4ecd64d597cb3eb73c3d script f3cbd669c0e200e3c294f32f61e03d2f81f7d03de62ba088d5bb6654cd2f2cc3
+      0x26424f has control flow leak (0.245s)
+      0x264253 has control flow leak (17.913s)
+      last: 5582 [sse:step] 0x264253 jbe 0x264278             	# <_RNvNtCshGV2KsPgh69_6driver8sampling16rej_bounded_poly> + 0x153
+      stat: pending paths                    8
+      stat: branching points                 267
+      stat: visited instructions (unrolled)  5582
+      stat: [checkct:info] 337 / 339 control flow checks pass
+      stat: [checkct:info] 2795 / 2795 memory access checks pass
+      stat: [checkct:info] 0 / 0 division checks pass
+      stat: - timeout has left (at least) 8 pending paths (-sse-timeout)
+      note: 1 [sse:debug] trying to load debug symbols at x86_64-unknown-linux-gnu/release/driver.debug
+      note: 1 [sse:debug] trying to load debug symbols at x86_64-unknown-linux-gnu/release/.debug/driver.debug
+      note: 1 [sse:debug] trying to load debug symbols at /usr/lib/debug/x86_64-unknown-linux-gnu/release/driver.debug
+      note: 1 [sse:debug] Running SSE on x86_64-unknown-linux-gnu/release/driver
+      note: 1 [checkct:warning] Exploration is incomplete:
+      note: 1              failed assertions                0
+      note: 1                unknown        0
+  driver  x86_64-unknown-linux-gnu  driver::signing::hint_step_65  secure
+      sha256: elf 04d58072e3513594eb346ce16ce8f9254f94cf754d3c4ecd64d597cb3eb73c3d script f4aff9cce5ca2834f20ac871c367bc8db0967936c527475c9100b239c2f48d2b
+      last: 461457 [sse:step] 0xffffffff8badf00d hook at 0xffffffff8badf00d
+      stat: pending paths                    0
+      stat: branching points                 24355
+      stat: visited instructions (unrolled)  461457
+      stat: [checkct:info] 37782 / 37782 control flow checks pass
+      stat: [checkct:info] 94854 / 94854 memory access checks pass
+      stat: [checkct:info] 0 / 0 division checks pass
+  driver  x86_64-unknown-linux-gnu  driver::signing::hint_step_87  secure
+      sha256: elf 04d58072e3513594eb346ce16ce8f9254f94cf754d3c4ecd64d597cb3eb73c3d script fee2984c2e97da253c27bfd3651b6b851b839cbc39bcc4efa9604ea12565fa10
+      last: 609773 [sse:step] 0xffffffff8badf00d hook at 0xffffffff8badf00d
+      stat: pending paths                    0
+      stat: branching points                 31581
+      stat: visited instructions (unrolled)  609773
+      stat: [checkct:info] 49131 / 49131 control flow checks pass
+      stat: [checkct:info] 124859 / 124859 memory access checks pass
+      stat: [checkct:info] 0 / 0 division checks pass
+  driver  x86_64-unknown-linux-gnu  driver::zeroize_probes::expand_s_into_44  insecure
+      sha256: elf 04d58072e3513594eb346ce16ce8f9254f94cf754d3c4ecd64d597cb3eb73c3d script 05191eae9e2aae84ee27c50c81ccdeedf08ffc5037a58afc03c2751807bddc18
+      0x2642ef has control flow leak (14.419s)
+      0x2642f6 has control flow leak (42.971s)
+      last: 5501 [sse:step] 0x2642f6 jne 0x264340             	# <_RNvNtCshGV2KsPgh69_6driver8sampling16rej_bounded_poly> + 0x1f6
+      stat: pending paths                    4
+      stat: branching points                 249
+      stat: visited instructions (unrolled)  5501
+      stat: [checkct:info] 319 / 321 control flow checks pass
+      stat: [checkct:info] 2798 / 2798 memory access checks pass
+      stat: [checkct:info] 0 / 0 division checks pass
+      stat: - timeout has left (at least) 4 pending paths (-sse-timeout)
+      note: 1 [sse:debug] trying to load debug symbols at x86_64-unknown-linux-gnu/release/driver.debug
+      note: 1 [sse:debug] trying to load debug symbols at x86_64-unknown-linux-gnu/release/.debug/driver.debug
+      note: 1 [sse:debug] trying to load debug symbols at /usr/lib/debug/x86_64-unknown-linux-gnu/release/driver.debug
+      note: 1 [sse:debug] Running SSE on x86_64-unknown-linux-gnu/release/driver
+      note: 1 [checkct:warning] Exploration is incomplete:
+      note: 1              failed assertions                0
+      note: 1                unknown        0

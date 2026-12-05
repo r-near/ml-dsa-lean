@@ -1,0 +1,128 @@
+== fin vs new: aarch64-noneon/aarch64-unknown-linux-gnu.driver
+sizes 5919128 5919128
+DIFF .strtab ('0000000000000000', 26652, 'c9c11d15b077') ('0000000000000000', 26648, 'cb367410efa9')
+DIFF .symtab ('0000000000000000', 25344, '770cc5c404fd') ('0000000000000000', 25344, '9d53a63c6f76')
+same sections: 15
+== fin vs new: avx2/x86_64-unknown-linux-gnu.driver
+sizes 7346160 7346160
+DIFF .strtab ('0000000000000000', 24597, '2abdea389b8e') ('0000000000000000', 24601, '8b9b0e5a916b')
+DIFF .symtab ('0000000000000000', 9216, 'fd3b79e20ac3') ('0000000000000000', 9216, 'c811d6e0cc8e')
+same sections: 17
+== fin vs new: default/riscv32imac-unknown-none-elf.driver
+sizes 6670724 6670720
+DIFF .strtab ('00000000', 326911, 'd0255a02c8ac') ('00000000', 326907, '6c591c44f8c3')
+DIFF .symtab ('00000000', 915616, '1de04309d72a') ('00000000', 915616, 'a811ba98dd9c')
+same sections: 15
+== fin vs new: default/thumbv7em-none-eabihf.driver
+sizes 7120928 7120928
+DIFF .strtab ('00000000', 27645, 'ecbf58e8ad2f') ('00000000', 27645, '97ec10254123')
+same sections: 17
+== fin vs new: default/x86_64-unknown-linux-gnu.driver
+sizes 5393544 5393544
+DIFF .strtab ('0000000000000000', 24642, '38cd45670bb9') ('0000000000000000', 24642, '227c6390f00b')
+same sections: 18
+== fin vs new: nearcore-avx2/x86_64-unknown-linux-gnu.driver
+sizes 4781128 4781128
+same sections: 19
+== fin vs new: nearcore-exact-novec/x86_64-unknown-linux-gnu.driver
+sizes 3212280 3212280
+same sections: 19
+== fin vs new: nearcore-exact/x86_64-unknown-linux-gnu.driver
+sizes 2816864 2816864
+same sections: 19
+== fin vs new: nearcore-novec/x86_64-unknown-linux-gnu.driver
+sizes 3359616 3359616
+same sections: 19
+== fin vs new: nearcore/x86_64-unknown-linux-gnu.driver
+sizes 2947784 2947784
+same sections: 19
+== fin vs nob: aarch64-noneon/aarch64-unknown-linux-gnu.driver
+sizes 5919128 5918968
+DIFF .debug_info ('0000000000000000', 1515540, '6a8a16d4b486') ('0000000000000000', 1515540, '9f9dc75b0e45')
+DIFF .debug_line ('0000000000000000', 429357, 'c34f889a3022') ('0000000000000000', 429277, '273c283989e5')
+DIFF .debug_str ('0000000000000000', 515903, '29122f2e9726') ('0000000000000000', 515826, '17c93116d7d5')
+DIFF .strtab ('0000000000000000', 26652, 'c9c11d15b077') ('0000000000000000', 26653, '3395314575a3')
+DIFF .symtab ('0000000000000000', 25344, '770cc5c404fd') ('0000000000000000', 25344, 'a24836e699f2')
+same sections: 12
+== fin vs nob: avx2/x86_64-unknown-linux-gnu.driver
+sizes 7346160 7345952
+DIFF .debug_info ('0000000000000000', 1637643, '7e2d87410330') ('0000000000000000', 1637643, '9a03254d96c6')
+DIFF .debug_line ('0000000000000000', 488085, 'ecc0551f6221') ('0000000000000000', 487955, 'fd8d57d7154c')
+DIFF .debug_str ('0000000000000000', 529197, 'e08952a306f6') ('0000000000000000', 529120, 'fca17fd957f6')
+DIFF .strtab ('0000000000000000', 24597, '2abdea389b8e') ('0000000000000000', 24592, '138095cd26d6')
+DIFF .symtab ('0000000000000000', 9216, 'fd3b79e20ac3') ('0000000000000000', 9216, '5d17e5f7ca00')
+same sections: 14
+== fin vs nob: default-zeroize/x86_64-unknown-linux-gnu.driver
+sizes 6595776 6595560
+DIFF .debug_info ('0000000000000000', 1968910, 'f3886446b12e') ('0000000000000000', 1968910, '891b7c0da470')
+DIFF .debug_line ('0000000000000000', 440313, '53282113ff00') ('0000000000000000', 440166, '23d81e4b44cc')
+DIFF .debug_str ('0000000000000000', 562505, '375141d2fd9b') ('0000000000000000', 562428, 'a0eb9a5d5707')
+DIFF .strtab ('0000000000000000', 33768, 'fe17687a2c46') ('0000000000000000', 33777, 'b2ce8ce8c4c1')
+DIFF .symtab ('0000000000000000', 12192, '5cfa041eb9e5') ('0000000000000000', 12192, '759f27f0940c')
+same sections: 14
+== fin vs nob: default/riscv32imac-unknown-none-elf.driver
+sizes 6670724 6665308
+DIFF .debug_abbrev ('00000000', 56336, 'a0d1e213a4d3') ('00000000', 56343, '36fe149a5351')
+DIFF .debug_aranges ('00000000', 15528, 'd3745ab11c7f') ('00000000', 15528, 'e43e06480e5f')
+DIFF .debug_frame ('00000000', 57324, '6c4dacb086db') ('00000000', 57320, 'e47cc237b739')
+DIFF .debug_info ('00000000', 1563236, '25af57971d61') ('00000000', 1563113, 'fab08c396a4c')
+DIFF .debug_line ('00000000', 481250, '9f67793d47d9') ('00000000', 480508, '10891f88f617')
+DIFF .debug_loc ('00000000', 2024896, '00b87e2fd81d') ('00000000', 2025183, '81821d36c828')
+DIFF .debug_ranges ('00000000', 408552, 'b090b3890006') ('00000000', 406464, 'accd9cf5a255')
+DIFF .debug_str ('00000000', 536352, 'fe83cf695559') ('00000000', 536275, '6832c673ab87')
+DIFF .note.checkct ('000100f4', 2808, 'ba6b32f6edd1') ('000100f4', 2808, '2c23e7683c3b')
+DIFF .strtab ('00000000', 326911, 'd0255a02c8ac') ('00000000', 326349, '2ee4b3e6066c')
+DIFF .symtab ('00000000', 915616, '1de04309d72a') ('00000000', 913808, '4d529c0e04ec')
+DIFF .text ('00013070', 275324, 'c9bb618ec1aa') ('00013070', 275018, 'ecb963fa17af')
+same sections: 5
+== fin vs nob: default/thumbv7em-none-eabihf.driver
+sizes 7120928 7120728
+DIFF .debug_info ('00000000', 1627323, '826d854b228b') ('00000000', 1627323, 'e16342cfc80b')
+DIFF .debug_line ('00000000', 663892, 'e8c499f159c6') ('00000000', 663763, 'b08a82ba5c66')
+DIFF .debug_str ('00000000', 536967, 'dae0aa83088b') ('00000000', 536890, '1117be7c12bf')
+DIFF .strtab ('00000000', 27645, 'ecbf58e8ad2f') ('00000000', 27650, '0e43ae7e6bde')
+DIFF .symtab ('00000000', 10816, 'a59a49f31547') ('00000000', 10816, '729152055339')
+same sections: 13
+== fin vs nob: default/x86_64-unknown-linux-gnu.driver
+sizes 5393544 5393336
+DIFF .debug_info ('0000000000000000', 1658317, '7a5d876f84ec') ('0000000000000000', 1658317, 'b01800235409')
+DIFF .debug_line ('0000000000000000', 396951, '97619eb0ac52') ('0000000000000000', 396820, '3479dc320199')
+DIFF .debug_str ('0000000000000000', 529561, '9b990dc24106') ('0000000000000000', 529484, 'b68379a3fbc5')
+DIFF .strtab ('0000000000000000', 24642, '38cd45670bb9') ('0000000000000000', 24642, 'c5fb12943163')
+same sections: 15
+== fin vs nob: nearcore-avx2/x86_64-unknown-linux-gnu.driver
+sizes 4781128 4780944
+DIFF .debug_info ('0000000000000000', 722844, '0f773bcc8201') ('0000000000000000', 722844, '583a64a29f35')
+DIFF .debug_line ('0000000000000000', 325396, '84a525ba9d2c') ('0000000000000000', 325284, 'aad36fa36dc3')
+DIFF .debug_str ('0000000000000000', 206605, '19fecc2284f1') ('0000000000000000', 206528, '2214782426e3')
+same sections: 16
+== fin vs nob: nearcore-exact-novec-zeroize/x86_64-unknown-linux-gnu.driver
+sizes 5340896 5340704
+DIFF .debug_info ('0000000000000000', 840071, 'f09edcbe0458') ('0000000000000000', 840071, '30bc2af8abb9')
+DIFF .debug_line ('0000000000000000', 236090, 'd26fcf14d382') ('0000000000000000', 235973, '58aee5f74294')
+DIFF .debug_str ('0000000000000000', 231978, '22c34db27920') ('0000000000000000', 231901, 'cd791a0ddef8')
+same sections: 16
+== fin vs nob: nearcore-exact-novec/x86_64-unknown-linux-gnu.driver
+sizes 3212280 3212080
+DIFF .debug_info ('0000000000000000', 717394, '142bf5c354eb') ('0000000000000000', 717394, '1e025032a529')
+DIFF .debug_line ('0000000000000000', 201288, '82860c99eaa7') ('0000000000000000', 201171, '439ddcc0241c')
+DIFF .debug_str ('0000000000000000', 198542, '929c629d9a2b') ('0000000000000000', 198465, 'a834a6210e45')
+same sections: 16
+== fin vs nob: nearcore-exact/x86_64-unknown-linux-gnu.driver
+sizes 2816864 2816672
+DIFF .debug_info ('0000000000000000', 640572, '9d0d2202e234') ('0000000000000000', 640572, '82dcde8b217d')
+DIFF .debug_line ('0000000000000000', 208790, '4b0d94144f3c') ('0000000000000000', 208673, 'e1ebd4f332b2')
+DIFF .debug_str ('0000000000000000', 198542, '3cc4240676cd') ('0000000000000000', 198465, 'f42686bfd6ee')
+same sections: 16
+== fin vs nob: nearcore-novec/x86_64-unknown-linux-gnu.driver
+sizes 3359616 3359424
+DIFF .debug_info ('0000000000000000', 795964, '29da82341848') ('0000000000000000', 795964, '0a2ce9af2d5c')
+DIFF .debug_line ('0000000000000000', 216845, '7efca6aafe54') ('0000000000000000', 216732, 'f5d58b521970')
+DIFF .debug_str ('0000000000000000', 206698, 'e003bd7c5a01') ('0000000000000000', 206621, '14e2e5be0e39')
+same sections: 16
+== fin vs nob: nearcore/x86_64-unknown-linux-gnu.driver
+sizes 2947784 2947592
+DIFF .debug_info ('0000000000000000', 734887, '9306161c3ad9') ('0000000000000000', 734887, '0e6804476cbe')
+DIFF .debug_line ('0000000000000000', 210806, 'bebf63c7c296') ('0000000000000000', 210693, 'debc41ac9127')
+DIFF .debug_str ('0000000000000000', 206698, 'e003bd7c5a01') ('0000000000000000', 206621, '14e2e5be0e39')
+same sections: 16

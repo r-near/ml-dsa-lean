@@ -242,7 +242,9 @@ Verify handles only public data, so it has no probes; the property matters for K
 The latest full sweep is at tree 1d8b5c5. Since then, `src/` has changed beyond comments only in `zeroize`-gated code (1d104f4, and
 b53758e: the wipes as a zero assignment plus `zeroize`, and the stack-clearing `api` wrappers; c53ee71: an optimization barrier in
 each wipe) and in verify's arithmetic (fa5df5c on main, merged here at 481ad85: one Montgomery reduction per coefficient in
-verify's matrix-vector row, on public data that no probe reaches). Two address-masked comparisons, not verdicts, carry the sweep's default-build verdicts to the c53ee71 source. For each of the ten default-build cells, the 7b5485d
+verify's matrix-vector row, on public data that no probe reaches), and in KeyGen, `pk_from_sk` and Sign's key half, which now
+run the 4-way ExpandA through the out-of-line `expand_a_hat_into`, with `small_reduce` behind a RISC-V-only barrier in
+`mod_plus_minus` (aa6d889, 8fe32a9). Two address-masked comparisons, not verdicts, carry the sweep's default-build verdicts to the c53ee71 source. For each of the ten default-build cells, the 7b5485d
 driver is identical, function by function, to the 1d8b5c5 driver, and the rebuilt 1d8b5c5 drivers have the SHA-256 of the ELFs
 the sweep analyzed (`checkct/results/sweep-7b5485d/`). The c53ee71 driver is in turn identical, function by function, to the
 rebuilt 7b5485d driver, which has the hash recorded there (`checkct/results/zeroize-stack-c53ee71/`, as
@@ -252,31 +254,39 @@ secure / expected insecure, no `unknown` or `error`. The merge 481ad85 changes c
 `src/verify_arith.rs`. Built from it, the driver of every cell above is byte-identical to the c53ee71 one, except that of the
 `ZEROIZE=1` `default` cell, whose code and data are byte-identical and whose symbol table differs only in the names of five
 local constants. Every c53ee71 driver rebuilt there has a SHA-256 recorded in `checkct/results/zeroize-stack-c53ee71/`
-(`checkct/results/zeroize-verify-mont-481ad85/`; a comparison of compiled files, not a verdict). Since 481ad85, `src/` has
-changed only in comments <!-- ct-sweep-claim: 481ad8543864b782f998c011981a0f00a94abf1b -->
-(the `ct-sweep-claim` repository check compares it with `checkct/results/zeroize-verify-mont-481ad85/src-code.json` on every pull
-request; it covers `src/` only; the comparisons and reruns above were built with the `Cargo.toml` and `Cargo.lock` of c53ee71,
-which 481ad85 does not change). The sweep's probes are the secret-touching steps of KeyGen
+(`checkct/results/zeroize-verify-mont-481ad85/`; a comparison of compiled files, not a verdict). For the 4-way ExpandA,
+`checkct/results/expanda-x4-v2/` builds every cell's driver from main's b3a6444, whose drivers have the 481ad85 hashes, and
+from this source. It reruns every probe that reaches a function whose code changed (a call-graph comparison of the two
+drivers), plus the zeroize-only and whole-function probes, with the sweep's settings; the others keep their verdicts. In
+every cell, every probe has the verdict it had or a better one (riscv32imac's positive control `control_prepared_branch_44`
+now needs a 2 h run alone to report its leak). Since f0d1edb, `src/` has
+changed only in comments <!-- ct-sweep-claim: f0d1edba8b38ab442c416b35d628337b7fe4529b -->
+(the `ct-sweep-claim` repository check compares it with `checkct/results/expanda-x4-v2/src-code.json` on every pull
+request; it covers `src/` only; the reruns for the 4-way ExpandA were built with this tree's `Cargo.toml` and `Cargo.lock`,
+which differ from c53ee71's only in comments). The sweep's probes are the secret-touching steps of KeyGen
 and Sign (`checkct/README.md`) on x86_64 (`default`, `nearcore`, `nearcore-novec`, `nearcore-exact`, `nearcore-exact-novec`, and
 `ZEROIZE=1` builds), thumbv7em, riscv32imac and AArch64 without NEON. Secure / expected insecure: 109/5 of 114 probes on x86_64
-`default`, 108/5 of 113 on `nearcore`, `nearcore-novec` and `nearcore-exact-novec`, 110/4 of 114 on thumbv7em; riscv32imac 101/6 with 7
-`unknown`; AArch64 100/3 with 13 `unknown` (116 probes, two of them censuses). **No entrypoint probe ended `insecure` unexpectedly or
+`default`, 108/5 of 113 on `nearcore`, `nearcore-novec` and `nearcore-exact-novec`, 110/4 of 114 on thumbv7em, 108/6 of 114 on riscv32imac (the seven
+`unknown` there at 1d8b5c5 are now `secure`); AArch64 100/3 with 13 `unknown` (116 probes, two of them censuses). **No entrypoint probe ended `insecure` unexpectedly or
 `error`.** The expected-insecure probes are the rejection samplers (they branch on their public accept test) and the positive
-controls. Limits:
+controls. On riscv32imac, the signing loop's `hint_step` and `response` verdicts depend on the barrier: without it the compiler
+turns `small_reduce`'s select into a branch and BINSEC ends `unknown` (`checkct/results/expanda-x4-v2/`, section 3). Limits:
 
 - **Whole Sign has no constant-time verdict.** The whole-Sign censuses report only the public `sample_in_ball` accept branch, are cut at
-  the NTT under nearcore's exact build, or ended `error` after being killed at the 160 GB memory cap (thumbv7em, riscv32imac, one x86_64
-  profile). Sign is covered by its secret-touching pieces, and the glue between steps by code reading only.
+  a VEX instruction under nearcore's exact build (with the 4-way ExpandA, the internal census in the 4-way Keccak of its KeyGen
+  setup), end `unknown` on AArch64, or have no verdict after being killed at a memory cap (thumbv7em, riscv32imac and x86_64
+  `nearcore-exact-novec` at 160 GB; with the 4-way ExpandA, x86_64 `nearcore`'s prepared census, at 160 GB on the earlier
+  branch and not rerun, and riscv32imac's internal census at 32 GB, not rerun larger; `checkct/results/expanda-x4-v2/` section 4). Sign is covered by its secret-touching pieces, and the glue between steps by code reading only.
 - **`unknown` is no verdict.** Under `nearcore-exact` (nearcore's release profile for the crate in isolation, rustc 1.95.0; not nearcore's
-  binary) 49 of 113 probes are `unknown`: 48 are cut at AVX/VEX instructions that BINSEC 0.11.3 cannot lift (T-9), and one
-(`prepare_sk_1x1_65`) is an unresolved pending-path stall with no instruction cut. So there is no verdict for the NTT,
+  binary) 49 of 113 probes are `unknown`: 46 are cut at AVX/VEX instructions that BINSEC 0.11.3 cannot lift (T-9), and three
+(`prepare_sk_1x1_65`, `prepare_sk_44`, `signing_key_44`) are unresolved pending-path stalls with no instruction cut. So there is no verdict for the NTT,
   `hint_step` and `response` in that build, and the `-novec` result is about a different binary. In builds with AVX2 target features, and in
   AArch64 builds with NEON, the probes that contain vector code cannot be lifted (so macOS and Apple Silicon builds have no coverage). A
-  few riscv32imac and AArch64 probes are solver stalls.
+  few AArch64 probes are solver stalls; riscv32imac has none left at this source.
 - ExpandS is covered only through its per-nibble helper: a probe of the whole of it stops at its public accept test. Verdicts hold
   for the builds measured; the sweep binaries are built without `zeroize`.
-- **`zeroize` builds** (`checkct/results/zeroize-stack-c53ee71/`): two x86_64 cells (`default`, `nearcore-exact-novec`), rerun in
-  full on the c53ee71 source with the probes of the zeroize-only code: 122/11 of 133 and 121/11 of 132 secure / expected
+- **`zeroize` builds** (`checkct/results/zeroize-stack-c53ee71/`, and with the 4-way ExpandA `checkct/results/expanda-x4-v2/`):
+  two x86_64 cells (`default`, `nearcore-exact-novec`), rerun on each source with the probes of the zeroize-only code: 122/11 of 133 and 121/11 of 132 secure / expected
   insecure, no verdict changed from the b53758e runs (`checkct/results/zeroize-stack-b53758e/`) or the 40a875f runs
   (`checkct/results/zeroize-probes-40a875f/`). `compute_t_into`,
   `vec_power2round_into`, `Shake::wipe`, the byte-array `Zeroize` and the `wipe_poly`, `wipe_vec` and `wipe_hint` of `src/wipe.rs`
@@ -295,7 +305,7 @@ controls. Limits:
   consequence.
 - **The stack-clearing `api` wrappers** (`src/api_cleared.rs`): in the zeroize cells, the probes that enter through `api` run
   them, so `sk_is_well_formed_{44,65,87}` and `signing_key_{44,65,87}` cover the shim, the `black_box` of the result and the
-  whole `zeroize_stack::<N>` (N from 28,672 to 520,192 bytes); all six are secure in both cells. The other wrappers have no
+  whole `zeroize_stack::<N>` (N from 24,576 to 438,272 bytes); all six are secure in both cells. The other wrappers have no
   verdict: `keygen_44`'s probe stops at ExpandA, before its clearing, and `keygen_65/87`, `sign_*`, `sign_internal_*`,
   `sign_prepared_*`, `sign_internal_prepared_*` and `pk_from_sk_*` have no probe.
 

@@ -1,0 +1,106 @@
+SAME   compute_t_1x1: unknown -> unknown
+        base: cut vinsertps src/ntt.rs:110 driver::ntt::ntt_layer<8, 16>
+SAME   compute_t_44: unknown -> unknown
+        base: cut vinsertps src/ntt.rs:110 driver::ntt::ntt_layer<8, 16>
+SAME   compute_t_65: unknown -> unknown
+        base: cut vinsertps src/ntt.rs:110 driver::ntt::ntt_layer<8, 16>
+SAME   compute_t_87: unknown -> unknown
+        base: cut vinsertps src/ntt.rs:110 driver::ntt::ntt_layer<8, 16>
+SAME   control_early_exit_44: insecure -> insecure
+        base: leak ja checkct/driver/src/extra.rs:221 driver::extra::control_early_exit_fn | leak jae checkct/driver/src/extra.rs:221 driver::extra::control_early_exit_fn
+SAME   control_prepared_branch_44: unknown -> unknown
+        base: cut vinsertps src/ntt.rs:110 driver::ntt::ntt_layer<8, 16>
+SAME   control_prepared_index_44: unknown -> unknown
+        base: cut vinsertps src/ntt.rs:110 driver::ntt::ntt_layer<8, 16>
+SAME   hint_step_1_44: unknown -> unknown
+        base: cut vblendvps library/core/src/num/uint_macros.rs:2494 <u32>::wrapping_sub
+SAME   hint_step_1_65: unknown -> unknown
+        base: cut vblendvps library/core/src/num/uint_macros.rs:2494 <u32>::wrapping_sub
+SAME   hint_step_44: unknown -> unknown
+        base: cut vblendvps library/core/src/num/uint_macros.rs:2494 <u32>::wrapping_sub
+SAME   hint_step_65: unknown -> unknown
+        base: cut vblendvps library/core/src/num/uint_macros.rs:2494 <u32>::wrapping_sub
+SAME   hint_step_87: unknown -> unknown
+        base: cut vblendvps library/core/src/num/uint_macros.rs:2494 <u32>::wrapping_sub
+SAME   matrix_vector_ntt_1x1: unknown -> unknown
+        base: cut vblendvps library/core/src/num/uint_macros.rs:2494 <u32>::wrapping_sub
+SAME   matrix_vector_ntt_44: unknown -> unknown
+        base: cut vblendvps library/core/src/num/uint_macros.rs:2494 <u32>::wrapping_sub
+SAME   matrix_vector_ntt_65: unknown -> unknown
+        base: cut vblendvps library/core/src/num/uint_macros.rs:2494 <u32>::wrapping_sub
+SAME   matrix_vector_ntt_87: unknown -> unknown
+        base: cut vblendvps library/core/src/num/uint_macros.rs:2494 <u32>::wrapping_sub
+SAME   multiply_ntt: unknown -> unknown
+        base: cut vblendvps library/core/src/num/uint_macros.rs:2494 <u32>::wrapping_sub
+SAME   ntt: unknown -> unknown
+        base: cut vinsertps src/ntt.rs:110 driver::ntt::ntt_layer<8, 16>
+SAME   ntt_inverse: unknown -> unknown
+        base: cut vblendps src/ntt.rs:129 driver::ntt::ntt_inverse_layer<4, 32>
+SAME   ntt_vec_44: unknown -> unknown
+        base: cut vinsertps src/ntt.rs:110 driver::ntt::ntt_layer<8, 16>
+SAME   prepare_sk_1x1_44: unknown -> unknown
+        base: cut vinsertps src/ntt.rs:110 driver::ntt::ntt_layer<8, 16>
+SAME   prepare_sk_1x1_65: unknown -> unknown
+MOVED  prepare_sk_44: unknown -> unknown
+        base: cut vinsertps src/ntt.rs:110 driver::ntt::ntt_layer<8, 16>
+        new:  (none)
+SAME   prepare_sk_65: unknown -> unknown
+        base: cut vinsertps src/ntt.rs:110 driver::ntt::ntt_layer<8, 16>
+SAME   prepare_sk_87: unknown -> unknown
+        base: cut vinsertps src/ntt.rs:110 driver::ntt::ntt_layer<8, 16>
+SAME   rej_bounded_poly_eta2: insecure -> insecure
+        base: leak jne src/sampling.rs:504 driver::sampling::coeff_from_half_byte
+SAME   rej_bounded_poly_eta4: insecure -> insecure
+        base: leak jbe src/sampling.rs:507 driver::sampling::coeff_from_half_byte
+SAME   response_1x1_44: unknown -> unknown
+        base: cut vblendvps library/core/src/num/uint_macros.rs:2494 <u32>::wrapping_sub
+SAME   response_1x1_65: unknown -> unknown
+        base: cut vblendvps library/core/src/num/uint_macros.rs:2494 <u32>::wrapping_sub
+SAME   response_44: unknown -> unknown
+        base: cut vblendvps library/core/src/num/uint_macros.rs:2494 <u32>::wrapping_sub
+SAME   response_65: unknown -> unknown
+        base: cut vblendvps library/core/src/num/uint_macros.rs:2494 <u32>::wrapping_sub
+SAME   response_87: unknown -> unknown
+        base: cut vblendvps library/core/src/num/uint_macros.rs:2494 <u32>::wrapping_sub
+SAME   scalar_vector_ntt_inverse_1: unknown -> unknown
+        base: cut vblendvps library/core/src/num/uint_macros.rs:2494 <u32>::wrapping_sub
+MOVED  signing_key_44: unknown -> unknown
+        base: cut vinsertps src/ntt.rs:110 driver::ntt::ntt_layer<8, 16>
+        new:  (none)
+SAME   signing_key_65: unknown -> unknown
+        base: cut vinsertps src/ntt.rs:110 driver::ntt::ntt_layer<8, 16>
+SAME   signing_key_87: unknown -> unknown
+        base: cut vinsertps src/ntt.rs:110 driver::ntt::ntt_layer<8, 16>
+SAME   split_compute_t_44_2x2: unknown -> unknown
+        base: cut vinsertps src/ntt.rs:110 driver::ntt::ntt_layer<8, 16>
+SAME   split_compute_t_44_col: unknown -> unknown
+        base: cut vinsertps src/ntt.rs:110 driver::ntt::ntt_layer<8, 16>
+SAME   split_compute_t_44_row: unknown -> unknown
+        base: cut vinsertps src/ntt.rs:110 driver::ntt::ntt_layer<8, 16>
+SAME   split_ntt_vec_into_1: unknown -> unknown
+        base: cut vinsertps src/ntt.rs:110 driver::ntt::ntt_layer<8, 16>
+SAME   split_ntt_vec_into_7: unknown -> unknown
+        base: cut vinsertps src/ntt.rs:110 driver::ntt::ntt_layer<8, 16>
+SAME   split_ntt_vec_into_8: unknown -> unknown
+        base: cut vinsertps src/ntt.rs:110 driver::ntt::ntt_layer<8, 16>
+SAME   split_prepare_sk_44_col: unknown -> unknown
+        base: cut vinsertps src/ntt.rs:110 driver::ntt::ntt_layer<8, 16>
+SAME   split_prepare_sk_44_row: unknown -> unknown
+        base: cut vinsertps src/ntt.rs:110 driver::ntt::ntt_layer<8, 16>
+SAME   split_prepare_sk_65_col: unknown -> unknown
+        base: cut vinsertps src/ntt.rs:110 driver::ntt::ntt_layer<8, 16>
+SAME   split_prepare_sk_65_row: unknown -> unknown
+        base: cut vinsertps src/ntt.rs:110 driver::ntt::ntt_layer<8, 16>
+SAME   split_prepare_sk_87_2x1: unknown -> unknown
+        base: cut vinsertps src/ntt.rs:110 driver::ntt::ntt_layer<8, 16>
+SAME   split_prepare_sk_87_4x1: unknown -> unknown
+        base: cut vinsertps src/ntt.rs:110 driver::ntt::ntt_layer<8, 16>
+SAME   split_prepare_sk_87_6x1: unknown -> unknown
+        base: cut vinsertps src/ntt.rs:110 driver::ntt::ntt_layer<8, 16>
+SAME   split_prepare_sk_87_7x1: unknown -> unknown
+        base: cut vinsertps src/ntt.rs:110 driver::ntt::ntt_layer<8, 16>
+SAME   split_prepare_sk_87_col: unknown -> unknown
+        base: cut vinsertps src/ntt.rs:110 driver::ntt::ntt_layer<8, 16>
+SAME   split_prepare_sk_87_row: unknown -> unknown
+        base: cut vinsertps src/ntt.rs:110 driver::ntt::ntt_layer<8, 16>
+SITES: 52 probes not secure in one of the tables, 2 MOVED (a different verdict, or sites beyond line numbers)

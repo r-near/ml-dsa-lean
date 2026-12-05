@@ -1,0 +1,11 @@
+SAME   control_early_exit_44: insecure -> insecure
+        base: leak ja checkct/driver/src/extra.rs:221 driver::extra::control_early_exit_fn | leak jae checkct/driver/src/extra.rs:221 driver::extra::control_early_exit_fn
+SAME   control_prepared_branch_44: insecure -> insecure
+        base: leak jne checkct/driver/src/prepared.rs:76 driver::prepared::control_prepared_branch_fn
+SAME   control_prepared_index_44: insecure -> insecure
+        base: leak mov checkct/driver/src/prepared.rs:96 driver::prepared::control_prepared_index_fn
+SAME   rej_bounded_poly_eta2: insecure -> insecure
+        base: leak jne src/sampling.rs:504 driver::sampling::coeff_from_half_byte
+SAME   rej_bounded_poly_eta4: insecure -> insecure
+        base: leak jbe src/sampling.rs:507 driver::sampling::coeff_from_half_byte
+SITES: 5 probes not secure in one of the tables, 0 MOVED (a different verdict, or sites beyond line numbers)
