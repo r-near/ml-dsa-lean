@@ -97,7 +97,7 @@ theorem keygen_internal_partial {ip : Impl.params.Params} {K L : Usize} {sp : Sp
   have hrho' : bytesA rho1 = slice out 0 32 := by rw [hrho, hE]; simp [slice]
   have hkey' : bytesA key1 = slice out 96 32 := by rw [hkey, hE]; rfl
   have hrp' : bytesA rp = slice out 32 64 := by rw [hrp, hE]; rfl
-  refine WP.dspec_bind' (expand_a_partial sp K L hK hL rho1) ?_
+  refine WP.dspec_bind' (expand_a_hat_into_partial sp K L hK hL hstd.ell_pos hstd.k_le_8 hkl rho1 _) ?_
   rintro ahat ⟨A, F1, hA, hahat⟩
   refine WP.dspec_bind' (expand_s_partial hv hstd.eta hkl rp) ?_
   rintro ⟨s11, s21⟩ ⟨s₁, s₂, F2, hS, hs1r, hs2r⟩

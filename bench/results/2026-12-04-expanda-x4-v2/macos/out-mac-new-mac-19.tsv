@@ -1,0 +1,50 @@
+# bench label: xab-new-mac
+# build: opt-level=3 debug_assertions=false target_cpu_native_flag=[none]
+# cpu: ? (reported ? MHz)
+# cpus_allowed: ?
+# running on cpu: ?
+# loadavg: 
+# steal jiffies: 0 of 0
+# measured core clock: 0.00 GHz (dependent add chain)
+# avx2: false
+# inputs: 256 messages of 64 bytes, empty ctx, 64 keygen seeds, one key pair per set; rounds=7 lat_passes=3
+ROW	label	set	op	impl	median_ns	mean_ns	min_ns	max_ns	call_p10	call_p50	call_p90	call_p99	rounds	reps	n
+ROW	xab-new-mac	44	keygen	ours	34971.9	42398.2	30173.1	98080.2	28416.1	29541.5	38150.3	58971.2	7	51	64
+ROW	xab-new-mac	44	keygen	aws-lc-rs	15867.7	15505.4	14626.2	16086.8	13254.2	13459.0	15241.9	33451.5	7	134	64
+ROW	xab-new-mac	44	sign-det	ours	165945.4	172838.1	158589.5	197758.8	56725.1	135729.0	361137.4	646696.3	7	3	256
+ROW	xab-new-mac	44	sign-hedged	ours	164035.5	164840.3	152718.7	178990.8	52862.7	122020.5	265700.0	575266.3	7	4	256
+ROW	xab-new-mac	44	verify	ours	21612.9	21410.3	19787.6	23278.2	18292.0	22541.0	27083.3	74329.5	7	24	256
+ROW	xab-new-mac	44	verify	ours+prepared-vk	8516.7	8606.1	7694.3	9823.1	6916.0	7000.0	10470.6	29911.3	7	57	256
+ROW	xab-new-mac	44	verify	aws-lc-rs	13907.5	14140.6	13342.9	15182.8	12750.0	13791.5	16833.3	31499.3	7	34	256
+ROW	xab-new-mac	44	verifying-key	ours+verifying-key	12134.0	12508.7	11885.3	13978.3	11125.0	11167.0	12925.1	25386.1	7	30	256
+ROW	xab-new-mac	65	keygen	ours	74169.7	72754.2	66720.1	77477.1	71088.1	74146.0	81579.7	116688.5	7	26	64
+ROW	xab-new-mac	65	keygen	aws-lc-rs	26531.8	26299.0	24424.8	27925.3	22963.1	26187.5	44375.0	91649.9	7	72	64
+ROW	xab-new-mac	65	sign-det	ours	268662.9	268379.7	253281.4	281238.4	75237.4	183271.0	498016.9	985754.3	7	2	256
+ROW	xab-new-mac	65	sign-hedged	ours	253640.0	262484.5	239697.0	298933.6	81754.5	186416.5	527924.9	961908.8	7	2	256
+ROW	xab-new-mac	65	verify	ours	31931.0	31648.6	28637.4	34542.6	25292.0	25458.0	31453.8	69180.2	7	15	256
+ROW	xab-new-mac	65	verify	ours+prepared-vk	9099.5	9371.7	8476.6	10491.1	8042.0	9000.0	17379.3	35247.0	7	44	256
+ROW	xab-new-mac	65	verify	aws-lc-rs	23485.2	23953.4	22174.1	26515.9	20041.0	20667.0	30929.3	47686.6	7	21	256
+ROW	xab-new-mac	65	verifying-key	ours+verifying-key	22313.7	22505.8	20422.6	25075.0	17000.0	17875.0	33291.3	52235.7	7	21	256
+ROW	xab-new-mac	87	keygen	ours	82378.1	82730.0	75964.6	89958.8	70587.2	80313.0	104200.0	135239.9	7	26	64
+ROW	xab-new-mac	87	keygen	aws-lc-rs	41287.1	42198.3	39787.0	46622.2	35213.1	42000.0	57766.1	83660.8	7	42	64
+ROW	xab-new-mac	87	sign-det	ours	352148.5	350519.7	327946.9	374707.2	140508.7	296854.5	665017.0	1428126.9	7	2	256
+ROW	xab-new-mac	87	sign-hedged	ours	269776.4	279982.9	257158.9	316132.0	113775.1	222021.0	580516.3	1052282.6	7	2	256
+ROW	xab-new-mac	87	verify	ours	45649.2	45683.2	43637.7	47421.0	39750.0	41334.0	65654.5	123625.6	7	9	256
+ROW	xab-new-mac	87	verify	ours+prepared-vk	12570.1	12394.4	11209.1	13292.6	10875.0	11000.0	14500.0	25930.2	7	40	256
+ROW	xab-new-mac	87	verify	aws-lc-rs	38220.3	38932.9	35210.3	42079.0	31417.0	31833.0	52595.6	81104.9	7	14	256
+ROW	xab-new-mac	87	verifying-key	ours+verifying-key	38308.6	37790.5	30831.3	43928.9	30042.0	30833.5	51654.5	86847.5	7	16	256
+# steal jiffies during run: 0 of 0
+# loadavg at end: 
+# measured core clock at end: 0.00 GHz
+ROW	xab-new-mac	44	pk-from-sk	ours	25508.6	25556.7	21383.1	30158.5	21666.7	21959.0	23620.6	34540.2	7	264	16
+ROW	xab-new-mac	44	signing-key	ours	15556.5	15579.5	14483.5	17775.6	13528.7	13625.0	16266.4	29374.5	7	442	16
+ROW	xab-new-mac	44	keygen	aws-lc-rs-x	16032.6	16074.1	15473.7	16751.6	14417.0	14625.0	15453.9	17795.8	7	146	64
+ROW	xab-new-mac	44	verify	aws-lc-rs-x	13252.7	13505.2	12638.3	14758.3	14000.0	14125.0	14292.0	18192.5	7	27	256
+ROW	xab-new-mac	65	pk-from-sk	ours	43051.7	44464.9	40962.8	50903.8	35458.7	36292.0	58116.9	112017.7	7	129	16
+ROW	xab-new-mac	65	signing-key	ours	30076.5	30580.7	27142.2	34051.7	24154.4	24916.5	35678.7	58054.0	7	322	16
+ROW	xab-new-mac	65	keygen	aws-lc-rs-x	27317.8	26718.0	24392.6	28225.0	25254.1	26104.5	30203.8	56970.2	7	70	64
+ROW	xab-new-mac	65	verify	aws-lc-rs-x	24623.9	25366.5	23814.3	28233.4	20625.0	21417.0	27691.7	43066.9	7	17	256
+ROW	xab-new-mac	87	pk-from-sk	ours	101543.0	100585.1	90930.0	108069.7	79028.7	80333.0	115612.3	224535.5	7	75	16
+ROW	xab-new-mac	87	signing-key	ours	48242.3	46698.9	39686.5	52082.2	37458.0	38666.5	48908.0	94094.0	7	202	16
+ROW	xab-new-mac	87	keygen	aws-lc-rs-x	42615.8	40607.1	35645.8	44802.0	33504.1	34250.0	53895.3	114196.8	7	46	64
+ROW	xab-new-mac	87	verify	aws-lc-rs-x	35020.2	35241.8	32482.4	38347.6	31542.0	31875.0	47966.1	75144.1	7	14	256

@@ -204,62 +204,135 @@ theorem ZEq.keccak.Shake.shake256 : @ImplZ.keccak.Shake.shake256 = @Impl.keccak.
   delta ImplZ.keccak.Shake.shake256 Impl.keccak.Shake.shake256
   all_goals rfl
 
-theorem ZEq.sampling.coeff_from_three_bytes : @ImplZ.sampling.coeff_from_three_bytes = @Impl.sampling.coeff_from_three_bytes := by
-  delta ImplZ.sampling.coeff_from_three_bytes Impl.sampling.coeff_from_three_bytes
+theorem ZEq.sampling.entry_x4 : @ImplZ.sampling.entry_x4 = @Impl.sampling.entry_x4 := by
+  delta ImplZ.sampling.entry_x4 Impl.sampling.entry_x4
+  all_goals rfl
+
+theorem ZEq.sampling.first_256_loop.body : @ImplZ.sampling.first_256_loop.body = @Impl.sampling.first_256_loop.body := by
+  delta ImplZ.sampling.first_256_loop.body Impl.sampling.first_256_loop.body
+  all_goals rfl
+
+theorem ZEq.sampling.first_256_loop : @ImplZ.sampling.first_256_loop = @Impl.sampling.first_256_loop := by
+  delta ImplZ.sampling.first_256_loop Impl.sampling.first_256_loop
+  rw [ZEq.sampling.first_256_loop.body]
+  all_goals rfl
+
+theorem ZEq.sampling.first_256 : @ImplZ.sampling.first_256 = @Impl.sampling.first_256 := by
+  delta ImplZ.sampling.first_256 Impl.sampling.first_256
+  rw [ZEq.sampling.first_256_loop]
+  all_goals rfl
+
+theorem ZEq.sampling.push_candidate : @ImplZ.sampling.push_candidate = @Impl.sampling.push_candidate := by
+  delta ImplZ.sampling.push_candidate Impl.sampling.push_candidate
   rw [ZEq.field.Q]
   all_goals rfl
 
-theorem ZEq.keccak.Shake.shake128 : @ImplZ.keccak.Shake.shake128 = @Impl.keccak.Shake.shake128 := by
-  delta ImplZ.keccak.Shake.shake128 Impl.keccak.Shake.shake128
+theorem ZEq.sampling.M23 : @ImplZ.sampling.M23 = @Impl.sampling.M23 := by
+  delta ImplZ.sampling.M23 Impl.sampling.M23
   all_goals rfl
 
-theorem ZEq.sampling.rej_ntt_poly_loop.body : @ImplZ.sampling.rej_ntt_poly_loop.body = @Impl.sampling.rej_ntt_poly_loop.body := by
-  delta ImplZ.sampling.rej_ntt_poly_loop.body Impl.sampling.rej_ntt_poly_loop.body
-  rw [ZEq.keccak.Shake.squeeze, ZEq.sampling.coeff_from_three_bytes]
+theorem ZEq.sampling.rej_ntt_cands8 : @ImplZ.sampling.rej_ntt_cands8 = @Impl.sampling.rej_ntt_cands8 := by
+  delta ImplZ.sampling.rej_ntt_cands8 Impl.sampling.rej_ntt_cands8
+  rw [ZEq.sampling.M23, ZEq.sampling.push_candidate]
   all_goals rfl
 
-theorem ZEq.sampling.rej_ntt_poly_loop : @ImplZ.sampling.rej_ntt_poly_loop = @Impl.sampling.rej_ntt_poly_loop := by
-  delta ImplZ.sampling.rej_ntt_poly_loop Impl.sampling.rej_ntt_poly_loop
-  rw [ZEq.sampling.rej_ntt_poly_loop.body]
+theorem ZEq.sampling.rej_ntt_block_x4_loop.body : @ImplZ.sampling.rej_ntt_block_x4_loop.body = @Impl.sampling.rej_ntt_block_x4_loop.body := by
+  delta ImplZ.sampling.rej_ntt_block_x4_loop.body Impl.sampling.rej_ntt_block_x4_loop.body
+  rw [ZEq.sampling.rej_ntt_cands8]
   all_goals rfl
 
-theorem ZEq.sampling.rej_ntt_poly : @ImplZ.sampling.rej_ntt_poly = @Impl.sampling.rej_ntt_poly := by
-  delta ImplZ.sampling.rej_ntt_poly Impl.sampling.rej_ntt_poly
-  rw [ZEq.keccak.Shake.shake128, ZEq.keccak.Shake.absorb, ZEq.keccak.Shake.finalize, ZEq.sampling.rej_ntt_poly_loop]
+theorem ZEq.sampling.rej_ntt_block_x4_loop : @ImplZ.sampling.rej_ntt_block_x4_loop = @Impl.sampling.rej_ntt_block_x4_loop := by
+  delta ImplZ.sampling.rej_ntt_block_x4_loop Impl.sampling.rej_ntt_block_x4_loop
+  rw [ZEq.sampling.rej_ntt_block_x4_loop.body]
   all_goals rfl
 
-theorem ZEq.sampling.expand_a_loop0_loop0_loop0.body : @ImplZ.sampling.expand_a_loop0_loop0_loop0.body = @Impl.sampling.expand_a_loop0_loop0_loop0.body := by
-  delta ImplZ.sampling.expand_a_loop0_loop0_loop0.body Impl.sampling.expand_a_loop0_loop0_loop0.body
+theorem ZEq.sampling.rej_ntt_block_x4 : @ImplZ.sampling.rej_ntt_block_x4 = @Impl.sampling.rej_ntt_block_x4 := by
+  delta ImplZ.sampling.rej_ntt_block_x4 Impl.sampling.rej_ntt_block_x4
+  rw [ZEq.sampling.rej_ntt_block_x4_loop]
   all_goals rfl
 
-theorem ZEq.sampling.expand_a_loop0_loop0_loop0 : @ImplZ.sampling.expand_a_loop0_loop0_loop0 = @Impl.sampling.expand_a_loop0_loop0_loop0 := by
-  delta ImplZ.sampling.expand_a_loop0_loop0_loop0 Impl.sampling.expand_a_loop0_loop0_loop0
-  rw [ZEq.sampling.expand_a_loop0_loop0_loop0.body]
+theorem ZEq.sampling.rej_ntt_lane_x4 : @ImplZ.sampling.rej_ntt_lane_x4 = @Impl.sampling.rej_ntt_lane_x4 := by
+  delta ImplZ.sampling.rej_ntt_lane_x4 Impl.sampling.rej_ntt_lane_x4
+  rw [ZEq.sampling.rej_ntt_block_x4]
   all_goals rfl
 
-theorem ZEq.sampling.expand_a_loop0_loop0.body : @ImplZ.sampling.expand_a_loop0_loop0.body = @Impl.sampling.expand_a_loop0_loop0.body := by
-  delta ImplZ.sampling.expand_a_loop0_loop0.body Impl.sampling.expand_a_loop0_loop0.body
-  rw [ZEq.sampling.expand_a_loop0_loop0_loop0, ZEq.sampling.rej_ntt_poly]
+theorem ZEq.sampling.init_state_x4 : @ImplZ.sampling.init_state_x4 = @Impl.sampling.init_state_x4 := by
+  delta ImplZ.sampling.init_state_x4 Impl.sampling.init_state_x4
+  rw [ZEq.keccak.load_lane]
   all_goals rfl
 
-theorem ZEq.sampling.expand_a_loop0_loop0 : @ImplZ.sampling.expand_a_loop0_loop0 = @Impl.sampling.expand_a_loop0_loop0 := by
-  delta ImplZ.sampling.expand_a_loop0_loop0 Impl.sampling.expand_a_loop0_loop0
-  rw [ZEq.sampling.expand_a_loop0_loop0.body]
+theorem ZEq.keccak4.round25 : @ImplZ.keccak4.round25 = @Impl.keccak4.round25 := by
+  delta ImplZ.keccak4.round25 Impl.keccak4.round25
   all_goals rfl
 
-theorem ZEq.sampling.expand_a_loop0.body : @ImplZ.sampling.expand_a_loop0.body = @Impl.sampling.expand_a_loop0.body := by
-  delta ImplZ.sampling.expand_a_loop0.body Impl.sampling.expand_a_loop0.body
-  rw [ZEq.sampling.expand_a_loop0_loop0]
+theorem ZEq.keccak4.lane_rounds2 : @ImplZ.keccak4.lane_rounds2 = @Impl.keccak4.lane_rounds2 := by
+  delta ImplZ.keccak4.lane_rounds2 Impl.keccak4.lane_rounds2
+  rw [ZEq.keccak4.round25]
   all_goals rfl
 
-theorem ZEq.sampling.expand_a_loop0 : @ImplZ.sampling.expand_a_loop0 = @Impl.sampling.expand_a_loop0 := by
-  delta ImplZ.sampling.expand_a_loop0 Impl.sampling.expand_a_loop0
-  rw [ZEq.sampling.expand_a_loop0.body]
+theorem ZEq.keccak4.keccak_f1600_x4_loop0_loop0.body : @ImplZ.keccak4.keccak_f1600_x4_loop0_loop0.body = @Impl.keccak4.keccak_f1600_x4_loop0_loop0.body := by
+  delta ImplZ.keccak4.keccak_f1600_x4_loop0_loop0.body Impl.keccak4.keccak_f1600_x4_loop0_loop0.body
+  rw [ZEq.keccak.RC, ZEq.keccak4.lane_rounds2]
   all_goals rfl
 
-theorem ZEq.sampling.expand_a : @ImplZ.sampling.expand_a = @Impl.sampling.expand_a := by
-  delta ImplZ.sampling.expand_a Impl.sampling.expand_a
-  rw [ZEq.sampling.expand_a_loop0]
+theorem ZEq.keccak4.keccak_f1600_x4_loop0_loop0 : @ImplZ.keccak4.keccak_f1600_x4_loop0_loop0 = @Impl.keccak4.keccak_f1600_x4_loop0_loop0 := by
+  delta ImplZ.keccak4.keccak_f1600_x4_loop0_loop0 Impl.keccak4.keccak_f1600_x4_loop0_loop0
+  rw [ZEq.keccak4.keccak_f1600_x4_loop0_loop0.body]
+  all_goals rfl
+
+theorem ZEq.keccak4.keccak_f1600_x4_loop0.body : @ImplZ.keccak4.keccak_f1600_x4_loop0.body = @Impl.keccak4.keccak_f1600_x4_loop0.body := by
+  delta ImplZ.keccak4.keccak_f1600_x4_loop0.body Impl.keccak4.keccak_f1600_x4_loop0.body
+  rw [ZEq.keccak4.keccak_f1600_x4_loop0_loop0]
+  all_goals rfl
+
+theorem ZEq.keccak4.keccak_f1600_x4_loop0 : @ImplZ.keccak4.keccak_f1600_x4_loop0 = @Impl.keccak4.keccak_f1600_x4_loop0 := by
+  delta ImplZ.keccak4.keccak_f1600_x4_loop0 Impl.keccak4.keccak_f1600_x4_loop0
+  rw [ZEq.keccak4.keccak_f1600_x4_loop0.body]
+  all_goals rfl
+
+theorem ZEq.keccak4.keccak_f1600_x4 : @ImplZ.keccak4.keccak_f1600_x4 = @Impl.keccak4.keccak_f1600_x4 := by
+  delta ImplZ.keccak4.keccak_f1600_x4 Impl.keccak4.keccak_f1600_x4
+  rw [ZEq.keccak4.keccak_f1600_x4_loop0]
+  all_goals rfl
+
+theorem ZEq.sampling.rej_ntt_poly_x4_loop.body : @ImplZ.sampling.rej_ntt_poly_x4_loop.body = @Impl.sampling.rej_ntt_poly_x4_loop.body := by
+  delta ImplZ.sampling.rej_ntt_poly_x4_loop.body Impl.sampling.rej_ntt_poly_x4_loop.body
+  rw [ZEq.keccak4.keccak_f1600_x4, ZEq.sampling.rej_ntt_lane_x4]
+  all_goals rfl
+
+theorem ZEq.sampling.rej_ntt_poly_x4_loop : @ImplZ.sampling.rej_ntt_poly_x4_loop = @Impl.sampling.rej_ntt_poly_x4_loop := by
+  delta ImplZ.sampling.rej_ntt_poly_x4_loop Impl.sampling.rej_ntt_poly_x4_loop
+  rw [ZEq.sampling.rej_ntt_poly_x4_loop.body]
+  all_goals rfl
+
+theorem ZEq.sampling.rej_ntt_poly_x4 : @ImplZ.sampling.rej_ntt_poly_x4 = @Impl.sampling.rej_ntt_poly_x4 := by
+  delta ImplZ.sampling.rej_ntt_poly_x4 Impl.sampling.rej_ntt_poly_x4
+  rw [ZEq.sampling.init_state_x4, ZEq.sampling.rej_ntt_poly_x4_loop, ZEq.sampling.first_256]
+  all_goals rfl
+
+theorem ZEq.sampling.expand_a_from_x4_loop.body : @ImplZ.sampling.expand_a_from_x4_loop.body = @Impl.sampling.expand_a_from_x4_loop.body := by
+  delta ImplZ.sampling.expand_a_from_x4_loop.body Impl.sampling.expand_a_from_x4_loop.body
+  rw [ZEq.sampling.entry_x4, ZEq.sampling.rej_ntt_poly_x4]
+  all_goals rfl
+
+theorem ZEq.sampling.expand_a_from_x4_loop : @ImplZ.sampling.expand_a_from_x4_loop = @Impl.sampling.expand_a_from_x4_loop := by
+  delta ImplZ.sampling.expand_a_from_x4_loop Impl.sampling.expand_a_from_x4_loop
+  rw [ZEq.sampling.expand_a_from_x4_loop.body]
+  all_goals rfl
+
+theorem ZEq.sampling.expand_a_from_x4 : @ImplZ.sampling.expand_a_from_x4 = @Impl.sampling.expand_a_from_x4 := by
+  delta ImplZ.sampling.expand_a_from_x4 Impl.sampling.expand_a_from_x4
+  rw [ZEq.sampling.expand_a_from_x4_loop]
+  all_goals rfl
+
+theorem ZEq.sampling.expand_a_into_x4 : @ImplZ.sampling.expand_a_into_x4 = @Impl.sampling.expand_a_into_x4 := by
+  delta ImplZ.sampling.expand_a_into_x4 Impl.sampling.expand_a_into_x4
+  rw [ZEq.sampling.expand_a_from_x4]
+  all_goals rfl
+
+theorem ZEq.sampling.expand_a_hat_into : @ImplZ.sampling.expand_a_hat_into = @Impl.sampling.expand_a_hat_into := by
+  delta ImplZ.sampling.expand_a_hat_into Impl.sampling.expand_a_hat_into
+  rw [ZEq.sampling.expand_a_into_x4]
   all_goals rfl
 
 theorem ZEq.ntt.ZETAS_SHOUP : @ImplZ.ntt.ZETAS_SHOUP = @Impl.ntt.ZETAS_SHOUP := by
@@ -459,9 +532,14 @@ theorem ZEq.rounding.reduce_mod : @ImplZ.rounding.reduce_mod = @Impl.rounding.re
   rw [ZEq.field.ct_lt_mask, ZEq.field.ct_select]
   all_goals rfl
 
+theorem ZEq.field.small_reduce_barrier : @ImplZ.field.small_reduce_barrier = @Impl.field.small_reduce_barrier := by
+  delta ImplZ.field.small_reduce_barrier Impl.field.small_reduce_barrier
+  rw [ZEq.field.Q, ZEq.field.barrier_u32]
+  all_goals rfl
+
 theorem ZEq.rounding.mod_plus_minus : @ImplZ.rounding.mod_plus_minus = @Impl.rounding.mod_plus_minus := by
   delta ImplZ.rounding.mod_plus_minus Impl.rounding.mod_plus_minus
-  rw [ZEq.rounding.reduce_mod, ZEq.field.ct_lt_mask, ZEq.field.Q, ZEq.field.small_reduce, ZEq.field.ct_select]
+  rw [ZEq.rounding.reduce_mod, ZEq.field.ct_lt_mask, ZEq.field.Q, ZEq.field.small_reduce_barrier, ZEq.field.ct_select]
   all_goals rfl
 
 theorem ZEq.rounding.power2round : @ImplZ.rounding.power2round = @Impl.rounding.power2round := by
@@ -1261,93 +1339,6 @@ theorem ZEq.sampling.absorb_block_lane3 : @ImplZ.sampling.absorb_block_lane3 = @
   rw [ZEq.sampling.absorb_block_lane3_loop]
   all_goals rfl
 
-theorem ZEq.sampling.first_256_loop.body : @ImplZ.sampling.first_256_loop.body = @Impl.sampling.first_256_loop.body := by
-  delta ImplZ.sampling.first_256_loop.body Impl.sampling.first_256_loop.body
-  all_goals rfl
-
-theorem ZEq.sampling.first_256_loop : @ImplZ.sampling.first_256_loop = @Impl.sampling.first_256_loop := by
-  delta ImplZ.sampling.first_256_loop Impl.sampling.first_256_loop
-  rw [ZEq.sampling.first_256_loop.body]
-  all_goals rfl
-
-theorem ZEq.sampling.first_256 : @ImplZ.sampling.first_256 = @Impl.sampling.first_256 := by
-  delta ImplZ.sampling.first_256 Impl.sampling.first_256
-  rw [ZEq.sampling.first_256_loop]
-  all_goals rfl
-
-theorem ZEq.sampling.push_candidate : @ImplZ.sampling.push_candidate = @Impl.sampling.push_candidate := by
-  delta ImplZ.sampling.push_candidate Impl.sampling.push_candidate
-  rw [ZEq.field.Q]
-  all_goals rfl
-
-theorem ZEq.sampling.M23 : @ImplZ.sampling.M23 = @Impl.sampling.M23 := by
-  delta ImplZ.sampling.M23 Impl.sampling.M23
-  all_goals rfl
-
-theorem ZEq.sampling.rej_ntt_cands8 : @ImplZ.sampling.rej_ntt_cands8 = @Impl.sampling.rej_ntt_cands8 := by
-  delta ImplZ.sampling.rej_ntt_cands8 Impl.sampling.rej_ntt_cands8
-  rw [ZEq.sampling.M23, ZEq.sampling.push_candidate]
-  all_goals rfl
-
-theorem ZEq.sampling.rej_ntt_block_x4_loop.body : @ImplZ.sampling.rej_ntt_block_x4_loop.body = @Impl.sampling.rej_ntt_block_x4_loop.body := by
-  delta ImplZ.sampling.rej_ntt_block_x4_loop.body Impl.sampling.rej_ntt_block_x4_loop.body
-  rw [ZEq.sampling.rej_ntt_cands8]
-  all_goals rfl
-
-theorem ZEq.sampling.rej_ntt_block_x4_loop : @ImplZ.sampling.rej_ntt_block_x4_loop = @Impl.sampling.rej_ntt_block_x4_loop := by
-  delta ImplZ.sampling.rej_ntt_block_x4_loop Impl.sampling.rej_ntt_block_x4_loop
-  rw [ZEq.sampling.rej_ntt_block_x4_loop.body]
-  all_goals rfl
-
-theorem ZEq.sampling.rej_ntt_block_x4 : @ImplZ.sampling.rej_ntt_block_x4 = @Impl.sampling.rej_ntt_block_x4 := by
-  delta ImplZ.sampling.rej_ntt_block_x4 Impl.sampling.rej_ntt_block_x4
-  rw [ZEq.sampling.rej_ntt_block_x4_loop]
-  all_goals rfl
-
-theorem ZEq.sampling.rej_ntt_lane_x4 : @ImplZ.sampling.rej_ntt_lane_x4 = @Impl.sampling.rej_ntt_lane_x4 := by
-  delta ImplZ.sampling.rej_ntt_lane_x4 Impl.sampling.rej_ntt_lane_x4
-  rw [ZEq.sampling.rej_ntt_block_x4]
-  all_goals rfl
-
-theorem ZEq.sampling.init_state_x4 : @ImplZ.sampling.init_state_x4 = @Impl.sampling.init_state_x4 := by
-  delta ImplZ.sampling.init_state_x4 Impl.sampling.init_state_x4
-  rw [ZEq.keccak.load_lane]
-  all_goals rfl
-
-theorem ZEq.keccak4.round25 : @ImplZ.keccak4.round25 = @Impl.keccak4.round25 := by
-  delta ImplZ.keccak4.round25 Impl.keccak4.round25
-  all_goals rfl
-
-theorem ZEq.keccak4.lane_rounds2 : @ImplZ.keccak4.lane_rounds2 = @Impl.keccak4.lane_rounds2 := by
-  delta ImplZ.keccak4.lane_rounds2 Impl.keccak4.lane_rounds2
-  rw [ZEq.keccak4.round25]
-  all_goals rfl
-
-theorem ZEq.keccak4.keccak_f1600_x4_loop0_loop0.body : @ImplZ.keccak4.keccak_f1600_x4_loop0_loop0.body = @Impl.keccak4.keccak_f1600_x4_loop0_loop0.body := by
-  delta ImplZ.keccak4.keccak_f1600_x4_loop0_loop0.body Impl.keccak4.keccak_f1600_x4_loop0_loop0.body
-  rw [ZEq.keccak.RC, ZEq.keccak4.lane_rounds2]
-  all_goals rfl
-
-theorem ZEq.keccak4.keccak_f1600_x4_loop0_loop0 : @ImplZ.keccak4.keccak_f1600_x4_loop0_loop0 = @Impl.keccak4.keccak_f1600_x4_loop0_loop0 := by
-  delta ImplZ.keccak4.keccak_f1600_x4_loop0_loop0 Impl.keccak4.keccak_f1600_x4_loop0_loop0
-  rw [ZEq.keccak4.keccak_f1600_x4_loop0_loop0.body]
-  all_goals rfl
-
-theorem ZEq.keccak4.keccak_f1600_x4_loop0.body : @ImplZ.keccak4.keccak_f1600_x4_loop0.body = @Impl.keccak4.keccak_f1600_x4_loop0.body := by
-  delta ImplZ.keccak4.keccak_f1600_x4_loop0.body Impl.keccak4.keccak_f1600_x4_loop0.body
-  rw [ZEq.keccak4.keccak_f1600_x4_loop0_loop0]
-  all_goals rfl
-
-theorem ZEq.keccak4.keccak_f1600_x4_loop0 : @ImplZ.keccak4.keccak_f1600_x4_loop0 = @Impl.keccak4.keccak_f1600_x4_loop0 := by
-  delta ImplZ.keccak4.keccak_f1600_x4_loop0 Impl.keccak4.keccak_f1600_x4_loop0
-  rw [ZEq.keccak4.keccak_f1600_x4_loop0.body]
-  all_goals rfl
-
-theorem ZEq.keccak4.keccak_f1600_x4 : @ImplZ.keccak4.keccak_f1600_x4 = @Impl.keccak4.keccak_f1600_x4 := by
-  delta ImplZ.keccak4.keccak_f1600_x4 Impl.keccak4.keccak_f1600_x4
-  rw [ZEq.keccak4.keccak_f1600_x4_loop0]
-  all_goals rfl
-
 theorem ZEq.sampling.rej_ntt_poly_x3_tr_loop.body : @ImplZ.sampling.rej_ntt_poly_x3_tr_loop.body = @Impl.sampling.rej_ntt_poly_x3_tr_loop.body := by
   delta ImplZ.sampling.rej_ntt_poly_x3_tr_loop.body Impl.sampling.rej_ntt_poly_x3_tr_loop.body
   rw [ZEq.sampling.absorb_block_lane3, ZEq.keccak4.keccak_f1600_x4, ZEq.sampling.rej_ntt_lane_x4, ZEq.sampling.lane3_state]
@@ -1375,40 +1366,6 @@ theorem ZEq.sampling.tr_tail_lanes_loop : @ImplZ.sampling.tr_tail_lanes_loop = @
 theorem ZEq.sampling.tr_tail_lanes : @ImplZ.sampling.tr_tail_lanes = @Impl.sampling.tr_tail_lanes := by
   delta ImplZ.sampling.tr_tail_lanes Impl.sampling.tr_tail_lanes
   rw [ZEq.sampling.RATE256, ZEq.sampling.tr_tail_lanes_loop]
-  all_goals rfl
-
-theorem ZEq.sampling.entry_x4 : @ImplZ.sampling.entry_x4 = @Impl.sampling.entry_x4 := by
-  delta ImplZ.sampling.entry_x4 Impl.sampling.entry_x4
-  all_goals rfl
-
-theorem ZEq.sampling.rej_ntt_poly_x4_loop.body : @ImplZ.sampling.rej_ntt_poly_x4_loop.body = @Impl.sampling.rej_ntt_poly_x4_loop.body := by
-  delta ImplZ.sampling.rej_ntt_poly_x4_loop.body Impl.sampling.rej_ntt_poly_x4_loop.body
-  rw [ZEq.keccak4.keccak_f1600_x4, ZEq.sampling.rej_ntt_lane_x4]
-  all_goals rfl
-
-theorem ZEq.sampling.rej_ntt_poly_x4_loop : @ImplZ.sampling.rej_ntt_poly_x4_loop = @Impl.sampling.rej_ntt_poly_x4_loop := by
-  delta ImplZ.sampling.rej_ntt_poly_x4_loop Impl.sampling.rej_ntt_poly_x4_loop
-  rw [ZEq.sampling.rej_ntt_poly_x4_loop.body]
-  all_goals rfl
-
-theorem ZEq.sampling.rej_ntt_poly_x4 : @ImplZ.sampling.rej_ntt_poly_x4 = @Impl.sampling.rej_ntt_poly_x4 := by
-  delta ImplZ.sampling.rej_ntt_poly_x4 Impl.sampling.rej_ntt_poly_x4
-  rw [ZEq.sampling.init_state_x4, ZEq.sampling.rej_ntt_poly_x4_loop, ZEq.sampling.first_256]
-  all_goals rfl
-
-theorem ZEq.sampling.expand_a_from_x4_loop.body : @ImplZ.sampling.expand_a_from_x4_loop.body = @Impl.sampling.expand_a_from_x4_loop.body := by
-  delta ImplZ.sampling.expand_a_from_x4_loop.body Impl.sampling.expand_a_from_x4_loop.body
-  rw [ZEq.sampling.entry_x4, ZEq.sampling.rej_ntt_poly_x4]
-  all_goals rfl
-
-theorem ZEq.sampling.expand_a_from_x4_loop : @ImplZ.sampling.expand_a_from_x4_loop = @Impl.sampling.expand_a_from_x4_loop := by
-  delta ImplZ.sampling.expand_a_from_x4_loop Impl.sampling.expand_a_from_x4_loop
-  rw [ZEq.sampling.expand_a_from_x4_loop.body]
-  all_goals rfl
-
-theorem ZEq.sampling.expand_a_from_x4 : @ImplZ.sampling.expand_a_from_x4 = @Impl.sampling.expand_a_from_x4 := by
-  delta ImplZ.sampling.expand_a_from_x4 Impl.sampling.expand_a_from_x4
-  rw [ZEq.sampling.expand_a_from_x4_loop]
   all_goals rfl
 
 theorem ZEq.sampling.expand_a_tr_into_x4_loop.body : @ImplZ.sampling.expand_a_tr_into_x4_loop.body = @Impl.sampling.expand_a_tr_into_x4_loop.body := by
@@ -1671,6 +1628,10 @@ theorem ZEq.field.mul : @ImplZ.field.mul = @Impl.field.mul := by
   rw [ZEq.field.barrett_reduce]
   all_goals rfl
 
+theorem ZEq.keccak.Shake.shake128 : @ImplZ.keccak.Shake.shake128 = @Impl.keccak.Shake.shake128 := by
+  delta ImplZ.keccak.Shake.shake128 Impl.keccak.Shake.shake128
+  all_goals rfl
+
 theorem ZEq.rounding.use_hint : @ImplZ.rounding.use_hint = @Impl.rounding.use_hint := by
   delta ImplZ.rounding.use_hint Impl.rounding.use_hint
   rw [ZEq.field.Q, ZEq.rounding.decompose]
@@ -1706,9 +1667,58 @@ theorem ZEq.rounding.poly_power2round : @ImplZ.rounding.poly_power2round = @Impl
   rw [ZEq.rounding.poly_power2round_loop]
   all_goals rfl
 
-theorem ZEq.sampling.expand_a_into_x4 : @ImplZ.sampling.expand_a_into_x4 = @Impl.sampling.expand_a_into_x4 := by
-  delta ImplZ.sampling.expand_a_into_x4 Impl.sampling.expand_a_into_x4
-  rw [ZEq.sampling.expand_a_from_x4]
+theorem ZEq.sampling.coeff_from_three_bytes : @ImplZ.sampling.coeff_from_three_bytes = @Impl.sampling.coeff_from_three_bytes := by
+  delta ImplZ.sampling.coeff_from_three_bytes Impl.sampling.coeff_from_three_bytes
+  rw [ZEq.field.Q]
+  all_goals rfl
+
+theorem ZEq.sampling.rej_ntt_poly_loop.body : @ImplZ.sampling.rej_ntt_poly_loop.body = @Impl.sampling.rej_ntt_poly_loop.body := by
+  delta ImplZ.sampling.rej_ntt_poly_loop.body Impl.sampling.rej_ntt_poly_loop.body
+  rw [ZEq.keccak.Shake.squeeze, ZEq.sampling.coeff_from_three_bytes]
+  all_goals rfl
+
+theorem ZEq.sampling.rej_ntt_poly_loop : @ImplZ.sampling.rej_ntt_poly_loop = @Impl.sampling.rej_ntt_poly_loop := by
+  delta ImplZ.sampling.rej_ntt_poly_loop Impl.sampling.rej_ntt_poly_loop
+  rw [ZEq.sampling.rej_ntt_poly_loop.body]
+  all_goals rfl
+
+theorem ZEq.sampling.rej_ntt_poly : @ImplZ.sampling.rej_ntt_poly = @Impl.sampling.rej_ntt_poly := by
+  delta ImplZ.sampling.rej_ntt_poly Impl.sampling.rej_ntt_poly
+  rw [ZEq.keccak.Shake.shake128, ZEq.keccak.Shake.absorb, ZEq.keccak.Shake.finalize, ZEq.sampling.rej_ntt_poly_loop]
+  all_goals rfl
+
+theorem ZEq.sampling.expand_a_loop0_loop0_loop0.body : @ImplZ.sampling.expand_a_loop0_loop0_loop0.body = @Impl.sampling.expand_a_loop0_loop0_loop0.body := by
+  delta ImplZ.sampling.expand_a_loop0_loop0_loop0.body Impl.sampling.expand_a_loop0_loop0_loop0.body
+  all_goals rfl
+
+theorem ZEq.sampling.expand_a_loop0_loop0_loop0 : @ImplZ.sampling.expand_a_loop0_loop0_loop0 = @Impl.sampling.expand_a_loop0_loop0_loop0 := by
+  delta ImplZ.sampling.expand_a_loop0_loop0_loop0 Impl.sampling.expand_a_loop0_loop0_loop0
+  rw [ZEq.sampling.expand_a_loop0_loop0_loop0.body]
+  all_goals rfl
+
+theorem ZEq.sampling.expand_a_loop0_loop0.body : @ImplZ.sampling.expand_a_loop0_loop0.body = @Impl.sampling.expand_a_loop0_loop0.body := by
+  delta ImplZ.sampling.expand_a_loop0_loop0.body Impl.sampling.expand_a_loop0_loop0.body
+  rw [ZEq.sampling.expand_a_loop0_loop0_loop0, ZEq.sampling.rej_ntt_poly]
+  all_goals rfl
+
+theorem ZEq.sampling.expand_a_loop0_loop0 : @ImplZ.sampling.expand_a_loop0_loop0 = @Impl.sampling.expand_a_loop0_loop0 := by
+  delta ImplZ.sampling.expand_a_loop0_loop0 Impl.sampling.expand_a_loop0_loop0
+  rw [ZEq.sampling.expand_a_loop0_loop0.body]
+  all_goals rfl
+
+theorem ZEq.sampling.expand_a_loop0.body : @ImplZ.sampling.expand_a_loop0.body = @Impl.sampling.expand_a_loop0.body := by
+  delta ImplZ.sampling.expand_a_loop0.body Impl.sampling.expand_a_loop0.body
+  rw [ZEq.sampling.expand_a_loop0_loop0]
+  all_goals rfl
+
+theorem ZEq.sampling.expand_a_loop0 : @ImplZ.sampling.expand_a_loop0 = @Impl.sampling.expand_a_loop0 := by
+  delta ImplZ.sampling.expand_a_loop0 Impl.sampling.expand_a_loop0
+  rw [ZEq.sampling.expand_a_loop0.body]
+  all_goals rfl
+
+theorem ZEq.sampling.expand_a : @ImplZ.sampling.expand_a = @Impl.sampling.expand_a := by
+  delta ImplZ.sampling.expand_a Impl.sampling.expand_a
+  rw [ZEq.sampling.expand_a_loop0]
   all_goals rfl
 
 theorem ZEq.sampling.expand_a_x4 : @ImplZ.sampling.expand_a_x4 = @Impl.sampling.expand_a_x4 := by

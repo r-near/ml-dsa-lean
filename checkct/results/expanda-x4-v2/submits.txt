@@ -1,0 +1,153 @@
+## 2026-12-04 18:28 UTC: expanda-v2-C-cmp, build-compare.sh (default-feature cells, trees main new nob, PAR=1)
+HEAD 91d8c315bcce4b1a814db121fd349769b63481eb
+git status --short:
+  ?? PR-BODY.md
+  ?? bench/results/2026-12-04-expanda-x4-v2/
+  ?? checkct/results/expanda-x4-v2/
+  ?? tools/stack/clear/logs/
+sha256 src/*.rs (without src/api_cleared.rs):
+  eed7e0a6df8d852cee14db8fe27dce56f4c692c21f3127c10f4401a827011e59  src/api.rs
+  83fbfd91900c2f32c97a4909e5d65ad15d68102810599e590bbda064e5e95581  src/encode.rs
+  c188dbc5d3be07de151f1e367a728ab2cc3ee0d62802e056d92a79e29ffe4a07  src/field.rs
+  0ec828e6ddf2bd194ae16247cfab36b7ca0f2805b849638353c7c798f016793f  src/keccak.rs
+  29c2c4cf800a104340b3b42f1ed43b17d31f12b945c88c439ed0ee877691fd09  src/keccak4.rs
+  bb8fe7b35a715a61f46f5ae9a1165c69b438bd2a948730b8386cdd54f339b462  src/keygen.rs
+  b432e79f62ffed3c751508b2e0b240e2a5a415763df3a3adcc18610db906104e  src/lib.rs
+  c10ea5d38b89581e34ee011688b32211260641fc1c32603d31b1fb97ed03c025  src/ntt.rs
+  dfa6ec5b7e706453be5cadd695648b342773aa719ffbac629971c424cb2badc6  src/params.rs
+  cf969ca86f166edc5dd161244d7fa8e9eab26bc93c3e2242547629a3b198c2bc  src/rounding.rs
+  638cbf4a8942341c97d41102de6340d3b5c73c6d1d07eb5027b8f93389f96617  src/sampling.rs
+  e430a72596c0aea7322e5282c35f3e76223f25c198520ea8d5b1849fce4ece5a  src/sign.rs
+  1a718ed4e074e181aa338e061b8768a68ec6452dabe31d519a0e6da53fa1d7c9  src/verify.rs
+  15c12549077eb5ef8a598f8f194fe79117b89898e1da179c4e5d2e0f7297e588  src/verify_arith.rs
+  604363bad061ae83fd0c1c71bca69ef455fb600325899d6022b5ba42037da6ef  src/wipe.rs
+src/api_cleared.rs: 3665d24f7f2387ab550d6d376613185ee85547e648a89f55b2893db4b156952b
+
+## 2026-12-04 18:39 UTC: expanda-v2-C-cmp, probe-reach.py and cmp-cells.py only on the drivers the previous job built (demangler fix; no build)
+HEAD 91d8c315bcce4b1a814db121fd349769b63481eb
+  ?? PR-BODY.md
+  ?? bench/results/2026-12-04-expanda-x4-v2/
+  ?? checkct/results/expanda-x4-v2/
+  ?? tools/stack/clear/logs/
+
+## 2026-12-04 18:41 UTC: expanda-v2-C-cmp, copy of $S/post and of J's expanda-v2-rv outputs into the job snapshot for rx pull (no build, no BINSEC)
+HEAD 91d8c315bcce4b1a814db121fd349769b63481eb
+  ?? PR-BODY.md
+  ?? bench/results/2026-12-04-expanda-x4-v2/
+  ?? checkct/results/expanda-x4-v2/
+  ?? tools/stack/clear/logs/
+
+## 2026-12-04 18:43 UTC: expanda-v2-C-cmp, sections.py new vs nob on the drivers already built (no build, no BINSEC)
+HEAD 91d8c315bcce4b1a814db121fd349769b63481eb
+  ?? PR-BODY.md
+  ?? bench/results/2026-12-04-expanda-x4-v2/
+  ?? checkct/results/expanda-x4-v2/
+  ?? tools/stack/clear/logs/
+
+## 2026-12-04 19:58 UTC: round 1 of run-cell.sh: expanda-v2-C-1 x86_64-default, -2 thumbv7em, -3 riscv32imac, -4 aarch64-noneon (32 GB each), -5 x86_64-nearcore-exact then x86_64-nearcore-exact-novec (8 GB) then census-x86_64-nearcore-exact (12 GB). Box idle (load 0.01, 9 GB used, no container)
+HEAD 91d8c315bcce4b1a814db121fd349769b63481eb
+  ?? PR-BODY.md
+  ?? bench/results/2026-12-04-expanda-x4-v2/
+  ?? checkct/results/expanda-x4-v2/
+  ?? tools/stack/clear/logs/
+sha256 src/*.rs: unchanged from the first entry (inputs-new.sha256 OK); src/api_cleared.rs: 3665d24f7f2387ab550d6d376613185ee85547e648a89f55b2893db4b156952b
+
+## 2026-12-04 20:22 UTC: expanda-v2-C-5: x86_64-nearcore, x86_64-nearcore-novec, x86_64-avx2, x86_64-nearcore-avx2 one after the other (32 GB; with -1 to -4 running, 160 GB of caps)
+HEAD 91d8c315bcce4b1a814db121fd349769b63481eb
+   M src/api_cleared.rs
+   M tools/stack/clear/bounds.md
+   M tools/stack/clear/depths.tsv
+  ?? PR-BODY.md
+  ?? bench/results/2026-12-04-expanda-x4-v2/
+  ?? checkct/results/expanda-x4-v2/
+  ?? tools/stack/clear/logs/
+inputs-new.sha256: 0 mismatches; src/api_cleared.rs: 54829c6f2087214ab8d359d566393aae0028c76c3b9783f755afcd4c1bea731e
+
+## 2026-12-04 21:00 UTC: expanda-v2-C-cmp, build-compare.sh at the final source (HEAD f0d1edb: S's src/api_cleared.rs and a doc-comment edit of src/api.rs, same line count), trees main fin nob, all 12 cells, PAR=2; to-main-table.patch reverses src/api.rs and src/api_cleared.rs for main; inputs-new.sha256 regenerated (the earlier list is inputs-new-91d8c31.sha256; only src/api.rs differs)
+HEAD f0d1edba8b38ab442c416b35d628337b7fe4529b
+  ?? PR-BODY.md
+  ?? checkct/results/expanda-x4-v2/
+sha256 src/*.rs:
+  8d77a022cfae7d320770d2c7213dfd02409b780d66df6b5dc70b1732834ed293  src/api.rs
+  54829c6f2087214ab8d359d566393aae0028c76c3b9783f755afcd4c1bea731e  src/api_cleared.rs
+  83fbfd91900c2f32c97a4909e5d65ad15d68102810599e590bbda064e5e95581  src/encode.rs
+  c188dbc5d3be07de151f1e367a728ab2cc3ee0d62802e056d92a79e29ffe4a07  src/field.rs
+  0ec828e6ddf2bd194ae16247cfab36b7ca0f2805b849638353c7c798f016793f  src/keccak.rs
+  29c2c4cf800a104340b3b42f1ed43b17d31f12b945c88c439ed0ee877691fd09  src/keccak4.rs
+  bb8fe7b35a715a61f46f5ae9a1165c69b438bd2a948730b8386cdd54f339b462  src/keygen.rs
+  b432e79f62ffed3c751508b2e0b240e2a5a415763df3a3adcc18610db906104e  src/lib.rs
+  c10ea5d38b89581e34ee011688b32211260641fc1c32603d31b1fb97ed03c025  src/ntt.rs
+  dfa6ec5b7e706453be5cadd695648b342773aa719ffbac629971c424cb2badc6  src/params.rs
+  cf969ca86f166edc5dd161244d7fa8e9eab26bc93c3e2242547629a3b198c2bc  src/rounding.rs
+  638cbf4a8942341c97d41102de6340d3b5c73c6d1d07eb5027b8f93389f96617  src/sampling.rs
+  e430a72596c0aea7322e5282c35f3e76223f25c198520ea8d5b1849fce4ece5a  src/sign.rs
+  1a718ed4e074e181aa338e061b8768a68ec6452dabe31d519a0e6da53fa1d7c9  src/verify.rs
+  15c12549077eb5ef8a598f8f194fe79117b89898e1da179c4e5d2e0f7297e588  src/verify_arith.rs
+  604363bad061ae83fd0c1c71bca69ef455fb600325899d6022b5ba42037da6ef  src/wipe.rs
+
+## 2026-12-04 21:09 UTC: expanda-v2-C-cmp, copy of $S/post and sections.py fin vs new, fin vs nob (no build, no BINSEC)
+HEAD f0d1edba8b38ab442c416b35d628337b7fe4529b
+  ?? PR-BODY.md
+  ?? checkct/results/expanda-x4-v2/
+
+## 2026-12-04 21:10 UTC: expanda-v2-C-cmp, probe-reach.py again (pattern now includes driver::keygen::zeroize_probes) on the drivers built at the final source; no build, no BINSEC
+HEAD f0d1edba8b38ab442c416b35d628337b7fe4529b
+  ?? PR-BODY.md
+  ?? checkct/results/expanda-x4-v2/
+
+## 2026-12-04 21:11 UTC: expanda-v2-C-1 x86_64-default-zeroize (32 GB); expanda-v2-C-2 x86_64-nearcore-exact-novec-zeroize (8 GB) then the 4 whole-function probes of nearcore-exact-novec (16 GB, one at a time); expanda-v2-C-3 the 4 whole-function probes of default (16 GB, one at a time). Running: -4 aarch64-noneon (32 GB), -5 nearcore chain (32 GB). src/api_cleared.rs is S's final table (table.done)
+HEAD f0d1edba8b38ab442c416b35d628337b7fe4529b
+  ?? PR-BODY.md
+  ?? checkct/results/expanda-x4-v2/
+inputs-new.sha256: 0 mismatches; src/api_cleared.rs: 54829c6f2087214ab8d359d566393aae0028c76c3b9783f755afcd4c1bea731e; table.done: 54829c6f2087214ab8d359d566393aae0028c76c3b9783f755afcd4c1bea731e
+
+## 2026-12-04 21:20 UTC: expanda-v2-C-6 rerun-riscv32imac:__control_prepared_branch_44$:7200:20g:1 (alone, TRACE=1)
+HEAD f0d1edba8b38ab442c416b35d628337b7fe4529b
+  ?? PR-BODY.md
+  ?? checkct/results/expanda-x4-v2/
+src/*.rs: the same SHA-256 as at the 21:00 UTC entry (HEAD unchanged, no src/ change in git status; rechecked against the working tree at 23:40 UTC); src/api_cleared.rs: 54829c6f2087214ab8d359d566393aae0028c76c3b9783f755afcd4c1bea731e; the job log has "inputs of new OK (40 files); src/api_cleared.rs sha256 54829c6f..."
+
+## 2026-12-04 21:40 UTC: expanda-v2-C-7 rerun of the 4 OOM-killed probes of x86_64-nearcore-exact-novec-zeroize (600 s, 16 GB, 2 jobs, TRACE=1)
+HEAD f0d1edba8b38ab442c416b35d628337b7fe4529b
+  ?? PR-BODY.md
+  ?? checkct/results/expanda-x4-v2/
+src/*.rs: the same SHA-256 as at the 21:00 UTC entry (HEAD unchanged, no src/ change in git status; rechecked against the working tree at 23:40 UTC); src/api_cleared.rs: 54829c6f2087214ab8d359d566393aae0028c76c3b9783f755afcd4c1bea731e; the job log has "inputs of new OK (40 files); src/api_cleared.rs sha256 54829c6f..."
+
+## 2026-12-04 23:12 UTC: expanda-v2-C-4 rerun-aarch64-noneon:^census_sign_(internal|prepared)_44$:3600:32g:2 (the two AArch64 whole-Sign censuses, CHANGED in compare/probe-reach-final.txt; main's are unknown). Running: -1 x86_64-default-zeroize (32 GB), -6 riscv32imac rerun (20 GB)
+HEAD f0d1edba8b38ab442c416b35d628337b7fe4529b
+  ?? PR-BODY.md
+  ?? checkct/results/expanda-x4-v2/
+src/*.rs: the same SHA-256 as at the 21:00 UTC entry (HEAD unchanged, no src/ change in git status; rechecked against the working tree at 23:40 UTC); src/api_cleared.rs: 54829c6f2087214ab8d359d566393aae0028c76c3b9783f755afcd4c1bea731e; the job log has "inputs of new OK (40 files); src/api_cleared.rs sha256 54829c6f..."
+
+## 2026-12-04 23:14 UTC: expanda-v2-C-1 census-x86_64-default-internal, census-x86_64-default-prepared, census-x86_64-nearcore-internal one after the other (JOBS=1, 3600 s, 125 GB, TRACE=1); the nearcore prepared census is not run (the brief: out of memory at 160 GB on the earlier branch). Running: -4 AArch64 censuses (32 GB); 157 GB of caps
+HEAD f0d1edba8b38ab442c416b35d628337b7fe4529b
+  ?? PR-BODY.md
+  ?? checkct/results/expanda-x4-v2/
+src/*.rs: the same SHA-256 as at the 21:00 UTC entry (HEAD unchanged, no src/ change in git status; rechecked against the working tree at 23:40 UTC); src/api_cleared.rs: 54829c6f2087214ab8d359d566393aae0028c76c3b9783f755afcd4c1bea731e; the job log has "inputs of new OK (40 files); src/api_cleared.rs sha256 54829c6f..."
+
+## 2026-12-04 23:15 UTC: expanda-v2-C-post, post.sh (tables, compare, sites; no build, no BINSEC) and copy of $S/post into the job snapshot for rx pull
+HEAD f0d1edba8b38ab442c416b35d628337b7fe4529b
+  ?? PR-BODY.md
+  ?? checkct/results/expanda-x4-v2/
+src/*.rs: the same SHA-256 as at the 21:00 UTC entry (HEAD unchanged, no src/ change in git status; rechecked against the working tree at 23:40 UTC); src/api_cleared.rs: 54829c6f2087214ab8d359d566393aae0028c76c3b9783f755afcd4c1bea731e
+
+## 2026-12-05 00:13 UTC: expanda-v2-C-4 rerun-riscv32imac:__census_sign_internal_44$:3600:32g:1 (the riscv32imac internal census, CHANGED; main: unknown, 4 pending paths). Running: -1 x86_64 census chain (125 GB); 157 GB of caps
+HEAD f0d1edba8b38ab442c416b35d628337b7fe4529b
+   M checkct/README.md
+  ?? PR-BODY.md
+  ?? checkct/results/expanda-x4-v2/
+src/*.rs: the same SHA-256 as at the 21:00 UTC entry (checked: shasum of the working tree matches); src/api_cleared.rs: 54829c6f2087214ab8d359d566393aae0028c76c3b9783f755afcd4c1bea731e
+
+## 2026-12-05 01:24 UTC: expanda-v2-C-post, post.sh again (AArch64 census rows; census rows kept only where main's table has them) and copy of $S/post for rx pull (no build, no BINSEC). Running: -1 census-x86_64-nearcore-internal (125 GB)
+HEAD f0d1edba8b38ab442c416b35d628337b7fe4529b
+   M checkct/README.md
+  ?? PR-BODY.md
+  ?? checkct/results/expanda-x4-v2/
+src/*.rs: the same SHA-256 as at the 21:00 UTC entry; src/api_cleared.rs: 54829c6f2087214ab8d359d566393aae0028c76c3b9783f755afcd4c1bea731e
+
+## 2026-12-05 02:16 UTC: expanda-v2-C-post, copy of $S/post (the census files) for rx pull, and docker ps (no build, no BINSEC)
+HEAD f0d1edba8b38ab442c416b35d628337b7fe4529b
+   M checkct/README.md
+  ?? PR-BODY.md
+  ?? checkct/results/expanda-x4-v2/
+src/*.rs: the same SHA-256 as at the 21:00 UTC entry; src/api_cleared.rs: 54829c6f2087214ab8d359d566393aae0028c76c3b9783f755afcd4c1bea731e

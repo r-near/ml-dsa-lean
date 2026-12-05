@@ -1,0 +1,4 @@
+rej_bounded_poly_eta4	insecure	8	5582	337/339	leak jbe 0x26424f src/sampling.rs:520 driver::sampling::coeff_from_half_byte; leak jbe 0x264253 src/sampling.rs:520 driver::sampling::coeff_from_half_byte
+hint_step_65	secure	0	461457	37782/37782	
+hint_step_87	secure	0	609773	49131/49131	
+expand_s_into_44	insecure	4	5501	319/321	leak jne 0x2642ef src/sampling.rs:517 driver::sampling::coeff_from_half_byte; leak jne 0x2642f6 src/sampling.rs:517 driver::sampling::coeff_from_half_byte

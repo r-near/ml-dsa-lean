@@ -114,7 +114,7 @@ theorem mod_plus_minus_spec (x m shift : U32) (mult : U64) (hx : x.val < 8380417
       y.val = if x.val % m.val ≤ m.val / 2 then x.val % m.val else x.val % m.val + 8380417 - m.val ⦄ := by
   obtain ⟨hm0, hm1, hm2, hs, hmu, hbar⟩ := hb.facts
   unfold rounding.mod_plus_minus
-  simp only [global_simps]
+  simp only [global_simps, small_reduce_barrier_eq]
   step*
   all_goals have hi1 : i1.val = m.val / 2 := by simp [i1_post, i_post1, Nat.shiftRight_eq_div_pow]
   all_goals have hi2 : i2.val = raw.val := by simp [i2_post]

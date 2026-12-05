@@ -1,0 +1,19 @@
+Summary:
+  driver  x86_64-unknown-linux-gnu  driver::extra::census_sign_internal_44  insecure
+      sha256: elf 03a0e9ea38b61735d8dcd19738f16f410382b2dbdf1581576576ccb38d083fad script e27b0247167f0354f21abae839d418c6dcc8614ce634bd3c79f8b443afba4809
+      0x229fc8 has control flow leak (17.433s)
+      last: 2155819 [sse:step] 0x229fc8 jae 0x229fe6             	# <_RNvNtCs6CfegBvLvlI_6driver8sampling14sample_in_ball> + 0x228
+      stat: pending paths                    1
+      stat: branching points                 149112
+      stat: visited instructions (unrolled)  2155819
+      stat: [checkct:info] 152536 / 152537 control flow checks pass
+      stat: [checkct:info] 788523 / 788523 memory access checks pass
+      stat: [checkct:info] 0 / 0 division checks pass
+      stat: - timeout has left (at least) 1 pending paths (-sse-timeout)
+      note: 1 [sse:debug] trying to load debug symbols at x86_64-unknown-linux-gnu/release/driver.debug
+      note: 1 [sse:debug] trying to load debug symbols at x86_64-unknown-linux-gnu/release/.debug/driver.debug
+      note: 1 [sse:debug] trying to load debug symbols at /usr/lib/debug/x86_64-unknown-linux-gnu/release/driver.debug
+      note: 1 [sse:debug] Running SSE on x86_64-unknown-linux-gnu/release/driver
+      note: 1 [checkct:warning] Exploration is incomplete:
+      note: 1              failed assertions                0
+      note: 1                unknown        0

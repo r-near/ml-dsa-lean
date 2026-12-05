@@ -2,7 +2,7 @@
 """Gate for the documentation claim that `src/` has changed only in comments since the latest full BINSEC sweep.
 
 Wired as the `ct-sweep-claim` step of scripts/ci.sh (a repository check of .github/workflows/ci.yml), with the record
-checkct/results/zeroize-verify-mont-481ad85/src-code.json (before it, checkct/results/zeroize-stack-c53ee71/src-code.json and, on
+checkct/results/expanda-x4-v2/src-code.json (before it, checkct/results/zeroize-verify-mont-481ad85/src-code.json, checkct/results/zeroize-stack-c53ee71/src-code.json and, on
 main, checkct/results/verify-mont-fa5df5c/src-code.json) and the markers in docs/assurance.md (section 4.1) and docs/limitations.md.
 
 The claim. docs/assurance.md (section 4.1) and docs/limitations.md state the constant-time verdicts of the latest full sweep

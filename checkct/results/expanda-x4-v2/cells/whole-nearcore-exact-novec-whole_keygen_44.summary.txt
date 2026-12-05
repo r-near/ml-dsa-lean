@@ -1,0 +1,26 @@
+Summary:
+  driver  x86_64-unknown-linux-gnu  driver::zeroize_probes::whole_keygen_44  insecure
+      sha256: elf 04d58072e3513594eb346ce16ce8f9254f94cf754d3c4ecd64d597cb3eb73c3d script c6c9c408e3b8b4ff9b483f3f51eab187d5c616b2700eb00f13fe10decefaa8d2
+      0x2309bd has memory access leak (170.324s)
+      0x2309e8 has memory access leak (384.392s)
+      0x230a11 has memory access leak (476.937s)
+      0x230a3c has memory access leak (1120.314s)
+      0x230a65 has memory access leak (1195.133s)
+      0x230a90 has memory access leak (1265.295s)
+      0x230ab8 has memory access leak (1341.529s)
+      0x23098f has memory access leak (1415.318s)
+      last: 29942 [sse:step] 0x230967 ja 0x23113c              	# <_RINvNtCshGV2KsPgh69_6driver8sampling17expand_a_hat_intoKj4_KBS_EB4_> + 0xb27
+      stat: pending paths                    1
+      stat: branching points                 3690
+      stat: visited instructions (unrolled)  29942
+      stat: [checkct:info] 3748 / 3748 control flow checks pass
+      stat: [checkct:info] 14507 / 14515 memory access checks pass
+      stat: [checkct:info] 0 / 0 division checks pass
+      stat: - timeout has left (at least) 1 pending paths (-sse-timeout)
+      note: 1 [sse:debug] trying to load debug symbols at x86_64-unknown-linux-gnu/release/driver.debug
+      note: 1 [sse:debug] trying to load debug symbols at x86_64-unknown-linux-gnu/release/.debug/driver.debug
+      note: 1 [sse:debug] trying to load debug symbols at /usr/lib/debug/x86_64-unknown-linux-gnu/release/driver.debug
+      note: 1 [sse:debug] Running SSE on x86_64-unknown-linux-gnu/release/driver
+      note: 1 [checkct:warning] Exploration is incomplete:
+      note: 1              failed assertions                0
+      note: 1                unknown        0

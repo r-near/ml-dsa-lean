@@ -1,0 +1,36 @@
+[package]
+name = "xbench"
+version = "0.0.0"
+edition = "2024"
+publish = false
+description = "pk_from_sk and signing_key timing (plus an aws-lc-rs control in the same binary) on top of bench/'s measure(); ExpandA micro-benchmark (xmicro)"
+
+[[bin]]
+name = "xbench"
+path = "src/main.rs"
+
+# expand_a against expand_a_x4 / expand_a_into_x4 for the three matrix shapes. Needs the crate's `internals` feature,
+# so it is built separately (`--bin xmicro --features internals`), never together with xbench.
+[[bin]]
+name = "xmicro"
+path = "src/micro.rs"
+required-features = ["internals"]
+
+[dependencies]
+ml-dsa-lean = { path = "../../../.." }
+ml-dsa-bench = { path = "../../.." }
+
+[features]
+internals = ["ml-dsa-lean/internals"]
+
+[workspace]
+
+[profile.release]
+debug = false
+
+[profile.nearcore]
+inherits = "release"
+opt-level = 3
+lto = "fat"
+codegen-units = 1
+panic = "abort"

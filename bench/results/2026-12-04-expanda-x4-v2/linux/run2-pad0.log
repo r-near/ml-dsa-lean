@@ -1,0 +1,528 @@
+# Linux x86_64 2026-12-04T18:31:46Z tag=f-pad0 cpu=12 sib=42 pass=1 pad=0 rounds=7 load 18.48 12.53 10.18
+== f-pad0 pass 1 new-nc 18:31:46 load 18.48 12.53 10.18
+INV f-pad0 1 new-nc bench 44 cpu=12 sib=42 wall=16.338 user=16.327 sys=0.007 cpu_over_wall=1.000 sib_busy=0.000
+INV f-pad0 1 new-nc xbench 44 cpu=12 sib=42 wall=4.702 user=4.697 sys=0.005 cpu_over_wall=1.000 sib_busy=0.000
+INV f-pad0 1 new-nc bench 65 cpu=12 sib=42 wall=17.594 user=17.584 sys=0.008 cpu_over_wall=1.000 sib_busy=0.101
+INV f-pad0 1 new-nc xbench 65 cpu=12 sib=42 wall=4.882 user=4.874 sys=0.008 cpu_over_wall=1.000 sib_busy=0.076
+INV f-pad0 1 new-nc bench 87 cpu=12 sib=42 wall=18.216 user=18.207 sys=0.008 cpu_over_wall=1.000 sib_busy=0.000
+INV f-pad0 1 new-nc xbench 87 cpu=12 sib=42 wall=5.004 user=4.996 sys=0.007 cpu_over_wall=1.000 sib_busy=0.235
+== f-pad0 pass 1 old-nc 18:32:53 load 14.49 12.56 10.36
+INV f-pad0 1 old-nc bench 44 cpu=12 sib=42 wall=16.112 user=16.095 sys=0.006 cpu_over_wall=0.999 sib_busy=0.042
+INV f-pad0 1 old-nc xbench 44 cpu=12 sib=42 wall=4.730 user=4.727 sys=0.003 cpu_over_wall=1.000 sib_busy=0.000
+INV f-pad0 1 old-nc bench 65 cpu=12 sib=42 wall=18.054 user=18.050 sys=0.002 cpu_over_wall=1.000 sib_busy=0.116
+INV f-pad0 1 old-nc xbench 65 cpu=12 sib=42 wall=4.823 user=4.817 sys=0.006 cpu_over_wall=1.000 sib_busy=0.000
+INV f-pad0 1 old-nc bench 87 cpu=12 sib=42 wall=17.346 user=17.338 sys=0.006 cpu_over_wall=1.000 sib_busy=0.135
+INV f-pad0 1 old-nc xbench 87 cpu=12 sib=42 wall=4.978 user=4.971 sys=0.006 cpu_over_wall=1.000 sib_busy=0.000
+== f-pad0 pass 1 new-avx2 18:33:59 load 16.83 13.34 10.77
+INV f-pad0 1 new-avx2 bench 44 cpu=12 sib=42 wall=16.144 user=16.135 sys=0.008 cpu_over_wall=1.000 sib_busy=0.035
+INV f-pad0 1 new-avx2 xbench 44 cpu=12 sib=42 wall=4.704 user=4.698 sys=0.005 cpu_over_wall=1.000 sib_busy=0.244
+INV f-pad0 1 new-avx2 bench 65 cpu=12 sib=42 wall=16.567 user=16.556 sys=0.009 cpu_over_wall=1.000 sib_busy=0.021
+INV f-pad0 1 new-avx2 xbench 65 cpu=12 sib=42 wall=4.724 user=4.719 sys=0.005 cpu_over_wall=1.000 sib_busy=0.101
+INV f-pad0 1 new-avx2 bench 87 cpu=12 sib=42 wall=17.383 user=17.376 sys=0.005 cpu_over_wall=1.000 sib_busy=0.109
+INV f-pad0 1 new-avx2 xbench 87 cpu=12 sib=42 wall=4.899 user=4.894 sys=0.004 cpu_over_wall=1.000 sib_busy=0.000
+== f-pad0 pass 1 old-avx2 18:35:04 load 17.58 14.06 11.18
+INV f-pad0 1 old-avx2 bench 44 cpu=12 sib=42 wall=16.571 user=16.564 sys=0.005 cpu_over_wall=1.000 sib_busy=0.115
+INV f-pad0 1 old-avx2 xbench 44 cpu=12 sib=42 wall=4.709 user=4.704 sys=0.004 cpu_over_wall=1.000 sib_busy=0.000
+INV f-pad0 1 old-avx2 bench 65 cpu=12 sib=42 wall=17.145 user=17.137 sys=0.007 cpu_over_wall=1.000 sib_busy=0.001
+INV f-pad0 1 old-avx2 xbench 65 cpu=12 sib=42 wall=4.777 user=4.771 sys=0.006 cpu_over_wall=1.000 sib_busy=0.000
+INV f-pad0 1 old-avx2 bench 87 cpu=12 sib=42 wall=18.019 user=18.009 sys=0.007 cpu_over_wall=1.000 sib_busy=0.085
+INV f-pad0 1 old-avx2 xbench 87 cpu=12 sib=42 wall=5.042 user=5.031 sys=0.005 cpu_over_wall=0.999 sib_busy=0.065
+== f-pad0 pass 1 new-plain 18:36:10 load 13.42 13.49 11.17
+INV f-pad0 1 new-plain bench 44 cpu=12 sib=42 wall=17.621 user=17.614 sys=0.005 cpu_over_wall=1.000 sib_busy=0.001
+INV f-pad0 1 new-plain xbench 44 cpu=12 sib=42 wall=4.904 user=4.899 sys=0.004 cpu_over_wall=1.000 sib_busy=0.118
+INV f-pad0 1 new-plain bench 65 cpu=12 sib=42 wall=18.788 user=18.781 sys=0.005 cpu_over_wall=1.000 sib_busy=0.063
+INV f-pad0 1 new-plain xbench 65 cpu=12 sib=42 wall=4.886 user=4.882 sys=0.004 cpu_over_wall=1.000 sib_busy=0.000
+INV f-pad0 1 new-plain bench 87 cpu=12 sib=42 wall=20.584 user=20.578 sys=0.004 cpu_over_wall=1.000 sib_busy=0.096
+INV f-pad0 1 new-plain xbench 87 cpu=12 sib=42 wall=4.898 user=4.892 sys=0.005 cpu_over_wall=1.000 sib_busy=0.000
+== f-pad0 pass 1 old-plain 18:37:22 load 18.90 14.85 11.81
+INV f-pad0 1 old-plain bench 44 cpu=12 sib=42 wall=16.919 user=16.912 sys=0.005 cpu_over_wall=1.000 sib_busy=0.111
+INV f-pad0 1 old-plain xbench 44 cpu=12 sib=42 wall=4.770 user=4.764 sys=0.005 cpu_over_wall=1.000 sib_busy=0.000
+INV f-pad0 1 old-plain bench 65 cpu=12 sib=42 wall=19.092 user=19.082 sys=0.008 cpu_over_wall=1.000 sib_busy=0.091
+INV f-pad0 1 old-plain xbench 65 cpu=12 sib=42 wall=4.917 user=4.910 sys=0.006 cpu_over_wall=1.000 sib_busy=0.000
+INV f-pad0 1 old-plain bench 87 cpu=12 sib=42 wall=20.339 user=20.330 sys=0.007 cpu_over_wall=1.000 sib_busy=0.077
+INV f-pad0 1 old-plain xbench 87 cpu=12 sib=42 wall=5.191 user=5.184 sys=0.005 cpu_over_wall=1.000 sib_busy=0.142
+XAB PASS DONE f-pad0 1 load 20.91 16.24 12.51
+# Linux x86_64 2026-12-04T18:38:36Z tag=f-pad0 cpu=10 sib=40 pass=2 pad=0 rounds=7 load 20.03 16.13 12.50
+== f-pad0 pass 2 old-avx2 18:38:36 load 20.03 16.13 12.50
+INV f-pad0 2 old-avx2 bench 44 cpu=10 sib=40 wall=16.463 user=16.456 sys=0.005 cpu_over_wall=1.000 sib_busy=0.003
+INV f-pad0 2 old-avx2 xbench 44 cpu=10 sib=40 wall=4.812 user=4.803 sys=0.008 cpu_over_wall=1.000 sib_busy=0.239
+INV f-pad0 2 old-avx2 bench 65 cpu=10 sib=40 wall=17.119 user=17.110 sys=0.005 cpu_over_wall=1.000 sib_busy=0.030
+INV f-pad0 2 old-avx2 xbench 65 cpu=10 sib=40 wall=4.790 user=4.782 sys=0.007 cpu_over_wall=1.000 sib_busy=0.000
+INV f-pad0 2 old-avx2 bench 87 cpu=10 sib=40 wall=17.981 user=17.973 sys=0.005 cpu_over_wall=1.000 sib_busy=0.000
+INV f-pad0 2 old-avx2 xbench 87 cpu=10 sib=40 wall=4.968 user=4.963 sys=0.004 cpu_over_wall=1.000 sib_busy=0.000
+== f-pad0 pass 2 new-avx2 18:39:42 load 14.82 15.64 12.59
+INV f-pad0 2 new-avx2 bench 44 cpu=10 sib=40 wall=16.126 user=16.117 sys=0.003 cpu_over_wall=1.000 sib_busy=0.000
+INV f-pad0 2 new-avx2 xbench 44 cpu=10 sib=40 wall=4.744 user=4.738 sys=0.005 cpu_over_wall=1.000 sib_busy=0.000
+INV f-pad0 2 new-avx2 bench 65 cpu=10 sib=40 wall=16.588 user=16.575 sys=0.006 cpu_over_wall=1.000 sib_busy=0.000
+INV f-pad0 2 new-avx2 xbench 65 cpu=10 sib=40 wall=4.783 user=4.776 sys=0.006 cpu_over_wall=1.000 sib_busy=0.000
+INV f-pad0 2 new-avx2 bench 87 cpu=10 sib=40 wall=17.159 user=17.144 sys=0.009 cpu_over_wall=1.000 sib_busy=0.000
+INV f-pad0 2 new-avx2 xbench 87 cpu=10 sib=40 wall=4.913 user=4.906 sys=0.006 cpu_over_wall=1.000 sib_busy=0.000
+== f-pad0 pass 2 old-plain 18:40:47 load 7.34 13.27 11.98
+INV f-pad0 2 old-plain bench 44 cpu=10 sib=40 wall=16.805 user=16.797 sys=0.006 cpu_over_wall=1.000 sib_busy=0.000
+INV f-pad0 2 old-plain xbench 44 cpu=10 sib=40 wall=4.766 user=4.756 sys=0.009 cpu_over_wall=1.000 sib_busy=0.000
+INV f-pad0 2 old-plain bench 65 cpu=10 sib=40 wall=18.886 user=18.878 sys=0.005 cpu_over_wall=1.000 sib_busy=0.000
+INV f-pad0 2 old-plain xbench 65 cpu=10 sib=40 wall=4.903 user=4.900 sys=0.002 cpu_over_wall=1.000 sib_busy=0.000
+INV f-pad0 2 old-plain bench 87 cpu=10 sib=40 wall=20.310 user=20.298 sys=0.010 cpu_over_wall=1.000 sib_busy=0.000
+INV f-pad0 2 old-plain xbench 87 cpu=10 sib=40 wall=4.938 user=4.931 sys=0.007 cpu_over_wall=1.000 sib_busy=0.000
+== f-pad0 pass 2 new-plain 18:41:57 load 4.38 11.14 11.33
+INV f-pad0 2 new-plain bench 44 cpu=10 sib=40 wall=17.558 user=17.552 sys=0.004 cpu_over_wall=1.000 sib_busy=0.001
+INV f-pad0 2 new-plain xbench 44 cpu=10 sib=40 wall=4.762 user=4.756 sys=0.005 cpu_over_wall=1.000 sib_busy=0.000
+INV f-pad0 2 new-plain bench 65 cpu=10 sib=40 wall=18.874 user=18.868 sys=0.004 cpu_over_wall=1.000 sib_busy=0.000
+INV f-pad0 2 new-plain xbench 65 cpu=10 sib=40 wall=4.895 user=4.889 sys=0.006 cpu_over_wall=1.000 sib_busy=0.000
+INV f-pad0 2 new-plain bench 87 cpu=10 sib=40 wall=20.176 user=20.168 sys=0.006 cpu_over_wall=1.000 sib_busy=0.000
+INV f-pad0 2 new-plain xbench 87 cpu=10 sib=40 wall=4.932 user=4.923 sys=0.008 cpu_over_wall=1.000 sib_busy=0.000
+== f-pad0 pass 2 old-nc 18:43:08 load 3.43 9.43 10.72
+INV f-pad0 2 old-nc bench 44 cpu=10 sib=40 wall=16.107 user=16.100 sys=0.005 cpu_over_wall=1.000 sib_busy=0.000
+INV f-pad0 2 old-nc xbench 44 cpu=10 sib=40 wall=4.752 user=4.747 sys=0.005 cpu_over_wall=1.000 sib_busy=0.000
+INV f-pad0 2 old-nc bench 65 cpu=10 sib=40 wall=17.681 user=17.672 sys=0.006 cpu_over_wall=1.000 sib_busy=0.000
+INV f-pad0 2 old-nc xbench 65 cpu=10 sib=40 wall=4.816 user=4.809 sys=0.006 cpu_over_wall=1.000 sib_busy=0.000
+INV f-pad0 2 old-nc bench 87 cpu=10 sib=40 wall=17.047 user=17.037 sys=0.008 cpu_over_wall=1.000 sib_busy=0.000
+INV f-pad0 2 old-nc xbench 87 cpu=10 sib=40 wall=4.976 user=4.969 sys=0.006 cpu_over_wall=1.000 sib_busy=0.000
+== f-pad0 pass 2 new-nc 18:44:14 load 3.23 8.20 10.20
+INV f-pad0 2 new-nc bench 44 cpu=10 sib=40 wall=16.360 user=16.353 sys=0.005 cpu_over_wall=1.000 sib_busy=0.000
+INV f-pad0 2 new-nc xbench 44 cpu=10 sib=40 wall=4.746 user=4.740 sys=0.005 cpu_over_wall=1.000 sib_busy=0.000
+INV f-pad0 2 new-nc bench 65 cpu=10 sib=40 wall=17.607 user=17.600 sys=0.005 cpu_over_wall=1.000 sib_busy=0.000
+INV f-pad0 2 new-nc xbench 65 cpu=10 sib=40 wall=4.803 user=4.798 sys=0.004 cpu_over_wall=1.000 sib_busy=0.000
+INV f-pad0 2 new-nc bench 87 cpu=10 sib=40 wall=18.248 user=18.239 sys=0.007 cpu_over_wall=1.000 sib_busy=0.000
+INV f-pad0 2 new-nc xbench 87 cpu=10 sib=40 wall=4.947 user=4.942 sys=0.004 cpu_over_wall=1.000 sib_busy=0.000
+XAB PASS DONE f-pad0 2 load 2.91 7.08 9.67
+# Linux x86_64 2026-12-04T18:45:24Z tag=f-pad0 cpu=1 sib=31 pass=3 pad=0 rounds=7 load 2.91 7.08 9.67
+== f-pad0 pass 3 new-plain 18:45:24 load 2.91 7.08 9.67
+INV f-pad0 3 new-plain bench 44 cpu=1 sib=31 wall=17.615 user=17.608 sys=0.005 cpu_over_wall=1.000 sib_busy=0.001
+INV f-pad0 3 new-plain xbench 44 cpu=1 sib=31 wall=4.785 user=4.779 sys=0.005 cpu_over_wall=1.000 sib_busy=0.000
+INV f-pad0 3 new-plain bench 65 cpu=1 sib=31 wall=18.852 user=18.845 sys=0.005 cpu_over_wall=1.000 sib_busy=0.000
+INV f-pad0 3 new-plain xbench 65 cpu=1 sib=31 wall=4.886 user=4.881 sys=0.004 cpu_over_wall=1.000 sib_busy=0.000
+INV f-pad0 3 new-plain bench 87 cpu=1 sib=31 wall=20.176 user=20.168 sys=0.005 cpu_over_wall=1.000 sib_busy=0.000
+INV f-pad0 3 new-plain xbench 87 cpu=1 sib=31 wall=4.902 user=4.897 sys=0.004 cpu_over_wall=1.000 sib_busy=0.000
+== f-pad0 pass 3 old-plain 18:46:35 load 2.97 6.22 9.18
+INV f-pad0 3 old-plain bench 44 cpu=1 sib=31 wall=16.781 user=16.775 sys=0.004 cpu_over_wall=1.000 sib_busy=0.000
+INV f-pad0 3 old-plain xbench 44 cpu=1 sib=31 wall=4.771 user=4.769 sys=0.002 cpu_over_wall=1.000 sib_busy=0.000
+INV f-pad0 3 old-plain bench 65 cpu=1 sib=31 wall=18.876 user=18.864 sys=0.010 cpu_over_wall=1.000 sib_busy=0.000
+INV f-pad0 3 old-plain xbench 65 cpu=1 sib=31 wall=4.905 user=4.899 sys=0.005 cpu_over_wall=1.000 sib_busy=0.000
+INV f-pad0 3 old-plain bench 87 cpu=1 sib=31 wall=20.298 user=20.292 sys=0.003 cpu_over_wall=1.000 sib_busy=0.000
+INV f-pad0 3 old-plain xbench 87 cpu=1 sib=31 wall=4.954 user=4.946 sys=0.007 cpu_over_wall=1.000 sib_busy=0.000
+== f-pad0 pass 3 new-nc 18:47:46 load 2.99 5.55 8.73
+INV f-pad0 3 new-nc bench 44 cpu=1 sib=31 wall=16.333 user=16.325 sys=0.006 cpu_over_wall=1.000 sib_busy=0.001
+INV f-pad0 3 new-nc xbench 44 cpu=1 sib=31 wall=4.711 user=4.706 sys=0.005 cpu_over_wall=1.000 sib_busy=0.000
+INV f-pad0 3 new-nc bench 65 cpu=1 sib=31 wall=17.553 user=17.545 sys=0.006 cpu_over_wall=1.000 sib_busy=0.000
+INV f-pad0 3 new-nc xbench 65 cpu=1 sib=31 wall=4.803 user=4.799 sys=0.004 cpu_over_wall=1.000 sib_busy=0.000
+INV f-pad0 3 new-nc bench 87 cpu=1 sib=31 wall=18.248 user=18.240 sys=0.006 cpu_over_wall=1.000 sib_busy=0.000
+INV f-pad0 3 new-nc xbench 87 cpu=1 sib=31 wall=4.931 user=4.926 sys=0.005 cpu_over_wall=1.000 sib_busy=0.000
+== f-pad0 pass 3 old-nc 18:48:52 load 3.02 5.02 8.31
+INV f-pad0 3 old-nc bench 44 cpu=1 sib=31 wall=16.108 user=16.102 sys=0.004 cpu_over_wall=1.000 sib_busy=0.000
+INV f-pad0 3 old-nc xbench 44 cpu=1 sib=31 wall=4.756 user=4.753 sys=0.003 cpu_over_wall=1.000 sib_busy=0.000
+INV f-pad0 3 old-nc bench 65 cpu=1 sib=31 wall=17.648 user=17.638 sys=0.008 cpu_over_wall=1.000 sib_busy=0.000
+INV f-pad0 3 old-nc xbench 65 cpu=1 sib=31 wall=4.823 user=4.816 sys=0.006 cpu_over_wall=1.000 sib_busy=0.000
+INV f-pad0 3 old-nc bench 87 cpu=1 sib=31 wall=17.102 user=17.094 sys=0.006 cpu_over_wall=1.000 sib_busy=0.000
+INV f-pad0 3 old-nc xbench 87 cpu=1 sib=31 wall=4.976 user=4.968 sys=0.007 cpu_over_wall=1.000 sib_busy=0.000
+== f-pad0 pass 3 new-avx2 18:49:58 load 3.01 4.62 7.95
+INV f-pad0 3 new-avx2 bench 44 cpu=1 sib=31 wall=16.090 user=16.085 sys=0.004 cpu_over_wall=1.000 sib_busy=0.000
+INV f-pad0 3 new-avx2 xbench 44 cpu=1 sib=31 wall=4.734 user=4.729 sys=0.005 cpu_over_wall=1.000 sib_busy=0.000
+INV f-pad0 3 new-avx2 bench 65 cpu=1 sib=31 wall=16.588 user=16.581 sys=0.005 cpu_over_wall=1.000 sib_busy=0.001
+INV f-pad0 3 new-avx2 xbench 65 cpu=1 sib=31 wall=4.782 user=4.776 sys=0.005 cpu_over_wall=1.000 sib_busy=0.000
+INV f-pad0 3 new-avx2 bench 87 cpu=1 sib=31 wall=17.130 user=17.123 sys=0.006 cpu_over_wall=1.000 sib_busy=0.000
+INV f-pad0 3 new-avx2 xbench 87 cpu=1 sib=31 wall=4.913 user=4.910 sys=0.003 cpu_over_wall=1.000 sib_busy=0.000
+== f-pad0 pass 3 old-avx2 18:51:02 load 3.00 4.30 7.61
+INV f-pad0 3 old-avx2 bench 44 cpu=1 sib=31 wall=16.498 user=16.490 sys=0.006 cpu_over_wall=1.000 sib_busy=0.000
+INV f-pad0 3 old-avx2 xbench 44 cpu=1 sib=31 wall=4.713 user=4.711 sys=0.001 cpu_over_wall=1.000 sib_busy=0.000
+INV f-pad0 3 old-avx2 bench 65 cpu=1 sib=31 wall=17.124 user=17.115 sys=0.007 cpu_over_wall=1.000 sib_busy=0.000
+INV f-pad0 3 old-avx2 xbench 65 cpu=1 sib=31 wall=4.764 user=4.759 sys=0.005 cpu_over_wall=1.000 sib_busy=0.000
+INV f-pad0 3 old-avx2 bench 87 cpu=1 sib=31 wall=17.958 user=17.949 sys=0.008 cpu_over_wall=1.000 sib_busy=0.000
+INV f-pad0 3 old-avx2 xbench 87 cpu=1 sib=31 wall=4.952 user=4.945 sys=0.006 cpu_over_wall=1.000 sib_busy=0.000
+XAB PASS DONE f-pad0 3 load 3.00 4.05 7.30
+# Linux x86_64 2026-12-04T18:52:11Z tag=f-pad0 cpu=7 sib=37 pass=4 pad=0 rounds=7 load 2.76 3.98 7.26
+== f-pad0 pass 4 old-nc 18:52:11 load 2.76 3.98 7.26
+INV f-pad0 4 old-nc bench 44 cpu=7 sib=37 wall=16.093 user=16.086 sys=0.004 cpu_over_wall=1.000 sib_busy=0.001
+INV f-pad0 4 old-nc xbench 44 cpu=7 sib=37 wall=4.754 user=4.749 sys=0.004 cpu_over_wall=1.000 sib_busy=0.000
+INV f-pad0 4 old-nc bench 65 cpu=7 sib=37 wall=17.808 user=17.791 sys=0.006 cpu_over_wall=0.999 sib_busy=0.025
+INV f-pad0 4 old-nc xbench 65 cpu=7 sib=37 wall=4.822 user=4.815 sys=0.006 cpu_over_wall=1.000 sib_busy=0.000
+INV f-pad0 4 old-nc bench 87 cpu=7 sib=37 wall=17.395 user=17.364 sys=0.007 cpu_over_wall=0.999 sib_busy=0.213
+INV f-pad0 4 old-nc xbench 87 cpu=7 sib=37 wall=4.982 user=4.970 sys=0.006 cpu_over_wall=0.999 sib_busy=0.000
+== f-pad0 pass 4 new-nc 18:53:17 load 7.06 5.00 7.39
+INV f-pad0 4 new-nc bench 44 cpu=7 sib=37 wall=16.330 user=16.324 sys=0.004 cpu_over_wall=1.000 sib_busy=0.000
+INV f-pad0 4 new-nc xbench 44 cpu=7 sib=37 wall=4.763 user=4.759 sys=0.004 cpu_over_wall=1.000 sib_busy=0.000
+INV f-pad0 4 new-nc bench 65 cpu=7 sib=37 wall=17.508 user=17.499 sys=0.007 cpu_over_wall=1.000 sib_busy=0.095
+INV f-pad0 4 new-nc xbench 65 cpu=7 sib=37 wall=4.813 user=4.807 sys=0.005 cpu_over_wall=1.000 sib_busy=0.234
+INV f-pad0 4 new-nc bench 87 cpu=7 sib=37 wall=18.263 user=18.251 sys=0.007 cpu_over_wall=1.000 sib_busy=0.003
+INV f-pad0 4 new-nc xbench 87 cpu=7 sib=37 wall=4.944 user=4.938 sys=0.005 cpu_over_wall=1.000 sib_busy=0.000
+== f-pad0 pass 4 old-avx2 18:54:24 load 8.14 5.75 7.48
+INV f-pad0 4 old-avx2 bench 44 cpu=7 sib=37 wall=16.503 user=16.495 sys=0.004 cpu_over_wall=1.000 sib_busy=0.000
+INV f-pad0 4 old-avx2 xbench 44 cpu=7 sib=37 wall=4.865 user=4.857 sys=0.005 cpu_over_wall=0.999 sib_busy=0.100
+INV f-pad0 4 old-avx2 bench 65 cpu=7 sib=37 wall=17.289 user=17.276 sys=0.009 cpu_over_wall=1.000 sib_busy=0.170
+INV f-pad0 4 old-avx2 xbench 65 cpu=7 sib=37 wall=4.798 user=4.792 sys=0.006 cpu_over_wall=1.000 sib_busy=0.000
+INV f-pad0 4 old-avx2 bench 87 cpu=7 sib=37 wall=17.975 user=17.966 sys=0.007 cpu_over_wall=1.000 sib_busy=0.000
+INV f-pad0 4 old-avx2 xbench 87 cpu=7 sib=37 wall=4.935 user=4.930 sys=0.005 cpu_over_wall=1.000 sib_busy=0.000
+== f-pad0 pass 4 new-avx2 18:55:30 load 4.82 5.24 7.19
+INV f-pad0 4 new-avx2 bench 44 cpu=7 sib=37 wall=16.147 user=16.140 sys=0.005 cpu_over_wall=1.000 sib_busy=0.000
+INV f-pad0 4 new-avx2 xbench 44 cpu=7 sib=37 wall=4.714 user=4.711 sys=0.002 cpu_over_wall=1.000 sib_busy=0.000
+INV f-pad0 4 new-avx2 bench 65 cpu=7 sib=37 wall=16.589 user=16.583 sys=0.005 cpu_over_wall=1.000 sib_busy=0.000
+INV f-pad0 4 new-avx2 xbench 65 cpu=7 sib=37 wall=4.794 user=4.790 sys=0.003 cpu_over_wall=1.000 sib_busy=0.000
+INV f-pad0 4 new-avx2 bench 87 cpu=7 sib=37 wall=17.102 user=17.093 sys=0.008 cpu_over_wall=1.000 sib_busy=0.000
+INV f-pad0 4 new-avx2 xbench 87 cpu=7 sib=37 wall=4.892 user=4.887 sys=0.004 cpu_over_wall=1.000 sib_busy=0.000
+== f-pad0 pass 4 old-plain 18:56:34 load 3.61 4.80 6.90
+INV f-pad0 4 old-plain bench 44 cpu=7 sib=37 wall=16.767 user=16.759 sys=0.005 cpu_over_wall=1.000 sib_busy=0.054
+INV f-pad0 4 old-plain xbench 44 cpu=7 sib=37 wall=4.771 user=4.763 sys=0.007 cpu_over_wall=1.000 sib_busy=0.000
+INV f-pad0 4 old-plain bench 65 cpu=7 sib=37 wall=18.894 user=18.884 sys=0.008 cpu_over_wall=1.000 sib_busy=0.000
+INV f-pad0 4 old-plain xbench 65 cpu=7 sib=37 wall=4.899 user=4.895 sys=0.003 cpu_over_wall=1.000 sib_busy=0.000
+INV f-pad0 4 old-plain bench 87 cpu=7 sib=37 wall=20.308 user=20.298 sys=0.008 cpu_over_wall=1.000 sib_busy=0.000
+INV f-pad0 4 old-plain xbench 87 cpu=7 sib=37 wall=4.937 user=4.931 sys=0.005 cpu_over_wall=1.000 sib_busy=0.000
+== f-pad0 pass 4 new-plain 18:57:45 load 3.25 4.45 6.62
+INV f-pad0 4 new-plain bench 44 cpu=7 sib=37 wall=17.571 user=17.562 sys=0.007 cpu_over_wall=1.000 sib_busy=0.000
+INV f-pad0 4 new-plain xbench 44 cpu=7 sib=37 wall=4.758 user=4.753 sys=0.004 cpu_over_wall=1.000 sib_busy=0.000
+INV f-pad0 4 new-plain bench 65 cpu=7 sib=37 wall=18.851 user=18.842 sys=0.007 cpu_over_wall=1.000 sib_busy=0.000
+INV f-pad0 4 new-plain xbench 65 cpu=7 sib=37 wall=4.872 user=4.866 sys=0.006 cpu_over_wall=1.000 sib_busy=0.000
+INV f-pad0 4 new-plain bench 87 cpu=7 sib=37 wall=20.155 user=20.146 sys=0.008 cpu_over_wall=1.000 sib_busy=0.000
+INV f-pad0 4 new-plain xbench 87 cpu=7 sib=37 wall=4.924 user=4.917 sys=0.007 cpu_over_wall=1.000 sib_busy=0.000
+XAB PASS DONE f-pad0 4 load 2.97 4.10 6.33
+# Linux x86_64 2026-12-04T18:58:59Z tag=f-pad0 cpu=1 sib=31 pass=5 pad=0 rounds=7 load 2.97 4.10 6.33
+== f-pad0 pass 5 new-avx2 18:58:59 load 2.97 4.10 6.33
+INV f-pad0 5 new-avx2 bench 44 cpu=1 sib=31 wall=16.148 user=16.140 sys=0.006 cpu_over_wall=1.000 sib_busy=0.000
+INV f-pad0 5 new-avx2 xbench 44 cpu=1 sib=31 wall=4.715 user=4.712 sys=0.003 cpu_over_wall=1.000 sib_busy=0.000
+INV f-pad0 5 new-avx2 bench 65 cpu=1 sib=31 wall=16.583 user=16.576 sys=0.005 cpu_over_wall=1.000 sib_busy=0.000
+INV f-pad0 5 new-avx2 xbench 65 cpu=1 sib=31 wall=4.792 user=4.787 sys=0.005 cpu_over_wall=1.000 sib_busy=0.000
+INV f-pad0 5 new-avx2 bench 87 cpu=1 sib=31 wall=17.138 user=17.130 sys=0.006 cpu_over_wall=1.000 sib_busy=0.001
+INV f-pad0 5 new-avx2 xbench 87 cpu=1 sib=31 wall=4.911 user=4.905 sys=0.006 cpu_over_wall=1.000 sib_busy=0.000
+== f-pad0 pass 5 old-avx2 19:00:04 load 2.99 3.89 6.11
+INV f-pad0 5 old-avx2 bench 44 cpu=1 sib=31 wall=16.414 user=16.407 sys=0.005 cpu_over_wall=1.000 sib_busy=0.000
+INV f-pad0 5 old-avx2 xbench 44 cpu=1 sib=31 wall=4.715 user=4.710 sys=0.005 cpu_over_wall=1.000 sib_busy=0.000
+INV f-pad0 5 old-avx2 bench 65 cpu=1 sib=31 wall=17.115 user=17.108 sys=0.004 cpu_over_wall=1.000 sib_busy=0.000
+INV f-pad0 5 old-avx2 xbench 65 cpu=1 sib=31 wall=4.799 user=4.795 sys=0.003 cpu_over_wall=1.000 sib_busy=0.000
+INV f-pad0 5 old-avx2 bench 87 cpu=1 sib=31 wall=17.965 user=17.953 sys=0.009 cpu_over_wall=1.000 sib_busy=0.000
+INV f-pad0 5 old-avx2 xbench 87 cpu=1 sib=31 wall=4.951 user=4.945 sys=0.005 cpu_over_wall=1.000 sib_busy=0.000
+== f-pad0 pass 5 new-plain 19:01:10 load 3.00 3.71 5.89
+INV f-pad0 5 new-plain bench 44 cpu=1 sib=31 wall=17.603 user=17.594 sys=0.007 cpu_over_wall=1.000 sib_busy=0.000
+INV f-pad0 5 new-plain xbench 44 cpu=1 sib=31 wall=4.753 user=4.748 sys=0.005 cpu_over_wall=1.000 sib_busy=0.000
+INV f-pad0 5 new-plain bench 65 cpu=1 sib=31 wall=18.841 user=18.833 sys=0.006 cpu_over_wall=1.000 sib_busy=0.000
+INV f-pad0 5 new-plain xbench 65 cpu=1 sib=31 wall=4.872 user=4.868 sys=0.003 cpu_over_wall=1.000 sib_busy=0.000
+INV f-pad0 5 new-plain bench 87 cpu=1 sib=31 wall=20.162 user=20.154 sys=0.006 cpu_over_wall=1.000 sib_busy=0.000
+INV f-pad0 5 new-plain xbench 87 cpu=1 sib=31 wall=4.905 user=4.903 sys=0.002 cpu_over_wall=1.000 sib_busy=0.000
+== f-pad0 pass 5 old-plain 19:02:21 load 3.06 3.57 5.68
+INV f-pad0 5 old-plain bench 44 cpu=1 sib=31 wall=16.801 user=16.791 sys=0.008 cpu_over_wall=1.000 sib_busy=0.000
+INV f-pad0 5 old-plain xbench 44 cpu=1 sib=31 wall=4.765 user=4.759 sys=0.005 cpu_over_wall=1.000 sib_busy=0.000
+INV f-pad0 5 old-plain bench 65 cpu=1 sib=31 wall=18.865 user=18.856 sys=0.007 cpu_over_wall=1.000 sib_busy=0.001
+INV f-pad0 5 old-plain xbench 65 cpu=1 sib=31 wall=4.911 user=4.907 sys=0.004 cpu_over_wall=1.000 sib_busy=0.000
+INV f-pad0 5 old-plain bench 87 cpu=1 sib=31 wall=20.289 user=20.279 sys=0.008 cpu_over_wall=1.000 sib_busy=0.000
+INV f-pad0 5 old-plain xbench 87 cpu=1 sib=31 wall=4.932 user=4.928 sys=0.003 cpu_over_wall=1.000 sib_busy=0.000
+== f-pad0 pass 5 new-nc 19:03:31 load 3.01 3.44 5.47
+INV f-pad0 5 new-nc bench 44 cpu=1 sib=31 wall=16.363 user=16.355 sys=0.006 cpu_over_wall=1.000 sib_busy=0.000
+INV f-pad0 5 new-nc xbench 44 cpu=1 sib=31 wall=4.699 user=4.695 sys=0.004 cpu_over_wall=1.000 sib_busy=0.000
+INV f-pad0 5 new-nc bench 65 cpu=1 sib=31 wall=17.522 user=17.511 sys=0.009 cpu_over_wall=1.000 sib_busy=0.000
+INV f-pad0 5 new-nc xbench 65 cpu=1 sib=31 wall=4.811 user=4.806 sys=0.004 cpu_over_wall=1.000 sib_busy=0.000
+INV f-pad0 5 new-nc bench 87 cpu=1 sib=31 wall=18.221 user=18.214 sys=0.006 cpu_over_wall=1.000 sib_busy=0.001
+INV f-pad0 5 new-nc xbench 87 cpu=1 sib=31 wall=4.954 user=4.950 sys=0.004 cpu_over_wall=1.000 sib_busy=0.000
+== f-pad0 pass 5 old-nc 19:04:38 load 3.00 3.35 5.30
+INV f-pad0 5 old-nc bench 44 cpu=1 sib=31 wall=16.077 user=16.068 sys=0.007 cpu_over_wall=1.000 sib_busy=0.000
+INV f-pad0 5 old-nc xbench 44 cpu=1 sib=31 wall=4.709 user=4.702 sys=0.006 cpu_over_wall=1.000 sib_busy=0.000
+INV f-pad0 5 old-nc bench 65 cpu=1 sib=31 wall=17.633 user=17.628 sys=0.003 cpu_over_wall=1.000 sib_busy=0.000
+INV f-pad0 5 old-nc xbench 65 cpu=1 sib=31 wall=4.824 user=4.820 sys=0.003 cpu_over_wall=1.000 sib_busy=0.000
+INV f-pad0 5 old-nc bench 87 cpu=1 sib=31 wall=16.962 user=16.951 sys=0.009 cpu_over_wall=1.000 sib_busy=0.000
+INV f-pad0 5 old-nc xbench 87 cpu=1 sib=31 wall=4.976 user=4.969 sys=0.007 cpu_over_wall=1.000 sib_busy=0.000
+XAB PASS DONE f-pad0 5 load 3.10 3.31 5.15
+# Linux x86_64 2026-12-04T19:05:46Z tag=f-pad0 cpu=1 sib=31 pass=6 pad=0 rounds=7 load 2.85 3.26 5.13
+== f-pad0 pass 6 old-plain 19:05:46 load 2.85 3.26 5.13
+INV f-pad0 6 old-plain bench 44 cpu=1 sib=31 wall=16.780 user=16.769 sys=0.008 cpu_over_wall=1.000 sib_busy=0.001
+INV f-pad0 6 old-plain xbench 44 cpu=1 sib=31 wall=4.761 user=4.756 sys=0.005 cpu_over_wall=1.000 sib_busy=0.000
+INV f-pad0 6 old-plain bench 65 cpu=1 sib=31 wall=18.866 user=18.856 sys=0.008 cpu_over_wall=1.000 sib_busy=0.000
+INV f-pad0 6 old-plain xbench 65 cpu=1 sib=31 wall=4.913 user=4.908 sys=0.003 cpu_over_wall=1.000 sib_busy=0.000
+INV f-pad0 6 old-plain bench 87 cpu=1 sib=31 wall=20.291 user=20.280 sys=0.009 cpu_over_wall=1.000 sib_busy=0.000
+INV f-pad0 6 old-plain xbench 87 cpu=1 sib=31 wall=4.930 user=4.927 sys=0.003 cpu_over_wall=1.000 sib_busy=0.000
+== f-pad0 pass 6 new-plain 19:06:57 load 2.96 3.20 4.97
+INV f-pad0 6 new-plain bench 44 cpu=1 sib=31 wall=17.605 user=17.601 sys=0.003 cpu_over_wall=1.000 sib_busy=0.001
+INV f-pad0 6 new-plain xbench 44 cpu=1 sib=31 wall=4.747 user=4.744 sys=0.003 cpu_over_wall=1.000 sib_busy=0.000
+INV f-pad0 6 new-plain bench 65 cpu=1 sib=31 wall=18.850 user=18.843 sys=0.006 cpu_over_wall=1.000 sib_busy=0.002
+INV f-pad0 6 new-plain xbench 65 cpu=1 sib=31 wall=4.909 user=4.902 sys=0.006 cpu_over_wall=1.000 sib_busy=0.488
+INV f-pad0 6 new-plain bench 87 cpu=1 sib=31 wall=20.163 user=20.155 sys=0.006 cpu_over_wall=1.000 sib_busy=0.000
+INV f-pad0 6 new-plain xbench 87 cpu=1 sib=31 wall=4.921 user=4.915 sys=0.005 cpu_over_wall=1.000 sib_busy=0.000
+== f-pad0 pass 6 old-nc 19:08:08 load 7.58 4.56 5.31
+INV f-pad0 6 old-nc bench 44 cpu=1 sib=31 wall=16.108 user=16.101 sys=0.005 cpu_over_wall=1.000 sib_busy=0.002
+INV f-pad0 6 old-nc xbench 44 cpu=1 sib=31 wall=4.750 user=4.745 sys=0.004 cpu_over_wall=1.000 sib_busy=0.000
+INV f-pad0 6 old-nc bench 65 cpu=1 sib=31 wall=17.641 user=17.633 sys=0.006 cpu_over_wall=1.000 sib_busy=0.000
+INV f-pad0 6 old-nc xbench 65 cpu=1 sib=31 wall=4.814 user=4.807 sys=0.007 cpu_over_wall=1.000 sib_busy=0.000
+INV f-pad0 6 old-nc bench 87 cpu=1 sib=31 wall=17.094 user=17.088 sys=0.004 cpu_over_wall=1.000 sib_busy=0.000
+INV f-pad0 6 old-nc xbench 87 cpu=1 sib=31 wall=4.982 user=4.976 sys=0.006 cpu_over_wall=1.000 sib_busy=0.000
+== f-pad0 pass 6 new-nc 19:09:14 load 4.58 4.26 5.15
+INV f-pad0 6 new-nc bench 44 cpu=1 sib=31 wall=16.349 user=16.344 sys=0.003 cpu_over_wall=1.000 sib_busy=0.000
+INV f-pad0 6 new-nc xbench 44 cpu=1 sib=31 wall=4.747 user=4.740 sys=0.007 cpu_over_wall=1.000 sib_busy=0.000
+INV f-pad0 6 new-nc bench 65 cpu=1 sib=31 wall=17.556 user=17.549 sys=0.005 cpu_over_wall=1.000 sib_busy=0.001
+INV f-pad0 6 new-nc xbench 65 cpu=1 sib=31 wall=4.817 user=4.812 sys=0.004 cpu_over_wall=1.000 sib_busy=0.000
+INV f-pad0 6 new-nc bench 87 cpu=1 sib=31 wall=18.152 user=18.141 sys=0.009 cpu_over_wall=1.000 sib_busy=0.000
+INV f-pad0 6 new-nc xbench 87 cpu=1 sib=31 wall=4.936 user=4.931 sys=0.004 cpu_over_wall=1.000 sib_busy=0.000
+== f-pad0 pass 6 old-avx2 19:10:20 load 3.53 4.01 5.00
+INV f-pad0 6 old-avx2 bench 44 cpu=1 sib=31 wall=16.489 user=16.482 sys=0.006 cpu_over_wall=1.000 sib_busy=0.000
+INV f-pad0 6 old-avx2 xbench 44 cpu=1 sib=31 wall=4.727 user=4.724 sys=0.003 cpu_over_wall=1.000 sib_busy=0.000
+INV f-pad0 6 old-avx2 bench 65 cpu=1 sib=31 wall=17.127 user=17.116 sys=0.009 cpu_over_wall=1.000 sib_busy=0.000
+INV f-pad0 6 old-avx2 xbench 65 cpu=1 sib=31 wall=4.803 user=4.795 sys=0.007 cpu_over_wall=1.000 sib_busy=0.000
+INV f-pad0 6 old-avx2 bench 87 cpu=1 sib=31 wall=17.956 user=17.948 sys=0.006 cpu_over_wall=1.000 sib_busy=0.000
+INV f-pad0 6 old-avx2 xbench 87 cpu=1 sib=31 wall=4.939 user=4.933 sys=0.006 cpu_over_wall=1.000 sib_busy=0.000
+== f-pad0 pass 6 new-avx2 19:11:26 load 3.16 3.80 4.86
+INV f-pad0 6 new-avx2 bench 44 cpu=1 sib=31 wall=16.113 user=16.106 sys=0.006 cpu_over_wall=1.000 sib_busy=0.000
+INV f-pad0 6 new-avx2 xbench 44 cpu=1 sib=31 wall=4.714 user=4.709 sys=0.004 cpu_over_wall=1.000 sib_busy=0.000
+INV f-pad0 6 new-avx2 bench 65 cpu=1 sib=31 wall=16.592 user=16.585 sys=0.006 cpu_over_wall=1.000 sib_busy=0.000
+INV f-pad0 6 new-avx2 xbench 65 cpu=1 sib=31 wall=4.764 user=4.759 sys=0.005 cpu_over_wall=1.000 sib_busy=0.000
+INV f-pad0 6 new-avx2 bench 87 cpu=1 sib=31 wall=17.144 user=17.135 sys=0.007 cpu_over_wall=1.000 sib_busy=0.000
+INV f-pad0 6 new-avx2 xbench 87 cpu=1 sib=31 wall=4.903 user=4.897 sys=0.005 cpu_over_wall=1.000 sib_busy=0.000
+XAB PASS DONE f-pad0 6 load 3.06 3.65 4.74
+# Linux x86_64 2026-12-04T19:12:34Z tag=f-pad0 cpu=2 sib=32 pass=7 pad=0 rounds=7 load 2.81 3.59 4.71
+== f-pad0 pass 7 new-nc 19:12:34 load 2.81 3.59 4.71
+INV f-pad0 7 new-nc bench 44 cpu=2 sib=32 wall=16.368 user=16.359 sys=0.007 cpu_over_wall=1.000 sib_busy=0.000
+INV f-pad0 7 new-nc xbench 44 cpu=2 sib=32 wall=4.715 user=4.710 sys=0.005 cpu_over_wall=1.000 sib_busy=0.000
+INV f-pad0 7 new-nc bench 65 cpu=2 sib=32 wall=17.552 user=17.545 sys=0.005 cpu_over_wall=1.000 sib_busy=0.000
+INV f-pad0 7 new-nc xbench 65 cpu=2 sib=32 wall=4.798 user=4.790 sys=0.007 cpu_over_wall=1.000 sib_busy=0.000
+INV f-pad0 7 new-nc bench 87 cpu=2 sib=32 wall=18.251 user=18.245 sys=0.003 cpu_over_wall=1.000 sib_busy=0.000
+INV f-pad0 7 new-nc xbench 87 cpu=2 sib=32 wall=4.975 user=4.971 sys=0.004 cpu_over_wall=1.000 sib_busy=0.000
+== f-pad0 pass 7 old-nc 19:13:40 load 2.94 3.47 4.59
+INV f-pad0 7 old-nc bench 44 cpu=2 sib=32 wall=16.089 user=16.082 sys=0.005 cpu_over_wall=1.000 sib_busy=0.000
+INV f-pad0 7 old-nc xbench 44 cpu=2 sib=32 wall=4.742 user=4.737 sys=0.004 cpu_over_wall=1.000 sib_busy=0.000
+INV f-pad0 7 old-nc bench 65 cpu=2 sib=32 wall=17.629 user=17.620 sys=0.006 cpu_over_wall=1.000 sib_busy=0.000
+INV f-pad0 7 old-nc xbench 65 cpu=2 sib=32 wall=4.816 user=4.808 sys=0.007 cpu_over_wall=1.000 sib_busy=0.000
+INV f-pad0 7 old-nc bench 87 cpu=2 sib=32 wall=17.037 user=17.027 sys=0.008 cpu_over_wall=1.000 sib_busy=0.000
+INV f-pad0 7 old-nc xbench 87 cpu=2 sib=32 wall=4.978 user=4.975 sys=0.002 cpu_over_wall=1.000 sib_busy=0.000
+== f-pad0 pass 7 new-avx2 19:14:46 load 2.98 3.38 4.48
+INV f-pad0 7 new-avx2 bench 44 cpu=2 sib=32 wall=16.062 user=16.055 sys=0.005 cpu_over_wall=1.000 sib_busy=0.000
+INV f-pad0 7 new-avx2 xbench 44 cpu=2 sib=32 wall=4.683 user=4.676 sys=0.006 cpu_over_wall=1.000 sib_busy=0.000
+INV f-pad0 7 new-avx2 bench 65 cpu=2 sib=32 wall=16.584 user=16.578 sys=0.005 cpu_over_wall=1.000 sib_busy=0.000
+INV f-pad0 7 new-avx2 xbench 65 cpu=2 sib=32 wall=4.772 user=4.768 sys=0.004 cpu_over_wall=1.000 sib_busy=0.000
+INV f-pad0 7 new-avx2 bench 87 cpu=2 sib=32 wall=17.151 user=17.139 sys=0.010 cpu_over_wall=1.000 sib_busy=0.000
+INV f-pad0 7 new-avx2 xbench 87 cpu=2 sib=32 wall=4.915 user=4.908 sys=0.007 cpu_over_wall=1.000 sib_busy=0.000
+== f-pad0 pass 7 old-avx2 19:15:50 load 3.00 3.30 4.38
+INV f-pad0 7 old-avx2 bench 44 cpu=2 sib=32 wall=16.479 user=16.471 sys=0.005 cpu_over_wall=1.000 sib_busy=0.000
+INV f-pad0 7 old-avx2 xbench 44 cpu=2 sib=32 wall=4.729 user=4.723 sys=0.005 cpu_over_wall=1.000 sib_busy=0.000
+INV f-pad0 7 old-avx2 bench 65 cpu=2 sib=32 wall=17.143 user=17.134 sys=0.006 cpu_over_wall=1.000 sib_busy=0.000
+INV f-pad0 7 old-avx2 xbench 65 cpu=2 sib=32 wall=4.781 user=4.773 sys=0.007 cpu_over_wall=1.000 sib_busy=0.000
+INV f-pad0 7 old-avx2 bench 87 cpu=2 sib=32 wall=17.951 user=17.940 sys=0.008 cpu_over_wall=1.000 sib_busy=0.000
+INV f-pad0 7 old-avx2 xbench 87 cpu=2 sib=32 wall=4.953 user=4.945 sys=0.007 cpu_over_wall=1.000 sib_busy=0.000
+== f-pad0 pass 7 new-plain 19:16:56 load 3.08 3.27 4.29
+INV f-pad0 7 new-plain bench 44 cpu=2 sib=32 wall=17.548 user=17.541 sys=0.005 cpu_over_wall=1.000 sib_busy=0.000
+INV f-pad0 7 new-plain xbench 44 cpu=2 sib=32 wall=4.750 user=4.744 sys=0.005 cpu_over_wall=1.000 sib_busy=0.000
+INV f-pad0 7 new-plain bench 65 cpu=2 sib=32 wall=18.834 user=18.825 sys=0.007 cpu_over_wall=1.000 sib_busy=0.001
+INV f-pad0 7 new-plain xbench 65 cpu=2 sib=32 wall=4.888 user=4.883 sys=0.004 cpu_over_wall=1.000 sib_busy=0.000
+INV f-pad0 7 new-plain bench 87 cpu=2 sib=32 wall=20.156 user=20.146 sys=0.007 cpu_over_wall=1.000 sib_busy=0.000
+INV f-pad0 7 new-plain xbench 87 cpu=2 sib=32 wall=4.911 user=4.907 sys=0.003 cpu_over_wall=1.000 sib_busy=0.000
+== f-pad0 pass 7 old-plain 19:18:07 load 3.02 3.21 4.19
+INV f-pad0 7 old-plain bench 44 cpu=2 sib=32 wall=16.795 user=16.788 sys=0.005 cpu_over_wall=1.000 sib_busy=0.000
+INV f-pad0 7 old-plain xbench 44 cpu=2 sib=32 wall=4.769 user=4.764 sys=0.004 cpu_over_wall=1.000 sib_busy=0.000
+INV f-pad0 7 old-plain bench 65 cpu=2 sib=32 wall=18.874 user=18.865 sys=0.007 cpu_over_wall=1.000 sib_busy=0.000
+INV f-pad0 7 old-plain xbench 65 cpu=2 sib=32 wall=4.899 user=4.893 sys=0.005 cpu_over_wall=1.000 sib_busy=0.000
+INV f-pad0 7 old-plain bench 87 cpu=2 sib=32 wall=20.268 user=20.259 sys=0.007 cpu_over_wall=1.000 sib_busy=0.000
+INV f-pad0 7 old-plain xbench 87 cpu=2 sib=32 wall=4.930 user=4.925 sys=0.005 cpu_over_wall=1.000 sib_busy=0.000
+XAB PASS DONE f-pad0 7 load 3.00 3.16 4.10
+# Linux x86_64 2026-12-04T19:19:21Z tag=f-pad0 cpu=1 sib=31 pass=8 pad=0 rounds=7 load 2.76 3.11 4.08
+== f-pad0 pass 8 old-avx2 19:19:21 load 2.76 3.11 4.08
+INV f-pad0 8 old-avx2 bench 44 cpu=1 sib=31 wall=16.452 user=16.441 sys=0.009 cpu_over_wall=1.000 sib_busy=0.000
+INV f-pad0 8 old-avx2 xbench 44 cpu=1 sib=31 wall=4.713 user=4.707 sys=0.005 cpu_over_wall=1.000 sib_busy=0.002
+INV f-pad0 8 old-avx2 bench 65 cpu=1 sib=31 wall=17.112 user=17.103 sys=0.007 cpu_over_wall=1.000 sib_busy=0.000
+INV f-pad0 8 old-avx2 xbench 65 cpu=1 sib=31 wall=4.804 user=4.802 sys=0.002 cpu_over_wall=1.000 sib_busy=0.000
+INV f-pad0 8 old-avx2 bench 87 cpu=1 sib=31 wall=17.894 user=17.886 sys=0.006 cpu_over_wall=1.000 sib_busy=0.000
+INV f-pad0 8 old-avx2 xbench 87 cpu=1 sib=31 wall=4.970 user=4.962 sys=0.008 cpu_over_wall=1.000 sib_busy=0.000
+== f-pad0 pass 8 new-avx2 19:20:27 load 2.92 3.08 4.00
+INV f-pad0 8 new-avx2 bench 44 cpu=1 sib=31 wall=16.089 user=16.081 sys=0.006 cpu_over_wall=1.000 sib_busy=0.000
+INV f-pad0 8 new-avx2 xbench 44 cpu=1 sib=31 wall=4.636 user=4.634 sys=0.002 cpu_over_wall=1.000 sib_busy=0.000
+INV f-pad0 8 new-avx2 bench 65 cpu=1 sib=31 wall=16.544 user=16.537 sys=0.005 cpu_over_wall=1.000 sib_busy=0.000
+INV f-pad0 8 new-avx2 xbench 65 cpu=1 sib=31 wall=4.759 user=4.755 sys=0.003 cpu_over_wall=1.000 sib_busy=0.000
+INV f-pad0 8 new-avx2 bench 87 cpu=1 sib=31 wall=17.147 user=17.139 sys=0.007 cpu_over_wall=1.000 sib_busy=0.000
+INV f-pad0 8 new-avx2 xbench 87 cpu=1 sib=31 wall=4.898 user=4.892 sys=0.006 cpu_over_wall=1.000 sib_busy=0.000
+== f-pad0 pass 8 old-plain 19:21:32 load 2.98 3.06 3.93
+INV f-pad0 8 old-plain bench 44 cpu=1 sib=31 wall=16.777 user=16.771 sys=0.004 cpu_over_wall=1.000 sib_busy=0.000
+INV f-pad0 8 old-plain xbench 44 cpu=1 sib=31 wall=4.773 user=4.771 sys=0.001 cpu_over_wall=1.000 sib_busy=0.000
+INV f-pad0 8 old-plain bench 65 cpu=1 sib=31 wall=18.866 user=18.854 sys=0.010 cpu_over_wall=1.000 sib_busy=0.001
+INV f-pad0 8 old-plain xbench 65 cpu=1 sib=31 wall=4.891 user=4.886 sys=0.005 cpu_over_wall=1.000 sib_busy=0.000
+INV f-pad0 8 old-plain bench 87 cpu=1 sib=31 wall=20.296 user=20.285 sys=0.008 cpu_over_wall=1.000 sib_busy=0.000
+INV f-pad0 8 old-plain xbench 87 cpu=1 sib=31 wall=4.936 user=4.932 sys=0.004 cpu_over_wall=1.000 sib_busy=0.000
+== f-pad0 pass 8 new-plain 19:22:42 load 2.99 3.05 3.86
+INV f-pad0 8 new-plain bench 44 cpu=1 sib=31 wall=17.590 user=17.582 sys=0.006 cpu_over_wall=1.000 sib_busy=0.000
+INV f-pad0 8 new-plain xbench 44 cpu=1 sib=31 wall=4.749 user=4.743 sys=0.005 cpu_over_wall=1.000 sib_busy=0.000
+INV f-pad0 8 new-plain bench 65 cpu=1 sib=31 wall=18.842 user=18.834 sys=0.005 cpu_over_wall=1.000 sib_busy=0.000
+INV f-pad0 8 new-plain xbench 65 cpu=1 sib=31 wall=4.881 user=4.878 sys=0.003 cpu_over_wall=1.000 sib_busy=0.000
+INV f-pad0 8 new-plain bench 87 cpu=1 sib=31 wall=20.158 user=20.151 sys=0.005 cpu_over_wall=1.000 sib_busy=0.000
+INV f-pad0 8 new-plain xbench 87 cpu=1 sib=31 wall=4.908 user=4.905 sys=0.003 cpu_over_wall=1.000 sib_busy=0.000
+== f-pad0 pass 8 old-nc 19:23:53 load 3.28 3.10 3.82
+INV f-pad0 8 old-nc bench 44 cpu=1 sib=31 wall=16.094 user=16.087 sys=0.005 cpu_over_wall=1.000 sib_busy=0.000
+INV f-pad0 8 old-nc xbench 44 cpu=1 sib=31 wall=4.735 user=4.730 sys=0.004 cpu_over_wall=1.000 sib_busy=0.000
+INV f-pad0 8 old-nc bench 65 cpu=1 sib=31 wall=17.646 user=17.638 sys=0.006 cpu_over_wall=1.000 sib_busy=0.000
+INV f-pad0 8 old-nc xbench 65 cpu=1 sib=31 wall=4.799 user=4.792 sys=0.006 cpu_over_wall=1.000 sib_busy=0.000
+INV f-pad0 8 old-nc bench 87 cpu=1 sib=31 wall=17.038 user=17.025 sys=0.011 cpu_over_wall=1.000 sib_busy=0.000
+INV f-pad0 8 old-nc xbench 87 cpu=1 sib=31 wall=4.977 user=4.972 sys=0.004 cpu_over_wall=1.000 sib_busy=0.000
+== f-pad0 pass 8 new-nc 19:24:59 load 3.09 3.08 3.76
+INV f-pad0 8 new-nc bench 44 cpu=1 sib=31 wall=16.340 user=16.334 sys=0.004 cpu_over_wall=1.000 sib_busy=0.000
+INV f-pad0 8 new-nc xbench 44 cpu=1 sib=31 wall=4.755 user=4.750 sys=0.004 cpu_over_wall=1.000 sib_busy=0.000
+INV f-pad0 8 new-nc bench 65 cpu=1 sib=31 wall=17.530 user=17.519 sys=0.008 cpu_over_wall=1.000 sib_busy=0.001
+INV f-pad0 8 new-nc xbench 65 cpu=1 sib=31 wall=4.803 user=4.801 sys=0.001 cpu_over_wall=1.000 sib_busy=0.000
+INV f-pad0 8 new-nc bench 87 cpu=1 sib=31 wall=18.226 user=18.215 sys=0.008 cpu_over_wall=1.000 sib_busy=0.000
+INV f-pad0 8 new-nc xbench 87 cpu=1 sib=31 wall=4.965 user=4.955 sys=0.009 cpu_over_wall=1.000 sib_busy=0.000
+XAB PASS DONE f-pad0 8 load 3.03 3.06 3.70
+# Linux x86_64 2026-12-04T19:26:08Z tag=f-pad0 cpu=4 sib=34 pass=9 pad=0 rounds=7 load 2.79 3.01 3.68
+== f-pad0 pass 9 new-plain 19:26:09 load 2.79 3.01 3.68
+INV f-pad0 9 new-plain bench 44 cpu=4 sib=34 wall=17.613 user=17.606 sys=0.006 cpu_over_wall=1.000 sib_busy=0.000
+INV f-pad0 9 new-plain xbench 44 cpu=4 sib=34 wall=4.746 user=4.742 sys=0.004 cpu_over_wall=1.000 sib_busy=0.000
+INV f-pad0 9 new-plain bench 65 cpu=4 sib=34 wall=18.829 user=18.823 sys=0.005 cpu_over_wall=1.000 sib_busy=0.001
+INV f-pad0 9 new-plain xbench 65 cpu=4 sib=34 wall=4.879 user=4.873 sys=0.006 cpu_over_wall=1.000 sib_busy=0.000
+INV f-pad0 9 new-plain bench 87 cpu=4 sib=34 wall=20.150 user=20.142 sys=0.008 cpu_over_wall=1.000 sib_busy=0.000
+INV f-pad0 9 new-plain xbench 87 cpu=4 sib=34 wall=4.896 user=4.891 sys=0.005 cpu_over_wall=1.000 sib_busy=0.000
+== f-pad0 pass 9 old-plain 19:27:20 load 2.94 3.00 3.63
+INV f-pad0 9 old-plain bench 44 cpu=4 sib=34 wall=16.766 user=16.758 sys=0.007 cpu_over_wall=1.000 sib_busy=0.000
+INV f-pad0 9 old-plain xbench 44 cpu=4 sib=34 wall=4.768 user=4.760 sys=0.007 cpu_over_wall=1.000 sib_busy=0.000
+INV f-pad0 9 old-plain bench 65 cpu=4 sib=34 wall=18.856 user=18.850 sys=0.005 cpu_over_wall=1.000 sib_busy=0.000
+INV f-pad0 9 old-plain xbench 65 cpu=4 sib=34 wall=4.901 user=4.894 sys=0.006 cpu_over_wall=1.000 sib_busy=0.000
+INV f-pad0 9 old-plain bench 87 cpu=4 sib=34 wall=20.276 user=20.267 sys=0.008 cpu_over_wall=1.000 sib_busy=0.000
+INV f-pad0 9 old-plain xbench 87 cpu=4 sib=34 wall=4.934 user=4.929 sys=0.004 cpu_over_wall=1.000 sib_busy=0.000
+== f-pad0 pass 9 new-nc 19:28:30 load 2.98 3.00 3.58
+INV f-pad0 9 new-nc bench 44 cpu=4 sib=34 wall=16.341 user=16.332 sys=0.008 cpu_over_wall=1.000 sib_busy=0.000
+INV f-pad0 9 new-nc xbench 44 cpu=4 sib=34 wall=4.716 user=4.713 sys=0.003 cpu_over_wall=1.000 sib_busy=0.000
+INV f-pad0 9 new-nc bench 65 cpu=4 sib=34 wall=17.536 user=17.532 sys=0.003 cpu_over_wall=1.000 sib_busy=0.000
+INV f-pad0 9 new-nc xbench 65 cpu=4 sib=34 wall=4.801 user=4.795 sys=0.006 cpu_over_wall=1.000 sib_busy=0.002
+INV f-pad0 9 new-nc bench 87 cpu=4 sib=34 wall=18.202 user=18.193 sys=0.009 cpu_over_wall=1.000 sib_busy=0.000
+INV f-pad0 9 new-nc xbench 87 cpu=4 sib=34 wall=4.936 user=4.930 sys=0.006 cpu_over_wall=1.000 sib_busy=0.000
+== f-pad0 pass 9 old-nc 19:29:37 load 3.00 3.00 3.54
+INV f-pad0 9 old-nc bench 44 cpu=4 sib=34 wall=16.101 user=16.096 sys=0.005 cpu_over_wall=1.000 sib_busy=0.000
+INV f-pad0 9 old-nc xbench 44 cpu=4 sib=34 wall=4.729 user=4.722 sys=0.007 cpu_over_wall=1.000 sib_busy=0.000
+INV f-pad0 9 old-nc bench 65 cpu=4 sib=34 wall=17.617 user=17.610 sys=0.006 cpu_over_wall=1.000 sib_busy=0.000
+INV f-pad0 9 old-nc xbench 65 cpu=4 sib=34 wall=4.820 user=4.816 sys=0.004 cpu_over_wall=1.000 sib_busy=0.000
+INV f-pad0 9 old-nc bench 87 cpu=4 sib=34 wall=17.051 user=17.043 sys=0.007 cpu_over_wall=1.000 sib_busy=0.000
+INV f-pad0 9 old-nc xbench 87 cpu=4 sib=34 wall=4.976 user=4.972 sys=0.004 cpu_over_wall=1.000 sib_busy=0.000
+== f-pad0 pass 9 new-avx2 19:30:42 load 3.00 3.00 3.50
+INV f-pad0 9 new-avx2 bench 44 cpu=4 sib=34 wall=16.099 user=16.092 sys=0.006 cpu_over_wall=1.000 sib_busy=0.000
+INV f-pad0 9 new-avx2 xbench 44 cpu=4 sib=34 wall=4.696 user=4.690 sys=0.006 cpu_over_wall=1.000 sib_busy=0.000
+INV f-pad0 9 new-avx2 bench 65 cpu=4 sib=34 wall=16.591 user=16.585 sys=0.006 cpu_over_wall=1.000 sib_busy=0.000
+INV f-pad0 9 new-avx2 xbench 65 cpu=4 sib=34 wall=4.770 user=4.766 sys=0.004 cpu_over_wall=1.000 sib_busy=0.000
+INV f-pad0 9 new-avx2 bench 87 cpu=4 sib=34 wall=17.158 user=17.149 sys=0.008 cpu_over_wall=1.000 sib_busy=0.000
+INV f-pad0 9 new-avx2 xbench 87 cpu=4 sib=34 wall=4.899 user=4.894 sys=0.004 cpu_over_wall=1.000 sib_busy=0.000
+== f-pad0 pass 9 old-avx2 19:31:46 load 3.00 3.00 3.46
+INV f-pad0 9 old-avx2 bench 44 cpu=4 sib=34 wall=16.467 user=16.461 sys=0.005 cpu_over_wall=1.000 sib_busy=0.001
+INV f-pad0 9 old-avx2 xbench 44 cpu=4 sib=34 wall=4.725 user=4.721 sys=0.004 cpu_over_wall=1.000 sib_busy=0.000
+INV f-pad0 9 old-avx2 bench 65 cpu=4 sib=34 wall=17.112 user=17.105 sys=0.007 cpu_over_wall=1.000 sib_busy=0.000
+INV f-pad0 9 old-avx2 xbench 65 cpu=4 sib=34 wall=4.797 user=4.792 sys=0.004 cpu_over_wall=1.000 sib_busy=0.000
+INV f-pad0 9 old-avx2 bench 87 cpu=4 sib=34 wall=17.956 user=17.949 sys=0.006 cpu_over_wall=1.000 sib_busy=0.001
+INV f-pad0 9 old-avx2 xbench 87 cpu=4 sib=34 wall=4.932 user=4.926 sys=0.006 cpu_over_wall=1.000 sib_busy=0.000
+XAB PASS DONE f-pad0 9 load 3.00 3.00 3.43
+# Linux x86_64 2026-12-04T19:32:56Z tag=f-pad0 cpu=1 sib=31 pass=10 pad=0 rounds=7 load 3.00 3.00 3.43
+== f-pad0 pass 10 old-nc 19:32:56 load 3.00 3.00 3.43
+INV f-pad0 10 old-nc bench 44 cpu=1 sib=31 wall=16.109 user=16.102 sys=0.005 cpu_over_wall=1.000 sib_busy=0.000
+INV f-pad0 10 old-nc xbench 44 cpu=1 sib=31 wall=4.763 user=4.758 sys=0.004 cpu_over_wall=1.000 sib_busy=0.000
+INV f-pad0 10 old-nc bench 65 cpu=1 sib=31 wall=17.632 user=17.625 sys=0.005 cpu_over_wall=1.000 sib_busy=0.000
+INV f-pad0 10 old-nc xbench 65 cpu=1 sib=31 wall=4.810 user=4.805 sys=0.004 cpu_over_wall=1.000 sib_busy=0.000
+INV f-pad0 10 old-nc bench 87 cpu=1 sib=31 wall=17.037 user=17.028 sys=0.006 cpu_over_wall=1.000 sib_busy=0.001
+INV f-pad0 10 old-nc xbench 87 cpu=1 sib=31 wall=4.973 user=4.967 sys=0.005 cpu_over_wall=1.000 sib_busy=0.000
+== f-pad0 pass 10 new-nc 19:34:01 load 3.04 3.01 3.40
+INV f-pad0 10 new-nc bench 44 cpu=1 sib=31 wall=16.338 user=16.331 sys=0.006 cpu_over_wall=1.000 sib_busy=0.000
+INV f-pad0 10 new-nc xbench 44 cpu=1 sib=31 wall=4.696 user=4.690 sys=0.005 cpu_over_wall=1.000 sib_busy=0.000
+INV f-pad0 10 new-nc bench 65 cpu=1 sib=31 wall=17.536 user=17.529 sys=0.005 cpu_over_wall=1.000 sib_busy=0.000
+INV f-pad0 10 new-nc xbench 65 cpu=1 sib=31 wall=4.802 user=4.797 sys=0.005 cpu_over_wall=1.000 sib_busy=0.000
+INV f-pad0 10 new-nc bench 87 cpu=1 sib=31 wall=18.203 user=18.196 sys=0.006 cpu_over_wall=1.000 sib_busy=0.000
+INV f-pad0 10 new-nc xbench 87 cpu=1 sib=31 wall=4.930 user=4.925 sys=0.005 cpu_over_wall=1.000 sib_busy=0.000
+== f-pad0 pass 10 old-avx2 19:35:08 load 3.01 3.01 3.37
+INV f-pad0 10 old-avx2 bench 44 cpu=1 sib=31 wall=16.462 user=16.455 sys=0.005 cpu_over_wall=1.000 sib_busy=0.000
+INV f-pad0 10 old-avx2 xbench 44 cpu=1 sib=31 wall=4.712 user=4.707 sys=0.004 cpu_over_wall=1.000 sib_busy=0.000
+INV f-pad0 10 old-avx2 bench 65 cpu=1 sib=31 wall=17.114 user=17.108 sys=0.005 cpu_over_wall=1.000 sib_busy=0.000
+INV f-pad0 10 old-avx2 xbench 65 cpu=1 sib=31 wall=4.795 user=4.791 sys=0.004 cpu_over_wall=1.000 sib_busy=0.000
+INV f-pad0 10 old-avx2 bench 87 cpu=1 sib=31 wall=17.953 user=17.947 sys=0.005 cpu_over_wall=1.000 sib_busy=0.000
+INV f-pad0 10 old-avx2 xbench 87 cpu=1 sib=31 wall=4.950 user=4.940 sys=0.009 cpu_over_wall=1.000 sib_busy=0.000
+== f-pad0 pass 10 new-avx2 19:36:14 load 3.00 3.00 3.34
+INV f-pad0 10 new-avx2 bench 44 cpu=1 sib=31 wall=16.099 user=16.092 sys=0.005 cpu_over_wall=1.000 sib_busy=0.000
+INV f-pad0 10 new-avx2 xbench 44 cpu=1 sib=31 wall=4.732 user=4.728 sys=0.004 cpu_over_wall=1.000 sib_busy=0.000
+INV f-pad0 10 new-avx2 bench 65 cpu=1 sib=31 wall=16.590 user=16.581 sys=0.007 cpu_over_wall=1.000 sib_busy=0.000
+INV f-pad0 10 new-avx2 xbench 65 cpu=1 sib=31 wall=4.778 user=4.774 sys=0.003 cpu_over_wall=1.000 sib_busy=0.000
+INV f-pad0 10 new-avx2 bench 87 cpu=1 sib=31 wall=17.148 user=17.139 sys=0.007 cpu_over_wall=1.000 sib_busy=0.000
+INV f-pad0 10 new-avx2 xbench 87 cpu=1 sib=31 wall=4.899 user=4.894 sys=0.005 cpu_over_wall=1.000 sib_busy=0.000
+== f-pad0 pass 10 old-plain 19:37:18 load 3.00 3.00 3.31
+INV f-pad0 10 old-plain bench 44 cpu=1 sib=31 wall=16.790 user=16.786 sys=0.002 cpu_over_wall=1.000 sib_busy=0.000
+INV f-pad0 10 old-plain xbench 44 cpu=1 sib=31 wall=4.771 user=4.767 sys=0.003 cpu_over_wall=1.000 sib_busy=0.000
+INV f-pad0 10 old-plain bench 65 cpu=1 sib=31 wall=18.872 user=18.863 sys=0.007 cpu_over_wall=1.000 sib_busy=0.000
+INV f-pad0 10 old-plain xbench 65 cpu=1 sib=31 wall=4.911 user=4.906 sys=0.004 cpu_over_wall=1.000 sib_busy=0.000
+INV f-pad0 10 old-plain bench 87 cpu=1 sib=31 wall=20.285 user=20.278 sys=0.005 cpu_over_wall=1.000 sib_busy=0.000
+INV f-pad0 10 old-plain xbench 87 cpu=1 sib=31 wall=4.934 user=4.928 sys=0.005 cpu_over_wall=1.000 sib_busy=0.000
+== f-pad0 pass 10 new-plain 19:38:29 load 3.07 3.02 3.29
+INV f-pad0 10 new-plain bench 44 cpu=1 sib=31 wall=17.587 user=17.578 sys=0.006 cpu_over_wall=1.000 sib_busy=0.000
+INV f-pad0 10 new-plain xbench 44 cpu=1 sib=31 wall=4.715 user=4.712 sys=0.003 cpu_over_wall=1.000 sib_busy=0.000
+INV f-pad0 10 new-plain bench 65 cpu=1 sib=31 wall=18.850 user=18.843 sys=0.005 cpu_over_wall=1.000 sib_busy=0.000
+INV f-pad0 10 new-plain xbench 65 cpu=1 sib=31 wall=4.880 user=4.873 sys=0.006 cpu_over_wall=1.000 sib_busy=0.000
+INV f-pad0 10 new-plain bench 87 cpu=1 sib=31 wall=20.169 user=20.164 sys=0.003 cpu_over_wall=1.000 sib_busy=0.000
+INV f-pad0 10 new-plain xbench 87 cpu=1 sib=31 wall=4.917 user=4.911 sys=0.006 cpu_over_wall=1.000 sib_busy=0.000
+XAB PASS DONE f-pad0 10 load 3.02 3.01 3.27
+# Linux x86_64 2026-12-04T19:39:44Z tag=f-pad0 cpu=1 sib=31 pass=11 pad=0 rounds=7 load 2.78 2.96 3.25
+== f-pad0 pass 11 new-avx2 19:39:44 load 2.78 2.96 3.25
+INV f-pad0 11 new-avx2 bench 44 cpu=1 sib=31 wall=16.091 user=16.084 sys=0.005 cpu_over_wall=1.000 sib_busy=0.000
+INV f-pad0 11 new-avx2 xbench 44 cpu=1 sib=31 wall=4.687 user=4.682 sys=0.005 cpu_over_wall=1.000 sib_busy=0.000
+INV f-pad0 11 new-avx2 bench 65 cpu=1 sib=31 wall=16.608 user=16.603 sys=0.003 cpu_over_wall=1.000 sib_busy=0.000
+INV f-pad0 11 new-avx2 xbench 65 cpu=1 sib=31 wall=4.766 user=4.760 sys=0.005 cpu_over_wall=1.000 sib_busy=0.000
+INV f-pad0 11 new-avx2 bench 87 cpu=1 sib=31 wall=17.134 user=17.127 sys=0.005 cpu_over_wall=1.000 sib_busy=0.000
+INV f-pad0 11 new-avx2 xbench 87 cpu=1 sib=31 wall=4.907 user=4.901 sys=0.006 cpu_over_wall=1.000 sib_busy=0.000
+== f-pad0 pass 11 old-avx2 19:40:48 load 2.93 2.97 3.23
+INV f-pad0 11 old-avx2 bench 44 cpu=1 sib=31 wall=16.516 user=16.508 sys=0.006 cpu_over_wall=1.000 sib_busy=0.000
+INV f-pad0 11 old-avx2 xbench 44 cpu=1 sib=31 wall=4.711 user=4.707 sys=0.004 cpu_over_wall=1.000 sib_busy=0.000
+INV f-pad0 11 old-avx2 bench 65 cpu=1 sib=31 wall=17.120 user=17.116 sys=0.003 cpu_over_wall=1.000 sib_busy=0.000
+INV f-pad0 11 old-avx2 xbench 65 cpu=1 sib=31 wall=4.789 user=4.787 sys=0.002 cpu_over_wall=1.000 sib_busy=0.000
+INV f-pad0 11 old-avx2 bench 87 cpu=1 sib=31 wall=17.974 user=17.968 sys=0.004 cpu_over_wall=1.000 sib_busy=0.000
+INV f-pad0 11 old-avx2 xbench 87 cpu=1 sib=31 wall=4.953 user=4.943 sys=0.009 cpu_over_wall=1.000 sib_busy=0.000
+== f-pad0 pass 11 new-plain 19:41:54 load 2.98 2.98 3.21
+INV f-pad0 11 new-plain bench 44 cpu=1 sib=31 wall=17.580 user=17.572 sys=0.006 cpu_over_wall=1.000 sib_busy=0.000
+INV f-pad0 11 new-plain xbench 44 cpu=1 sib=31 wall=4.745 user=4.742 sys=0.003 cpu_over_wall=1.000 sib_busy=0.000
+INV f-pad0 11 new-plain bench 65 cpu=1 sib=31 wall=18.842 user=18.833 sys=0.007 cpu_over_wall=1.000 sib_busy=0.000
+INV f-pad0 11 new-plain xbench 65 cpu=1 sib=31 wall=4.881 user=4.877 sys=0.003 cpu_over_wall=1.000 sib_busy=0.000
+INV f-pad0 11 new-plain bench 87 cpu=1 sib=31 wall=20.149 user=20.139 sys=0.008 cpu_over_wall=1.000 sib_busy=0.000
+INV f-pad0 11 new-plain xbench 87 cpu=1 sib=31 wall=4.911 user=4.906 sys=0.005 cpu_over_wall=1.000 sib_busy=0.000
+== f-pad0 pass 11 old-plain 19:43:05 load 3.00 2.98 3.19
+INV f-pad0 11 old-plain bench 44 cpu=1 sib=31 wall=16.793 user=16.787 sys=0.004 cpu_over_wall=1.000 sib_busy=0.000
+INV f-pad0 11 old-plain xbench 44 cpu=1 sib=31 wall=4.764 user=4.761 sys=0.002 cpu_over_wall=1.000 sib_busy=0.000
+INV f-pad0 11 old-plain bench 65 cpu=1 sib=31 wall=18.871 user=18.861 sys=0.008 cpu_over_wall=1.000 sib_busy=0.001
+INV f-pad0 11 old-plain xbench 65 cpu=1 sib=31 wall=4.897 user=4.892 sys=0.004 cpu_over_wall=1.000 sib_busy=0.000
+INV f-pad0 11 old-plain bench 87 cpu=1 sib=31 wall=20.290 user=20.279 sys=0.009 cpu_over_wall=1.000 sib_busy=0.000
+INV f-pad0 11 old-plain xbench 87 cpu=1 sib=31 wall=4.953 user=4.945 sys=0.007 cpu_over_wall=1.000 sib_busy=0.000
+== f-pad0 pass 11 new-nc 19:44:16 load 3.00 2.99 3.17
+INV f-pad0 11 new-nc bench 44 cpu=1 sib=31 wall=16.338 user=16.330 sys=0.006 cpu_over_wall=1.000 sib_busy=0.000
+INV f-pad0 11 new-nc xbench 44 cpu=1 sib=31 wall=4.715 user=4.712 sys=0.003 cpu_over_wall=1.000 sib_busy=0.000
+INV f-pad0 11 new-nc bench 65 cpu=1 sib=31 wall=17.508 user=17.501 sys=0.005 cpu_over_wall=1.000 sib_busy=0.000
+INV f-pad0 11 new-nc xbench 65 cpu=1 sib=31 wall=4.802 user=4.798 sys=0.003 cpu_over_wall=1.000 sib_busy=0.000
+INV f-pad0 11 new-nc bench 87 cpu=1 sib=31 wall=18.141 user=18.133 sys=0.006 cpu_over_wall=1.000 sib_busy=0.000
+INV f-pad0 11 new-nc xbench 87 cpu=1 sib=31 wall=4.928 user=4.920 sys=0.007 cpu_over_wall=1.000 sib_busy=0.000
+== f-pad0 pass 11 old-nc 19:45:22 load 3.00 3.00 3.16
+INV f-pad0 11 old-nc bench 44 cpu=1 sib=31 wall=16.092 user=16.088 sys=0.003 cpu_over_wall=1.000 sib_busy=0.000
+INV f-pad0 11 old-nc xbench 44 cpu=1 sib=31 wall=4.765 user=4.763 sys=0.002 cpu_over_wall=1.000 sib_busy=0.000
+INV f-pad0 11 old-nc bench 65 cpu=1 sib=31 wall=17.650 user=17.645 sys=0.003 cpu_over_wall=1.000 sib_busy=0.000
+INV f-pad0 11 old-nc xbench 65 cpu=1 sib=31 wall=4.829 user=4.824 sys=0.005 cpu_over_wall=1.000 sib_busy=0.000
+INV f-pad0 11 old-nc bench 87 cpu=1 sib=31 wall=17.032 user=17.025 sys=0.006 cpu_over_wall=1.000 sib_busy=0.000
+INV f-pad0 11 old-nc xbench 87 cpu=1 sib=31 wall=4.991 user=4.987 sys=0.004 cpu_over_wall=1.000 sib_busy=0.000
+XAB PASS DONE f-pad0 11 load 3.00 3.00 3.15
+# Linux x86_64 2026-12-04T19:46:31Z tag=f-pad0 cpu=1 sib=31 pass=12 pad=0 rounds=7 load 2.76 2.95 3.13
+== f-pad0 pass 12 old-plain 19:46:31 load 2.76 2.95 3.13
+INV f-pad0 12 old-plain bench 44 cpu=1 sib=31 wall=16.795 user=16.788 sys=0.007 cpu_over_wall=1.000 sib_busy=0.001
+INV f-pad0 12 old-plain xbench 44 cpu=1 sib=31 wall=4.762 user=4.757 sys=0.005 cpu_over_wall=1.000 sib_busy=0.000
+INV f-pad0 12 old-plain bench 65 cpu=1 sib=31 wall=18.879 user=18.872 sys=0.007 cpu_over_wall=1.000 sib_busy=0.000
+INV f-pad0 12 old-plain xbench 65 cpu=1 sib=31 wall=4.900 user=4.896 sys=0.004 cpu_over_wall=1.000 sib_busy=0.000
+INV f-pad0 12 old-plain bench 87 cpu=1 sib=31 wall=20.285 user=20.277 sys=0.007 cpu_over_wall=1.000 sib_busy=0.000
+INV f-pad0 12 old-plain xbench 87 cpu=1 sib=31 wall=4.935 user=4.929 sys=0.006 cpu_over_wall=1.000 sib_busy=0.000
+== f-pad0 pass 12 new-plain 19:47:42 load 2.93 2.96 3.12
+INV f-pad0 12 new-plain bench 44 cpu=1 sib=31 wall=17.589 user=17.583 sys=0.005 cpu_over_wall=1.000 sib_busy=0.000
+INV f-pad0 12 new-plain xbench 44 cpu=1 sib=31 wall=4.776 user=4.770 sys=0.006 cpu_over_wall=1.000 sib_busy=0.000
+INV f-pad0 12 new-plain bench 65 cpu=1 sib=31 wall=18.836 user=18.824 sys=0.010 cpu_over_wall=1.000 sib_busy=0.000
+INV f-pad0 12 new-plain xbench 65 cpu=1 sib=31 wall=4.890 user=4.884 sys=0.006 cpu_over_wall=1.000 sib_busy=0.000
+INV f-pad0 12 new-plain bench 87 cpu=1 sib=31 wall=20.150 user=20.144 sys=0.005 cpu_over_wall=1.000 sib_busy=0.000
+INV f-pad0 12 new-plain xbench 87 cpu=1 sib=31 wall=4.922 user=4.917 sys=0.004 cpu_over_wall=1.000 sib_busy=0.000
+== f-pad0 pass 12 old-nc 19:48:53 load 2.98 2.97 3.10
+INV f-pad0 12 old-nc bench 44 cpu=1 sib=31 wall=16.120 user=16.113 sys=0.006 cpu_over_wall=1.000 sib_busy=0.001
+INV f-pad0 12 old-nc xbench 44 cpu=1 sib=31 wall=4.801 user=4.797 sys=0.003 cpu_over_wall=1.000 sib_busy=0.027
+INV f-pad0 12 old-nc bench 65 cpu=1 sib=31 wall=17.651 user=17.644 sys=0.006 cpu_over_wall=1.000 sib_busy=0.008
+INV f-pad0 12 old-nc xbench 65 cpu=1 sib=31 wall=4.604 user=4.511 sys=0.005 cpu_over_wall=0.981 sib_busy=0.520
+INV f-pad0 12 old-nc bench 87 cpu=1 sib=31 wall=17.103 user=17.095 sys=0.006 cpu_over_wall=1.000 sib_busy=0.099
+INV f-pad0 12 old-nc xbench 87 cpu=1 sib=31 wall=4.977 user=4.973 sys=0.004 cpu_over_wall=1.000 sib_busy=0.000
+== f-pad0 pass 12 new-nc 19:49:59 load 8.68 4.64 3.66
+INV f-pad0 12 new-nc bench 44 cpu=1 sib=31 wall=16.057 user=16.049 sys=0.006 cpu_over_wall=1.000 sib_busy=0.014
+INV f-pad0 12 new-nc xbench 44 cpu=1 sib=31 wall=4.738 user=4.733 sys=0.004 cpu_over_wall=1.000 sib_busy=0.000
+INV f-pad0 12 new-nc bench 65 cpu=1 sib=31 wall=17.536 user=17.531 sys=0.003 cpu_over_wall=1.000 sib_busy=0.000
+INV f-pad0 12 new-nc xbench 65 cpu=1 sib=31 wall=4.786 user=4.778 sys=0.007 cpu_over_wall=1.000 sib_busy=0.000
+INV f-pad0 12 new-nc bench 87 cpu=1 sib=31 wall=18.237 user=18.228 sys=0.007 cpu_over_wall=1.000 sib_busy=0.000
+INV f-pad0 12 new-nc xbench 87 cpu=1 sib=31 wall=4.930 user=4.922 sys=0.007 cpu_over_wall=1.000 sib_busy=0.000
+== f-pad0 pass 12 old-avx2 19:51:05 load 5.40 4.46 3.67
+INV f-pad0 12 old-avx2 bench 44 cpu=1 sib=31 wall=16.489 user=16.483 sys=0.005 cpu_over_wall=1.000 sib_busy=0.002
+INV f-pad0 12 old-avx2 xbench 44 cpu=1 sib=31 wall=4.715 user=4.712 sys=0.002 cpu_over_wall=1.000 sib_busy=0.000
+INV f-pad0 12 old-avx2 bench 65 cpu=1 sib=31 wall=17.138 user=17.130 sys=0.006 cpu_over_wall=1.000 sib_busy=0.001
+INV f-pad0 12 old-avx2 xbench 65 cpu=1 sib=31 wall=4.796 user=4.789 sys=0.005 cpu_over_wall=1.000 sib_busy=0.000
+INV f-pad0 12 old-avx2 bench 87 cpu=1 sib=31 wall=18.075 user=17.993 sys=0.016 cpu_over_wall=0.996 sib_busy=0.022
+INV f-pad0 12 old-avx2 xbench 87 cpu=1 sib=31 wall=4.954 user=4.947 sys=0.006 cpu_over_wall=1.000 sib_busy=0.000
+== f-pad0 pass 12 new-avx2 19:52:11 load 4.95 4.54 3.75
+INV f-pad0 12 new-avx2 bench 44 cpu=1 sib=31 wall=16.070 user=16.063 sys=0.005 cpu_over_wall=1.000 sib_busy=0.000
+INV f-pad0 12 new-avx2 xbench 44 cpu=1 sib=31 wall=4.684 user=4.679 sys=0.004 cpu_over_wall=1.000 sib_busy=0.000
+INV f-pad0 12 new-avx2 bench 65 cpu=1 sib=31 wall=16.583 user=16.571 sys=0.010 cpu_over_wall=1.000 sib_busy=0.000
+INV f-pad0 12 new-avx2 xbench 65 cpu=1 sib=31 wall=4.769 user=4.767 sys=0.002 cpu_over_wall=1.000 sib_busy=0.000
+INV f-pad0 12 new-avx2 bench 87 cpu=1 sib=31 wall=17.166 user=17.155 sys=0.009 cpu_over_wall=1.000 sib_busy=0.000
+INV f-pad0 12 new-avx2 xbench 87 cpu=1 sib=31 wall=4.907 user=4.897 sys=0.009 cpu_over_wall=1.000 sib_busy=0.000
+XAB PASS DONE f-pad0 12 load 3.66 4.23 3.70

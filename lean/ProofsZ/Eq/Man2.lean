@@ -36,7 +36,7 @@ theorem ZEq.keygen.pk_check : @ImplZ.keygen.pk_check = @Impl.keygen.pk_check := 
 theorem ZEq.keygen.pk_from_sk : @ImplZ.keygen.pk_from_sk = @Impl.keygen.pk_from_sk := by
   funext K L p sk pk
   unfold ImplZ.keygen.pk_from_sk Impl.keygen.pk_from_sk
-  rw [ZEq.encode.sk_is_well_formed, ZEq.encode.sk_decode_into, ZEq.sampling.expand_a, ZEq.keygen.pk_check]
+  rw [ZEq.encode.sk_is_well_formed, ZEq.encode.sk_decode_into, ZEq.sampling.expand_a_hat_into, ZEq.keygen.pk_check]
   simp only [ImplZ.keygen.wipe_decoded, ImplZ.wipe.wipe_bytes, ImplZ.wipe.wipe_vec, bind_tc_ok]
   congr 1
   funext b
@@ -88,7 +88,7 @@ theorem ZEq.keygen.keygen_internal : @ImplZ.keygen.keygen_internal = @Impl.keyge
   funext K L p xi pk sk
   unfold ImplZ.keygen.keygen_internal Impl.keygen.keygen_internal
   rewrite [ZEq.keccak.Shake.shake256, ZEq.keccak.Shake.absorb, ZEq.keccak.Shake.finalize, ZEq.keccak.Shake.squeeze,
-    ZEq.keygen.keygen_internal_loop0, ZEq.keygen.keygen_internal_loop1, ZEq.sampling.expand_a, ZEq.encode.pk_encode,
+    ZEq.keygen.keygen_internal_loop0, ZEq.keygen.keygen_internal_loop1, ZEq.sampling.expand_a_hat_into, ZEq.encode.pk_encode,
     ZEq.encode.sk_encode]
   simp only [ZEq.sampling.expand_s_into, ZEq.keygen.compute_t_into, ZEq.keygen.vec_power2round_into,
     ImplZ.keygen.wipe_keygen, ImplZ.keccak.Shake.wipe, ImplZ.wipe.wipe_bytes, ImplZ.wipe.wipe_vec, bind_tc_ok,
@@ -98,7 +98,7 @@ theorem ZEq.keygen.keygen_internal : @ImplZ.keygen.keygen_internal = @Impl.keyge
 theorem ZEq.sign.prepare_sk_into : @ImplZ.sign.prepare_sk_into = @Impl.sign.prepare_sk_into := by
   funext K L p sk out
   unfold ImplZ.sign.prepare_sk_into Impl.sign.prepare_sk_into
-  rewrite [ZEq.encode.sk_decode_into, ZEq.ntt.ntt_vec_into, ZEq.sampling.expand_a]
+  rewrite [ZEq.encode.sk_decode_into, ZEq.ntt.ntt_vec_into, ZEq.sampling.expand_a_hat_into]
   simp only [ImplZ.sign.wipe_decoded, ImplZ.wipe.wipe_bytes, ImplZ.wipe.wipe_vec, bind_tc_ok]
   all_goals rfl
 

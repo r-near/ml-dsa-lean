@@ -27,7 +27,7 @@ use ml_dsa_lean::api::{stack_clear_bytes as nb, uncleared as raw};
 use std::hint::black_box;
 use std::mem::MaybeUninit;
 
-/// Bytes painted and read back: more than the deepest clearing frame (`signing_key_87`, about 520 KB).
+/// Bytes painted and read back: more than the deepest clearing frame (`signing_key_87`, about 438 KB).
 const SCAN: usize = 1 << 20;
 /// Bytes at the bottom of the window that `scan`'s own frame may use on some builds (its `Vec` header at opt-level 1).
 const SKIP: usize = 64;

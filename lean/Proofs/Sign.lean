@@ -2,6 +2,7 @@ import Spec.MLDSA
 import Proofs.StdParams
 import Proofs.EncodeKeys
 import Proofs.SampleA
+import Proofs.ExpandA4
 import Proofs.SampleBall
 import Proofs.ExpandMask
 import Proofs.NTTOps
@@ -1104,7 +1105,8 @@ theorem prepare_sk_into_spec {ip : Impl.params.Params} {K L : Usize} {sp : Spec.
   intro s2_hat hs2h
   refine WP.spec_bind (ntt_vec_into_spec key.t0 out.t0_hat _ ht0.repr) ?_
   intro t0_hat ht0h
-  refine WP.spec_bind (expand_a_spec sp K L hK hL key.rho Â F1 (by rw [hrho]; exact hA)) ?_
+  refine WP.spec_bind (expand_a_hat_into_spec sp K L hK hL hstd.ell_pos hstd.k_le_8 hstd.kl_lt key.rho Â F1
+    (by rw [hrho]; exact hA) _) ?_
   intro a_hat hAh
   simp only [WP.spec_ok]
   exact ⟨hAh, hs1h, hs2h, ht0h, hkey, htr⟩

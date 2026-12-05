@@ -1,0 +1,2189 @@
+mbx[savings]: has quietly disposed of 11.4 TiB logical of build leftovers. nobody saw anything.
+=== building x86_64-unknown-linux-gnu (default)
+    Finished `release` profile [optimized + debuginfo] target(s) in 17.38s
+=== building thumbv7em-none-eabi (default)
+    Finished `release` profile [optimized + debuginfo] target(s) in 16.51s
+=== building riscv32imac-unknown-none-elf (default)
+    Finished `release` profile [optimized + debuginfo] target(s) in 13.78s
+=== building wasm32-unknown-unknown (default)
+    Finished `release` profile [optimized + debuginfo] target(s) in 14.41s
+=== building the dynamic harness with stack sizes (default)
+    Finished `release` profile [optimized + debuginfo] target(s) in 6.26s
+--- dynamic symbols bound by the std harness (GOT calls in its disassembly go to these)
+      1 _ITM_deregisterTMCloneTable       1 _ITM_registerTMCloneTable       1 _Unwind_Backtrace       1 _Unwind_GetDataRelBase       1 _Unwind_GetIP       1 _Unwind_GetIPInfo       1 _Unwind_GetLanguageSpecificData       1 _Unwind_GetRegionStart       1 _Unwind_GetTextRelBase       1 _Unwind_Resume       1 _Unwind_SetGR       1 _Unwind_SetIP       2 __cxa_finalize       1 __cxa_thread_atexit_impl       1 __errno_location       1 __gmon_start__       1 __libc_start_main       1 __xpg_strerror_r       1 abort       1 bcmp       1 calloc       1 close       1 dl_iterate_phdr       1 dlsym       1 dup       1 fcntl       1 free       1 fstat64       1 getauxval       1 getcwd       1 getenv       1 gettid       1 lseek64       1 malloc       1 memcpy       1 memmove       1 memset       1 mmap64       1 mprotect       1 munmap       1 open64       1 pause       1 poll       1 posix_memalign       1 pthread_attr_destroy       1 pthread_attr_getguardsize       1 pthread_attr_getstack       1 pthread_attr_init       1 pthread_attr_setstacksize       1 pthread_create       1 pthread_getattr_np       1 pthread_join       1 pthread_key_create       1 pthread_key_delete       1 pthread_self       1 pthread_setname_np       1 pthread_setspecific       1 read       1 readlink       1 realloc       1 realpath       1 sigaction       1 sigaltstack       1 signal       1 stat64       1 statx       1 strlen       1 syscall       1 sysconf       1 write       1 writev 
+
+################ [default] x86_64-unknown-linux-gnu
+| root | worst case (bytes) | without panic paths (bytes) | own frame | chain (frame sizes, outermost first) |
+|---|---|---|---|---|
+| keygen_44 | 64216 | 64216 | 3920 | api::keygen_44 3912 > keygen::keygen_internal::<..> 47848 > keygen::compute_t::<..> 10296 > ntt::matrix_vector_ntt_into::<..> 2120 > memset 0 |
+| keygen_65 | 98056 | 98056 | 6032 | api::keygen_65 6024 > keygen::keygen_internal::<..> 75480 > keygen::compute_t::<..> 14392 > ntt::matrix_vector_ntt_into::<..> 2120 > memset 0 |
+| keygen_87 | 142568 | 142568 | 7536 | api::keygen_87 7528 > keygen::keygen_internal::<..> 114472 > keygen::vec_power2round::<..> 20536 > memset 0 |
+| pk_from_sk_44 | 61496 | 61496 | 1360 | api::pk_from_sk_44 1352 > keygen::pk_from_sk::<..> 47688 > keygen::compute_t::<..> 10296 > ntt::matrix_vector_ntt_into::<..> 2120 > memset 0 |
+| pk_from_sk_65 | 93992 | 93992 | 2000 | api::pk_from_sk_65 1992 > keygen::pk_from_sk::<..> 75448 > keygen::compute_t::<..> 14392 > ntt::matrix_vector_ntt_into::<..> 2120 > memset 0 |
+| pk_from_sk_87 | 142600 | 142600 | 2640 | api::pk_from_sk_87 2632 > keygen::pk_from_sk::<..> 119400 > keygen::vec_power2round::<..> 20536 > memset 0 |
+| sign_44 | 99344 | 99344 | 3008 | api::sign_44 3000 > sign::sign_internal::<..> 42312 > sign::sign_prepared_internal::<..> 51784 > sampling::expand_mask::<..> 2008 > <..> 40 > keccak::keccak_f1600 152 |
+| sign_65 | 140176 | 140176 | 3904 | api::sign_65 3896 > sign::sign_internal::<..> 66888 > sign::sign_prepared_internal::<..> 67144 > sampling::expand_mask::<..> 2008 > <..> 40 > keccak::keccak_f1600 152 |
+| sign_87 | 209120 | 209120 | 5216 | api::sign_87 5208 > sign::sign_internal::<..> 105800 > sign::sign_prepared_internal::<..> 95864 > sampling::expand_mask::<..> 2008 > <..> 40 > keccak::keccak_f1600 152 |
+| sign_internal_44 | 98816 | 98816 | 2480 | api::sign_internal_44 2472 > sign::sign_internal::<..> 42312 > sign::sign_prepared_internal::<..> 51784 > sampling::expand_mask::<..> 2008 > <..> 40 > keccak::keccak_f1600 152 |
+| sign_internal_65 | 139648 | 139648 | 3376 | api::sign_internal_65 3368 > sign::sign_internal::<..> 66888 > sign::sign_prepared_internal::<..> 67144 > sampling::expand_mask::<..> 2008 > <..> 40 > keccak::keccak_f1600 152 |
+| sign_internal_87 | 208592 | 208592 | 4688 | api::sign_internal_87 4680 > sign::sign_internal::<..> 105800 > sign::sign_prepared_internal::<..> 95864 > sampling::expand_mask::<..> 2008 > <..> 40 > keccak::keccak_f1600 152 |
+| sign_internal_prepared_44 | 56496 | 56496 | 2480 | api::sign_internal_prepared_44 2472 > sign::sign_prepared_internal::<..> 51784 > sampling::expand_mask::<..> 2008 > <..> 40 > keccak::keccak_f1600 152 |
+| sign_internal_prepared_65 | 72752 | 72752 | 3376 | api::sign_internal_prepared_65 3368 > sign::sign_prepared_internal::<..> 67144 > sampling::expand_mask::<..> 2008 > <..> 40 > keccak::keccak_f1600 152 |
+| sign_internal_prepared_87 | 102784 | 102784 | 4688 | api::sign_internal_prepared_87 4680 > sign::sign_prepared_internal::<..> 95864 > sampling::expand_mask::<..> 2008 > <..> 40 > keccak::keccak_f1600 152 |
+| sign_prepared_44 | 57024 | 57024 | 3008 | api::sign_prepared_44 3000 > sign::sign_prepared_internal::<..> 51784 > sampling::expand_mask::<..> 2008 > <..> 40 > keccak::keccak_f1600 152 |
+| sign_prepared_65 | 73280 | 73280 | 3904 | api::sign_prepared_65 3896 > sign::sign_prepared_internal::<..> 67144 > sampling::expand_mask::<..> 2008 > <..> 40 > keccak::keccak_f1600 152 |
+| sign_prepared_87 | 103312 | 103312 | 5216 | api::sign_prepared_87 5208 > sign::sign_prepared_internal::<..> 95864 > sampling::expand_mask::<..> 2008 > <..> 40 > keccak::keccak_f1600 152 |
+| signing_key_44 | 59200 | 59200 | 28800 | api::signing_key_44 28792 > sign::prepare_sk_into::<..> 28856 > sampling::expand_a::<..> 1368 > keccak::keccak_f1600 152 |
+| signing_key_65 | 98112 | 98112 | 48256 | api::signing_key_65 48248 > sign::prepare_sk_into::<..> 48312 > sampling::expand_a::<..> 1368 > keccak::keccak_f1600 152 |
+| signing_key_87 | 163648 | 163648 | 81024 | api::signing_key_87 81016 > sign::prepare_sk_into::<..> 81080 > sampling::expand_a::<..> 1368 > keccak::keccak_f1600 152 |
+| sk_is_well_formed_44 | 2320 | 2208 | 8 | api::sk_is_well_formed_44 0 > encode::sk_is_well_formed::<..> 2184 > memset 0 |
+| sk_is_well_formed_65 | 2320 | 2208 | 8 | api::sk_is_well_formed_65 0 > encode::sk_is_well_formed::<..> 2184 > memset 0 |
+| sk_is_well_formed_87 | 2320 | 2208 | 8 | api::sk_is_well_formed_87 0 > encode::sk_is_well_formed::<..> 2184 > memset 0 |
+| verify_44 | 64232 | 64120 | 53568 | api::verify_44 53560 > encode::sig_decode::<..> 9448 > encode::unpack_signed 1080 > memset 0 |
+| verify_65 | 89816 | 89704 | 76608 | api::verify_65 76600 > encode::sig_decode::<..> 11992 > encode::unpack_signed 1080 > memset 0 |
+| verify_87 | 131848 | 131736 | 114016 | api::verify_87 114008 > encode::sig_decode::<..> 16616 > encode::unpack_signed 1080 > memset 0 |
+| verify_internal_44 | 63944 | 63832 | 53280 | api::verify_internal_44 53272 > encode::sig_decode::<..> 9448 > encode::unpack_signed 1080 > memset 0 |
+| verify_internal_65 | 89528 | 89416 | 76320 | api::verify_internal_65 76312 > encode::sig_decode::<..> 11992 > encode::unpack_signed 1080 > memset 0 |
+| verify_internal_87 | 131528 | 131416 | 113696 | api::verify_internal_87 113688 > encode::sig_decode::<..> 16616 > encode::unpack_signed 1080 > memset 0 |
+| verify_internal_prepared_44 | 30856 | 30744 | 20192 | api::verify_internal_prepared_44 20184 > encode::sig_decode::<..> 9448 > encode::unpack_signed 1080 > memset 0 |
+| verify_internal_prepared_65 | 38008 | 37896 | 24800 | api::verify_internal_prepared_65 24792 > encode::sig_decode::<..> 11992 > encode::unpack_signed 1080 > memset 0 |
+| verify_internal_prepared_87 | 49288 | 49176 | 31456 | api::verify_internal_prepared_87 31448 > encode::sig_decode::<..> 16616 > encode::unpack_signed 1080 > memset 0 |
+| verify_prepared_44 | 31144 | 31032 | 20480 | api::verify_prepared_44 20472 > encode::sig_decode::<..> 9448 > encode::unpack_signed 1080 > memset 0 |
+| verify_prepared_65 | 38296 | 38184 | 25088 | api::verify_prepared_65 25080 > encode::sig_decode::<..> 11992 > encode::unpack_signed 1080 > memset 0 |
+| verify_prepared_87 | 49576 | 49464 | 31744 | api::verify_prepared_87 31736 > encode::sig_decode::<..> 16616 > encode::unpack_signed 1080 > memset 0 |
+| verifying_key_44 | 49688 | 49576 | 44352 | api::verifying_key_44 44344 > encode::pk_decode::<..> 5208 > memset 0 |
+| verifying_key_65 | 74296 | 74184 | 66912 | api::verifying_key_65 66904 > encode::pk_decode::<..> 7256 > memset 0 |
+| verifying_key_87 | 111032 | 110920 | 101600 | api::verifying_key_87 101592 > encode::pk_decode::<..> 9304 > memset 0 |
+
+Frames of at least 1024 bytes among functions reachable from the api roots:
+
+| function | frame (bytes) |
+|---|---|
+| ml_dsa_lean::keygen::pk_from_sk::<8, 7> | 119400 |
+| ml_dsa_lean::keygen::keygen_internal::<8, 7> | 114472 |
+| ml_dsa_lean::api::verify_87 | 114008 |
+| ml_dsa_lean::api::verify_internal_87 | 113688 |
+| ml_dsa_lean::sign::sign_internal::<8, 7> | 105800 |
+| ml_dsa_lean::api::verifying_key_87 | 101592 |
+| ml_dsa_lean::sign::sign_prepared_internal::<8, 7> | 95864 |
+| ml_dsa_lean::sign::prepare_sk_into::<8, 7> | 81080 |
+| ml_dsa_lean::api::signing_key_87 | 81016 |
+| ml_dsa_lean::api::verify_65 | 76600 |
+| ml_dsa_lean::api::verify_internal_65 | 76312 |
+| ml_dsa_lean::keygen::keygen_internal::<6, 5> | 75480 |
+| ml_dsa_lean::keygen::pk_from_sk::<6, 5> | 75448 |
+| ml_dsa_lean::sign::sign_prepared_internal::<6, 5> | 67144 |
+| ml_dsa_lean::api::verifying_key_65 | 66904 |
+| ml_dsa_lean::sign::sign_internal::<6, 5> | 66888 |
+| ml_dsa_lean::api::verify_44 | 53560 |
+| ml_dsa_lean::api::verify_internal_44 | 53272 |
+| ml_dsa_lean::sign::sign_prepared_internal::<4, 4> | 51784 |
+| ml_dsa_lean::sign::prepare_sk_into::<6, 5> | 48312 |
+| ml_dsa_lean::api::signing_key_65 | 48248 |
+| ml_dsa_lean::keygen::keygen_internal::<4, 4> | 47848 |
+| ml_dsa_lean::keygen::pk_from_sk::<4, 4> | 47688 |
+| ml_dsa_lean::api::verifying_key_44 | 44344 |
+| ml_dsa_lean::sign::sign_internal::<4, 4> | 42312 |
+| ml_dsa_lean::api::verify_prepared_87 | 31736 |
+| ml_dsa_lean::api::verify_internal_prepared_87 | 31448 |
+| ml_dsa_lean::sign::prepare_sk_into::<4, 4> | 28856 |
+| ml_dsa_lean::api::signing_key_44 | 28792 |
+| ml_dsa_lean::api::verify_prepared_65 | 25080 |
+| ml_dsa_lean::api::verify_internal_prepared_65 | 24792 |
+| ml_dsa_lean::keygen::vec_power2round::<8> | 20536 |
+| ml_dsa_lean::api::verify_prepared_44 | 20472 |
+| ml_dsa_lean::api::verify_internal_prepared_44 | 20184 |
+| ml_dsa_lean::encode::sig_decode::<8, 7> | 16616 |
+| ml_dsa_lean::sampling::expand_s::<8, 7> | 16504 |
+| ml_dsa_lean::keygen::compute_t::<6, 5> | 14392 |
+| ml_dsa_lean::sampling::expand_s::<6, 5> | 12408 |
+| ml_dsa_lean::encode::sig_decode::<6, 5> | 11992 |
+| ml_dsa_lean::keygen::compute_t::<8, 7> | 11368 |
+| ml_dsa_lean::keygen::compute_t::<4, 4> | 10296 |
+| ml_dsa_lean::encode::sig_decode::<4, 4> | 9448 |
+| ml_dsa_lean::sampling::expand_s::<4, 4> | 9336 |
+| ml_dsa_lean::encode::pk_decode::<8> | 9304 |
+| ml_dsa_lean::api::keygen_87 | 7528 |
+| ml_dsa_lean::encode::pk_decode::<6> | 7256 |
+| ml_dsa_lean::api::keygen_65 | 6024 |
+| ml_dsa_lean::encode::pk_decode::<4> | 5208 |
+| ml_dsa_lean::api::sign_87 | 5208 |
+| ml_dsa_lean::api::sign_prepared_87 | 5208 |
+| ml_dsa_lean::api::sign_internal_prepared_87 | 4680 |
+| ml_dsa_lean::api::sign_internal_87 | 4680 |
+| ml_dsa_lean::api::keygen_44 | 3912 |
+| ml_dsa_lean::api::sign_65 | 3896 |
+| ml_dsa_lean::api::sign_prepared_65 | 3896 |
+| ml_dsa_lean::api::sign_internal_prepared_65 | 3368 |
+| ml_dsa_lean::api::sign_internal_65 | 3368 |
+| ml_dsa_lean::api::sign_44 | 3000 |
+| ml_dsa_lean::api::sign_prepared_44 | 3000 |
+| ml_dsa_lean::api::pk_from_sk_87 | 2632 |
+| ml_dsa_lean::api::sign_internal_prepared_44 | 2472 |
+| ml_dsa_lean::api::sign_internal_44 | 2472 |
+| ml_dsa_lean::encode::sk_is_well_formed::<8, 7> | 2184 |
+| ml_dsa_lean::encode::sk_is_well_formed::<6, 5> | 2184 |
+| ml_dsa_lean::encode::sk_is_well_formed::<4, 4> | 2184 |
+| ml_dsa_lean::ntt::matrix_vector_ntt_into::<6, 5> | 2120 |
+| ml_dsa_lean::ntt::matrix_vector_ntt_into::<4, 4> | 2120 |
+| ml_dsa_lean::sampling::expand_mask::<7> | 2008 |
+| ml_dsa_lean::sampling::expand_mask::<5> | 2008 |
+| ml_dsa_lean::sampling::expand_mask::<4> | 2008 |
+| ml_dsa_lean::api::pk_from_sk_65 | 1992 |
+| ml_dsa_lean::sampling::expand_a::<8, 7> | 1368 |
+| ml_dsa_lean::sampling::expand_a::<6, 5> | 1368 |
+| ml_dsa_lean::sampling::expand_a::<4, 4> | 1368 |
+| ml_dsa_lean::api::pk_from_sk_44 | 1352 |
+| ml_dsa_lean::encode::sk_decode_into::<8, 7> | 1144 |
+| ml_dsa_lean::encode::sk_decode_into::<4, 4> | 1144 |
+| ml_dsa_lean::encode::sig_encode::<6, 5> | 1144 |
+| ml_dsa_lean::encode::sig_encode::<4, 4> | 1144 |
+| ml_dsa_lean::encode::sk_encode::<8, 7> | 1128 |
+| ml_dsa_lean::encode::sk_decode_into::<6, 5> | 1128 |
+| ml_dsa_lean::encode::sig_encode::<8, 7> | 1128 |
+| ml_dsa_lean::encode::sk_encode::<6, 5> | 1112 |
+| ml_dsa_lean::encode::sk_encode::<4, 4> | 1112 |
+| ml_dsa_lean::ntt::scalar_vector_ntt_inverse_into::<8> | 1096 |
+| ml_dsa_lean::ntt::scalar_vector_ntt_inverse_into::<7> | 1096 |
+| ml_dsa_lean::ntt::scalar_vector_ntt_inverse_into::<6> | 1096 |
+| ml_dsa_lean::ntt::scalar_vector_ntt_inverse_into::<5> | 1096 |
+| ml_dsa_lean::ntt::scalar_vector_ntt_inverse_into::<4> | 1096 |
+| ml_dsa_lean::encode::unpack_signed | 1080 |
+
+Reachable functions with no recorded frame size (counted as 0 plus call overhead): 0
+Reachable functions containing indirect calls: 0
+Reachable functions that call themselves directly: 0
+Call-graph cycles found: 0
+Functions reachable from the api roots: 119
+################ [default] thumbv7em-none-eabi
+| root | worst case (bytes) | without panic paths (bytes) | own frame | chain (frame sizes, outermost first) |
+|---|---|---|---|---|
+| keygen_44 | 64272 | 64272 | 3912 | api::keygen_44 3912 > keygen::keygen_internal::<..> 47832 > keygen::compute_t::<..> 10312 > ntt::matrix_vector_ntt_into::<..> 2128 > __aeabi_memcpy4 16 > compiler_builtins::mem::memcpy 72 |
+| keygen_65 | 98136 | 98136 | 6024 | api::keygen_65 6024 > keygen::keygen_internal::<..> 75472 > keygen::compute_t::<..> 14416 > ntt::matrix_vector_ntt_into::<..> 2136 > __aeabi_memcpy4 16 > compiler_builtins::mem::memcpy 72 |
+| keygen_87 | 142592 | 142592 | 7528 | api::keygen_87 7528 > keygen::keygen_internal::<..> 114408 > keygen::vec_power2round::<..> 20568 > __aeabi_memcpy4 16 > compiler_builtins::mem::memcpy 72 |
+| pk_from_sk_44 | 65288 | 65288 | 1344 | api::pk_from_sk_44 1344 > keygen::pk_from_sk::<..> 51416 > keygen::compute_t::<..> 10312 > ntt::matrix_vector_ntt_into::<..> 2128 > __aeabi_memcpy4 16 > compiler_builtins::mem::memcpy 72 |
+| pk_from_sk_65 | 99736 | 99736 | 1984 | api::pk_from_sk_65 1984 > keygen::pk_from_sk::<..> 81112 > keygen::compute_t::<..> 14416 > ntt::matrix_vector_ntt_into::<..> 2136 > __aeabi_memcpy4 16 > compiler_builtins::mem::memcpy 72 |
+| pk_from_sk_87 | 137432 | 137432 | 2624 | api::pk_from_sk_87 2624 > keygen::pk_from_sk::<..> 114152 > keygen::vec_power2round::<..> 20568 > __aeabi_memcpy4 16 > compiler_builtins::mem::memcpy 72 |
+| sign_44 | 99516 | 99516 | 3000 | api::sign_44 3000 > sign::sign_internal::<..> 42272 > sign::sign_prepared_internal::<..> 51848 > sampling::expand_mask::<..> 1952 > <..> 32 > keccak::keccak_f1600 412 |
+| sign_65 | 140436 | 140436 | 3896 | api::sign_65 3896 > sign::sign_internal::<..> 66848 > sign::sign_prepared_internal::<..> 67296 > sampling::expand_mask::<..> 1952 > <..> 32 > keccak::keccak_f1600 412 |
+| sign_87 | 208444 | 208444 | 5216 | api::sign_87 5216 > sign::sign_internal::<..> 105760 > sign::sign_prepared_internal::<..> 95072 > sampling::expand_mask::<..> 1952 > <..> 32 > keccak::keccak_f1600 412 |
+| sign_internal_44 | 98996 | 98996 | 2480 | api::sign_internal_44 2480 > sign::sign_internal::<..> 42272 > sign::sign_prepared_internal::<..> 51848 > sampling::expand_mask::<..> 1952 > <..> 32 > keccak::keccak_f1600 412 |
+| sign_internal_65 | 139908 | 139908 | 3368 | api::sign_internal_65 3368 > sign::sign_internal::<..> 66848 > sign::sign_prepared_internal::<..> 67296 > sampling::expand_mask::<..> 1952 > <..> 32 > keccak::keccak_f1600 412 |
+| sign_internal_87 | 207916 | 207916 | 4688 | api::sign_internal_87 4688 > sign::sign_internal::<..> 105760 > sign::sign_prepared_internal::<..> 95072 > sampling::expand_mask::<..> 1952 > <..> 32 > keccak::keccak_f1600 412 |
+| sign_internal_prepared_44 | 56716 | 56716 | 2472 | api::sign_internal_prepared_44 2472 > sign::sign_prepared_internal::<..> 51848 > sampling::expand_mask::<..> 1952 > <..> 32 > keccak::keccak_f1600 412 |
+| sign_internal_prepared_65 | 73060 | 73060 | 3368 | api::sign_internal_prepared_65 3368 > sign::sign_prepared_internal::<..> 67296 > sampling::expand_mask::<..> 1952 > <..> 32 > keccak::keccak_f1600 412 |
+| sign_internal_prepared_87 | 102156 | 102156 | 4688 | api::sign_internal_prepared_87 4688 > sign::sign_prepared_internal::<..> 95072 > sampling::expand_mask::<..> 1952 > <..> 32 > keccak::keccak_f1600 412 |
+| sign_prepared_44 | 57244 | 57244 | 3000 | api::sign_prepared_44 3000 > sign::sign_prepared_internal::<..> 51848 > sampling::expand_mask::<..> 1952 > <..> 32 > keccak::keccak_f1600 412 |
+| sign_prepared_65 | 73580 | 73580 | 3888 | api::sign_prepared_65 3888 > sign::sign_prepared_internal::<..> 67296 > sampling::expand_mask::<..> 1952 > <..> 32 > keccak::keccak_f1600 412 |
+| sign_prepared_87 | 102676 | 102676 | 5208 | api::sign_prepared_87 5208 > sign::sign_prepared_internal::<..> 95072 > sampling::expand_mask::<..> 1952 > <..> 32 > keccak::keccak_f1600 412 |
+| signing_key_44 | 59380 | 59380 | 28792 | api::signing_key_44 28792 > sign::prepare_sk_into::<..> 28848 > sampling::expand_a::<..> 1328 > keccak::keccak_f1600 412 |
+| signing_key_65 | 98292 | 98292 | 48248 | api::signing_key_65 48248 > sign::prepare_sk_into::<..> 48304 > sampling::expand_a::<..> 1328 > keccak::keccak_f1600 412 |
+| signing_key_87 | 163836 | 163836 | 81024 | api::signing_key_87 81024 > sign::prepare_sk_into::<..> 81072 > sampling::expand_a::<..> 1328 > keccak::keccak_f1600 412 |
+| sk_is_well_formed_44 | 2224 | 2160 | 8 | api::sk_is_well_formed_44 8 > encode::sk_is_well_formed::<..> 2144 > __aeabi_memclr4 8 |
+| sk_is_well_formed_65 | 2224 | 2160 | 8 | api::sk_is_well_formed_65 8 > encode::sk_is_well_formed::<..> 2144 > __aeabi_memclr4 8 |
+| sk_is_well_formed_87 | 2224 | 2160 | 8 | api::sk_is_well_formed_87 8 > encode::sk_is_well_formed::<..> 2144 > __aeabi_memclr4 8 |
+| verify_44 | 62984 | 62920 | 52416 | api::verify_44 52416 > encode::sig_decode::<..> 9408 > encode::unpack_signed 1088 > __aeabi_memclr4 8 |
+| verify_65 | 89616 | 89552 | 76480 | api::verify_65 76480 > encode::sig_decode::<..> 11976 > encode::unpack_signed 1088 > __aeabi_memclr4 8 |
+| verify_87 | 131568 | 131504 | 113824 | api::verify_87 113824 > encode::sig_decode::<..> 16584 > encode::unpack_signed 1088 > __aeabi_memclr4 8 |
+| verify_internal_44 | 62728 | 62664 | 52160 | api::verify_internal_44 52160 > encode::sig_decode::<..> 9408 > encode::unpack_signed 1088 > __aeabi_memclr4 8 |
+| verify_internal_65 | 89360 | 89296 | 76224 | api::verify_internal_65 76224 > encode::sig_decode::<..> 11976 > encode::unpack_signed 1088 > __aeabi_memclr4 8 |
+| verify_internal_87 | 131312 | 131248 | 113568 | api::verify_internal_87 113568 > encode::sig_decode::<..> 16584 > encode::unpack_signed 1088 > __aeabi_memclr4 8 |
+| verify_internal_prepared_44 | 30824 | 30760 | 20256 | api::verify_internal_prepared_44 20256 > encode::sig_decode::<..> 9408 > encode::unpack_signed 1088 > __aeabi_memclr4 8 |
+| verify_internal_prepared_65 | 38000 | 37936 | 24864 | api::verify_internal_prepared_65 24864 > encode::sig_decode::<..> 11976 > encode::unpack_signed 1088 > __aeabi_memclr4 8 |
+| verify_internal_prepared_87 | 49264 | 49200 | 31520 | api::verify_internal_prepared_87 31520 > encode::sig_decode::<..> 16584 > encode::unpack_signed 1088 > __aeabi_memclr4 8 |
+| verify_prepared_44 | 31080 | 31016 | 20512 | api::verify_prepared_44 20512 > encode::sig_decode::<..> 9408 > encode::unpack_signed 1088 > __aeabi_memclr4 8 |
+| verify_prepared_65 | 38256 | 38192 | 25120 | api::verify_prepared_65 25120 > encode::sig_decode::<..> 11976 > encode::unpack_signed 1088 > __aeabi_memclr4 8 |
+| verify_prepared_87 | 49520 | 49456 | 31776 | api::verify_prepared_87 31776 > encode::sig_decode::<..> 16584 > encode::unpack_signed 1088 > __aeabi_memclr4 8 |
+| verifying_key_44 | 49680 | 49680 | 44288 | api::verifying_key_44 44288 > encode::pk_decode::<..> 5304 > __aeabi_memcpy4 16 > compiler_builtins::mem::memcpy 72 |
+| verifying_key_65 | 74304 | 74304 | 66848 | api::verifying_key_65 66848 > encode::pk_decode::<..> 7368 > __aeabi_memcpy4 16 > compiler_builtins::mem::memcpy 72 |
+| verifying_key_87 | 110984 | 110984 | 101472 | api::verifying_key_87 101472 > encode::pk_decode::<..> 9424 > __aeabi_memcpy4 16 > compiler_builtins::mem::memcpy 72 |
+
+Frames of at least 1024 bytes among functions reachable from the api roots:
+
+| function | frame (bytes) |
+|---|---|
+| ml_dsa_lean::keygen::keygen_internal::<8, 7> | 114408 |
+| ml_dsa_lean::keygen::pk_from_sk::<8, 7> | 114152 |
+| ml_dsa_lean::api::verify_87 | 113824 |
+| ml_dsa_lean::api::verify_internal_87 | 113568 |
+| ml_dsa_lean::sign::sign_internal::<8, 7> | 105760 |
+| ml_dsa_lean::api::verifying_key_87 | 101472 |
+| ml_dsa_lean::sign::sign_prepared_internal::<8, 7> | 95072 |
+| ml_dsa_lean::keygen::pk_from_sk::<6, 5> | 81112 |
+| ml_dsa_lean::sign::prepare_sk_into::<8, 7> | 81072 |
+| ml_dsa_lean::api::signing_key_87 | 81024 |
+| ml_dsa_lean::api::verify_65 | 76480 |
+| ml_dsa_lean::api::verify_internal_65 | 76224 |
+| ml_dsa_lean::keygen::keygen_internal::<6, 5> | 75472 |
+| ml_dsa_lean::sign::sign_prepared_internal::<6, 5> | 67296 |
+| ml_dsa_lean::sign::sign_internal::<6, 5> | 66848 |
+| ml_dsa_lean::api::verifying_key_65 | 66848 |
+| ml_dsa_lean::api::verify_44 | 52416 |
+| ml_dsa_lean::api::verify_internal_44 | 52160 |
+| ml_dsa_lean::sign::sign_prepared_internal::<4, 4> | 51848 |
+| ml_dsa_lean::keygen::pk_from_sk::<4, 4> | 51416 |
+| ml_dsa_lean::sign::prepare_sk_into::<6, 5> | 48304 |
+| ml_dsa_lean::api::signing_key_65 | 48248 |
+| ml_dsa_lean::keygen::keygen_internal::<4, 4> | 47832 |
+| ml_dsa_lean::api::verifying_key_44 | 44288 |
+| ml_dsa_lean::sign::sign_internal::<4, 4> | 42272 |
+| ml_dsa_lean::api::verify_prepared_87 | 31776 |
+| ml_dsa_lean::api::verify_internal_prepared_87 | 31520 |
+| ml_dsa_lean::sign::prepare_sk_into::<4, 4> | 28848 |
+| ml_dsa_lean::api::signing_key_44 | 28792 |
+| ml_dsa_lean::api::verify_prepared_65 | 25120 |
+| ml_dsa_lean::api::verify_internal_prepared_65 | 24864 |
+| ml_dsa_lean::keygen::vec_power2round::<8> | 20568 |
+| ml_dsa_lean::api::verify_prepared_44 | 20512 |
+| ml_dsa_lean::api::verify_internal_prepared_44 | 20256 |
+| ml_dsa_lean::encode::sig_decode::<8, 7> | 16584 |
+| ml_dsa_lean::sampling::expand_s::<8, 7> | 16488 |
+| ml_dsa_lean::keygen::compute_t::<6, 5> | 14416 |
+| ml_dsa_lean::sampling::expand_s::<6, 5> | 12392 |
+| ml_dsa_lean::encode::sig_decode::<6, 5> | 11976 |
+| ml_dsa_lean::keygen::compute_t::<8, 7> | 11360 |
+| ml_dsa_lean::keygen::compute_t::<4, 4> | 10312 |
+| ml_dsa_lean::encode::pk_decode::<8> | 9424 |
+| ml_dsa_lean::encode::sig_decode::<4, 4> | 9408 |
+| ml_dsa_lean::sampling::expand_s::<4, 4> | 9320 |
+| ml_dsa_lean::api::keygen_87 | 7528 |
+| ml_dsa_lean::encode::pk_decode::<6> | 7368 |
+| ml_dsa_lean::api::keygen_65 | 6024 |
+| ml_dsa_lean::encode::pk_decode::<4> | 5304 |
+| ml_dsa_lean::api::sign_87 | 5216 |
+| ml_dsa_lean::api::sign_prepared_87 | 5208 |
+| ml_dsa_lean::api::sign_internal_prepared_87 | 4688 |
+| ml_dsa_lean::api::sign_internal_87 | 4688 |
+| ml_dsa_lean::api::keygen_44 | 3912 |
+| ml_dsa_lean::api::sign_65 | 3896 |
+| ml_dsa_lean::api::sign_prepared_65 | 3888 |
+| ml_dsa_lean::api::sign_internal_prepared_65 | 3368 |
+| ml_dsa_lean::api::sign_internal_65 | 3368 |
+| ml_dsa_lean::api::sign_44 | 3000 |
+| ml_dsa_lean::api::sign_prepared_44 | 3000 |
+| ml_dsa_lean::api::pk_from_sk_87 | 2624 |
+| ml_dsa_lean::api::sign_internal_44 | 2480 |
+| ml_dsa_lean::api::sign_internal_prepared_44 | 2472 |
+| ml_dsa_lean::encode::sk_is_well_formed::<8, 7> | 2144 |
+| ml_dsa_lean::encode::sk_is_well_formed::<6, 5> | 2144 |
+| ml_dsa_lean::encode::sk_is_well_formed::<4, 4> | 2144 |
+| ml_dsa_lean::ntt::matrix_vector_ntt_into::<6, 5> | 2136 |
+| ml_dsa_lean::ntt::matrix_vector_ntt_into::<4, 4> | 2128 |
+| ml_dsa_lean::api::pk_from_sk_65 | 1984 |
+| ml_dsa_lean::sampling::expand_mask::<7> | 1952 |
+| ml_dsa_lean::sampling::expand_mask::<5> | 1952 |
+| ml_dsa_lean::sampling::expand_mask::<4> | 1952 |
+| ml_dsa_lean::api::pk_from_sk_44 | 1344 |
+| ml_dsa_lean::sampling::expand_a::<8, 7> | 1328 |
+| ml_dsa_lean::sampling::expand_a::<6, 5> | 1328 |
+| ml_dsa_lean::sampling::expand_a::<4, 4> | 1328 |
+| ml_dsa_lean::encode::sk_encode::<6, 5> | 1120 |
+| ml_dsa_lean::encode::sk_decode_into::<8, 7> | 1120 |
+| ml_dsa_lean::encode::sk_decode_into::<6, 5> | 1112 |
+| ml_dsa_lean::encode::sk_decode_into::<4, 4> | 1112 |
+| ml_dsa_lean::encode::sk_encode::<8, 7> | 1104 |
+| ml_dsa_lean::encode::sig_encode::<6, 5> | 1104 |
+| ml_dsa_lean::encode::sig_encode::<4, 4> | 1104 |
+| ml_dsa_lean::ntt::scalar_vector_ntt_inverse_into::<5> | 1104 |
+| ml_dsa_lean::encode::sk_encode::<4, 4> | 1096 |
+| ml_dsa_lean::encode::sig_encode::<8, 7> | 1096 |
+| ml_dsa_lean::ntt::scalar_vector_ntt_inverse_into::<6> | 1096 |
+| ml_dsa_lean::ntt::scalar_vector_ntt_inverse_into::<4> | 1096 |
+| ml_dsa_lean::encode::unpack_signed | 1088 |
+| ml_dsa_lean::verify::scale_vec_by_2d::<6> | 1088 |
+| ml_dsa_lean::verify::scale_vec_by_2d::<8> | 1080 |
+
+Reachable functions with no recorded frame size (counted as 0 plus call overhead): 0
+Reachable functions containing indirect calls: 0
+Reachable functions that call themselves directly: 0
+Call-graph cycles found: 0
+Functions reachable from the api roots: 120
+################ [default] riscv32imac-unknown-none-elf
+| root | worst case (bytes) | without panic paths (bytes) | own frame | chain (frame sizes, outermost first) |
+|---|---|---|---|---|
+| keygen_44 | 64176 | 64176 | 3904 | api::keygen_44 3904 > keygen::keygen_internal::<..> 47824 > keygen::compute_t::<..> 10288 > ntt::matrix_vector_ntt_into::<..> 2144 > memcpy 0 > compiler_builtins::mem::memcpy 16 |
+| keygen_65 | 98032 | 98032 | 6016 | api::keygen_65 6016 > keygen::keygen_internal::<..> 75472 > keygen::compute_t::<..> 14384 > ntt::matrix_vector_ntt_into::<..> 2144 > memcpy 0 > compiler_builtins::mem::memcpy 16 |
+| keygen_87 | 142528 | 142528 | 7520 | api::keygen_87 7520 > keygen::keygen_internal::<..> 114432 > keygen::vec_power2round::<..> 20560 > memcpy 0 > compiler_builtins::mem::memcpy 16 |
+| pk_from_sk_44 | 67280 | 67280 | 1328 | api::pk_from_sk_44 1328 > keygen::pk_from_sk::<..> 53504 > keygen::compute_t::<..> 10288 > ntt::matrix_vector_ntt_into::<..> 2144 > memcpy 0 > compiler_builtins::mem::memcpy 16 |
+| pk_from_sk_65 | 101712 | 101712 | 1968 | api::pk_from_sk_65 1968 > keygen::pk_from_sk::<..> 83200 > keygen::compute_t::<..> 14384 > ntt::matrix_vector_ntt_into::<..> 2144 > memcpy 0 > compiler_builtins::mem::memcpy 16 |
+| pk_from_sk_87 | 138144 | 138144 | 2624 | api::pk_from_sk_87 2624 > keygen::pk_from_sk::<..> 114944 > keygen::vec_power2round::<..> 20560 > memcpy 0 > compiler_builtins::mem::memcpy 16 |
+| sign_44 | 99440 | 99440 | 2992 | api::sign_44 2992 > sign::sign_internal::<..> 42304 > sign::sign_prepared_internal::<..> 51808 > sampling::expand_mask::<..> 1968 > <..> 48 > keccak::keccak_f1600 320 |
+| sign_65 | 140368 | 140368 | 3888 | api::sign_65 3888 > sign::sign_internal::<..> 66896 > sign::sign_prepared_internal::<..> 67248 > sampling::expand_mask::<..> 1968 > <..> 48 > keccak::keccak_f1600 320 |
+| sign_87 | 208368 | 208368 | 5200 | api::sign_87 5200 > sign::sign_internal::<..> 105808 > sign::sign_prepared_internal::<..> 95024 > sampling::expand_mask::<..> 1968 > <..> 48 > keccak::keccak_f1600 320 |
+| sign_internal_44 | 98912 | 98912 | 2464 | api::sign_internal_44 2464 > sign::sign_internal::<..> 42304 > sign::sign_prepared_internal::<..> 51808 > sampling::expand_mask::<..> 1968 > <..> 48 > keccak::keccak_f1600 320 |
+| sign_internal_65 | 139840 | 139840 | 3360 | api::sign_internal_65 3360 > sign::sign_internal::<..> 66896 > sign::sign_prepared_internal::<..> 67248 > sampling::expand_mask::<..> 1968 > <..> 48 > keccak::keccak_f1600 320 |
+| sign_internal_87 | 207856 | 207856 | 4688 | api::sign_internal_87 4688 > sign::sign_internal::<..> 105808 > sign::sign_prepared_internal::<..> 95024 > sampling::expand_mask::<..> 1968 > <..> 48 > keccak::keccak_f1600 320 |
+| sign_internal_prepared_44 | 56608 | 56608 | 2464 | api::sign_internal_prepared_44 2464 > sign::sign_prepared_internal::<..> 51808 > sampling::expand_mask::<..> 1968 > <..> 48 > keccak::keccak_f1600 320 |
+| sign_internal_prepared_65 | 72944 | 72944 | 3360 | api::sign_internal_prepared_65 3360 > sign::sign_prepared_internal::<..> 67248 > sampling::expand_mask::<..> 1968 > <..> 48 > keccak::keccak_f1600 320 |
+| sign_internal_prepared_87 | 102032 | 102032 | 4672 | api::sign_internal_prepared_87 4672 > sign::sign_prepared_internal::<..> 95024 > sampling::expand_mask::<..> 1968 > <..> 48 > keccak::keccak_f1600 320 |
+| sign_prepared_44 | 57120 | 57120 | 2976 | api::sign_prepared_44 2976 > sign::sign_prepared_internal::<..> 51808 > sampling::expand_mask::<..> 1968 > <..> 48 > keccak::keccak_f1600 320 |
+| sign_prepared_65 | 73456 | 73456 | 3872 | api::sign_prepared_65 3872 > sign::sign_prepared_internal::<..> 67248 > sampling::expand_mask::<..> 1968 > <..> 48 > keccak::keccak_f1600 320 |
+| sign_prepared_87 | 102544 | 102544 | 5184 | api::sign_prepared_87 5184 > sign::sign_prepared_internal::<..> 95024 > sampling::expand_mask::<..> 1968 > <..> 48 > keccak::keccak_f1600 320 |
+| signing_key_44 | 59344 | 59344 | 28800 | api::signing_key_44 28800 > sign::prepare_sk_into::<..> 28864 > sampling::expand_a::<..> 1360 > keccak::keccak_f1600 320 |
+| signing_key_65 | 98272 | 98272 | 48256 | api::signing_key_65 48256 > sign::prepare_sk_into::<..> 48336 > sampling::expand_a::<..> 1360 > keccak::keccak_f1600 320 |
+| signing_key_87 | 163792 | 163792 | 81024 | api::signing_key_87 81024 > sign::prepare_sk_into::<..> 81088 > sampling::expand_a::<..> 1360 > keccak::keccak_f1600 320 |
+| sk_is_well_formed_44 | 2224 | 2160 | 0 | api::sk_is_well_formed_44 0 > encode::sk_is_well_formed::<..> 64 > encode::eta_block_bad 2096 > memset 0 |
+| sk_is_well_formed_65 | 2240 | 2176 | 0 | api::sk_is_well_formed_65 0 > encode::sk_is_well_formed::<..> 80 > encode::eta_block_bad 2096 > memset 0 |
+| sk_is_well_formed_87 | 2256 | 2192 | 0 | api::sk_is_well_formed_87 0 > encode::sk_is_well_formed::<..> 96 > encode::eta_block_bad 2096 > memset 0 |
+| verify_44 | 62800 | 62736 | 52256 | api::verify_44 52256 > encode::sig_decode::<..> 9408 > encode::unpack_signed 1072 > memset 0 |
+| verify_65 | 89424 | 89360 | 76320 | api::verify_65 76320 > encode::sig_decode::<..> 11968 > encode::unpack_signed 1072 > memset 0 |
+| verify_87 | 131408 | 131344 | 113696 | api::verify_87 113696 > encode::sig_decode::<..> 16576 > encode::unpack_signed 1072 > memset 0 |
+| verify_internal_44 | 62544 | 62480 | 52000 | api::verify_internal_44 52000 > encode::sig_decode::<..> 9408 > encode::unpack_signed 1072 > memset 0 |
+| verify_internal_65 | 89168 | 89104 | 76064 | api::verify_internal_65 76064 > encode::sig_decode::<..> 11968 > encode::unpack_signed 1072 > memset 0 |
+| verify_internal_87 | 131184 | 131120 | 113472 | api::verify_internal_87 113472 > encode::sig_decode::<..> 16576 > encode::unpack_signed 1072 > memset 0 |
+| verify_internal_prepared_44 | 30896 | 30832 | 20352 | api::verify_internal_prepared_44 20352 > encode::sig_decode::<..> 9408 > encode::unpack_signed 1072 > memset 0 |
+| verify_internal_prepared_65 | 38096 | 38032 | 24992 | api::verify_internal_prepared_65 24992 > encode::sig_decode::<..> 11968 > encode::unpack_signed 1072 > memset 0 |
+| verify_internal_prepared_87 | 49360 | 49296 | 31648 | api::verify_internal_prepared_87 31648 > encode::sig_decode::<..> 16576 > encode::unpack_signed 1072 > memset 0 |
+| verify_prepared_44 | 31152 | 31088 | 20608 | api::verify_prepared_44 20608 > encode::sig_decode::<..> 9408 > encode::unpack_signed 1072 > memset 0 |
+| verify_prepared_65 | 38352 | 38288 | 25248 | api::verify_prepared_65 25248 > encode::sig_decode::<..> 11968 > encode::unpack_signed 1072 > memset 0 |
+| verify_prepared_87 | 49616 | 49552 | 31904 | api::verify_prepared_87 31904 > encode::sig_decode::<..> 16576 > encode::unpack_signed 1072 > memset 0 |
+| verifying_key_44 | 49488 | 49440 | 44128 | api::verifying_key_44 44128 > encode::pk_decode::<..> 5296 > memcpy 0 > compiler_builtins::mem::memcpy 16 |
+| verifying_key_65 | 74064 | 74016 | 66656 | api::verifying_key_65 66656 > encode::pk_decode::<..> 7344 > memcpy 0 > compiler_builtins::mem::memcpy 16 |
+| verifying_key_87 | 110960 | 110912 | 101504 | api::verifying_key_87 101504 > encode::pk_decode::<..> 9392 > memcpy 0 > compiler_builtins::mem::memcpy 16 |
+
+Frames of at least 1024 bytes among functions reachable from the api roots:
+
+| function | frame (bytes) |
+|---|---|
+| ml_dsa_lean::keygen::pk_from_sk::<8, 7> | 114944 |
+| ml_dsa_lean::keygen::keygen_internal::<8, 7> | 114432 |
+| ml_dsa_lean::api::verify_87 | 113696 |
+| ml_dsa_lean::api::verify_internal_87 | 113472 |
+| ml_dsa_lean::sign::sign_internal::<8, 7> | 105808 |
+| ml_dsa_lean::api::verifying_key_87 | 101504 |
+| ml_dsa_lean::sign::sign_prepared_internal::<8, 7> | 95024 |
+| ml_dsa_lean::keygen::pk_from_sk::<6, 5> | 83200 |
+| ml_dsa_lean::sign::prepare_sk_into::<8, 7> | 81088 |
+| ml_dsa_lean::api::signing_key_87 | 81024 |
+| ml_dsa_lean::api::verify_65 | 76320 |
+| ml_dsa_lean::api::verify_internal_65 | 76064 |
+| ml_dsa_lean::keygen::keygen_internal::<6, 5> | 75472 |
+| ml_dsa_lean::sign::sign_prepared_internal::<6, 5> | 67248 |
+| ml_dsa_lean::sign::sign_internal::<6, 5> | 66896 |
+| ml_dsa_lean::api::verifying_key_65 | 66656 |
+| ml_dsa_lean::keygen::pk_from_sk::<4, 4> | 53504 |
+| ml_dsa_lean::api::verify_44 | 52256 |
+| ml_dsa_lean::api::verify_internal_44 | 52000 |
+| ml_dsa_lean::sign::sign_prepared_internal::<4, 4> | 51808 |
+| ml_dsa_lean::sign::prepare_sk_into::<6, 5> | 48336 |
+| ml_dsa_lean::api::signing_key_65 | 48256 |
+| ml_dsa_lean::keygen::keygen_internal::<4, 4> | 47824 |
+| ml_dsa_lean::api::verifying_key_44 | 44128 |
+| ml_dsa_lean::sign::sign_internal::<4, 4> | 42304 |
+| ml_dsa_lean::api::verify_prepared_87 | 31904 |
+| ml_dsa_lean::api::verify_internal_prepared_87 | 31648 |
+| ml_dsa_lean::sign::prepare_sk_into::<4, 4> | 28864 |
+| ml_dsa_lean::api::signing_key_44 | 28800 |
+| ml_dsa_lean::api::verify_prepared_65 | 25248 |
+| ml_dsa_lean::api::verify_internal_prepared_65 | 24992 |
+| ml_dsa_lean::api::verify_prepared_44 | 20608 |
+| ml_dsa_lean::keygen::vec_power2round::<8> | 20560 |
+| ml_dsa_lean::api::verify_internal_prepared_44 | 20352 |
+| ml_dsa_lean::encode::sig_decode::<8, 7> | 16576 |
+| ml_dsa_lean::sampling::expand_s::<8, 7> | 16544 |
+| ml_dsa_lean::keygen::compute_t::<6, 5> | 14384 |
+| ml_dsa_lean::sampling::expand_s::<6, 5> | 12416 |
+| ml_dsa_lean::encode::sig_decode::<6, 5> | 11968 |
+| ml_dsa_lean::keygen::compute_t::<8, 7> | 11360 |
+| ml_dsa_lean::keygen::compute_t::<4, 4> | 10288 |
+| ml_dsa_lean::encode::sig_decode::<4, 4> | 9408 |
+| ml_dsa_lean::encode::pk_decode::<8> | 9392 |
+| ml_dsa_lean::sampling::expand_s::<4, 4> | 9344 |
+| ml_dsa_lean::api::keygen_87 | 7520 |
+| ml_dsa_lean::encode::pk_decode::<6> | 7344 |
+| ml_dsa_lean::api::keygen_65 | 6016 |
+| ml_dsa_lean::encode::pk_decode::<4> | 5296 |
+| ml_dsa_lean::api::sign_87 | 5200 |
+| ml_dsa_lean::api::sign_prepared_87 | 5184 |
+| ml_dsa_lean::api::sign_internal_87 | 4688 |
+| ml_dsa_lean::api::sign_internal_prepared_87 | 4672 |
+| ml_dsa_lean::api::keygen_44 | 3904 |
+| ml_dsa_lean::api::sign_65 | 3888 |
+| ml_dsa_lean::api::sign_prepared_65 | 3872 |
+| ml_dsa_lean::api::sign_internal_prepared_65 | 3360 |
+| ml_dsa_lean::api::sign_internal_65 | 3360 |
+| ml_dsa_lean::api::sign_44 | 2992 |
+| ml_dsa_lean::api::sign_prepared_44 | 2976 |
+| ml_dsa_lean::api::pk_from_sk_87 | 2624 |
+| ml_dsa_lean::api::sign_internal_prepared_44 | 2464 |
+| ml_dsa_lean::api::sign_internal_44 | 2464 |
+| ml_dsa_lean::ntt::matrix_vector_ntt_into::<6, 5> | 2144 |
+| ml_dsa_lean::ntt::matrix_vector_ntt_into::<4, 4> | 2144 |
+| ml_dsa_lean::encode::eta_block_bad | 2096 |
+| ml_dsa_lean::sampling::expand_mask::<7> | 1968 |
+| ml_dsa_lean::sampling::expand_mask::<5> | 1968 |
+| ml_dsa_lean::sampling::expand_mask::<4> | 1968 |
+| ml_dsa_lean::api::pk_from_sk_65 | 1968 |
+| ml_dsa_lean::sampling::expand_a::<8, 7> | 1360 |
+| ml_dsa_lean::sampling::expand_a::<6, 5> | 1360 |
+| ml_dsa_lean::sampling::expand_a::<4, 4> | 1360 |
+| ml_dsa_lean::api::pk_from_sk_44 | 1328 |
+| ml_dsa_lean::encode::sk_encode::<8, 7> | 1120 |
+| ml_dsa_lean::encode::sk_encode::<6, 5> | 1120 |
+| ml_dsa_lean::encode::sk_decode_into::<8, 7> | 1120 |
+| ml_dsa_lean::encode::sk_decode_into::<6, 5> | 1120 |
+| ml_dsa_lean::encode::sk_decode_into::<4, 4> | 1120 |
+| ml_dsa_lean::encode::sig_encode::<8, 7> | 1120 |
+| ml_dsa_lean::encode::sk_encode::<4, 4> | 1104 |
+| ml_dsa_lean::encode::sig_encode::<6, 5> | 1104 |
+| ml_dsa_lean::encode::sig_encode::<4, 4> | 1104 |
+| ml_dsa_lean::ntt::scalar_vector_ntt_inverse_into::<8> | 1088 |
+| ml_dsa_lean::ntt::scalar_vector_ntt_inverse_into::<7> | 1088 |
+| ml_dsa_lean::ntt::scalar_vector_ntt_inverse_into::<6> | 1088 |
+| ml_dsa_lean::ntt::scalar_vector_ntt_inverse_into::<5> | 1088 |
+| ml_dsa_lean::encode::unpack_signed | 1072 |
+| ml_dsa_lean::verify::scale_vec_by_2d::<8> | 1072 |
+| ml_dsa_lean::verify::scale_vec_by_2d::<6> | 1072 |
+| ml_dsa_lean::ntt::scalar_vector_ntt_inverse_into::<4> | 1072 |
+
+Reachable functions with no recorded frame size (counted as 0 plus call overhead): 0
+Reachable functions containing indirect calls: 0
+Reachable functions that call themselves directly: 0
+Call-graph cycles found: 0
+Functions reachable from the api roots: 121
+################ [default] wasm32-unknown-unknown
+| root | worst case (bytes) | without panic paths (bytes) | own frame | chain (frame sizes, outermost first) |
+|---|---|---|---|---|
+| keygen_44 | 63888 | 63888 | 3872 | api::keygen_44 3872 > keygen::keygen_internal::<..> 47728 > keygen::compute_t::<..> 10240 > ntt::matrix_vector_ntt_into::<..> 2048 |
+| keygen_65 | 97728 | 97728 | 5984 | api::keygen_65 5984 > keygen::keygen_internal::<..> 75360 > keygen::compute_t::<..> 14336 > ntt::matrix_vector_ntt_into::<..> 2048 |
+| keygen_87 | 142320 | 142320 | 7488 | api::keygen_87 7488 > keygen::keygen_internal::<..> 114352 > keygen::vec_power2round::<..> 20480 |
+| pk_from_sk_44 | 64928 | 64928 | 1312 | api::pk_from_sk_44 1312 > keygen::pk_from_sk::<..> 51328 > keygen::compute_t::<..> 10240 > ntt::matrix_vector_ntt_into::<..> 2048 |
+| pk_from_sk_65 | 99360 | 99360 | 1952 | api::pk_from_sk_65 1952 > keygen::pk_from_sk::<..> 81024 > keygen::compute_t::<..> 14336 > ntt::matrix_vector_ntt_into::<..> 2048 |
+| pk_from_sk_87 | 137136 | 137136 | 2592 | api::pk_from_sk_87 2592 > keygen::pk_from_sk::<..> 114064 > keygen::vec_power2round::<..> 20480 |
+| sign_44 | 98784 | 98784 | 2944 | api::sign_44 2944 > sign::sign_internal::<..> 42208 > sign::sign_prepared_internal::<..> 51584 > ntt::matrix_vector_ntt_into::<..> 2048 |
+| sign_65 | 139600 | 139600 | 3824 | api::sign_65 3824 > sign::sign_internal::<..> 66784 > sign::sign_prepared_internal::<..> 66944 > ntt::matrix_vector_ntt_into::<..> 2048 |
+| sign_87 | 207376 | 207312 | 5152 | api::sign_87 5152 > sign::sign_internal::<..> 105696 > sign::sign_prepared_internal::<..> 94592 > sampling::expand_mask::<..> 1872 > <..> 0 > keccak::keccak_f1600 0 |
+| sign_internal_44 | 98272 | 98272 | 2432 | api::sign_internal_44 2432 > sign::sign_internal::<..> 42208 > sign::sign_prepared_internal::<..> 51584 > ntt::matrix_vector_ntt_into::<..> 2048 |
+| sign_internal_65 | 139088 | 139088 | 3312 | api::sign_internal_65 3312 > sign::sign_internal::<..> 66784 > sign::sign_prepared_internal::<..> 66944 > ntt::matrix_vector_ntt_into::<..> 2048 |
+| sign_internal_87 | 206864 | 206800 | 4640 | api::sign_internal_87 4640 > sign::sign_internal::<..> 105696 > sign::sign_prepared_internal::<..> 94592 > sampling::expand_mask::<..> 1872 > <..> 0 > keccak::keccak_f1600 0 |
+| sign_internal_prepared_44 | 56064 | 56064 | 2432 | api::sign_internal_prepared_44 2432 > sign::sign_prepared_internal::<..> 51584 > ntt::matrix_vector_ntt_into::<..> 2048 |
+| sign_internal_prepared_65 | 72304 | 72304 | 3312 | api::sign_internal_prepared_65 3312 > sign::sign_prepared_internal::<..> 66944 > ntt::matrix_vector_ntt_into::<..> 2048 |
+| sign_internal_prepared_87 | 101168 | 101104 | 4640 | api::sign_internal_prepared_87 4640 > sign::sign_prepared_internal::<..> 94592 > sampling::expand_mask::<..> 1872 > <..> 0 > keccak::keccak_f1600 0 |
+| sign_prepared_44 | 56576 | 56576 | 2944 | api::sign_prepared_44 2944 > sign::sign_prepared_internal::<..> 51584 > ntt::matrix_vector_ntt_into::<..> 2048 |
+| sign_prepared_65 | 72816 | 72816 | 3824 | api::sign_prepared_65 3824 > sign::sign_prepared_internal::<..> 66944 > ntt::matrix_vector_ntt_into::<..> 2048 |
+| sign_prepared_87 | 101680 | 101616 | 5152 | api::sign_prepared_87 5152 > sign::sign_prepared_internal::<..> 94592 > sampling::expand_mask::<..> 1872 > <..> 0 > keccak::keccak_f1600 0 |
+| signing_key_44 | 58912 | 58848 | 28768 | api::signing_key_44 28768 > sign::prepare_sk_into::<..> 28800 > sampling::expand_a::<..> 1280 > keccak::keccak_f1600 0 |
+| signing_key_65 | 97824 | 97760 | 48224 | api::signing_key_65 48224 > sign::prepare_sk_into::<..> 48256 > sampling::expand_a::<..> 1280 > keccak::keccak_f1600 0 |
+| signing_key_87 | 163360 | 163296 | 80992 | api::signing_key_87 80992 > sign::prepare_sk_into::<..> 81024 > sampling::expand_a::<..> 1280 > keccak::keccak_f1600 0 |
+| sk_is_well_formed_44 | 2112 | 2048 | 0 | api::sk_is_well_formed_44 0 > encode::sk_is_well_formed::<..> 0 > encode::eta_block_bad 2048 |
+| sk_is_well_formed_65 | 2112 | 2048 | 0 | api::sk_is_well_formed_65 0 > encode::sk_is_well_formed::<..> 0 > encode::eta_block_bad 2048 |
+| sk_is_well_formed_87 | 2112 | 2048 | 0 | api::sk_is_well_formed_87 0 > encode::sk_is_well_formed::<..> 0 > encode::eta_block_bad 2048 |
+| verify_44 | 62048 | 61984 | 51616 | api::verify_44 51616 > encode::sig_decode::<..> 9344 > encode::unpack_signed 1024 |
+| verify_65 | 88672 | 88608 | 75680 | api::verify_65 75680 > encode::sig_decode::<..> 11904 > encode::unpack_signed 1024 |
+| verify_87 | 130656 | 130592 | 113056 | api::verify_87 113056 > encode::sig_decode::<..> 16512 > encode::unpack_signed 1024 |
+| verify_internal_44 | 61760 | 61696 | 51328 | api::verify_internal_44 51328 > encode::sig_decode::<..> 9344 > encode::unpack_signed 1024 |
+| verify_internal_65 | 88384 | 88320 | 75392 | api::verify_internal_65 75392 > encode::sig_decode::<..> 11904 > encode::unpack_signed 1024 |
+| verify_internal_87 | 130368 | 130304 | 112768 | api::verify_internal_87 112768 > encode::sig_decode::<..> 16512 > encode::unpack_signed 1024 |
+| verify_internal_prepared_44 | 30528 | 30464 | 20096 | api::verify_internal_prepared_44 20096 > encode::sig_decode::<..> 9344 > encode::unpack_signed 1024 |
+| verify_internal_prepared_65 | 37696 | 37632 | 24704 | api::verify_internal_prepared_65 24704 > encode::sig_decode::<..> 11904 > encode::unpack_signed 1024 |
+| verify_internal_prepared_87 | 48960 | 48896 | 31360 | api::verify_internal_prepared_87 31360 > encode::sig_decode::<..> 16512 > encode::unpack_signed 1024 |
+| verify_prepared_44 | 30816 | 30752 | 20384 | api::verify_prepared_44 20384 > encode::sig_decode::<..> 9344 > encode::unpack_signed 1024 |
+| verify_prepared_65 | 37984 | 37920 | 24992 | api::verify_prepared_65 24992 > encode::sig_decode::<..> 11904 > encode::unpack_signed 1024 |
+| verify_prepared_87 | 49248 | 49184 | 31648 | api::verify_prepared_87 31648 > encode::sig_decode::<..> 16512 > encode::unpack_signed 1024 |
+| verifying_key_44 | 48672 | 48608 | 43488 | api::verifying_key_44 43488 > encode::pk_decode::<..> 5120 |
+| verifying_key_65 | 73248 | 73184 | 66016 | api::verifying_key_65 66016 > encode::pk_decode::<..> 7168 |
+| verifying_key_87 | 109952 | 109888 | 100672 | api::verifying_key_87 100672 > encode::pk_decode::<..> 9216 |
+
+Frames of at least 1024 bytes among functions reachable from the api roots:
+
+| function | frame (bytes) |
+|---|---|
+| ml_dsa_lean::keygen::keygen_internal::<8, 7> | 114352 |
+| ml_dsa_lean::keygen::pk_from_sk::<8, 7> | 114064 |
+| ml_dsa_lean::api::verify_87 | 113056 |
+| ml_dsa_lean::api::verify_internal_87 | 112768 |
+| ml_dsa_lean::sign::sign_internal::<8, 7> | 105696 |
+| ml_dsa_lean::api::verifying_key_87 | 100672 |
+| ml_dsa_lean::sign::sign_prepared_internal::<8, 7> | 94592 |
+| ml_dsa_lean::keygen::pk_from_sk::<6, 5> | 81024 |
+| ml_dsa_lean::sign::prepare_sk_into::<8, 7> | 81024 |
+| ml_dsa_lean::api::signing_key_87 | 80992 |
+| ml_dsa_lean::api::verify_65 | 75680 |
+| ml_dsa_lean::api::verify_internal_65 | 75392 |
+| ml_dsa_lean::keygen::keygen_internal::<6, 5> | 75360 |
+| ml_dsa_lean::sign::sign_prepared_internal::<6, 5> | 66944 |
+| ml_dsa_lean::sign::sign_internal::<6, 5> | 66784 |
+| ml_dsa_lean::api::verifying_key_65 | 66016 |
+| ml_dsa_lean::api::verify_44 | 51616 |
+| ml_dsa_lean::sign::sign_prepared_internal::<4, 4> | 51584 |
+| ml_dsa_lean::keygen::pk_from_sk::<4, 4> | 51328 |
+| ml_dsa_lean::api::verify_internal_44 | 51328 |
+| ml_dsa_lean::sign::prepare_sk_into::<6, 5> | 48256 |
+| ml_dsa_lean::api::signing_key_65 | 48224 |
+| ml_dsa_lean::keygen::keygen_internal::<4, 4> | 47728 |
+| ml_dsa_lean::api::verifying_key_44 | 43488 |
+| ml_dsa_lean::sign::sign_internal::<4, 4> | 42208 |
+| ml_dsa_lean::api::verify_prepared_87 | 31648 |
+| ml_dsa_lean::api::verify_internal_prepared_87 | 31360 |
+| ml_dsa_lean::sign::prepare_sk_into::<4, 4> | 28800 |
+| ml_dsa_lean::api::signing_key_44 | 28768 |
+| ml_dsa_lean::api::verify_prepared_65 | 24992 |
+| ml_dsa_lean::api::verify_internal_prepared_65 | 24704 |
+| ml_dsa_lean::keygen::vec_power2round::<8> | 20480 |
+| ml_dsa_lean::api::verify_prepared_44 | 20384 |
+| ml_dsa_lean::api::verify_internal_prepared_44 | 20096 |
+| ml_dsa_lean::encode::sig_decode::<8, 7> | 16512 |
+| ml_dsa_lean::sampling::expand_s::<8, 7> | 16464 |
+| ml_dsa_lean::keygen::compute_t::<6, 5> | 14336 |
+| ml_dsa_lean::sampling::expand_s::<6, 5> | 12368 |
+| ml_dsa_lean::encode::sig_decode::<6, 5> | 11904 |
+| ml_dsa_lean::keygen::compute_t::<8, 7> | 11264 |
+| ml_dsa_lean::keygen::compute_t::<4, 4> | 10240 |
+| ml_dsa_lean::encode::sig_decode::<4, 4> | 9344 |
+| ml_dsa_lean::sampling::expand_s::<4, 4> | 9296 |
+| ml_dsa_lean::encode::pk_decode::<8> | 9216 |
+| ml_dsa_lean::api::keygen_87 | 7488 |
+| ml_dsa_lean::encode::pk_decode::<6> | 7168 |
+| ml_dsa_lean::api::keygen_65 | 5984 |
+| ml_dsa_lean::api::sign_87 | 5152 |
+| ml_dsa_lean::api::sign_prepared_87 | 5152 |
+| ml_dsa_lean::encode::pk_decode::<4> | 5120 |
+| ml_dsa_lean::api::sign_internal_prepared_87 | 4640 |
+| ml_dsa_lean::api::sign_internal_87 | 4640 |
+| ml_dsa_lean::api::keygen_44 | 3872 |
+| ml_dsa_lean::api::sign_65 | 3824 |
+| ml_dsa_lean::api::sign_prepared_65 | 3824 |
+| ml_dsa_lean::api::sign_internal_prepared_65 | 3312 |
+| ml_dsa_lean::api::sign_internal_65 | 3312 |
+| ml_dsa_lean::api::sign_44 | 2944 |
+| ml_dsa_lean::api::sign_prepared_44 | 2944 |
+| ml_dsa_lean::api::pk_from_sk_87 | 2592 |
+| ml_dsa_lean::api::sign_internal_prepared_44 | 2432 |
+| ml_dsa_lean::api::sign_internal_44 | 2432 |
+| ml_dsa_lean::encode::eta_block_bad | 2048 |
+| ml_dsa_lean::ntt::matrix_vector_ntt_into::<6, 5> | 2048 |
+| ml_dsa_lean::ntt::matrix_vector_ntt_into::<4, 4> | 2048 |
+| ml_dsa_lean::api::pk_from_sk_65 | 1952 |
+| ml_dsa_lean::sampling::expand_mask::<7> | 1872 |
+| ml_dsa_lean::sampling::expand_mask::<5> | 1872 |
+| ml_dsa_lean::sampling::expand_mask::<4> | 1872 |
+| ml_dsa_lean::api::pk_from_sk_44 | 1312 |
+| ml_dsa_lean::sampling::expand_a::<8, 7> | 1280 |
+| ml_dsa_lean::sampling::expand_a::<6, 5> | 1280 |
+| ml_dsa_lean::sampling::expand_a::<4, 4> | 1280 |
+| ml_dsa_lean::encode::sk_encode::<8, 7> | 1024 |
+| ml_dsa_lean::encode::sk_encode::<6, 5> | 1024 |
+| ml_dsa_lean::encode::sk_encode::<4, 4> | 1024 |
+| ml_dsa_lean::encode::sk_decode_into::<8, 7> | 1024 |
+| ml_dsa_lean::encode::sk_decode_into::<6, 5> | 1024 |
+| ml_dsa_lean::encode::sk_decode_into::<4, 4> | 1024 |
+| ml_dsa_lean::encode::sig_encode::<8, 7> | 1024 |
+| ml_dsa_lean::encode::sig_encode::<6, 5> | 1024 |
+| ml_dsa_lean::encode::sig_encode::<4, 4> | 1024 |
+| ml_dsa_lean::encode::unpack_signed | 1024 |
+| ml_dsa_lean::verify::scale_vec_by_2d::<8> | 1024 |
+| ml_dsa_lean::verify::scale_vec_by_2d::<6> | 1024 |
+| ml_dsa_lean::ntt::scalar_vector_ntt_inverse_into::<8> | 1024 |
+| ml_dsa_lean::ntt::scalar_vector_ntt_inverse_into::<7> | 1024 |
+| ml_dsa_lean::ntt::scalar_vector_ntt_inverse_into::<6> | 1024 |
+| ml_dsa_lean::ntt::scalar_vector_ntt_inverse_into::<5> | 1024 |
+| ml_dsa_lean::ntt::scalar_vector_ntt_inverse_into::<4> | 1024 |
+
+Reachable functions with no recorded frame size (counted as 0 plus call overhead): 0
+Reachable functions containing indirect calls: 0
+Reachable functions that call themselves directly: 0
+Call-graph cycles found: 0
+Functions reachable from the api roots: 117
+################ [default] static walk of the dynamic harness binary (x86_64, std)
+| root | worst case (bytes) | without panic paths (bytes) | own frame | chain (frame sizes, outermost first) |
+|---|---|---|---|---|
+| keygen_44 | 64224 | 64224 | 3920 | api::keygen_44 3912 > keygen::keygen_internal::<..> 47848 > keygen::compute_t::<..> 10312 > ntt::matrix_vector_ntt_into::<..> 2120 |
+| keygen_65 | 98064 | 98064 | 6032 | api::keygen_65 6024 > keygen::keygen_internal::<..> 75480 > keygen::compute_t::<..> 14408 > ntt::matrix_vector_ntt_into::<..> 2120 |
+| keygen_87 | 142560 | 142560 | 7536 | api::keygen_87 7528 > keygen::keygen_internal::<..> 114472 > keygen::vec_power2round::<..> 20536 |
+| pk_from_sk_44 | 61504 | 61504 | 1360 | api::pk_from_sk_44 1352 > keygen::pk_from_sk::<..> 47688 > keygen::compute_t::<..> 10312 > ntt::matrix_vector_ntt_into::<..> 2120 |
+| pk_from_sk_65 | 94000 | 94000 | 2000 | api::pk_from_sk_65 1992 > keygen::pk_from_sk::<..> 75448 > keygen::compute_t::<..> 14408 > ntt::matrix_vector_ntt_into::<..> 2120 |
+| pk_from_sk_87 | 142592 | 142592 | 2640 | api::pk_from_sk_87 2632 > keygen::pk_from_sk::<..> 119400 > keygen::vec_power2round::<..> 20536 |
+| sign_44 | 99336 | 99336 | 3008 | api::sign_44 3000 > sign::sign_internal::<..> 42312 > sign::sign_prepared_internal::<..> 51784 > sampling::expand_mask::<..> 2008 > <..> 40 > keccak::keccak_f1600 144 |
+| sign_65 | 140168 | 140168 | 3904 | api::sign_65 3896 > sign::sign_internal::<..> 66888 > sign::sign_prepared_internal::<..> 67144 > sampling::expand_mask::<..> 2008 > <..> 40 > keccak::keccak_f1600 144 |
+| sign_87 | 209112 | 209112 | 5216 | api::sign_87 5208 > sign::sign_internal::<..> 105800 > sign::sign_prepared_internal::<..> 95864 > sampling::expand_mask::<..> 2008 > <..> 40 > keccak::keccak_f1600 144 |
+| sign_internal_44 | 98808 | 98808 | 2480 | api::sign_internal_44 2472 > sign::sign_internal::<..> 42312 > sign::sign_prepared_internal::<..> 51784 > sampling::expand_mask::<..> 2008 > <..> 40 > keccak::keccak_f1600 144 |
+| sign_internal_65 | 139640 | 139640 | 3376 | api::sign_internal_65 3368 > sign::sign_internal::<..> 66888 > sign::sign_prepared_internal::<..> 67144 > sampling::expand_mask::<..> 2008 > <..> 40 > keccak::keccak_f1600 144 |
+| sign_internal_87 | 208584 | 208584 | 4688 | api::sign_internal_87 4680 > sign::sign_internal::<..> 105800 > sign::sign_prepared_internal::<..> 95864 > sampling::expand_mask::<..> 2008 > <..> 40 > keccak::keccak_f1600 144 |
+| sign_internal_prepared_44 | 56488 | 56488 | 2480 | api::sign_internal_prepared_44 2472 > sign::sign_prepared_internal::<..> 51784 > sampling::expand_mask::<..> 2008 > <..> 40 > keccak::keccak_f1600 144 |
+| sign_internal_prepared_65 | 72744 | 72744 | 3376 | api::sign_internal_prepared_65 3368 > sign::sign_prepared_internal::<..> 67144 > sampling::expand_mask::<..> 2008 > <..> 40 > keccak::keccak_f1600 144 |
+| sign_internal_prepared_87 | 102776 | 102776 | 4688 | api::sign_internal_prepared_87 4680 > sign::sign_prepared_internal::<..> 95864 > sampling::expand_mask::<..> 2008 > <..> 40 > keccak::keccak_f1600 144 |
+| sign_prepared_44 | 57016 | 57016 | 3008 | api::sign_prepared_44 3000 > sign::sign_prepared_internal::<..> 51784 > sampling::expand_mask::<..> 2008 > <..> 40 > keccak::keccak_f1600 144 |
+| sign_prepared_65 | 73272 | 73272 | 3904 | api::sign_prepared_65 3896 > sign::sign_prepared_internal::<..> 67144 > sampling::expand_mask::<..> 2008 > <..> 40 > keccak::keccak_f1600 144 |
+| sign_prepared_87 | 103304 | 103304 | 5216 | api::sign_prepared_87 5208 > sign::sign_prepared_internal::<..> 95864 > sampling::expand_mask::<..> 2008 > <..> 40 > keccak::keccak_f1600 144 |
+| signing_key_44 | 59192 | 59192 | 28800 | api::signing_key_44 28792 > sign::prepare_sk_into::<..> 28856 > sampling::expand_a::<..> 1368 > keccak::keccak_f1600 144 |
+| signing_key_65 | 98104 | 98104 | 48256 | api::signing_key_65 48248 > sign::prepare_sk_into::<..> 48312 > sampling::expand_a::<..> 1368 > keccak::keccak_f1600 144 |
+| signing_key_87 | 163640 | 163640 | 81024 | api::signing_key_87 81016 > sign::prepare_sk_into::<..> 81080 > sampling::expand_a::<..> 1368 > keccak::keccak_f1600 144 |
+| sk_is_well_formed_44 | 2200 | 2200 | 8 | api::sk_is_well_formed_44 0 > encode::sk_is_well_formed::<..> 2184 |
+| sk_is_well_formed_65 | 2200 | 2200 | 8 | api::sk_is_well_formed_65 0 > encode::sk_is_well_formed::<..> 2184 |
+| sk_is_well_formed_87 | 2200 | 2200 | 8 | api::sk_is_well_formed_87 0 > encode::sk_is_well_formed::<..> 2184 |
+| verify_44 | 64112 | 64112 | 53568 | api::verify_44 53560 > encode::sig_decode::<..> 9448 > encode::unpack_signed 1080 |
+| verify_65 | 89696 | 89696 | 76608 | api::verify_65 76600 > encode::sig_decode::<..> 11992 > encode::unpack_signed 1080 |
+| verify_87 | 131728 | 131728 | 114016 | api::verify_87 114008 > encode::sig_decode::<..> 16616 > encode::unpack_signed 1080 |
+| verify_internal_44 | 63824 | 63824 | 53280 | api::verify_internal_44 53272 > encode::sig_decode::<..> 9448 > encode::unpack_signed 1080 |
+| verify_internal_65 | 89408 | 89408 | 76320 | api::verify_internal_65 76312 > encode::sig_decode::<..> 11992 > encode::unpack_signed 1080 |
+| verify_internal_87 | 131408 | 131408 | 113696 | api::verify_internal_87 113688 > encode::sig_decode::<..> 16616 > encode::unpack_signed 1080 |
+| verify_internal_prepared_44 | 30736 | 30736 | 20192 | api::verify_internal_prepared_44 20184 > encode::sig_decode::<..> 9448 > encode::unpack_signed 1080 |
+| verify_internal_prepared_65 | 37888 | 37888 | 24800 | api::verify_internal_prepared_65 24792 > encode::sig_decode::<..> 11992 > encode::unpack_signed 1080 |
+| verify_internal_prepared_87 | 49168 | 49168 | 31456 | api::verify_internal_prepared_87 31448 > encode::sig_decode::<..> 16616 > encode::unpack_signed 1080 |
+| verify_prepared_44 | 31024 | 31024 | 20480 | api::verify_prepared_44 20472 > encode::sig_decode::<..> 9448 > encode::unpack_signed 1080 |
+| verify_prepared_65 | 38176 | 38176 | 25088 | api::verify_prepared_65 25080 > encode::sig_decode::<..> 11992 > encode::unpack_signed 1080 |
+| verify_prepared_87 | 49456 | 49456 | 31744 | api::verify_prepared_87 31736 > encode::sig_decode::<..> 16616 > encode::unpack_signed 1080 |
+| verifying_key_44 | 49600 | 49600 | 44384 | api::verifying_key_44 44376 > encode::pk_decode::<..> 5208 |
+| verifying_key_65 | 74176 | 74176 | 66912 | api::verifying_key_65 66904 > encode::pk_decode::<..> 7256 |
+| verifying_key_87 | 110912 | 110912 | 101600 | api::verifying_key_87 101592 > encode::pk_decode::<..> 9304 |
+
+Frames of at least 1024 bytes among functions reachable from the api roots:
+
+| function | frame (bytes) |
+|---|---|
+| ml_dsa_lean::keygen::pk_from_sk::<8, 7> | 119400 |
+| ml_dsa_lean::keygen::keygen_internal::<8, 7> | 114472 |
+| ml_dsa_lean::api::verify_87 | 114008 |
+| ml_dsa_lean::api::verify_internal_87 | 113688 |
+| ml_dsa_lean::sign::sign_internal::<8, 7> | 105800 |
+| ml_dsa_lean::api::verifying_key_87 | 101592 |
+| ml_dsa_lean::sign::sign_prepared_internal::<8, 7> | 95864 |
+| ml_dsa_lean::sign::prepare_sk_into::<8, 7> | 81080 |
+| ml_dsa_lean::api::signing_key_87 | 81016 |
+| ml_dsa_lean::api::verify_65 | 76600 |
+| ml_dsa_lean::api::verify_internal_65 | 76312 |
+| ml_dsa_lean::keygen::keygen_internal::<6, 5> | 75480 |
+| ml_dsa_lean::keygen::pk_from_sk::<6, 5> | 75448 |
+| ml_dsa_lean::sign::sign_prepared_internal::<6, 5> | 67144 |
+| ml_dsa_lean::api::verifying_key_65 | 66904 |
+| ml_dsa_lean::sign::sign_internal::<6, 5> | 66888 |
+| ml_dsa_lean::api::verify_44 | 53560 |
+| ml_dsa_lean::api::verify_internal_44 | 53272 |
+| ml_dsa_lean::sign::sign_prepared_internal::<4, 4> | 51784 |
+| ml_dsa_lean::sign::prepare_sk_into::<6, 5> | 48312 |
+| ml_dsa_lean::api::signing_key_65 | 48248 |
+| ml_dsa_lean::keygen::keygen_internal::<4, 4> | 47848 |
+| ml_dsa_lean::keygen::pk_from_sk::<4, 4> | 47688 |
+| ml_dsa_lean::api::verifying_key_44 | 44376 |
+| ml_dsa_lean::sign::sign_internal::<4, 4> | 42312 |
+| ml_dsa_lean::api::verify_prepared_87 | 31736 |
+| ml_dsa_lean::api::verify_internal_prepared_87 | 31448 |
+| ml_dsa_lean::sign::prepare_sk_into::<4, 4> | 28856 |
+| ml_dsa_lean::api::signing_key_44 | 28792 |
+| ml_dsa_lean::api::verify_prepared_65 | 25080 |
+| ml_dsa_lean::api::verify_internal_prepared_65 | 24792 |
+| ml_dsa_lean::keygen::vec_power2round::<8> | 20536 |
+| ml_dsa_lean::api::verify_prepared_44 | 20472 |
+| ml_dsa_lean::api::verify_internal_prepared_44 | 20184 |
+| ml_dsa_lean::encode::sig_decode::<8, 7> | 16616 |
+| ml_dsa_lean::sampling::expand_s::<8, 7> | 16504 |
+| ml_dsa_lean::keygen::compute_t::<6, 5> | 14408 |
+| ml_dsa_lean::sampling::expand_s::<6, 5> | 12408 |
+| ml_dsa_lean::encode::sig_decode::<6, 5> | 11992 |
+| ml_dsa_lean::keygen::compute_t::<8, 7> | 11368 |
+| ml_dsa_lean::keygen::compute_t::<4, 4> | 10312 |
+| ml_dsa_lean::encode::sig_decode::<4, 4> | 9448 |
+| ml_dsa_lean::sampling::expand_s::<4, 4> | 9336 |
+| ml_dsa_lean::encode::pk_decode::<8> | 9304 |
+| ml_dsa_lean::api::keygen_87 | 7528 |
+| ml_dsa_lean::encode::pk_decode::<6> | 7256 |
+| ml_dsa_lean::api::keygen_65 | 6024 |
+| ml_dsa_lean::encode::pk_decode::<4> | 5208 |
+| ml_dsa_lean::api::sign_87 | 5208 |
+| ml_dsa_lean::api::sign_prepared_87 | 5208 |
+| ml_dsa_lean::api::sign_internal_prepared_87 | 4680 |
+| ml_dsa_lean::api::sign_internal_87 | 4680 |
+| ml_dsa_lean::api::keygen_44 | 3912 |
+| ml_dsa_lean::api::sign_65 | 3896 |
+| ml_dsa_lean::api::sign_prepared_65 | 3896 |
+| ml_dsa_lean::api::sign_internal_prepared_65 | 3368 |
+| ml_dsa_lean::api::sign_internal_65 | 3368 |
+| ml_dsa_lean::api::sign_44 | 3000 |
+| ml_dsa_lean::api::sign_prepared_44 | 3000 |
+| ml_dsa_lean::api::pk_from_sk_87 | 2632 |
+| ml_dsa_lean::api::sign_internal_prepared_44 | 2472 |
+| ml_dsa_lean::api::sign_internal_44 | 2472 |
+| ml_dsa_lean::encode::sk_is_well_formed::<8, 7> | 2184 |
+| ml_dsa_lean::encode::sk_is_well_formed::<6, 5> | 2184 |
+| ml_dsa_lean::encode::sk_is_well_formed::<4, 4> | 2184 |
+| ml_dsa_lean::ntt::matrix_vector_ntt_into::<6, 5> | 2120 |
+| ml_dsa_lean::ntt::matrix_vector_ntt_into::<4, 4> | 2120 |
+| ml_dsa_lean::sampling::expand_mask::<7> | 2008 |
+| ml_dsa_lean::sampling::expand_mask::<5> | 2008 |
+| ml_dsa_lean::sampling::expand_mask::<4> | 2008 |
+| ml_dsa_lean::api::pk_from_sk_65 | 1992 |
+| ml_dsa_lean::sampling::expand_a::<8, 7> | 1368 |
+| ml_dsa_lean::sampling::expand_a::<6, 5> | 1368 |
+| ml_dsa_lean::sampling::expand_a::<4, 4> | 1368 |
+| ml_dsa_lean::api::pk_from_sk_44 | 1352 |
+| ml_dsa_lean::encode::sk_decode_into::<8, 7> | 1144 |
+| ml_dsa_lean::encode::sig_encode::<6, 5> | 1144 |
+| ml_dsa_lean::encode::sig_encode::<4, 4> | 1144 |
+| ml_dsa_lean::encode::sk_encode::<8, 7> | 1128 |
+| ml_dsa_lean::encode::sk_decode_into::<6, 5> | 1128 |
+| ml_dsa_lean::encode::sk_decode_into::<4, 4> | 1128 |
+| ml_dsa_lean::encode::sig_encode::<8, 7> | 1128 |
+| ml_dsa_lean::encode::sk_encode::<6, 5> | 1112 |
+| ml_dsa_lean::encode::sk_encode::<4, 4> | 1112 |
+| ml_dsa_lean::ntt::scalar_vector_ntt_inverse_into::<8> | 1096 |
+| ml_dsa_lean::ntt::scalar_vector_ntt_inverse_into::<7> | 1096 |
+| ml_dsa_lean::ntt::scalar_vector_ntt_inverse_into::<6> | 1096 |
+| ml_dsa_lean::ntt::scalar_vector_ntt_inverse_into::<5> | 1096 |
+| ml_dsa_lean::ntt::scalar_vector_ntt_inverse_into::<4> | 1096 |
+| ml_dsa_lean::encode::unpack_signed | 1080 |
+
+Reachable functions with no recorded frame size (counted as 0 plus call overhead): 0
+Reachable functions containing indirect calls: 57
+  ml_dsa_lean::api::keygen_44
+  ml_dsa_lean::api::keygen_65
+  ml_dsa_lean::api::keygen_87
+  ml_dsa_lean::api::verify_44
+  ml_dsa_lean::api::verify_65
+  ... (52 more)
+Reachable functions that call themselves directly: 0
+Call-graph cycles found: 0
+Functions reachable from the api roots: 113
+################ [default] dynamic (x86_64 stack painting, only -Zemit-stack-sizes, so the same code as the static walk above)
+dyn baseline 0
+dyn keygen_44 64232
+dyn sign_44 99496
+dyn verify_44 64168
+dyn sign_internal_44 98968
+dyn verify_internal_44 63864
+dyn sk_is_well_formed_44 2200
+dyn pk_from_sk_44 61512
+dyn verifying_key_44 49640
+dyn signing_key_44 59320
+dyn verify_prepared_44 31064
+dyn verify_internal_prepared_44 30776
+dyn sign_prepared_44 57176
+dyn sign_internal_prepared_44 56648
+dyn keygen_65 98072
+dyn sign_65 140328
+dyn verify_65 89752
+dyn sign_internal_65 139800
+dyn verify_internal_65 89464
+dyn sk_is_well_formed_65 2200
+dyn pk_from_sk_65 94008
+dyn verifying_key_65 74216
+dyn signing_key_65 98232
+dyn verify_prepared_65 38216
+dyn verify_internal_prepared_65 37928
+dyn sign_prepared_65 73432
+dyn sign_internal_prepared_65 72904
+dyn keygen_87 142568
+dyn sign_87 209272
+dyn verify_87 131784
+dyn sign_internal_87 208744
+dyn verify_internal_87 131448
+dyn sk_is_well_formed_87 2200
+dyn pk_from_sk_87 142600
+dyn verifying_key_87 110952
+dyn signing_key_87 163768
+dyn verify_prepared_87 49496
+dyn verify_internal_prepared_87 49208
+dyn sign_prepared_87 103464
+dyn sign_internal_prepared_87 102936
+=== building the dynamic harness with no extra compiler flags (default)
+    Finished `release` profile [optimized + debuginfo] target(s) in 6.31s
+################ [default] dynamic (x86_64 stack painting, plain release build)
+dyn baseline 0
+dyn keygen_44 64232
+dyn sign_44 99496
+dyn verify_44 64168
+dyn sign_internal_44 98968
+dyn verify_internal_44 63864
+dyn sk_is_well_formed_44 2200
+dyn pk_from_sk_44 61512
+dyn verifying_key_44 49640
+dyn signing_key_44 59320
+dyn verify_prepared_44 31064
+dyn verify_internal_prepared_44 30776
+dyn sign_prepared_44 57176
+dyn sign_internal_prepared_44 56648
+dyn keygen_65 98072
+dyn sign_65 140328
+dyn verify_65 89752
+dyn sign_internal_65 139800
+dyn verify_internal_65 89464
+dyn sk_is_well_formed_65 2200
+dyn pk_from_sk_65 94008
+dyn verifying_key_65 74216
+dyn signing_key_65 98232
+dyn verify_prepared_65 38216
+dyn verify_internal_prepared_65 37928
+dyn sign_prepared_65 73432
+dyn sign_internal_prepared_65 72904
+dyn keygen_87 142568
+dyn sign_87 209272
+dyn verify_87 131784
+dyn sign_internal_87 208744
+dyn verify_internal_87 131448
+dyn sk_is_well_formed_87 2200
+dyn pk_from_sk_87 142600
+dyn verifying_key_87 110952
+dyn signing_key_87 163768
+dyn verify_prepared_87 49496
+dyn verify_internal_prepared_87 49208
+dyn sign_prepared_87 103464
+dyn sign_internal_prepared_87 102936
+=== building x86_64-unknown-linux-gnu (lto)
+    Finished `release` profile [optimized + debuginfo] target(s) in 19.73s
+=== building thumbv7em-none-eabi (lto)
+    Finished `release` profile [optimized + debuginfo] target(s) in 19.34s
+=== building riscv32imac-unknown-none-elf (lto)
+    Finished `release` profile [optimized + debuginfo] target(s) in 14.76s
+=== building wasm32-unknown-unknown (lto)
+    Finished `release` profile [optimized + debuginfo] target(s) in 15.80s
+=== building the dynamic harness with stack sizes (lto)
+    Finished `release` profile [optimized + debuginfo] target(s) in 11.01s
+--- dynamic symbols bound by the std harness (GOT calls in its disassembly go to these)
+      1 _ITM_deregisterTMCloneTable       1 _ITM_registerTMCloneTable       1 _Unwind_Backtrace       1 _Unwind_GetDataRelBase       1 _Unwind_GetIP       1 _Unwind_GetIPInfo       1 _Unwind_GetLanguageSpecificData       1 _Unwind_GetRegionStart       1 _Unwind_GetTextRelBase       1 _Unwind_Resume       1 _Unwind_SetGR       1 _Unwind_SetIP       2 __cxa_finalize       1 __cxa_thread_atexit_impl       1 __errno_location       1 __gmon_start__       1 __libc_start_main       1 __xpg_strerror_r       1 abort       1 bcmp       1 calloc       1 close       1 dl_iterate_phdr       1 dlsym       1 dup       1 fcntl       1 free       1 fstat64       1 getauxval       1 getcwd       1 getenv       1 gettid       1 lseek64       1 malloc       1 memcpy       1 memmove       1 memset       1 mmap64       1 mprotect       1 munmap       1 open64       1 pause       1 poll       1 posix_memalign       1 pthread_attr_destroy       1 pthread_attr_getguardsize       1 pthread_attr_getstack       1 pthread_attr_init       1 pthread_attr_setstacksize       1 pthread_create       1 pthread_getattr_np       1 pthread_join       1 pthread_key_create       1 pthread_key_delete       1 pthread_self       1 pthread_setname_np       1 pthread_setspecific       1 read       1 readlink       1 realloc       1 realpath       1 sigaction       1 sigaltstack       1 signal       1 stat64       1 statx       1 strlen       1 syscall       1 sysconf       1 write       1 writev 
+
+################ [lto] x86_64-unknown-linux-gnu
+| root | worst case (bytes) | without panic paths (bytes) | own frame | chain (frame sizes, outermost first) |
+|---|---|---|---|---|
+| verify_44 | 63016 | 63000 | 53600 | api::verify_44 53592 > encode::sig_decode::<..> 9384 > memset 0 |
+| verify_65 | 89672 | 89656 | 77696 | api::verify_65 77688 > encode::sig_decode::<..> 11944 > memset 0 |
+| verify_87 | 130568 | 130552 | 113984 | api::verify_87 113976 > encode::sig_decode::<..> 16552 > memset 0 |
+| verify_internal_44 | 62728 | 62712 | 53312 | api::verify_internal_44 53304 > encode::sig_decode::<..> 9384 > memset 0 |
+| verify_internal_65 | 89384 | 89368 | 77408 | api::verify_internal_65 77400 > encode::sig_decode::<..> 11944 > memset 0 |
+| verify_internal_87 | 130280 | 130264 | 113696 | api::verify_internal_87 113688 > encode::sig_decode::<..> 16552 > memset 0 |
+| verifying_key_44 | 49592 | 49592 | 44416 | api::verifying_key_44 44408 > encode::pk_decode::<..> 5160 > memset 0 |
+| verifying_key_65 | 74200 | 74200 | 66976 | api::verifying_key_65 66968 > encode::pk_decode::<..> 7208 > memset 0 |
+| verifying_key_87 | 101736 | 101736 | 101536 | api::verifying_key_87 101528 > verify::scale_vec_by_2d::<..> 184 > memset 0 |
+| wrapper:keygen_44 | 55096 | 55096 | 42736 | stk_keygen_44 42728 > keygen::vec_power2round::<..> 12344 > memset 0 |
+| wrapper:keygen_65 | 96120 | 96120 | 79664 | stk_keygen_65 79656 > keygen::vec_power2round::<..> 16440 > memset 0 |
+| wrapper:keygen_87 | 144504 | 144504 | 133120 | stk_keygen_87 133112 > keygen::compute_t::<..> 11368 > memset 0 |
+| wrapper:pk_from_sk_44 | 56232 | 56232 | 43872 | stk_pk_from_sk_44 43864 > keygen::vec_power2round::<..> 12344 > memset 0 |
+| wrapper:pk_from_sk_65 | 86952 | 86952 | 70496 | stk_pk_from_sk_65 70488 > keygen::vec_power2round::<..> 16440 > memset 0 |
+| wrapper:pk_from_sk_87 | 138840 | 138840 | 127456 | stk_pk_from_sk_87 127448 > keygen::compute_t::<..> 11368 > memset 0 |
+| wrapper:sign_44 | 86760 | 86760 | 31792 | stk_sign_44 31784 > sign::sign_prepared_internal::<..> 52824 > ntt::matrix_vector_ntt_into::<..> 2120 > memset 0 |
+| wrapper:sign_65 | 126504 | 126504 | 52144 | stk_sign_65 52136 > sign::sign_prepared_internal::<..> 72216 > ntt::matrix_vector_ntt_into::<..> 2120 > memset 0 |
+| wrapper:sign_87 | 183112 | 183112 | 86224 | stk_sign_87 86216 > sign::sign_prepared_internal::<..> 95768 > ntt::scalar_vector_ntt_inverse_into::<..> 1096 > memset 0 |
+| wrapper:sign_internal_44 | 86232 | 86232 | 31264 | stk_sign_internal_44 31256 > sign::sign_prepared_internal::<..> 52824 > ntt::matrix_vector_ntt_into::<..> 2120 > memset 0 |
+| wrapper:sign_internal_65 | 125976 | 125976 | 51616 | stk_sign_internal_65 51608 > sign::sign_prepared_internal::<..> 72216 > ntt::matrix_vector_ntt_into::<..> 2120 > memset 0 |
+| wrapper:sign_internal_87 | 182600 | 182600 | 85712 | stk_sign_internal_87 85704 > sign::sign_prepared_internal::<..> 95768 > ntt::scalar_vector_ntt_inverse_into::<..> 1096 > memset 0 |
+| wrapper:sign_internal_prepared_44 | 59880 | 59880 | 4912 | stk_sign_internal_prepared_44 4904 > sign::sign_prepared_internal::<..> 52824 > ntt::matrix_vector_ntt_into::<..> 2120 > memset 0 |
+| wrapper:sign_internal_prepared_65 | 81048 | 81048 | 6688 | stk_sign_internal_prepared_65 6680 > sign::sign_prepared_internal::<..> 72216 > ntt::matrix_vector_ntt_into::<..> 2120 > memset 0 |
+| wrapper:sign_internal_prepared_87 | 106216 | 106216 | 9328 | stk_sign_internal_prepared_87 9320 > sign::sign_prepared_internal::<..> 95768 > ntt::scalar_vector_ntt_inverse_into::<..> 1096 > memset 0 |
+| wrapper:sign_prepared_44 | 60408 | 60408 | 5440 | stk_sign_prepared_44 5432 > sign::sign_prepared_internal::<..> 52824 > ntt::matrix_vector_ntt_into::<..> 2120 > memset 0 |
+| wrapper:sign_prepared_65 | 81576 | 81576 | 7216 | stk_sign_prepared_65 7208 > sign::sign_prepared_internal::<..> 72216 > ntt::matrix_vector_ntt_into::<..> 2120 > memset 0 |
+| wrapper:sign_prepared_87 | 106744 | 106744 | 9856 | stk_sign_prepared_87 9848 > sign::sign_prepared_internal::<..> 95768 > ntt::scalar_vector_ntt_inverse_into::<..> 1096 > memset 0 |
+| wrapper:signing_key_44 | 59200 | 59200 | 28784 | stk_signing_key_44 28776 > sign::prepare_sk_into::<..> 28856 > sampling::expand_a::<..> 1368 > keccak::keccak_f1600 168 |
+| wrapper:signing_key_65 | 98112 | 98112 | 48240 | stk_signing_key_65 48232 > sign::prepare_sk_into::<..> 48312 > sampling::expand_a::<..> 1368 > keccak::keccak_f1600 168 |
+| wrapper:signing_key_87 | 163664 | 163664 | 81024 | stk_signing_key_87 81016 > sign::prepare_sk_into::<..> 81080 > sampling::expand_a::<..> 1368 > keccak::keccak_f1600 168 |
+| wrapper:sk_is_well_formed_44 | 2136 | 2120 | 2112 | stk_sk_is_well_formed_44 2104 > memset 0 |
+| wrapper:sk_is_well_formed_65 | 2136 | 2120 | 2112 | stk_sk_is_well_formed_65 2104 > memset 0 |
+| wrapper:sk_is_well_formed_87 | 2136 | 2120 | 2112 | stk_sk_is_well_formed_87 2104 > memset 0 |
+| wrapper:verify_internal_prepared_44 | 29608 | 29592 | 20192 | stk_verify_internal_prepared_44 20184 > encode::sig_decode::<..> 9384 > memset 0 |
+| wrapper:verify_internal_prepared_65 | 36776 | 36760 | 24800 | stk_verify_internal_prepared_65 24792 > encode::sig_decode::<..> 11944 > memset 0 |
+| wrapper:verify_internal_prepared_87 | 48040 | 48024 | 31456 | stk_verify_internal_prepared_87 31448 > encode::sig_decode::<..> 16552 > memset 0 |
+| wrapper:verify_prepared_44 | 29896 | 29880 | 20480 | stk_verify_prepared_44 20472 > encode::sig_decode::<..> 9384 > memset 0 |
+| wrapper:verify_prepared_65 | 37064 | 37048 | 25088 | stk_verify_prepared_65 25080 > encode::sig_decode::<..> 11944 > memset 0 |
+| wrapper:verify_prepared_87 | 48328 | 48312 | 31744 | stk_verify_prepared_87 31736 > encode::sig_decode::<..> 16552 > memset 0 |
+
+Frames of at least 1024 bytes among functions reachable from the api roots:
+
+| function | frame (bytes) |
+|---|---|
+| stk_keygen_87 | 133112 |
+| stk_pk_from_sk_87 | 127448 |
+| ml_dsa_lean::api::verify_87 | 113976 |
+| ml_dsa_lean::api::verify_internal_87 | 113688 |
+| ml_dsa_lean::api::verifying_key_87 | 101528 |
+| ml_dsa_lean::sign::sign_prepared_internal::<8, 7> | 95768 |
+| stk_sign_87 | 86216 |
+| stk_sign_internal_87 | 85704 |
+| ml_dsa_lean::sign::prepare_sk_into::<8, 7> | 81080 |
+| stk_signing_key_87 | 81016 |
+| stk_keygen_65 | 79656 |
+| ml_dsa_lean::api::verify_65 | 77688 |
+| ml_dsa_lean::api::verify_internal_65 | 77400 |
+| ml_dsa_lean::sign::sign_prepared_internal::<6, 5> | 72216 |
+| stk_pk_from_sk_65 | 70488 |
+| ml_dsa_lean::api::verifying_key_65 | 66968 |
+| ml_dsa_lean::api::verify_44 | 53592 |
+| ml_dsa_lean::api::verify_internal_44 | 53304 |
+| ml_dsa_lean::sign::sign_prepared_internal::<4, 4> | 52824 |
+| stk_sign_65 | 52136 |
+| stk_sign_internal_65 | 51608 |
+| ml_dsa_lean::sign::prepare_sk_into::<6, 5> | 48312 |
+| stk_signing_key_65 | 48232 |
+| ml_dsa_lean::api::verifying_key_44 | 44408 |
+| stk_pk_from_sk_44 | 43864 |
+| stk_keygen_44 | 42728 |
+| stk_sign_44 | 31784 |
+| stk_verify_prepared_87 | 31736 |
+| stk_verify_internal_prepared_87 | 31448 |
+| stk_sign_internal_44 | 31256 |
+| ml_dsa_lean::sign::prepare_sk_into::<4, 4> | 28856 |
+| stk_signing_key_44 | 28776 |
+| stk_verify_prepared_65 | 25080 |
+| stk_verify_internal_prepared_65 | 24792 |
+| stk_verify_prepared_44 | 20472 |
+| stk_verify_internal_prepared_44 | 20184 |
+| ml_dsa_lean::encode::sig_decode::<8, 7> | 16552 |
+| ml_dsa_lean::keygen::vec_power2round::<6> | 16440 |
+| ml_dsa_lean::keygen::vec_power2round::<4> | 12344 |
+| ml_dsa_lean::encode::sig_decode::<6, 5> | 11944 |
+| ml_dsa_lean::keygen::compute_t::<8, 7> | 11368 |
+| stk_sign_prepared_87 | 9848 |
+| ml_dsa_lean::encode::sig_decode::<4, 4> | 9384 |
+| stk_sign_internal_prepared_87 | 9320 |
+| ml_dsa_lean::keygen::compute_t::<6, 5> | 9272 |
+| ml_dsa_lean::keygen::compute_t::<4, 4> | 7224 |
+| stk_sign_prepared_65 | 7208 |
+| ml_dsa_lean::encode::pk_decode::<6> | 7208 |
+| stk_sign_internal_prepared_65 | 6680 |
+| stk_sign_prepared_44 | 5432 |
+| ml_dsa_lean::encode::pk_decode::<4> | 5160 |
+| stk_sign_internal_prepared_44 | 4904 |
+| ml_dsa_lean::ntt::matrix_vector_ntt_into::<6, 5> | 2120 |
+| ml_dsa_lean::ntt::matrix_vector_ntt_into::<4, 4> | 2120 |
+| stk_sk_is_well_formed_87 | 2104 |
+| stk_sk_is_well_formed_65 | 2104 |
+| stk_sk_is_well_formed_44 | 2104 |
+| ml_dsa_lean::sampling::expand_a::<8, 7> | 1368 |
+| ml_dsa_lean::sampling::expand_a::<6, 5> | 1368 |
+| ml_dsa_lean::sampling::expand_a::<4, 4> | 1368 |
+| ml_dsa_lean::ntt::scalar_vector_ntt_inverse_into::<8> | 1096 |
+| ml_dsa_lean::ntt::scalar_vector_ntt_inverse_into::<6> | 1096 |
+| ml_dsa_lean::ntt::scalar_vector_ntt_inverse_into::<4> | 1096 |
+| ml_dsa_lean::encode::sk_decode_into::<8, 7> | 1080 |
+| ml_dsa_lean::encode::sk_decode_into::<6, 5> | 1048 |
+| ml_dsa_lean::encode::sk_decode_into::<4, 4> | 1048 |
+
+Reachable functions with no recorded frame size (counted as 0 plus call overhead): 0
+Reachable functions containing indirect calls: 0
+Reachable functions that call themselves directly: 0
+Call-graph cycles found: 0
+Functions reachable from the api roots: 85
+################ [lto] thumbv7em-none-eabi
+| root | worst case (bytes) | without panic paths (bytes) | own frame | chain (frame sizes, outermost first) |
+|---|---|---|---|---|
+| verify_44 | 61980 | 61980 | 52512 | api::verify_44 52512 > encode::sig_decode::<..> 9400 > __aeabi_memcpy 8 > compiler_builtins::mem::memcpy 60 |
+| verify_65 | 88628 | 88628 | 76576 | api::verify_65 76576 > encode::sig_decode::<..> 11984 > __aeabi_memcpy 8 > compiler_builtins::mem::memcpy 60 |
+| verify_87 | 130484 | 130484 | 113824 | api::verify_87 113824 > encode::sig_decode::<..> 16592 > __aeabi_memcpy 8 > compiler_builtins::mem::memcpy 60 |
+| verify_internal_44 | 61724 | 61724 | 52256 | api::verify_internal_44 52256 > encode::sig_decode::<..> 9400 > __aeabi_memcpy 8 > compiler_builtins::mem::memcpy 60 |
+| verify_internal_65 | 88372 | 88372 | 76320 | api::verify_internal_65 76320 > encode::sig_decode::<..> 11984 > __aeabi_memcpy 8 > compiler_builtins::mem::memcpy 60 |
+| verify_internal_87 | 130228 | 130228 | 113568 | api::verify_internal_87 113568 > encode::sig_decode::<..> 16592 > __aeabi_memcpy 8 > compiler_builtins::mem::memcpy 60 |
+| verifying_key_44 | 49660 | 49660 | 44416 | api::verifying_key_44 44416 > encode::pk_decode::<..> 5176 > __aeabi_memcpy4 8 > compiler_builtins::mem::memcpy 60 |
+| verifying_key_65 | 74236 | 74236 | 66944 | api::verifying_key_65 66944 > encode::pk_decode::<..> 7224 > __aeabi_memcpy4 8 > compiler_builtins::mem::memcpy 60 |
+| verifying_key_87 | 110812 | 110812 | 101472 | api::verifying_key_87 101472 > encode::pk_decode::<..> 9272 > __aeabi_memcpy4 8 > compiler_builtins::mem::memcpy 60 |
+| wrapper:keygen_44 | 55140 | 55140 | 42688 | stk_keygen_44 42688 > keygen::vec_power2round::<..> 12384 > __aeabi_memcpy4 8 > compiler_builtins::mem::memcpy 60 |
+| wrapper:keygen_65 | 96164 | 96164 | 79616 | stk_keygen_65 79616 > keygen::vec_power2round::<..> 16480 > __aeabi_memcpy4 8 > compiler_builtins::mem::memcpy 60 |
+| wrapper:keygen_87 | 144552 | 144552 | 133112 | stk_keygen_87 133112 > keygen::compute_t::<..> 11360 > ntt::ntt_inverse_body_mut 80 |
+| wrapper:pk_from_sk_44 | 56012 | 56012 | 43560 | stk_pk_from_sk_44 43560 > keygen::vec_power2round::<..> 12384 > __aeabi_memcpy4 8 > compiler_builtins::mem::memcpy 60 |
+| wrapper:pk_from_sk_65 | 86356 | 86356 | 69808 | stk_pk_from_sk_65 69808 > keygen::vec_power2round::<..> 16480 > __aeabi_memcpy4 8 > compiler_builtins::mem::memcpy 60 |
+| wrapper:pk_from_sk_87 | 138160 | 138160 | 126720 | stk_pk_from_sk_87 126720 > keygen::compute_t::<..> 11360 > ntt::ntt_inverse_body_mut 80 |
+| wrapper:sign_44 | 86852 | 86852 | 31760 | stk_sign_44 31760 > sign::sign_prepared_internal::<..> 52896 > ntt::matrix_vector_ntt_into::<..> 2128 > __aeabi_memcpy4 8 > compiler_builtins::mem::memcpy 60 |
+| wrapper:sign_65 | 126652 | 126652 | 52112 | stk_sign_65 52112 > sign::sign_prepared_internal::<..> 72336 > ntt::matrix_vector_ntt_into::<..> 2136 > __aeabi_memcpy4 8 > compiler_builtins::mem::memcpy 60 |
+| wrapper:sign_87 | 181800 | 181800 | 86200 | stk_sign_87 86200 > sign::sign_prepared_internal::<..> 94880 > sampling::sample_in_ball 264 > <..> 40 > keccak::keccak_f1600 416 |
+| wrapper:sign_internal_44 | 86332 | 86332 | 31240 | stk_sign_internal_44 31240 > sign::sign_prepared_internal::<..> 52896 > ntt::matrix_vector_ntt_into::<..> 2128 > __aeabi_memcpy4 8 > compiler_builtins::mem::memcpy 60 |
+| wrapper:sign_internal_65 | 126124 | 126124 | 51584 | stk_sign_internal_65 51584 > sign::sign_prepared_internal::<..> 72336 > ntt::matrix_vector_ntt_into::<..> 2136 > __aeabi_memcpy4 8 > compiler_builtins::mem::memcpy 60 |
+| wrapper:sign_internal_87 | 181272 | 181272 | 85672 | stk_sign_internal_87 85672 > sign::sign_prepared_internal::<..> 94880 > sampling::sample_in_ball 264 > <..> 40 > keccak::keccak_f1600 416 |
+| wrapper:sign_internal_prepared_44 | 59988 | 59988 | 4896 | stk_sign_internal_prepared_44 4896 > sign::sign_prepared_internal::<..> 52896 > ntt::matrix_vector_ntt_into::<..> 2128 > __aeabi_memcpy4 8 > compiler_builtins::mem::memcpy 60 |
+| wrapper:sign_internal_prepared_65 | 81212 | 81212 | 6672 | stk_sign_internal_prepared_65 6672 > sign::sign_prepared_internal::<..> 72336 > ntt::matrix_vector_ntt_into::<..> 2136 > __aeabi_memcpy4 8 > compiler_builtins::mem::memcpy 60 |
+| wrapper:sign_internal_prepared_87 | 104904 | 104904 | 9304 | stk_sign_internal_prepared_87 9304 > sign::sign_prepared_internal::<..> 94880 > sampling::sample_in_ball 264 > <..> 40 > keccak::keccak_f1600 416 |
+| wrapper:sign_prepared_44 | 60508 | 60508 | 5416 | stk_sign_prepared_44 5416 > sign::sign_prepared_internal::<..> 52896 > ntt::matrix_vector_ntt_into::<..> 2128 > __aeabi_memcpy4 8 > compiler_builtins::mem::memcpy 60 |
+| wrapper:sign_prepared_65 | 81740 | 81740 | 7200 | stk_sign_prepared_65 7200 > sign::sign_prepared_internal::<..> 72336 > ntt::matrix_vector_ntt_into::<..> 2136 > __aeabi_memcpy4 8 > compiler_builtins::mem::memcpy 60 |
+| wrapper:sign_prepared_87 | 105432 | 105432 | 9832 | stk_sign_prepared_87 9832 > sign::sign_prepared_internal::<..> 94880 > sampling::sample_in_ball 264 > <..> 40 > keccak::keccak_f1600 416 |
+| wrapper:signing_key_44 | 59368 | 59368 | 28784 | stk_signing_key_44 28784 > sign::prepare_sk_into::<..> 28840 > sampling::expand_a::<..> 1328 > keccak::keccak_f1600 416 |
+| wrapper:signing_key_65 | 98280 | 98280 | 48240 | stk_signing_key_65 48240 > sign::prepare_sk_into::<..> 48296 > sampling::expand_a::<..> 1328 > keccak::keccak_f1600 416 |
+| wrapper:signing_key_87 | 163824 | 163824 | 81016 | stk_signing_key_87 81016 > sign::prepare_sk_into::<..> 81064 > sampling::expand_a::<..> 1328 > keccak::keccak_f1600 416 |
+| wrapper:sk_is_well_formed_44 | 2128 | 2120 | 2112 | stk_sk_is_well_formed_44 2112 > __aeabi_memclr4 8 |
+| wrapper:sk_is_well_formed_65 | 2120 | 2112 | 2104 | stk_sk_is_well_formed_65 2104 > __aeabi_memclr4 8 |
+| wrapper:sk_is_well_formed_87 | 2128 | 2120 | 2112 | stk_sk_is_well_formed_87 2112 > __aeabi_memclr4 8 |
+| wrapper:verify_internal_prepared_44 | 29724 | 29724 | 20256 | stk_verify_internal_prepared_44 20256 > encode::sig_decode::<..> 9400 > __aeabi_memcpy 8 > compiler_builtins::mem::memcpy 60 |
+| wrapper:verify_internal_prepared_65 | 36916 | 36916 | 24864 | stk_verify_internal_prepared_65 24864 > encode::sig_decode::<..> 11984 > __aeabi_memcpy 8 > compiler_builtins::mem::memcpy 60 |
+| wrapper:verify_internal_prepared_87 | 48180 | 48180 | 31520 | stk_verify_internal_prepared_87 31520 > encode::sig_decode::<..> 16592 > __aeabi_memcpy 8 > compiler_builtins::mem::memcpy 60 |
+| wrapper:verify_prepared_44 | 29980 | 29980 | 20512 | stk_verify_prepared_44 20512 > encode::sig_decode::<..> 9400 > __aeabi_memcpy 8 > compiler_builtins::mem::memcpy 60 |
+| wrapper:verify_prepared_65 | 37172 | 37172 | 25120 | stk_verify_prepared_65 25120 > encode::sig_decode::<..> 11984 > __aeabi_memcpy 8 > compiler_builtins::mem::memcpy 60 |
+| wrapper:verify_prepared_87 | 48436 | 48436 | 31776 | stk_verify_prepared_87 31776 > encode::sig_decode::<..> 16592 > __aeabi_memcpy 8 > compiler_builtins::mem::memcpy 60 |
+
+Frames of at least 1024 bytes among functions reachable from the api roots:
+
+| function | frame (bytes) |
+|---|---|
+| stk_keygen_87 | 133112 |
+| stk_pk_from_sk_87 | 126720 |
+| ml_dsa_lean::api::verify_87 | 113824 |
+| ml_dsa_lean::api::verify_internal_87 | 113568 |
+| ml_dsa_lean::api::verifying_key_87 | 101472 |
+| ml_dsa_lean::sign::sign_prepared_internal::<8, 7> | 94880 |
+| stk_sign_87 | 86200 |
+| stk_sign_internal_87 | 85672 |
+| ml_dsa_lean::sign::prepare_sk_into::<8, 7> | 81064 |
+| stk_signing_key_87 | 81016 |
+| stk_keygen_65 | 79616 |
+| ml_dsa_lean::api::verify_65 | 76576 |
+| ml_dsa_lean::api::verify_internal_65 | 76320 |
+| ml_dsa_lean::sign::sign_prepared_internal::<6, 5> | 72336 |
+| stk_pk_from_sk_65 | 69808 |
+| ml_dsa_lean::api::verifying_key_65 | 66944 |
+| ml_dsa_lean::sign::sign_prepared_internal::<4, 4> | 52896 |
+| ml_dsa_lean::api::verify_44 | 52512 |
+| ml_dsa_lean::api::verify_internal_44 | 52256 |
+| stk_sign_65 | 52112 |
+| stk_sign_internal_65 | 51584 |
+| ml_dsa_lean::sign::prepare_sk_into::<6, 5> | 48296 |
+| stk_signing_key_65 | 48240 |
+| ml_dsa_lean::api::verifying_key_44 | 44416 |
+| stk_pk_from_sk_44 | 43560 |
+| stk_keygen_44 | 42688 |
+| stk_verify_prepared_87 | 31776 |
+| stk_sign_44 | 31760 |
+| stk_verify_internal_prepared_87 | 31520 |
+| stk_sign_internal_44 | 31240 |
+| ml_dsa_lean::sign::prepare_sk_into::<4, 4> | 28840 |
+| stk_signing_key_44 | 28784 |
+| stk_verify_prepared_65 | 25120 |
+| stk_verify_internal_prepared_65 | 24864 |
+| stk_verify_prepared_44 | 20512 |
+| stk_verify_internal_prepared_44 | 20256 |
+| ml_dsa_lean::encode::sig_decode::<8, 7> | 16592 |
+| ml_dsa_lean::keygen::vec_power2round::<6> | 16480 |
+| ml_dsa_lean::keygen::vec_power2round::<4> | 12384 |
+| ml_dsa_lean::encode::sig_decode::<6, 5> | 11984 |
+| ml_dsa_lean::keygen::compute_t::<8, 7> | 11360 |
+| stk_sign_prepared_87 | 9832 |
+| ml_dsa_lean::encode::sig_decode::<4, 4> | 9400 |
+| stk_sign_internal_prepared_87 | 9304 |
+| ml_dsa_lean::keygen::compute_t::<6, 5> | 9296 |
+| ml_dsa_lean::encode::pk_decode::<8> | 9272 |
+| ml_dsa_lean::keygen::compute_t::<4, 4> | 7240 |
+| ml_dsa_lean::encode::pk_decode::<6> | 7224 |
+| stk_sign_prepared_65 | 7200 |
+| stk_sign_internal_prepared_65 | 6672 |
+| stk_sign_prepared_44 | 5416 |
+| ml_dsa_lean::encode::pk_decode::<4> | 5176 |
+| stk_sign_internal_prepared_44 | 4896 |
+| ml_dsa_lean::ntt::matrix_vector_ntt_into::<6, 5> | 2136 |
+| ml_dsa_lean::ntt::matrix_vector_ntt_into::<4, 4> | 2128 |
+| stk_sk_is_well_formed_87 | 2112 |
+| stk_sk_is_well_formed_44 | 2112 |
+| stk_sk_is_well_formed_65 | 2104 |
+| ml_dsa_lean::sampling::expand_a::<8, 7> | 1328 |
+| ml_dsa_lean::sampling::expand_a::<6, 5> | 1328 |
+| ml_dsa_lean::sampling::expand_a::<4, 4> | 1328 |
+| ml_dsa_lean::ntt::scalar_vector_ntt_inverse_into::<6> | 1096 |
+| ml_dsa_lean::ntt::scalar_vector_ntt_inverse_into::<4> | 1096 |
+| ml_dsa_lean::encode::sk_decode_into::<8, 7> | 1088 |
+| ml_dsa_lean::verify::scale_vec_by_2d::<8> | 1080 |
+| ml_dsa_lean::encode::sk_decode_into::<6, 5> | 1080 |
+| ml_dsa_lean::encode::sk_decode_into::<4, 4> | 1080 |
+
+Reachable functions with no recorded frame size (counted as 0 plus call overhead): 0
+Reachable functions containing indirect calls: 0
+Reachable functions that call themselves directly: 0
+Call-graph cycles found: 0
+Functions reachable from the api roots: 91
+################ [lto] riscv32imac-unknown-none-elf
+| root | worst case (bytes) | without panic paths (bytes) | own frame | chain (frame sizes, outermost first) |
+|---|---|---|---|---|
+| verify_44 | 61632 | 61632 | 52224 | api::verify_44 52224 > encode::sig_decode::<..> 9392 > memcpy 0 > compiler_builtins::mem::memcpy 16 |
+| verify_65 | 88288 | 88288 | 76320 | api::verify_65 76320 > encode::sig_decode::<..> 11952 > memcpy 0 > compiler_builtins::mem::memcpy 16 |
+| verify_87 | 130224 | 130224 | 113696 | api::verify_87 113696 > encode::sig_decode::<..> 16512 > memcpy 0 > compiler_builtins::mem::memcpy 16 |
+| verify_internal_44 | 61376 | 61376 | 51968 | api::verify_internal_44 51968 > encode::sig_decode::<..> 9392 > memcpy 0 > compiler_builtins::mem::memcpy 16 |
+| verify_internal_65 | 88032 | 88032 | 76064 | api::verify_internal_65 76064 > encode::sig_decode::<..> 11952 > memcpy 0 > compiler_builtins::mem::memcpy 16 |
+| verify_internal_87 | 129968 | 129968 | 113440 | api::verify_internal_87 113440 > encode::sig_decode::<..> 16512 > memcpy 0 > compiler_builtins::mem::memcpy 16 |
+| verifying_key_44 | 49296 | 49296 | 44128 | api::verifying_key_44 44128 > encode::pk_decode::<..> 5152 > memcpy 0 > compiler_builtins::mem::memcpy 16 |
+| verifying_key_65 | 73872 | 73872 | 66656 | api::verifying_key_65 66656 > encode::pk_decode::<..> 7200 > memcpy 0 > compiler_builtins::mem::memcpy 16 |
+| verifying_key_87 | 102560 | 102560 | 101472 | api::verifying_key_87 101472 > verify::scale_vec_by_2d::<..> 1072 > memcpy 0 > compiler_builtins::mem::memcpy 16 |
+| wrapper:keygen_44 | 63088 | 63088 | 50704 | stk_keygen_44 50704 > keygen::vec_power2round::<..> 12368 > memcpy 0 > compiler_builtins::mem::memcpy 16 |
+| wrapper:keygen_65 | 96144 | 96144 | 79664 | stk_keygen_65 79664 > keygen::vec_power2round::<..> 16464 > memcpy 0 > compiler_builtins::mem::memcpy 16 |
+| wrapper:keygen_87 | 141488 | 141488 | 120912 | stk_keygen_87 120912 > keygen::vec_power2round::<..> 20560 > memcpy 0 > compiler_builtins::mem::memcpy 16 |
+| wrapper:pk_from_sk_44 | 59968 | 59968 | 47584 | stk_pk_from_sk_44 47584 > keygen::vec_power2round::<..> 12368 > memcpy 0 > compiler_builtins::mem::memcpy 16 |
+| wrapper:pk_from_sk_65 | 91328 | 91328 | 74848 | stk_pk_from_sk_65 74848 > keygen::vec_power2round::<..> 16464 > memcpy 0 > compiler_builtins::mem::memcpy 16 |
+| wrapper:pk_from_sk_87 | 137024 | 137024 | 116448 | stk_pk_from_sk_87 116448 > keygen::vec_power2round::<..> 20560 > memcpy 0 > compiler_builtins::mem::memcpy 16 |
+| wrapper:sign_44 | 86800 | 86800 | 31744 | stk_sign_44 31744 > sign::sign_prepared_internal::<..> 52896 > ntt::matrix_vector_ntt_into::<..> 2144 > memcpy 0 > compiler_builtins::mem::memcpy 16 |
+| wrapper:sign_65 | 126640 | 126640 | 52096 | stk_sign_65 52096 > sign::sign_prepared_internal::<..> 72384 > ntt::matrix_vector_ntt_into::<..> 2144 > memcpy 0 > compiler_builtins::mem::memcpy 16 |
+| wrapper:sign_87 | 190048 | 190048 | 86176 | stk_sign_87 86176 > sign::sign_prepared_internal::<..> 103232 > sampling::sample_in_ball 272 > <..> 48 > keccak::keccak_f1600 320 |
+| wrapper:sign_internal_44 | 86288 | 86288 | 31232 | stk_sign_internal_44 31232 > sign::sign_prepared_internal::<..> 52896 > ntt::matrix_vector_ntt_into::<..> 2144 > memcpy 0 > compiler_builtins::mem::memcpy 16 |
+| wrapper:sign_internal_65 | 126128 | 126128 | 51584 | stk_sign_internal_65 51584 > sign::sign_prepared_internal::<..> 72384 > ntt::matrix_vector_ntt_into::<..> 2144 > memcpy 0 > compiler_builtins::mem::memcpy 16 |
+| wrapper:sign_internal_87 | 189536 | 189536 | 85664 | stk_sign_internal_87 85664 > sign::sign_prepared_internal::<..> 103232 > sampling::sample_in_ball 272 > <..> 48 > keccak::keccak_f1600 320 |
+| wrapper:sign_internal_prepared_44 | 59936 | 59936 | 4880 | stk_sign_internal_prepared_44 4880 > sign::sign_prepared_internal::<..> 52896 > ntt::matrix_vector_ntt_into::<..> 2144 > memcpy 0 > compiler_builtins::mem::memcpy 16 |
+| wrapper:sign_internal_prepared_65 | 81200 | 81200 | 6656 | stk_sign_internal_prepared_65 6656 > sign::sign_prepared_internal::<..> 72384 > ntt::matrix_vector_ntt_into::<..> 2144 > memcpy 0 > compiler_builtins::mem::memcpy 16 |
+| wrapper:sign_internal_prepared_87 | 113168 | 113168 | 9296 | stk_sign_internal_prepared_87 9296 > sign::sign_prepared_internal::<..> 103232 > sampling::sample_in_ball 272 > <..> 48 > keccak::keccak_f1600 320 |
+| wrapper:sign_prepared_44 | 60464 | 60464 | 5408 | stk_sign_prepared_44 5408 > sign::sign_prepared_internal::<..> 52896 > ntt::matrix_vector_ntt_into::<..> 2144 > memcpy 0 > compiler_builtins::mem::memcpy 16 |
+| wrapper:sign_prepared_65 | 81728 | 81728 | 7184 | stk_sign_prepared_65 7184 > sign::sign_prepared_internal::<..> 72384 > ntt::matrix_vector_ntt_into::<..> 2144 > memcpy 0 > compiler_builtins::mem::memcpy 16 |
+| wrapper:sign_prepared_87 | 113696 | 113696 | 9824 | stk_sign_prepared_87 9824 > sign::sign_prepared_internal::<..> 103232 > sampling::sample_in_ball 272 > <..> 48 > keccak::keccak_f1600 320 |
+| wrapper:signing_key_44 | 59328 | 59328 | 28784 | stk_signing_key_44 28784 > sign::prepare_sk_into::<..> 28864 > sampling::expand_a::<..> 1360 > keccak::keccak_f1600 320 |
+| wrapper:signing_key_65 | 98256 | 98256 | 48240 | stk_signing_key_65 48240 > sign::prepare_sk_into::<..> 48336 > sampling::expand_a::<..> 1360 > keccak::keccak_f1600 320 |
+| wrapper:signing_key_87 | 163776 | 163776 | 81008 | stk_signing_key_87 81008 > sign::prepare_sk_into::<..> 81088 > sampling::expand_a::<..> 1360 > keccak::keccak_f1600 320 |
+| wrapper:sk_is_well_formed_44 | 2128 | 2128 | 16 | stk_sk_is_well_formed_44 16 > encode::sk_is_well_formed::<..> 2112 > memset 0 |
+| wrapper:sk_is_well_formed_65 | 2144 | 2144 | 16 | stk_sk_is_well_formed_65 16 > encode::sk_is_well_formed::<..> 2128 > memset 0 |
+| wrapper:sk_is_well_formed_87 | 2160 | 2160 | 16 | stk_sk_is_well_formed_87 16 > encode::sk_is_well_formed::<..> 2144 > memset 0 |
+| wrapper:verify_internal_prepared_44 | 29760 | 29760 | 20352 | stk_verify_internal_prepared_44 20352 > encode::sig_decode::<..> 9392 > memcpy 0 > compiler_builtins::mem::memcpy 16 |
+| wrapper:verify_internal_prepared_65 | 36960 | 36960 | 24992 | stk_verify_internal_prepared_65 24992 > encode::sig_decode::<..> 11952 > memcpy 0 > compiler_builtins::mem::memcpy 16 |
+| wrapper:verify_internal_prepared_87 | 48176 | 48176 | 31648 | stk_verify_internal_prepared_87 31648 > encode::sig_decode::<..> 16512 > memcpy 0 > compiler_builtins::mem::memcpy 16 |
+| wrapper:verify_prepared_44 | 30016 | 30016 | 20608 | stk_verify_prepared_44 20608 > encode::sig_decode::<..> 9392 > memcpy 0 > compiler_builtins::mem::memcpy 16 |
+| wrapper:verify_prepared_65 | 37216 | 37216 | 25248 | stk_verify_prepared_65 25248 > encode::sig_decode::<..> 11952 > memcpy 0 > compiler_builtins::mem::memcpy 16 |
+| wrapper:verify_prepared_87 | 48464 | 48464 | 31936 | stk_verify_prepared_87 31936 > encode::sig_decode::<..> 16512 > memcpy 0 > compiler_builtins::mem::memcpy 16 |
+
+Frames of at least 1024 bytes among functions reachable from the api roots:
+
+| function | frame (bytes) |
+|---|---|
+| stk_keygen_87 | 120912 |
+| stk_pk_from_sk_87 | 116448 |
+| ml_dsa_lean::api::verify_87 | 113696 |
+| ml_dsa_lean::api::verify_internal_87 | 113440 |
+| ml_dsa_lean::sign::sign_prepared_internal::<8, 7> | 103232 |
+| ml_dsa_lean::api::verifying_key_87 | 101472 |
+| stk_sign_87 | 86176 |
+| stk_sign_internal_87 | 85664 |
+| ml_dsa_lean::sign::prepare_sk_into::<8, 7> | 81088 |
+| stk_signing_key_87 | 81008 |
+| stk_keygen_65 | 79664 |
+| ml_dsa_lean::api::verify_65 | 76320 |
+| ml_dsa_lean::api::verify_internal_65 | 76064 |
+| stk_pk_from_sk_65 | 74848 |
+| ml_dsa_lean::sign::sign_prepared_internal::<6, 5> | 72384 |
+| ml_dsa_lean::api::verifying_key_65 | 66656 |
+| ml_dsa_lean::sign::sign_prepared_internal::<4, 4> | 52896 |
+| ml_dsa_lean::api::verify_44 | 52224 |
+| stk_sign_65 | 52096 |
+| ml_dsa_lean::api::verify_internal_44 | 51968 |
+| stk_sign_internal_65 | 51584 |
+| stk_keygen_44 | 50704 |
+| ml_dsa_lean::sign::prepare_sk_into::<6, 5> | 48336 |
+| stk_signing_key_65 | 48240 |
+| stk_pk_from_sk_44 | 47584 |
+| ml_dsa_lean::api::verifying_key_44 | 44128 |
+| stk_verify_prepared_87 | 31936 |
+| stk_sign_44 | 31744 |
+| stk_verify_internal_prepared_87 | 31648 |
+| stk_sign_internal_44 | 31232 |
+| ml_dsa_lean::sign::prepare_sk_into::<4, 4> | 28864 |
+| stk_signing_key_44 | 28784 |
+| stk_verify_prepared_65 | 25248 |
+| stk_verify_internal_prepared_65 | 24992 |
+| stk_verify_prepared_44 | 20608 |
+| ml_dsa_lean::keygen::vec_power2round::<8> | 20560 |
+| stk_verify_internal_prepared_44 | 20352 |
+| ml_dsa_lean::encode::sig_decode::<8, 7> | 16512 |
+| ml_dsa_lean::keygen::vec_power2round::<6> | 16464 |
+| ml_dsa_lean::keygen::vec_power2round::<4> | 12368 |
+| ml_dsa_lean::encode::sig_decode::<6, 5> | 11952 |
+| ml_dsa_lean::keygen::compute_t::<8, 7> | 11360 |
+| stk_sign_prepared_87 | 9824 |
+| ml_dsa_lean::encode::sig_decode::<4, 4> | 9392 |
+| stk_sign_internal_prepared_87 | 9296 |
+| ml_dsa_lean::keygen::compute_t::<6, 5> | 9264 |
+| ml_dsa_lean::keygen::compute_t::<4, 4> | 7216 |
+| ml_dsa_lean::encode::pk_decode::<6> | 7200 |
+| stk_sign_prepared_65 | 7184 |
+| stk_sign_internal_prepared_65 | 6656 |
+| stk_sign_prepared_44 | 5408 |
+| ml_dsa_lean::encode::pk_decode::<4> | 5152 |
+| stk_sign_internal_prepared_44 | 4880 |
+| ml_dsa_lean::encode::sk_is_well_formed::<8, 7> | 2144 |
+| ml_dsa_lean::ntt::matrix_vector_ntt_into::<6, 5> | 2144 |
+| ml_dsa_lean::ntt::matrix_vector_ntt_into::<4, 4> | 2144 |
+| ml_dsa_lean::encode::sk_is_well_formed::<6, 5> | 2128 |
+| ml_dsa_lean::encode::sk_is_well_formed::<4, 4> | 2112 |
+| ml_dsa_lean::sampling::expand_a::<8, 7> | 1360 |
+| ml_dsa_lean::sampling::expand_a::<6, 5> | 1360 |
+| ml_dsa_lean::sampling::expand_a::<4, 4> | 1360 |
+| ml_dsa_lean::ntt::scalar_vector_ntt_inverse_into::<6> | 1088 |
+| ml_dsa_lean::encode::sk_decode_into::<8, 7> | 1088 |
+| ml_dsa_lean::encode::sk_decode_into::<6, 5> | 1088 |
+| ml_dsa_lean::encode::sk_decode_into::<4, 4> | 1088 |
+| ml_dsa_lean::verify::scale_vec_by_2d::<8> | 1072 |
+| ml_dsa_lean::verify::scale_vec_by_2d::<6> | 1072 |
+| ml_dsa_lean::ntt::scalar_vector_ntt_inverse_into::<4> | 1072 |
+
+Reachable functions with no recorded frame size (counted as 0 plus call overhead): 0
+Reachable functions containing indirect calls: 0
+Reachable functions that call themselves directly: 0
+Call-graph cycles found: 0
+Functions reachable from the api roots: 90
+################ [lto] wasm32-unknown-unknown
+| root | worst case (bytes) | without panic paths (bytes) | own frame | chain (frame sizes, outermost first) |
+|---|---|---|---|---|
+| verify_44 | 60960 | 60960 | 51616 | api::verify_44 51616 > encode::sig_decode::<..> 9344 |
+| verify_65 | 87584 | 87584 | 75680 | api::verify_65 75680 > encode::sig_decode::<..> 11904 |
+| verify_87 | 129504 | 129504 | 113056 | api::verify_87 113056 > encode::sig_decode::<..> 16448 |
+| verify_internal_44 | 60672 | 60672 | 51328 | api::verify_internal_44 51328 > encode::sig_decode::<..> 9344 |
+| verify_internal_65 | 87296 | 87296 | 75392 | api::verify_internal_65 75392 > encode::sig_decode::<..> 11904 |
+| verify_internal_87 | 129216 | 129216 | 112768 | api::verify_internal_87 112768 > encode::sig_decode::<..> 16448 |
+| verifying_key_44 | 48608 | 48608 | 43488 | api::verifying_key_44 43488 > encode::pk_decode::<..> 5120 |
+| verifying_key_65 | 73184 | 73184 | 66016 | api::verifying_key_65 66016 > encode::pk_decode::<..> 7168 |
+| verifying_key_87 | 101664 | 101664 | 100640 | api::verifying_key_87 100640 > verify::scale_vec_by_2d::<..> 1024 |
+| wrapper:keygen_44 | 54944 | 54944 | 42656 | stk_keygen_44 42656 > keygen::vec_power2round::<..> 12288 |
+| wrapper:keygen_65 | 92624 | 92624 | 81360 | stk_keygen_65 81360 > keygen::compute_t::<..> 9216 > ntt::matrix_vector_ntt_into::<..> 2048 |
+| wrapper:keygen_87 | 144304 | 144304 | 133040 | stk_keygen_87 133040 > keygen::compute_t::<..> 11264 > ntt::ntt_inverse_body_mut 0 |
+| wrapper:pk_from_sk_44 | 55776 | 55776 | 43488 | stk_pk_from_sk_44 43488 > keygen::vec_power2round::<..> 12288 |
+| wrapper:pk_from_sk_65 | 94240 | 94240 | 82976 | stk_pk_from_sk_65 82976 > keygen::compute_t::<..> 9216 > ntt::matrix_vector_ntt_into::<..> 2048 |
+| wrapper:pk_from_sk_87 | 137904 | 137904 | 126640 | stk_pk_from_sk_87 126640 > keygen::compute_t::<..> 11264 > ntt::ntt_inverse_body_mut 0 |
+| wrapper:sign_44 | 86448 | 86448 | 31728 | stk_sign_44 31728 > sign::sign_prepared_internal::<..> 52672 > ntt::matrix_vector_ntt_into::<..> 2048 |
+| wrapper:sign_65 | 126176 | 126176 | 52064 | stk_sign_65 52064 > sign::sign_prepared_internal::<..> 72064 > ntt::matrix_vector_ntt_into::<..> 2048 |
+| wrapper:sign_87 | 188144 | 188144 | 86160 | stk_sign_87 86160 > sign::sign_prepared_internal::<..> 101760 > sampling::sample_in_ball 224 > <..> 0 > keccak::load_lane 0 |
+| wrapper:sign_internal_44 | 85920 | 85920 | 31200 | stk_sign_internal_44 31200 > sign::sign_prepared_internal::<..> 52672 > ntt::matrix_vector_ntt_into::<..> 2048 |
+| wrapper:sign_internal_65 | 125664 | 125664 | 51552 | stk_sign_internal_65 51552 > sign::sign_prepared_internal::<..> 72064 > ntt::matrix_vector_ntt_into::<..> 2048 |
+| wrapper:sign_internal_87 | 187616 | 187616 | 85632 | stk_sign_internal_87 85632 > sign::sign_prepared_internal::<..> 101760 > sampling::sample_in_ball 224 > <..> 0 > keccak::load_lane 0 |
+| wrapper:sign_internal_prepared_44 | 59584 | 59584 | 4864 | stk_sign_internal_prepared_44 4864 > sign::sign_prepared_internal::<..> 52672 > ntt::matrix_vector_ntt_into::<..> 2048 |
+| wrapper:sign_internal_prepared_65 | 80752 | 80752 | 6640 | stk_sign_internal_prepared_65 6640 > sign::sign_prepared_internal::<..> 72064 > ntt::matrix_vector_ntt_into::<..> 2048 |
+| wrapper:sign_internal_prepared_87 | 111248 | 111248 | 9264 | stk_sign_internal_prepared_87 9264 > sign::sign_prepared_internal::<..> 101760 > sampling::sample_in_ball 224 > <..> 0 > keccak::load_lane 0 |
+| wrapper:sign_prepared_44 | 60096 | 60096 | 5376 | stk_sign_prepared_44 5376 > sign::sign_prepared_internal::<..> 52672 > ntt::matrix_vector_ntt_into::<..> 2048 |
+| wrapper:sign_prepared_65 | 81264 | 81264 | 7152 | stk_sign_prepared_65 7152 > sign::sign_prepared_internal::<..> 72064 > ntt::matrix_vector_ntt_into::<..> 2048 |
+| wrapper:sign_prepared_87 | 111776 | 111776 | 9792 | stk_sign_prepared_87 9792 > sign::sign_prepared_internal::<..> 101760 > sampling::sample_in_ball 224 > <..> 0 > keccak::load_lane 0 |
+| wrapper:signing_key_44 | 58848 | 58848 | 28768 | stk_signing_key_44 28768 > sign::prepare_sk_into::<..> 28800 > sampling::expand_a::<..> 1280 > keccak::load_lane 0 |
+| wrapper:signing_key_65 | 97760 | 97760 | 48224 | stk_signing_key_65 48224 > sign::prepare_sk_into::<..> 48256 > sampling::expand_a::<..> 1280 > keccak::load_lane 0 |
+| wrapper:signing_key_87 | 163312 | 163312 | 81008 | stk_signing_key_87 81008 > sign::prepare_sk_into::<..> 81024 > sampling::expand_a::<..> 1280 > keccak::load_lane 0 |
+| wrapper:sk_is_well_formed_44 | 2064 | 2064 | 16 | stk_sk_is_well_formed_44 16 > encode::sk_is_well_formed::<..> 2048 |
+| wrapper:sk_is_well_formed_65 | 2064 | 2064 | 16 | stk_sk_is_well_formed_65 16 > encode::sk_is_well_formed::<..> 2048 |
+| wrapper:sk_is_well_formed_87 | 2064 | 2064 | 16 | stk_sk_is_well_formed_87 16 > encode::sk_is_well_formed::<..> 2048 |
+| wrapper:verify_internal_prepared_44 | 29472 | 29472 | 20128 | stk_verify_internal_prepared_44 20128 > encode::sig_decode::<..> 9344 |
+| wrapper:verify_internal_prepared_65 | 36640 | 36640 | 24736 | stk_verify_internal_prepared_65 24736 > encode::sig_decode::<..> 11904 |
+| wrapper:verify_internal_prepared_87 | 47840 | 47840 | 31392 | stk_verify_internal_prepared_87 31392 > encode::sig_decode::<..> 16448 |
+| wrapper:verify_prepared_44 | 29728 | 29728 | 20384 | stk_verify_prepared_44 20384 > encode::sig_decode::<..> 9344 |
+| wrapper:verify_prepared_65 | 36896 | 36896 | 24992 | stk_verify_prepared_65 24992 > encode::sig_decode::<..> 11904 |
+| wrapper:verify_prepared_87 | 48096 | 48096 | 31648 | stk_verify_prepared_87 31648 > encode::sig_decode::<..> 16448 |
+
+Frames of at least 1024 bytes among functions reachable from the api roots:
+
+| function | frame (bytes) |
+|---|---|
+| stk_keygen_87 | 133040 |
+| stk_pk_from_sk_87 | 126640 |
+| ml_dsa_lean::api::verify_87 | 113056 |
+| ml_dsa_lean::api::verify_internal_87 | 112768 |
+| ml_dsa_lean::sign::sign_prepared_internal::<8, 7> | 101760 |
+| ml_dsa_lean::api::verifying_key_87 | 100640 |
+| stk_sign_87 | 86160 |
+| stk_sign_internal_87 | 85632 |
+| stk_pk_from_sk_65 | 82976 |
+| stk_keygen_65 | 81360 |
+| ml_dsa_lean::sign::prepare_sk_into::<8, 7> | 81024 |
+| stk_signing_key_87 | 81008 |
+| ml_dsa_lean::api::verify_65 | 75680 |
+| ml_dsa_lean::api::verify_internal_65 | 75392 |
+| ml_dsa_lean::sign::sign_prepared_internal::<6, 5> | 72064 |
+| ml_dsa_lean::api::verifying_key_65 | 66016 |
+| ml_dsa_lean::sign::sign_prepared_internal::<4, 4> | 52672 |
+| stk_sign_65 | 52064 |
+| ml_dsa_lean::api::verify_44 | 51616 |
+| stk_sign_internal_65 | 51552 |
+| ml_dsa_lean::api::verify_internal_44 | 51328 |
+| ml_dsa_lean::sign::prepare_sk_into::<6, 5> | 48256 |
+| stk_signing_key_65 | 48224 |
+| ml_dsa_lean::api::verifying_key_44 | 43488 |
+| stk_pk_from_sk_44 | 43488 |
+| stk_keygen_44 | 42656 |
+| stk_sign_44 | 31728 |
+| stk_verify_prepared_87 | 31648 |
+| stk_verify_internal_prepared_87 | 31392 |
+| stk_sign_internal_44 | 31200 |
+| ml_dsa_lean::sign::prepare_sk_into::<4, 4> | 28800 |
+| stk_signing_key_44 | 28768 |
+| stk_verify_prepared_65 | 24992 |
+| stk_verify_internal_prepared_65 | 24736 |
+| stk_verify_prepared_44 | 20384 |
+| stk_verify_internal_prepared_44 | 20128 |
+| ml_dsa_lean::encode::sig_decode::<8, 7> | 16448 |
+| ml_dsa_lean::keygen::vec_power2round::<4> | 12288 |
+| ml_dsa_lean::encode::sig_decode::<6, 5> | 11904 |
+| ml_dsa_lean::keygen::compute_t::<8, 7> | 11264 |
+| stk_sign_prepared_87 | 9792 |
+| ml_dsa_lean::encode::sig_decode::<4, 4> | 9344 |
+| stk_sign_internal_prepared_87 | 9264 |
+| ml_dsa_lean::keygen::compute_t::<6, 5> | 9216 |
+| ml_dsa_lean::encode::pk_decode::<6> | 7168 |
+| ml_dsa_lean::keygen::compute_t::<4, 4> | 7168 |
+| stk_sign_prepared_65 | 7152 |
+| stk_sign_internal_prepared_65 | 6640 |
+| stk_sign_prepared_44 | 5376 |
+| ml_dsa_lean::encode::pk_decode::<4> | 5120 |
+| stk_sign_internal_prepared_44 | 4864 |
+| ml_dsa_lean::ntt::matrix_vector_ntt_into::<6, 5> | 2048 |
+| ml_dsa_lean::ntt::matrix_vector_ntt_into::<4, 4> | 2048 |
+| ml_dsa_lean::encode::sk_is_well_formed::<8, 7> | 2048 |
+| ml_dsa_lean::encode::sk_is_well_formed::<6, 5> | 2048 |
+| ml_dsa_lean::encode::sk_is_well_formed::<4, 4> | 2048 |
+| ml_dsa_lean::sampling::expand_a::<8, 7> | 1280 |
+| ml_dsa_lean::sampling::expand_a::<6, 5> | 1280 |
+| ml_dsa_lean::sampling::expand_a::<4, 4> | 1280 |
+| ml_dsa_lean::verify::scale_vec_by_2d::<8> | 1024 |
+| ml_dsa_lean::verify::scale_vec_by_2d::<6> | 1024 |
+| ml_dsa_lean::ntt::scalar_vector_ntt_inverse_into::<6> | 1024 |
+| ml_dsa_lean::ntt::scalar_vector_ntt_inverse_into::<4> | 1024 |
+| ml_dsa_lean::encode::sk_decode_into::<8, 7> | 1024 |
+| ml_dsa_lean::encode::sk_decode_into::<6, 5> | 1024 |
+| ml_dsa_lean::encode::sk_decode_into::<4, 4> | 1024 |
+
+Reachable functions with no recorded frame size (counted as 0 plus call overhead): 0
+Reachable functions containing indirect calls: 0
+Reachable functions that call themselves directly: 0
+Call-graph cycles found: 0
+Functions reachable from the api roots: 86
+################ [lto] static walk of the dynamic harness binary (x86_64, std)
+| root | worst case (bytes) | without panic paths (bytes) | own frame | chain (frame sizes, outermost first) |
+|---|---|---|---|---|
+| keygen_44 | 55088 | 55088 | 42736 | api::keygen_44 42728 > keygen::vec_power2round::<..> 12344 |
+| keygen_65 | 96112 | 96112 | 79664 | api::keygen_65 79656 > keygen::vec_power2round::<..> 16440 |
+| keygen_87 | 144504 | 144504 | 133120 | api::keygen_87 133112 > keygen::compute_t::<..> 11368 > ntt::ntt_inverse_body_mut 0 |
+| pk_from_sk_44 | 56240 | 56240 | 43888 | api::pk_from_sk_44 43880 > keygen::vec_power2round::<..> 12344 |
+| pk_from_sk_65 | 86960 | 86960 | 70512 | api::pk_from_sk_65 70504 > keygen::vec_power2round::<..> 16440 |
+| pk_from_sk_87 | 138840 | 138840 | 127456 | api::pk_from_sk_87 127448 > keygen::compute_t::<..> 11368 > ntt::ntt_inverse_body_mut 0 |
+| verify_44 | 64224 | 62960 | 53568 | api::verify_44 53560 > encode::sig_decode::<..> 9384 |
+| verify_65 | 90896 | 89632 | 77664 | api::verify_65 77656 > encode::sig_decode::<..> 11960 |
+| verify_87 | 131856 | 130592 | 114016 | api::verify_87 114008 > encode::sig_decode::<..> 16568 |
+| verify_internal_44 | 63936 | 62672 | 53280 | api::verify_internal_44 53272 > encode::sig_decode::<..> 9384 |
+| verify_internal_65 | 90608 | 89344 | 77376 | api::verify_internal_65 77368 > encode::sig_decode::<..> 11960 |
+| verify_internal_87 | 131568 | 130304 | 113728 | api::verify_internal_87 113720 > encode::sig_decode::<..> 16568 |
+| verify_internal_prepared_44 | 30848 | 29584 | 20192 | api::verify_internal_prepared_44 20184 > encode::sig_decode::<..> 9384 |
+| verify_internal_prepared_65 | 38032 | 36768 | 24800 | api::verify_internal_prepared_65 24792 > encode::sig_decode::<..> 11960 |
+| verify_internal_prepared_87 | 49296 | 48032 | 31456 | api::verify_internal_prepared_87 31448 > encode::sig_decode::<..> 16568 |
+| verify_prepared_44 | 31136 | 29872 | 20480 | api::verify_prepared_44 20472 > encode::sig_decode::<..> 9384 |
+| verify_prepared_65 | 38320 | 37056 | 25088 | api::verify_prepared_65 25080 > encode::sig_decode::<..> 11960 |
+| verify_prepared_87 | 49584 | 48320 | 31744 | api::verify_prepared_87 31736 > encode::sig_decode::<..> 16568 |
+| verifying_key_44 | 49552 | 49552 | 44384 | api::verifying_key_44 44376 > encode::pk_decode::<..> 5160 |
+| verifying_key_65 | 74128 | 74128 | 66912 | api::verifying_key_65 66904 > encode::pk_decode::<..> 7208 |
+| verifying_key_87 | 102816 | 101728 | 101536 | api::verifying_key_87 101528 > verify::scale_vec_by_2d::<..> 184 |
+
+Frames of at least 1024 bytes among functions reachable from the api roots:
+
+| function | frame (bytes) |
+|---|---|
+| ml_dsa_lean::api::keygen_87 | 133112 |
+| ml_dsa_lean::api::pk_from_sk_87 | 127448 |
+| ml_dsa_lean::api::verify_87 | 114008 |
+| ml_dsa_lean::api::verify_internal_87 | 113720 |
+| ml_dsa_lean::api::verifying_key_87 | 101528 |
+| ml_dsa_lean::api::keygen_65 | 79656 |
+| ml_dsa_lean::api::verify_65 | 77656 |
+| ml_dsa_lean::api::verify_internal_65 | 77368 |
+| ml_dsa_lean::api::pk_from_sk_65 | 70504 |
+| ml_dsa_lean::api::verifying_key_65 | 66904 |
+| ml_dsa_lean::api::verify_44 | 53560 |
+| ml_dsa_lean::api::verify_internal_44 | 53272 |
+| ml_dsa_lean::api::verifying_key_44 | 44376 |
+| ml_dsa_lean::api::pk_from_sk_44 | 43880 |
+| ml_dsa_lean::api::keygen_44 | 42728 |
+| ml_dsa_lean::api::verify_prepared_87 | 31736 |
+| ml_dsa_lean::api::verify_internal_prepared_87 | 31448 |
+| ml_dsa_lean::api::verify_prepared_65 | 25080 |
+| ml_dsa_lean::api::verify_internal_prepared_65 | 24792 |
+| ml_dsa_lean::api::verify_prepared_44 | 20472 |
+| ml_dsa_lean::api::verify_internal_prepared_44 | 20184 |
+| ml_dsa_lean::encode::sig_decode::<8, 7> | 16568 |
+| ml_dsa_lean::keygen::vec_power2round::<6> | 16440 |
+| ml_dsa_lean::keygen::vec_power2round::<4> | 12344 |
+| ml_dsa_lean::encode::sig_decode::<6, 5> | 11960 |
+| ml_dsa_lean::keygen::compute_t::<8, 7> | 11368 |
+| ml_dsa_lean::encode::sig_decode::<4, 4> | 9384 |
+| ml_dsa_lean::keygen::compute_t::<6, 5> | 9288 |
+| ml_dsa_lean::keygen::compute_t::<4, 4> | 7240 |
+| ml_dsa_lean::encode::pk_decode::<6> | 7208 |
+| ml_dsa_lean::encode::pk_decode::<4> | 5160 |
+| ml_dsa_lean::ntt::matrix_vector_ntt_into::<6, 5> | 2120 |
+| ml_dsa_lean::ntt::matrix_vector_ntt_into::<4, 4> | 2120 |
+| ml_dsa_lean::sampling::expand_a::<8, 7> | 1368 |
+| ml_dsa_lean::sampling::expand_a::<6, 5> | 1368 |
+| ml_dsa_lean::sampling::expand_a::<4, 4> | 1368 |
+| ml_dsa_lean::encode::sk_decode_into::<8, 7> | 1080 |
+| ml_dsa_lean::encode::sk_decode_into::<6, 5> | 1048 |
+| ml_dsa_lean::encode::sk_decode_into::<4, 4> | 1048 |
+
+Reachable functions with no recorded frame size (counted as 0 plus call overhead): 2
+  .plt
+  _Unwind_Resume@plt
+Reachable functions containing indirect calls: 38
+  <std::sys::stdio::unix::Stderr as core::io::write::Write>::write_fmt
+  <std::sys::sync::mutex::futex::Mutex>::lock_contended
+  <std::sys::sync::rwlock::futex::RwLock>::read_contended
+  core::fmt::write
+  ml_dsa_lean::api::keygen_44
+  ... (33 more)
+Reachable functions that call themselves directly: 0
+Call-graph cycles found: 4
+  std::panic::get_backtrace_style
+  core::panicking::panic_nounwind_fmt
+  __rustc::rust_begin_unwind
+  core::panicking::panic_fmt
+Functions reachable from the api roots: 91
+################ [lto] dynamic (x86_64 stack painting, only -Zemit-stack-sizes, so the same code as the static walk above)
+dyn baseline 0
+dyn keygen_44 55096
+dyn sign_44 54968
+dyn verify_44 63016
+dyn sign_internal_44 54968
+dyn verify_internal_44 62712
+dyn sk_is_well_formed_44 8
+dyn pk_from_sk_44 56248
+dyn verifying_key_44 49592
+dyn signing_key_44 30536
+dyn verify_prepared_44 29912
+dyn verify_internal_prepared_44 29624
+dyn sign_prepared_44 54968
+dyn sign_internal_prepared_44 54968
+dyn keygen_65 96120
+dyn sign_65 74360
+dyn verify_65 89672
+dyn sign_internal_65 74360
+dyn verify_internal_65 89400
+dyn sk_is_well_formed_65 8
+dyn pk_from_sk_65 86968
+dyn verifying_key_65 74168
+dyn signing_key_65 49992
+dyn verify_prepared_65 37096
+dyn verify_internal_prepared_65 36808
+dyn sign_prepared_65 74360
+dyn sign_internal_prepared_65 74360
+dyn keygen_87 144528
+dyn sign_87 96912
+dyn verify_87 130648
+dyn sign_internal_87 96912
+dyn verify_internal_87 130344
+dyn sk_is_well_formed_87 8
+dyn pk_from_sk_87 138864
+dyn verifying_key_87 101768
+dyn signing_key_87 82760
+dyn verify_prepared_87 48360
+dyn verify_internal_prepared_87 48072
+dyn sign_prepared_87 96912
+dyn sign_internal_prepared_87 96912
+=== building the dynamic harness with no extra compiler flags (lto)
+    Finished `release` profile [optimized + debuginfo] target(s) in 11.03s
+################ [lto] dynamic (x86_64 stack painting, plain release build)
+dyn baseline 0
+dyn keygen_44 55096
+dyn sign_44 54968
+dyn verify_44 63016
+dyn sign_internal_44 54968
+dyn verify_internal_44 62712
+dyn sk_is_well_formed_44 8
+dyn pk_from_sk_44 56248
+dyn verifying_key_44 49592
+dyn signing_key_44 30536
+dyn verify_prepared_44 29912
+dyn verify_internal_prepared_44 29624
+dyn sign_prepared_44 54968
+dyn sign_internal_prepared_44 54968
+dyn keygen_65 96120
+dyn sign_65 74360
+dyn verify_65 89672
+dyn sign_internal_65 74360
+dyn verify_internal_65 89400
+dyn sk_is_well_formed_65 8
+dyn pk_from_sk_65 86968
+dyn verifying_key_65 74168
+dyn signing_key_65 49992
+dyn verify_prepared_65 37096
+dyn verify_internal_prepared_65 36808
+dyn sign_prepared_65 74360
+dyn sign_internal_prepared_65 74360
+dyn keygen_87 144528
+dyn sign_87 96912
+dyn verify_87 130648
+dyn sign_internal_87 96912
+dyn verify_internal_87 130344
+dyn sk_is_well_formed_87 8
+dyn pk_from_sk_87 138864
+dyn verifying_key_87 101768
+dyn signing_key_87 82760
+dyn verify_prepared_87 48360
+dyn verify_internal_prepared_87 48072
+dyn sign_prepared_87 96912
+dyn sign_internal_prepared_87 96912
+################ dynamic (x86_64 stack painting), dev profile (opt-level 0, debug assertions): cargo test and debug builds
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.94s
+dyn baseline 120
+dyn keygen_44 93472
+dyn sign_44 160784
+dyn verify_44 258776
+dyn sign_internal_44 159968
+dyn verify_internal_44 257896
+dyn sk_is_well_formed_44 3704
+dyn pk_from_sk_44 99440
+dyn verifying_key_44 172424
+dyn signing_key_44 185120
+dyn verify_prepared_44 129376
+dyn verify_internal_prepared_44 128560
+dyn sign_prepared_44 131824
+dyn sign_internal_prepared_44 131008
+dyn keygen_65 143072
+dyn sign_65 223488
+dyn verify_65 313464
+dyn sign_internal_65 222688
+dyn verify_internal_65 312584
+dyn sk_is_well_formed_65 4056
+dyn pk_from_sk_65 144752
+dyn verifying_key_65 232872
+dyn signing_key_65 302880
+dyn verify_prepared_65 144608
+dyn verify_internal_prepared_65 143792
+dyn sign_prepared_65 175072
+dyn sign_internal_prepared_65 174256
+dyn keygen_87 221856
+dyn sign_87 310608
+dyn verify_87 398968
+dyn sign_internal_87 309792
+dyn verify_internal_87 398088
+dyn sk_is_well_formed_87 4920
+dyn pk_from_sk_87 205424
+dyn verifying_key_87 331176
+dyn signing_key_87 501536
+dyn verify_prepared_87 168504
+dyn verify_internal_prepared_87 167688
+dyn sign_prepared_87 229424
+dyn sign_internal_prepared_87 228608
+################ allocas (x86_64 optimized IR of the library, codegen-units = 1)
+mbx[savings]: has saved 10d 16h across 53022 builds. this line is the only thanks it needs.
+| function | alloca (bytes) | name |
+|---|---|---|
+| ml_dsa_lean::api::keygen_44 | 16384 | %a_hat.i |
+| ml_dsa_lean::api::keygen_44 | 8192 | %_63.i |
+| ml_dsa_lean::api::keygen_44 | 8192 | %_53.i |
+| ml_dsa_lean::api::keygen_44 | 4096 | %t.i |
+| ml_dsa_lean::api::keygen_44 | 4096 | %s2.i.i |
+| ml_dsa_lean::api::keygen_44 | 4096 | %s2.i |
+| ml_dsa_lean::api::keygen_44 | 4096 | %s1.i.i |
+| ml_dsa_lean::api::keygen_44 | 4096 | %s1.i |
+| ml_dsa_lean::api::keygen_44 | 4096 | %_58.i |
+| ml_dsa_lean::api::keygen_44 | 2560 | %sk |
+| ml_dsa_lean::api::keygen_44 | 1312 | %pk |
+| ml_dsa_lean::api::keygen_44 | 1024 | %t.i65.i.i |
+| ml_dsa_lean::api::keygen_44 | 1024 | %t.i35.i.i |
+| ml_dsa_lean::api::keygen_44 | 1024 | %t.i.i.i |
+| ml_dsa_lean::api::keygen_44 | 1024 | %o.i.i.i.i.i |
+| ml_dsa_lean::api::keygen_44 | 1024 | %_6.i.i |
+| ml_dsa_lean::api::keygen_44 | 1024 | %_28.i.i |
+| ml_dsa_lean::api::keygen_44 | 1024 | %_19.i.i |
+| ml_dsa_lean::api::keygen_65 | 30720 | %a_hat.i |
+| ml_dsa_lean::api::keygen_65 | 12288 | %_63.i |
+| ml_dsa_lean::api::keygen_65 | 11264 | %_53.i |
+| ml_dsa_lean::api::keygen_65 | 6144 | %t1.i |
+| ml_dsa_lean::api::keygen_65 | 6144 | %t0.i |
+| ml_dsa_lean::api::keygen_65 | 6144 | %t.i |
+| ml_dsa_lean::api::keygen_65 | 6144 | %s2.i.i |
+| ml_dsa_lean::api::keygen_65 | 6144 | %s2.i |
+| ml_dsa_lean::api::keygen_65 | 5120 | %s1.i.i |
+| ml_dsa_lean::api::keygen_65 | 5120 | %s1.i |
+| ml_dsa_lean::api::keygen_65 | 5120 | %_58.i |
+| ml_dsa_lean::api::keygen_65 | 4032 | %sk |
+| ml_dsa_lean::api::keygen_65 | 1952 | %pk |
+| ml_dsa_lean::api::keygen_65 | 1024 | %t.i65.i.i |
+| ml_dsa_lean::api::keygen_65 | 1024 | %t.i35.i.i |
+| ml_dsa_lean::api::keygen_65 | 1024 | %t.i.i.i |
+| ml_dsa_lean::api::keygen_65 | 1024 | %o.i.i.i.i.i |
+| ml_dsa_lean::api::keygen_65 | 1024 | %_6.i.i |
+| ml_dsa_lean::api::keygen_65 | 1024 | %_28.i.i |
+| ml_dsa_lean::api::keygen_65 | 1024 | %_19.i.i |
+| ml_dsa_lean::api::keygen_87 | 57344 | %a_hat.i |
+| ml_dsa_lean::api::keygen_87 | 16384 | %_63.i |
+| ml_dsa_lean::api::keygen_87 | 15360 | %_53.i |
+| ml_dsa_lean::api::keygen_87 | 8192 | %t1.i.i |
+| ml_dsa_lean::api::keygen_87 | 8192 | %t0.i.i |
+| ml_dsa_lean::api::keygen_87 | 8192 | %t.i |
+| ml_dsa_lean::api::keygen_87 | 8192 | %s2.i.i |
+| ml_dsa_lean::api::keygen_87 | 8192 | %s2.i |
+| ml_dsa_lean::api::keygen_87 | 7168 | %s1.i.i |
+| ml_dsa_lean::api::keygen_87 | 7168 | %s1.i |
+| ml_dsa_lean::api::keygen_87 | 7168 | %_58.i |
+| ml_dsa_lean::api::keygen_87 | 4896 | %sk |
+| ml_dsa_lean::api::keygen_87 | 2592 | %pk |
+| ml_dsa_lean::api::keygen_87 | 2048 | %_10.i.i |
+| ml_dsa_lean::api::keygen_87 | 1024 | %t1.i.i.i |
+| ml_dsa_lean::api::keygen_87 | 1024 | %t0.i.i.i |
+| ml_dsa_lean::api::keygen_87 | 1024 | %t.i65.i.i |
+| ml_dsa_lean::api::keygen_87 | 1024 | %t.i35.i.i |
+| ml_dsa_lean::api::keygen_87 | 1024 | %t.i.i.i |
+| ml_dsa_lean::api::keygen_87 | 1024 | %o.i.i.i.i.i |
+| ml_dsa_lean::api::keygen_87 | 1024 | %b.i.i |
+| ml_dsa_lean::api::keygen_87 | 1024 | %a.i.i |
+| ml_dsa_lean::api::keygen_87 | 1024 | %_6.i.i |
+| ml_dsa_lean::api::keygen_87 | 1024 | %_28.i.i |
+| ml_dsa_lean::api::keygen_87 | 1024 | %_19.i.i |
+| ml_dsa_lean::api::pk_from_sk_44 | 16384 | %a_hat.i |
+| ml_dsa_lean::api::pk_from_sk_44 | 12416 | %dec.i |
+| ml_dsa_lean::api::pk_from_sk_44 | 8192 | %_11.i.i |
+| ml_dsa_lean::api::pk_from_sk_44 | 4096 | %t.i.i |
+| ml_dsa_lean::api::pk_from_sk_44 | 4096 | %_6.i.i |
+| ml_dsa_lean::api::pk_from_sk_44 | 1312 | %pk |
+| ml_dsa_lean::api::pk_from_sk_44 | 1024 | %z.i.i.i.i |
+| ml_dsa_lean::api::pk_from_sk_44 | 1024 | %w.i.i.i |
+| ml_dsa_lean::api::pk_from_sk_44 | 1024 | %o.i.i.i.i.i.i |
+| ml_dsa_lean::api::pk_from_sk_44 | 1024 | %_6.i.i.i |
+| ml_dsa_lean::api::pk_from_sk_65 | 30720 | %a_hat.i |
+| ml_dsa_lean::api::pk_from_sk_65 | 17536 | %dec.i |
+| ml_dsa_lean::api::pk_from_sk_65 | 12288 | %_11.i.i |
+| ml_dsa_lean::api::pk_from_sk_65 | 6144 | %t.i.i |
+| ml_dsa_lean::api::pk_from_sk_65 | 5120 | %_6.i.i |
+| ml_dsa_lean::api::pk_from_sk_65 | 1952 | %pk |
+| ml_dsa_lean::api::pk_from_sk_65 | 1024 | %z.i.i.i.i |
+| ml_dsa_lean::api::pk_from_sk_65 | 1024 | %w.i.i.i |
+| ml_dsa_lean::api::pk_from_sk_65 | 1024 | %o.i.i.i.i.i.i |
+| ml_dsa_lean::api::pk_from_sk_65 | 1024 | %_6.i.i.i |
+| ml_dsa_lean::api::pk_from_sk_87 | 57344 | %a_hat.i |
+| ml_dsa_lean::api::pk_from_sk_87 | 23680 | %dec.i |
+| ml_dsa_lean::api::pk_from_sk_87 | 16384 | %_11.i.i |
+| ml_dsa_lean::api::pk_from_sk_87 | 8192 | %t1.i.i.i |
+| ml_dsa_lean::api::pk_from_sk_87 | 8192 | %t0.i.i.i |
+| ml_dsa_lean::api::pk_from_sk_87 | 8192 | %t.i.i |
+| ml_dsa_lean::api::pk_from_sk_87 | 7168 | %_6.i.i |
+| ml_dsa_lean::api::pk_from_sk_87 | 2592 | %pk |
+| ml_dsa_lean::api::pk_from_sk_87 | 2048 | %_10.i.i.i |
+| ml_dsa_lean::api::pk_from_sk_87 | 1024 | %z.i.i.i.i |
+| ml_dsa_lean::api::pk_from_sk_87 | 1024 | %w.i.i.i |
+| ml_dsa_lean::api::pk_from_sk_87 | 1024 | %t1.i.i.i.i |
+| ml_dsa_lean::api::pk_from_sk_87 | 1024 | %t0.i.i.i.i |
+| ml_dsa_lean::api::pk_from_sk_87 | 1024 | %o.i.i.i.i.i.i |
+| ml_dsa_lean::api::pk_from_sk_87 | 1024 | %b.i.i.i |
+| ml_dsa_lean::api::pk_from_sk_87 | 1024 | %a.i.i.i |
+| ml_dsa_lean::api::pk_from_sk_87 | 1024 | %_6.i.i.i |
+| ml_dsa_lean::api::sign_44 | 28768 | %ps.i |
+| ml_dsa_lean::api::sign_44 | 2420 | %sig |
+| ml_dsa_lean::api::sign_65 | 48224 | %ps.i |
+| ml_dsa_lean::api::sign_65 | 3309 | %sig |
+| ml_dsa_lean::api::sign_87 | 80992 | %ps.i |
+| ml_dsa_lean::api::sign_87 | 4627 | %sig |
+| ml_dsa_lean::api::sign_internal_44 | 28768 | %ps.i |
+| ml_dsa_lean::api::sign_internal_44 | 2420 | %sig |
+| ml_dsa_lean::api::sign_internal_65 | 48224 | %ps.i |
+| ml_dsa_lean::api::sign_internal_65 | 3309 | %sig |
+| ml_dsa_lean::api::sign_internal_87 | 80992 | %ps.i |
+| ml_dsa_lean::api::sign_internal_87 | 4627 | %sig |
+| ml_dsa_lean::api::sign_internal_prepared_44 | 2420 | %sig |
+| ml_dsa_lean::api::sign_internal_prepared_65 | 3309 | %sig |
+| ml_dsa_lean::api::sign_internal_prepared_87 | 4627 | %sig |
+| ml_dsa_lean::api::sign_prepared_44 | 2420 | %sig |
+| ml_dsa_lean::api::sign_prepared_65 | 3309 | %sig |
+| ml_dsa_lean::api::sign_prepared_87 | 4627 | %sig |
+| ml_dsa_lean::api::signing_key_44 | 28768 | %out |
+| ml_dsa_lean::api::signing_key_65 | 48224 | %out |
+| ml_dsa_lean::api::signing_key_87 | 80992 | %out |
+| ml_dsa_lean::api::sk_is_well_formed_44 | 1024 | %z.i.i.i |
+| ml_dsa_lean::api::sk_is_well_formed_44 | 1024 | %w.i.i |
+| ml_dsa_lean::api::sk_is_well_formed_65 | 1024 | %z.i.i.i |
+| ml_dsa_lean::api::sk_is_well_formed_65 | 1024 | %w.i.i |
+| ml_dsa_lean::api::sk_is_well_formed_87 | 1024 | %z.i.i.i |
+| ml_dsa_lean::api::sk_is_well_formed_87 | 1024 | %w.i.i |
+| ml_dsa_lean::api::verify_44 | 20544 | %vk.i |
+| ml_dsa_lean::api::verify_44 | 5632 | %scratch.i.i.i |
+| ml_dsa_lean::api::verify_44 | 5184 | %_15.i |
+| ml_dsa_lean::api::verify_44 | 4128 | %_5.i.i |
+| ml_dsa_lean::api::verify_44 | 4096 | %z_hat.i.i.i |
+| ml_dsa_lean::api::verify_44 | 4096 | %z.i |
+| ml_dsa_lean::api::verify_44 | 4096 | %_9.i12.i |
+| ml_dsa_lean::api::verify_44 | 4096 | %_37.i |
+| ml_dsa_lean::api::verify_44 | 4096 | %_11.i.i |
+| ml_dsa_lean::api::verify_44 | 3072 | %polys.i |
+| ml_dsa_lean::api::verify_44 | 3072 | %_51.i |
+| ml_dsa_lean::api::verify_44 | 1248 | %p3.i |
+| ml_dsa_lean::api::verify_44 | 1248 | %p2.i994 |
+| ml_dsa_lean::api::verify_44 | 1248 | %p2.i |
+| ml_dsa_lean::api::verify_44 | 1248 | %p1.i995 |
+| ml_dsa_lean::api::verify_44 | 1248 | %p1.i |
+| ml_dsa_lean::api::verify_44 | 1248 | %p0.i996 |
+| ml_dsa_lean::api::verify_44 | 1248 | %p0.i |
+| ml_dsa_lean::api::verify_44 | 1024 | %w_hat.i.i.i |
+| ml_dsa_lean::api::verify_44 | 1024 | %w_approx.i.i.i |
+| ml_dsa_lean::api::verify_44 | 1024 | %polys.i.i.sroa.6 |
+| ml_dsa_lean::api::verify_44 | 1024 | %polys.i.i.sroa.4 |
+| ml_dsa_lean::api::verify_44 | 1024 | %polys.i.i.sroa.2 |
+| ml_dsa_lean::api::verify_44 | 1024 | %polys.i.i.sroa.0 |
+| ml_dsa_lean::api::verify_44 | 1024 | %h.i |
+| ml_dsa_lean::api::verify_44 | 1024 | %c_hat.i.i.i |
+| ml_dsa_lean::api::verify_44 | 1024 | %c.i.i |
+| ml_dsa_lean::api::verify_44 | 1024 | %_66.i.i.i |
+| ml_dsa_lean::api::verify_44 | 1024 | %_63.i.i.i |
+| ml_dsa_lean::api::verify_44 | 1024 | %_6.i.i.i.i |
+| ml_dsa_lean::api::verify_44 | 1024 | %_6.i.i.i |
+| ml_dsa_lean::api::verify_44 | 1024 | %_28.i.i.i |
+| ml_dsa_lean::api::verify_44 | 1024 | %_11.i.i11.i |
+| ml_dsa_lean::api::verify_44 | 1024 | %_11.i.i.i.i |
+| ml_dsa_lean::api::verify_65 | 36928 | %vk.i |
+| ml_dsa_lean::api::verify_65 | 7680 | %scratch.i.i.i |
+| ml_dsa_lean::api::verify_65 | 6720 | %_15.i |
+| ml_dsa_lean::api::verify_65 | 6176 | %_5.i.i |
+| ml_dsa_lean::api::verify_65 | 6144 | %_9.i12.i |
+| ml_dsa_lean::api::verify_65 | 6144 | %_37.i |
+| ml_dsa_lean::api::verify_65 | 6144 | %_11.i.i |
+| ml_dsa_lean::api::verify_65 | 5120 | %z_hat.i.i.i |
+| ml_dsa_lean::api::verify_65 | 5120 | %z.i |
+| ml_dsa_lean::api::verify_65 | 3072 | %polys.i |
+| ml_dsa_lean::api::verify_65 | 3072 | %_51.i |
+| ml_dsa_lean::api::verify_65 | 1536 | %h.i |
+| ml_dsa_lean::api::verify_65 | 1248 | %p3.i |
+| ml_dsa_lean::api::verify_65 | 1248 | %p2.i1005 |
+| ml_dsa_lean::api::verify_65 | 1248 | %p2.i |
+| ml_dsa_lean::api::verify_65 | 1248 | %p1.i1006 |
+| ml_dsa_lean::api::verify_65 | 1248 | %p1.i |
+| ml_dsa_lean::api::verify_65 | 1248 | %p0.i1007 |
+| ml_dsa_lean::api::verify_65 | 1248 | %p0.i |
+| ml_dsa_lean::api::verify_65 | 1024 | %w_hat.i.i.i |
+| ml_dsa_lean::api::verify_65 | 1024 | %w_approx.i.i.i |
+| ml_dsa_lean::api::verify_65 | 1024 | %polys.i.i.sroa.6 |
+| ml_dsa_lean::api::verify_65 | 1024 | %polys.i.i.sroa.4 |
+| ml_dsa_lean::api::verify_65 | 1024 | %polys.i.i.sroa.2 |
+| ml_dsa_lean::api::verify_65 | 1024 | %polys.i.i.sroa.0 |
+| ml_dsa_lean::api::verify_65 | 1024 | %c_hat.i.i.i |
+| ml_dsa_lean::api::verify_65 | 1024 | %c.i.i |
+| ml_dsa_lean::api::verify_65 | 1024 | %_66.i.i.i |
+| ml_dsa_lean::api::verify_65 | 1024 | %_63.i.i.i |
+| ml_dsa_lean::api::verify_65 | 1024 | %_6.i.i.i.i |
+| ml_dsa_lean::api::verify_65 | 1024 | %_6.i.i.i |
+| ml_dsa_lean::api::verify_65 | 1024 | %_28.i.i.i |
+| ml_dsa_lean::api::verify_65 | 1024 | %_11.i.i11.i |
+| ml_dsa_lean::api::verify_65 | 1024 | %_11.i.i.i.i |
+| ml_dsa_lean::api::verify_87 | 65600 | %vk.i |
+| ml_dsa_lean::api::verify_87 | 9728 | %scratch.i.i.i |
+| ml_dsa_lean::api::verify_87 | 9280 | %_15.i |
+| ml_dsa_lean::api::verify_87 | 8192 | %t1.i.i |
+| ml_dsa_lean::api::verify_87 | 8192 | %t1.i |
+| ml_dsa_lean::api::verify_87 | 8192 | %_9.i12.i |
+| ml_dsa_lean::api::verify_87 | 8192 | %_37.i |
+| ml_dsa_lean::api::verify_87 | 8192 | %_11.i.i |
+| ml_dsa_lean::api::verify_87 | 7168 | %z_hat.i.i.i |
+| ml_dsa_lean::api::verify_87 | 7168 | %z.i |
+| ml_dsa_lean::api::verify_87 | 3072 | %polys.i |
+| ml_dsa_lean::api::verify_87 | 3072 | %_51.i |
+| ml_dsa_lean::api::verify_87 | 2048 | %h.i |
+| ml_dsa_lean::api::verify_87 | 1248 | %p3.i |
+| ml_dsa_lean::api::verify_87 | 1248 | %p2.i1005 |
+| ml_dsa_lean::api::verify_87 | 1248 | %p2.i |
+| ml_dsa_lean::api::verify_87 | 1248 | %p1.i1006 |
+| ml_dsa_lean::api::verify_87 | 1248 | %p1.i |
+| ml_dsa_lean::api::verify_87 | 1248 | %p0.i1007 |
+| ml_dsa_lean::api::verify_87 | 1248 | %p0.i |
+| ml_dsa_lean::api::verify_87 | 1024 | %w_hat.i.i.i |
+| ml_dsa_lean::api::verify_87 | 1024 | %w_approx.i.i.i |
+| ml_dsa_lean::api::verify_87 | 1024 | %polys.i.i.sroa.6 |
+| ml_dsa_lean::api::verify_87 | 1024 | %polys.i.i.sroa.4 |
+| ml_dsa_lean::api::verify_87 | 1024 | %polys.i.i.sroa.2 |
+| ml_dsa_lean::api::verify_87 | 1024 | %polys.i.i.sroa.0 |
+| ml_dsa_lean::api::verify_87 | 1024 | %c_hat.i.i.i |
+| ml_dsa_lean::api::verify_87 | 1024 | %c.i.i |
+| ml_dsa_lean::api::verify_87 | 1024 | %_66.i.i.i |
+| ml_dsa_lean::api::verify_87 | 1024 | %_63.i.i.i |
+| ml_dsa_lean::api::verify_87 | 1024 | %_6.i.i.i.i |
+| ml_dsa_lean::api::verify_87 | 1024 | %_6.i.i.i |
+| ml_dsa_lean::api::verify_87 | 1024 | %_28.i.i.i |
+| ml_dsa_lean::api::verify_87 | 1024 | %_17.i1353 |
+| ml_dsa_lean::api::verify_87 | 1024 | %_11.i.i11.i |
+| ml_dsa_lean::api::verify_87 | 1024 | %_11.i.i.i.i |
+| ml_dsa_lean::api::verify_internal_44 | 20544 | %vk.i |
+| ml_dsa_lean::api::verify_internal_44 | 5632 | %scratch.i.i.i |
+| ml_dsa_lean::api::verify_internal_44 | 5184 | %_15.i |
+| ml_dsa_lean::api::verify_internal_44 | 4128 | %_5.i.i |
+| ml_dsa_lean::api::verify_internal_44 | 4096 | %z_hat.i.i.i |
+| ml_dsa_lean::api::verify_internal_44 | 4096 | %z.i |
+| ml_dsa_lean::api::verify_internal_44 | 4096 | %_9.i12.i |
+| ml_dsa_lean::api::verify_internal_44 | 4096 | %_37.i |
+| ml_dsa_lean::api::verify_internal_44 | 4096 | %_11.i.i |
+| ml_dsa_lean::api::verify_internal_44 | 3072 | %polys.i |
+| ml_dsa_lean::api::verify_internal_44 | 3072 | %_51.i |
+| ml_dsa_lean::api::verify_internal_44 | 1248 | %p3.i |
+| ml_dsa_lean::api::verify_internal_44 | 1248 | %p2.i994 |
+| ml_dsa_lean::api::verify_internal_44 | 1248 | %p2.i |
+| ml_dsa_lean::api::verify_internal_44 | 1248 | %p1.i995 |
+| ml_dsa_lean::api::verify_internal_44 | 1248 | %p1.i |
+| ml_dsa_lean::api::verify_internal_44 | 1248 | %p0.i996 |
+| ml_dsa_lean::api::verify_internal_44 | 1248 | %p0.i |
+| ml_dsa_lean::api::verify_internal_44 | 1024 | %w_hat.i.i.i |
+| ml_dsa_lean::api::verify_internal_44 | 1024 | %w_approx.i.i.i |
+| ml_dsa_lean::api::verify_internal_44 | 1024 | %polys.i.i.sroa.6 |
+| ml_dsa_lean::api::verify_internal_44 | 1024 | %polys.i.i.sroa.4 |
+| ml_dsa_lean::api::verify_internal_44 | 1024 | %polys.i.i.sroa.2 |
+| ml_dsa_lean::api::verify_internal_44 | 1024 | %polys.i.i.sroa.0 |
+| ml_dsa_lean::api::verify_internal_44 | 1024 | %h.i |
+| ml_dsa_lean::api::verify_internal_44 | 1024 | %c_hat.i.i.i |
+| ml_dsa_lean::api::verify_internal_44 | 1024 | %c.i.i |
+| ml_dsa_lean::api::verify_internal_44 | 1024 | %_66.i.i.i |
+| ml_dsa_lean::api::verify_internal_44 | 1024 | %_63.i.i.i |
+| ml_dsa_lean::api::verify_internal_44 | 1024 | %_6.i.i.i.i |
+| ml_dsa_lean::api::verify_internal_44 | 1024 | %_6.i.i.i |
+| ml_dsa_lean::api::verify_internal_44 | 1024 | %_28.i.i.i |
+| ml_dsa_lean::api::verify_internal_44 | 1024 | %_11.i.i11.i |
+| ml_dsa_lean::api::verify_internal_44 | 1024 | %_11.i.i.i.i |
+| ml_dsa_lean::api::verify_internal_65 | 36928 | %vk.i |
+| ml_dsa_lean::api::verify_internal_65 | 7680 | %scratch.i.i.i |
+| ml_dsa_lean::api::verify_internal_65 | 6720 | %_15.i |
+| ml_dsa_lean::api::verify_internal_65 | 6176 | %_5.i.i |
+| ml_dsa_lean::api::verify_internal_65 | 6144 | %_9.i12.i |
+| ml_dsa_lean::api::verify_internal_65 | 6144 | %_37.i |
+| ml_dsa_lean::api::verify_internal_65 | 6144 | %_11.i.i |
+| ml_dsa_lean::api::verify_internal_65 | 5120 | %z_hat.i.i.i |
+| ml_dsa_lean::api::verify_internal_65 | 5120 | %z.i |
+| ml_dsa_lean::api::verify_internal_65 | 3072 | %polys.i |
+| ml_dsa_lean::api::verify_internal_65 | 3072 | %_51.i |
+| ml_dsa_lean::api::verify_internal_65 | 1536 | %h.i |
+| ml_dsa_lean::api::verify_internal_65 | 1248 | %p3.i |
+| ml_dsa_lean::api::verify_internal_65 | 1248 | %p2.i1005 |
+| ml_dsa_lean::api::verify_internal_65 | 1248 | %p2.i |
+| ml_dsa_lean::api::verify_internal_65 | 1248 | %p1.i1006 |
+| ml_dsa_lean::api::verify_internal_65 | 1248 | %p1.i |
+| ml_dsa_lean::api::verify_internal_65 | 1248 | %p0.i1007 |
+| ml_dsa_lean::api::verify_internal_65 | 1248 | %p0.i |
+| ml_dsa_lean::api::verify_internal_65 | 1024 | %w_hat.i.i.i |
+| ml_dsa_lean::api::verify_internal_65 | 1024 | %w_approx.i.i.i |
+| ml_dsa_lean::api::verify_internal_65 | 1024 | %polys.i.i.sroa.6 |
+| ml_dsa_lean::api::verify_internal_65 | 1024 | %polys.i.i.sroa.4 |
+| ml_dsa_lean::api::verify_internal_65 | 1024 | %polys.i.i.sroa.2 |
+| ml_dsa_lean::api::verify_internal_65 | 1024 | %polys.i.i.sroa.0 |
+| ml_dsa_lean::api::verify_internal_65 | 1024 | %c_hat.i.i.i |
+| ml_dsa_lean::api::verify_internal_65 | 1024 | %c.i.i |
+| ml_dsa_lean::api::verify_internal_65 | 1024 | %_66.i.i.i |
+| ml_dsa_lean::api::verify_internal_65 | 1024 | %_63.i.i.i |
+| ml_dsa_lean::api::verify_internal_65 | 1024 | %_6.i.i.i.i |
+| ml_dsa_lean::api::verify_internal_65 | 1024 | %_6.i.i.i |
+| ml_dsa_lean::api::verify_internal_65 | 1024 | %_28.i.i.i |
+| ml_dsa_lean::api::verify_internal_65 | 1024 | %_11.i.i11.i |
+| ml_dsa_lean::api::verify_internal_65 | 1024 | %_11.i.i.i.i |
+| ml_dsa_lean::api::verify_internal_87 | 65600 | %vk.i |
+| ml_dsa_lean::api::verify_internal_87 | 9728 | %scratch.i.i.i |
+| ml_dsa_lean::api::verify_internal_87 | 9280 | %_15.i |
+| ml_dsa_lean::api::verify_internal_87 | 8192 | %t1.i.i |
+| ml_dsa_lean::api::verify_internal_87 | 8192 | %t1.i |
+| ml_dsa_lean::api::verify_internal_87 | 8192 | %_9.i12.i |
+| ml_dsa_lean::api::verify_internal_87 | 8192 | %_37.i |
+| ml_dsa_lean::api::verify_internal_87 | 8192 | %_11.i.i |
+| ml_dsa_lean::api::verify_internal_87 | 7168 | %z_hat.i.i.i |
+| ml_dsa_lean::api::verify_internal_87 | 7168 | %z.i |
+| ml_dsa_lean::api::verify_internal_87 | 3072 | %polys.i |
+| ml_dsa_lean::api::verify_internal_87 | 3072 | %_51.i |
+| ml_dsa_lean::api::verify_internal_87 | 2048 | %h.i |
+| ml_dsa_lean::api::verify_internal_87 | 1248 | %p3.i |
+| ml_dsa_lean::api::verify_internal_87 | 1248 | %p2.i1005 |
+| ml_dsa_lean::api::verify_internal_87 | 1248 | %p2.i |
+| ml_dsa_lean::api::verify_internal_87 | 1248 | %p1.i1006 |
+| ml_dsa_lean::api::verify_internal_87 | 1248 | %p1.i |
+| ml_dsa_lean::api::verify_internal_87 | 1248 | %p0.i1007 |
+| ml_dsa_lean::api::verify_internal_87 | 1248 | %p0.i |
+| ml_dsa_lean::api::verify_internal_87 | 1024 | %w_hat.i.i.i |
+| ml_dsa_lean::api::verify_internal_87 | 1024 | %w_approx.i.i.i |
+| ml_dsa_lean::api::verify_internal_87 | 1024 | %polys.i.i.sroa.6 |
+| ml_dsa_lean::api::verify_internal_87 | 1024 | %polys.i.i.sroa.4 |
+| ml_dsa_lean::api::verify_internal_87 | 1024 | %polys.i.i.sroa.2 |
+| ml_dsa_lean::api::verify_internal_87 | 1024 | %polys.i.i.sroa.0 |
+| ml_dsa_lean::api::verify_internal_87 | 1024 | %c_hat.i.i.i |
+| ml_dsa_lean::api::verify_internal_87 | 1024 | %c.i.i |
+| ml_dsa_lean::api::verify_internal_87 | 1024 | %_66.i.i.i |
+| ml_dsa_lean::api::verify_internal_87 | 1024 | %_63.i.i.i |
+| ml_dsa_lean::api::verify_internal_87 | 1024 | %_6.i.i.i.i |
+| ml_dsa_lean::api::verify_internal_87 | 1024 | %_6.i.i.i |
+| ml_dsa_lean::api::verify_internal_87 | 1024 | %_28.i.i.i |
+| ml_dsa_lean::api::verify_internal_87 | 1024 | %_17.i1350 |
+| ml_dsa_lean::api::verify_internal_87 | 1024 | %_11.i.i11.i |
+| ml_dsa_lean::api::verify_internal_87 | 1024 | %_11.i.i.i.i |
+| ml_dsa_lean::api::verify_internal_prepared_44 | 5632 | %scratch.i.i.i |
+| ml_dsa_lean::api::verify_internal_prepared_44 | 5184 | %_12.i |
+| ml_dsa_lean::api::verify_internal_prepared_44 | 4096 | %z_hat.i.i.i |
+| ml_dsa_lean::api::verify_internal_prepared_44 | 4096 | %z.i |
+| ml_dsa_lean::api::verify_internal_prepared_44 | 1024 | %w_hat.i.i.i |
+| ml_dsa_lean::api::verify_internal_prepared_44 | 1024 | %w_approx.i.i.i |
+| ml_dsa_lean::api::verify_internal_prepared_44 | 1024 | %h.i |
+| ml_dsa_lean::api::verify_internal_prepared_44 | 1024 | %c_hat.i.i.i |
+| ml_dsa_lean::api::verify_internal_prepared_44 | 1024 | %c.i.i |
+| ml_dsa_lean::api::verify_internal_prepared_44 | 1024 | %_66.i.i.i |
+| ml_dsa_lean::api::verify_internal_prepared_44 | 1024 | %_63.i.i.i |
+| ml_dsa_lean::api::verify_internal_prepared_44 | 1024 | %_6.i.i.i.i |
+| ml_dsa_lean::api::verify_internal_prepared_44 | 1024 | %_28.i.i.i |
+| ml_dsa_lean::api::verify_internal_prepared_44 | 1024 | %_11.i.i.i.i |
+| ml_dsa_lean::api::verify_internal_prepared_65 | 7680 | %scratch.i.i.i |
+| ml_dsa_lean::api::verify_internal_prepared_65 | 6720 | %_12.i |
+| ml_dsa_lean::api::verify_internal_prepared_65 | 5120 | %z_hat.i.i.i |
+| ml_dsa_lean::api::verify_internal_prepared_65 | 5120 | %z.i |
+| ml_dsa_lean::api::verify_internal_prepared_65 | 1536 | %h.i |
+| ml_dsa_lean::api::verify_internal_prepared_65 | 1024 | %w_hat.i.i.i |
+| ml_dsa_lean::api::verify_internal_prepared_65 | 1024 | %w_approx.i.i.i |
+| ml_dsa_lean::api::verify_internal_prepared_65 | 1024 | %c_hat.i.i.i |
+| ml_dsa_lean::api::verify_internal_prepared_65 | 1024 | %c.i.i |
+| ml_dsa_lean::api::verify_internal_prepared_65 | 1024 | %_66.i.i.i |
+| ml_dsa_lean::api::verify_internal_prepared_65 | 1024 | %_63.i.i.i |
+| ml_dsa_lean::api::verify_internal_prepared_65 | 1024 | %_6.i.i.i.i |
+| ml_dsa_lean::api::verify_internal_prepared_65 | 1024 | %_28.i.i.i |
+| ml_dsa_lean::api::verify_internal_prepared_65 | 1024 | %_11.i.i.i.i |
+| ml_dsa_lean::api::verify_internal_prepared_87 | 9728 | %scratch.i.i.i |
+| ml_dsa_lean::api::verify_internal_prepared_87 | 9280 | %_12.i |
+| ml_dsa_lean::api::verify_internal_prepared_87 | 7168 | %z_hat.i.i.i |
+| ml_dsa_lean::api::verify_internal_prepared_87 | 7168 | %z.i |
+| ml_dsa_lean::api::verify_internal_prepared_87 | 2048 | %h.i |
+| ml_dsa_lean::api::verify_internal_prepared_87 | 1024 | %w_hat.i.i.i |
+| ml_dsa_lean::api::verify_internal_prepared_87 | 1024 | %w_approx.i.i.i |
+| ml_dsa_lean::api::verify_internal_prepared_87 | 1024 | %c_hat.i.i.i |
+| ml_dsa_lean::api::verify_internal_prepared_87 | 1024 | %c.i.i |
+| ml_dsa_lean::api::verify_internal_prepared_87 | 1024 | %_66.i.i.i |
+| ml_dsa_lean::api::verify_internal_prepared_87 | 1024 | %_63.i.i.i |
+| ml_dsa_lean::api::verify_internal_prepared_87 | 1024 | %_6.i.i.i.i |
+| ml_dsa_lean::api::verify_internal_prepared_87 | 1024 | %_28.i.i.i |
+| ml_dsa_lean::api::verify_internal_prepared_87 | 1024 | %_11.i.i.i.i |
+| ml_dsa_lean::api::verify_prepared_44 | 5632 | %scratch.i.i.i |
+| ml_dsa_lean::api::verify_prepared_44 | 5184 | %_12.i |
+| ml_dsa_lean::api::verify_prepared_44 | 4096 | %z_hat.i.i.i |
+| ml_dsa_lean::api::verify_prepared_44 | 4096 | %z.i |
+| ml_dsa_lean::api::verify_prepared_44 | 1024 | %w_hat.i.i.i |
+| ml_dsa_lean::api::verify_prepared_44 | 1024 | %w_approx.i.i.i |
+| ml_dsa_lean::api::verify_prepared_44 | 1024 | %h.i |
+| ml_dsa_lean::api::verify_prepared_44 | 1024 | %c_hat.i.i.i |
+| ml_dsa_lean::api::verify_prepared_44 | 1024 | %c.i.i |
+| ml_dsa_lean::api::verify_prepared_44 | 1024 | %_66.i.i.i |
+| ml_dsa_lean::api::verify_prepared_44 | 1024 | %_63.i.i.i |
+| ml_dsa_lean::api::verify_prepared_44 | 1024 | %_6.i.i.i.i |
+| ml_dsa_lean::api::verify_prepared_44 | 1024 | %_28.i.i.i |
+| ml_dsa_lean::api::verify_prepared_44 | 1024 | %_11.i.i.i.i |
+| ml_dsa_lean::api::verify_prepared_65 | 7680 | %scratch.i.i.i |
+| ml_dsa_lean::api::verify_prepared_65 | 6720 | %_12.i |
+| ml_dsa_lean::api::verify_prepared_65 | 5120 | %z_hat.i.i.i |
+| ml_dsa_lean::api::verify_prepared_65 | 5120 | %z.i |
+| ml_dsa_lean::api::verify_prepared_65 | 1536 | %h.i |
+| ml_dsa_lean::api::verify_prepared_65 | 1024 | %w_hat.i.i.i |
+| ml_dsa_lean::api::verify_prepared_65 | 1024 | %w_approx.i.i.i |
+| ml_dsa_lean::api::verify_prepared_65 | 1024 | %c_hat.i.i.i |
+| ml_dsa_lean::api::verify_prepared_65 | 1024 | %c.i.i |
+| ml_dsa_lean::api::verify_prepared_65 | 1024 | %_66.i.i.i |
+| ml_dsa_lean::api::verify_prepared_65 | 1024 | %_63.i.i.i |
+| ml_dsa_lean::api::verify_prepared_65 | 1024 | %_6.i.i.i.i |
+| ml_dsa_lean::api::verify_prepared_65 | 1024 | %_28.i.i.i |
+| ml_dsa_lean::api::verify_prepared_65 | 1024 | %_11.i.i.i.i |
+| ml_dsa_lean::api::verify_prepared_87 | 9728 | %scratch.i.i.i |
+| ml_dsa_lean::api::verify_prepared_87 | 9280 | %_12.i |
+| ml_dsa_lean::api::verify_prepared_87 | 7168 | %z_hat.i.i.i |
+| ml_dsa_lean::api::verify_prepared_87 | 7168 | %z.i |
+| ml_dsa_lean::api::verify_prepared_87 | 2048 | %h.i |
+| ml_dsa_lean::api::verify_prepared_87 | 1024 | %w_hat.i.i.i |
+| ml_dsa_lean::api::verify_prepared_87 | 1024 | %w_approx.i.i.i |
+| ml_dsa_lean::api::verify_prepared_87 | 1024 | %c_hat.i.i.i |
+| ml_dsa_lean::api::verify_prepared_87 | 1024 | %c.i.i |
+| ml_dsa_lean::api::verify_prepared_87 | 1024 | %_66.i.i.i |
+| ml_dsa_lean::api::verify_prepared_87 | 1024 | %_63.i.i.i |
+| ml_dsa_lean::api::verify_prepared_87 | 1024 | %_6.i.i.i.i |
+| ml_dsa_lean::api::verify_prepared_87 | 1024 | %_28.i.i.i |
+| ml_dsa_lean::api::verify_prepared_87 | 1024 | %_11.i.i.i.i |
+| ml_dsa_lean::api::verifying_key_44 | 20544 | %vk |
+| ml_dsa_lean::api::verifying_key_44 | 4128 | %_5.i |
+| ml_dsa_lean::api::verifying_key_44 | 4096 | %_9.i |
+| ml_dsa_lean::api::verifying_key_44 | 4096 | %_11.i |
+| ml_dsa_lean::api::verifying_key_44 | 3072 | %polys.i |
+| ml_dsa_lean::api::verifying_key_44 | 3072 | %_51.i |
+| ml_dsa_lean::api::verifying_key_44 | 1248 | %p3.i |
+| ml_dsa_lean::api::verifying_key_44 | 1248 | %p2.i339 |
+| ml_dsa_lean::api::verifying_key_44 | 1248 | %p2.i |
+| ml_dsa_lean::api::verifying_key_44 | 1248 | %p1.i340 |
+| ml_dsa_lean::api::verifying_key_44 | 1248 | %p1.i |
+| ml_dsa_lean::api::verifying_key_44 | 1248 | %p0.i341 |
+| ml_dsa_lean::api::verifying_key_44 | 1248 | %p0.i |
+| ml_dsa_lean::api::verifying_key_44 | 1024 | %polys.i.i.sroa.6 |
+| ml_dsa_lean::api::verifying_key_44 | 1024 | %polys.i.i.sroa.4 |
+| ml_dsa_lean::api::verifying_key_44 | 1024 | %polys.i.i.sroa.2 |
+| ml_dsa_lean::api::verifying_key_44 | 1024 | %polys.i.i.sroa.0 |
+| ml_dsa_lean::api::verifying_key_44 | 1024 | %_6.i.i |
+| ml_dsa_lean::api::verifying_key_44 | 1024 | %_11.i.i |
+| ml_dsa_lean::api::verifying_key_65 | 36928 | %vk |
+| ml_dsa_lean::api::verifying_key_65 | 6176 | %_5.i |
+| ml_dsa_lean::api::verifying_key_65 | 6144 | %_9.i |
+| ml_dsa_lean::api::verifying_key_65 | 6144 | %_11.i |
+| ml_dsa_lean::api::verifying_key_65 | 6144 | %_10 |
+| ml_dsa_lean::api::verifying_key_65 | 3072 | %polys.i |
+| ml_dsa_lean::api::verifying_key_65 | 3072 | %_51.i |
+| ml_dsa_lean::api::verifying_key_65 | 1248 | %p3.i |
+| ml_dsa_lean::api::verifying_key_65 | 1248 | %p2.i349 |
+| ml_dsa_lean::api::verifying_key_65 | 1248 | %p2.i |
+| ml_dsa_lean::api::verifying_key_65 | 1248 | %p1.i350 |
+| ml_dsa_lean::api::verifying_key_65 | 1248 | %p1.i |
+| ml_dsa_lean::api::verifying_key_65 | 1248 | %p0.i351 |
+| ml_dsa_lean::api::verifying_key_65 | 1248 | %p0.i |
+| ml_dsa_lean::api::verifying_key_65 | 1024 | %polys.i.i.sroa.6 |
+| ml_dsa_lean::api::verifying_key_65 | 1024 | %polys.i.i.sroa.4 |
+| ml_dsa_lean::api::verifying_key_65 | 1024 | %polys.i.i.sroa.2 |
+| ml_dsa_lean::api::verifying_key_65 | 1024 | %polys.i.i.sroa.0 |
+| ml_dsa_lean::api::verifying_key_65 | 1024 | %_6.i.i |
+| ml_dsa_lean::api::verifying_key_65 | 1024 | %_11.i.i |
+| ml_dsa_lean::api::verifying_key_87 | 65600 | %vk |
+| ml_dsa_lean::api::verifying_key_87 | 8192 | %t1.i689 |
+| ml_dsa_lean::api::verifying_key_87 | 8192 | %_9.i |
+| ml_dsa_lean::api::verifying_key_87 | 8192 | %_11.i |
+| ml_dsa_lean::api::verifying_key_87 | 8192 | %_10 |
+| ml_dsa_lean::api::verifying_key_87 | 3072 | %polys.i |
+| ml_dsa_lean::api::verifying_key_87 | 3072 | %_51.i |
+| ml_dsa_lean::api::verifying_key_87 | 1248 | %p3.i |
+| ml_dsa_lean::api::verifying_key_87 | 1248 | %p2.i349 |
+| ml_dsa_lean::api::verifying_key_87 | 1248 | %p2.i |
+| ml_dsa_lean::api::verifying_key_87 | 1248 | %p1.i350 |
+| ml_dsa_lean::api::verifying_key_87 | 1248 | %p1.i |
+| ml_dsa_lean::api::verifying_key_87 | 1248 | %p0.i351 |
+| ml_dsa_lean::api::verifying_key_87 | 1248 | %p0.i |
+| ml_dsa_lean::api::verifying_key_87 | 1024 | %polys.i.i.sroa.6 |
+| ml_dsa_lean::api::verifying_key_87 | 1024 | %polys.i.i.sroa.4 |
+| ml_dsa_lean::api::verifying_key_87 | 1024 | %polys.i.i.sroa.2 |
+| ml_dsa_lean::api::verifying_key_87 | 1024 | %polys.i.i.sroa.0 |
+| ml_dsa_lean::api::verifying_key_87 | 1024 | %_6.i.i |
+| ml_dsa_lean::api::verifying_key_87 | 1024 | %_17.i |
+| ml_dsa_lean::api::verifying_key_87 | 1024 | %_11.i.i |
+| ml_dsa_lean::encode::pk_decode::<4> | 4096 | %t1 |
+| ml_dsa_lean::encode::pk_decode::<4> | 1024 | %_17 |
+| ml_dsa_lean::encode::pk_decode::<6> | 6144 | %t1 |
+| ml_dsa_lean::encode::pk_decode::<6> | 1024 | %_17 |
+| ml_dsa_lean::encode::sig_decode::<4, 4> | 4160 | %_39.sroa.0 |
+| ml_dsa_lean::encode::sig_decode::<4, 4> | 4096 | %z |
+| ml_dsa_lean::encode::sig_decode::<4, 4> | 1024 | %z.i |
+| ml_dsa_lean::encode::sig_decode::<4, 4> | 1024 | %h.i |
+| ml_dsa_lean::encode::sig_decode::<4, 4> | 1024 | %_21 |
+| ml_dsa_lean::encode::sig_decode::<6, 5> | 5184 | %_39.sroa.0 |
+| ml_dsa_lean::encode::sig_decode::<6, 5> | 5120 | %z |
+| ml_dsa_lean::encode::sig_decode::<6, 5> | 1536 | %h.i |
+| ml_dsa_lean::encode::sig_decode::<6, 5> | 1535 | %_33.sroa.7 |
+| ml_dsa_lean::encode::sig_decode::<6, 5> | 1024 | %z.i |
+| ml_dsa_lean::encode::sig_decode::<6, 5> | 1024 | %_21 |
+| ml_dsa_lean::encode::sig_decode::<8, 7> | 7232 | %_39.sroa.0 |
+| ml_dsa_lean::encode::sig_decode::<8, 7> | 7168 | %z |
+| ml_dsa_lean::encode::sig_decode::<8, 7> | 2048 | %h.i |
+| ml_dsa_lean::encode::sig_decode::<8, 7> | 2047 | %_33.sroa.7 |
+| ml_dsa_lean::encode::sig_decode::<8, 7> | 1024 | %z.i |
+| ml_dsa_lean::encode::sig_decode::<8, 7> | 1024 | %_21 |
+| ml_dsa_lean::encode::sk_decode_into::<4, 4> | 1024 | %z.i73 |
+| ml_dsa_lean::encode::sk_decode_into::<4, 4> | 1024 | %z.i37 |
+| ml_dsa_lean::encode::sk_decode_into::<4, 4> | 1024 | %z.i |
+| ml_dsa_lean::encode::sk_decode_into::<6, 5> | 1024 | %z.i73 |
+| ml_dsa_lean::encode::sk_decode_into::<6, 5> | 1024 | %z.i37 |
+| ml_dsa_lean::encode::sk_decode_into::<6, 5> | 1024 | %z.i |
+| ml_dsa_lean::encode::sk_decode_into::<8, 7> | 1024 | %z.i73 |
+| ml_dsa_lean::encode::sk_decode_into::<8, 7> | 1024 | %z.i37 |
+| ml_dsa_lean::encode::sk_decode_into::<8, 7> | 1024 | %z.i |
+| ml_dsa_lean::keygen::compute_t::<4, 4> | 4096 | %_19 |
+| ml_dsa_lean::keygen::compute_t::<4, 4> | 1024 | %w.i.i.i |
+| ml_dsa_lean::keygen::compute_t::<4, 4> | 1024 | %_8 |
+| ml_dsa_lean::keygen::compute_t::<4, 4> | 1024 | %_10 |
+| ml_dsa_lean::keygen::compute_t::<6, 5> | 6144 | %_19 |
+| ml_dsa_lean::keygen::compute_t::<6, 5> | 1024 | %w.i.i.i |
+| ml_dsa_lean::keygen::compute_t::<6, 5> | 1024 | %_8 |
+| ml_dsa_lean::keygen::compute_t::<6, 5> | 1024 | %_10 |
+| ml_dsa_lean::keygen::compute_t::<8, 7> | 8192 | %_19 |
+| ml_dsa_lean::keygen::compute_t::<8, 7> | 1024 | %w.i.i.i |
+| ml_dsa_lean::keygen::compute_t::<8, 7> | 1024 | %_8 |
+| ml_dsa_lean::keygen::compute_t::<8, 7> | 1024 | %_16.i |
+| ml_dsa_lean::keygen::compute_t::<8, 7> | 1024 | %_11.i |
+| ml_dsa_lean::keygen::compute_t::<8, 7> | 1024 | %_10 |
+| ml_dsa_lean::keygen::vec_power2round::<4> | 4096 | %t1 |
+| ml_dsa_lean::keygen::vec_power2round::<4> | 4096 | %t0 |
+| ml_dsa_lean::keygen::vec_power2round::<4> | 2048 | %_10 |
+| ml_dsa_lean::keygen::vec_power2round::<4> | 1024 | %t1.i |
+| ml_dsa_lean::keygen::vec_power2round::<4> | 1024 | %t0.i |
+| ml_dsa_lean::keygen::vec_power2round::<4> | 1024 | %b |
+| ml_dsa_lean::keygen::vec_power2round::<4> | 1024 | %a |
+| ml_dsa_lean::keygen::vec_power2round::<6> | 6144 | %t1 |
+| ml_dsa_lean::keygen::vec_power2round::<6> | 6144 | %t0 |
+| ml_dsa_lean::keygen::vec_power2round::<6> | 2048 | %_10 |
+| ml_dsa_lean::keygen::vec_power2round::<6> | 1024 | %t1.i |
+| ml_dsa_lean::keygen::vec_power2round::<6> | 1024 | %t0.i |
+| ml_dsa_lean::keygen::vec_power2round::<6> | 1024 | %b |
+| ml_dsa_lean::keygen::vec_power2round::<6> | 1024 | %a |
+| ml_dsa_lean::ntt::matrix_vector_ntt_into::<4, 4> | 1024 | %_16 |
+| ml_dsa_lean::ntt::matrix_vector_ntt_into::<4, 4> | 1024 | %_11 |
+| ml_dsa_lean::ntt::matrix_vector_ntt_into::<6, 5> | 1024 | %_16 |
+| ml_dsa_lean::ntt::matrix_vector_ntt_into::<6, 5> | 1024 | %_11 |
+| ml_dsa_lean::ntt::scalar_vector_ntt_inverse_into::<4> | 1024 | %t |
+| ml_dsa_lean::ntt::scalar_vector_ntt_inverse_into::<6> | 1024 | %t |
+| ml_dsa_lean::ntt::scalar_vector_ntt_inverse_into::<8> | 1024 | %t |
+| ml_dsa_lean::sampling::expand_a::<4, 4> | 1024 | %_21 |
+| ml_dsa_lean::sampling::expand_a::<6, 5> | 1024 | %_21 |
+| ml_dsa_lean::sampling::expand_a::<8, 7> | 1024 | %_21 |
+| ml_dsa_lean::sign::prepare_sk_into::<4, 4> | 16384 | %_21 |
+| ml_dsa_lean::sign::prepare_sk_into::<4, 4> | 12416 | %key |
+| ml_dsa_lean::sign::prepare_sk_into::<4, 4> | 4096 | %_9 |
+| ml_dsa_lean::sign::prepare_sk_into::<4, 4> | 1024 | %t.i6 |
+| ml_dsa_lean::sign::prepare_sk_into::<4, 4> | 1024 | %t.i5 |
+| ml_dsa_lean::sign::prepare_sk_into::<4, 4> | 1024 | %t.i |
+| ml_dsa_lean::sign::prepare_sk_into::<6, 5> | 30720 | %_21 |
+| ml_dsa_lean::sign::prepare_sk_into::<6, 5> | 17536 | %key |
+| ml_dsa_lean::sign::prepare_sk_into::<6, 5> | 6144 | %_9 |
+| ml_dsa_lean::sign::prepare_sk_into::<6, 5> | 1024 | %t.i6 |
+| ml_dsa_lean::sign::prepare_sk_into::<6, 5> | 1024 | %t.i5 |
+| ml_dsa_lean::sign::prepare_sk_into::<6, 5> | 1024 | %t.i |
+| ml_dsa_lean::sign::prepare_sk_into::<8, 7> | 57344 | %_21 |
+| ml_dsa_lean::sign::prepare_sk_into::<8, 7> | 23680 | %key |
+| ml_dsa_lean::sign::prepare_sk_into::<8, 7> | 8192 | %_9 |
+| ml_dsa_lean::sign::prepare_sk_into::<8, 7> | 1024 | %t.i6 |
+| ml_dsa_lean::sign::prepare_sk_into::<8, 7> | 1024 | %t.i5 |
+| ml_dsa_lean::sign::prepare_sk_into::<8, 7> | 1024 | %t.i |
+| ml_dsa_lean::sign::sign_prepared_internal::<4, 4> | 4160 | %_85.i.sroa.0 |
+| ml_dsa_lean::sign::sign_prepared_internal::<4, 4> | 4160 | %_45.sroa.0 |
+| ml_dsa_lean::sign::sign_prepared_internal::<4, 4> | 4096 | %z |
+| ml_dsa_lean::sign::sign_prepared_internal::<4, 4> | 4096 | %y.i |
+| ml_dsa_lean::sign::sign_prepared_internal::<4, 4> | 4096 | %w_hat.i |
+| ml_dsa_lean::sign::sign_prepared_internal::<4, 4> | 4096 | %w1.i |
+| ml_dsa_lean::sign::sign_prepared_internal::<4, 4> | 4096 | %w.i |
+| ml_dsa_lean::sign::sign_prepared_internal::<4, 4> | 4096 | %cs2.i.i |
+| ml_dsa_lean::sign::sign_prepared_internal::<4, 4> | 4096 | %cs1.i.i |
+| ml_dsa_lean::sign::sign_prepared_internal::<4, 4> | 4096 | %_122.i |
+| ml_dsa_lean::sign::sign_prepared_internal::<4, 4> | 4096 | %_12.i21 |
+| ml_dsa_lean::sign::sign_prepared_internal::<4, 4> | 4096 | %_112.i |
+| ml_dsa_lean::sign::sign_prepared_internal::<4, 4> | 4096 | %_111.i |
+| ml_dsa_lean::sign::sign_prepared_internal::<4, 4> | 4096 | %_110.i |
+| ml_dsa_lean::sign::sign_prepared_internal::<4, 4> | 1536 | %w1_enc.i |
+| ml_dsa_lean::sign::sign_prepared_internal::<4, 4> | 1024 | %z.i.i |
+| ml_dsa_lean::sign::sign_prepared_internal::<4, 4> | 1024 | %w.i.i.i.i |
+| ml_dsa_lean::sign::sign_prepared_internal::<4, 4> | 1024 | %t.i.i |
+| ml_dsa_lean::sign::sign_prepared_internal::<4, 4> | 1024 | %o.i.i.i.i.i |
+| ml_dsa_lean::sign::sign_prepared_internal::<4, 4> | 1024 | %o.i.i.i.i |
+| ml_dsa_lean::sign::sign_prepared_internal::<4, 4> | 1024 | %hint |
+| ml_dsa_lean::sign::sign_prepared_internal::<4, 4> | 1024 | %c_hat.i |
+| ml_dsa_lean::sign::sign_prepared_internal::<4, 4> | 1024 | %_88.i |
+| ml_dsa_lean::sign::sign_prepared_internal::<4, 4> | 1024 | %_6.i.i |
+| ml_dsa_lean::sign::sign_prepared_internal::<4, 4> | 1024 | %_57.i |
+| ml_dsa_lean::sign::sign_prepared_internal::<4, 4> | 1024 | %_50.i.i |
+| ml_dsa_lean::sign::sign_prepared_internal::<4, 4> | 1024 | %_41.i.i |
+| ml_dsa_lean::sign::sign_prepared_internal::<4, 4> | 1024 | %_25.i |
+| ml_dsa_lean::sign::sign_prepared_internal::<4, 4> | 1024 | %_19.i |
+| ml_dsa_lean::sign::sign_prepared_internal::<4, 4> | 1024 | %_120.i |
+| ml_dsa_lean::sign::sign_prepared_internal::<6, 5> | 6144 | %w_hat.i |
+| ml_dsa_lean::sign::sign_prepared_internal::<6, 5> | 6144 | %w1.i |
+| ml_dsa_lean::sign::sign_prepared_internal::<6, 5> | 6144 | %w.i |
+| ml_dsa_lean::sign::sign_prepared_internal::<6, 5> | 6144 | %cs2.i.i |
+| ml_dsa_lean::sign::sign_prepared_internal::<6, 5> | 6144 | %_122.i |
+| ml_dsa_lean::sign::sign_prepared_internal::<6, 5> | 6144 | %_112.i |
+| ml_dsa_lean::sign::sign_prepared_internal::<6, 5> | 6144 | %_111.i |
+| ml_dsa_lean::sign::sign_prepared_internal::<6, 5> | 5184 | %_85.i.sroa.0 |
+| ml_dsa_lean::sign::sign_prepared_internal::<6, 5> | 5184 | %_45.sroa.0 |
+| ml_dsa_lean::sign::sign_prepared_internal::<6, 5> | 5120 | %z |
+| ml_dsa_lean::sign::sign_prepared_internal::<6, 5> | 5120 | %y.i |
+| ml_dsa_lean::sign::sign_prepared_internal::<6, 5> | 5120 | %cs1.i.i |
+| ml_dsa_lean::sign::sign_prepared_internal::<6, 5> | 5120 | %_12.i21 |
+| ml_dsa_lean::sign::sign_prepared_internal::<6, 5> | 5120 | %_110.i |
+| ml_dsa_lean::sign::sign_prepared_internal::<6, 5> | 1536 | %w1_enc.i |
+| ml_dsa_lean::sign::sign_prepared_internal::<6, 5> | 1536 | %hint |
+| ml_dsa_lean::sign::sign_prepared_internal::<6, 5> | 1536 | %_120.i |
+| ml_dsa_lean::sign::sign_prepared_internal::<6, 5> | 1535 | %_45.sroa.9 |
+| ml_dsa_lean::sign::sign_prepared_internal::<6, 5> | 1024 | %z.i.i |
+| ml_dsa_lean::sign::sign_prepared_internal::<6, 5> | 1024 | %w.i.i.i.i |
+| ml_dsa_lean::sign::sign_prepared_internal::<6, 5> | 1024 | %t.i.i.i |
+| ml_dsa_lean::sign::sign_prepared_internal::<6, 5> | 1024 | %t.i.i |
+| ml_dsa_lean::sign::sign_prepared_internal::<6, 5> | 1024 | %o.i.i.i.i.i |
+| ml_dsa_lean::sign::sign_prepared_internal::<6, 5> | 1024 | %o.i.i.i.i |
+| ml_dsa_lean::sign::sign_prepared_internal::<6, 5> | 1024 | %c_hat.i |
+| ml_dsa_lean::sign::sign_prepared_internal::<6, 5> | 1024 | %_88.i |
+| ml_dsa_lean::sign::sign_prepared_internal::<6, 5> | 1024 | %_6.i.i |
+| ml_dsa_lean::sign::sign_prepared_internal::<6, 5> | 1024 | %_57.i |
+| ml_dsa_lean::sign::sign_prepared_internal::<6, 5> | 1024 | %_50.i.i |
+| ml_dsa_lean::sign::sign_prepared_internal::<6, 5> | 1024 | %_41.i.i |
+| ml_dsa_lean::sign::sign_prepared_internal::<6, 5> | 1024 | %_25.i |
+| ml_dsa_lean::sign::sign_prepared_internal::<6, 5> | 1024 | %_19.i |
+| ml_dsa_lean::sign::sign_prepared_internal::<8, 7> | 8192 | %w_hat.i |
+| ml_dsa_lean::sign::sign_prepared_internal::<8, 7> | 8192 | %w1.i |
+| ml_dsa_lean::sign::sign_prepared_internal::<8, 7> | 8192 | %w.i |
+| ml_dsa_lean::sign::sign_prepared_internal::<8, 7> | 8192 | %cs2.i.i |
+| ml_dsa_lean::sign::sign_prepared_internal::<8, 7> | 8192 | %_87.i |
+| ml_dsa_lean::sign::sign_prepared_internal::<8, 7> | 8192 | %_122.i |
+| ml_dsa_lean::sign::sign_prepared_internal::<8, 7> | 8192 | %_112.i |
+| ml_dsa_lean::sign::sign_prepared_internal::<8, 7> | 8192 | %_111.i |
+| ml_dsa_lean::sign::sign_prepared_internal::<8, 7> | 7232 | %_85.i.sroa.0 |
+| ml_dsa_lean::sign::sign_prepared_internal::<8, 7> | 7232 | %_45.sroa.0 |
+| ml_dsa_lean::sign::sign_prepared_internal::<8, 7> | 7168 | %z |
+| ml_dsa_lean::sign::sign_prepared_internal::<8, 7> | 7168 | %y.i |
+| ml_dsa_lean::sign::sign_prepared_internal::<8, 7> | 7168 | %cs1.i.i |
+| ml_dsa_lean::sign::sign_prepared_internal::<8, 7> | 7168 | %_12.i21 |
+| ml_dsa_lean::sign::sign_prepared_internal::<8, 7> | 7168 | %_110.i |
+| ml_dsa_lean::sign::sign_prepared_internal::<8, 7> | 2048 | %hint |
+| ml_dsa_lean::sign::sign_prepared_internal::<8, 7> | 2048 | %_120.i |
+| ml_dsa_lean::sign::sign_prepared_internal::<8, 7> | 2047 | %_45.sroa.9 |
+| ml_dsa_lean::sign::sign_prepared_internal::<8, 7> | 1536 | %w1_enc.i |
+| ml_dsa_lean::sign::sign_prepared_internal::<8, 7> | 1024 | %z.i.i |
+| ml_dsa_lean::sign::sign_prepared_internal::<8, 7> | 1024 | %w.i.i.i.i |
+| ml_dsa_lean::sign::sign_prepared_internal::<8, 7> | 1024 | %t.i.i.i |
+| ml_dsa_lean::sign::sign_prepared_internal::<8, 7> | 1024 | %t.i.i |
+| ml_dsa_lean::sign::sign_prepared_internal::<8, 7> | 1024 | %o.i.i.i.i.i |
+| ml_dsa_lean::sign::sign_prepared_internal::<8, 7> | 1024 | %o.i.i.i.i |
+| ml_dsa_lean::sign::sign_prepared_internal::<8, 7> | 1024 | %c_hat.i |
+| ml_dsa_lean::sign::sign_prepared_internal::<8, 7> | 1024 | %_88.i |
+| ml_dsa_lean::sign::sign_prepared_internal::<8, 7> | 1024 | %_6.i.i |
+| ml_dsa_lean::sign::sign_prepared_internal::<8, 7> | 1024 | %_57.i |
+| ml_dsa_lean::sign::sign_prepared_internal::<8, 7> | 1024 | %_50.i.i |
+| ml_dsa_lean::sign::sign_prepared_internal::<8, 7> | 1024 | %_41.i.i |
+| ml_dsa_lean::sign::sign_prepared_internal::<8, 7> | 1024 | %_25.i |
+| ml_dsa_lean::sign::sign_prepared_internal::<8, 7> | 1024 | %_19.i |
+| ml_dsa_lean::sign::sign_prepared_internal::<8, 7> | 1024 | %_16.i.i |
+| ml_dsa_lean::sign::sign_prepared_internal::<8, 7> | 1024 | %_11.i39.i |

@@ -1,0 +1,1563 @@
+== x86_64-default (x86_64-unknown-linux-gnu, build default): 116 probe functions; call-graph edges 546 (new) / 546 (nob)
+   SAME    extra::census_sign_internal_44 (reaches 31 functions, all identical after masking)
+   SAME    extra::coeff_from_half_byte_eta2 (reaches 3 functions, all identical after masking)
+   SAME    extra::coeff_from_half_byte_eta4 (reaches 3 functions, all identical after masking)
+   SAME    extra::compute_t_1x1 (reaches 5 functions, all identical after masking)
+   SAME    extra::compute_t_44 (reaches 8 functions, all identical after masking)
+   SAME    extra::compute_t_65 (reaches 9 functions, all identical after masking)
+   SAME    extra::compute_t_87 (reaches 9 functions, all identical after masking)
+   SAME    extra::control_early_exit_44 (reaches 7 functions, all identical after masking)
+   SAME    extra::encode_sk_is_well_formed_44 (reaches 9 functions, all identical after masking)
+   SAME    extra::encode_sk_is_well_formed_65 (reaches 9 functions, all identical after masking)
+   SAME    extra::encode_sk_is_well_formed_87 (reaches 9 functions, all identical after masking)
+   SAME    extra::expand_mask_44 (reaches 12 functions, all identical after masking)
+   SAME    extra::expand_mask_65 (reaches 13 functions, all identical after masking)
+   SAME    extra::expand_mask_87 (reaches 13 functions, all identical after masking)
+   SAME    extra::keygen_seed_hash (reaches 9 functions, all identical after masking)
+   SAME    extra::matrix_vector_ntt_1x1 (reaches 3 functions, all identical after masking)
+   SAME    extra::matrix_vector_ntt_44 (reaches 6 functions, all identical after masking)
+   SAME    extra::matrix_vector_ntt_65 (reaches 6 functions, all identical after masking)
+   SAME    extra::matrix_vector_ntt_87 (reaches 6 functions, all identical after masking)
+   SAME    extra::ntt_vec_44 (reaches 5 functions, all identical after masking)
+   SAME    extra::poly_power2round (reaches 3 functions, all identical after masking)
+   SAME    extra::rej_bounded_poly_eta2 (reaches 10 functions, all identical after masking)
+   SAME    extra::rej_bounded_poly_eta4 (reaches 10 functions, all identical after masking)
+   SAME    extra::scalar_vector_ntt_inverse_1 (reaches 4 functions, all identical after masking)
+   SAME    extra::sign_rho_pp_hash (reaches 9 functions, all identical after masking)
+   SAME    extra::sk_is_well_formed_44 (reaches 9 functions, all identical after masking)
+   SAME    extra::sk_is_well_formed_65 (reaches 9 functions, all identical after masking)
+   SAME    extra::sk_is_well_formed_87 (reaches 9 functions, all identical after masking)
+   SAME    extra::vec_power2round_44 (reaches 4 functions, all identical after masking)
+   SAME    extra::vec_power2round_87 (reaches 4 functions, all identical after masking)
+   SAME    prepared::census_sign_prepared_44 (reaches 27 functions, all identical after masking)
+   SAME    prepared::control_prepared_branch_44 (reaches 13 functions, all identical after masking)
+   SAME    prepared::control_prepared_index_44 (reaches 13 functions, all identical after masking)
+   SAME    prepared::prepare_sk_1x1_44 (reaches 12 functions, all identical after masking)
+   SAME    prepared::prepare_sk_1x1_65 (reaches 12 functions, all identical after masking)
+   SAME    prepared::prepare_sk_44 (reaches 13 functions, all identical after masking)
+   SAME    prepared::prepare_sk_65 (reaches 13 functions, all identical after masking)
+   SAME    prepared::prepare_sk_87 (reaches 13 functions, all identical after masking)
+   SAME    prepared::signing_key_44 (reaches 13 functions, all identical after masking)
+   SAME    prepared::signing_key_65 (reaches 13 functions, all identical after masking)
+   SAME    prepared::signing_key_87 (reaches 13 functions, all identical after masking)
+   SAME    probes::barrett_reduce (reaches 3 functions, all identical after masking)
+   SAME    probes::bit_pack_13 (reaches 7 functions, all identical after masking)
+   SAME    probes::bit_pack_18 (reaches 7 functions, all identical after masking)
+   SAME    probes::bit_pack_20 (reaches 7 functions, all identical after masking)
+   SAME    probes::bit_pack_3 (reaches 7 functions, all identical after masking)
+   SAME    probes::bit_pack_4 (reaches 7 functions, all identical after masking)
+   SAME    probes::ct_lt_mask (reaches 3 functions, all identical after masking)
+   SAME    probes::ct_select (reaches 3 functions, all identical after masking)
+   SAME    probes::decompose_44 (reaches 4 functions, all identical after masking)
+   SAME    probes::decompose_65_87 (reaches 4 functions, all identical after masking)
+   SAME    probes::field_mont_reduce (reaches 3 functions, all identical after masking)
+   SAME    probes::field_mul (reaches 3 functions, all identical after masking)
+   SAME    probes::field_mul_mont (reaches 3 functions, all identical after masking)
+   SAME    probes::field_mul_shoup (reaches 3 functions, all identical after masking)
+   SAME    probes::field_neg (reaches 3 functions, all identical after masking)
+   SAME    probes::field_small_reduce (reaches 3 functions, all identical after masking)
+   SAME    probes::field_sub (reaches 3 functions, all identical after masking)
+   SAME    probes::high_bits_44 (reaches 4 functions, all identical after masking)
+   SAME    probes::high_bits_65_87 (reaches 4 functions, all identical after masking)
+   SAME    probes::infinity_norm (reaches 3 functions, all identical after masking)
+   SAME    probes::keccak_f1600 (reaches 4 functions, all identical after masking)
+   SAME    probes::low_bits_44 (reaches 4 functions, all identical after masking)
+   SAME    probes::low_bits_65_87 (reaches 4 functions, all identical after masking)
+   SAME    probes::make_hint_44 (reaches 4 functions, all identical after masking)
+   SAME    probes::make_hint_65_87 (reaches 4 functions, all identical after masking)
+   SAME    probes::multiply_ntt (reaches 3 functions, all identical after masking)
+   SAME    probes::ntt (reaches 4 functions, all identical after masking)
+   SAME    probes::ntt_inverse (reaches 4 functions, all identical after masking)
+   SAME    probes::power2round (reaches 3 functions, all identical after masking)
+   SAME    probes::sk_decode_44 (reaches 9 functions, all identical after masking)
+   SAME    probes::sk_decode_65 (reaches 9 functions, all identical after masking)
+   SAME    probes::sk_decode_87 (reaches 9 functions, all identical after masking)
+   SAME    probes::sk_encode_44 (reaches 10 functions, all identical after masking)
+   SAME    probes::sk_encode_65 (reaches 11 functions, all identical after masking)
+   SAME    probes::sk_encode_87 (reaches 11 functions, all identical after masking)
+   SAME    probes::vec_infinity_norm (reaches 4 functions, all identical after masking)
+   SAME    signing::hint_step_1_44 (reaches 5 functions, all identical after masking)
+   SAME    signing::hint_step_1_65 (reaches 5 functions, all identical after masking)
+   SAME    signing::hint_step_44 (reaches 8 functions, all identical after masking)
+   SAME    signing::hint_step_65 (reaches 7 functions, all identical after masking)
+   SAME    signing::hint_step_87 (reaches 7 functions, all identical after masking)
+   SAME    signing::response_1x1_44 (reaches 5 functions, all identical after masking)
+   SAME    signing::response_1x1_65 (reaches 5 functions, all identical after masking)
+   SAME    signing::response_44 (reaches 8 functions, all identical after masking)
+   SAME    signing::response_65 (reaches 9 functions, all identical after masking)
+   SAME    signing::response_87 (reaches 9 functions, all identical after masking)
+   SAME    split::split_compute_t_44_2x2 (reaches 6 functions, all identical after masking)
+   SAME    split::split_compute_t_44_col (reaches 7 functions, all identical after masking)
+   SAME    split::split_compute_t_44_row (reaches 7 functions, all identical after masking)
+   SAME    split::split_ntt_vec_into_1 (reaches 4 functions, all identical after masking)
+   SAME    split::split_ntt_vec_into_7 (reaches 5 functions, all identical after masking)
+   SAME    split::split_ntt_vec_into_8 (reaches 5 functions, all identical after masking)
+   SAME    split::split_prepare_sk_44_col (reaches 13 functions, all identical after masking)
+   SAME    split::split_prepare_sk_44_row (reaches 12 functions, all identical after masking)
+   SAME    split::split_prepare_sk_65_col (reaches 13 functions, all identical after masking)
+   SAME    split::split_prepare_sk_65_row (reaches 13 functions, all identical after masking)
+   SAME    split::split_prepare_sk_87_2x1 (reaches 12 functions, all identical after masking)
+   SAME    split::split_prepare_sk_87_4x1 (reaches 13 functions, all identical after masking)
+   SAME    split::split_prepare_sk_87_6x1 (reaches 13 functions, all identical after masking)
+   SAME    split::split_prepare_sk_87_7x1 (reaches 13 functions, all identical after masking)
+   SAME    split::split_prepare_sk_87_col (reaches 13 functions, all identical after masking)
+   SAME    split::split_prepare_sk_87_row (reaches 13 functions, all identical after masking)
+   SAME    split::split_vec_power2round_1 (reaches 3 functions, all identical after masking)
+   SAME    split::split_vec_power2round_2 (reaches 3 functions, all identical after masking)
+   SAME    split::split_vec_power2round_3 (reaches 3 functions, all identical after masking)
+   SAME    split::split_vec_power2round_4 (reaches 4 functions, all identical after masking)
+   SAME    split::split_vec_power2round_5 (reaches 4 functions, all identical after masking)
+   SAME    split::split_vec_power2round_6 (reaches 4 functions, all identical after masking)
+   SAME    split::split_vec_power2round_7 (reaches 4 functions, all identical after masking)
+   SAME    split::split_vec_power2round_8_hi (reaches 4 functions, all identical after masking)
+   SAME    split::split_vec_power2round_8_lo (reaches 4 functions, all identical after masking)
+   SAME    split::split_vec_power2round_8_q0 (reaches 4 functions, all identical after masking)
+   SAME    split::split_vec_power2round_8_q1 (reaches 4 functions, all identical after masking)
+   SAME    split::split_vec_power2round_8_q2 (reaches 4 functions, all identical after masking)
+   SAME    split::split_vec_power2round_8_q3 (reaches 4 functions, all identical after masking)
+CELL REACH x86_64-default: 116 probe functions, 116 SAME, 0 CHANGED: 
+== thumbv7em (thumbv7em-none-eabihf, build default): 116 probe functions; call-graph edges 871 (new) / 871 (nob)
+   SAME    extra::census_sign_internal_44 (reaches 37 functions, all identical after masking)
+   SAME    extra::coeff_from_half_byte_eta2 (reaches 3 functions, all identical after masking)
+   SAME    extra::coeff_from_half_byte_eta4 (reaches 3 functions, all identical after masking)
+   SAME    extra::compute_t_1x1 (reaches 8 functions, all identical after masking)
+   SAME    extra::compute_t_44 (reaches 11 functions, all identical after masking)
+   SAME    extra::compute_t_65 (reaches 12 functions, all identical after masking)
+   SAME    extra::compute_t_87 (reaches 12 functions, all identical after masking)
+   SAME    extra::control_early_exit_44 (reaches 10 functions, all identical after masking)
+   SAME    extra::encode_sk_is_well_formed_44 (reaches 12 functions, all identical after masking)
+   SAME    extra::encode_sk_is_well_formed_65 (reaches 12 functions, all identical after masking)
+   SAME    extra::encode_sk_is_well_formed_87 (reaches 12 functions, all identical after masking)
+   SAME    extra::expand_mask_44 (reaches 14 functions, all identical after masking)
+   SAME    extra::expand_mask_65 (reaches 15 functions, all identical after masking)
+   SAME    extra::expand_mask_87 (reaches 15 functions, all identical after masking)
+   SAME    extra::keygen_seed_hash (reaches 14 functions, all identical after masking)
+   SAME    extra::matrix_vector_ntt_1x1 (reaches 6 functions, all identical after masking)
+   SAME    extra::matrix_vector_ntt_44 (reaches 9 functions, all identical after masking)
+   SAME    extra::matrix_vector_ntt_65 (reaches 9 functions, all identical after masking)
+   SAME    extra::matrix_vector_ntt_87 (reaches 9 functions, all identical after masking)
+   SAME    extra::ntt_vec_44 (reaches 8 functions, all identical after masking)
+   SAME    extra::poly_power2round (reaches 6 functions, all identical after masking)
+   SAME    extra::rej_bounded_poly_eta2 (reaches 13 functions, all identical after masking)
+   SAME    extra::rej_bounded_poly_eta4 (reaches 13 functions, all identical after masking)
+   SAME    extra::scalar_vector_ntt_inverse_1 (reaches 7 functions, all identical after masking)
+   SAME    extra::sign_rho_pp_hash (reaches 12 functions, all identical after masking)
+   SAME    extra::sk_is_well_formed_44 (reaches 12 functions, all identical after masking)
+   SAME    extra::sk_is_well_formed_65 (reaches 12 functions, all identical after masking)
+   SAME    extra::sk_is_well_formed_87 (reaches 12 functions, all identical after masking)
+   SAME    extra::vec_power2round_44 (reaches 7 functions, all identical after masking)
+   SAME    extra::vec_power2round_87 (reaches 7 functions, all identical after masking)
+   SAME    prepared::census_sign_prepared_44 (reaches 33 functions, all identical after masking)
+   SAME    prepared::control_prepared_branch_44 (reaches 18 functions, all identical after masking)
+   SAME    prepared::control_prepared_index_44 (reaches 18 functions, all identical after masking)
+   SAME    prepared::prepare_sk_1x1_44 (reaches 17 functions, all identical after masking)
+   SAME    prepared::prepare_sk_1x1_65 (reaches 17 functions, all identical after masking)
+   SAME    prepared::prepare_sk_44 (reaches 18 functions, all identical after masking)
+   SAME    prepared::prepare_sk_65 (reaches 18 functions, all identical after masking)
+   SAME    prepared::prepare_sk_87 (reaches 18 functions, all identical after masking)
+   SAME    prepared::signing_key_44 (reaches 18 functions, all identical after masking)
+   SAME    prepared::signing_key_65 (reaches 18 functions, all identical after masking)
+   SAME    prepared::signing_key_87 (reaches 18 functions, all identical after masking)
+   SAME    probes::barrett_reduce (reaches 3 functions, all identical after masking)
+   SAME    probes::bit_pack_13 (reaches 10 functions, all identical after masking)
+   SAME    probes::bit_pack_18 (reaches 10 functions, all identical after masking)
+   SAME    probes::bit_pack_20 (reaches 10 functions, all identical after masking)
+   SAME    probes::bit_pack_3 (reaches 10 functions, all identical after masking)
+   SAME    probes::bit_pack_4 (reaches 10 functions, all identical after masking)
+   SAME    probes::ct_lt_mask (reaches 3 functions, all identical after masking)
+   SAME    probes::ct_select (reaches 3 functions, all identical after masking)
+   SAME    probes::decompose_44 (reaches 4 functions, all identical after masking)
+   SAME    probes::decompose_65_87 (reaches 4 functions, all identical after masking)
+   SAME    probes::field_mont_reduce (reaches 3 functions, all identical after masking)
+   SAME    probes::field_mul (reaches 3 functions, all identical after masking)
+   SAME    probes::field_mul_mont (reaches 3 functions, all identical after masking)
+   SAME    probes::field_mul_shoup (reaches 3 functions, all identical after masking)
+   SAME    probes::field_neg (reaches 3 functions, all identical after masking)
+   SAME    probes::field_small_reduce (reaches 3 functions, all identical after masking)
+   SAME    probes::field_sub (reaches 3 functions, all identical after masking)
+   SAME    probes::high_bits_44 (reaches 4 functions, all identical after masking)
+   SAME    probes::high_bits_65_87 (reaches 4 functions, all identical after masking)
+   SAME    probes::infinity_norm (reaches 3 functions, all identical after masking)
+   SAME    probes::keccak_f1600 (reaches 6 functions, all identical after masking)
+   SAME    probes::low_bits_44 (reaches 4 functions, all identical after masking)
+   SAME    probes::low_bits_65_87 (reaches 4 functions, all identical after masking)
+   SAME    probes::make_hint_44 (reaches 4 functions, all identical after masking)
+   SAME    probes::make_hint_65_87 (reaches 4 functions, all identical after masking)
+   SAME    probes::multiply_ntt (reaches 4 functions, all identical after masking)
+   SAME    probes::ntt (reaches 7 functions, all identical after masking)
+   SAME    probes::ntt_inverse (reaches 7 functions, all identical after masking)
+   SAME    probes::power2round (reaches 3 functions, all identical after masking)
+   SAME    probes::sk_decode_44 (reaches 12 functions, all identical after masking)
+   SAME    probes::sk_decode_65 (reaches 12 functions, all identical after masking)
+   SAME    probes::sk_decode_87 (reaches 12 functions, all identical after masking)
+   SAME    probes::sk_encode_44 (reaches 13 functions, all identical after masking)
+   SAME    probes::sk_encode_65 (reaches 14 functions, all identical after masking)
+   SAME    probes::sk_encode_87 (reaches 14 functions, all identical after masking)
+   SAME    probes::vec_infinity_norm (reaches 7 functions, all identical after masking)
+   SAME    signing::hint_step_1_44 (reaches 8 functions, all identical after masking)
+   SAME    signing::hint_step_1_65 (reaches 8 functions, all identical after masking)
+   SAME    signing::hint_step_44 (reaches 11 functions, all identical after masking)
+   SAME    signing::hint_step_65 (reaches 10 functions, all identical after masking)
+   SAME    signing::hint_step_87 (reaches 10 functions, all identical after masking)
+   SAME    signing::response_1x1_44 (reaches 8 functions, all identical after masking)
+   SAME    signing::response_1x1_65 (reaches 8 functions, all identical after masking)
+   SAME    signing::response_44 (reaches 11 functions, all identical after masking)
+   SAME    signing::response_65 (reaches 12 functions, all identical after masking)
+   SAME    signing::response_87 (reaches 12 functions, all identical after masking)
+   SAME    split::split_compute_t_44_2x2 (reaches 9 functions, all identical after masking)
+   SAME    split::split_compute_t_44_col (reaches 10 functions, all identical after masking)
+   SAME    split::split_compute_t_44_row (reaches 10 functions, all identical after masking)
+   SAME    split::split_ntt_vec_into_1 (reaches 7 functions, all identical after masking)
+   SAME    split::split_ntt_vec_into_7 (reaches 8 functions, all identical after masking)
+   SAME    split::split_ntt_vec_into_8 (reaches 8 functions, all identical after masking)
+   SAME    split::split_prepare_sk_44_col (reaches 18 functions, all identical after masking)
+   SAME    split::split_prepare_sk_44_row (reaches 17 functions, all identical after masking)
+   SAME    split::split_prepare_sk_65_col (reaches 18 functions, all identical after masking)
+   SAME    split::split_prepare_sk_65_row (reaches 18 functions, all identical after masking)
+   SAME    split::split_prepare_sk_87_2x1 (reaches 17 functions, all identical after masking)
+   SAME    split::split_prepare_sk_87_4x1 (reaches 18 functions, all identical after masking)
+   SAME    split::split_prepare_sk_87_6x1 (reaches 18 functions, all identical after masking)
+   SAME    split::split_prepare_sk_87_7x1 (reaches 18 functions, all identical after masking)
+   SAME    split::split_prepare_sk_87_col (reaches 18 functions, all identical after masking)
+   SAME    split::split_prepare_sk_87_row (reaches 18 functions, all identical after masking)
+   SAME    split::split_vec_power2round_1 (reaches 6 functions, all identical after masking)
+   SAME    split::split_vec_power2round_2 (reaches 6 functions, all identical after masking)
+   SAME    split::split_vec_power2round_3 (reaches 6 functions, all identical after masking)
+   SAME    split::split_vec_power2round_4 (reaches 7 functions, all identical after masking)
+   SAME    split::split_vec_power2round_5 (reaches 7 functions, all identical after masking)
+   SAME    split::split_vec_power2round_6 (reaches 7 functions, all identical after masking)
+   SAME    split::split_vec_power2round_7 (reaches 7 functions, all identical after masking)
+   SAME    split::split_vec_power2round_8_hi (reaches 7 functions, all identical after masking)
+   SAME    split::split_vec_power2round_8_lo (reaches 7 functions, all identical after masking)
+   SAME    split::split_vec_power2round_8_q0 (reaches 7 functions, all identical after masking)
+   SAME    split::split_vec_power2round_8_q1 (reaches 7 functions, all identical after masking)
+   SAME    split::split_vec_power2round_8_q2 (reaches 7 functions, all identical after masking)
+   SAME    split::split_vec_power2round_8_q3 (reaches 7 functions, all identical after masking)
+CELL REACH thumbv7em: 116 probe functions, 116 SAME, 0 CHANGED: 
+== riscv32imac (riscv32imac-unknown-none-elf, build default): 117 probe functions; call-graph edges 854 (new) / 853 (nob)
+   CHANGED extra::census_sign_internal_44 (reaches 35 / 34 functions)
+      differs: _RINvNtC6driver4sign13response_intoKj4_KBK_EB4_
+      differs: _RINvNtC6driver4sign22sign_prepared_internalKj4_KBT_EB4_
+      differs: _RINvNtC6driver6encode10sig_encodeKj4_KBJ_EB4_
+      differs: _RINvNtC6driver6encode14sk_decode_intoKj4_KBN_EB4_
+      differs: _RINvNtC6driver6encode9sk_encodeKj4_KBH_EB4_
+      differs: _RINvNtC6driver8sampling17expand_a_hat_intoKj4_KBS_EB4_
+      differs: _RINvNtC6driver8sampling8expand_sKj4_KBI_EB4_
+      differs: __rustc::rust_begin_unwind
+      differs: core::panicking::panic_bounds_check
+      differs: core::panicking::panic_fmt
+      differs: core::slice::index::slice_index_fail
+      differs: driver::api::keygen_44
+      differs: driver::api::sign_internal_44
+      differs: driver::encode::pk_encode::<4: usize>
+      differs: driver::encode::w1_encode::<4: usize>
+      differs: driver::extra::census_sign_internal_44
+      differs: driver::sampling::expand_mask::<4: usize>
+      differs: driver::sampling::rej_bounded_poly
+      differs: driver::sampling::sample_in_ball
+      differs: driver::sign::hint_step_into::<4: usize>
+      reached only in new: driver::rounding::poly_power2round
+   SAME    extra::coeff_from_half_byte_eta2 (reaches 3 functions, all identical after masking)
+   SAME    extra::coeff_from_half_byte_eta4 (reaches 3 functions, all identical after masking)
+   SAME    extra::compute_t_1x1 (reaches 9 functions, all identical after masking)
+   SAME    extra::compute_t_44 (reaches 11 functions, all identical after masking)
+   SAME    extra::compute_t_65 (reaches 12 functions, all identical after masking)
+   SAME    extra::compute_t_87 (reaches 12 functions, all identical after masking)
+   CHANGED extra::control_early_exit_44 (reaches 8 / 8 functions)
+      differs: __rustc::rust_begin_unwind
+      differs: core::panicking::panic_bounds_check
+      differs: core::panicking::panic_fmt
+   CHANGED extra::encode_sk_is_well_formed_44 (reaches 11 / 11 functions)
+      differs: _RINvNtC6driver6encode17sk_is_well_formedKj4_KBQ_EB4_
+      differs: __rustc::rust_begin_unwind
+      differs: core::panicking::panic_bounds_check
+      differs: core::panicking::panic_fmt
+      differs: core::slice::index::slice_index_fail
+      differs: driver::encode::eta_block_bad
+      differs: driver::extra::encode_sk_is_well_formed_44
+   CHANGED extra::encode_sk_is_well_formed_65 (reaches 11 / 11 functions)
+      differs: __rustc::rust_begin_unwind
+      differs: core::panicking::panic_bounds_check
+      differs: core::panicking::panic_fmt
+      differs: core::slice::index::slice_index_fail
+      differs: driver::encode::eta_block_bad
+      differs: driver::encode::sk_is_well_formed::<6: usize, 5: usize>
+      differs: driver::extra::encode_sk_is_well_formed_65
+   CHANGED extra::encode_sk_is_well_formed_87 (reaches 13 / 13 functions)
+      differs: __rustc::rust_begin_unwind
+      differs: core::panicking::panic_bounds_check
+      differs: core::panicking::panic_fmt
+      differs: core::slice::index::slice_index_fail
+      differs: driver::encode::eta_block_bad
+      differs: driver::encode::sk_is_well_formed::<8: usize, 7: usize>
+      differs: driver::extra::encode_sk_is_well_formed_87
+   CHANGED extra::expand_mask_44 (reaches 13 / 13 functions)
+      differs: __rustc::rust_begin_unwind
+      differs: core::panicking::panic_bounds_check
+      differs: core::panicking::panic_fmt
+      differs: core::slice::index::slice_index_fail
+      differs: driver::extra::expand_mask_44
+      differs: driver::sampling::expand_mask::<4: usize>
+   CHANGED extra::expand_mask_65 (reaches 14 / 14 functions)
+      differs: __rustc::rust_begin_unwind
+      differs: core::panicking::panic_bounds_check
+      differs: core::panicking::panic_fmt
+      differs: core::slice::index::slice_index_fail
+      differs: driver::extra::expand_mask_65
+      differs: driver::sampling::expand_mask::<5: usize>
+   CHANGED extra::expand_mask_87 (reaches 14 / 14 functions)
+      differs: __rustc::rust_begin_unwind
+      differs: core::panicking::panic_bounds_check
+      differs: core::panicking::panic_fmt
+      differs: core::slice::index::slice_index_fail
+      differs: driver::extra::expand_mask_87
+      differs: driver::sampling::expand_mask::<7: usize>
+   CHANGED extra::keygen_seed_hash (reaches 13 / 13 functions)
+      differs: __rustc::rust_begin_unwind
+      differs: core::panicking::panic_bounds_check
+      differs: core::panicking::panic_fmt
+   SAME    extra::matrix_vector_ntt_1x1 (reaches 7 functions, all identical after masking)
+   SAME    extra::matrix_vector_ntt_44 (reaches 9 functions, all identical after masking)
+   SAME    extra::matrix_vector_ntt_65 (reaches 9 functions, all identical after masking)
+   SAME    extra::matrix_vector_ntt_87 (reaches 9 functions, all identical after masking)
+   SAME    extra::ntt_vec_44 (reaches 8 functions, all identical after masking)
+   CHANGED extra::poly_power2round (reaches 8 / 8 functions)
+      differs: driver::extra::poly_power2round
+      differs: driver::rounding::poly_power2round
+   CHANGED extra::rej_bounded_poly_eta2 (reaches 12 / 12 functions)
+      differs: __rustc::rust_begin_unwind
+      differs: core::panicking::panic_bounds_check
+      differs: core::panicking::panic_fmt
+      differs: driver::extra::rej_bounded_poly_eta2
+      differs: driver::sampling::rej_bounded_poly
+   CHANGED extra::rej_bounded_poly_eta4 (reaches 12 / 12 functions)
+      differs: __rustc::rust_begin_unwind
+      differs: core::panicking::panic_bounds_check
+      differs: core::panicking::panic_fmt
+      differs: driver::extra::rej_bounded_poly_eta4
+      differs: driver::sampling::rej_bounded_poly
+   SAME    extra::scalar_vector_ntt_inverse_1 (reaches 8 functions, all identical after masking)
+   CHANGED extra::sign_rho_pp_hash (reaches 13 / 13 functions)
+      differs: __rustc::rust_begin_unwind
+      differs: core::panicking::panic_bounds_check
+      differs: core::panicking::panic_fmt
+   CHANGED extra::sk_is_well_formed_44 (reaches 11 / 11 functions)
+      differs: _RINvNtC6driver6encode17sk_is_well_formedKj4_KBQ_EB4_
+      differs: __rustc::rust_begin_unwind
+      differs: core::panicking::panic_bounds_check
+      differs: core::panicking::panic_fmt
+      differs: core::slice::index::slice_index_fail
+      differs: driver::encode::eta_block_bad
+      differs: driver::extra::sk_is_well_formed_44
+   CHANGED extra::sk_is_well_formed_65 (reaches 11 / 11 functions)
+      differs: __rustc::rust_begin_unwind
+      differs: core::panicking::panic_bounds_check
+      differs: core::panicking::panic_fmt
+      differs: core::slice::index::slice_index_fail
+      differs: driver::encode::eta_block_bad
+      differs: driver::encode::sk_is_well_formed::<6: usize, 5: usize>
+      differs: driver::extra::sk_is_well_formed_65
+   CHANGED extra::sk_is_well_formed_87 (reaches 13 / 13 functions)
+      differs: __rustc::rust_begin_unwind
+      differs: core::panicking::panic_bounds_check
+      differs: core::panicking::panic_fmt
+      differs: core::slice::index::slice_index_fail
+      differs: driver::encode::eta_block_bad
+      differs: driver::encode::sk_is_well_formed::<8: usize, 7: usize>
+      differs: driver::extra::sk_is_well_formed_87
+   CHANGED extra::vec_power2round_44 (reaches 8 / 8 functions)
+      differs: driver::extra::vec_power2round_44
+      differs: driver::rounding::poly_power2round
+   CHANGED extra::vec_power2round_87 (reaches 8 / 8 functions)
+      differs: driver::extra::vec_power2round_87
+      differs: driver::rounding::poly_power2round
+   CHANGED prepared::census_sign_prepared_44 (reaches 30 / 30 functions)
+      differs: _RINvNtC6driver4sign13response_intoKj4_KBK_EB4_
+      differs: _RINvNtC6driver4sign22sign_prepared_internalKj4_KBT_EB4_
+      differs: _RINvNtC6driver6encode10sig_encodeKj4_KBJ_EB4_
+      differs: _RINvNtC6driver6encode14sk_decode_intoKj4_KBN_EB4_
+      differs: _RINvNtC6driver8sampling17expand_a_hat_intoKj4_KBS_EB4_
+      differs: __rustc::rust_begin_unwind
+      differs: core::panicking::panic_bounds_check
+      differs: core::panicking::panic_fmt
+      differs: core::slice::index::slice_index_fail
+      differs: driver::api::signing_key_44
+      differs: driver::encode::w1_encode::<4: usize>
+      differs: driver::prepared::census_sign_prepared_44
+      differs: driver::sampling::expand_mask::<4: usize>
+      differs: driver::sampling::sample_in_ball
+      differs: driver::sign::hint_step_into::<4: usize>
+   CHANGED prepared::control_prepared_branch_44 (reaches 16 / 16 functions)
+      differs: _RINvNtC6driver4sign15prepare_sk_intoKj4_KBM_EB4_
+      differs: _RINvNtC6driver6encode14sk_decode_intoKj4_KBN_EB4_
+      differs: _RINvNtC6driver8sampling17expand_a_hat_intoKj4_KBS_EB4_
+      differs: __rustc::rust_begin_unwind
+      differs: core::panicking::panic_bounds_check
+      differs: core::panicking::panic_fmt
+      differs: core::slice::index::slice_index_fail
+      differs: driver::prepared::control_prepared_branch_44
+   CHANGED prepared::control_prepared_index_44 (reaches 16 / 16 functions)
+      differs: _RINvNtC6driver4sign15prepare_sk_intoKj4_KBM_EB4_
+      differs: _RINvNtC6driver6encode14sk_decode_intoKj4_KBN_EB4_
+      differs: _RINvNtC6driver8sampling17expand_a_hat_intoKj4_KBS_EB4_
+      differs: __rustc::rust_begin_unwind
+      differs: core::panicking::panic_bounds_check
+      differs: core::panicking::panic_fmt
+      differs: core::slice::index::slice_index_fail
+      differs: driver::prepared::control_prepared_index_44
+   CHANGED prepared::prepare_sk_1x1_44 (reaches 15 / 15 functions)
+      differs: _RINvNtC6driver6encode14sk_decode_intoKj1_KBN_EB4_
+      differs: _RINvNtC6driver8sampling17expand_a_hat_intoKj1_KBS_EB4_
+      differs: __rustc::rust_begin_unwind
+      differs: core::panicking::panic_bounds_check
+      differs: core::panicking::panic_fmt
+      differs: core::slice::index::slice_index_fail
+      differs: driver::prepared::prepare_sk_1x1_44
+   CHANGED prepared::prepare_sk_1x1_65 (reaches 15 / 15 functions)
+      differs: _RINvNtC6driver6encode14sk_decode_intoKj1_KBN_EB4_
+      differs: _RINvNtC6driver8sampling17expand_a_hat_intoKj1_KBS_EB4_
+      differs: __rustc::rust_begin_unwind
+      differs: core::panicking::panic_bounds_check
+      differs: core::panicking::panic_fmt
+      differs: core::slice::index::slice_index_fail
+      differs: driver::prepared::prepare_sk_1x1_65
+   CHANGED prepared::prepare_sk_44 (reaches 16 / 16 functions)
+      differs: _RINvNtC6driver4sign15prepare_sk_intoKj4_KBM_EB4_
+      differs: _RINvNtC6driver6encode14sk_decode_intoKj4_KBN_EB4_
+      differs: _RINvNtC6driver8sampling17expand_a_hat_intoKj4_KBS_EB4_
+      differs: __rustc::rust_begin_unwind
+      differs: core::panicking::panic_bounds_check
+      differs: core::panicking::panic_fmt
+      differs: core::slice::index::slice_index_fail
+      differs: driver::prepared::prepare_sk_44
+   CHANGED prepared::prepare_sk_65 (reaches 16 / 16 functions)
+      differs: __rustc::rust_begin_unwind
+      differs: core::panicking::panic_bounds_check
+      differs: core::panicking::panic_fmt
+      differs: core::slice::index::slice_index_fail
+      differs: driver::encode::sk_decode_into::<6: usize, 5: usize>
+      differs: driver::prepared::prepare_sk_65
+      differs: driver::sampling::expand_a_hat_into::<6: usize, 5: usize>
+      differs: driver::sign::prepare_sk_into::<6: usize, 5: usize>
+   CHANGED prepared::prepare_sk_87 (reaches 16 / 16 functions)
+      differs: __rustc::rust_begin_unwind
+      differs: core::panicking::panic_bounds_check
+      differs: core::panicking::panic_fmt
+      differs: core::slice::index::slice_index_fail
+      differs: driver::encode::sk_decode_into::<8: usize, 7: usize>
+      differs: driver::prepared::prepare_sk_87
+      differs: driver::sampling::expand_a_hat_into::<8: usize, 7: usize>
+      differs: driver::sign::prepare_sk_into::<8: usize, 7: usize>
+   CHANGED prepared::signing_key_44 (reaches 16 / 16 functions)
+      differs: _RINvNtC6driver6encode14sk_decode_intoKj4_KBN_EB4_
+      differs: _RINvNtC6driver8sampling17expand_a_hat_intoKj4_KBS_EB4_
+      differs: __rustc::rust_begin_unwind
+      differs: core::panicking::panic_bounds_check
+      differs: core::panicking::panic_fmt
+      differs: core::slice::index::slice_index_fail
+      differs: driver::api::signing_key_44
+      differs: driver::prepared::signing_key_44
+   CHANGED prepared::signing_key_65 (reaches 16 / 16 functions)
+      differs: __rustc::rust_begin_unwind
+      differs: core::panicking::panic_bounds_check
+      differs: core::panicking::panic_fmt
+      differs: core::slice::index::slice_index_fail
+      differs: driver::api::signing_key_65
+      differs: driver::encode::sk_decode_into::<6: usize, 5: usize>
+      differs: driver::prepared::signing_key_65
+      differs: driver::sampling::expand_a_hat_into::<6: usize, 5: usize>
+   CHANGED prepared::signing_key_87 (reaches 16 / 16 functions)
+      differs: __rustc::rust_begin_unwind
+      differs: core::panicking::panic_bounds_check
+      differs: core::panicking::panic_fmt
+      differs: core::slice::index::slice_index_fail
+      differs: driver::api::signing_key_87
+      differs: driver::encode::sk_decode_into::<8: usize, 7: usize>
+      differs: driver::prepared::signing_key_87
+      differs: driver::sampling::expand_a_hat_into::<8: usize, 7: usize>
+   SAME    probes::barrett_reduce (reaches 3 functions, all identical after masking)
+   CHANGED probes::bit_pack_13 (reaches 10 / 10 functions)
+      differs: __rustc::rust_begin_unwind
+      differs: core::panicking::panic_bounds_check
+      differs: core::panicking::panic_fmt
+   CHANGED probes::bit_pack_18 (reaches 10 / 10 functions)
+      differs: __rustc::rust_begin_unwind
+      differs: core::panicking::panic_bounds_check
+      differs: core::panicking::panic_fmt
+   CHANGED probes::bit_pack_20 (reaches 10 / 10 functions)
+      differs: __rustc::rust_begin_unwind
+      differs: core::panicking::panic_bounds_check
+      differs: core::panicking::panic_fmt
+   CHANGED probes::bit_pack_3 (reaches 10 / 10 functions)
+      differs: __rustc::rust_begin_unwind
+      differs: core::panicking::panic_bounds_check
+      differs: core::panicking::panic_fmt
+   CHANGED probes::bit_pack_4 (reaches 10 / 10 functions)
+      differs: __rustc::rust_begin_unwind
+      differs: core::panicking::panic_bounds_check
+      differs: core::panicking::panic_fmt
+   SAME    probes::ct_lt_mask (reaches 3 functions, all identical after masking)
+   SAME    probes::ct_select (reaches 3 functions, all identical after masking)
+   CHANGED probes::decompose_44 (reaches 4 / 4 functions)
+      differs: driver::probes::decompose_44
+      differs: driver::rounding::decompose
+   CHANGED probes::decompose_65_87 (reaches 4 / 4 functions)
+      differs: driver::probes::decompose_65_87
+      differs: driver::rounding::decompose
+   SAME    probes::field_mont_reduce (reaches 3 functions, all identical after masking)
+   SAME    probes::field_mul (reaches 3 functions, all identical after masking)
+   SAME    probes::field_mul_mont (reaches 3 functions, all identical after masking)
+   SAME    probes::field_mul_shoup (reaches 3 functions, all identical after masking)
+   SAME    probes::field_neg (reaches 3 functions, all identical after masking)
+   SAME    probes::field_small_reduce (reaches 3 functions, all identical after masking)
+   SAME    probes::field_sub (reaches 3 functions, all identical after masking)
+   CHANGED probes::high_bits_44 (reaches 4 / 4 functions)
+      differs: driver::probes::high_bits_44
+      differs: driver::rounding::decompose
+   CHANGED probes::high_bits_65_87 (reaches 4 / 4 functions)
+      differs: driver::probes::high_bits_65_87
+      differs: driver::rounding::decompose
+   SAME    probes::infinity_norm (reaches 3 functions, all identical after masking)
+   SAME    probes::keccak_f1600 (reaches 6 functions, all identical after masking)
+   CHANGED probes::low_bits_44 (reaches 4 / 4 functions)
+      differs: driver::probes::low_bits_44
+      differs: driver::rounding::decompose
+   CHANGED probes::low_bits_65_87 (reaches 4 / 4 functions)
+      differs: driver::probes::low_bits_65_87
+      differs: driver::rounding::decompose
+   CHANGED probes::make_hint_44 (reaches 4 / 4 functions)
+      differs: driver::probes::make_hint_44
+      differs: driver::rounding::decompose
+   CHANGED probes::make_hint_65_87 (reaches 4 / 4 functions)
+      differs: driver::probes::make_hint_65_87
+      differs: driver::rounding::decompose
+   SAME    probes::multiply_ntt (reaches 4 functions, all identical after masking)
+   SAME    probes::ntt (reaches 7 functions, all identical after masking)
+   SAME    probes::ntt_inverse (reaches 7 functions, all identical after masking)
+   CHANGED probes::power2round (reaches 4 / 4 functions)
+      differs: driver::probes::power2round
+      differs: driver::rounding::power2round
+   SAME    probes::secret_poly (reaches 3 functions, all identical after masking)
+   CHANGED probes::sk_decode_44 (reaches 12 / 12 functions)
+      differs: _RINvNtC6driver6encode14sk_decode_intoKj4_KBN_EB4_
+      differs: __rustc::rust_begin_unwind
+      differs: core::panicking::panic_bounds_check
+      differs: core::panicking::panic_fmt
+      differs: core::slice::index::slice_index_fail
+      differs: driver::probes::sk_decode_44
+   CHANGED probes::sk_decode_65 (reaches 12 / 12 functions)
+      differs: __rustc::rust_begin_unwind
+      differs: core::panicking::panic_bounds_check
+      differs: core::panicking::panic_fmt
+      differs: core::slice::index::slice_index_fail
+      differs: driver::encode::sk_decode_into::<6: usize, 5: usize>
+      differs: driver::probes::sk_decode_65
+   CHANGED probes::sk_decode_87 (reaches 12 / 12 functions)
+      differs: __rustc::rust_begin_unwind
+      differs: core::panicking::panic_bounds_check
+      differs: core::panicking::panic_fmt
+      differs: core::slice::index::slice_index_fail
+      differs: driver::encode::sk_decode_into::<8: usize, 7: usize>
+      differs: driver::probes::sk_decode_87
+   CHANGED probes::sk_encode_44 (reaches 13 / 13 functions)
+      differs: _RINvNtC6driver6encode9sk_encodeKj4_KBH_EB4_
+      differs: __rustc::rust_begin_unwind
+      differs: core::panicking::panic_bounds_check
+      differs: core::panicking::panic_fmt
+      differs: core::slice::index::slice_index_fail
+      differs: driver::probes::sk_encode_44
+   CHANGED probes::sk_encode_65 (reaches 14 / 14 functions)
+      differs: __rustc::rust_begin_unwind
+      differs: core::panicking::panic_bounds_check
+      differs: core::panicking::panic_fmt
+      differs: core::slice::index::slice_index_fail
+      differs: driver::encode::sk_encode::<6: usize, 5: usize>
+      differs: driver::probes::sk_encode_65
+   CHANGED probes::sk_encode_87 (reaches 14 / 14 functions)
+      differs: __rustc::rust_begin_unwind
+      differs: core::panicking::panic_bounds_check
+      differs: core::panicking::panic_fmt
+      differs: core::slice::index::slice_index_fail
+      differs: driver::encode::sk_encode::<8: usize, 7: usize>
+      differs: driver::probes::sk_encode_87
+   SAME    probes::vec_infinity_norm (reaches 7 functions, all identical after masking)
+   CHANGED signing::hint_step_1_44 (reaches 9 / 9 functions)
+      differs: driver::signing::hint_step::<1: usize>
+      differs: driver::signing::hint_step_1_44
+   CHANGED signing::hint_step_1_65 (reaches 9 / 9 functions)
+      differs: driver::signing::hint_step::<1: usize>
+      differs: driver::signing::hint_step_1_65
+   CHANGED signing::hint_step_44 (reaches 11 / 11 functions)
+      differs: driver::sign::hint_step_into::<4: usize>
+      differs: driver::signing::hint_step_44
+   CHANGED signing::hint_step_65 (reaches 10 / 10 functions)
+      differs: driver::signing::hint_step_65
+   CHANGED signing::hint_step_87 (reaches 9 / 9 functions)
+      differs: driver::signing::hint_step_87
+   CHANGED signing::response_1x1_44 (reaches 9 / 9 functions)
+      differs: _RINvNtC6driver7signing8responseKj1_KBH_EB4_
+      differs: driver::signing::response_1x1_44
+   CHANGED signing::response_1x1_65 (reaches 9 / 9 functions)
+      differs: _RINvNtC6driver7signing8responseKj1_KBH_EB4_
+      differs: driver::signing::response_1x1_65
+   CHANGED signing::response_44 (reaches 11 / 11 functions)
+      differs: _RINvNtC6driver4sign13response_intoKj4_KBK_EB4_
+      differs: driver::signing::response_44
+   CHANGED signing::response_65 (reaches 12 / 12 functions)
+      differs: driver::signing::response_65
+   CHANGED signing::response_87 (reaches 11 / 11 functions)
+      differs: driver::signing::response_87
+   SAME    split::split_compute_t_44_2x2 (reaches 10 functions, all identical after masking)
+   SAME    split::split_compute_t_44_col (reaches 10 functions, all identical after masking)
+   SAME    split::split_compute_t_44_row (reaches 10 functions, all identical after masking)
+   SAME    split::split_ntt_vec_into_1 (reaches 7 functions, all identical after masking)
+   SAME    split::split_ntt_vec_into_7 (reaches 8 functions, all identical after masking)
+   SAME    split::split_ntt_vec_into_8 (reaches 8 functions, all identical after masking)
+   CHANGED split::split_prepare_sk_44_col (reaches 16 / 16 functions)
+      differs: __rustc::rust_begin_unwind
+      differs: core::panicking::panic_bounds_check
+      differs: core::panicking::panic_fmt
+      differs: core::slice::index::slice_index_fail
+      differs: driver::encode::sk_decode_into::<4: usize, 1: usize>
+      differs: driver::sampling::expand_a_hat_into::<4: usize, 1: usize>
+      differs: driver::sign::prepare_sk_into::<4: usize, 1: usize>
+      differs: driver::split::split_prepare_sk_44_col
+   CHANGED split::split_prepare_sk_44_row (reaches 15 / 15 functions)
+      differs: __rustc::rust_begin_unwind
+      differs: core::panicking::panic_bounds_check
+      differs: core::panicking::panic_fmt
+      differs: core::slice::index::slice_index_fail
+      differs: driver::encode::sk_decode_into::<1: usize, 4: usize>
+      differs: driver::sampling::expand_a_hat_into::<1: usize, 4: usize>
+      differs: driver::split::split_prepare_sk_44_row
+   CHANGED split::split_prepare_sk_65_col (reaches 16 / 16 functions)
+      differs: __rustc::rust_begin_unwind
+      differs: core::panicking::panic_bounds_check
+      differs: core::panicking::panic_fmt
+      differs: core::slice::index::slice_index_fail
+      differs: driver::encode::sk_decode_into::<6: usize, 1: usize>
+      differs: driver::sampling::expand_a_hat_into::<6: usize, 1: usize>
+      differs: driver::sign::prepare_sk_into::<6: usize, 1: usize>
+      differs: driver::split::split_prepare_sk_65_col
+   CHANGED split::split_prepare_sk_65_row (reaches 16 / 16 functions)
+      differs: __rustc::rust_begin_unwind
+      differs: core::panicking::panic_bounds_check
+      differs: core::panicking::panic_fmt
+      differs: core::slice::index::slice_index_fail
+      differs: driver::encode::sk_decode_into::<1: usize, 5: usize>
+      differs: driver::sampling::expand_a_hat_into::<1: usize, 5: usize>
+      differs: driver::sign::prepare_sk_into::<1: usize, 5: usize>
+      differs: driver::split::split_prepare_sk_65_row
+   CHANGED split::split_prepare_sk_87_2x1 (reaches 15 / 15 functions)
+      differs: __rustc::rust_begin_unwind
+      differs: core::panicking::panic_bounds_check
+      differs: core::panicking::panic_fmt
+      differs: core::slice::index::slice_index_fail
+      differs: driver::encode::sk_decode_into::<2: usize, 1: usize>
+      differs: driver::sampling::expand_a_hat_into::<2: usize, 1: usize>
+      differs: driver::split::split_prepare_sk_87_2x1
+   CHANGED split::split_prepare_sk_87_4x1 (reaches 16 / 16 functions)
+      differs: __rustc::rust_begin_unwind
+      differs: core::panicking::panic_bounds_check
+      differs: core::panicking::panic_fmt
+      differs: core::slice::index::slice_index_fail
+      differs: driver::encode::sk_decode_into::<4: usize, 1: usize>
+      differs: driver::sampling::expand_a_hat_into::<4: usize, 1: usize>
+      differs: driver::sign::prepare_sk_into::<4: usize, 1: usize>
+      differs: driver::split::split_prepare_sk_87_4x1
+   CHANGED split::split_prepare_sk_87_6x1 (reaches 16 / 16 functions)
+      differs: __rustc::rust_begin_unwind
+      differs: core::panicking::panic_bounds_check
+      differs: core::panicking::panic_fmt
+      differs: core::slice::index::slice_index_fail
+      differs: driver::encode::sk_decode_into::<6: usize, 1: usize>
+      differs: driver::sampling::expand_a_hat_into::<6: usize, 1: usize>
+      differs: driver::sign::prepare_sk_into::<6: usize, 1: usize>
+      differs: driver::split::split_prepare_sk_87_6x1
+   CHANGED split::split_prepare_sk_87_7x1 (reaches 16 / 16 functions)
+      differs: __rustc::rust_begin_unwind
+      differs: core::panicking::panic_bounds_check
+      differs: core::panicking::panic_fmt
+      differs: core::slice::index::slice_index_fail
+      differs: driver::encode::sk_decode_into::<7: usize, 1: usize>
+      differs: driver::sampling::expand_a_hat_into::<7: usize, 1: usize>
+      differs: driver::sign::prepare_sk_into::<7: usize, 1: usize>
+      differs: driver::split::split_prepare_sk_87_7x1
+   CHANGED split::split_prepare_sk_87_col (reaches 16 / 16 functions)
+      differs: __rustc::rust_begin_unwind
+      differs: core::panicking::panic_bounds_check
+      differs: core::panicking::panic_fmt
+      differs: core::slice::index::slice_index_fail
+      differs: driver::encode::sk_decode_into::<8: usize, 1: usize>
+      differs: driver::sampling::expand_a_hat_into::<8: usize, 1: usize>
+      differs: driver::sign::prepare_sk_into::<8: usize, 1: usize>
+      differs: driver::split::split_prepare_sk_87_col
+   CHANGED split::split_prepare_sk_87_row (reaches 16 / 16 functions)
+      differs: __rustc::rust_begin_unwind
+      differs: core::panicking::panic_bounds_check
+      differs: core::panicking::panic_fmt
+      differs: core::slice::index::slice_index_fail
+      differs: driver::encode::sk_decode_into::<1: usize, 7: usize>
+      differs: driver::sampling::expand_a_hat_into::<1: usize, 7: usize>
+      differs: driver::sign::prepare_sk_into::<1: usize, 7: usize>
+      differs: driver::split::split_prepare_sk_87_row
+   CHANGED split::split_vec_power2round_1 (reaches 7 / 7 functions)
+      differs: driver::rounding::poly_power2round
+      differs: driver::split::split_vec_power2round_1
+   CHANGED split::split_vec_power2round_2 (reaches 8 / 8 functions)
+      differs: driver::rounding::poly_power2round
+      differs: driver::split::split_vec_power2round_2
+   CHANGED split::split_vec_power2round_3 (reaches 7 / 7 functions)
+      differs: driver::rounding::poly_power2round
+      differs: driver::split::split_vec_power2round_3
+   CHANGED split::split_vec_power2round_4 (reaches 8 / 8 functions)
+      differs: driver::rounding::poly_power2round
+      differs: driver::split::split_vec_power2round_4
+   CHANGED split::split_vec_power2round_5 (reaches 8 / 8 functions)
+      differs: driver::rounding::poly_power2round
+      differs: driver::split::split_vec_power2round_5
+   CHANGED split::split_vec_power2round_6 (reaches 8 / 8 functions)
+      differs: driver::rounding::poly_power2round
+      differs: driver::split::split_vec_power2round_6
+   CHANGED split::split_vec_power2round_7 (reaches 8 / 8 functions)
+      differs: driver::rounding::poly_power2round
+      differs: driver::split::split_vec_power2round_7
+   CHANGED split::split_vec_power2round_8_hi (reaches 8 / 8 functions)
+      differs: driver::rounding::poly_power2round
+      differs: driver::split::split_vec_power2round_8_hi
+   CHANGED split::split_vec_power2round_8_lo (reaches 8 / 8 functions)
+      differs: driver::rounding::poly_power2round
+      differs: driver::split::split_vec_power2round_8_lo
+   CHANGED split::split_vec_power2round_8_q0 (reaches 8 / 8 functions)
+      differs: driver::rounding::poly_power2round
+      differs: driver::split::split_vec_power2round_8_q0
+   CHANGED split::split_vec_power2round_8_q1 (reaches 8 / 8 functions)
+      differs: driver::rounding::poly_power2round
+      differs: driver::split::split_vec_power2round_8_q1
+   CHANGED split::split_vec_power2round_8_q2 (reaches 8 / 8 functions)
+      differs: driver::rounding::poly_power2round
+      differs: driver::split::split_vec_power2round_8_q2
+   CHANGED split::split_vec_power2round_8_q3 (reaches 8 / 8 functions)
+      differs: driver::rounding::poly_power2round
+      differs: driver::split::split_vec_power2round_8_q3
+CELL REACH riscv32imac: 117 probe functions, 35 SAME, 82 CHANGED: census_sign_internal_44 control_early_exit_44 encode_sk_is_well_formed_44 encode_sk_is_well_formed_65 encode_sk_is_well_formed_87 expand_mask_44 expand_mask_65 expand_mask_87 keygen_seed_hash poly_power2round rej_bounded_poly_eta2 rej_bounded_poly_eta4 sign_rho_pp_hash sk_is_well_formed_44 sk_is_well_formed_65 sk_is_well_formed_87 vec_power2round_44 vec_power2round_87 census_sign_prepared_44 control_prepared_branch_44 control_prepared_index_44 prepare_sk_1x1_44 prepare_sk_1x1_65 prepare_sk_44 prepare_sk_65 prepare_sk_87 signing_key_44 signing_key_65 signing_key_87 bit_pack_13 bit_pack_18 bit_pack_20 bit_pack_3 bit_pack_4 decompose_44 decompose_65_87 high_bits_44 high_bits_65_87 low_bits_44 low_bits_65_87 make_hint_44 make_hint_65_87 power2round sk_decode_44 sk_decode_65 sk_decode_87 sk_encode_44 sk_encode_65 sk_encode_87 hint_step_1_44 hint_step_1_65 hint_step_44 hint_step_65 hint_step_87 response_1x1_44 response_1x1_65 response_44 response_65 response_87 split_prepare_sk_44_col split_prepare_sk_44_row split_prepare_sk_65_col split_prepare_sk_65_row split_prepare_sk_87_2x1 split_prepare_sk_87_4x1 split_prepare_sk_87_6x1 split_prepare_sk_87_7x1 split_prepare_sk_87_col split_prepare_sk_87_row split_vec_power2round_1 split_vec_power2round_2 split_vec_power2round_3 split_vec_power2round_4 split_vec_power2round_5 split_vec_power2round_6 split_vec_power2round_7 split_vec_power2round_8_hi split_vec_power2round_8_lo split_vec_power2round_8_q0 split_vec_power2round_8_q1 split_vec_power2round_8_q2 split_vec_power2round_8_q3
+== x86_64-nearcore (x86_64-unknown-linux-gnu, build nearcore): 115 probe functions; call-graph edges 446 (new) / 446 (nob)
+   SAME    extra::census_sign_internal_44 (reaches 23 functions, all identical after masking)
+   SAME    extra::coeff_from_half_byte_eta2 (reaches 3 functions, all identical after masking)
+   SAME    extra::coeff_from_half_byte_eta4 (reaches 3 functions, all identical after masking)
+   SAME    extra::compute_t_1x1 (reaches 5 functions, all identical after masking)
+   SAME    extra::compute_t_44 (reaches 8 functions, all identical after masking)
+   SAME    extra::compute_t_65 (reaches 9 functions, all identical after masking)
+   SAME    extra::compute_t_87 (reaches 8 functions, all identical after masking)
+   SAME    extra::control_early_exit_44 (reaches 7 functions, all identical after masking)
+   SAME    extra::encode_sk_is_well_formed_44 (reaches 7 functions, all identical after masking)
+   SAME    extra::encode_sk_is_well_formed_65 (reaches 7 functions, all identical after masking)
+   SAME    extra::encode_sk_is_well_formed_87 (reaches 7 functions, all identical after masking)
+   SAME    extra::expand_mask_44 (reaches 10 functions, all identical after masking)
+   SAME    extra::expand_mask_65 (reaches 9 functions, all identical after masking)
+   SAME    extra::expand_mask_87 (reaches 9 functions, all identical after masking)
+   SAME    extra::keygen_seed_hash (reaches 9 functions, all identical after masking)
+   SAME    extra::matrix_vector_ntt_1x1 (reaches 3 functions, all identical after masking)
+   SAME    extra::matrix_vector_ntt_44 (reaches 6 functions, all identical after masking)
+   SAME    extra::matrix_vector_ntt_65 (reaches 6 functions, all identical after masking)
+   SAME    extra::matrix_vector_ntt_87 (reaches 5 functions, all identical after masking)
+   SAME    extra::ntt_vec_44 (reaches 5 functions, all identical after masking)
+   SAME    extra::poly_power2round (reaches 3 functions, all identical after masking)
+   SAME    extra::rej_bounded_poly_eta2 (reaches 10 functions, all identical after masking)
+   SAME    extra::rej_bounded_poly_eta4 (reaches 10 functions, all identical after masking)
+   SAME    extra::scalar_vector_ntt_inverse_1 (reaches 4 functions, all identical after masking)
+   SAME    extra::sign_rho_pp_hash (reaches 9 functions, all identical after masking)
+   SAME    extra::sk_is_well_formed_44 (reaches 7 functions, all identical after masking)
+   SAME    extra::sk_is_well_formed_65 (reaches 7 functions, all identical after masking)
+   SAME    extra::sk_is_well_formed_87 (reaches 7 functions, all identical after masking)
+   SAME    extra::vec_power2round_44 (reaches 4 functions, all identical after masking)
+   SAME    extra::vec_power2round_87 (reaches 4 functions, all identical after masking)
+   SAME    prepared::census_sign_prepared_44 (reaches 22 functions, all identical after masking)
+   SAME    prepared::control_prepared_branch_44 (reaches 12 functions, all identical after masking)
+   SAME    prepared::control_prepared_index_44 (reaches 12 functions, all identical after masking)
+   SAME    prepared::prepare_sk_1x1_44 (reaches 11 functions, all identical after masking)
+   SAME    prepared::prepare_sk_1x1_65 (reaches 11 functions, all identical after masking)
+   SAME    prepared::prepare_sk_44 (reaches 12 functions, all identical after masking)
+   SAME    prepared::prepare_sk_65 (reaches 12 functions, all identical after masking)
+   SAME    prepared::prepare_sk_87 (reaches 12 functions, all identical after masking)
+   SAME    prepared::signing_key_44 (reaches 12 functions, all identical after masking)
+   SAME    prepared::signing_key_65 (reaches 12 functions, all identical after masking)
+   SAME    prepared::signing_key_87 (reaches 12 functions, all identical after masking)
+   SAME    probes::barrett_reduce (reaches 3 functions, all identical after masking)
+   SAME    probes::bit_pack_13 (reaches 7 functions, all identical after masking)
+   SAME    probes::bit_pack_18 (reaches 7 functions, all identical after masking)
+   SAME    probes::bit_pack_20 (reaches 7 functions, all identical after masking)
+   SAME    probes::bit_pack_3 (reaches 7 functions, all identical after masking)
+   SAME    probes::bit_pack_4 (reaches 7 functions, all identical after masking)
+   SAME    probes::ct_lt_mask (reaches 3 functions, all identical after masking)
+   SAME    probes::ct_select (reaches 3 functions, all identical after masking)
+   SAME    probes::decompose_44 (reaches 3 functions, all identical after masking)
+   SAME    probes::decompose_65_87 (reaches 3 functions, all identical after masking)
+   SAME    probes::field_mont_reduce (reaches 3 functions, all identical after masking)
+   SAME    probes::field_mul (reaches 3 functions, all identical after masking)
+   SAME    probes::field_mul_mont (reaches 3 functions, all identical after masking)
+   SAME    probes::field_mul_shoup (reaches 3 functions, all identical after masking)
+   SAME    probes::field_neg (reaches 3 functions, all identical after masking)
+   SAME    probes::field_small_reduce (reaches 3 functions, all identical after masking)
+   SAME    probes::field_sub (reaches 3 functions, all identical after masking)
+   SAME    probes::high_bits_44 (reaches 3 functions, all identical after masking)
+   SAME    probes::high_bits_65_87 (reaches 3 functions, all identical after masking)
+   SAME    probes::infinity_norm (reaches 3 functions, all identical after masking)
+   SAME    probes::keccak_f1600 (reaches 4 functions, all identical after masking)
+   SAME    probes::low_bits_44 (reaches 3 functions, all identical after masking)
+   SAME    probes::low_bits_65_87 (reaches 3 functions, all identical after masking)
+   SAME    probes::make_hint_44 (reaches 3 functions, all identical after masking)
+   SAME    probes::make_hint_65_87 (reaches 3 functions, all identical after masking)
+   SAME    probes::multiply_ntt (reaches 3 functions, all identical after masking)
+   SAME    probes::ntt (reaches 4 functions, all identical after masking)
+   SAME    probes::ntt_inverse (reaches 4 functions, all identical after masking)
+   SAME    probes::power2round (reaches 3 functions, all identical after masking)
+   SAME    probes::sk_decode_44 (reaches 8 functions, all identical after masking)
+   SAME    probes::sk_decode_65 (reaches 8 functions, all identical after masking)
+   SAME    probes::sk_decode_87 (reaches 8 functions, all identical after masking)
+   SAME    probes::sk_encode_44 (reaches 9 functions, all identical after masking)
+   SAME    probes::sk_encode_65 (reaches 9 functions, all identical after masking)
+   SAME    probes::sk_encode_87 (reaches 9 functions, all identical after masking)
+   SAME    probes::vec_infinity_norm (reaches 5 functions, all identical after masking)
+   SAME    signing::hint_step_1_44 (reaches 5 functions, all identical after masking)
+   SAME    signing::hint_step_1_65 (reaches 5 functions, all identical after masking)
+   SAME    signing::hint_step_44 (reaches 8 functions, all identical after masking)
+   SAME    signing::hint_step_65 (reaches 7 functions, all identical after masking)
+   SAME    signing::hint_step_87 (reaches 7 functions, all identical after masking)
+   SAME    signing::response_1x1_44 (reaches 5 functions, all identical after masking)
+   SAME    signing::response_1x1_65 (reaches 5 functions, all identical after masking)
+   SAME    signing::response_44 (reaches 8 functions, all identical after masking)
+   SAME    signing::response_65 (reaches 8 functions, all identical after masking)
+   SAME    signing::response_87 (reaches 8 functions, all identical after masking)
+   SAME    split::split_compute_t_44_2x2 (reaches 6 functions, all identical after masking)
+   SAME    split::split_compute_t_44_col (reaches 6 functions, all identical after masking)
+   SAME    split::split_compute_t_44_row (reaches 6 functions, all identical after masking)
+   SAME    split::split_ntt_vec_into_1 (reaches 4 functions, all identical after masking)
+   SAME    split::split_ntt_vec_into_7 (reaches 5 functions, all identical after masking)
+   SAME    split::split_ntt_vec_into_8 (reaches 5 functions, all identical after masking)
+   SAME    split::split_prepare_sk_44_col (reaches 11 functions, all identical after masking)
+   SAME    split::split_prepare_sk_44_row (reaches 10 functions, all identical after masking)
+   SAME    split::split_prepare_sk_65_col (reaches 11 functions, all identical after masking)
+   SAME    split::split_prepare_sk_65_row (reaches 10 functions, all identical after masking)
+   SAME    split::split_prepare_sk_87_2x1 (reaches 10 functions, all identical after masking)
+   SAME    split::split_prepare_sk_87_4x1 (reaches 11 functions, all identical after masking)
+   SAME    split::split_prepare_sk_87_6x1 (reaches 11 functions, all identical after masking)
+   SAME    split::split_prepare_sk_87_7x1 (reaches 10 functions, all identical after masking)
+   SAME    split::split_prepare_sk_87_col (reaches 10 functions, all identical after masking)
+   SAME    split::split_prepare_sk_87_row (reaches 10 functions, all identical after masking)
+   SAME    split::split_vec_power2round_1 (reaches 3 functions, all identical after masking)
+   SAME    split::split_vec_power2round_2 (reaches 4 functions, all identical after masking)
+   SAME    split::split_vec_power2round_3 (reaches 3 functions, all identical after masking)
+   SAME    split::split_vec_power2round_5 (reaches 4 functions, all identical after masking)
+   SAME    split::split_vec_power2round_6 (reaches 4 functions, all identical after masking)
+   SAME    split::split_vec_power2round_7 (reaches 4 functions, all identical after masking)
+   SAME    split::split_vec_power2round_8_hi (reaches 4 functions, all identical after masking)
+   SAME    split::split_vec_power2round_8_lo (reaches 4 functions, all identical after masking)
+   SAME    split::split_vec_power2round_8_q0 (reaches 4 functions, all identical after masking)
+   SAME    split::split_vec_power2round_8_q1 (reaches 4 functions, all identical after masking)
+   SAME    split::split_vec_power2round_8_q2 (reaches 4 functions, all identical after masking)
+   SAME    split::split_vec_power2round_8_q3 (reaches 4 functions, all identical after masking)
+CELL REACH x86_64-nearcore: 115 probe functions, 115 SAME, 0 CHANGED: 
+== x86_64-nearcore-novec (x86_64-unknown-linux-gnu, build nearcore-novec): 115 probe functions; call-graph edges 446 (new) / 446 (nob)
+   SAME    extra::census_sign_internal_44 (reaches 23 functions, all identical after masking)
+   SAME    extra::coeff_from_half_byte_eta2 (reaches 3 functions, all identical after masking)
+   SAME    extra::coeff_from_half_byte_eta4 (reaches 3 functions, all identical after masking)
+   SAME    extra::compute_t_1x1 (reaches 5 functions, all identical after masking)
+   SAME    extra::compute_t_44 (reaches 8 functions, all identical after masking)
+   SAME    extra::compute_t_65 (reaches 9 functions, all identical after masking)
+   SAME    extra::compute_t_87 (reaches 8 functions, all identical after masking)
+   SAME    extra::control_early_exit_44 (reaches 7 functions, all identical after masking)
+   SAME    extra::encode_sk_is_well_formed_44 (reaches 7 functions, all identical after masking)
+   SAME    extra::encode_sk_is_well_formed_65 (reaches 7 functions, all identical after masking)
+   SAME    extra::encode_sk_is_well_formed_87 (reaches 7 functions, all identical after masking)
+   SAME    extra::expand_mask_44 (reaches 10 functions, all identical after masking)
+   SAME    extra::expand_mask_65 (reaches 9 functions, all identical after masking)
+   SAME    extra::expand_mask_87 (reaches 9 functions, all identical after masking)
+   SAME    extra::keygen_seed_hash (reaches 9 functions, all identical after masking)
+   SAME    extra::matrix_vector_ntt_1x1 (reaches 3 functions, all identical after masking)
+   SAME    extra::matrix_vector_ntt_44 (reaches 6 functions, all identical after masking)
+   SAME    extra::matrix_vector_ntt_65 (reaches 6 functions, all identical after masking)
+   SAME    extra::matrix_vector_ntt_87 (reaches 5 functions, all identical after masking)
+   SAME    extra::ntt_vec_44 (reaches 5 functions, all identical after masking)
+   SAME    extra::poly_power2round (reaches 3 functions, all identical after masking)
+   SAME    extra::rej_bounded_poly_eta2 (reaches 10 functions, all identical after masking)
+   SAME    extra::rej_bounded_poly_eta4 (reaches 10 functions, all identical after masking)
+   SAME    extra::scalar_vector_ntt_inverse_1 (reaches 4 functions, all identical after masking)
+   SAME    extra::sign_rho_pp_hash (reaches 9 functions, all identical after masking)
+   SAME    extra::sk_is_well_formed_44 (reaches 7 functions, all identical after masking)
+   SAME    extra::sk_is_well_formed_65 (reaches 7 functions, all identical after masking)
+   SAME    extra::sk_is_well_formed_87 (reaches 7 functions, all identical after masking)
+   SAME    extra::vec_power2round_44 (reaches 4 functions, all identical after masking)
+   SAME    extra::vec_power2round_87 (reaches 4 functions, all identical after masking)
+   SAME    prepared::census_sign_prepared_44 (reaches 22 functions, all identical after masking)
+   SAME    prepared::control_prepared_branch_44 (reaches 12 functions, all identical after masking)
+   SAME    prepared::control_prepared_index_44 (reaches 12 functions, all identical after masking)
+   SAME    prepared::prepare_sk_1x1_44 (reaches 11 functions, all identical after masking)
+   SAME    prepared::prepare_sk_1x1_65 (reaches 11 functions, all identical after masking)
+   SAME    prepared::prepare_sk_44 (reaches 12 functions, all identical after masking)
+   SAME    prepared::prepare_sk_65 (reaches 12 functions, all identical after masking)
+   SAME    prepared::prepare_sk_87 (reaches 12 functions, all identical after masking)
+   SAME    prepared::signing_key_44 (reaches 12 functions, all identical after masking)
+   SAME    prepared::signing_key_65 (reaches 12 functions, all identical after masking)
+   SAME    prepared::signing_key_87 (reaches 12 functions, all identical after masking)
+   SAME    probes::barrett_reduce (reaches 3 functions, all identical after masking)
+   SAME    probes::bit_pack_13 (reaches 7 functions, all identical after masking)
+   SAME    probes::bit_pack_18 (reaches 7 functions, all identical after masking)
+   SAME    probes::bit_pack_20 (reaches 7 functions, all identical after masking)
+   SAME    probes::bit_pack_3 (reaches 7 functions, all identical after masking)
+   SAME    probes::bit_pack_4 (reaches 7 functions, all identical after masking)
+   SAME    probes::ct_lt_mask (reaches 3 functions, all identical after masking)
+   SAME    probes::ct_select (reaches 3 functions, all identical after masking)
+   SAME    probes::decompose_44 (reaches 3 functions, all identical after masking)
+   SAME    probes::decompose_65_87 (reaches 3 functions, all identical after masking)
+   SAME    probes::field_mont_reduce (reaches 3 functions, all identical after masking)
+   SAME    probes::field_mul (reaches 3 functions, all identical after masking)
+   SAME    probes::field_mul_mont (reaches 3 functions, all identical after masking)
+   SAME    probes::field_mul_shoup (reaches 3 functions, all identical after masking)
+   SAME    probes::field_neg (reaches 3 functions, all identical after masking)
+   SAME    probes::field_small_reduce (reaches 3 functions, all identical after masking)
+   SAME    probes::field_sub (reaches 3 functions, all identical after masking)
+   SAME    probes::high_bits_44 (reaches 3 functions, all identical after masking)
+   SAME    probes::high_bits_65_87 (reaches 3 functions, all identical after masking)
+   SAME    probes::infinity_norm (reaches 3 functions, all identical after masking)
+   SAME    probes::keccak_f1600 (reaches 4 functions, all identical after masking)
+   SAME    probes::low_bits_44 (reaches 3 functions, all identical after masking)
+   SAME    probes::low_bits_65_87 (reaches 3 functions, all identical after masking)
+   SAME    probes::make_hint_44 (reaches 3 functions, all identical after masking)
+   SAME    probes::make_hint_65_87 (reaches 3 functions, all identical after masking)
+   SAME    probes::multiply_ntt (reaches 3 functions, all identical after masking)
+   SAME    probes::ntt (reaches 4 functions, all identical after masking)
+   SAME    probes::ntt_inverse (reaches 4 functions, all identical after masking)
+   SAME    probes::power2round (reaches 3 functions, all identical after masking)
+   SAME    probes::sk_decode_44 (reaches 8 functions, all identical after masking)
+   SAME    probes::sk_decode_65 (reaches 8 functions, all identical after masking)
+   SAME    probes::sk_decode_87 (reaches 8 functions, all identical after masking)
+   SAME    probes::sk_encode_44 (reaches 9 functions, all identical after masking)
+   SAME    probes::sk_encode_65 (reaches 9 functions, all identical after masking)
+   SAME    probes::sk_encode_87 (reaches 9 functions, all identical after masking)
+   SAME    probes::vec_infinity_norm (reaches 5 functions, all identical after masking)
+   SAME    signing::hint_step_1_44 (reaches 5 functions, all identical after masking)
+   SAME    signing::hint_step_1_65 (reaches 5 functions, all identical after masking)
+   SAME    signing::hint_step_44 (reaches 8 functions, all identical after masking)
+   SAME    signing::hint_step_65 (reaches 7 functions, all identical after masking)
+   SAME    signing::hint_step_87 (reaches 7 functions, all identical after masking)
+   SAME    signing::response_1x1_44 (reaches 5 functions, all identical after masking)
+   SAME    signing::response_1x1_65 (reaches 5 functions, all identical after masking)
+   SAME    signing::response_44 (reaches 8 functions, all identical after masking)
+   SAME    signing::response_65 (reaches 8 functions, all identical after masking)
+   SAME    signing::response_87 (reaches 8 functions, all identical after masking)
+   SAME    split::split_compute_t_44_2x2 (reaches 6 functions, all identical after masking)
+   SAME    split::split_compute_t_44_col (reaches 6 functions, all identical after masking)
+   SAME    split::split_compute_t_44_row (reaches 6 functions, all identical after masking)
+   SAME    split::split_ntt_vec_into_1 (reaches 4 functions, all identical after masking)
+   SAME    split::split_ntt_vec_into_7 (reaches 5 functions, all identical after masking)
+   SAME    split::split_ntt_vec_into_8 (reaches 5 functions, all identical after masking)
+   SAME    split::split_prepare_sk_44_col (reaches 11 functions, all identical after masking)
+   SAME    split::split_prepare_sk_44_row (reaches 10 functions, all identical after masking)
+   SAME    split::split_prepare_sk_65_col (reaches 11 functions, all identical after masking)
+   SAME    split::split_prepare_sk_65_row (reaches 10 functions, all identical after masking)
+   SAME    split::split_prepare_sk_87_2x1 (reaches 10 functions, all identical after masking)
+   SAME    split::split_prepare_sk_87_4x1 (reaches 11 functions, all identical after masking)
+   SAME    split::split_prepare_sk_87_6x1 (reaches 11 functions, all identical after masking)
+   SAME    split::split_prepare_sk_87_7x1 (reaches 10 functions, all identical after masking)
+   SAME    split::split_prepare_sk_87_col (reaches 10 functions, all identical after masking)
+   SAME    split::split_prepare_sk_87_row (reaches 10 functions, all identical after masking)
+   SAME    split::split_vec_power2round_1 (reaches 3 functions, all identical after masking)
+   SAME    split::split_vec_power2round_2 (reaches 4 functions, all identical after masking)
+   SAME    split::split_vec_power2round_3 (reaches 3 functions, all identical after masking)
+   SAME    split::split_vec_power2round_5 (reaches 4 functions, all identical after masking)
+   SAME    split::split_vec_power2round_6 (reaches 4 functions, all identical after masking)
+   SAME    split::split_vec_power2round_7 (reaches 4 functions, all identical after masking)
+   SAME    split::split_vec_power2round_8_hi (reaches 4 functions, all identical after masking)
+   SAME    split::split_vec_power2round_8_lo (reaches 4 functions, all identical after masking)
+   SAME    split::split_vec_power2round_8_q0 (reaches 4 functions, all identical after masking)
+   SAME    split::split_vec_power2round_8_q1 (reaches 4 functions, all identical after masking)
+   SAME    split::split_vec_power2round_8_q2 (reaches 4 functions, all identical after masking)
+   SAME    split::split_vec_power2round_8_q3 (reaches 4 functions, all identical after masking)
+CELL REACH x86_64-nearcore-novec: 115 probe functions, 115 SAME, 0 CHANGED: 
+== x86_64-nearcore-exact (x86_64-unknown-linux-gnu, build nearcore-exact): 115 probe functions; call-graph edges 496 (new) / 496 (nob)
+   SAME    extra::census_sign_internal_44 (reaches 26 functions, all identical after masking)
+   SAME    extra::coeff_from_half_byte_eta2 (reaches 3 functions, all identical after masking)
+   SAME    extra::coeff_from_half_byte_eta4 (reaches 3 functions, all identical after masking)
+   SAME    extra::compute_t_1x1 (reaches 5 functions, all identical after masking)
+   SAME    extra::compute_t_44 (reaches 8 functions, all identical after masking)
+   SAME    extra::compute_t_65 (reaches 9 functions, all identical after masking)
+   SAME    extra::compute_t_87 (reaches 8 functions, all identical after masking)
+   SAME    extra::control_early_exit_44 (reaches 7 functions, all identical after masking)
+   SAME    extra::encode_sk_is_well_formed_44 (reaches 9 functions, all identical after masking)
+   SAME    extra::encode_sk_is_well_formed_65 (reaches 9 functions, all identical after masking)
+   SAME    extra::encode_sk_is_well_formed_87 (reaches 9 functions, all identical after masking)
+   SAME    extra::expand_mask_44 (reaches 12 functions, all identical after masking)
+   SAME    extra::expand_mask_65 (reaches 11 functions, all identical after masking)
+   SAME    extra::expand_mask_87 (reaches 11 functions, all identical after masking)
+   SAME    extra::keygen_seed_hash (reaches 11 functions, all identical after masking)
+   SAME    extra::matrix_vector_ntt_1x1 (reaches 3 functions, all identical after masking)
+   SAME    extra::matrix_vector_ntt_44 (reaches 6 functions, all identical after masking)
+   SAME    extra::matrix_vector_ntt_65 (reaches 6 functions, all identical after masking)
+   SAME    extra::matrix_vector_ntt_87 (reaches 5 functions, all identical after masking)
+   SAME    extra::ntt_vec_44 (reaches 5 functions, all identical after masking)
+   SAME    extra::poly_power2round (reaches 3 functions, all identical after masking)
+   SAME    extra::rej_bounded_poly_eta2 (reaches 12 functions, all identical after masking)
+   SAME    extra::rej_bounded_poly_eta4 (reaches 12 functions, all identical after masking)
+   SAME    extra::scalar_vector_ntt_inverse_1 (reaches 4 functions, all identical after masking)
+   SAME    extra::sign_rho_pp_hash (reaches 11 functions, all identical after masking)
+   SAME    extra::sk_is_well_formed_44 (reaches 9 functions, all identical after masking)
+   SAME    extra::sk_is_well_formed_65 (reaches 9 functions, all identical after masking)
+   SAME    extra::sk_is_well_formed_87 (reaches 9 functions, all identical after masking)
+   SAME    extra::vec_power2round_44 (reaches 4 functions, all identical after masking)
+   SAME    extra::vec_power2round_87 (reaches 4 functions, all identical after masking)
+   SAME    prepared::census_sign_prepared_44 (reaches 25 functions, all identical after masking)
+   SAME    prepared::control_prepared_branch_44 (reaches 13 functions, all identical after masking)
+   SAME    prepared::control_prepared_index_44 (reaches 13 functions, all identical after masking)
+   SAME    prepared::prepare_sk_1x1_44 (reaches 13 functions, all identical after masking)
+   SAME    prepared::prepare_sk_1x1_65 (reaches 13 functions, all identical after masking)
+   SAME    prepared::prepare_sk_44 (reaches 13 functions, all identical after masking)
+   SAME    prepared::prepare_sk_65 (reaches 13 functions, all identical after masking)
+   SAME    prepared::prepare_sk_87 (reaches 13 functions, all identical after masking)
+   SAME    prepared::signing_key_44 (reaches 13 functions, all identical after masking)
+   SAME    prepared::signing_key_65 (reaches 13 functions, all identical after masking)
+   SAME    prepared::signing_key_87 (reaches 13 functions, all identical after masking)
+   SAME    probes::barrett_reduce (reaches 3 functions, all identical after masking)
+   SAME    probes::bit_pack_13 (reaches 7 functions, all identical after masking)
+   SAME    probes::bit_pack_18 (reaches 7 functions, all identical after masking)
+   SAME    probes::bit_pack_20 (reaches 7 functions, all identical after masking)
+   SAME    probes::bit_pack_3 (reaches 7 functions, all identical after masking)
+   SAME    probes::bit_pack_4 (reaches 7 functions, all identical after masking)
+   SAME    probes::ct_lt_mask (reaches 3 functions, all identical after masking)
+   SAME    probes::ct_select (reaches 3 functions, all identical after masking)
+   SAME    probes::decompose_44 (reaches 8 functions, all identical after masking)
+   SAME    probes::decompose_65_87 (reaches 8 functions, all identical after masking)
+   SAME    probes::field_add (reaches 3 functions, all identical after masking)
+   SAME    probes::field_mont_reduce (reaches 3 functions, all identical after masking)
+   SAME    probes::field_mul_mont (reaches 3 functions, all identical after masking)
+   SAME    probes::field_mul_shoup (reaches 3 functions, all identical after masking)
+   SAME    probes::field_neg (reaches 3 functions, all identical after masking)
+   SAME    probes::field_small_reduce (reaches 7 functions, all identical after masking)
+   SAME    probes::field_sub (reaches 3 functions, all identical after masking)
+   SAME    probes::high_bits_44 (reaches 8 functions, all identical after masking)
+   SAME    probes::high_bits_65_87 (reaches 8 functions, all identical after masking)
+   SAME    probes::infinity_norm (reaches 3 functions, all identical after masking)
+   SAME    probes::keccak_f1600 (reaches 4 functions, all identical after masking)
+   SAME    probes::low_bits_44 (reaches 8 functions, all identical after masking)
+   SAME    probes::low_bits_65_87 (reaches 8 functions, all identical after masking)
+   SAME    probes::make_hint_44 (reaches 8 functions, all identical after masking)
+   SAME    probes::make_hint_65_87 (reaches 8 functions, all identical after masking)
+   SAME    probes::multiply_ntt (reaches 3 functions, all identical after masking)
+   SAME    probes::ntt (reaches 4 functions, all identical after masking)
+   SAME    probes::ntt_inverse (reaches 4 functions, all identical after masking)
+   SAME    probes::power2round (reaches 3 functions, all identical after masking)
+   SAME    probes::sk_decode_44 (reaches 9 functions, all identical after masking)
+   SAME    probes::sk_decode_65 (reaches 9 functions, all identical after masking)
+   SAME    probes::sk_decode_87 (reaches 9 functions, all identical after masking)
+   SAME    probes::sk_encode_44 (reaches 10 functions, all identical after masking)
+   SAME    probes::sk_encode_65 (reaches 9 functions, all identical after masking)
+   SAME    probes::sk_encode_87 (reaches 9 functions, all identical after masking)
+   SAME    probes::vec_infinity_norm (reaches 5 functions, all identical after masking)
+   SAME    signing::hint_step_1_44 (reaches 9 functions, all identical after masking)
+   SAME    signing::hint_step_1_65 (reaches 9 functions, all identical after masking)
+   SAME    signing::hint_step_44 (reaches 12 functions, all identical after masking)
+   SAME    signing::hint_step_65 (reaches 11 functions, all identical after masking)
+   SAME    signing::hint_step_87 (reaches 11 functions, all identical after masking)
+   SAME    signing::response_1x1_44 (reaches 9 functions, all identical after masking)
+   SAME    signing::response_1x1_65 (reaches 9 functions, all identical after masking)
+   SAME    signing::response_44 (reaches 8 functions, all identical after masking)
+   SAME    signing::response_65 (reaches 8 functions, all identical after masking)
+   SAME    signing::response_87 (reaches 8 functions, all identical after masking)
+   SAME    split::split_compute_t_44_2x2 (reaches 6 functions, all identical after masking)
+   SAME    split::split_compute_t_44_col (reaches 6 functions, all identical after masking)
+   SAME    split::split_compute_t_44_row (reaches 6 functions, all identical after masking)
+   SAME    split::split_ntt_vec_into_1 (reaches 4 functions, all identical after masking)
+   SAME    split::split_ntt_vec_into_7 (reaches 5 functions, all identical after masking)
+   SAME    split::split_ntt_vec_into_8 (reaches 5 functions, all identical after masking)
+   SAME    split::split_prepare_sk_44_col (reaches 11 functions, all identical after masking)
+   SAME    split::split_prepare_sk_44_row (reaches 10 functions, all identical after masking)
+   SAME    split::split_prepare_sk_65_col (reaches 13 functions, all identical after masking)
+   SAME    split::split_prepare_sk_65_row (reaches 10 functions, all identical after masking)
+   SAME    split::split_prepare_sk_87_2x1 (reaches 10 functions, all identical after masking)
+   SAME    split::split_prepare_sk_87_4x1 (reaches 11 functions, all identical after masking)
+   SAME    split::split_prepare_sk_87_6x1 (reaches 13 functions, all identical after masking)
+   SAME    split::split_prepare_sk_87_7x1 (reaches 10 functions, all identical after masking)
+   SAME    split::split_prepare_sk_87_col (reaches 10 functions, all identical after masking)
+   SAME    split::split_prepare_sk_87_row (reaches 10 functions, all identical after masking)
+   SAME    split::split_vec_power2round_1 (reaches 3 functions, all identical after masking)
+   SAME    split::split_vec_power2round_2 (reaches 4 functions, all identical after masking)
+   SAME    split::split_vec_power2round_3 (reaches 3 functions, all identical after masking)
+   SAME    split::split_vec_power2round_5 (reaches 4 functions, all identical after masking)
+   SAME    split::split_vec_power2round_6 (reaches 4 functions, all identical after masking)
+   SAME    split::split_vec_power2round_7 (reaches 4 functions, all identical after masking)
+   SAME    split::split_vec_power2round_8_hi (reaches 4 functions, all identical after masking)
+   SAME    split::split_vec_power2round_8_lo (reaches 4 functions, all identical after masking)
+   SAME    split::split_vec_power2round_8_q0 (reaches 4 functions, all identical after masking)
+   SAME    split::split_vec_power2round_8_q1 (reaches 4 functions, all identical after masking)
+   SAME    split::split_vec_power2round_8_q2 (reaches 4 functions, all identical after masking)
+   SAME    split::split_vec_power2round_8_q3 (reaches 4 functions, all identical after masking)
+CELL REACH x86_64-nearcore-exact: 115 probe functions, 115 SAME, 0 CHANGED: 
+== x86_64-nearcore-exact-novec (x86_64-unknown-linux-gnu, build nearcore-exact-novec): 115 probe functions; call-graph edges 496 (new) / 496 (nob)
+   SAME    extra::census_sign_internal_44 (reaches 26 functions, all identical after masking)
+   SAME    extra::coeff_from_half_byte_eta2 (reaches 3 functions, all identical after masking)
+   SAME    extra::coeff_from_half_byte_eta4 (reaches 3 functions, all identical after masking)
+   SAME    extra::compute_t_1x1 (reaches 5 functions, all identical after masking)
+   SAME    extra::compute_t_44 (reaches 8 functions, all identical after masking)
+   SAME    extra::compute_t_65 (reaches 9 functions, all identical after masking)
+   SAME    extra::compute_t_87 (reaches 8 functions, all identical after masking)
+   SAME    extra::control_early_exit_44 (reaches 7 functions, all identical after masking)
+   SAME    extra::encode_sk_is_well_formed_44 (reaches 9 functions, all identical after masking)
+   SAME    extra::encode_sk_is_well_formed_65 (reaches 9 functions, all identical after masking)
+   SAME    extra::encode_sk_is_well_formed_87 (reaches 9 functions, all identical after masking)
+   SAME    extra::expand_mask_44 (reaches 12 functions, all identical after masking)
+   SAME    extra::expand_mask_65 (reaches 11 functions, all identical after masking)
+   SAME    extra::expand_mask_87 (reaches 11 functions, all identical after masking)
+   SAME    extra::keygen_seed_hash (reaches 11 functions, all identical after masking)
+   SAME    extra::matrix_vector_ntt_1x1 (reaches 3 functions, all identical after masking)
+   SAME    extra::matrix_vector_ntt_44 (reaches 6 functions, all identical after masking)
+   SAME    extra::matrix_vector_ntt_65 (reaches 6 functions, all identical after masking)
+   SAME    extra::matrix_vector_ntt_87 (reaches 5 functions, all identical after masking)
+   SAME    extra::ntt_vec_44 (reaches 5 functions, all identical after masking)
+   SAME    extra::poly_power2round (reaches 3 functions, all identical after masking)
+   SAME    extra::rej_bounded_poly_eta2 (reaches 12 functions, all identical after masking)
+   SAME    extra::rej_bounded_poly_eta4 (reaches 12 functions, all identical after masking)
+   SAME    extra::scalar_vector_ntt_inverse_1 (reaches 4 functions, all identical after masking)
+   SAME    extra::sign_rho_pp_hash (reaches 11 functions, all identical after masking)
+   SAME    extra::sk_is_well_formed_44 (reaches 9 functions, all identical after masking)
+   SAME    extra::sk_is_well_formed_65 (reaches 9 functions, all identical after masking)
+   SAME    extra::sk_is_well_formed_87 (reaches 9 functions, all identical after masking)
+   SAME    extra::vec_power2round_44 (reaches 4 functions, all identical after masking)
+   SAME    extra::vec_power2round_87 (reaches 4 functions, all identical after masking)
+   SAME    prepared::census_sign_prepared_44 (reaches 25 functions, all identical after masking)
+   SAME    prepared::control_prepared_branch_44 (reaches 13 functions, all identical after masking)
+   SAME    prepared::control_prepared_index_44 (reaches 13 functions, all identical after masking)
+   SAME    prepared::prepare_sk_1x1_44 (reaches 13 functions, all identical after masking)
+   SAME    prepared::prepare_sk_1x1_65 (reaches 13 functions, all identical after masking)
+   SAME    prepared::prepare_sk_44 (reaches 13 functions, all identical after masking)
+   SAME    prepared::prepare_sk_65 (reaches 13 functions, all identical after masking)
+   SAME    prepared::prepare_sk_87 (reaches 13 functions, all identical after masking)
+   SAME    prepared::signing_key_44 (reaches 13 functions, all identical after masking)
+   SAME    prepared::signing_key_65 (reaches 13 functions, all identical after masking)
+   SAME    prepared::signing_key_87 (reaches 13 functions, all identical after masking)
+   SAME    probes::barrett_reduce (reaches 3 functions, all identical after masking)
+   SAME    probes::bit_pack_13 (reaches 7 functions, all identical after masking)
+   SAME    probes::bit_pack_18 (reaches 7 functions, all identical after masking)
+   SAME    probes::bit_pack_20 (reaches 7 functions, all identical after masking)
+   SAME    probes::bit_pack_3 (reaches 7 functions, all identical after masking)
+   SAME    probes::bit_pack_4 (reaches 7 functions, all identical after masking)
+   SAME    probes::ct_lt_mask (reaches 3 functions, all identical after masking)
+   SAME    probes::ct_select (reaches 3 functions, all identical after masking)
+   SAME    probes::decompose_44 (reaches 8 functions, all identical after masking)
+   SAME    probes::decompose_65_87 (reaches 8 functions, all identical after masking)
+   SAME    probes::field_add (reaches 3 functions, all identical after masking)
+   SAME    probes::field_mont_reduce (reaches 3 functions, all identical after masking)
+   SAME    probes::field_mul_mont (reaches 3 functions, all identical after masking)
+   SAME    probes::field_mul_shoup (reaches 3 functions, all identical after masking)
+   SAME    probes::field_neg (reaches 3 functions, all identical after masking)
+   SAME    probes::field_small_reduce (reaches 7 functions, all identical after masking)
+   SAME    probes::field_sub (reaches 3 functions, all identical after masking)
+   SAME    probes::high_bits_44 (reaches 8 functions, all identical after masking)
+   SAME    probes::high_bits_65_87 (reaches 8 functions, all identical after masking)
+   SAME    probes::infinity_norm (reaches 3 functions, all identical after masking)
+   SAME    probes::keccak_f1600 (reaches 4 functions, all identical after masking)
+   SAME    probes::low_bits_44 (reaches 8 functions, all identical after masking)
+   SAME    probes::low_bits_65_87 (reaches 8 functions, all identical after masking)
+   SAME    probes::make_hint_44 (reaches 8 functions, all identical after masking)
+   SAME    probes::make_hint_65_87 (reaches 8 functions, all identical after masking)
+   SAME    probes::multiply_ntt (reaches 3 functions, all identical after masking)
+   SAME    probes::ntt (reaches 4 functions, all identical after masking)
+   SAME    probes::ntt_inverse (reaches 4 functions, all identical after masking)
+   SAME    probes::power2round (reaches 3 functions, all identical after masking)
+   SAME    probes::sk_decode_44 (reaches 9 functions, all identical after masking)
+   SAME    probes::sk_decode_65 (reaches 9 functions, all identical after masking)
+   SAME    probes::sk_decode_87 (reaches 9 functions, all identical after masking)
+   SAME    probes::sk_encode_44 (reaches 10 functions, all identical after masking)
+   SAME    probes::sk_encode_65 (reaches 9 functions, all identical after masking)
+   SAME    probes::sk_encode_87 (reaches 9 functions, all identical after masking)
+   SAME    probes::vec_infinity_norm (reaches 5 functions, all identical after masking)
+   SAME    signing::hint_step_1_44 (reaches 9 functions, all identical after masking)
+   SAME    signing::hint_step_1_65 (reaches 9 functions, all identical after masking)
+   SAME    signing::hint_step_44 (reaches 12 functions, all identical after masking)
+   SAME    signing::hint_step_65 (reaches 11 functions, all identical after masking)
+   SAME    signing::hint_step_87 (reaches 11 functions, all identical after masking)
+   SAME    signing::response_1x1_44 (reaches 9 functions, all identical after masking)
+   SAME    signing::response_1x1_65 (reaches 9 functions, all identical after masking)
+   SAME    signing::response_44 (reaches 8 functions, all identical after masking)
+   SAME    signing::response_65 (reaches 8 functions, all identical after masking)
+   SAME    signing::response_87 (reaches 8 functions, all identical after masking)
+   SAME    split::split_compute_t_44_2x2 (reaches 6 functions, all identical after masking)
+   SAME    split::split_compute_t_44_col (reaches 6 functions, all identical after masking)
+   SAME    split::split_compute_t_44_row (reaches 6 functions, all identical after masking)
+   SAME    split::split_ntt_vec_into_1 (reaches 4 functions, all identical after masking)
+   SAME    split::split_ntt_vec_into_7 (reaches 5 functions, all identical after masking)
+   SAME    split::split_ntt_vec_into_8 (reaches 5 functions, all identical after masking)
+   SAME    split::split_prepare_sk_44_col (reaches 11 functions, all identical after masking)
+   SAME    split::split_prepare_sk_44_row (reaches 10 functions, all identical after masking)
+   SAME    split::split_prepare_sk_65_col (reaches 13 functions, all identical after masking)
+   SAME    split::split_prepare_sk_65_row (reaches 10 functions, all identical after masking)
+   SAME    split::split_prepare_sk_87_2x1 (reaches 10 functions, all identical after masking)
+   SAME    split::split_prepare_sk_87_4x1 (reaches 11 functions, all identical after masking)
+   SAME    split::split_prepare_sk_87_6x1 (reaches 13 functions, all identical after masking)
+   SAME    split::split_prepare_sk_87_7x1 (reaches 10 functions, all identical after masking)
+   SAME    split::split_prepare_sk_87_col (reaches 10 functions, all identical after masking)
+   SAME    split::split_prepare_sk_87_row (reaches 10 functions, all identical after masking)
+   SAME    split::split_vec_power2round_1 (reaches 3 functions, all identical after masking)
+   SAME    split::split_vec_power2round_2 (reaches 4 functions, all identical after masking)
+   SAME    split::split_vec_power2round_3 (reaches 3 functions, all identical after masking)
+   SAME    split::split_vec_power2round_5 (reaches 4 functions, all identical after masking)
+   SAME    split::split_vec_power2round_6 (reaches 4 functions, all identical after masking)
+   SAME    split::split_vec_power2round_7 (reaches 4 functions, all identical after masking)
+   SAME    split::split_vec_power2round_8_hi (reaches 4 functions, all identical after masking)
+   SAME    split::split_vec_power2round_8_lo (reaches 4 functions, all identical after masking)
+   SAME    split::split_vec_power2round_8_q0 (reaches 4 functions, all identical after masking)
+   SAME    split::split_vec_power2round_8_q1 (reaches 4 functions, all identical after masking)
+   SAME    split::split_vec_power2round_8_q2 (reaches 4 functions, all identical after masking)
+   SAME    split::split_vec_power2round_8_q3 (reaches 4 functions, all identical after masking)
+CELL REACH x86_64-nearcore-exact-novec: 115 probe functions, 115 SAME, 0 CHANGED: 
+== x86_64-avx2 (x86_64-unknown-linux-gnu, build avx2): 115 probe functions; call-graph edges 544 (new) / 544 (nob)
+   SAME    extra::census_sign_internal_44 (reaches 31 functions, all identical after masking)
+   SAME    extra::coeff_from_half_byte_eta2 (reaches 3 functions, all identical after masking)
+   SAME    extra::coeff_from_half_byte_eta4 (reaches 3 functions, all identical after masking)
+   SAME    extra::compute_t_1x1 (reaches 5 functions, all identical after masking)
+   SAME    extra::compute_t_44 (reaches 8 functions, all identical after masking)
+   SAME    extra::compute_t_65 (reaches 9 functions, all identical after masking)
+   SAME    extra::compute_t_87 (reaches 9 functions, all identical after masking)
+   SAME    extra::control_early_exit_44 (reaches 7 functions, all identical after masking)
+   SAME    extra::encode_sk_is_well_formed_44 (reaches 9 functions, all identical after masking)
+   SAME    extra::encode_sk_is_well_formed_65 (reaches 9 functions, all identical after masking)
+   SAME    extra::encode_sk_is_well_formed_87 (reaches 9 functions, all identical after masking)
+   SAME    extra::expand_mask_44 (reaches 12 functions, all identical after masking)
+   SAME    extra::expand_mask_65 (reaches 13 functions, all identical after masking)
+   SAME    extra::expand_mask_87 (reaches 13 functions, all identical after masking)
+   SAME    extra::keygen_seed_hash (reaches 9 functions, all identical after masking)
+   SAME    extra::matrix_vector_ntt_1x1 (reaches 3 functions, all identical after masking)
+   SAME    extra::matrix_vector_ntt_44 (reaches 6 functions, all identical after masking)
+   SAME    extra::matrix_vector_ntt_65 (reaches 6 functions, all identical after masking)
+   SAME    extra::matrix_vector_ntt_87 (reaches 6 functions, all identical after masking)
+   SAME    extra::ntt_vec_44 (reaches 5 functions, all identical after masking)
+   SAME    extra::poly_power2round (reaches 3 functions, all identical after masking)
+   SAME    extra::rej_bounded_poly_eta2 (reaches 10 functions, all identical after masking)
+   SAME    extra::rej_bounded_poly_eta4 (reaches 10 functions, all identical after masking)
+   SAME    extra::scalar_vector_ntt_inverse_1 (reaches 4 functions, all identical after masking)
+   SAME    extra::sign_rho_pp_hash (reaches 9 functions, all identical after masking)
+   SAME    extra::sk_is_well_formed_44 (reaches 9 functions, all identical after masking)
+   SAME    extra::sk_is_well_formed_65 (reaches 9 functions, all identical after masking)
+   SAME    extra::sk_is_well_formed_87 (reaches 9 functions, all identical after masking)
+   SAME    extra::vec_power2round_44 (reaches 4 functions, all identical after masking)
+   SAME    extra::vec_power2round_87 (reaches 4 functions, all identical after masking)
+   SAME    prepared::census_sign_prepared_44 (reaches 27 functions, all identical after masking)
+   SAME    prepared::control_prepared_branch_44 (reaches 13 functions, all identical after masking)
+   SAME    prepared::control_prepared_index_44 (reaches 13 functions, all identical after masking)
+   SAME    prepared::prepare_sk_1x1_44 (reaches 12 functions, all identical after masking)
+   SAME    prepared::prepare_sk_1x1_65 (reaches 12 functions, all identical after masking)
+   SAME    prepared::prepare_sk_44 (reaches 13 functions, all identical after masking)
+   SAME    prepared::prepare_sk_65 (reaches 13 functions, all identical after masking)
+   SAME    prepared::prepare_sk_87 (reaches 13 functions, all identical after masking)
+   SAME    prepared::signing_key_44 (reaches 13 functions, all identical after masking)
+   SAME    prepared::signing_key_65 (reaches 13 functions, all identical after masking)
+   SAME    prepared::signing_key_87 (reaches 13 functions, all identical after masking)
+   SAME    probes::barrett_reduce (reaches 3 functions, all identical after masking)
+   SAME    probes::bit_pack_13 (reaches 7 functions, all identical after masking)
+   SAME    probes::bit_pack_18 (reaches 7 functions, all identical after masking)
+   SAME    probes::bit_pack_20 (reaches 7 functions, all identical after masking)
+   SAME    probes::bit_pack_3 (reaches 7 functions, all identical after masking)
+   SAME    probes::bit_pack_4 (reaches 7 functions, all identical after masking)
+   SAME    probes::ct_lt_mask (reaches 3 functions, all identical after masking)
+   SAME    probes::ct_select (reaches 3 functions, all identical after masking)
+   SAME    probes::decompose_44 (reaches 4 functions, all identical after masking)
+   SAME    probes::decompose_65_87 (reaches 4 functions, all identical after masking)
+   SAME    probes::field_mont_reduce (reaches 3 functions, all identical after masking)
+   SAME    probes::field_mul_mont (reaches 3 functions, all identical after masking)
+   SAME    probes::field_mul_shoup (reaches 3 functions, all identical after masking)
+   SAME    probes::field_neg (reaches 3 functions, all identical after masking)
+   SAME    probes::field_small_reduce (reaches 3 functions, all identical after masking)
+   SAME    probes::field_sub (reaches 3 functions, all identical after masking)
+   SAME    probes::high_bits_44 (reaches 4 functions, all identical after masking)
+   SAME    probes::high_bits_65_87 (reaches 4 functions, all identical after masking)
+   SAME    probes::infinity_norm (reaches 3 functions, all identical after masking)
+   SAME    probes::keccak_f1600 (reaches 4 functions, all identical after masking)
+   SAME    probes::low_bits_44 (reaches 4 functions, all identical after masking)
+   SAME    probes::low_bits_65_87 (reaches 4 functions, all identical after masking)
+   SAME    probes::make_hint_44 (reaches 4 functions, all identical after masking)
+   SAME    probes::make_hint_65_87 (reaches 4 functions, all identical after masking)
+   SAME    probes::multiply_ntt (reaches 3 functions, all identical after masking)
+   SAME    probes::ntt (reaches 4 functions, all identical after masking)
+   SAME    probes::ntt_inverse (reaches 4 functions, all identical after masking)
+   SAME    probes::power2round (reaches 3 functions, all identical after masking)
+   SAME    probes::sk_decode_44 (reaches 9 functions, all identical after masking)
+   SAME    probes::sk_decode_65 (reaches 9 functions, all identical after masking)
+   SAME    probes::sk_decode_87 (reaches 9 functions, all identical after masking)
+   SAME    probes::sk_encode_44 (reaches 10 functions, all identical after masking)
+   SAME    probes::sk_encode_65 (reaches 11 functions, all identical after masking)
+   SAME    probes::sk_encode_87 (reaches 11 functions, all identical after masking)
+   SAME    probes::vec_infinity_norm (reaches 4 functions, all identical after masking)
+   SAME    signing::hint_step_1_44 (reaches 5 functions, all identical after masking)
+   SAME    signing::hint_step_1_65 (reaches 5 functions, all identical after masking)
+   SAME    signing::hint_step_44 (reaches 8 functions, all identical after masking)
+   SAME    signing::hint_step_65 (reaches 7 functions, all identical after masking)
+   SAME    signing::hint_step_87 (reaches 7 functions, all identical after masking)
+   SAME    signing::response_1x1_44 (reaches 5 functions, all identical after masking)
+   SAME    signing::response_1x1_65 (reaches 5 functions, all identical after masking)
+   SAME    signing::response_44 (reaches 8 functions, all identical after masking)
+   SAME    signing::response_65 (reaches 9 functions, all identical after masking)
+   SAME    signing::response_87 (reaches 9 functions, all identical after masking)
+   SAME    split::split_compute_t_44_2x2 (reaches 6 functions, all identical after masking)
+   SAME    split::split_compute_t_44_col (reaches 7 functions, all identical after masking)
+   SAME    split::split_compute_t_44_row (reaches 7 functions, all identical after masking)
+   SAME    split::split_ntt_vec_into_1 (reaches 4 functions, all identical after masking)
+   SAME    split::split_ntt_vec_into_7 (reaches 5 functions, all identical after masking)
+   SAME    split::split_ntt_vec_into_8 (reaches 5 functions, all identical after masking)
+   SAME    split::split_prepare_sk_44_col (reaches 13 functions, all identical after masking)
+   SAME    split::split_prepare_sk_44_row (reaches 12 functions, all identical after masking)
+   SAME    split::split_prepare_sk_65_col (reaches 13 functions, all identical after masking)
+   SAME    split::split_prepare_sk_65_row (reaches 13 functions, all identical after masking)
+   SAME    split::split_prepare_sk_87_2x1 (reaches 12 functions, all identical after masking)
+   SAME    split::split_prepare_sk_87_4x1 (reaches 13 functions, all identical after masking)
+   SAME    split::split_prepare_sk_87_6x1 (reaches 13 functions, all identical after masking)
+   SAME    split::split_prepare_sk_87_7x1 (reaches 13 functions, all identical after masking)
+   SAME    split::split_prepare_sk_87_col (reaches 13 functions, all identical after masking)
+   SAME    split::split_prepare_sk_87_row (reaches 13 functions, all identical after masking)
+   SAME    split::split_vec_power2round_1 (reaches 3 functions, all identical after masking)
+   SAME    split::split_vec_power2round_2 (reaches 3 functions, all identical after masking)
+   SAME    split::split_vec_power2round_3 (reaches 3 functions, all identical after masking)
+   SAME    split::split_vec_power2round_4 (reaches 4 functions, all identical after masking)
+   SAME    split::split_vec_power2round_5 (reaches 4 functions, all identical after masking)
+   SAME    split::split_vec_power2round_6 (reaches 4 functions, all identical after masking)
+   SAME    split::split_vec_power2round_7 (reaches 4 functions, all identical after masking)
+   SAME    split::split_vec_power2round_8_hi (reaches 4 functions, all identical after masking)
+   SAME    split::split_vec_power2round_8_lo (reaches 4 functions, all identical after masking)
+   SAME    split::split_vec_power2round_8_q0 (reaches 4 functions, all identical after masking)
+   SAME    split::split_vec_power2round_8_q1 (reaches 4 functions, all identical after masking)
+   SAME    split::split_vec_power2round_8_q2 (reaches 4 functions, all identical after masking)
+   SAME    split::split_vec_power2round_8_q3 (reaches 4 functions, all identical after masking)
+CELL REACH x86_64-avx2: 115 probe functions, 115 SAME, 0 CHANGED: 
+== x86_64-nearcore-avx2 (x86_64-unknown-linux-gnu, build nearcore-avx2): 114 probe functions; call-graph edges 444 (new) / 444 (nob)
+   SAME    extra::census_sign_internal_44 (reaches 23 functions, all identical after masking)
+   SAME    extra::coeff_from_half_byte_eta2 (reaches 3 functions, all identical after masking)
+   SAME    extra::coeff_from_half_byte_eta4 (reaches 3 functions, all identical after masking)
+   SAME    extra::compute_t_1x1 (reaches 5 functions, all identical after masking)
+   SAME    extra::compute_t_44 (reaches 8 functions, all identical after masking)
+   SAME    extra::compute_t_65 (reaches 9 functions, all identical after masking)
+   SAME    extra::compute_t_87 (reaches 8 functions, all identical after masking)
+   SAME    extra::control_early_exit_44 (reaches 7 functions, all identical after masking)
+   SAME    extra::encode_sk_is_well_formed_44 (reaches 7 functions, all identical after masking)
+   SAME    extra::encode_sk_is_well_formed_65 (reaches 7 functions, all identical after masking)
+   SAME    extra::encode_sk_is_well_formed_87 (reaches 7 functions, all identical after masking)
+   SAME    extra::expand_mask_44 (reaches 10 functions, all identical after masking)
+   SAME    extra::expand_mask_65 (reaches 9 functions, all identical after masking)
+   SAME    extra::expand_mask_87 (reaches 9 functions, all identical after masking)
+   SAME    extra::keygen_seed_hash (reaches 9 functions, all identical after masking)
+   SAME    extra::matrix_vector_ntt_1x1 (reaches 3 functions, all identical after masking)
+   SAME    extra::matrix_vector_ntt_44 (reaches 6 functions, all identical after masking)
+   SAME    extra::matrix_vector_ntt_65 (reaches 6 functions, all identical after masking)
+   SAME    extra::matrix_vector_ntt_87 (reaches 5 functions, all identical after masking)
+   SAME    extra::ntt_vec_44 (reaches 5 functions, all identical after masking)
+   SAME    extra::poly_power2round (reaches 3 functions, all identical after masking)
+   SAME    extra::rej_bounded_poly_eta2 (reaches 10 functions, all identical after masking)
+   SAME    extra::rej_bounded_poly_eta4 (reaches 10 functions, all identical after masking)
+   SAME    extra::scalar_vector_ntt_inverse_1 (reaches 4 functions, all identical after masking)
+   SAME    extra::sign_rho_pp_hash (reaches 9 functions, all identical after masking)
+   SAME    extra::sk_is_well_formed_44 (reaches 7 functions, all identical after masking)
+   SAME    extra::sk_is_well_formed_65 (reaches 7 functions, all identical after masking)
+   SAME    extra::sk_is_well_formed_87 (reaches 7 functions, all identical after masking)
+   SAME    extra::vec_power2round_44 (reaches 4 functions, all identical after masking)
+   SAME    extra::vec_power2round_87 (reaches 4 functions, all identical after masking)
+   SAME    prepared::census_sign_prepared_44 (reaches 22 functions, all identical after masking)
+   SAME    prepared::control_prepared_branch_44 (reaches 12 functions, all identical after masking)
+   SAME    prepared::control_prepared_index_44 (reaches 12 functions, all identical after masking)
+   SAME    prepared::prepare_sk_1x1_44 (reaches 11 functions, all identical after masking)
+   SAME    prepared::prepare_sk_1x1_65 (reaches 11 functions, all identical after masking)
+   SAME    prepared::prepare_sk_44 (reaches 12 functions, all identical after masking)
+   SAME    prepared::prepare_sk_65 (reaches 12 functions, all identical after masking)
+   SAME    prepared::prepare_sk_87 (reaches 12 functions, all identical after masking)
+   SAME    prepared::signing_key_44 (reaches 12 functions, all identical after masking)
+   SAME    prepared::signing_key_65 (reaches 12 functions, all identical after masking)
+   SAME    prepared::signing_key_87 (reaches 12 functions, all identical after masking)
+   SAME    probes::barrett_reduce (reaches 3 functions, all identical after masking)
+   SAME    probes::bit_pack_13 (reaches 7 functions, all identical after masking)
+   SAME    probes::bit_pack_18 (reaches 7 functions, all identical after masking)
+   SAME    probes::bit_pack_20 (reaches 7 functions, all identical after masking)
+   SAME    probes::bit_pack_3 (reaches 7 functions, all identical after masking)
+   SAME    probes::bit_pack_4 (reaches 7 functions, all identical after masking)
+   SAME    probes::ct_lt_mask (reaches 3 functions, all identical after masking)
+   SAME    probes::ct_select (reaches 3 functions, all identical after masking)
+   SAME    probes::decompose_44 (reaches 3 functions, all identical after masking)
+   SAME    probes::decompose_65_87 (reaches 3 functions, all identical after masking)
+   SAME    probes::field_mont_reduce (reaches 3 functions, all identical after masking)
+   SAME    probes::field_mul_mont (reaches 3 functions, all identical after masking)
+   SAME    probes::field_mul_shoup (reaches 3 functions, all identical after masking)
+   SAME    probes::field_neg (reaches 3 functions, all identical after masking)
+   SAME    probes::field_small_reduce (reaches 3 functions, all identical after masking)
+   SAME    probes::field_sub (reaches 3 functions, all identical after masking)
+   SAME    probes::high_bits_44 (reaches 3 functions, all identical after masking)
+   SAME    probes::high_bits_65_87 (reaches 3 functions, all identical after masking)
+   SAME    probes::infinity_norm (reaches 3 functions, all identical after masking)
+   SAME    probes::keccak_f1600 (reaches 4 functions, all identical after masking)
+   SAME    probes::low_bits_44 (reaches 3 functions, all identical after masking)
+   SAME    probes::low_bits_65_87 (reaches 3 functions, all identical after masking)
+   SAME    probes::make_hint_44 (reaches 3 functions, all identical after masking)
+   SAME    probes::make_hint_65_87 (reaches 3 functions, all identical after masking)
+   SAME    probes::multiply_ntt (reaches 3 functions, all identical after masking)
+   SAME    probes::ntt (reaches 4 functions, all identical after masking)
+   SAME    probes::ntt_inverse (reaches 4 functions, all identical after masking)
+   SAME    probes::power2round (reaches 3 functions, all identical after masking)
+   SAME    probes::sk_decode_44 (reaches 8 functions, all identical after masking)
+   SAME    probes::sk_decode_65 (reaches 8 functions, all identical after masking)
+   SAME    probes::sk_decode_87 (reaches 8 functions, all identical after masking)
+   SAME    probes::sk_encode_44 (reaches 9 functions, all identical after masking)
+   SAME    probes::sk_encode_65 (reaches 9 functions, all identical after masking)
+   SAME    probes::sk_encode_87 (reaches 9 functions, all identical after masking)
+   SAME    probes::vec_infinity_norm (reaches 5 functions, all identical after masking)
+   SAME    signing::hint_step_1_44 (reaches 5 functions, all identical after masking)
+   SAME    signing::hint_step_1_65 (reaches 5 functions, all identical after masking)
+   SAME    signing::hint_step_44 (reaches 8 functions, all identical after masking)
+   SAME    signing::hint_step_65 (reaches 7 functions, all identical after masking)
+   SAME    signing::hint_step_87 (reaches 7 functions, all identical after masking)
+   SAME    signing::response_1x1_44 (reaches 5 functions, all identical after masking)
+   SAME    signing::response_1x1_65 (reaches 5 functions, all identical after masking)
+   SAME    signing::response_44 (reaches 8 functions, all identical after masking)
+   SAME    signing::response_65 (reaches 8 functions, all identical after masking)
+   SAME    signing::response_87 (reaches 8 functions, all identical after masking)
+   SAME    split::split_compute_t_44_2x2 (reaches 6 functions, all identical after masking)
+   SAME    split::split_compute_t_44_col (reaches 6 functions, all identical after masking)
+   SAME    split::split_compute_t_44_row (reaches 6 functions, all identical after masking)
+   SAME    split::split_ntt_vec_into_1 (reaches 4 functions, all identical after masking)
+   SAME    split::split_ntt_vec_into_7 (reaches 5 functions, all identical after masking)
+   SAME    split::split_ntt_vec_into_8 (reaches 5 functions, all identical after masking)
+   SAME    split::split_prepare_sk_44_col (reaches 11 functions, all identical after masking)
+   SAME    split::split_prepare_sk_44_row (reaches 10 functions, all identical after masking)
+   SAME    split::split_prepare_sk_65_col (reaches 11 functions, all identical after masking)
+   SAME    split::split_prepare_sk_65_row (reaches 10 functions, all identical after masking)
+   SAME    split::split_prepare_sk_87_2x1 (reaches 10 functions, all identical after masking)
+   SAME    split::split_prepare_sk_87_4x1 (reaches 11 functions, all identical after masking)
+   SAME    split::split_prepare_sk_87_6x1 (reaches 11 functions, all identical after masking)
+   SAME    split::split_prepare_sk_87_7x1 (reaches 10 functions, all identical after masking)
+   SAME    split::split_prepare_sk_87_col (reaches 10 functions, all identical after masking)
+   SAME    split::split_prepare_sk_87_row (reaches 10 functions, all identical after masking)
+   SAME    split::split_vec_power2round_1 (reaches 3 functions, all identical after masking)
+   SAME    split::split_vec_power2round_2 (reaches 4 functions, all identical after masking)
+   SAME    split::split_vec_power2round_3 (reaches 3 functions, all identical after masking)
+   SAME    split::split_vec_power2round_5 (reaches 4 functions, all identical after masking)
+   SAME    split::split_vec_power2round_6 (reaches 4 functions, all identical after masking)
+   SAME    split::split_vec_power2round_7 (reaches 4 functions, all identical after masking)
+   SAME    split::split_vec_power2round_8_hi (reaches 4 functions, all identical after masking)
+   SAME    split::split_vec_power2round_8_lo (reaches 4 functions, all identical after masking)
+   SAME    split::split_vec_power2round_8_q0 (reaches 4 functions, all identical after masking)
+   SAME    split::split_vec_power2round_8_q1 (reaches 4 functions, all identical after masking)
+   SAME    split::split_vec_power2round_8_q2 (reaches 4 functions, all identical after masking)
+   SAME    split::split_vec_power2round_8_q3 (reaches 4 functions, all identical after masking)
+CELL REACH x86_64-nearcore-avx2: 114 probe functions, 114 SAME, 0 CHANGED: 
+== aarch64-noneon (aarch64-unknown-linux-gnu, build aarch64-noneon): 116 probe functions; call-graph edges 834 (new) / 834 (nob)
+   SAME    extra::census_sign_internal_44 (reaches 37 functions, all identical after masking)
+   SAME    extra::coeff_from_half_byte_eta2 (reaches 3 functions, all identical after masking)
+   SAME    extra::coeff_from_half_byte_eta4 (reaches 3 functions, all identical after masking)
+   SAME    extra::compute_t_1x1 (reaches 7 functions, all identical after masking)
+   SAME    extra::compute_t_44 (reaches 10 functions, all identical after masking)
+   SAME    extra::compute_t_65 (reaches 11 functions, all identical after masking)
+   SAME    extra::compute_t_87 (reaches 11 functions, all identical after masking)
+   SAME    extra::control_early_exit_44 (reaches 13 functions, all identical after masking)
+   SAME    extra::encode_sk_is_well_formed_44 (reaches 15 functions, all identical after masking)
+   SAME    extra::encode_sk_is_well_formed_65 (reaches 15 functions, all identical after masking)
+   SAME    extra::encode_sk_is_well_formed_87 (reaches 15 functions, all identical after masking)
+   SAME    extra::expand_mask_44 (reaches 17 functions, all identical after masking)
+   SAME    extra::expand_mask_65 (reaches 18 functions, all identical after masking)
+   SAME    extra::expand_mask_87 (reaches 18 functions, all identical after masking)
+   SAME    extra::keygen_seed_hash (reaches 13 functions, all identical after masking)
+   SAME    extra::matrix_vector_ntt_1x1 (reaches 5 functions, all identical after masking)
+   SAME    extra::matrix_vector_ntt_44 (reaches 8 functions, all identical after masking)
+   SAME    extra::matrix_vector_ntt_65 (reaches 8 functions, all identical after masking)
+   SAME    extra::matrix_vector_ntt_87 (reaches 8 functions, all identical after masking)
+   SAME    extra::ntt_vec_44 (reaches 7 functions, all identical after masking)
+   SAME    extra::poly_power2round (reaches 5 functions, all identical after masking)
+   SAME    extra::rej_bounded_poly_eta2 (reaches 15 functions, all identical after masking)
+   SAME    extra::rej_bounded_poly_eta4 (reaches 15 functions, all identical after masking)
+   SAME    extra::scalar_vector_ntt_inverse_1 (reaches 6 functions, all identical after masking)
+   SAME    extra::sign_rho_pp_hash (reaches 13 functions, all identical after masking)
+   SAME    extra::sk_is_well_formed_44 (reaches 15 functions, all identical after masking)
+   SAME    extra::sk_is_well_formed_65 (reaches 15 functions, all identical after masking)
+   SAME    extra::sk_is_well_formed_87 (reaches 15 functions, all identical after masking)
+   SAME    extra::vec_power2round_44 (reaches 6 functions, all identical after masking)
+   SAME    extra::vec_power2round_87 (reaches 6 functions, all identical after masking)
+   SAME    prepared::census_sign_prepared_44 (reaches 33 functions, all identical after masking)
+   SAME    prepared::control_prepared_branch_44 (reaches 19 functions, all identical after masking)
+   SAME    prepared::control_prepared_index_44 (reaches 19 functions, all identical after masking)
+   SAME    prepared::prepare_sk_1x1_44 (reaches 18 functions, all identical after masking)
+   SAME    prepared::prepare_sk_1x1_65 (reaches 18 functions, all identical after masking)
+   SAME    prepared::prepare_sk_44 (reaches 19 functions, all identical after masking)
+   SAME    prepared::prepare_sk_65 (reaches 19 functions, all identical after masking)
+   SAME    prepared::prepare_sk_87 (reaches 19 functions, all identical after masking)
+   SAME    prepared::signing_key_44 (reaches 19 functions, all identical after masking)
+   SAME    prepared::signing_key_65 (reaches 19 functions, all identical after masking)
+   SAME    prepared::signing_key_87 (reaches 19 functions, all identical after masking)
+   SAME    probes::barrett_reduce (reaches 3 functions, all identical after masking)
+   SAME    probes::bit_pack_13 (reaches 13 functions, all identical after masking)
+   SAME    probes::bit_pack_18 (reaches 13 functions, all identical after masking)
+   SAME    probes::bit_pack_20 (reaches 13 functions, all identical after masking)
+   SAME    probes::bit_pack_3 (reaches 13 functions, all identical after masking)
+   SAME    probes::bit_pack_4 (reaches 13 functions, all identical after masking)
+   SAME    probes::ct_lt_mask (reaches 3 functions, all identical after masking)
+   SAME    probes::ct_select (reaches 3 functions, all identical after masking)
+   SAME    probes::decompose_44 (reaches 4 functions, all identical after masking)
+   SAME    probes::decompose_65_87 (reaches 4 functions, all identical after masking)
+   SAME    probes::field_mont_reduce (reaches 3 functions, all identical after masking)
+   SAME    probes::field_mul (reaches 3 functions, all identical after masking)
+   SAME    probes::field_mul_mont (reaches 3 functions, all identical after masking)
+   SAME    probes::field_mul_shoup (reaches 3 functions, all identical after masking)
+   SAME    probes::field_neg (reaches 3 functions, all identical after masking)
+   SAME    probes::field_small_reduce (reaches 3 functions, all identical after masking)
+   SAME    probes::field_sub (reaches 3 functions, all identical after masking)
+   SAME    probes::high_bits_44 (reaches 4 functions, all identical after masking)
+   SAME    probes::high_bits_65_87 (reaches 4 functions, all identical after masking)
+   SAME    probes::infinity_norm (reaches 3 functions, all identical after masking)
+   SAME    probes::keccak_f1600 (reaches 5 functions, all identical after masking)
+   SAME    probes::low_bits_44 (reaches 4 functions, all identical after masking)
+   SAME    probes::low_bits_65_87 (reaches 4 functions, all identical after masking)
+   SAME    probes::make_hint_44 (reaches 4 functions, all identical after masking)
+   SAME    probes::make_hint_65_87 (reaches 4 functions, all identical after masking)
+   SAME    probes::multiply_ntt (reaches 4 functions, all identical after masking)
+   SAME    probes::ntt (reaches 6 functions, all identical after masking)
+   SAME    probes::ntt_inverse (reaches 6 functions, all identical after masking)
+   SAME    probes::power2round (reaches 3 functions, all identical after masking)
+   SAME    probes::sk_decode_44 (reaches 15 functions, all identical after masking)
+   SAME    probes::sk_decode_65 (reaches 15 functions, all identical after masking)
+   SAME    probes::sk_decode_87 (reaches 15 functions, all identical after masking)
+   SAME    probes::sk_encode_44 (reaches 16 functions, all identical after masking)
+   SAME    probes::sk_encode_65 (reaches 17 functions, all identical after masking)
+   SAME    probes::sk_encode_87 (reaches 17 functions, all identical after masking)
+   SAME    probes::vec_infinity_norm (reaches 6 functions, all identical after masking)
+   SAME    signing::hint_step_1_44 (reaches 7 functions, all identical after masking)
+   SAME    signing::hint_step_1_65 (reaches 7 functions, all identical after masking)
+   SAME    signing::hint_step_44 (reaches 10 functions, all identical after masking)
+   SAME    signing::hint_step_65 (reaches 9 functions, all identical after masking)
+   SAME    signing::hint_step_87 (reaches 9 functions, all identical after masking)
+   SAME    signing::response_1x1_44 (reaches 7 functions, all identical after masking)
+   SAME    signing::response_1x1_65 (reaches 7 functions, all identical after masking)
+   SAME    signing::response_44 (reaches 10 functions, all identical after masking)
+   SAME    signing::response_65 (reaches 11 functions, all identical after masking)
+   SAME    signing::response_87 (reaches 11 functions, all identical after masking)
+   SAME    split::split_compute_t_44_2x2 (reaches 8 functions, all identical after masking)
+   SAME    split::split_compute_t_44_col (reaches 9 functions, all identical after masking)
+   SAME    split::split_compute_t_44_row (reaches 9 functions, all identical after masking)
+   SAME    split::split_ntt_vec_into_1 (reaches 6 functions, all identical after masking)
+   SAME    split::split_ntt_vec_into_7 (reaches 7 functions, all identical after masking)
+   SAME    split::split_ntt_vec_into_8 (reaches 7 functions, all identical after masking)
+   SAME    split::split_prepare_sk_44_col (reaches 19 functions, all identical after masking)
+   SAME    split::split_prepare_sk_44_row (reaches 18 functions, all identical after masking)
+   SAME    split::split_prepare_sk_65_col (reaches 19 functions, all identical after masking)
+   SAME    split::split_prepare_sk_65_row (reaches 19 functions, all identical after masking)
+   SAME    split::split_prepare_sk_87_2x1 (reaches 18 functions, all identical after masking)
+   SAME    split::split_prepare_sk_87_4x1 (reaches 19 functions, all identical after masking)
+   SAME    split::split_prepare_sk_87_6x1 (reaches 19 functions, all identical after masking)
+   SAME    split::split_prepare_sk_87_7x1 (reaches 19 functions, all identical after masking)
+   SAME    split::split_prepare_sk_87_col (reaches 19 functions, all identical after masking)
+   SAME    split::split_prepare_sk_87_row (reaches 19 functions, all identical after masking)
+   SAME    split::split_vec_power2round_1 (reaches 5 functions, all identical after masking)
+   SAME    split::split_vec_power2round_2 (reaches 5 functions, all identical after masking)
+   SAME    split::split_vec_power2round_3 (reaches 5 functions, all identical after masking)
+   SAME    split::split_vec_power2round_4 (reaches 6 functions, all identical after masking)
+   SAME    split::split_vec_power2round_5 (reaches 6 functions, all identical after masking)
+   SAME    split::split_vec_power2round_6 (reaches 6 functions, all identical after masking)
+   SAME    split::split_vec_power2round_7 (reaches 6 functions, all identical after masking)
+   SAME    split::split_vec_power2round_8_hi (reaches 6 functions, all identical after masking)
+   SAME    split::split_vec_power2round_8_lo (reaches 6 functions, all identical after masking)
+   SAME    split::split_vec_power2round_8_q0 (reaches 6 functions, all identical after masking)
+   SAME    split::split_vec_power2round_8_q1 (reaches 6 functions, all identical after masking)
+   SAME    split::split_vec_power2round_8_q2 (reaches 6 functions, all identical after masking)
+   SAME    split::split_vec_power2round_8_q3 (reaches 6 functions, all identical after masking)
+CELL REACH aarch64-noneon: 116 probe functions, 116 SAME, 0 CHANGED: 
+REACH DONE: 82 changed probe functions in all; 0 errors

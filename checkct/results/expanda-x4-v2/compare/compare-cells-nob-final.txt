@@ -1,0 +1,213 @@
+== x86_64-default (x86_64-unknown-linux-gnu, build default)
+   fin                       03a0e9ea38b61735d8dcd19738f16f410382b2dbdf1581576576ccb38d083fad  
+   nob                       3f835a0be2d01f317e965762fe7625faeb94f872844b12f71dab197f5cbbe699  
+   functions 227 / 227: identical 227, differ 0, only in fin 0, only in nob 0
+   of the 0 that differ: 0 in displacements only, 0 in code
+   CELL CODE SAME: every function identical after masking (the bytes differ elsewhere: debug info, data)
+== thumbv7em (thumbv7em-none-eabihf, build default)
+   fin                       9e92fa143924c09df643f992e20a89ec2f978aca9faf97d73d29b0832b120e29  
+   nob                       2b0dcf79d62aee3f94bcf03d0534582855ae994f9a2d2b79afc13ebe34e6c311  
+   functions 232 / 232: identical 232, differ 0, only in fin 0, only in nob 0
+   of the 0 that differ: 0 in displacements only, 0 in code
+   CELL CODE SAME: every function identical after masking (the bytes differ elsewhere: debug info, data)
+== riscv32imac (riscv32imac-unknown-none-elf, build default)
+   fin                       0819604ca01161af1d216b5623f83cb99b09d05385c3a331016074018889ceb8  
+   nob                       b462b9874f742751996eb2b8de4e769b0d4f5b81e108703689e569caafe6538f  
+   functions 230 / 230: identical 90, differ 140, only in fin 0, only in nob 0
+   of the 140 that differ: 123 in displacements only, 17 in code
+     differs (code): _RINvNtC6driver4sign13response_intoKj4_KBK_EB4_
+     differs (code): driver[0]::sign::hint_step_into::<4: usize>  [_RINvNtC6driver4sign14hint_step_intoKj4_EB4_]
+     differs (code): driver[0]::sign::prepare_sk_into::<6: usize, 1: usize>  [_RINvNtC6driver4sign15prepare_sk_intoKj6_Kj1_EB4_]
+     differs (code): _RINvNtC6driver4sign22sign_prepared_internalKj4_KBT_EB4_
+     differs (code): _RINvNtC6driver7signing8responseKj1_KBH_EB4_
+     differs (code): driver[0]::signing::hint_step::<1: usize>  [_RINvNtC6driver7signing9hint_stepKj1_EB4_]
+     differs (code): driver[0]::sampling::expand_a_hat_into::<4: usize, 1: usize>  [_RINvNtC6driver8sampling17expand_a_hat_intoKj4_Kj1_EB4_]
+     differs (code): core[0]::panicking::panic_bounds_check  [_RNvNtC4core9panicking18panic_bounds_check]
+     differs (code): driver[0]::api::keygen_44  [_RNvNtC6driver3api9keygen_44]
+     differs (code): driver[0]::signing::response_65  [_RNvNtC6driver7signing11response_65]
+     differs (code): driver[0]::signing::response_87  [_RNvNtC6driver7signing11response_87]
+     differs (code): driver[0]::signing::hint_step_65  [_RNvNtC6driver7signing12hint_step_65]
+     differs (code): driver[0]::signing::hint_step_87  [_RNvNtC6driver7signing12hint_step_87]
+     differs (code): driver[0]::rounding::power2round  [_RNvNtC6driver8rounding11power2round]
+     differs (code): driver[0]::rounding::poly_power2round  [_RNvNtC6driver8rounding16poly_power2round]
+     differs (code): driver[0]::rounding::decompose  [_RNvNtC6driver8rounding9decompose]
+     differs (code): core[0]::slice::index::slice_index_fail  [_RNvNtNtC4core5slice5index16slice_index_fail]
+     differs (displacement only): driver[0]::sign::prepare_sk_into::<1: usize, 5: usize>  [_RINvNtC6driver4sign15prepare_sk_intoKj1_Kj5_EB4_]
+     differs (displacement only): driver[0]::sign::prepare_sk_into::<1: usize, 7: usize>  [_RINvNtC6driver4sign15prepare_sk_intoKj1_Kj7_EB4_]
+     differs (displacement only): _RINvNtC6driver4sign15prepare_sk_intoKj4_KBM_EB4_
+     differs (displacement only): driver[0]::sign::prepare_sk_into::<4: usize, 1: usize>  [_RINvNtC6driver4sign15prepare_sk_intoKj4_Kj1_EB4_]
+     differs (displacement only): driver[0]::sign::prepare_sk_into::<6: usize, 5: usize>  [_RINvNtC6driver4sign15prepare_sk_intoKj6_Kj5_EB4_]
+     differs (displacement only): driver[0]::sign::prepare_sk_into::<7: usize, 1: usize>  [_RINvNtC6driver4sign15prepare_sk_intoKj7_Kj1_EB4_]
+     differs (displacement only): driver[0]::sign::prepare_sk_into::<8: usize, 1: usize>  [_RINvNtC6driver4sign15prepare_sk_intoKj8_Kj1_EB4_]
+     differs (displacement only): driver[0]::sign::prepare_sk_into::<8: usize, 7: usize>  [_RINvNtC6driver4sign15prepare_sk_intoKj8_Kj7_EB4_]
+     differs (displacement only): _RINvNtC6driver6encode10sig_encodeKj4_KBJ_EB4_
+     differs (displacement only): _RINvNtC6driver6encode14sk_decode_intoKj1_KBN_EB4_
+     differs (displacement only): driver[0]::encode::sk_decode_into::<1: usize, 4: usize>  [_RINvNtC6driver6encode14sk_decode_intoKj1_Kj4_EB4_]
+     differs (displacement only): driver[0]::encode::sk_decode_into::<1: usize, 5: usize>  [_RINvNtC6driver6encode14sk_decode_intoKj1_Kj5_EB4_]
+     differs (displacement only): driver[0]::encode::sk_decode_into::<1: usize, 7: usize>  [_RINvNtC6driver6encode14sk_decode_intoKj1_Kj7_EB4_]
+     differs (displacement only): driver[0]::encode::sk_decode_into::<2: usize, 1: usize>  [_RINvNtC6driver6encode14sk_decode_intoKj2_Kj1_EB4_]
+     differs (displacement only): _RINvNtC6driver6encode14sk_decode_intoKj4_KBN_EB4_
+     differs (displacement only): driver[0]::encode::sk_decode_into::<4: usize, 1: usize>  [_RINvNtC6driver6encode14sk_decode_intoKj4_Kj1_EB4_]
+     differs (displacement only): driver[0]::encode::sk_decode_into::<6: usize, 1: usize>  [_RINvNtC6driver6encode14sk_decode_intoKj6_Kj1_EB4_]
+     differs (displacement only): driver[0]::encode::sk_decode_into::<6: usize, 5: usize>  [_RINvNtC6driver6encode14sk_decode_intoKj6_Kj5_EB4_]
+     differs (displacement only): driver[0]::encode::sk_decode_into::<7: usize, 1: usize>  [_RINvNtC6driver6encode14sk_decode_intoKj7_Kj1_EB4_]
+     differs (displacement only): driver[0]::encode::sk_decode_into::<8: usize, 1: usize>  [_RINvNtC6driver6encode14sk_decode_intoKj8_Kj1_EB4_]
+     differs (displacement only): driver[0]::encode::sk_decode_into::<8: usize, 7: usize>  [_RINvNtC6driver6encode14sk_decode_intoKj8_Kj7_EB4_]
+     differs (displacement only): _RINvNtC6driver6encode17sk_is_well_formedKj4_KBQ_EB4_
+     differs (displacement only): driver[0]::encode::sk_is_well_formed::<6: usize, 5: usize>  [_RINvNtC6driver6encode17sk_is_well_formedKj6_Kj5_EB4_]
+     differs (displacement only): driver[0]::encode::sk_is_well_formed::<8: usize, 7: usize>  [_RINvNtC6driver6encode17sk_is_well_formedKj8_Kj7_EB4_]
+     differs (displacement only): driver[0]::encode::pk_encode::<4: usize>  [_RINvNtC6driver6encode9pk_encodeKj4_EB4_]
+     differs (displacement only): _RINvNtC6driver6encode9sk_encodeKj4_KBH_EB4_
+     differs (displacement only): driver[0]::encode::sk_encode::<6: usize, 5: usize>  [_RINvNtC6driver6encode9sk_encodeKj6_Kj5_EB4_]
+     differs (displacement only): driver[0]::encode::sk_encode::<8: usize, 7: usize>  [_RINvNtC6driver6encode9sk_encodeKj8_Kj7_EB4_]
+     differs (displacement only): driver[0]::encode::w1_encode::<4: usize>  [_RINvNtC6driver6encode9w1_encodeKj4_EB4_]
+     differs (displacement only): driver[0]::sampling::expand_mask::<4: usize>  [_RINvNtC6driver8sampling11expand_maskKj4_EB4_]
+     differs (displacement only): driver[0]::sampling::expand_mask::<5: usize>  [_RINvNtC6driver8sampling11expand_maskKj5_EB4_]
+     differs (displacement only): driver[0]::sampling::expand_mask::<7: usize>  [_RINvNtC6driver8sampling11expand_maskKj7_EB4_]
+     differs (displacement only): _RINvNtC6driver8sampling17expand_a_hat_intoKj1_KBS_EB4_
+     differs (displacement only): driver[0]::sampling::expand_a_hat_into::<1: usize, 4: usize>  [_RINvNtC6driver8sampling17expand_a_hat_intoKj1_Kj4_EB4_]
+     differs (displacement only): driver[0]::sampling::expand_a_hat_into::<1: usize, 5: usize>  [_RINvNtC6driver8sampling17expand_a_hat_intoKj1_Kj5_EB4_]
+     differs (displacement only): driver[0]::sampling::expand_a_hat_into::<1: usize, 7: usize>  [_RINvNtC6driver8sampling17expand_a_hat_intoKj1_Kj7_EB4_]
+     differs (displacement only): driver[0]::sampling::expand_a_hat_into::<2: usize, 1: usize>  [_RINvNtC6driver8sampling17expand_a_hat_intoKj2_Kj1_EB4_]
+     differs (displacement only): _RINvNtC6driver8sampling17expand_a_hat_intoKj4_KBS_EB4_
+     differs (displacement only): driver[0]::sampling::expand_a_hat_into::<6: usize, 1: usize>  [_RINvNtC6driver8sampling17expand_a_hat_intoKj6_Kj1_EB4_]
+     differs (displacement only): driver[0]::sampling::expand_a_hat_into::<6: usize, 5: usize>  [_RINvNtC6driver8sampling17expand_a_hat_intoKj6_Kj5_EB4_]
+     differs (displacement only): driver[0]::sampling::expand_a_hat_into::<7: usize, 1: usize>  [_RINvNtC6driver8sampling17expand_a_hat_intoKj7_Kj1_EB4_]
+     differs (displacement only): driver[0]::sampling::expand_a_hat_into::<8: usize, 1: usize>  [_RINvNtC6driver8sampling17expand_a_hat_intoKj8_Kj1_EB4_]
+     differs (displacement only): driver[0]::sampling::expand_a_hat_into::<8: usize, 7: usize>  [_RINvNtC6driver8sampling17expand_a_hat_intoKj8_Kj7_EB4_]
+     differs (displacement only): _RINvNtC6driver8sampling8expand_sKj4_KBI_EB4_
+     differs (displacement only): __rustc[0]::rust_begin_unwind  [_RNvC7___rustc17rust_begin_unwind]
+     differs (displacement only): core[0]::panicking::panic_fmt  [_RNvNtC4core9panicking9panic_fmt]
+     differs (displacement only): driver[0]::api::signing_key_44  [_RNvNtC6driver3api14signing_key_44]
+     differs (displacement only): driver[0]::api::signing_key_65  [_RNvNtC6driver3api14signing_key_65]
+     differs (displacement only): driver[0]::api::signing_key_87  [_RNvNtC6driver3api14signing_key_87]
+     differs (displacement only): driver[0]::api::sign_internal_44  [_RNvNtC6driver3api16sign_internal_44]
+     differs (displacement only): driver[0]::extra::expand_mask_44  [_RNvNtC6driver5extra14expand_mask_44]
+     differs (displacement only): driver[0]::extra::expand_mask_65  [_RNvNtC6driver5extra14expand_mask_65]
+     differs (displacement only): driver[0]::extra::expand_mask_87  [_RNvNtC6driver5extra14expand_mask_87]
+     differs (displacement only): driver[0]::extra::poly_power2round  [_RNvNtC6driver5extra16poly_power2round]
+     differs (displacement only): driver[0]::extra::vec_power2round_44  [_RNvNtC6driver5extra18vec_power2round_44]
+     differs (displacement only): driver[0]::extra::vec_power2round_87  [_RNvNtC6driver5extra18vec_power2round_87]
+     differs (displacement only): driver[0]::extra::sk_is_well_formed_44  [_RNvNtC6driver5extra20sk_is_well_formed_44]
+     differs (displacement only): driver[0]::extra::sk_is_well_formed_65  [_RNvNtC6driver5extra20sk_is_well_formed_65]
+     differs (displacement only): driver[0]::extra::sk_is_well_formed_87  [_RNvNtC6driver5extra20sk_is_well_formed_87]
+     differs (displacement only): driver[0]::extra::rej_bounded_poly_eta2  [_RNvNtC6driver5extra21rej_bounded_poly_eta2]
+     differs (displacement only): driver[0]::extra::rej_bounded_poly_eta4  [_RNvNtC6driver5extra21rej_bounded_poly_eta4]
+     differs (displacement only): driver[0]::extra::census_sign_internal_44  [_RNvNtC6driver5extra23census_sign_internal_44]
+     differs (displacement only): driver[0]::extra::encode_sk_is_well_formed_44  [_RNvNtC6driver5extra27encode_sk_is_well_formed_44]
+     differs (displacement only): driver[0]::extra::encode_sk_is_well_formed_65  [_RNvNtC6driver5extra27encode_sk_is_well_formed_65]
+     differs (displacement only): driver[0]::extra::encode_sk_is_well_formed_87  [_RNvNtC6driver5extra27encode_sk_is_well_formed_87]
+     differs (displacement only): driver[0]::split::split_prepare_sk_44_col  [_RNvNtC6driver5split23split_prepare_sk_44_col]
+     differs (displacement only): driver[0]::split::split_prepare_sk_44_row  [_RNvNtC6driver5split23split_prepare_sk_44_row]
+     differs (displacement only): driver[0]::split::split_prepare_sk_65_col  [_RNvNtC6driver5split23split_prepare_sk_65_col]
+     differs (displacement only): driver[0]::split::split_prepare_sk_65_row  [_RNvNtC6driver5split23split_prepare_sk_65_row]
+     differs (displacement only): driver[0]::split::split_prepare_sk_87_2x1  [_RNvNtC6driver5split23split_prepare_sk_87_2x1]
+     differs (displacement only): driver[0]::split::split_prepare_sk_87_4x1  [_RNvNtC6driver5split23split_prepare_sk_87_4x1]
+     differs (displacement only): driver[0]::split::split_prepare_sk_87_6x1  [_RNvNtC6driver5split23split_prepare_sk_87_6x1]
+     differs (displacement only): driver[0]::split::split_prepare_sk_87_7x1  [_RNvNtC6driver5split23split_prepare_sk_87_7x1]
+     differs (displacement only): driver[0]::split::split_prepare_sk_87_col  [_RNvNtC6driver5split23split_prepare_sk_87_col]
+     differs (displacement only): driver[0]::split::split_prepare_sk_87_row  [_RNvNtC6driver5split23split_prepare_sk_87_row]
+     differs (displacement only): driver[0]::split::split_vec_power2round_1  [_RNvNtC6driver5split23split_vec_power2round_1]
+     differs (displacement only): driver[0]::split::split_vec_power2round_2  [_RNvNtC6driver5split23split_vec_power2round_2]
+     differs (displacement only): driver[0]::split::split_vec_power2round_3  [_RNvNtC6driver5split23split_vec_power2round_3]
+     differs (displacement only): driver[0]::split::split_vec_power2round_4  [_RNvNtC6driver5split23split_vec_power2round_4]
+     differs (displacement only): driver[0]::split::split_vec_power2round_5  [_RNvNtC6driver5split23split_vec_power2round_5]
+     differs (displacement only): driver[0]::split::split_vec_power2round_6  [_RNvNtC6driver5split23split_vec_power2round_6]
+     differs (displacement only): driver[0]::split::split_vec_power2round_7  [_RNvNtC6driver5split23split_vec_power2round_7]
+     differs (displacement only): driver[0]::split::split_vec_power2round_8_hi  [_RNvNtC6driver5split26split_vec_power2round_8_hi]
+     differs (displacement only): driver[0]::split::split_vec_power2round_8_lo  [_RNvNtC6driver5split26split_vec_power2round_8_lo]
+     differs (displacement only): driver[0]::split::split_vec_power2round_8_q0  [_RNvNtC6driver5split26split_vec_power2round_8_q0]
+     differs (displacement only): driver[0]::split::split_vec_power2round_8_q1  [_RNvNtC6driver5split26split_vec_power2round_8_q1]
+     differs (displacement only): driver[0]::split::split_vec_power2round_8_q2  [_RNvNtC6driver5split26split_vec_power2round_8_q2]
+     differs (displacement only): driver[0]::split::split_vec_power2round_8_q3  [_RNvNtC6driver5split26split_vec_power2round_8_q3]
+     differs (displacement only): driver[0]::encode::eta_block_bad  [_RNvNtC6driver6encode13eta_block_bad]
+     differs (displacement only): driver[0]::probes::low_bits_44  [_RNvNtC6driver6probes11low_bits_44]
+     differs (displacement only): driver[0]::probes::power2round  [_RNvNtC6driver6probes11power2round]
+     differs (displacement only): driver[0]::probes::decompose_44  [_RNvNtC6driver6probes12decompose_44]
+     differs (displacement only): driver[0]::probes::high_bits_44  [_RNvNtC6driver6probes12high_bits_44]
+     differs (displacement only): driver[0]::probes::make_hint_44  [_RNvNtC6driver6probes12make_hint_44]
+     differs (displacement only): driver[0]::probes::sk_decode_44  [_RNvNtC6driver6probes12sk_decode_44]
+     differs (displacement only): driver[0]::probes::sk_decode_65  [_RNvNtC6driver6probes12sk_decode_65]
+     differs (displacement only): driver[0]::probes::sk_decode_87  [_RNvNtC6driver6probes12sk_decode_87]
+     differs (displacement only): driver[0]::probes::sk_encode_44  [_RNvNtC6driver6probes12sk_encode_44]
+     differs (displacement only): driver[0]::probes::sk_encode_65  [_RNvNtC6driver6probes12sk_encode_65]
+     differs (displacement only): driver[0]::probes::sk_encode_87  [_RNvNtC6driver6probes12sk_encode_87]
+     differs (displacement only): driver[0]::probes::low_bits_65_87  [_RNvNtC6driver6probes14low_bits_65_87]
+     differs (displacement only): driver[0]::probes::decompose_65_87  [_RNvNtC6driver6probes15decompose_65_87]
+     differs (displacement only): driver[0]::probes::high_bits_65_87  [_RNvNtC6driver6probes15high_bits_65_87]
+     differs (displacement only): driver[0]::probes::make_hint_65_87  [_RNvNtC6driver6probes15make_hint_65_87]
+     differs (displacement only): driver[0]::signing::response_44  [_RNvNtC6driver7signing11response_44]
+     differs (displacement only): driver[0]::signing::hint_step_44  [_RNvNtC6driver7signing12hint_step_44]
+     differs (displacement only): driver[0]::signing::hint_step_1_44  [_RNvNtC6driver7signing14hint_step_1_44]
+     differs (displacement only): driver[0]::signing::hint_step_1_65  [_RNvNtC6driver7signing14hint_step_1_65]
+     differs (displacement only): driver[0]::signing::response_1x1_44  [_RNvNtC6driver7signing15response_1x1_44]
+     differs (displacement only): driver[0]::signing::response_1x1_65  [_RNvNtC6driver7signing15response_1x1_65]
+     differs (displacement only): driver[0]::prepared::prepare_sk_44  [_RNvNtC6driver8prepared13prepare_sk_44]
+     differs (displacement only): driver[0]::prepared::prepare_sk_65  [_RNvNtC6driver8prepared13prepare_sk_65]
+     differs (displacement only): driver[0]::prepared::prepare_sk_87  [_RNvNtC6driver8prepared13prepare_sk_87]
+     differs (displacement only): driver[0]::prepared::signing_key_44  [_RNvNtC6driver8prepared14signing_key_44]
+     differs (displacement only): driver[0]::prepared::signing_key_65  [_RNvNtC6driver8prepared14signing_key_65]
+     differs (displacement only): driver[0]::prepared::signing_key_87  [_RNvNtC6driver8prepared14signing_key_87]
+     differs (displacement only): driver[0]::prepared::prepare_sk_1x1_44  [_RNvNtC6driver8prepared17prepare_sk_1x1_44]
+     differs (displacement only): driver[0]::prepared::prepare_sk_1x1_65  [_RNvNtC6driver8prepared17prepare_sk_1x1_65]
+     differs (displacement only): driver[0]::prepared::census_sign_prepared_44  [_RNvNtC6driver8prepared23census_sign_prepared_44]
+     differs (displacement only): driver[0]::prepared::control_prepared_index_44  [_RNvNtC6driver8prepared25control_prepared_index_44]
+     differs (displacement only): driver[0]::prepared::control_prepared_branch_44  [_RNvNtC6driver8prepared26control_prepared_branch_44]
+     differs (displacement only): driver[0]::sampling::sample_in_ball  [_RNvNtC6driver8sampling14sample_in_ball]
+     differs (displacement only): driver[0]::sampling::rej_bounded_poly  [_RNvNtC6driver8sampling16rej_bounded_poly]
+   CELL CODE DIFFERS: 140
+== x86_64-nearcore (x86_64-unknown-linux-gnu, build nearcore)
+   fin                       123fe315f3b59c557127347358e2104e0bc81976d3a6e6d1db03a5f3065135b7  
+   nob                       83bb7ab952fc235a8bfab72b0e94f2d26abd6f2ad2d44496f3572c3f44beaacd  
+   functions 178 / 178: identical 178, differ 0, only in fin 0, only in nob 0
+   of the 0 that differ: 0 in displacements only, 0 in code
+   CELL CODE SAME: every function identical after masking (the bytes differ elsewhere: debug info, data)
+== x86_64-nearcore-novec (x86_64-unknown-linux-gnu, build nearcore-novec)
+   fin                       c09f99645dd15c4f400c845216b6a8d08f69c1def794a54a5aa4e5e8202c7ccc  
+   nob                       6b80d1136c6d0c39c5ffd8fdcc4bf7993d18d373583ff43658458eccad896b11  
+   functions 178 / 178: identical 178, differ 0, only in fin 0, only in nob 0
+   of the 0 that differ: 0 in displacements only, 0 in code
+   CELL CODE SAME: every function identical after masking (the bytes differ elsewhere: debug info, data)
+== x86_64-nearcore-exact (x86_64-unknown-linux-gnu, build nearcore-exact)
+   fin                       d084dfb24992a74fc636ff0bba60b7375f86ab8ea04b5c89b3ff8225bb8ae409  
+   nob                       e7c9e4686eb7bf8e661f7aba0997ee946095a5f02fca7483c668ad71731d393b  
+   functions 184 / 184: identical 184, differ 0, only in fin 0, only in nob 0
+   of the 0 that differ: 0 in displacements only, 0 in code
+   CELL CODE SAME: every function identical after masking (the bytes differ elsewhere: debug info, data)
+== x86_64-nearcore-exact-novec (x86_64-unknown-linux-gnu, build nearcore-exact-novec)
+   fin                       b123255f0a28ff72e474c57d138f269b26f9878f772c246821189e3f8c0e057f  
+   nob                       4bdf63713aa215e392cab822d840468a613caefa4acf903cda87bc0434631855  
+   functions 184 / 184: identical 184, differ 0, only in fin 0, only in nob 0
+   of the 0 that differ: 0 in displacements only, 0 in code
+   CELL CODE SAME: every function identical after masking (the bytes differ elsewhere: debug info, data)
+== x86_64-avx2 (x86_64-unknown-linux-gnu, build avx2)
+   fin                       8b9c8cb8def4845056d5cdcafe92c6e143a690505885877f7d8cca06c3866fbf  
+   nob                       e6906b4a8918fd79a634670d642c40f7faa3c971f17598a6196107e7aea23cdb  
+   functions 226 / 226: identical 226, differ 0, only in fin 0, only in nob 0
+   of the 0 that differ: 0 in displacements only, 0 in code
+   CELL CODE SAME: every function identical after masking (the bytes differ elsewhere: debug info, data)
+== x86_64-nearcore-avx2 (x86_64-unknown-linux-gnu, build nearcore-avx2)
+   fin                       d2cef6462c03a09c4a8e09b003b9807645a39cc0c5a461437a80eb21635a11de  
+   nob                       96c90eeb296190a1dd115a82762458207516d29cd13f4a2eda746a7d7aaaa160  
+   functions 177 / 177: identical 177, differ 0, only in fin 0, only in nob 0
+   of the 0 that differ: 0 in displacements only, 0 in code
+   CELL CODE SAME: every function identical after masking (the bytes differ elsewhere: debug info, data)
+== aarch64-noneon (aarch64-unknown-linux-gnu, build aarch64-noneon)
+   fin                       d02d965fc62ccf97b242a90bc0adfc92aa3363fab5036daf5acf555f0f044fe3  
+   nob                       6dd6dfdf9566a7f10c84af0abf608b387017604219b0c02152b17ea404215b2f  
+   functions 227 / 227: identical 227, differ 0, only in fin 0, only in nob 0
+   of the 0 that differ: 0 in displacements only, 0 in code
+   CELL CODE SAME: every function identical after masking (the bytes differ elsewhere: debug info, data)
+== x86_64-default-zeroize (x86_64-unknown-linux-gnu, build default-zeroize)
+   fin                       2d7c16c19aa6991ebbfaf146bb01eaef16849e40069a273d547bd2fc29bb9916  
+   nob                       d23bf3ded9ef4ca788c76acc74a5c7be2c93c5552adc4b997ae842f1580f8309  
+   functions 323 / 323: identical 323, differ 0, only in fin 0, only in nob 0
+   of the 0 that differ: 0 in displacements only, 0 in code
+   CELL CODE SAME: every function identical after masking (the bytes differ elsewhere: debug info, data)
+== x86_64-nearcore-exact-novec-zeroize (x86_64-unknown-linux-gnu, build nearcore-exact-novec-zeroize)
+   fin                       04d58072e3513594eb346ce16ce8f9254f94cf754d3c4ecd64d597cb3eb73c3d  
+   nob                       db3dcf0b1ba977c6a44d9a67a4f17352a0d2556b2147e23779b4d191e0218655  
+   functions 245 / 245: identical 245, differ 0, only in fin 0, only in nob 0
+   of the 0 that differ: 0 in displacements only, 0 in code
+   CELL CODE SAME: every function identical after masking (the bytes differ elsewhere: debug info, data)
+CELLS DONE (fin vs nob): 12 cells, 1 with a code difference or an error

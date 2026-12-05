@@ -1,0 +1,78 @@
+# bench label: xab-new-plain
+# build: opt-level=3 debug_assertions=false target_cpu_native_flag=[none]
+# cpu: AMD EPYC 9B14 (reported 2599.994 MHz)
+# cpus_allowed: 1
+# running on cpu: 1
+# loadavg: 2.98 2.98 3.21 3/814 2900068
+# steal jiffies: 0 of 594132818
+# measured core clock: 3.41 GHz (dependent add chain)
+# avx2: true
+# inputs: 256 messages of 64 bytes, empty ctx, 64 keygen seeds, one key pair per set; rounds=7 lat_passes=3
+ROW	label	set	op	impl	median_ns	mean_ns	min_ns	max_ns	call_p10	call_p50	call_p90	call_p99	rounds	reps	n
+ROW	xab-new-plain	44	keygen	ours	89037.4	89024.8	88958.2	89087.8	86950.0	88045.0	94170.0	100810.6	7	22	64
+ROW	xab-new-plain	44	keygen	aws-lc-rs	25076.9	25075.0	25051.2	25091.8	23694.0	24830.0	24997.0	32736.0	7	75	64
+ROW	xab-new-plain	44	sign-det	ours	489383.8	489439.1	489007.9	489864.8	178432.0	360500.0	963557.0	1821175.4	7	1	256
+ROW	xab-new-plain	44	sign-hedged	ours	464199.6	464208.8	464064.4	464302.3	178120.0	357875.0	791390.0	1812408.1	7	2	256
+ROW	xab-new-plain	44	verify	ours	76323.9	76329.1	76321.5	76344.7	75060.0	75260.0	80282.0	85413.3	7	7	256
+ROW	xab-new-plain	44	verify	ours+prepared-vk	25308.5	25309.6	25299.4	25327.2	24840.0	24960.5	25140.0	33593.1	7	19	256
+ROW	xab-new-plain	44	verify	aws-lc-rs	23548.6	23541.8	23517.0	23566.1	23030.0	23180.0	23440.0	31402.5	7	20	256
+ROW	xab-new-plain	44	verifying-key	ours+verifying-key	50936.1	50934.6	50918.3	50949.8	50160.0	50230.0	53693.0	58671.7	7	10	256
+# steal jiffies during run: 0 of 70198
+# loadavg at end: 2.98 2.98 3.21 3/814 2900068
+# measured core clock at end: 3.41 GHz
+ROW	xab-new-plain	44	pk-from-sk	ours	53816.9	53811.0	53763.0	53840.7	52700.0	52930.0	55045.0	61199.9	7	140	16
+ROW	xab-new-plain	44	signing-key	ours	37122.2	37126.0	37112.7	37141.1	36520.0	36580.0	36890.0	45611.7	7	201	16
+ROW	xab-new-plain	44	keygen	aws-lc-rs-x	25381.6	25386.0	25372.9	25402.2	24768.0	25150.0	25240.0	35662.9	7	74	64
+ROW	xab-new-plain	44	verify	aws-lc-rs-x	23917.0	23916.3	23908.5	23926.5	23480.0	23650.0	23890.0	32440.0	7	20	256
+# bench label: xab-new-plain
+# build: opt-level=3 debug_assertions=false target_cpu_native_flag=[none]
+# cpu: AMD EPYC 9B14 (reported 2599.994 MHz)
+# cpus_allowed: 1
+# running on cpu: 1
+# loadavg: 2.99 2.98 3.20 3/814 2900098
+# steal jiffies: 0 of 594266827
+# measured core clock: 3.41 GHz (dependent add chain)
+# avx2: true
+# inputs: 256 messages of 64 bytes, empty ctx, 64 keygen seeds, one key pair per set; rounds=7 lat_passes=3
+ROW	label	set	op	impl	median_ns	mean_ns	min_ns	max_ns	call_p10	call_p50	call_p90	call_p99	rounds	reps	n
+ROW	xab-new-plain	65	keygen	ours	182474.4	182539.5	182405.6	182832.8	179241.0	180300.0	188066.0	190450.6	7	11	64
+ROW	xab-new-plain	65	keygen	aws-lc-rs	43144.7	43148.2	43119.6	43173.8	42360.0	42480.0	42793.0	51252.1	7	44	64
+ROW	xab-new-plain	65	sign-det	ours	787354.6	787344.1	787235.0	787481.5	274810.0	636880.0	1481361.0	2854745.1	7	1	256
+ROW	xab-new-plain	65	sign-hedged	ours	762914.1	762948.3	762744.7	763495.2	277511.0	529305.0	1509935.0	2857923.6	7	1	256
+ROW	xab-new-plain	65	verify	ours	114910.9	114911.2	114861.9	114983.5	113040.0	113250.0	120886.0	124983.4	7	5	256
+ROW	xab-new-plain	65	verify	ours+prepared-vk	32793.7	32796.0	32781.4	32812.5	32200.0	32340.0	32560.0	41409.8	7	15	256
+ROW	xab-new-plain	65	verify	aws-lc-rs	38070.4	38065.0	38043.3	38075.2	37380.0	37460.0	38066.0	46522.6	7	13	256
+ROW	xab-new-plain	65	verifying-key	ours+verifying-key	82796.5	82787.4	82759.3	82808.0	81500.0	81620.0	86966.0	95481.7	7	6	256
+# steal jiffies during run: 0 of 77760
+# loadavg at end: 2.99 2.98 3.20 3/814 2900098
+# measured core clock at end: 3.40 GHz
+ROW	xab-new-plain	65	pk-from-sk	ours	98799.8	98798.6	98730.7	98915.4	96877.0	97425.0	102979.0	106204.8	7	76	16
+ROW	xab-new-plain	65	signing-key	ours	65153.0	65164.4	65030.8	65322.0	63384.0	64090.0	69139.0	73279.2	7	116	16
+ROW	xab-new-plain	65	keygen	aws-lc-rs-x	43477.6	43470.6	43432.1	43499.4	42700.0	42815.0	43892.0	51504.5	7	44	64
+ROW	xab-new-plain	65	verify	aws-lc-rs-x	38030.9	38034.7	38006.7	38080.1	37330.0	37420.0	38336.0	47322.7	7	13	256
+# bench label: xab-new-plain
+# build: opt-level=3 debug_assertions=false target_cpu_native_flag=[none]
+# cpu: AMD EPYC 9B14 (reported 2599.994 MHz)
+# cpus_allowed: 1
+# running on cpu: 1
+# loadavg: 2.99 2.98 3.20 3/814 2900128
+# steal jiffies: 0 of 594409226
+# measured core clock: 3.41 GHz (dependent add chain)
+# avx2: true
+# inputs: 256 messages of 64 bytes, empty ctx, 64 keygen seeds, one key pair per set; rounds=7 lat_passes=3
+ROW	label	set	op	impl	median_ns	mean_ns	min_ns	max_ns	call_p10	call_p50	call_p90	call_p99	rounds	reps	n
+ROW	xab-new-plain	87	keygen	ours	242183.8	242178.2	242087.6	242301.7	237912.0	240035.0	248425.0	257707.3	7	8	64
+ROW	xab-new-plain	87	keygen	aws-lc-rs	65718.1	65718.9	65709.3	65736.7	63781.0	64900.0	69715.0	73444.2	7	29	64
+ROW	xab-new-plain	87	sign-det	ours	961551.7	961555.6	961189.1	961846.2	409185.0	766454.5	1651435.0	3584370.5	7	1	256
+ROW	xab-new-plain	87	sign-hedged	ours	854710.4	854712.4	854509.8	854917.6	405325.0	595650.0	1488939.0	3057431.7	7	1	256
+ROW	xab-new-plain	87	verify	ours	187725.6	187725.1	187694.1	187739.1	184820.0	185240.0	193371.0	201229.3	7	3	256
+ROW	xab-new-plain	87	verify	ours+prepared-vk	44430.6	44430.5	44423.6	44434.6	43650.0	43840.0	44783.0	53263.2	7	11	256
+ROW	xab-new-plain	87	verify	aws-lc-rs	58226.2	58249.5	58174.8	58398.5	57100.0	57270.0	62358.0	67525.6	7	9	256
+ROW	xab-new-plain	87	verifying-key	ours+verifying-key	144477.7	144519.2	144319.7	144689.0	142287.0	142480.0	149806.0	156004.4	7	4	256
+# steal jiffies during run: 0 of 85597
+# loadavg at end: 2.99 2.98 3.19 3/814 2900128
+# measured core clock at end: 3.40 GHz
+ROW	xab-new-plain	87	pk-from-sk	ours	152792.5	152798.8	152738.0	152880.3	149801.0	151075.0	158181.0	164174.6	7	50	16
+ROW	xab-new-plain	87	signing-key	ours	104408.9	104419.8	104369.5	104493.8	102497.0	103045.0	110560.0	112523.0	7	72	16
+ROW	xab-new-plain	87	keygen	aws-lc-rs-x	67240.1	67239.7	67213.2	67263.6	65290.0	66380.0	71877.0	76795.9	7	28	64
+ROW	xab-new-plain	87	verify	aws-lc-rs-x	59149.2	59146.8	59092.4	59202.3	58010.0	58180.0	62979.0	72364.6	7	8	256

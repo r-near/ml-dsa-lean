@@ -6,8 +6,8 @@ then passes the result to `black_box` by mutable reference and calls `zeroize::z
 pointer. Its zeroed frame of N bytes overlays every frame the call left below that pointer.
 
 N must cover the call's stack depth. The depth is not a property of the source. With the same toolchain and profile it
-changes with codegen units, LTO and what else is linked. `sign_87` at opt-level 1, for example, uses 201 KB with one or two
-codegen units and 291 KB with four or more (x86_64 Linux, rustc 1.99.1, `depths.tsv`). It is 183 KB in release and 273 KB at
+changes with codegen units, LTO and what else is linked. `sign_87` at opt-level 1, for example, uses 202 KB with one codegen
+unit and 235 KB with eight or more (x86_64 Linux, rustc 1.99.1, `depths.tsv`). It is 206 KB in release and 273 KB at
 opt-level z. So N is the deepest depth measured over a matrix of builds, plus a margin, and every check below tests the
 table against builds.
 
@@ -62,4 +62,9 @@ build does not compile `src/api_cleared.rs`.
 Then rerun the checks with the new table. `--update` keeps, for each build and function, the deeper of the old and the new
 depth, so the table only grows and slack stays at least MARGIN for every build in `depths.tsv`. After a change to `src/` that
 moves stack use, start from an empty `depths.tsv` (its two header lines) and measure every build again, or the table keeps
-the depths of code that no longer exists; the current table was measured that way on c53ee71 (later, the merge 481ad85 changed only verify, which is not wrapped).
+the depths of code that no longer exists. The current table was measured that way on 2026-12-04, after the 4-way ExpandA in
+KeyGen, `pk_from_sk` and Sign's key half: every build with the previous table (pass 1), the table derived from that, then
+every build again with the new table (pass 2), merged the same way, which left the table unchanged. A painted depth can
+move with the table alone (aarch64 macOS `sign_87` at opt-level z: 273,359 bytes in pass 1, 207,808 in pass 2, with the table
+the only difference; not traced further); `depths.tsv` keeps the deeper. The logs are in `logs/` (`sweep-*-pass1.log`,
+`sweep-*-pass2.log`, `static-linux-pass*.log`, `lone-linux-pass*.log`).

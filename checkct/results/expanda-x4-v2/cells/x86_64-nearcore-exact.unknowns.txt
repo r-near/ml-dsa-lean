@@ -1,0 +1,290 @@
+
+driver::extra::compute_t_44  unknown
+   stat: pending paths                    0
+   stat: visited instructions (unrolled)  192485
+   stat: [checkct:info] 40152 / 40152 control flow checks pass
+   cut   0x235d90  vinsertps $0x68,%xmm10,%xmm14,%xmm14   [src/ntt.rs:110]   in driver::ntt::ntt_layer::<8, 16>
+
+driver::extra::compute_t_65  unknown
+   stat: pending paths                    0
+   stat: visited instructions (unrolled)  328115
+   stat: [checkct:info] 68618 / 68618 control flow checks pass
+   cut   0x235d90  vinsertps $0x68,%xmm10,%xmm14,%xmm14   [src/ntt.rs:110]   in driver::ntt::ntt_layer::<8, 16>
+
+driver::extra::matrix_vector_ntt_44  unknown
+   stat: pending paths                    0
+   stat: visited instructions (unrolled)  159965
+   stat: [checkct:info] 34022 / 34022 control flow checks pass
+   cut   0x206930  vblendvps %xmm1,%xmm13,%xmm14,%xmm1   [library/core/src/num/uint_macros.rs:2494]   in <u32>::wrapping_sub
+
+driver::extra::matrix_vector_ntt_65  unknown
+   stat: pending paths                    0
+   stat: visited instructions (unrolled)  281169
+   stat: [checkct:info] 59400 / 59400 control flow checks pass
+   cut   0x207200  vblendvps %xmm1,%xmm13,%xmm14,%xmm1   [library/core/src/num/uint_macros.rs:2494]   in <u32>::wrapping_sub
+
+driver::prepared::control_prepared_branch_44  unknown
+   stat: pending paths                    0
+   stat: visited instructions (unrolled)  85661
+   stat: [checkct:info] 22351 / 22351 control flow checks pass
+   cut   0x235d90  vinsertps $0x68,%xmm10,%xmm14,%xmm14   [src/ntt.rs:110]   in driver::ntt::ntt_layer::<8, 16>
+
+driver::prepared::control_prepared_index_44  unknown
+   stat: pending paths                    0
+   stat: visited instructions (unrolled)  85683
+   stat: [checkct:info] 22359 / 22359 control flow checks pass
+   cut   0x235d90  vinsertps $0x68,%xmm10,%xmm14,%xmm14   [src/ntt.rs:110]   in driver::ntt::ntt_layer::<8, 16>
+
+driver::prepared::prepare_sk_1x1_44  unknown
+   stat: pending paths                    0
+   stat: visited instructions (unrolled)  40725
+   stat: [checkct:info] 9774 / 9774 control flow checks pass
+   cut   0x235d90  vinsertps $0x68,%xmm10,%xmm14,%xmm14   [src/ntt.rs:110]   in driver::ntt::ntt_layer::<8, 16>
+
+driver::prepared::prepare_sk_1x1_65  unknown
+   stat: pending paths                    1
+   stat: visited instructions (unrolled)  49510
+   stat: [checkct:info] 13214 / 13214 control flow checks pass
+
+driver::prepared::prepare_sk_44  unknown
+   stat: pending paths                    1
+   stat: visited instructions (unrolled)  84536
+   stat: [checkct:info] 22369 / 22369 control flow checks pass
+
+driver::prepared::prepare_sk_65  unknown
+   stat: pending paths                    0
+   stat: visited instructions (unrolled)  127055
+   stat: [checkct:info] 34056 / 34056 control flow checks pass
+   cut   0x235d90  vinsertps $0x68,%xmm10,%xmm14,%xmm14   [src/ntt.rs:110]   in driver::ntt::ntt_layer::<8, 16>
+
+driver::prepared::prepare_sk_87  unknown
+   stat: pending paths                    0
+   stat: visited instructions (unrolled)  164909
+   stat: [checkct:info] 46236 / 46236 control flow checks pass
+   cut   0x235d90  vinsertps $0x68,%xmm10,%xmm14,%xmm14   [src/ntt.rs:110]   in driver::ntt::ntt_layer::<8, 16>
+
+driver::prepared::signing_key_44  unknown
+   stat: pending paths                    1
+   stat: visited instructions (unrolled)  84536
+   stat: [checkct:info] 22369 / 22369 control flow checks pass
+
+driver::prepared::signing_key_65  unknown
+   stat: pending paths                    0
+   stat: visited instructions (unrolled)  127059
+   stat: [checkct:info] 34057 / 34057 control flow checks pass
+   cut   0x235d90  vinsertps $0x68,%xmm10,%xmm14,%xmm14   [src/ntt.rs:110]   in driver::ntt::ntt_layer::<8, 16>
+
+driver::prepared::signing_key_87  unknown
+   stat: pending paths                    0
+   stat: visited instructions (unrolled)  164913
+   stat: [checkct:info] 46237 / 46237 control flow checks pass
+   cut   0x235d90  vinsertps $0x68,%xmm10,%xmm14,%xmm14   [src/ntt.rs:110]   in driver::ntt::ntt_layer::<8, 16>
+
+driver::probes::bit_pack_13  secure
+   stat: pending paths                    0
+   stat: visited instructions (unrolled)  14801
+   stat: [checkct:info] 2676 / 2676 control flow checks pass
+
+driver::probes::bit_pack_18  secure
+   stat: pending paths                    0
+   stat: visited instructions (unrolled)  16081
+   stat: [checkct:info] 2996 / 2996 control flow checks pass
+
+driver::probes::bit_pack_20  secure
+   stat: pending paths                    0
+   stat: visited instructions (unrolled)  16593
+   stat: [checkct:info] 3124 / 3124 control flow checks pass
+
+driver::probes::bit_pack_3  secure
+   stat: pending paths                    0
+   stat: visited instructions (unrolled)  11729
+   stat: [checkct:info] 2292 / 2292 control flow checks pass
+
+driver::probes::bit_pack_4  secure
+   stat: pending paths                    0
+   stat: visited instructions (unrolled)  12241
+   stat: [checkct:info] 2356 / 2356 control flow checks pass
+
+driver::probes::multiply_ntt  unknown
+   stat: pending paths                    0
+   stat: visited instructions (unrolled)  14376
+   stat: [checkct:info] 2963 / 2963 control flow checks pass
+   cut   0x25354d  vblendvps %xmm8,%xmm5,%xmm6,%xmm8   [library/core/src/num/uint_macros.rs:2494]   in <u32>::wrapping_sub
+
+driver::probes::ntt  unknown
+   stat: pending paths                    0
+   stat: visited instructions (unrolled)  11066
+   stat: [checkct:info] 1614 / 1614 control flow checks pass
+   cut   0x235d90  vinsertps $0x68,%xmm10,%xmm14,%xmm14   [src/ntt.rs:110]   in driver::ntt::ntt_layer::<8, 16>
+
+driver::probes::ntt_inverse  unknown
+   stat: pending paths                    0
+   stat: visited instructions (unrolled)  10153
+   stat: [checkct:info] 1598 / 1598 control flow checks pass
+   cut   0x236d99  vblendps $0xf0,%ymm7,%ymm13,%ymm6   [src/ntt.rs:129]   in driver::ntt::ntt_inverse_layer::<4, 32>
+
+driver::probes::sk_decode_44  secure
+   stat: pending paths                    0
+   stat: visited instructions (unrolled)  79641
+   stat: [checkct:info] 20257 / 20257 control flow checks pass
+
+driver::probes::sk_decode_65  secure
+   stat: pending paths                    0
+   stat: visited instructions (unrolled)  118810
+   stat: [checkct:info] 29783 / 29783 control flow checks pass
+
+driver::probes::sk_decode_87  secure
+   stat: pending paths                    0
+   stat: visited instructions (unrolled)  153062
+   stat: [checkct:info] 38406 / 38406 control flow checks pass
+
+driver::probes::sk_encode_44  secure
+   stat: pending paths                    0
+   stat: visited instructions (unrolled)  161290
+   stat: [checkct:info] 32858 / 32858 control flow checks pass
+
+driver::probes::sk_encode_65  secure
+   stat: pending paths                    0
+   stat: visited instructions (unrolled)  234708
+   stat: [checkct:info] 46963 / 46963 control flow checks pass
+
+driver::probes::sk_encode_87  secure
+   stat: pending paths                    0
+   stat: visited instructions (unrolled)  309078
+   stat: [checkct:info] 62213 / 62213 control flow checks pass
+
+driver::signing::hint_step_44  unknown
+   stat: pending paths                    0
+   stat: visited instructions (unrolled)  67667
+   stat: [checkct:info] 15609 / 15609 control flow checks pass
+   cut   0x207ce1  vblendvps %xmm2,%xmm14,%xmm0,%xmm2   [library/core/src/num/uint_macros.rs:2494]   in <u32>::wrapping_sub
+
+driver::signing::hint_step_65  unknown
+   stat: pending paths                    0
+   stat: visited instructions (unrolled)  97619
+   stat: [checkct:info] 22881 / 22881 control flow checks pass
+   cut   0x2083a1  vblendvps %xmm2,%xmm14,%xmm0,%xmm2   [library/core/src/num/uint_macros.rs:2494]   in <u32>::wrapping_sub
+
+driver::signing::hint_step_87  unknown
+   stat: pending paths                    0
+   stat: visited instructions (unrolled)  127595
+   stat: [checkct:info] 30162 / 30162 control flow checks pass
+   cut   0x208da1  vblendvps %xmm2,%xmm14,%xmm0,%xmm2   [library/core/src/num/uint_macros.rs:2494]   in <u32>::wrapping_sub
+
+driver::signing::response_44  unknown
+   stat: pending paths                    0
+   stat: visited instructions (unrolled)  127938
+   stat: [checkct:info] 30322 / 30322 control flow checks pass
+   cut   0x207ce1  vblendvps %xmm2,%xmm14,%xmm0,%xmm2   [library/core/src/num/uint_macros.rs:2494]   in <u32>::wrapping_sub
+
+driver::signing::response_65  unknown
+   stat: pending paths                    0
+   stat: visited instructions (unrolled)  172055
+   stat: [checkct:info] 40489 / 40489 control flow checks pass
+   cut   0x258b4f  vblendvps %xmm2,%xmm9,%xmm0,%xmm2   [library/core/src/num/uint_macros.rs:2494]   in <u32>::wrapping_sub
+
+driver::signing::response_87  unknown
+   stat: pending paths                    0
+   stat: visited instructions (unrolled)  231851
+   stat: [checkct:info] 54910 / 54910 control flow checks pass
+   cut   0x259c6f  vblendvps %xmm2,%xmm9,%xmm0,%xmm2   [library/core/src/num/uint_macros.rs:2494]   in <u32>::wrapping_sub
+
+driver::split::split_prepare_sk_44_col  unknown
+   stat: pending paths                    0
+   stat: visited instructions (unrolled)  84801
+   stat: [checkct:info] 18824 / 18824 control flow checks pass
+   cut   0x235d90  vinsertps $0x68,%xmm10,%xmm14,%xmm14   [src/ntt.rs:110]   in driver::ntt::ntt_layer::<8, 16>
+
+driver::split::split_prepare_sk_44_row  unknown
+   stat: pending paths                    0
+   stat: visited instructions (unrolled)  51334
+   stat: [checkct:info] 12840 / 12840 control flow checks pass
+   cut   0x235d90  vinsertps $0x68,%xmm10,%xmm14,%xmm14   [src/ntt.rs:110]   in driver::ntt::ntt_layer::<8, 16>
+
+driver::split::split_prepare_sk_65_col  unknown
+   stat: pending paths                    0
+   stat: visited instructions (unrolled)  132344
+   stat: [checkct:info] 29255 / 29255 control flow checks pass
+   cut   0x235d90  vinsertps $0x68,%xmm10,%xmm14,%xmm14   [src/ntt.rs:110]   in driver::ntt::ntt_layer::<8, 16>
+
+driver::split::split_prepare_sk_65_row  unknown
+   stat: pending paths                    0
+   stat: visited instructions (unrolled)  66381
+   stat: [checkct:info] 17485 / 17485 control flow checks pass
+   cut   0x235d90  vinsertps $0x68,%xmm10,%xmm14,%xmm14   [src/ntt.rs:110]   in driver::ntt::ntt_layer::<8, 16>
+
+driver::split::split_prepare_sk_87_2x1  unknown
+   stat: pending paths                    0
+   stat: visited instructions (unrolled)  67878
+   stat: [checkct:info] 17788 / 17788 control flow checks pass
+   cut   0x235d90  vinsertps $0x68,%xmm10,%xmm14,%xmm14   [src/ntt.rs:110]   in driver::ntt::ntt_layer::<8, 16>
+
+driver::split::split_prepare_sk_87_4x1  unknown
+   stat: pending paths                    0
+   stat: visited instructions (unrolled)  99403
+   stat: [checkct:info] 24080 / 24080 control flow checks pass
+   cut   0x235d90  vinsertps $0x68,%xmm10,%xmm14,%xmm14   [src/ntt.rs:110]   in driver::ntt::ntt_layer::<8, 16>
+
+driver::split::split_prepare_sk_87_6x1  unknown
+   stat: pending paths                    0
+   stat: visited instructions (unrolled)  135282
+   stat: [checkct:info] 30751 / 30751 control flow checks pass
+   cut   0x235d90  vinsertps $0x68,%xmm10,%xmm14,%xmm14   [src/ntt.rs:110]   in driver::ntt::ntt_layer::<8, 16>
+
+driver::split::split_prepare_sk_87_7x1  unknown
+   stat: pending paths                    0
+   stat: visited instructions (unrolled)  139961
+   stat: [checkct:info] 31932 / 31932 control flow checks pass
+   cut   0x235d90  vinsertps $0x68,%xmm10,%xmm14,%xmm14   [src/ntt.rs:110]   in driver::ntt::ntt_layer::<8, 16>
+
+driver::split::split_prepare_sk_87_col  unknown
+   stat: pending paths                    0
+   stat: visited instructions (unrolled)  154327
+   stat: [checkct:info] 34767 / 34767 control flow checks pass
+   cut   0x235d90  vinsertps $0x68,%xmm10,%xmm14,%xmm14   [src/ntt.rs:110]   in driver::ntt::ntt_layer::<8, 16>
+
+driver::split::split_prepare_sk_87_row  unknown
+   stat: pending paths                    0
+   stat: visited instructions (unrolled)  78885
+   stat: [checkct:info] 21528 / 21528 control flow checks pass
+   cut   0x235d90  vinsertps $0x68,%xmm10,%xmm14,%xmm14   [src/ntt.rs:110]   in driver::ntt::ntt_layer::<8, 16>
+
+driver::split::split_vec_power2round_6  secure
+   stat: pending paths                    0
+   stat: visited instructions (unrolled)  61460
+   stat: [checkct:info] 20799 / 20799 control flow checks pass
+
+driver::split::split_vec_power2round_7  secure
+   stat: pending paths                    0
+   stat: visited instructions (unrolled)  72062
+   stat: [checkct:info] 24585 / 24585 control flow checks pass
+
+driver::split::split_vec_power2round_8_hi  secure
+   stat: pending paths                    0
+   stat: visited instructions (unrolled)  73650
+   stat: [checkct:info] 23782 / 23782 control flow checks pass
+
+driver::split::split_vec_power2round_8_lo  secure
+   stat: pending paths                    0
+   stat: visited instructions (unrolled)  73393
+   stat: [checkct:info] 23526 / 23526 control flow checks pass
+
+driver::split::split_vec_power2round_8_q0  secure
+   stat: pending paths                    0
+   stat: visited instructions (unrolled)  69090
+   stat: [checkct:info] 21366 / 21366 control flow checks pass
+
+driver::split::split_vec_power2round_8_q1  secure
+   stat: pending paths                    0
+   stat: visited instructions (unrolled)  69346
+   stat: [checkct:info] 21622 / 21622 control flow checks pass
+
+driver::split::split_vec_power2round_8_q2  secure
+   stat: pending paths                    0
+   stat: visited instructions (unrolled)  69346
+   stat: [checkct:info] 21622 / 21622 control flow checks pass
+
+driver::split::split_vec_power2round_8_q3  secure
+   stat: pending paths                    0
+   stat: visited instructions (unrolled)  69218
+   stat: [checkct:info] 21494 / 21494 control flow checks pass

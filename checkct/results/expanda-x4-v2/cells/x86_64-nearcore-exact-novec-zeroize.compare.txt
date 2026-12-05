@@ -1,0 +1,121 @@
+VERDICT  expand_s_into_44: insecure -> error   (old: 4 5501 319/321; new:   )
+VERDICT  hint_step_65: secure -> error   (old: 0 461457 37782/37782; new:   )
+VERDICT  hint_step_87: secure -> error   (old: 0 609773 49131/49131; new:   )
+VERDICT  rej_bounded_poly_eta4: insecure -> error   (old: 8 5582 337/339; new:   )
+COUNTS   control_prepared_branch_44: insecure   old: 1 985807 87122/87123; new: 1 885502 58980/58981
+COUNTS   control_prepared_index_44: insecure   old: 0 991151 88867/88867; new: 0 890846 60725/60725
+COUNTS   prepare_sk_1x1_44: secure   old: 0 159633 18035/18035; new: 0 235600 17390/17390
+COUNTS   prepare_sk_1x1_65: secure   old: 0 169537 21475/21475; new: 0 245504 20830/20830
+COUNTS   prepare_sk_44: secure   old: 0 991141 88867/88867; new: 0 890836 60725/60725
+COUNTS   prepare_sk_65: secure   old: 0 1667277 148774/148774; new: 0 1544321 97597/97597
+COUNTS   prepare_sk_87: secure   old: 0 2788534 244027/244027; new: 0 2452026 145250/145250
+COUNTS   signing_key_44: secure   old: 0 1029576 123470/123470; new: 0 927723 93789/93789
+COUNTS   signing_key_65: secure   old: 0 1727746 203850/203850; new: 0 1599630 147543/147543
+COUNTS   signing_key_87: secure   old: 0 2884599 332791/332791; new: 0 2537771 223754/223754
+COUNTS   sk_is_well_formed_44: secure   old: 0 85886 19969/19969; new: 0 85372 19457/19457
+COUNTS   sk_is_well_formed_65: secure   old: 0 123169 28059/28059; new: 0 122141 27035/27035
+COUNTS   sk_is_well_formed_87: secure   old: 0 159428 35528/35528; new: 0 157865 33983/33983
+COUNTS   split_prepare_sk_44_col: secure   old: 0 484177 47284/47284; new: 0 459283 39700/39700
+COUNTS   split_prepare_sk_44_row: secure   old: 0 362963 35493/35493; new: 0 337931 27917/27917
+COUNTS   split_prepare_sk_65_col: secure   old: 0 719305 71347/71347; new: 0 737909 61672/61672
+COUNTS   split_prepare_sk_65_row: secure   old: 0 442297 44984/44984; new: 0 496878 38046/38046
+COUNTS   split_prepare_sk_87_2x1: secure   old: 0 280147 32604/32604; new: 0 322172 29648/29648
+COUNTS   split_prepare_sk_87_4x1: secure   old: 0 498779 52540/52540; new: 0 473885 44956/44956
+COUNTS   split_prepare_sk_87_6x1: secure   old: 0 722243 72843/72843; new: 0 740847 63168/63168
+COUNTS   split_prepare_sk_87_7x1: secure   old: 0 819876 80839/80839; new: 0 804565 68425/68425
+COUNTS   split_prepare_sk_87_col: secure   old: 0 927839 90480/90480; new: 0 877641 75328/75328
+COUNTS   split_prepare_sk_87_row: secure   old: 0 583611 58712/58712; new: 0 567340 46298/46298
+ONLY-OLD barrett_reduce: secure
+ONLY-OLD bit_pack_13: secure
+ONLY-OLD bit_pack_18: secure
+ONLY-OLD bit_pack_20: secure
+ONLY-OLD bit_pack_3: secure
+ONLY-OLD bit_pack_4: secure
+ONLY-OLD coeff_from_half_byte_eta2: secure
+ONLY-OLD coeff_from_half_byte_eta4: secure
+ONLY-OLD compute_t_1x1: secure
+ONLY-OLD compute_t_44: secure
+ONLY-OLD compute_t_65: secure
+ONLY-OLD compute_t_87: secure
+ONLY-OLD control_early_exit_44: insecure
+ONLY-OLD ct_lt_mask: secure
+ONLY-OLD ct_select: secure
+ONLY-OLD decompose_44: secure
+ONLY-OLD decompose_65_87: secure
+ONLY-OLD encode_sk_is_well_formed_44: secure
+ONLY-OLD encode_sk_is_well_formed_65: secure
+ONLY-OLD encode_sk_is_well_formed_87: secure
+ONLY-OLD expand_mask_44: secure
+ONLY-OLD expand_mask_65: secure
+ONLY-OLD expand_mask_87: secure
+ONLY-OLD field_add: secure
+ONLY-OLD field_mont_reduce: secure
+ONLY-OLD field_mul_mont: secure
+ONLY-OLD field_mul_shoup: secure
+ONLY-OLD field_neg: secure
+ONLY-OLD field_small_reduce: secure
+ONLY-OLD field_sub: secure
+ONLY-OLD high_bits_44: secure
+ONLY-OLD high_bits_65_87: secure
+ONLY-OLD hint_step_1_44: secure
+ONLY-OLD hint_step_1_65: secure
+ONLY-OLD infinity_norm: secure
+ONLY-OLD keccak_f1600: secure
+ONLY-OLD keygen_seed_hash: secure
+ONLY-OLD low_bits_44: secure
+ONLY-OLD low_bits_65_87: secure
+ONLY-OLD make_hint_44: secure
+ONLY-OLD make_hint_65_87: secure
+ONLY-OLD matrix_vector_ntt_1x1: secure
+ONLY-OLD matrix_vector_ntt_44: secure
+ONLY-OLD matrix_vector_ntt_65: secure
+ONLY-OLD matrix_vector_ntt_87: secure
+ONLY-OLD multiply_ntt: secure
+ONLY-OLD ntt: secure
+ONLY-OLD ntt_inverse: secure
+ONLY-OLD ntt_vec_44: secure
+ONLY-OLD poly_power2round: secure
+ONLY-OLD power2round: secure
+ONLY-OLD response_1x1_44: secure
+ONLY-OLD response_1x1_65: secure
+ONLY-OLD response_44: secure
+ONLY-OLD response_65: secure
+ONLY-OLD scalar_vector_ntt_inverse_1: secure
+ONLY-OLD shake_wipe: secure
+ONLY-OLD sign_rho_pp_hash: secure
+ONLY-OLD sk_decode_44: secure
+ONLY-OLD sk_decode_65: secure
+ONLY-OLD sk_decode_87: secure
+ONLY-OLD sk_encode_44: secure
+ONLY-OLD sk_encode_65: secure
+ONLY-OLD sk_encode_87: secure
+ONLY-OLD split_compute_t_44_2x2: secure
+ONLY-OLD split_compute_t_44_col: secure
+ONLY-OLD split_compute_t_44_row: secure
+ONLY-OLD split_ntt_vec_into_1: secure
+ONLY-OLD split_ntt_vec_into_7: secure
+ONLY-OLD split_ntt_vec_into_8: secure
+ONLY-OLD split_vec_power2round_1: secure
+ONLY-OLD split_vec_power2round_2: secure
+ONLY-OLD split_vec_power2round_3: secure
+ONLY-OLD split_vec_power2round_5: secure
+ONLY-OLD split_vec_power2round_6: secure
+ONLY-OLD split_vec_power2round_7: secure
+ONLY-OLD split_vec_power2round_8_hi: secure
+ONLY-OLD split_vec_power2round_8_lo: secure
+ONLY-OLD split_vec_power2round_8_q0: secure
+ONLY-OLD split_vec_power2round_8_q1: secure
+ONLY-OLD split_vec_power2round_8_q2: secure
+ONLY-OLD split_vec_power2round_8_q3: secure
+ONLY-OLD vec_infinity_norm: secure
+ONLY-OLD vec_power2round_44: secure
+ONLY-OLD vec_power2round_87: secure
+ONLY-OLD vec_power2round_into_44: secure
+ONLY-OLD vec_power2round_into_65: secure
+ONLY-OLD vec_power2round_into_87: secure
+ONLY-OLD wipe_hint_8: secure
+ONLY-OLD wipe_poly: secure
+ONLY-OLD wipe_vec_8: secure
+ONLY-OLD zeroize_u8_66: secure
+ONLY-OLD zeroize_u8_8: secure
+39 probes in both: 12 identical in verdict and counts, 23 same verdict with different counts, 4 different verdict; only in old 93, only in new 0

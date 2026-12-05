@@ -1,0 +1,49 @@
+## submit expanda-v2-B-plain #1 (setup + build) 2026-12-04T18:22:45Z
+91d8c315bcce4b1a814db121fd349769b63481eb
+?? PR-BODY.md
+?? bench/results/2026-12-04-expanda-x4-v2/
+?? checkct/results/expanda-x4-v2/
+?? tools/stack/clear/logs/
+src/api_cleared.rs sha256 3665d24f7f2387ab550d6d376613185ee85547e648a89f55b2893db4b156952b
+## macOS build of both trees (xab.sh build in git archive copies of b3a6444 and HEAD; recorded afterwards) about 2026-12-04T18:45Z
+91d8c315bcce4b1a814db121fd349769b63481eb
+(the copies' src/ were checked against base-src.md5 / new-src.md5 before building; built without the macOS lock: builds only, no timing)
+## submit expanda-v2-B-plain #2 (timing, box.sh run2 12, tag f) 2026-12-04T18:31:41Z; box load 19.75 at 18:31, containers: expanda-v2-C-b-main-nearcore-avx2, expanda-v2-rv-nobarrier
+91d8c315bcce4b1a814db121fd349769b63481eb
+?? PR-BODY.md
+?? bench/results/2026-12-04-expanda-x4-v2/
+?? checkct/results/expanda-x4-v2/
+?? tools/stack/clear/logs/
+src/api_cleared.rs sha256 3665d24f7f2387ab550d6d376613185ee85547e648a89f55b2893db4b156952b
+## macOS timing passes 1-18 (run as 5 + 6 + 6 + 1 passes; xab.sh run, both trees from git archive b3a6444 / HEAD, src checked against base-src.md5 / new-src.md5) 2026-12-04T19:32:24Z; uptime before: load averages: 9.77 11.48 15.06
+91d8c315bcce4b1a814db121fd349769b63481eb
+?? PR-BODY.md
+?? bench/results/2026-12-04-expanda-x4-v2/
+?? checkct/results/expanda-x4-v2/
+?? tools/stack/clear/logs/
+src/api_cleared.rs sha256 3665d24f7f2387ab550d6d376613185ee85547e648a89f55b2893db4b156952b
+## submit expanda-v2-B-plain #3 (binary md5s, box.sh micro, box.sh stack) 2026-12-04T20:00:29Z
+91d8c315bcce4b1a814db121fd349769b63481eb
+?? PR-BODY.md
+?? bench/results/2026-12-04-expanda-x4-v2/
+?? checkct/results/expanda-x4-v2/
+?? tools/stack/clear/logs/
+src/api_cleared.rs sha256 3665d24f7f2387ab550d6d376613185ee85547e648a89f55b2893db4b156952b
+## macOS timing passes 19-30 (same binaries as passes 1-18) 2026-12-04T20:08:07Z; uptime before: load averages: 9.64 5.48 6.80
+91d8c315bcce4b1a814db121fd349769b63481eb
+?? PR-BODY.md
+?? bench/results/2026-12-04-expanda-x4-v2/
+?? checkct/results/expanda-x4-v2/
+?? tools/stack/clear/logs/
+src/api_cleared.rs sha256 3665d24f7f2387ab550d6d376613185ee85547e648a89f55b2893db4b156952b
+## submit expanda-v2-B-plain #4 (box.sh checkbase: $W/base against base-src.md5, binaries against linux/md5.txt) 2026-12-04T20:35:09Z
+91d8c315bcce4b1a814db121fd349769b63481eb
+ M src/api_cleared.rs
+ M tools/stack/README.md
+ M tools/stack/clear/bounds.md
+ M tools/stack/clear/depths.tsv
+?? PR-BODY.md
+?? bench/results/2026-12-04-expanda-x4-v2/
+?? checkct/results/expanda-x4-v2/
+?? tools/stack/clear/logs/
+src/api_cleared.rs sha256 54829c6f2087214ab8d359d566393aae0028c76c3b9783f755afcd4c1bea731e (modified by S; not compiled in any build here)

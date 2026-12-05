@@ -1,0 +1,28 @@
+SAME   control_early_exit_44: insecure -> insecure
+SAME   control_prepared_branch_44: insecure -> insecure
+SAME   control_prepared_index_44: insecure -> insecure
+SAME   ct_lt_mask: insecure -> insecure
+MOVED  prepare_sk_44: unknown -> secure
+        base: (none)
+        new:  (none)
+MOVED  prepare_sk_65: unknown -> secure
+        base: (none)
+        new:  (none)
+MOVED  prepare_sk_87: unknown -> secure
+        base: (none)
+        new:  (none)
+SAME   rej_bounded_poly_eta2: insecure -> insecure
+SAME   rej_bounded_poly_eta4: insecure -> insecure
+MOVED  split_vec_power2round_5: unknown -> secure
+        base: (none)
+        new:  (none)
+MOVED  split_vec_power2round_6: unknown -> secure
+        base: (none)
+        new:  (none)
+MOVED  split_vec_power2round_7: unknown -> secure
+        base: (none)
+        new:  (none)
+MOVED  vec_power2round_87: unknown -> secure
+        base: (none)
+        new:  (none)
+SITES: 13 probes not secure in one of the tables, 7 MOVED (a different verdict, or sites beyond line numbers)

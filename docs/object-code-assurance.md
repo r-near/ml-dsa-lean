@@ -277,7 +277,10 @@ What the runs cannot cover:
   probes of the zeroize-only code added (`checkct/results/zeroize-probes-40a875f/`), and again at b53758e, the source with the
   wipes of `docs/assurance.md` 1.9 and the stack-clearing `api` wrappers (`checkct/results/zeroize-stack-b53758e/`), and at
   c53ee71, which adds an optimization barrier to each wipe (`checkct/results/zeroize-stack-c53ee71/`), with no verdict change; the merge
-  of verify's change at 481ad85 leaves the code and data of both cells' drivers unchanged (`checkct/results/zeroize-verify-mont-481ad85/`). Those probes are compiled only into the
+  of verify's change at 481ad85 leaves the code and data of both cells' drivers unchanged (`checkct/results/zeroize-verify-mont-481ad85/`). With the 4-way ExpandA (aa6d889) both cells' changed probes and the whole-function probes were rerun on the final source
+  (`checkct/results/expanda-x4-v2/`): 122/11 of 133 and 121/11 of 132 again, no verdict changed; whole KeyGen now stops at the
+  4-way sampler's store of an accepted candidate (`sampling.rs:104`) instead of the scalar sampler's branch, still on
+  ExpandA's public rho. Those probes are compiled only into the
   zeroize driver; the default-build drivers are identical, function by function, to those of 7b5485d (`checkct/compare-code.sh`
   and all ten default-build cells), so their verdicts stand. The new probes do change the code of existing probes in the
   zeroize drivers, so both cells were rerun: 119/11 of 130 (`default`) and 118/11 of 129 (`nearcore-exact-novec`, five
@@ -286,7 +289,8 @@ What the runs cannot cover:
   are secure in both cells. Whole `pk_from_sk` is secure for all three parameter sets under `nearcore-exact-novec`; under
   `default` it is `unknown`, cut at a `movmskps` in the vectorized t0 comparison. Three are insecure at one rejection test
   each, as expected, and BINSEC goes no further: `expand_s_into` at `rej_bounded_poly`'s test, as the `rej_bounded_poly_*`
-  probes; whole KeyGen at ExpandA's, whose rho is public in pk but derived from H(xi) inside KeyGen; and `sample_in_ball` at its
+  probes; whole KeyGen at ExpandA's acceptance of a candidate (with the 4-way sampler, the store index of an accepted candidate,
+  `checkct/results/expanda-x4-v2/`), whose rho is public in pk but derived from H(xi) inside KeyGen; and `sample_in_ball` at its
   accept test. For `sample_in_ball` the probe makes rho = c-tilde secret, as it is for a rejected Sign attempt, whose c-tilde
   is never published, so that test is a reported leak of an unpublished value, not a public branch. So the wipes at the end
   of the samplers, and the rho-indexed swap of `sample_in_ball`, have no verdict in context: the samplers' inlined wipes were
@@ -319,7 +323,11 @@ sweep tables in `checkct/README.md` that name those profiles are marked as histo
   **The latest full sweep is round 13's** (tree 1d8b5c5; `checkct/results/sweep-1d8b5c5/`, `docs/assurance-history.md` section 4, "Round 13 BINSEC sweep"). Since then, `src/` has changed beyond comments only in
   `zeroize`-gated code (1d104f4; b53758e and c53ee71, see the zeroize builds in section 3.3) and in verify's `src/verify.rs` and `src/verify_arith.rs` (fa5df5c, after which every cell's driver is byte-identical
   to the one before it, `checkct/results/verify-mont-fa5df5c/`; merged here at 481ad85, after which every cell's driver has the code and data of the c53ee71 one,
-  `checkct/results/zeroize-verify-mont-481ad85/`). At 7b5485d the driver of each of the sweep's ten default-build cells is identical, function by function, to the rebuilt 1d8b5c5 driver, and every rebuilt 1d8b5c5 driver has
+  `checkct/results/zeroize-verify-mont-481ad85/`). KeyGen, `pk_from_sk` and Sign's key half then moved to the 4-way ExpandA (aa6d889, with `small_reduce_barrier`, 8fe32a9).
+  `checkct/results/expanda-x4-v2/` compares each cell's driver with main's (b3a6444, with the 481ad85 hashes) and reruns
+  every probe whose call graph reaches changed code, and the zeroize and whole-function probes: in every cell each probe has
+  its earlier verdict or a better one (riscv32imac: 7 `unknown` → `secure`). The barrier changes no instruction outside
+  riscv32imac, where it keeps the `hint_step` / `response` verdicts (without it they are `unknown`). At 7b5485d the driver of each of the sweep's ten default-build cells is identical, function by function, to the rebuilt 1d8b5c5 driver, and every rebuilt 1d8b5c5 driver has
   the SHA-256 of the ELF the sweep analyzed. The two `ZEROIZE=1` cells were rerun (`checkct/results/sweep-7b5485d/`), and again at 40a875f with
   probes of the zeroize-only code, which leave the default-build drivers unchanged (`checkct/results/zeroize-probes-40a875f/`, section 3.3). The sweep covered every profile except the removed dispatch ones, on x86_64,
   thumbv7em, riscv32imac and AArch64 without NEON. The default-build code of the driver is identical to fv-p11's in every function on all three targets (`checkct/compare-code.sh`, an address-masked comparison, not a verdict; `ntt::dispatch` was restored in round 13),

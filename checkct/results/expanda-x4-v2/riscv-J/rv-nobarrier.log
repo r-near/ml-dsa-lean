@@ -1,0 +1,95 @@
+toolchain for PROFILE=default (checkct/rust-toolchain.toml: channel = "nightly-2026-10-06", RUSTC_BOOTSTRAP=unset):
+  rustc 1.101.0-nightly (ea137335b 2026-10-05)
+  binary: rustc
+  commit-hash: ea137335b78829b4514bf1b4c16302f74fab8581
+  commit-date: 2026-10-05
+  host: x86_64-unknown-linux-gnu
+  release: 1.101.0-nightly
+  LLVM version: 23.1.3
+x86_64 rustflags: (checkct/.cargo/config.toml); CARGO_PROFILE_RELEASE_*: 
+selected 6 probes
+done riscv32imac-unknown-none-elf driver::signing::hint_step_87 unknown
+done riscv32imac-unknown-none-elf driver::signing::hint_step_65 unknown
+done riscv32imac-unknown-none-elf driver::signing::response_65 unknown
+done riscv32imac-unknown-none-elf driver::signing::response_44 unknown
+done riscv32imac-unknown-none-elf driver::signing::response_87 unknown
+done riscv32imac-unknown-none-elf driver::signing::hint_step_44 unknown
+Summary:
+  driver  riscv32imac-unknown-none-elf  driver::signing::hint_step_44  unknown
+      sha256: elf 175fbb2b6248dc730afd2e396b77a803d7375f332985f3b8c139e33d1f5dfc39 script 54c4c69fdb3db87053d032a5cbd874cea40ad3b5cca6caa570283e88bf4361d4
+      stat: pending paths                    1
+      stat: branching points                 15708
+      stat: visited instructions (unrolled)  267938
+      stat: [checkct:info] 34231 / 34231 control flow checks pass
+      stat: [checkct:info] 47758 / 47758 memory access checks pass
+      stat: [checkct:info] 0 / 0 division checks pass
+      stat: - timeout has left (at least) 1 pending paths (-sse-timeout)
+      note: 1 [checkct:warning] Exploration is incomplete:
+      note: 1 [checkct:result] Program status is : unknown (3608.925)
+      note: 1              failed assertions                0
+      note: 1                unknown        0
+  driver  riscv32imac-unknown-none-elf  driver::signing::hint_step_65  unknown
+      sha256: elf 175fbb2b6248dc730afd2e396b77a803d7375f332985f3b8c139e33d1f5dfc39 script 53aec4d08954bfa29aca97add9009ac347dfd8e6a42b607bacdf5f295f794b85
+      stat: pending paths                    1
+      stat: branching points                 23554
+      stat: visited instructions (unrolled)  398154
+      stat: [checkct:info] 50302 / 50302 control flow checks pass
+      stat: [checkct:info] 71584 / 71584 memory access checks pass
+      stat: [checkct:info] 0 / 0 division checks pass
+      stat: - timeout has left (at least) 1 pending paths (-sse-timeout)
+      note: 1 [checkct:warning] Exploration is incomplete:
+      note: 1 [checkct:result] Program status is : unknown (3600.032)
+      note: 1              failed assertions                0
+      note: 1                unknown        0
+  driver  riscv32imac-unknown-none-elf  driver::signing::hint_step_87  unknown
+      sha256: elf 175fbb2b6248dc730afd2e396b77a803d7375f332985f3b8c139e33d1f5dfc39 script b26681c622847508f13878451c8b669208f924485793356fb484313fb6206ece
+      stat: pending paths                    1
+      stat: branching points                 31400
+      stat: visited instructions (unrolled)  528378
+      stat: [checkct:info] 66374 / 66374 control flow checks pass
+      stat: [checkct:info] 95418 / 95418 memory access checks pass
+      stat: [checkct:info] 0 / 0 division checks pass
+      stat: - timeout has left (at least) 1 pending paths (-sse-timeout)
+      note: 1 [checkct:warning] Exploration is incomplete:
+      note: 1 [checkct:result] Program status is : unknown (3600.033)
+      note: 1              failed assertions                0
+      note: 1                unknown        0
+  driver  riscv32imac-unknown-none-elf  driver::signing::response_44  unknown
+      sha256: elf 175fbb2b6248dc730afd2e396b77a803d7375f332985f3b8c139e33d1f5dfc39 script d06e6fe20bdd089b8aa07a31db400a3d3218fbc757beae5f598f38798a8fca08
+      stat: pending paths                    1
+      stat: branching points                 35529
+      stat: visited instructions (unrolled)  553323
+      stat: [checkct:info] 70527 / 70527 control flow checks pass
+      stat: [checkct:info] 102404 / 102404 memory access checks pass
+      stat: [checkct:info] 0 / 0 division checks pass
+      stat: - timeout has left (at least) 1 pending paths (-sse-timeout)
+      note: 1 [checkct:warning] Exploration is incomplete:
+      note: 1 [checkct:result] Program status is : unknown (3600.819)
+      note: 1              failed assertions                0
+      note: 1                unknown        0
+  driver  riscv32imac-unknown-none-elf  driver::signing::response_65  unknown
+      sha256: elf 175fbb2b6248dc730afd2e396b77a803d7375f332985f3b8c139e33d1f5dfc39 script da6bd1f0de967b359b8b76e1ef721fedfabc5fccd2d2378cde50c77cb3656b85
+      stat: pending paths                    1
+      stat: branching points                 48642
+      stat: visited instructions (unrolled)  755007
+      stat: [checkct:info] 95978 / 95978 control flow checks pass
+      stat: [checkct:info] 140009 / 140009 memory access checks pass
+      stat: [checkct:info] 0 / 0 division checks pass
+      stat: - timeout has left (at least) 1 pending paths (-sse-timeout)
+      note: 1 [checkct:warning] Exploration is incomplete:
+      note: 1 [checkct:result] Program status is : unknown (3600.034)
+      note: 1              failed assertions                0
+      note: 1                unknown        0
+  driver  riscv32imac-unknown-none-elf  driver::signing::response_87  unknown
+      sha256: elf 175fbb2b6248dc730afd2e396b77a803d7375f332985f3b8c139e33d1f5dfc39 script ca281566d95e48a3d5c121764ee7abc846b7bf128600117c679352f613b6f279
+      stat: pending paths                    1
+      stat: branching points                 66126
+      stat: visited instructions (unrolled)  1025477
+      stat: [checkct:info] 129914 / 129914 control flow checks pass
+      stat: [checkct:info] 190502 / 190502 memory access checks pass
+      stat: [checkct:info] 0 / 0 division checks pass
+      stat: - timeout has left (at least) 1 pending paths (-sse-timeout)
+      note: 1 [checkct:warning] Exploration is incomplete:
+      note: 1 [checkct:result] Program status is : unknown (3602.461)
+      note: 1              failed assertions                0
+      note: 1                unknown        0

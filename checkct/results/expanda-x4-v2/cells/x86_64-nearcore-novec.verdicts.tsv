@@ -1,0 +1,45 @@
+control_early_exit_44	insecure	0	76541	15799/15807	leak ja 0x22982d checkct/driver/src/extra.rs:221 driver::extra::control_early_exit_fn; leak ja 0x2298bd checkct/driver/src/extra.rs:221 driver::extra::control_early_exit_fn; leak ja 0x22994d checkct/driver/src/extra.rs:221 driver::extra::control_early_exit_fn
+encode_sk_is_well_formed_44	secure	0	91017	19462/19462	
+encode_sk_is_well_formed_65	secure	0	116690	23207/23207	
+encode_sk_is_well_formed_87	secure	0	144350	27379/27379	
+expand_mask_44	secure	0	177486	10312/10312	
+expand_mask_65	secure	0	225204	14013/14013	
+expand_mask_87	secure	0	315077	19551/19551	
+keygen_seed_hash	secure	0	7158	180/180	
+rej_bounded_poly_eta2	insecure	4	7213	296/298	leak jne 0x23fef3 src/sampling.rs:517 driver::sampling::coeff_from_half_byte; leak jne 0x23fefb src/sampling.rs:517 driver::sampling::coeff_from_half_byte
+rej_bounded_poly_eta4	insecure	11	7309	316/318	leak jbe 0x240023 src/sampling.rs:520 driver::sampling::coeff_from_half_byte; leak jbe 0x240028 src/sampling.rs:520 driver::sampling::coeff_from_half_byte
+sign_rho_pp_hash	secure	0	7589	302/302	
+sk_is_well_formed_44	secure	0	76710	14498/14498	
+sk_is_well_formed_65	secure	0	111399	21371/21371	
+sk_is_well_formed_87	secure	0	144351	27379/27379	
+control_prepared_branch_44	insecure	0	969904	49246/49247	leak jne 0x23fd33 checkct/driver/src/prepared.rs:76 driver::prepared::control_prepared_branch_fn
+control_prepared_index_44	insecure	0	969894	49245/49245	leak mov 0x23fc02 checkct/driver/src/prepared.rs:96 driver::prepared::control_prepared_index_fn
+prepare_sk_1x1_44	secure	0	259150	15405/15405	
+prepare_sk_1x1_65	secure	0	268926	18781/18781	
+prepare_sk_44	secure	0	973549	52864/52864	
+prepare_sk_65	secure	0	1767129	86161/86161	
+prepare_sk_87	secure	0	2853027	129509/129509	
+signing_key_44	secure	0	973549	52864/52864	
+signing_key_65	secure	0	1767133	86162/86162	
+signing_key_87	secure	0	2853031	129510/129510	
+bit_pack_13	secure	0	17490	2740/2740	
+bit_pack_18	secure	0	18770	3060/3060	
+bit_pack_20	secure	0	19282	3188/3188	
+bit_pack_3	secure	0	12882	2356/2356	
+bit_pack_4	secure	0	13650	2420/2420	
+sk_decode_44	secure	0	97175	21589/21589	
+sk_decode_65	secure	0	143691	31670/31670	
+sk_decode_87	secure	0	185879	40959/40959	
+sk_encode_44	secure	0	190613	34190/34190	
+sk_encode_65	secure	0	279038	48867/48867	
+sk_encode_87	secure	0	365609	64789/64789	
+split_prepare_sk_44_col	secure	0	462477	33871/33871	
+split_prepare_sk_44_row	secure	0	356693	24269/24269	
+split_prepare_sk_65_col	secure	0	756941	52064/52064	
+split_prepare_sk_65_row	secure	0	546119	33684/33684	
+split_prepare_sk_87_2x1	secure	0	341348	27008/27008	
+split_prepare_sk_87_4x1	secure	0	477079	39127/39127	
+split_prepare_sk_87_6x1	secure	0	760327	53784/53784	
+split_prepare_sk_87_7x1	secure	0	824729	59418/59418	
+split_prepare_sk_87_col	secure	0	891336	65060/65060	
+split_prepare_sk_87_row	secure	0	613652	40501/40501	

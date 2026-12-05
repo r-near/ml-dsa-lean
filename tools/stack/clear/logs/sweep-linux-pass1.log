@@ -1,0 +1,1027 @@
+################ painted dev (rustc 1.99.1 (58cf8f9c3 2026-10-13))
+command:  cargo  test   --features zeroize --test zeroize_stack
+ZSTACK-ROW x86_64-linux keygen_44 depth 85608 clear 98304 slack 12504 residue 0 top64 0 below 24 FAIL-ENVELOPE
+ZSTACK-ROW x86_64-linux keygen_65 depth 114424 clear 139264 slack 24648 residue 0 top64 0 below 24 OK
+ZSTACK-ROW x86_64-linux keygen_87 depth 156344 clear 208896 slack 52360 residue 0 top64 0 below 24 OK
+ZSTACK-ROW x86_64-linux sign_44 depth 129248 clear 151552 slack 22112 residue 0 top64 0 below 24 OK
+ZSTACK-ROW x86_64-linux sign_87 depth 244256 clear 311296 slack 66848 residue 0 top64 0 below 24 OK
+ZSTACK-ROW x86_64-linux sign_internal_44 depth 128416 clear 147456 slack 18848 residue 0 top64 0 below 24 OK
+ZSTACK-ROW x86_64-linux sign_65 depth 175567 clear 212992 slack 37233 residue 0 top64 0 below 24 OK
+ZSTACK-ROW x86_64-linux sign_internal_87 depth 243424 clear 311296 slack 67680 residue 0 top64 0 below 24 OK
+ZSTACK-ROW x86_64-linux signing_key_44 depth 172696 clear 204800 slack 31912 residue 0 top64 0 below 24 OK
+ZSTACK-ROW x86_64-linux sign_internal_65 depth 174752 clear 212992 slack 38048 residue 0 top64 0 below 24 OK
+ZSTACK-ROW x86_64-linux signing_key_87 depth 416360 clear 520192 slack 103640 residue 0 top64 0 below 24 OK
+ZSTACK-ROW x86_64-linux sign_prepared_44 depth 100256 clear 118784 slack 18336 residue 0 top64 0 below 24 OK
+ZSTACK-ROW x86_64-linux signing_key_65 depth 260776 clear 323584 slack 62616 residue 0 top64 0 below 24 OK
+ZSTACK-ROW x86_64-linux sign_prepared_87 depth 163040 clear 184320 slack 21088 residue 0 top64 0 below 24 OK
+ZSTACK-ROW x86_64-linux sign_internal_prepared_44 depth 99424 clear 118784 slack 19168 residue 0 top64 0 below 24 OK
+ZSTACK-ROW x86_64-linux sign_internal_prepared_87 depth 162208 clear 184320 slack 21920 residue 0 top64 0 below 24 OK
+ZSTACK-ROW x86_64-linux sk_is_well_formed_44 depth 3608 clear 28672 slack 24872 residue 0 top64 0 below 30 OK
+ZSTACK-ROW x86_64-linux sign_prepared_65 depth 127119 clear 147456 slack 20145 residue 0 top64 0 below 24 OK
+ZSTACK-ROW x86_64-linux sk_is_well_formed_87 depth 3608 clear 36864 slack 33064 residue 0 top64 0 below 24 OK
+ZSTACK-ROW x86_64-linux pk_from_sk_44 depth 86256 clear 102400 slack 15952 residue 0 top64 0 below 24 FAIL-ENVELOPE
+ZSTACK-ROW lines)
+ZSTACK-ROW x86_64-linux sign_internal_prepared_65 depth 126288 clear 147456 slack 20976 residue 0 top64 0 below 24 OK
+ZSTACK-ROW x86_64-linux pk_from_sk_87 depth 174832 clear 204800 slack 29776 residue 0 top64 0 below 24 OK
+ZSTACK-ROW x86_64-linux sk_is_well_formed_65 depth 3608 clear 32768 slack 28968 residue 0 top64 0 below 24 OK
+ZSTACK-ROW x86_64-linux pk_from_sk_65 depth 122352 clear 135168 slack 12624 residue 0 top64 0 below 24 FAIL-ENVELOPE
+ZSTACK-ROW lines)
+test result: FAILED. 3 passed; 2 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.64s
+error: test failed, to rerun pass `--test zeroize_stack`
+cell dev: 21 of 24 rows OK, cargo test exit 101
+################ painted dev-cgu1 (rustc 1.99.1 (58cf8f9c3 2026-10-13))
+command:  cargo  test  --config profile.dev.package."ml-dsa-lean".codegen-units=1 --features zeroize --test zeroize_stack
+ZSTACK-ROW x86_64-linux keygen_44 depth 85608 clear 98304 slack 12504 residue 0 top64 0 below 24 FAIL-ENVELOPE
+ZSTACK-ROW x86_64-linux keygen_65 depth 114424 clear 139264 slack 24648 residue 0 top64 0 below 24 OK
+ZSTACK-ROW x86_64-linux keygen_87 depth 156344 clear 208896 slack 52360 residue 0 top64 0 below 24 OK
+ZSTACK-ROW x86_64-linux sign_44 depth 129248 clear 151552 slack 22112 residue 0 top64 0 below 24 OK
+ZSTACK-ROW x86_64-linux sign_87 depth 244256 clear 311296 slack 66848 residue 0 top64 0 below 24 OK
+ZSTACK-ROW x86_64-linux sign_internal_44 depth 128416 clear 147456 slack 18848 residue 0 top64 0 below 24 OK
+ZSTACK-ROW x86_64-linux sign_65 depth 175567 clear 212992 slack 37233 residue 0 top64 0 below 24 OK
+ZSTACK-ROW x86_64-linux sign_internal_87 depth 243424 clear 311296 slack 67680 residue 0 top64 0 below 24 OK
+ZSTACK-ROW x86_64-linux signing_key_44 depth 172696 clear 204800 slack 31912 residue 0 top64 0 below 24 OK
+ZSTACK-ROW x86_64-linux sign_internal_65 depth 174752 clear 212992 slack 38048 residue 0 top64 0 below 24 OK
+ZSTACK-ROW x86_64-linux signing_key_87 depth 416360 clear 520192 slack 103640 residue 0 top64 0 below 24 OK
+ZSTACK-ROW x86_64-linux sign_prepared_44 depth 100256 clear 118784 slack 18336 residue 0 top64 0 below 24 OK
+ZSTACK-ROW x86_64-linux signing_key_65 depth 260776 clear 323584 slack 62616 residue 0 top64 0 below 24 OK
+ZSTACK-ROW x86_64-linux sign_prepared_87 depth 163040 clear 184320 slack 21088 residue 0 top64 0 below 24 OK
+ZSTACK-ROW x86_64-linux sign_internal_prepared_44 depth 99424 clear 118784 slack 19168 residue 0 top64 0 below 24 OK
+ZSTACK-ROW x86_64-linux sign_internal_prepared_87 depth 162208 clear 184320 slack 21920 residue 0 top64 0 below 24 OK
+ZSTACK-ROW x86_64-linux sk_is_well_formed_44 depth 3608 clear 28672 slack 24872 residue 0 top64 0 below 30 OK
+ZSTACK-ROW x86_64-linux sign_prepared_65 depth 127119 clear 147456 slack 20145 residue 0 top64 0 below 24 OK
+ZSTACK-ROW x86_64-linux sk_is_well_formed_87 depth 3608 clear 36864 slack 33064 residue 0 top64 0 below 24 OK
+ZSTACK-ROW x86_64-linux pk_from_sk_44 depth 86256 clear 102400 slack 15952 residue 0 top64 0 below 24 FAIL-ENVELOPE
+ZSTACK-ROW lines)
+ZSTACK-ROW x86_64-linux sign_internal_prepared_65 depth 126288 clear 147456 slack 20976 residue 0 top64 0 below 24 OK
+ZSTACK-ROW x86_64-linux pk_from_sk_87 depth 174832 clear 204800 slack 29776 residue 0 top64 0 below 24 OK
+ZSTACK-ROW x86_64-linux sk_is_well_formed_65 depth 3608 clear 32768 slack 28968 residue 0 top64 0 below 24 OK
+ZSTACK-ROW x86_64-linux pk_from_sk_65 depth 122352 clear 135168 slack 12624 residue 0 top64 0 below 24 FAIL-ENVELOPE
+ZSTACK-ROW lines)
+test result: FAILED. 3 passed; 2 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.64s
+error: test failed, to rerun pass `--test zeroize_stack`
+cell dev-cgu1: 21 of 24 rows OK, cargo test exit 101
+################ painted dev-cgu256 (rustc 1.99.1 (58cf8f9c3 2026-10-13))
+command:  cargo  test  --config profile.dev.package."ml-dsa-lean".codegen-units=256 --features zeroize --test zeroize_stack
+ZSTACK-ROW x86_64-linux keygen_44 depth 85608 clear 98304 slack 12504 residue 0 top64 0 below 24 FAIL-ENVELOPE
+ZSTACK-ROW x86_64-linux keygen_65 depth 114424 clear 139264 slack 24648 residue 0 top64 0 below 24 OK
+ZSTACK-ROW x86_64-linux keygen_87 depth 156344 clear 208896 slack 52360 residue 0 top64 0 below 24 OK
+ZSTACK-ROW x86_64-linux sign_44 depth 129248 clear 151552 slack 22112 residue 0 top64 0 below 24 OK
+ZSTACK-ROW x86_64-linux sign_87 depth 244256 clear 311296 slack 66848 residue 0 top64 0 below 24 OK
+ZSTACK-ROW x86_64-linux sign_internal_44 depth 128416 clear 147456 slack 18848 residue 0 top64 0 below 24 OK
+ZSTACK-ROW x86_64-linux sign_65 depth 175567 clear 212992 slack 37233 residue 0 top64 0 below 24 OK
+ZSTACK-ROW x86_64-linux sign_internal_87 depth 243424 clear 311296 slack 67680 residue 0 top64 0 below 24 OK
+ZSTACK-ROW x86_64-linux signing_key_44 depth 172696 clear 204800 slack 31912 residue 0 top64 0 below 24 OK
+ZSTACK-ROW x86_64-linux sign_internal_65 depth 174752 clear 212992 slack 38048 residue 0 top64 0 below 24 OK
+ZSTACK-ROW x86_64-linux signing_key_87 depth 416360 clear 520192 slack 103640 residue 0 top64 0 below 24 OK
+ZSTACK-ROW x86_64-linux sign_prepared_44 depth 100256 clear 118784 slack 18336 residue 0 top64 0 below 24 OK
+ZSTACK-ROW x86_64-linux signing_key_65 depth 260776 clear 323584 slack 62616 residue 0 top64 0 below 24 OK
+ZSTACK-ROW x86_64-linux sign_prepared_87 depth 163040 clear 184320 slack 21088 residue 0 top64 0 below 24 OK
+ZSTACK-ROW x86_64-linux sign_internal_prepared_44 depth 99424 clear 118784 slack 19168 residue 0 top64 0 below 24 OK
+ZSTACK-ROW x86_64-linux sk_is_well_formed_44 depth 3608 clear 28672 slack 24872 residue 0 top64 0 below 30 OK
+ZSTACK-ROW x86_64-linux sign_internal_prepared_87 depth 162208 clear 184320 slack 21920 residue 0 top64 0 below 24 OK
+ZSTACK-ROW x86_64-linux sign_prepared_65 depth 127119 clear 147456 slack 20145 residue 0 top64 0 below 24 OK
+ZSTACK-ROW x86_64-linux pk_from_sk_44 depth 86256 clear 102400 slack 15952 residue 0 top64 0 below 24 FAIL-ENVELOPE
+ZSTACK-ROW lines)
+ZSTACK-ROW x86_64-linux sk_is_well_formed_87 depth 3608 clear 36864 slack 33064 residue 0 top64 0 below 24 OK
+ZSTACK-ROW x86_64-linux sign_internal_prepared_65 depth 126288 clear 147456 slack 20976 residue 0 top64 0 below 24 OK
+ZSTACK-ROW x86_64-linux pk_from_sk_87 depth 174832 clear 204800 slack 29776 residue 0 top64 0 below 24 OK
+ZSTACK-ROW x86_64-linux sk_is_well_formed_65 depth 3608 clear 32768 slack 28968 residue 0 top64 0 below 24 OK
+ZSTACK-ROW x86_64-linux pk_from_sk_65 depth 122352 clear 135168 slack 12624 residue 0 top64 0 below 24 FAIL-ENVELOPE
+ZSTACK-ROW lines)
+test result: FAILED. 3 passed; 2 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.62s
+error: test failed, to rerun pass `--test zeroize_stack`
+cell dev-cgu256: 21 of 24 rows OK, cargo test exit 101
+################ painted dev-incr (rustc 1.99.1 (58cf8f9c3 2026-10-13))
+command: CARGO_INCREMENTAL=1 cargo  test   --features zeroize --test zeroize_stack
+ZSTACK-ROW x86_64-linux keygen_44 depth 85608 clear 98304 slack 12504 residue 0 top64 0 below 24 FAIL-ENVELOPE
+ZSTACK-ROW x86_64-linux keygen_65 depth 114424 clear 139264 slack 24648 residue 0 top64 0 below 24 OK
+ZSTACK-ROW x86_64-linux keygen_87 depth 156344 clear 208896 slack 52360 residue 0 top64 0 below 24 OK
+ZSTACK-ROW x86_64-linux sign_44 depth 129248 clear 151552 slack 22112 residue 0 top64 0 below 24 OK
+ZSTACK-ROW x86_64-linux sign_87 depth 244256 clear 311296 slack 66848 residue 0 top64 0 below 24 OK
+ZSTACK-ROW x86_64-linux sign_internal_44 depth 128416 clear 147456 slack 18848 residue 0 top64 0 below 24 OK
+ZSTACK-ROW x86_64-linux sign_65 depth 175567 clear 212992 slack 37233 residue 0 top64 0 below 24 OK
+ZSTACK-ROW x86_64-linux sign_internal_87 depth 243424 clear 311296 slack 67680 residue 0 top64 0 below 24 OK
+ZSTACK-ROW x86_64-linux signing_key_44 depth 172696 clear 204800 slack 31912 residue 0 top64 0 below 24 OK
+ZSTACK-ROW x86_64-linux signing_key_87 depth 416360 clear 520192 slack 103640 residue 0 top64 0 below 24 OK
+ZSTACK-ROW x86_64-linux sign_internal_65 depth 174752 clear 212992 slack 38048 residue 0 top64 0 below 24 OK
+ZSTACK-ROW x86_64-linux sign_prepared_44 depth 100256 clear 118784 slack 18336 residue 0 top64 0 below 24 OK
+ZSTACK-ROW x86_64-linux sign_prepared_87 depth 163040 clear 184320 slack 21088 residue 0 top64 0 below 24 OK
+ZSTACK-ROW x86_64-linux signing_key_65 depth 260776 clear 323584 slack 62616 residue 0 top64 0 below 24 OK
+ZSTACK-ROW x86_64-linux sign_internal_prepared_44 depth 99424 clear 118784 slack 19168 residue 0 top64 0 below 24 OK
+ZSTACK-ROW x86_64-linux sign_internal_prepared_87 depth 162208 clear 184320 slack 21920 residue 0 top64 0 below 24 OK
+ZSTACK-ROW x86_64-linux sk_is_well_formed_44 depth 3608 clear 28672 slack 24872 residue 0 top64 0 below 30 OK
+ZSTACK-ROW x86_64-linux sk_is_well_formed_87 depth 3608 clear 36864 slack 33064 residue 0 top64 0 below 24 OK
+ZSTACK-ROW x86_64-linux sign_prepared_65 depth 127119 clear 147456 slack 20145 residue 0 top64 0 below 24 OK
+ZSTACK-ROW x86_64-linux pk_from_sk_44 depth 86256 clear 102400 slack 15952 residue 0 top64 0 below 24 FAIL-ENVELOPE
+ZSTACK-ROW lines)
+ZSTACK-ROW x86_64-linux pk_from_sk_87 depth 174832 clear 204800 slack 29776 residue 0 top64 0 below 24 OK
+ZSTACK-ROW x86_64-linux sign_internal_prepared_65 depth 126288 clear 147456 slack 20976 residue 0 top64 0 below 24 OK
+ZSTACK-ROW x86_64-linux sk_is_well_formed_65 depth 3608 clear 32768 slack 28968 residue 0 top64 0 below 24 OK
+ZSTACK-ROW x86_64-linux pk_from_sk_65 depth 122352 clear 135168 slack 12624 residue 0 top64 0 below 24 FAIL-ENVELOPE
+ZSTACK-ROW lines)
+test result: FAILED. 3 passed; 2 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.65s
+error: test failed, to rerun pass `--test zeroize_stack`
+cell dev-incr: 21 of 24 rows OK, cargo test exit 101
+################ painted o0nd (rustc 1.99.1 (58cf8f9c3 2026-10-13))
+command:  cargo  test  --config profile.dev.package."ml-dsa-lean".debug-assertions=false --features zeroize --test zeroize_stack
+ZSTACK-ROW x86_64-linux keygen_44 depth 85608 clear 98304 slack 12504 residue 0 top64 0 below 24 FAIL-ENVELOPE
+ZSTACK-ROW x86_64-linux keygen_65 depth 114424 clear 139264 slack 24648 residue 0 top64 0 below 24 OK
+ZSTACK-ROW x86_64-linux keygen_87 depth 156344 clear 208896 slack 52360 residue 0 top64 0 below 24 OK
+ZSTACK-ROW x86_64-linux sign_44 depth 129248 clear 151552 slack 22112 residue 0 top64 0 below 24 OK
+ZSTACK-ROW x86_64-linux sign_87 depth 244256 clear 311296 slack 66848 residue 0 top64 0 below 24 OK
+ZSTACK-ROW x86_64-linux sign_internal_44 depth 128416 clear 147456 slack 18848 residue 0 top64 0 below 24 OK
+ZSTACK-ROW x86_64-linux sign_65 depth 175567 clear 212992 slack 37233 residue 0 top64 0 below 24 OK
+ZSTACK-ROW x86_64-linux sign_internal_87 depth 243424 clear 311296 slack 67680 residue 0 top64 0 below 24 OK
+ZSTACK-ROW x86_64-linux signing_key_44 depth 172696 clear 204800 slack 31912 residue 0 top64 0 below 24 OK
+ZSTACK-ROW x86_64-linux sign_internal_65 depth 174752 clear 212992 slack 38048 residue 0 top64 0 below 24 OK
+ZSTACK-ROW x86_64-linux signing_key_87 depth 416360 clear 520192 slack 103640 residue 0 top64 0 below 24 OK
+ZSTACK-ROW x86_64-linux sign_prepared_44 depth 100256 clear 118784 slack 18336 residue 0 top64 0 below 24 OK
+ZSTACK-ROW x86_64-linux signing_key_65 depth 260776 clear 323584 slack 62616 residue 0 top64 0 below 24 OK
+ZSTACK-ROW x86_64-linux sign_prepared_87 depth 163040 clear 184320 slack 21088 residue 0 top64 0 below 24 OK
+ZSTACK-ROW x86_64-linux sign_internal_prepared_44 depth 99424 clear 118784 slack 19168 residue 0 top64 0 below 24 OK
+ZSTACK-ROW x86_64-linux sign_internal_prepared_87 depth 162208 clear 184320 slack 21920 residue 0 top64 0 below 24 OK
+ZSTACK-ROW x86_64-linux sk_is_well_formed_44 depth 3608 clear 28672 slack 24872 residue 0 top64 0 below 30 OK
+ZSTACK-ROW x86_64-linux sign_prepared_65 depth 127119 clear 147456 slack 20145 residue 0 top64 0 below 24 OK
+ZSTACK-ROW x86_64-linux sk_is_well_formed_87 depth 3608 clear 36864 slack 33064 residue 0 top64 0 below 24 OK
+ZSTACK-ROW x86_64-linux pk_from_sk_44 depth 86256 clear 102400 slack 15952 residue 0 top64 0 below 24 FAIL-ENVELOPE
+ZSTACK-ROW lines)
+ZSTACK-ROW x86_64-linux sign_internal_prepared_65 depth 126288 clear 147456 slack 20976 residue 0 top64 0 below 24 OK
+ZSTACK-ROW x86_64-linux pk_from_sk_87 depth 174832 clear 204800 slack 29776 residue 0 top64 0 below 24 OK
+ZSTACK-ROW x86_64-linux sk_is_well_formed_65 depth 3608 clear 32768 slack 28968 residue 0 top64 0 below 24 OK
+ZSTACK-ROW x86_64-linux pk_from_sk_65 depth 122352 clear 135168 slack 12624 residue 0 top64 0 below 24 FAIL-ENVELOPE
+ZSTACK-ROW lines)
+test result: FAILED. 3 passed; 2 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.58s
+error: test failed, to rerun pass `--test zeroize_stack`
+cell o0nd: 21 of 24 rows OK, cargo test exit 101
+################ painted o1 (rustc 1.99.1 (58cf8f9c3 2026-10-13))
+command:  cargo  test  --config profile.dev.package."ml-dsa-lean".opt-level=1 --features zeroize --test zeroize_stack
+ZSTACK-ROW x86_64-linux keygen_44 depth 53088 clear 98304 slack 45024 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux keygen_65 depth 81856 clear 139264 slack 57216 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux keygen_87 depth 124320 clear 208896 slack 84384 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_87 depth 211248 clear 311296 slack 99856 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_44 depth 102592 clear 151552 slack 48768 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_65 depth 146544 clear 212992 slack 66256 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_internal_87 depth 210720 clear 311296 slack 100384 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_internal_44 depth 102064 clear 147456 slack 45200 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_internal_65 depth 146016 clear 212992 slack 66784 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux signing_key_87 depth 112000 clear 520192 slack 408000 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux signing_key_44 depth 47424 clear 204800 slack 157184 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux signing_key_65 depth 72064 clear 323584 slack 251328 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_prepared_87 depth 130144 clear 184320 slack 53984 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_prepared_44 depth 73712 clear 118784 slack 44880 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_prepared_65 depth 98208 clear 147456 slack 49056 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_internal_prepared_87 depth 129616 clear 184320 slack 54512 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_internal_prepared_44 depth 73184 clear 118784 slack 45408 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_internal_prepared_65 depth 97680 clear 147456 slack 49584 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sk_is_well_formed_87 depth 2224 clear 36864 slack 34448 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sk_is_well_formed_44 depth 2224 clear 28672 slack 26256 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sk_is_well_formed_65 depth 2224 clear 32768 slack 30352 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux pk_from_sk_44 depth 54304 clear 102400 slack 47904 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux pk_from_sk_87 depth 127312 clear 204800 slack 77296 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux pk_from_sk_65 depth 83664 clear 135168 slack 51312 residue 0 top64 0 below 6 OK
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.20s
+cell o1: 24 of 24 rows OK, cargo test exit 0
+################ painted o1-cgu1 (rustc 1.99.1 (58cf8f9c3 2026-10-13))
+command:  cargo  test  --config profile.dev.package."ml-dsa-lean".opt-level=1 --config profile.dev.package."ml-dsa-lean".codegen-units=1 --features zeroize --test zeroize_stack
+ZSTACK-ROW x86_64-linux keygen_44 depth 53072 clear 98304 slack 45040 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux keygen_65 depth 81808 clear 139264 slack 57264 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux keygen_87 depth 124288 clear 208896 slack 84416 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_44 depth 97328 clear 151552 slack 54032 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_65 depth 139696 clear 212992 slack 73104 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_87 depth 201936 clear 311296 slack 109168 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_internal_44 depth 96800 clear 147456 slack 50464 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_internal_65 depth 139168 clear 212992 slack 73632 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux signing_key_44 depth 47472 clear 204800 slack 157136 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_internal_87 depth 201408 clear 311296 slack 109696 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux signing_key_65 depth 73120 clear 323584 slack 250272 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_prepared_44 depth 68448 clear 118784 slack 50144 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux signing_key_87 depth 112032 clear 520192 slack 407968 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_internal_prepared_44 depth 67920 clear 118784 slack 50672 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_prepared_65 depth 91360 clear 147456 slack 55904 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_prepared_87 depth 120832 clear 184320 slack 63296 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sk_is_well_formed_44 depth 2272 clear 28672 slack 26208 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_internal_prepared_65 depth 90832 clear 147456 slack 56432 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_internal_prepared_87 depth 120304 clear 184320 slack 63824 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux pk_from_sk_44 depth 54336 clear 102400 slack 47872 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sk_is_well_formed_65 depth 2272 clear 32768 slack 30304 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sk_is_well_formed_87 depth 2272 clear 36864 slack 34400 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux pk_from_sk_65 depth 83664 clear 135168 slack 51312 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux pk_from_sk_87 depth 127344 clear 204800 slack 77264 residue 0 top64 0 below 6 OK
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.18s
+cell o1-cgu1: 24 of 24 rows OK, cargo test exit 0
+################ painted o1-cgu2 (rustc 1.99.1 (58cf8f9c3 2026-10-13))
+command:  cargo  test  --config profile.dev.package."ml-dsa-lean".opt-level=1 --config profile.dev.package."ml-dsa-lean".codegen-units=2 --features zeroize --test zeroize_stack
+ZSTACK-ROW x86_64-linux keygen_44 depth 53072 clear 98304 slack 45040 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux keygen_65 depth 81792 clear 139264 slack 57280 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux keygen_87 depth 124272 clear 208896 slack 84432 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_44 depth 102496 clear 151552 slack 48864 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_65 depth 146400 clear 212992 slack 66400 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_87 depth 210192 clear 311296 slack 100912 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_internal_44 depth 101968 clear 147456 slack 45296 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_internal_65 depth 145872 clear 212992 slack 66928 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux signing_key_44 depth 47456 clear 204800 slack 157152 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_internal_87 depth 209664 clear 311296 slack 101440 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux signing_key_65 depth 72096 clear 323584 slack 251296 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_prepared_44 depth 73616 clear 118784 slack 44976 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux signing_key_87 depth 112032 clear 520192 slack 407968 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_internal_prepared_44 depth 73088 clear 118784 slack 45504 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_prepared_65 depth 98064 clear 147456 slack 49200 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_prepared_87 depth 129088 clear 184320 slack 55040 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sk_is_well_formed_44 depth 2224 clear 28672 slack 26256 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_internal_prepared_65 depth 97536 clear 147456 slack 49728 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux pk_from_sk_44 depth 54320 clear 102400 slack 47888 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sk_is_well_formed_65 depth 2224 clear 32768 slack 30352 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_internal_prepared_87 depth 128560 clear 184320 slack 55568 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux pk_from_sk_65 depth 83632 clear 135168 slack 51344 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sk_is_well_formed_87 depth 2224 clear 36864 slack 34448 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux pk_from_sk_87 depth 127296 clear 204800 slack 77312 residue 0 top64 0 below 6 OK
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.36s
+cell o1-cgu2: 24 of 24 rows OK, cargo test exit 0
+################ painted o1-cgu4 (rustc 1.99.1 (58cf8f9c3 2026-10-13))
+command:  cargo  test  --config profile.dev.package."ml-dsa-lean".opt-level=1 --config profile.dev.package."ml-dsa-lean".codegen-units=4 --features zeroize --test zeroize_stack
+ZSTACK-ROW x86_64-linux keygen_44 depth 53104 clear 98304 slack 45008 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux keygen_65 depth 81840 clear 139264 slack 57232 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux keygen_87 depth 124336 clear 208896 slack 84368 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_44 depth 101472 clear 151552 slack 49888 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_87 depth 210192 clear 311296 slack 100912 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_65 depth 146384 clear 212992 slack 66416 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_internal_44 depth 100944 clear 147456 slack 46320 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_internal_87 depth 209664 clear 311296 slack 101440 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_internal_65 depth 145856 clear 212992 slack 66944 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux signing_key_44 depth 47456 clear 204800 slack 157152 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux signing_key_87 depth 112032 clear 520192 slack 407968 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux signing_key_65 depth 72096 clear 323584 slack 251296 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_prepared_44 depth 72592 clear 118784 slack 46000 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_prepared_87 depth 129088 clear 184320 slack 55040 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_internal_prepared_44 depth 72064 clear 118784 slack 46528 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_prepared_65 depth 98048 clear 147456 slack 49216 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_internal_prepared_87 depth 128560 clear 184320 slack 55568 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sk_is_well_formed_44 depth 2224 clear 28672 slack 26256 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_internal_prepared_65 depth 97520 clear 147456 slack 49744 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sk_is_well_formed_87 depth 2224 clear 36864 slack 34448 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux pk_from_sk_44 depth 54320 clear 102400 slack 47888 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sk_is_well_formed_65 depth 2224 clear 32768 slack 30352 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux pk_from_sk_87 depth 127312 clear 204800 slack 77296 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux pk_from_sk_65 depth 83632 clear 135168 slack 51344 residue 0 top64 0 below 6 OK
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.18s
+cell o1-cgu4: 24 of 24 rows OK, cargo test exit 0
+################ painted o1-cgu8 (rustc 1.99.1 (58cf8f9c3 2026-10-13))
+command:  cargo  test  --config profile.dev.package."ml-dsa-lean".opt-level=1 --config profile.dev.package."ml-dsa-lean".codegen-units=8 --features zeroize --test zeroize_stack
+ZSTACK-ROW x86_64-linux keygen_44 depth 53088 clear 98304 slack 45024 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux keygen_87 depth 124320 clear 208896 slack 84384 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux keygen_65 depth 81840 clear 139264 slack 57232 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_44 depth 113904 clear 151552 slack 37456 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_87 depth 234912 clear 311296 slack 76192 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_internal_44 depth 113376 clear 147456 slack 33888 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_internal_87 depth 234384 clear 311296 slack 76720 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_65 depth 163936 clear 212992 slack 48864 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux signing_key_44 depth 47440 clear 204800 slack 157168 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux signing_key_87 depth 112016 clear 520192 slack 407984 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_internal_65 depth 163408 clear 212992 slack 49392 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_prepared_44 depth 72592 clear 118784 slack 46000 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_prepared_87 depth 129088 clear 184320 slack 55040 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux signing_key_65 depth 72080 clear 323584 slack 251312 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_internal_prepared_44 depth 72064 clear 118784 slack 46528 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_internal_prepared_87 depth 128560 clear 184320 slack 55568 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_prepared_65 depth 98048 clear 147456 slack 49216 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sk_is_well_formed_44 depth 2224 clear 28672 slack 26256 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sk_is_well_formed_87 depth 2224 clear 36864 slack 34448 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_internal_prepared_65 depth 97520 clear 147456 slack 49744 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux pk_from_sk_44 depth 54304 clear 102400 slack 47904 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux pk_from_sk_87 depth 127296 clear 204800 slack 77312 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sk_is_well_formed_65 depth 2224 clear 32768 slack 30352 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux pk_from_sk_65 depth 83632 clear 135168 slack 51344 residue 0 top64 0 below 6 OK
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.19s
+cell o1-cgu8: 24 of 24 rows OK, cargo test exit 0
+################ painted o1-cgu16 (rustc 1.99.1 (58cf8f9c3 2026-10-13))
+command:  cargo  test  --config profile.dev.package."ml-dsa-lean".opt-level=1 --config profile.dev.package."ml-dsa-lean".codegen-units=16 --features zeroize --test zeroize_stack
+ZSTACK-ROW x86_64-linux keygen_44 depth 53088 clear 98304 slack 45024 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux keygen_65 depth 81840 clear 139264 slack 57232 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux keygen_87 depth 124320 clear 208896 slack 84384 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_44 depth 113904 clear 151552 slack 37456 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_87 depth 234912 clear 311296 slack 76192 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_65 depth 163936 clear 212992 slack 48864 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_internal_44 depth 113376 clear 147456 slack 33888 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_internal_87 depth 234384 clear 311296 slack 76720 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_internal_65 depth 163408 clear 212992 slack 49392 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux signing_key_44 depth 47456 clear 204800 slack 157152 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux signing_key_87 depth 112032 clear 520192 slack 407968 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux signing_key_65 depth 72096 clear 323584 slack 251296 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_prepared_44 depth 72592 clear 118784 slack 46000 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_prepared_87 depth 129088 clear 184320 slack 55040 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_prepared_65 depth 98048 clear 147456 slack 49216 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_internal_prepared_44 depth 72064 clear 118784 slack 46528 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_internal_prepared_87 depth 128560 clear 184320 slack 55568 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sk_is_well_formed_44 depth 2224 clear 28672 slack 26256 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_internal_prepared_65 depth 97520 clear 147456 slack 49744 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sk_is_well_formed_87 depth 2224 clear 36864 slack 34448 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux pk_from_sk_44 depth 54304 clear 102400 slack 47904 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sk_is_well_formed_65 depth 2224 clear 32768 slack 30352 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux pk_from_sk_87 depth 127296 clear 204800 slack 77312 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux pk_from_sk_65 depth 83632 clear 135168 slack 51344 residue 0 top64 0 below 6 OK
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.18s
+cell o1-cgu16: 24 of 24 rows OK, cargo test exit 0
+################ painted o1-cgu32 (rustc 1.99.1 (58cf8f9c3 2026-10-13))
+command:  cargo  test  --config profile.dev.package."ml-dsa-lean".opt-level=1 --config profile.dev.package."ml-dsa-lean".codegen-units=32 --features zeroize --test zeroize_stack
+ZSTACK-ROW x86_64-linux keygen_44 depth 53088 clear 98304 slack 45024 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux keygen_65 depth 81840 clear 139264 slack 57232 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux keygen_87 depth 124320 clear 208896 slack 84384 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_44 depth 113904 clear 151552 slack 37456 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_87 depth 234912 clear 311296 slack 76192 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_65 depth 163936 clear 212992 slack 48864 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_internal_44 depth 113376 clear 147456 slack 33888 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_internal_87 depth 234384 clear 311296 slack 76720 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_internal_65 depth 163408 clear 212992 slack 49392 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux signing_key_44 depth 47456 clear 204800 slack 157152 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux signing_key_87 depth 112032 clear 520192 slack 407968 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux signing_key_65 depth 72096 clear 323584 slack 251296 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_prepared_44 depth 72592 clear 118784 slack 46000 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_prepared_87 depth 129088 clear 184320 slack 55040 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_internal_prepared_44 depth 72064 clear 118784 slack 46528 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_prepared_65 depth 98048 clear 147456 slack 49216 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_internal_prepared_87 depth 128560 clear 184320 slack 55568 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sk_is_well_formed_87 depth 2224 clear 36864 slack 34448 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sk_is_well_formed_44 depth 2224 clear 28672 slack 26256 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_internal_prepared_65 depth 97520 clear 147456 slack 49744 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux pk_from_sk_87 depth 127296 clear 204800 slack 77312 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux pk_from_sk_44 depth 54304 clear 102400 slack 47904 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sk_is_well_formed_65 depth 2224 clear 32768 slack 30352 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux pk_from_sk_65 depth 83632 clear 135168 slack 51344 residue 0 top64 0 below 6 OK
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.23s
+cell o1-cgu32: 24 of 24 rows OK, cargo test exit 0
+################ painted o1-cgu64 (rustc 1.99.1 (58cf8f9c3 2026-10-13))
+command:  cargo  test  --config profile.dev.package."ml-dsa-lean".opt-level=1 --config profile.dev.package."ml-dsa-lean".codegen-units=64 --features zeroize --test zeroize_stack
+ZSTACK-ROW x86_64-linux keygen_44 depth 53088 clear 98304 slack 45024 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux keygen_65 depth 81840 clear 139264 slack 57232 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux keygen_87 depth 124320 clear 208896 slack 84384 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_44 depth 113904 clear 151552 slack 37456 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_87 depth 234912 clear 311296 slack 76192 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_65 depth 163936 clear 212992 slack 48864 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_internal_44 depth 113376 clear 147456 slack 33888 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_internal_87 depth 234384 clear 311296 slack 76720 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_internal_65 depth 163408 clear 212992 slack 49392 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux signing_key_44 depth 47456 clear 204800 slack 157152 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux signing_key_87 depth 112032 clear 520192 slack 407968 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux signing_key_65 depth 72096 clear 323584 slack 251296 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_prepared_44 depth 72592 clear 118784 slack 46000 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_prepared_87 depth 129088 clear 184320 slack 55040 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_internal_prepared_44 depth 72064 clear 118784 slack 46528 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_prepared_65 depth 98048 clear 147456 slack 49216 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_internal_prepared_87 depth 128560 clear 184320 slack 55568 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sk_is_well_formed_44 depth 2224 clear 28672 slack 26256 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_internal_prepared_65 depth 97520 clear 147456 slack 49744 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sk_is_well_formed_87 depth 2224 clear 36864 slack 34448 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux pk_from_sk_44 depth 54304 clear 102400 slack 47904 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sk_is_well_formed_65 depth 2224 clear 32768 slack 30352 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux pk_from_sk_87 depth 127296 clear 204800 slack 77312 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux pk_from_sk_65 depth 83632 clear 135168 slack 51344 residue 0 top64 0 below 6 OK
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.17s
+cell o1-cgu64: 24 of 24 rows OK, cargo test exit 0
+################ painted o1-cgu128 (rustc 1.99.1 (58cf8f9c3 2026-10-13))
+command:  cargo  test  --config profile.dev.package."ml-dsa-lean".opt-level=1 --config profile.dev.package."ml-dsa-lean".codegen-units=128 --features zeroize --test zeroize_stack
+ZSTACK-ROW x86_64-linux keygen_44 depth 53088 clear 98304 slack 45024 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux keygen_65 depth 81840 clear 139264 slack 57232 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux keygen_87 depth 124320 clear 208896 slack 84384 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_44 depth 113904 clear 151552 slack 37456 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_87 depth 234912 clear 311296 slack 76192 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_65 depth 163936 clear 212992 slack 48864 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_internal_44 depth 113376 clear 147456 slack 33888 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_internal_87 depth 234384 clear 311296 slack 76720 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_internal_65 depth 163408 clear 212992 slack 49392 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux signing_key_44 depth 47456 clear 204800 slack 157152 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux signing_key_87 depth 112032 clear 520192 slack 407968 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux signing_key_65 depth 72096 clear 323584 slack 251296 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_prepared_44 depth 72592 clear 118784 slack 46000 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_prepared_87 depth 129088 clear 184320 slack 55040 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_internal_prepared_44 depth 72064 clear 118784 slack 46528 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_prepared_65 depth 98048 clear 147456 slack 49216 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_internal_prepared_87 depth 128560 clear 184320 slack 55568 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sk_is_well_formed_44 depth 2224 clear 28672 slack 26256 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_internal_prepared_65 depth 97520 clear 147456 slack 49744 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sk_is_well_formed_87 depth 2224 clear 36864 slack 34448 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux pk_from_sk_44 depth 54304 clear 102400 slack 47904 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sk_is_well_formed_65 depth 2224 clear 32768 slack 30352 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux pk_from_sk_87 depth 127296 clear 204800 slack 77312 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux pk_from_sk_65 depth 83632 clear 135168 slack 51344 residue 0 top64 0 below 6 OK
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.16s
+cell o1-cgu128: 24 of 24 rows OK, cargo test exit 0
+################ painted o1-cgu256 (rustc 1.99.1 (58cf8f9c3 2026-10-13))
+command:  cargo  test  --config profile.dev.package."ml-dsa-lean".opt-level=1 --config profile.dev.package."ml-dsa-lean".codegen-units=256 --features zeroize --test zeroize_stack
+ZSTACK-ROW x86_64-linux keygen_44 depth 53088 clear 98304 slack 45024 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux keygen_65 depth 81840 clear 139264 slack 57232 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux keygen_87 depth 124320 clear 208896 slack 84384 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_44 depth 113904 clear 151552 slack 37456 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_87 depth 234912 clear 311296 slack 76192 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_65 depth 163936 clear 212992 slack 48864 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_internal_44 depth 113376 clear 147456 slack 33888 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_internal_87 depth 234384 clear 311296 slack 76720 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_internal_65 depth 163408 clear 212992 slack 49392 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux signing_key_44 depth 47456 clear 204800 slack 157152 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux signing_key_87 depth 112032 clear 520192 slack 407968 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux signing_key_65 depth 72096 clear 323584 slack 251296 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_prepared_44 depth 72592 clear 118784 slack 46000 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_prepared_87 depth 129088 clear 184320 slack 55040 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_internal_prepared_44 depth 72064 clear 118784 slack 46528 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_prepared_65 depth 98048 clear 147456 slack 49216 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_internal_prepared_87 depth 128560 clear 184320 slack 55568 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sk_is_well_formed_44 depth 2224 clear 28672 slack 26256 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_internal_prepared_65 depth 97520 clear 147456 slack 49744 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sk_is_well_formed_87 depth 2224 clear 36864 slack 34448 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux pk_from_sk_44 depth 54304 clear 102400 slack 47904 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sk_is_well_formed_65 depth 2224 clear 32768 slack 30352 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux pk_from_sk_87 depth 127296 clear 204800 slack 77312 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux pk_from_sk_65 depth 83632 clear 135168 slack 51344 residue 0 top64 0 below 6 OK
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.16s
+cell o1-cgu256: 24 of 24 rows OK, cargo test exit 0
+################ painted o1-incr (rustc 1.99.1 (58cf8f9c3 2026-10-13))
+command: CARGO_INCREMENTAL=1 cargo  test  --config profile.dev.package."ml-dsa-lean".opt-level=1 --features zeroize --test zeroize_stack
+ZSTACK-ROW x86_64-linux keygen_44 depth 53088 clear 98304 slack 45024 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux keygen_65 depth 81856 clear 139264 slack 57216 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux keygen_87 depth 124320 clear 208896 slack 84384 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_44 depth 102592 clear 151552 slack 48768 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_87 depth 211248 clear 311296 slack 99856 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_65 depth 146544 clear 212992 slack 66256 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_internal_44 depth 102064 clear 147456 slack 45200 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_internal_87 depth 210720 clear 311296 slack 100384 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_internal_65 depth 146016 clear 212992 slack 66784 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux signing_key_44 depth 47424 clear 204800 slack 157184 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux signing_key_87 depth 112000 clear 520192 slack 408000 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux signing_key_65 depth 72064 clear 323584 slack 251328 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_prepared_44 depth 73712 clear 118784 slack 44880 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_prepared_87 depth 130144 clear 184320 slack 53984 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_internal_prepared_44 depth 73184 clear 118784 slack 45408 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_prepared_65 depth 98208 clear 147456 slack 49056 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_internal_prepared_87 depth 129616 clear 184320 slack 54512 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sk_is_well_formed_44 depth 2224 clear 28672 slack 26256 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_internal_prepared_65 depth 97680 clear 147456 slack 49584 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sk_is_well_formed_87 depth 2224 clear 36864 slack 34448 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux pk_from_sk_44 depth 54304 clear 102400 slack 47904 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sk_is_well_formed_65 depth 2224 clear 32768 slack 30352 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux pk_from_sk_87 depth 127312 clear 204800 slack 77296 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux pk_from_sk_65 depth 83664 clear 135168 slack 51312 residue 0 top64 0 below 6 OK
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.18s
+cell o1-incr: 24 of 24 rows OK, cargo test exit 0
+################ painted o1-all (rustc 1.99.1 (58cf8f9c3 2026-10-13))
+command: CARGO_PROFILE_DEV_OPT_LEVEL=1 cargo  test   --features zeroize --test zeroize_stack
+ZSTACK-ROW x86_64-linux keygen_44 depth 53024 clear 98304 slack 45088 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux keygen_87 depth 124256 clear 208896 slack 84448 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux keygen_65 depth 81792 clear 139264 slack 57280 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_44 depth 102464 clear 151552 slack 48896 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_87 depth 211168 clear 311296 slack 99936 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_internal_44 depth 101936 clear 147456 slack 45328 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_internal_87 depth 210640 clear 311296 slack 100464 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux signing_key_44 depth 47424 clear 204800 slack 157184 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux signing_key_87 depth 111984 clear 520192 slack 408016 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_prepared_44 depth 73584 clear 118784 slack 45008 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_65 depth 146368 clear 212992 slack 66432 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_prepared_87 depth 130064 clear 184320 slack 54064 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_internal_prepared_44 depth 73056 clear 118784 slack 45536 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sk_is_well_formed_44 depth 2144 clear 28672 slack 26336 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_internal_65 depth 145840 clear 212992 slack 66960 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_internal_prepared_87 depth 129536 clear 184320 slack 54592 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux pk_from_sk_44 depth 54240 clear 102400 slack 47968 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sk_is_well_formed_87 depth 2144 clear 36864 slack 34528 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux signing_key_65 depth 72064 clear 323584 slack 251328 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux pk_from_sk_87 depth 127248 clear 204800 slack 77360 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_prepared_65 depth 98032 clear 147456 slack 49232 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_internal_prepared_65 depth 97504 clear 147456 slack 49760 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sk_is_well_formed_65 depth 2144 clear 32768 slack 30432 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux pk_from_sk_65 depth 83600 clear 135168 slack 51376 residue 0 top64 0 below 6 OK
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
+cell o1-all: 24 of 24 rows OK, cargo test exit 0
+################ painted release (rustc 1.99.1 (58cf8f9c3 2026-10-13))
+command:  cargo  test --release  --features zeroize --test zeroize_stack
+ZSTACK-ROW x86_64-linux keygen_44 depth 53032 clear 98304 slack 45080 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux keygen_65 depth 81800 clear 139264 slack 57272 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux keygen_87 depth 124264 clear 208896 slack 84440 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_44 depth 100312 clear 151552 slack 51048 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_87 depth 206008 clear 311296 slack 105096 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_internal_44 depth 99784 clear 147456 slack 47480 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux signing_key_44 depth 51704 clear 204800 slack 152904 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_65 depth 143752 clear 212992 slack 69048 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_internal_87 depth 205480 clear 311296 slack 105624 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_prepared_44 depth 59016 clear 118784 slack 59576 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_internal_65 depth 143224 clear 212992 slack 69576 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux signing_key_87 depth 115224 clear 520192 slack 404776 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_internal_prepared_44 depth 58488 clear 118784 slack 60104 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux signing_key_65 depth 76296 clear 323584 slack 247096 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_prepared_87 depth 101224 clear 184320 slack 82904 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sk_is_well_formed_44 depth 2200 clear 28672 slack 26280 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_internal_prepared_87 depth 100696 clear 184320 slack 83432 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux pk_from_sk_44 depth 62488 clear 102400 slack 39720 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_prepared_65 depth 77880 clear 147456 slack 69384 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sk_is_well_formed_87 depth 2216 clear 36864 slack 34456 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux pk_from_sk_87 depth 143672 clear 204800 slack 60936 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_internal_prepared_65 depth 77352 clear 147456 slack 69912 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sk_is_well_formed_65 depth 2200 clear 32768 slack 30376 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux pk_from_sk_65 depth 95928 clear 135168 slack 39048 residue 0 top64 0 below 6 OK
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
+cell release: 24 of 24 rows OK, cargo test exit 0
+################ painted release-cgu1 (rustc 1.99.1 (58cf8f9c3 2026-10-13))
+command:  cargo  test --release --config profile.release.package."ml-dsa-lean".codegen-units=1 --features zeroize --test zeroize_stack
+ZSTACK-ROW x86_64-linux keygen_44 depth 55208 clear 98304 slack 42904 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux keygen_65 depth 83976 clear 139264 slack 55096 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_44 depth 87720 clear 151552 slack 63640 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux keygen_87 depth 126440 clear 208896 slack 82264 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_internal_44 depth 87208 clear 147456 slack 60056 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux signing_key_44 depth 55800 clear 204800 slack 148808 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_87 depth 184152 clear 311296 slack 126952 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_prepared_44 depth 58952 clear 118784 slack 59640 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_internal_prepared_44 depth 58440 clear 118784 slack 60152 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_65 depth 126520 clear 212992 slack 86280 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sk_is_well_formed_44 depth 2184 clear 28672 slack 26296 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_internal_87 depth 183640 clear 311296 slack 127464 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux pk_from_sk_44 depth 62456 clear 102400 slack 39752 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_internal_65 depth 126008 clear 212992 slack 86792 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux signing_key_87 depth 123416 clear 520192 slack 396584 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux signing_key_65 depth 82472 clear 323584 slack 240920 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_prepared_87 depth 103160 clear 184320 slack 80968 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_internal_prepared_87 depth 102648 clear 184320 slack 81480 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_prepared_65 depth 78296 clear 147456 slack 68968 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sk_is_well_formed_87 depth 2200 clear 36864 slack 34472 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_internal_prepared_65 depth 77784 clear 147456 slack 69480 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux pk_from_sk_87 depth 143640 clear 204800 slack 60968 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sk_is_well_formed_65 depth 2184 clear 32768 slack 30392 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux pk_from_sk_65 depth 95896 clear 135168 slack 39080 residue 0 top64 0 below 6 OK
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+cell release-cgu1: 24 of 24 rows OK, cargo test exit 0
+################ painted release-cgu2 (rustc 1.99.1 (58cf8f9c3 2026-10-13))
+command:  cargo  test --release --config profile.release.package."ml-dsa-lean".codegen-units=2 --features zeroize --test zeroize_stack
+ZSTACK-ROW x86_64-linux keygen_44 depth 52952 clear 98304 slack 45160 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux keygen_65 depth 81720 clear 139264 slack 57352 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux keygen_87 depth 124184 clear 208896 slack 84520 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_44 depth 100392 clear 151552 slack 50968 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_87 depth 205992 clear 311296 slack 105112 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_internal_44 depth 99880 clear 147456 slack 47384 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_internal_87 depth 205480 clear 311296 slack 105624 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_65 depth 143768 clear 212992 slack 69032 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux signing_key_44 depth 51672 clear 204800 slack 152936 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux signing_key_87 depth 115192 clear 520192 slack 404808 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_internal_65 depth 143256 clear 212992 slack 69544 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_prepared_44 depth 59096 clear 118784 slack 59496 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_prepared_87 depth 101224 clear 184320 slack 82904 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux signing_key_65 depth 76264 clear 323584 slack 247128 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_internal_prepared_44 depth 58584 clear 118784 slack 60008 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sk_is_well_formed_44 depth 2200 clear 28672 slack 26280 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_internal_prepared_87 depth 100712 clear 184320 slack 83416 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux pk_from_sk_44 depth 62456 clear 102400 slack 39752 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sk_is_well_formed_87 depth 2216 clear 36864 slack 34456 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_prepared_65 depth 77896 clear 147456 slack 69368 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux pk_from_sk_87 depth 143640 clear 204800 slack 60968 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_internal_prepared_65 depth 77384 clear 147456 slack 69880 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sk_is_well_formed_65 depth 2200 clear 32768 slack 30376 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux pk_from_sk_65 depth 95896 clear 135168 slack 39080 residue 0 top64 0 below 6 OK
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+cell release-cgu2: 24 of 24 rows OK, cargo test exit 0
+################ painted release-cgu4 (rustc 1.99.1 (58cf8f9c3 2026-10-13))
+command:  cargo  test --release --config profile.release.package."ml-dsa-lean".codegen-units=4 --features zeroize --test zeroize_stack
+ZSTACK-ROW x86_64-linux keygen_44 depth 53032 clear 98304 slack 45080 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux keygen_65 depth 81800 clear 139264 slack 57272 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux keygen_87 depth 124264 clear 208896 slack 84440 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_44 depth 100344 clear 151552 slack 51016 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_87 depth 206008 clear 311296 slack 105096 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_internal_44 depth 99816 clear 147456 slack 47448 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_internal_87 depth 205480 clear 311296 slack 105624 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_65 depth 143752 clear 212992 slack 69048 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux signing_key_44 depth 51704 clear 204800 slack 152904 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux signing_key_87 depth 115224 clear 520192 slack 404776 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_internal_65 depth 143224 clear 212992 slack 69576 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_prepared_44 depth 59048 clear 118784 slack 59544 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux signing_key_65 depth 76296 clear 323584 slack 247096 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_prepared_87 depth 101224 clear 184320 slack 82904 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_internal_prepared_44 depth 58520 clear 118784 slack 60072 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sk_is_well_formed_44 depth 2200 clear 28672 slack 26280 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_internal_prepared_87 depth 100696 clear 184320 slack 83432 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux pk_from_sk_44 depth 62488 clear 102400 slack 39720 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sk_is_well_formed_87 depth 2216 clear 36864 slack 34456 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_prepared_65 depth 77880 clear 147456 slack 69384 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux pk_from_sk_87 depth 143672 clear 204800 slack 60936 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_internal_prepared_65 depth 77352 clear 147456 slack 69912 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sk_is_well_formed_65 depth 2200 clear 32768 slack 30376 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux pk_from_sk_65 depth 95928 clear 135168 slack 39048 residue 0 top64 0 below 6 OK
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+cell release-cgu4: 24 of 24 rows OK, cargo test exit 0
+################ painted release-cgu8 (rustc 1.99.1 (58cf8f9c3 2026-10-13))
+command:  cargo  test --release --config profile.release.package."ml-dsa-lean".codegen-units=8 --features zeroize --test zeroize_stack
+ZSTACK-ROW x86_64-linux keygen_44 depth 53032 clear 98304 slack 45080 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux keygen_65 depth 81768 clear 139264 slack 57304 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux keygen_87 depth 124232 clear 208896 slack 84472 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_44 depth 100440 clear 151552 slack 50920 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_87 depth 207144 clear 311296 slack 103960 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_internal_44 depth 99912 clear 147456 slack 47352 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_internal_87 depth 206616 clear 311296 slack 104488 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_65 depth 143880 clear 212992 slack 68920 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux signing_key_44 depth 51704 clear 204800 slack 152904 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux signing_key_87 depth 115224 clear 520192 slack 404776 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_internal_65 depth 143352 clear 212992 slack 69448 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_prepared_44 depth 59144 clear 118784 slack 59448 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_prepared_87 depth 102360 clear 184320 slack 81768 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux signing_key_65 depth 76296 clear 323584 slack 247096 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_internal_prepared_44 depth 58616 clear 118784 slack 59976 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sk_is_well_formed_44 depth 2200 clear 28672 slack 26280 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_internal_prepared_87 depth 101832 clear 184320 slack 82296 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux pk_from_sk_44 depth 62488 clear 102400 slack 39720 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sk_is_well_formed_87 depth 2216 clear 36864 slack 34456 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_prepared_65 depth 78008 clear 147456 slack 69256 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux pk_from_sk_87 depth 143640 clear 204800 slack 60968 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_internal_prepared_65 depth 77480 clear 147456 slack 69784 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sk_is_well_formed_65 depth 2200 clear 32768 slack 30376 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux pk_from_sk_65 depth 95896 clear 135168 slack 39080 residue 0 top64 0 below 6 OK
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+cell release-cgu8: 24 of 24 rows OK, cargo test exit 0
+################ painted release-cgu32 (rustc 1.99.1 (58cf8f9c3 2026-10-13))
+command:  cargo  test --release --config profile.release.package."ml-dsa-lean".codegen-units=32 --features zeroize --test zeroize_stack
+ZSTACK-ROW x86_64-linux keygen_44 depth 53032 clear 98304 slack 45080 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux keygen_65 depth 81768 clear 139264 slack 57304 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux keygen_87 depth 124232 clear 208896 slack 84472 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_44 depth 100440 clear 151552 slack 50920 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_87 depth 207144 clear 311296 slack 103960 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_internal_44 depth 99912 clear 147456 slack 47352 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_internal_87 depth 206616 clear 311296 slack 104488 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_65 depth 143880 clear 212992 slack 68920 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux signing_key_44 depth 51704 clear 204800 slack 152904 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux signing_key_87 depth 115224 clear 520192 slack 404776 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_prepared_44 depth 59144 clear 118784 slack 59448 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_internal_65 depth 143352 clear 212992 slack 69448 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_prepared_87 depth 102360 clear 184320 slack 81768 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux signing_key_65 depth 76296 clear 323584 slack 247096 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_internal_prepared_44 depth 58616 clear 118784 slack 59976 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sk_is_well_formed_44 depth 2200 clear 28672 slack 26280 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_internal_prepared_87 depth 101832 clear 184320 slack 82296 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux pk_from_sk_44 depth 62488 clear 102400 slack 39720 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sk_is_well_formed_87 depth 2216 clear 36864 slack 34456 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_prepared_65 depth 78008 clear 147456 slack 69256 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux pk_from_sk_87 depth 143640 clear 204800 slack 60968 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_internal_prepared_65 depth 77480 clear 147456 slack 69784 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sk_is_well_formed_65 depth 2200 clear 32768 slack 30376 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux pk_from_sk_65 depth 95896 clear 135168 slack 39080 residue 0 top64 0 below 6 OK
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+cell release-cgu32: 24 of 24 rows OK, cargo test exit 0
+################ painted release-cgu64 (rustc 1.99.1 (58cf8f9c3 2026-10-13))
+command:  cargo  test --release --config profile.release.package."ml-dsa-lean".codegen-units=64 --features zeroize --test zeroize_stack
+ZSTACK-ROW x86_64-linux keygen_44 depth 53032 clear 98304 slack 45080 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux keygen_65 depth 81768 clear 139264 slack 57304 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux keygen_87 depth 124232 clear 208896 slack 84472 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_44 depth 100440 clear 151552 slack 50920 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_internal_44 depth 99912 clear 147456 slack 47352 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_87 depth 207144 clear 311296 slack 103960 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux signing_key_44 depth 51704 clear 204800 slack 152904 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_65 depth 143880 clear 212992 slack 68920 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_prepared_44 depth 59144 clear 118784 slack 59448 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_internal_87 depth 206616 clear 311296 slack 104488 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_internal_65 depth 143352 clear 212992 slack 69448 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux signing_key_87 depth 115224 clear 520192 slack 404776 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux signing_key_65 depth 76296 clear 323584 slack 247096 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_internal_prepared_44 depth 58616 clear 118784 slack 59976 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_prepared_87 depth 102360 clear 184320 slack 81768 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sk_is_well_formed_44 depth 2200 clear 28672 slack 26280 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux pk_from_sk_44 depth 62488 clear 102400 slack 39720 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_internal_prepared_87 depth 101832 clear 184320 slack 82296 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_prepared_65 depth 78008 clear 147456 slack 69256 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sk_is_well_formed_87 depth 2216 clear 36864 slack 34456 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_internal_prepared_65 depth 77480 clear 147456 slack 69784 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux pk_from_sk_87 depth 143640 clear 204800 slack 60968 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sk_is_well_formed_65 depth 2200 clear 32768 slack 30376 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux pk_from_sk_65 depth 95896 clear 135168 slack 39080 residue 0 top64 0 below 6 OK
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+cell release-cgu64: 24 of 24 rows OK, cargo test exit 0
+################ painted release-cgu128 (rustc 1.99.1 (58cf8f9c3 2026-10-13))
+command:  cargo  test --release --config profile.release.package."ml-dsa-lean".codegen-units=128 --features zeroize --test zeroize_stack
+ZSTACK-ROW x86_64-linux keygen_44 depth 53032 clear 98304 slack 45080 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux keygen_65 depth 81768 clear 139264 slack 57304 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux keygen_87 depth 124232 clear 208896 slack 84472 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_44 depth 100440 clear 151552 slack 50920 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_internal_44 depth 99912 clear 147456 slack 47352 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_87 depth 207144 clear 311296 slack 103960 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_65 depth 143880 clear 212992 slack 68920 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux signing_key_44 depth 51704 clear 204800 slack 152904 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_internal_65 depth 143352 clear 212992 slack 69448 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_internal_87 depth 206616 clear 311296 slack 104488 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_prepared_44 depth 59144 clear 118784 slack 59448 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux signing_key_65 depth 76296 clear 323584 slack 247096 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux signing_key_87 depth 115224 clear 520192 slack 404776 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_internal_prepared_44 depth 58616 clear 118784 slack 59976 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_prepared_87 depth 102360 clear 184320 slack 81768 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sk_is_well_formed_44 depth 2200 clear 28672 slack 26280 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux pk_from_sk_44 depth 62488 clear 102400 slack 39720 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_internal_prepared_87 depth 101832 clear 184320 slack 82296 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_prepared_65 depth 78008 clear 147456 slack 69256 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sk_is_well_formed_87 depth 2216 clear 36864 slack 34456 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_internal_prepared_65 depth 77480 clear 147456 slack 69784 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sk_is_well_formed_65 depth 2200 clear 32768 slack 30376 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux pk_from_sk_87 depth 143640 clear 204800 slack 60968 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux pk_from_sk_65 depth 95896 clear 135168 slack 39080 residue 0 top64 0 below 6 OK
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+cell release-cgu128: 24 of 24 rows OK, cargo test exit 0
+################ painted release-cgu256 (rustc 1.99.1 (58cf8f9c3 2026-10-13))
+command:  cargo  test --release --config profile.release.package."ml-dsa-lean".codegen-units=256 --features zeroize --test zeroize_stack
+ZSTACK-ROW x86_64-linux keygen_44 depth 53032 clear 98304 slack 45080 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux keygen_65 depth 81768 clear 139264 slack 57304 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux keygen_87 depth 124232 clear 208896 slack 84472 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_44 depth 100440 clear 151552 slack 50920 residue 0 top64 0 below 5 OK
+ZSTACK-ROW x86_64-linux sign_87 depth 207144 clear 311296 slack 103960 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_internal_44 depth 99912 clear 147456 slack 47352 residue 0 top64 0 below 5 OK
+ZSTACK-ROW x86_64-linux sign_65 depth 143880 clear 212992 slack 68920 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_internal_87 depth 206616 clear 311296 slack 104488 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux signing_key_44 depth 51704 clear 204800 slack 152904 residue 0 top64 0 below 5 OK
+ZSTACK-ROW x86_64-linux sign_internal_65 depth 143352 clear 212992 slack 69448 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux signing_key_87 depth 115224 clear 520192 slack 404776 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_prepared_44 depth 59144 clear 118784 slack 59448 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux signing_key_65 depth 76296 clear 323584 slack 247096 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_prepared_87 depth 102360 clear 184320 slack 81768 residue 0 top64 0 below 5 OK
+ZSTACK-ROW x86_64-linux sign_internal_prepared_44 depth 58616 clear 118784 slack 59976 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sk_is_well_formed_44 depth 2200 clear 28672 slack 26280 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_internal_prepared_87 depth 101832 clear 184320 slack 82296 residue 0 top64 0 below 5 OK
+ZSTACK-ROW x86_64-linux pk_from_sk_44 depth 62488 clear 102400 slack 39720 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sk_is_well_formed_87 depth 2216 clear 36864 slack 34456 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_prepared_65 depth 78008 clear 147456 slack 69256 residue 0 top64 0 below 5 OK
+ZSTACK-ROW x86_64-linux pk_from_sk_87 depth 143640 clear 204800 slack 60968 residue 0 top64 0 below 5 OK
+ZSTACK-ROW x86_64-linux sign_internal_prepared_65 depth 77480 clear 147456 slack 69784 residue 0 top64 0 below 5 OK
+ZSTACK-ROW x86_64-linux sk_is_well_formed_65 depth 2200 clear 32768 slack 30376 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux pk_from_sk_65 depth 95896 clear 135168 slack 39080 residue 0 top64 0 below 6 OK
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+cell release-cgu256: 24 of 24 rows OK, cargo test exit 0
+################ painted release-s (rustc 1.99.1 (58cf8f9c3 2026-10-13))
+command:  cargo  test --release --config profile.release.package."ml-dsa-lean".opt-level="s" --features zeroize --test zeroize_stack
+ZSTACK-ROW x86_64-linux keygen_44 depth 53040 clear 98304 slack 45072 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux keygen_65 depth 81776 clear 139264 slack 57296 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux keygen_87 depth 124240 clear 208896 slack 84464 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_44 depth 101440 clear 151552 slack 49920 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_87 depth 210144 clear 311296 slack 100960 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_internal_44 depth 100928 clear 147456 slack 46336 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_internal_87 depth 209632 clear 311296 slack 101472 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux signing_key_44 depth 51504 clear 204800 slack 153104 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_65 depth 145344 clear 212992 slack 67456 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux signing_key_87 depth 115056 clear 520192 slack 404944 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_prepared_44 depth 72576 clear 118784 slack 46016 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_internal_65 depth 144832 clear 212992 slack 67968 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_prepared_87 depth 129056 clear 184320 slack 55072 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux signing_key_65 depth 76144 clear 323584 slack 247248 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_internal_prepared_44 depth 72064 clear 118784 slack 46528 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sk_is_well_formed_44 depth 2208 clear 28672 slack 26272 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_internal_prepared_87 depth 128544 clear 184320 slack 55584 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux pk_from_sk_44 depth 54288 clear 102400 slack 47920 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sk_is_well_formed_87 depth 2208 clear 36864 slack 34464 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_prepared_65 depth 97024 clear 147456 slack 50240 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux pk_from_sk_87 depth 127248 clear 204800 slack 77360 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_internal_prepared_65 depth 96512 clear 147456 slack 50752 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sk_is_well_formed_65 depth 2208 clear 32768 slack 30368 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux pk_from_sk_65 depth 83600 clear 135168 slack 51376 residue 0 top64 0 below 6 OK
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+cell release-s: 24 of 24 rows OK, cargo test exit 0
+################ painted release-z (rustc 1.99.1 (58cf8f9c3 2026-10-13))
+command:  cargo  test --release --config profile.release.package."ml-dsa-lean".opt-level="z" --features zeroize --test zeroize_stack
+ZSTACK-ROW x86_64-linux keygen_44 depth 60032 clear 98304 slack 38080 residue 0 top64 0 below 0 OK
+ZSTACK-ROW x86_64-linux keygen_65 depth 86880 clear 139264 slack 52192 residue 0 top64 0 below 0 OK
+ZSTACK-ROW x86_64-linux keygen_87 depth 131392 clear 208896 slack 77312 residue 0 top64 0 below 0 OK
+ZSTACK-ROW x86_64-linux sign_44 depth 120544 clear 151552 slack 30816 residue 0 top64 0 below 0 OK
+ZSTACK-ROW x86_64-linux sign_87 depth 273280 clear 311296 slack 37824 residue 0 top64 0 below 0 OK
+ZSTACK-ROW x86_64-linux sign_internal_44 depth 120272 clear 147456 slack 26992 residue 0 top64 0 below 0 OK
+ZSTACK-ROW x86_64-linux sign_internal_87 depth 273008 clear 311296 slack 38096 residue 0 top64 0 below 0 OK
+ZSTACK-ROW x86_64-linux signing_key_44 depth 92560 clear 204800 slack 112048 residue 0 top64 0 below 0 OK
+ZSTACK-ROW x86_64-linux sign_65 depth 180320 clear 212992 slack 32480 residue 0 top64 0 below 0 OK
+ZSTACK-ROW x86_64-linux signing_key_87 depth 162112 clear 520192 slack 357888 residue 0 top64 0 below 0 OK
+ZSTACK-ROW x86_64-linux sign_prepared_44 depth 67104 clear 118784 slack 51488 residue 0 top64 0 below 0 OK
+ZSTACK-ROW x86_64-linux sign_internal_65 depth 180032 clear 212992 slack 32768 residue 0 top64 0 below 0 OK
+ZSTACK-ROW x86_64-linux sign_prepared_87 depth 119488 clear 184320 slack 64640 residue 0 top64 0 below 0 OK
+ZSTACK-ROW x86_64-linux sign_internal_prepared_44 depth 66816 clear 118784 slack 51776 residue 0 top64 0 below 0 OK
+ZSTACK-ROW x86_64-linux signing_key_65 depth 139712 clear 323584 slack 183680 residue 0 top64 0 below 0 OK
+ZSTACK-ROW x86_64-linux sk_is_well_formed_44 depth 2176 clear 28672 slack 26304 residue 0 top64 0 below 0 OK
+ZSTACK-ROW x86_64-linux sign_internal_prepared_87 depth 119200 clear 184320 slack 64928 residue 0 top64 0 below 0 OK
+ZSTACK-ROW x86_64-linux pk_from_sk_44 depth 58336 clear 102400 slack 43872 residue 0 top64 0 below 0 OK
+ZSTACK-ROW x86_64-linux sk_is_well_formed_87 depth 2176 clear 36864 slack 34496 residue 0 top64 0 below 0 OK
+ZSTACK-ROW x86_64-linux pk_from_sk_87 depth 134368 clear 204800 slack 70240 residue 0 top64 0 below 0 OK
+ZSTACK-ROW x86_64-linux sign_prepared_65 depth 90016 clear 147456 slack 57248 residue 0 top64 0 below 0 OK
+ZSTACK-ROW x86_64-linux sign_internal_prepared_65 depth 89728 clear 147456 slack 57536 residue 0 top64 0 below 0 OK
+ZSTACK-ROW x86_64-linux sk_is_well_formed_65 depth 2176 clear 32768 slack 30400 residue 0 top64 0 below 0 OK
+ZSTACK-ROW x86_64-linux pk_from_sk_65 depth 88672 clear 135168 slack 46304 residue 0 top64 0 below 0 OK
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
+cell release-z: 24 of 24 rows OK, cargo test exit 0
+################ painted release-thin (rustc 1.99.1 (58cf8f9c3 2026-10-13))
+command: CARGO_PROFILE_RELEASE_LTO=thin cargo  test --release  --features zeroize --test zeroize_stack
+ZSTACK-ROW x86_64-linux keygen_44 depth 53032 clear 98304 slack 45080 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux keygen_65 depth 81800 clear 139264 slack 57272 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux keygen_87 depth 124264 clear 208896 slack 84440 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_44 depth 100312 clear 151552 slack 51048 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_87 depth 206008 clear 311296 slack 105096 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_internal_44 depth 99784 clear 147456 slack 47480 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_internal_87 depth 205480 clear 311296 slack 105624 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_65 depth 143752 clear 212992 slack 69048 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux signing_key_44 depth 51704 clear 204800 slack 152904 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux signing_key_87 depth 115224 clear 520192 slack 404776 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_internal_65 depth 143224 clear 212992 slack 69576 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_prepared_44 depth 59016 clear 118784 slack 59576 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_prepared_87 depth 101224 clear 184320 slack 82904 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux signing_key_65 depth 76296 clear 323584 slack 247096 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_internal_prepared_44 depth 58488 clear 118784 slack 60104 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sk_is_well_formed_44 depth 2200 clear 28672 slack 26280 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_internal_prepared_87 depth 100696 clear 184320 slack 83432 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux pk_from_sk_44 depth 62488 clear 102400 slack 39720 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sk_is_well_formed_87 depth 2216 clear 36864 slack 34456 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_prepared_65 depth 77880 clear 147456 slack 69384 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux pk_from_sk_87 depth 143672 clear 204800 slack 60936 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_internal_prepared_65 depth 77352 clear 147456 slack 69912 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sk_is_well_formed_65 depth 2200 clear 32768 slack 30376 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux pk_from_sk_65 depth 95928 clear 135168 slack 39048 residue 0 top64 0 below 6 OK
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+cell release-thin: 24 of 24 rows OK, cargo test exit 0
+################ painted release-fat (rustc 1.99.1 (58cf8f9c3 2026-10-13))
+command: CARGO_PROFILE_RELEASE_LTO=fat CARGO_PROFILE_RELEASE_CODEGEN_UNITS=1 cargo  test --release  --features zeroize --test zeroize_stack
+ZSTACK-ROW x86_64-linux keygen_65 depth 83984 clear 139264 slack 55088 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux keygen_87 depth 126448 clear 208896 slack 82256 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux keygen_44 depth 55216 clear 98304 slack 42896 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_87 depth 184144 clear 311296 slack 126960 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_44 depth 87712 clear 151552 slack 63648 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_internal_44 depth 87200 clear 147456 slack 60064 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_65 depth 126544 clear 212992 slack 86256 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_internal_87 depth 183632 clear 311296 slack 127472 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux signing_key_44 depth 51712 clear 204800 slack 152896 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux signing_key_87 depth 115232 clear 520192 slack 404768 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_internal_65 depth 126016 clear 212992 slack 86784 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_prepared_44 depth 58944 clear 118784 slack 59648 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux signing_key_65 depth 76336 clear 323584 slack 247056 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_prepared_87 depth 103152 clear 184320 slack 80976 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_internal_prepared_44 depth 58432 clear 118784 slack 60160 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_internal_prepared_87 depth 102640 clear 184320 slack 81488 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sk_is_well_formed_44 depth 2176 clear 28672 slack 26304 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sk_is_well_formed_87 depth 2208 clear 36864 slack 34464 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_prepared_65 depth 78320 clear 147456 slack 68944 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux pk_from_sk_44 depth 62464 clear 102400 slack 39744 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux pk_from_sk_87 depth 143648 clear 204800 slack 60960 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_internal_prepared_65 depth 77792 clear 147456 slack 69472 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sk_is_well_formed_65 depth 2192 clear 32768 slack 30384 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux pk_from_sk_65 depth 95904 clear 135168 slack 39072 residue 0 top64 0 below 6 OK
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+cell release-fat: 24 of 24 rows OK, cargo test exit 0
+################ painted release-v3 (rustc 1.99.1 (58cf8f9c3 2026-10-13))
+command: RUSTFLAGS=-Ctarget-cpu=x86-64-v3 cargo  test --release  --features zeroize --test zeroize_stack
+ZSTACK-ROW x86_64-linux keygen_44 depth 53320 clear 98304 slack 44792 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux keygen_65 depth 82072 clear 139264 slack 57000 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux keygen_87 depth 124536 clear 208896 slack 84168 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_44 depth 100632 clear 151552 slack 50728 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_87 depth 206440 clear 311296 slack 104664 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_65 depth 144040 clear 212992 slack 68760 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_internal_44 depth 100104 clear 147456 slack 47160 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_internal_87 depth 205912 clear 311296 slack 105192 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux signing_key_44 depth 52280 clear 204800 slack 152328 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_internal_65 depth 143512 clear 212992 slack 69288 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux signing_key_87 depth 115800 clear 520192 slack 404200 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_prepared_44 depth 59336 clear 118784 slack 59256 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux signing_key_65 depth 76888 clear 323584 slack 246504 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_prepared_87 depth 101656 clear 184320 slack 82472 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_internal_prepared_44 depth 58808 clear 118784 slack 59784 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_internal_prepared_87 depth 101128 clear 184320 slack 83000 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sk_is_well_formed_44 depth 3192 clear 28672 slack 25288 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_prepared_65 depth 78168 clear 147456 slack 69096 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sk_is_well_formed_87 depth 3208 clear 36864 slack 33464 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux pk_from_sk_44 depth 62776 clear 102400 slack 39432 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_internal_prepared_65 depth 77640 clear 147456 slack 69624 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux pk_from_sk_87 depth 143944 clear 204800 slack 60664 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sk_is_well_formed_65 depth 3192 clear 32768 slack 29384 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux pk_from_sk_65 depth 96200 clear 135168 slack 38776 residue 0 top64 0 below 6 OK
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+cell release-v3: 24 of 24 rows OK, cargo test exit 0
+################ painted nearcore (rustc 1.95.0 (59807616e 2026-04-14))
+command: CARGO_PROFILE_RELEASE_OVERFLOW_CHECKS=true CARGO_PROFILE_RELEASE_LTO=fat CARGO_PROFILE_RELEASE_CODEGEN_UNITS=1 RUSTFLAGS=-Ctarget-feature=+sse2,+ssse3,+sse4.1,+sse4.2,+popcnt,+fma,+bmi1,+bmi2,+lzcnt,+movbe,+pclmulqdq -Cforce-unwind-tables=y cargo +1.95.0 test --release  --features zeroize --test zeroize_stack
+ZSTACK-ROW x86_64-linux keygen_44 depth 55216 clear 98304 slack 42896 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux keygen_65 depth 83968 clear 139264 slack 55104 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux keygen_87 depth 126432 clear 208896 slack 82272 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_44 depth 87712 clear 151552 slack 63648 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_87 depth 184128 clear 311296 slack 126976 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_internal_44 depth 87200 clear 147456 slack 60064 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_65 depth 126512 clear 212992 slack 86288 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_internal_87 depth 183616 clear 311296 slack 127488 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux signing_key_44 depth 52128 clear 204800 slack 152480 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_internal_65 depth 126000 clear 212992 slack 86800 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux signing_key_87 depth 115632 clear 520192 slack 404368 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_prepared_44 depth 58944 clear 118784 slack 59648 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux signing_key_65 depth 76720 clear 323584 slack 246672 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_prepared_87 depth 103136 clear 184320 slack 80992 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_internal_prepared_44 depth 58432 clear 118784 slack 60160 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_internal_prepared_87 depth 102624 clear 184320 slack 81504 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sk_is_well_formed_44 depth 2208 clear 28672 slack 26272 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_prepared_65 depth 78288 clear 147456 slack 68976 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sk_is_well_formed_87 depth 2240 clear 36864 slack 34432 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux pk_from_sk_44 depth 54272 clear 102400 slack 47936 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_internal_prepared_65 depth 77776 clear 147456 slack 69488 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux pk_from_sk_87 depth 127376 clear 204800 slack 77232 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sk_is_well_formed_65 depth 2224 clear 32768 slack 30352 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux pk_from_sk_65 depth 83664 clear 135168 slack 51312 residue 0 top64 0 below 6 OK
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+cell nearcore: 24 of 24 rows OK, cargo test exit 0
+################ painted nearcore-avx2 (rustc 1.95.0 (59807616e 2026-04-14))
+command: CARGO_PROFILE_RELEASE_OVERFLOW_CHECKS=true CARGO_PROFILE_RELEASE_LTO=fat CARGO_PROFILE_RELEASE_CODEGEN_UNITS=1 RUSTFLAGS=-Ctarget-feature=+sse2,+ssse3,+sse4.1,+sse4.2,+popcnt,+fma,+bmi1,+bmi2,+lzcnt,+movbe,+pclmulqdq -Cforce-unwind-tables=y -Ctarget-feature=+avx,+avx2 cargo +1.95.0 test --release  --features zeroize --test zeroize_stack
+ZSTACK-ROW x86_64-linux keygen_44 depth 55616 clear 98304 slack 42496 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux keygen_87 depth 126816 clear 208896 slack 81888 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux keygen_65 depth 84368 clear 139264 slack 54704 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_44 depth 87936 clear 151552 slack 63424 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_87 depth 184624 clear 311296 slack 126480 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_internal_44 depth 87424 clear 147456 slack 59840 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_65 depth 126240 clear 212992 slack 86560 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_internal_87 depth 184112 clear 311296 slack 126992 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux signing_key_44 depth 52128 clear 204800 slack 152480 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_internal_65 depth 125728 clear 212992 slack 87072 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux signing_key_87 depth 115648 clear 520192 slack 404352 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_prepared_44 depth 59168 clear 118784 slack 59424 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux signing_key_65 depth 76736 clear 323584 slack 246656 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_prepared_87 depth 103632 clear 184320 slack 80496 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_internal_prepared_44 depth 58656 clear 118784 slack 59936 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_internal_prepared_87 depth 103120 clear 184320 slack 81008 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_prepared_65 depth 78016 clear 147456 slack 69248 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sk_is_well_formed_44 depth 3168 clear 28672 slack 25312 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sk_is_well_formed_87 depth 3200 clear 36864 slack 33472 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_internal_prepared_65 depth 77504 clear 147456 slack 69760 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux pk_from_sk_44 depth 54560 clear 102400 slack 47648 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux pk_from_sk_87 depth 127664 clear 204800 slack 76944 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sk_is_well_formed_65 depth 3184 clear 32768 slack 29392 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux pk_from_sk_65 depth 83952 clear 135168 slack 51024 residue 0 top64 0 below 6 OK
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+cell nearcore-avx2: 24 of 24 rows OK, cargo test exit 0
+################ painted nightly-dev (rustc 1.101.0-nightly (ea137335b 2026-10-05))
+command:  cargo +nightly-2026-10-06 test   --features zeroize --test zeroize_stack
+ZSTACK-ROW x86_64-linux keygen_44 depth 85608 clear 98304 slack 12504 residue 0 top64 0 below 24 FAIL-ENVELOPE
+ZSTACK-ROW x86_64-linux keygen_65 depth 114424 clear 139264 slack 24648 residue 0 top64 0 below 24 OK
+ZSTACK-ROW x86_64-linux keygen_87 depth 156344 clear 208896 slack 52360 residue 0 top64 0 below 24 OK
+ZSTACK-ROW x86_64-linux sign_44 depth 129248 clear 151552 slack 22112 residue 0 top64 0 below 24 OK
+ZSTACK-ROW x86_64-linux sign_87 depth 244256 clear 311296 slack 66848 residue 0 top64 0 below 24 OK
+ZSTACK-ROW x86_64-linux sign_internal_44 depth 128416 clear 147456 slack 18848 residue 0 top64 0 below 24 OK
+ZSTACK-ROW x86_64-linux sign_65 depth 175567 clear 212992 slack 37233 residue 0 top64 0 below 24 OK
+ZSTACK-ROW x86_64-linux sign_internal_87 depth 243424 clear 311296 slack 67680 residue 0 top64 0 below 24 OK
+ZSTACK-ROW x86_64-linux signing_key_44 depth 172696 clear 204800 slack 31912 residue 0 top64 0 below 24 OK
+ZSTACK-ROW x86_64-linux sign_internal_65 depth 174752 clear 212992 slack 38048 residue 0 top64 0 below 24 OK
+ZSTACK-ROW x86_64-linux signing_key_87 depth 416360 clear 520192 slack 103640 residue 0 top64 0 below 24 OK
+ZSTACK-ROW x86_64-linux sign_prepared_44 depth 100256 clear 118784 slack 18336 residue 0 top64 0 below 24 OK
+ZSTACK-ROW x86_64-linux signing_key_65 depth 260776 clear 323584 slack 62616 residue 0 top64 0 below 24 OK
+ZSTACK-ROW x86_64-linux sign_prepared_87 depth 163040 clear 184320 slack 21088 residue 0 top64 0 below 24 OK
+ZSTACK-ROW x86_64-linux sign_internal_prepared_44 depth 99424 clear 118784 slack 19168 residue 0 top64 0 below 24 OK
+ZSTACK-ROW x86_64-linux sk_is_well_formed_44 depth 3608 clear 28672 slack 24872 residue 0 top64 0 below 30 OK
+ZSTACK-ROW x86_64-linux sign_internal_prepared_87 depth 162208 clear 184320 slack 21920 residue 0 top64 0 below 24 OK
+ZSTACK-ROW x86_64-linux sign_prepared_65 depth 127119 clear 147456 slack 20145 residue 0 top64 0 below 24 OK
+ZSTACK-ROW x86_64-linux pk_from_sk_44 depth 86256 clear 102400 slack 15952 residue 0 top64 0 below 21 FAIL-ENVELOPE
+ZSTACK-ROW lines)
+ZSTACK-ROW x86_64-linux sk_is_well_formed_87 depth 3608 clear 36864 slack 33064 residue 0 top64 0 below 24 OK
+ZSTACK-ROW x86_64-linux sign_internal_prepared_65 depth 126288 clear 147456 slack 20976 residue 0 top64 0 below 24 OK
+ZSTACK-ROW x86_64-linux pk_from_sk_87 depth 174832 clear 204800 slack 29776 residue 0 top64 0 below 24 OK
+ZSTACK-ROW x86_64-linux sk_is_well_formed_65 depth 3608 clear 32768 slack 28968 residue 0 top64 0 below 24 OK
+ZSTACK-ROW x86_64-linux pk_from_sk_65 depth 122352 clear 135168 slack 12624 residue 0 top64 0 below 24 FAIL-ENVELOPE
+ZSTACK-ROW lines)
+test result: FAILED. 3 passed; 2 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.62s
+error: test failed, to rerun pass `--test zeroize_stack`
+cell nightly-dev: 21 of 24 rows OK, cargo test exit 101
+################ painted nightly-o1 (rustc 1.101.0-nightly (ea137335b 2026-10-05))
+command:  cargo +nightly-2026-10-06 test  --config profile.dev.package."ml-dsa-lean".opt-level=1 --features zeroize --test zeroize_stack
+ZSTACK-ROW x86_64-linux keygen_44 depth 53088 clear 98304 slack 45024 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux keygen_87 depth 124320 clear 208896 slack 84384 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux keygen_65 depth 81856 clear 139264 slack 57216 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_44 depth 102592 clear 151552 slack 48768 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_87 depth 211248 clear 311296 slack 99856 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_65 depth 146544 clear 212992 slack 66256 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_internal_44 depth 102064 clear 147456 slack 45200 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_internal_87 depth 210720 clear 311296 slack 100384 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_internal_65 depth 146016 clear 212992 slack 66784 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux signing_key_44 depth 47424 clear 204800 slack 157184 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux signing_key_87 depth 112000 clear 520192 slack 408000 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux signing_key_65 depth 72064 clear 323584 slack 251328 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_prepared_44 depth 73712 clear 118784 slack 44880 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_prepared_87 depth 130144 clear 184320 slack 53984 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_internal_prepared_44 depth 73184 clear 118784 slack 45408 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_prepared_65 depth 98208 clear 147456 slack 49056 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_internal_prepared_87 depth 129616 clear 184320 slack 54512 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sk_is_well_formed_44 depth 2224 clear 28672 slack 26256 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_internal_prepared_65 depth 97680 clear 147456 slack 49584 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sk_is_well_formed_87 depth 2224 clear 36864 slack 34448 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux pk_from_sk_44 depth 54304 clear 102400 slack 47904 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sk_is_well_formed_65 depth 2224 clear 32768 slack 30352 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux pk_from_sk_87 depth 127312 clear 204800 slack 77296 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux pk_from_sk_65 depth 83664 clear 135168 slack 51312 residue 0 top64 0 below 6 OK
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.18s
+cell nightly-o1: 24 of 24 rows OK, cargo test exit 0
+################ painted nightly-release (rustc 1.101.0-nightly (ea137335b 2026-10-05))
+command:  cargo +nightly-2026-10-06 test --release  --features zeroize --test zeroize_stack
+ZSTACK-ROW x86_64-linux keygen_65 depth 81800 clear 139264 slack 57272 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux keygen_87 depth 124264 clear 208896 slack 84440 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux keygen_44 depth 53032 clear 98304 slack 45080 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_87 depth 206008 clear 311296 slack 105096 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_44 depth 100312 clear 151552 slack 51048 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_internal_44 depth 99784 clear 147456 slack 47480 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_internal_87 depth 205480 clear 311296 slack 105624 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_65 depth 143752 clear 212992 slack 69048 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux signing_key_44 depth 51704 clear 204800 slack 152904 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux signing_key_87 depth 115224 clear 520192 slack 404776 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_internal_65 depth 143224 clear 212992 slack 69576 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_prepared_44 depth 59016 clear 118784 slack 59576 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux signing_key_65 depth 76296 clear 323584 slack 247096 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_prepared_87 depth 101224 clear 184320 slack 82904 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_internal_prepared_44 depth 58488 clear 118784 slack 60104 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_internal_prepared_87 depth 100696 clear 184320 slack 83432 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sk_is_well_formed_44 depth 2200 clear 28672 slack 26280 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sk_is_well_formed_87 depth 2216 clear 36864 slack 34456 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_prepared_65 depth 77880 clear 147456 slack 69384 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux pk_from_sk_44 depth 62488 clear 102400 slack 39720 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux pk_from_sk_87 depth 143672 clear 204800 slack 60936 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sign_internal_prepared_65 depth 77352 clear 147456 slack 69912 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux sk_is_well_formed_65 depth 2200 clear 32768 slack 30376 residue 0 top64 0 below 6 OK
+ZSTACK-ROW x86_64-linux pk_from_sk_65 depth 95928 clear 135168 slack 39048 residue 0 top64 0 below 6 OK
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+cell nightly-release: 24 of 24 rows OK, cargo test exit 0
+SWEEP FAIL: see the cells above

@@ -1,0 +1,17 @@
+Summary:
+  driver  riscv32imac-unknown-none-elf  driver::prepared::control_prepared_branch_44  insecure
+      sha256: elf 0819604ca01161af1d216b5623f83cb99b09d05385c3a331016074018889ceb8 script 8fec22b4882a80aeaf93892a22dc01aca198d04302b4c0184143c920f723b5cb
+      0x055aea has control flow leak (4232.557s)
+      last: 1861867 [sse:step] 0x8badf00c hook at (0x8badf00d ^ 1) 
+      stat: pending paths                    0
+      stat: branching points                 73529
+      stat: visited instructions (unrolled)  1861867
+      stat: [checkct:info] 78744 / 78745 control flow checks pass
+      stat: [checkct:info] 494264 / 494264 memory access checks pass
+      stat: [checkct:info] 0 / 0 division checks pass
+      note: 1 [sse:debug] trying to load debug symbols at riscv32imac-unknown-none-elf/release/driver.debug
+      note: 1 [sse:debug] trying to load debug symbols at riscv32imac-unknown-none-elf/release/.debug/driver.debug
+      note: 1 [sse:debug] trying to load debug symbols at /usr/lib/debug/riscv32imac-unknown-none-elf/release/driver.debug
+      note: 1 [sse:debug] Running SSE on riscv32imac-unknown-none-elf/release/driver
+      note: 1              failed assertions                0
+      note: 1                unknown        0

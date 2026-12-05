@@ -1,0 +1,61 @@
+coeff_from_half_byte_eta2	secure	0	56	6/6	
+coeff_from_half_byte_eta4	secure	0	50	6/6	
+compute_t_1x1	unknown	0	25971	4440/4440	cut vinsertps 0x221610 src/ntt.rs:110 driver::ntt::ntt_layer::<8, 16>
+compute_t_87	unknown	0	568425	118847/118847	cut vinsertps 0x221610 src/ntt.rs:110 driver::ntt::ntt_layer::<8, 16>
+control_early_exit_44	insecure	0	76540	15799/15807	leak jae 0x22ae9d checkct/driver/src/extra.rs:221 driver::extra::control_early_exit_fn; leak ja 0x22af3d checkct/driver/src/extra.rs:221 driver::extra::control_early_exit_fn; leak ja 0x22afcd checkct/driver/src/extra.rs:221 driver::extra::control_early_exit_fn
+encode_sk_is_well_formed_44	secure	0	65897	17671/17671	
+encode_sk_is_well_formed_65	secure	0	82037	20744/20744	
+encode_sk_is_well_formed_87	secure	0	97298	24020/24020	
+expand_mask_44	secure	0	135717	10524/10524	
+expand_mask_65	secure	0	183591	12433/12433	
+expand_mask_87	secure	0	256817	17339/17339	
+keygen_seed_hash	secure	0	5364	224/224	
+matrix_vector_ntt_1x1	unknown	0	15301	3096/3096	cut vblendvps 0x22b593 library/core/src/num/uint_macros.rs:2494 <u32>::wrapping_sub
+matrix_vector_ntt_87	unknown	0	507044	106538/106538	cut vblendvps 0x22aa10 library/core/src/num/uint_macros.rs:2494 <u32>::wrapping_sub
+ntt_vec_44	unknown	0	33301	6775/6775	cut vinsertps 0x221610 src/ntt.rs:110 driver::ntt::ntt_layer::<8, 16>
+poly_power2round	secure	0	8937	2227/2227	
+rej_bounded_poly_eta2	insecure	4	5470	321/323	leak jne 0x249baf src/sampling.rs:504 driver::sampling::coeff_from_half_byte; leak jne 0x249bb6 src/sampling.rs:504 driver::sampling::coeff_from_half_byte
+rej_bounded_poly_eta4	insecure	8	5582	337/339	leak jbe 0x249b0f src/sampling.rs:507 driver::sampling::coeff_from_half_byte; leak jbe 0x249b13 src/sampling.rs:507 driver::sampling::coeff_from_half_byte
+scalar_vector_ntt_inverse_1	unknown	0	15147	2963/2963	cut vblendvps 0x22e1de library/core/src/num/uint_macros.rs:2494 <u32>::wrapping_sub
+sign_rho_pp_hash	secure	0	5813	352/352	
+sk_is_well_formed_44	secure	0	51587	12707/12707	
+sk_is_well_formed_65	secure	0	76743	18908/18908	
+sk_is_well_formed_87	secure	0	97298	24020/24020	
+vec_power2round_44	secure	0	40905	13745/13745	
+vec_power2round_87	secure	0	82344	28110/28110	
+barrett_reduce	secure	0	92	13/13	
+ct_lt_mask	secure	0	135	21/21	
+ct_select	secure	0	97	17/17	
+decompose_44	secure	0	114	12/12	
+decompose_65_87	secure	0	114	12/12	
+field_add	secure	0	85	13/13	
+field_mont_reduce	secure	0	86	13/13	
+field_mul_mont	secure	0	95	13/13	
+field_mul_shoup	secure	0	67	9/9	
+field_neg	secure	0	63	9/9	
+field_small_reduce	secure	0	86	14/14	
+field_sub	secure	0	85	13/13	
+high_bits_44	secure	0	113	12/12	
+high_bits_65_87	secure	0	113	12/12	
+infinity_norm	secure	0	62	9/9	
+keccak_f1600	secure	0	5805	255/255	
+low_bits_44	secure	0	113	12/12	
+low_bits_65_87	secure	0	113	12/12	
+make_hint_44	secure	0	198	19/19	
+make_hint_65_87	secure	0	198	19/19	
+power2round	secure	0	70	9/9	
+vec_infinity_norm	secure	0	45729	7604/7604	
+hint_step_1_44	unknown	0	22232	4376/4376	cut vblendvps 0x21db8a library/core/src/num/uint_macros.rs:2494 <u32>::wrapping_sub
+hint_step_1_65	unknown	0	22232	4376/4376	cut vblendvps 0x21db8a library/core/src/num/uint_macros.rs:2494 <u32>::wrapping_sub
+response_1x1_44	unknown	0	36821	7601/7601	cut vblendvps 0x21d0ab library/core/src/num/uint_macros.rs:2494 <u32>::wrapping_sub
+response_1x1_65	unknown	0	36821	7601/7601	cut vblendvps 0x21d0ab library/core/src/num/uint_macros.rs:2494 <u32>::wrapping_sub
+split_compute_t_44_2x2	unknown	0	65559	13226/13226	cut vinsertps 0x221610 src/ntt.rs:110 driver::ntt::ntt_layer::<8, 16>
+split_compute_t_44_col	unknown	0	72714	14761/14761	cut vinsertps 0x221610 src/ntt.rs:110 driver::ntt::ntt_layer::<8, 16>
+split_compute_t_44_row	unknown	0	72716	14761/14761	cut vinsertps 0x221610 src/ntt.rs:110 driver::ntt::ntt_layer::<8, 16>
+split_ntt_vec_into_1	unknown	0	11066	1614/1614	cut vinsertps 0x221610 src/ntt.rs:110 driver::ntt::ntt_layer::<8, 16>
+split_ntt_vec_into_7	unknown	0	55334	11797/11797	cut vinsertps 0x221610 src/ntt.rs:110 driver::ntt::ntt_layer::<8, 16>
+split_ntt_vec_into_8	unknown	0	62680	13471/13471	cut vinsertps 0x221610 src/ntt.rs:110 driver::ntt::ntt_layer::<8, 16>
+split_vec_power2round_1	secure	0	9237	2493/2493	
+split_vec_power2round_2	secure	0	20346	6696/6696	
+split_vec_power2round_3	secure	0	30619	10222/10222	
+split_vec_power2round_5	secure	0	51188	17275/17275	

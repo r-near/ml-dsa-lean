@@ -21,15 +21,15 @@ into `lean/Impl` and modeled there (`RustM` = `ok`, `fail` or `div`).
 
 | List | Names | Holds | Checked by |
 |---|---|---|---|
-| `lean/headline-theorems.txt` | 412 | the API theorems of 1.1 to 1.4 and the arithmetic, codec, sampler and Keccak/SHAKE lemmas under them | `scripts/lean-check.sh` |
+| `lean/headline-theorems.txt` | 415 | the API theorems of 1.1 to 1.4 and the arithmetic, codec, sampler and Keccak/SHAKE lemmas under them | `scripts/lean-check.sh` |
 | `lean/keccak4-theorems.txt` | 6 | the 4-way Keccak-f[1600] equals four scalar permutations | `scripts/lean-check.sh` |
-| `lean/fast-verify-theorems.txt` | 82 | the 4-way SHAKE128 sampler, ExpandA and Verify body against their scalar counterparts (1.5) | `scripts/lean-check.sh` |
-| `lean/headline-theorems-zeroize.txt` | 536 | the same API theorems for the `zeroize` build, the equalities that carry them over, and the wipe theorems (1.9) | `scripts/lean-check.sh` |
+| `lean/fast-verify-theorems.txt` | 83 | the 4-way SHAKE128 sampler, ExpandA and Verify body against their scalar counterparts (1.5) | `scripts/lean-check.sh` |
+| `lean/headline-theorems-zeroize.txt` | 539 | the same API theorems for the `zeroize` build, the equalities that carry them over, and the wipe theorems (1.9) | `scripts/lean-check.sh` |
 | `lean/witness-theorems.txt` | 146 | non-vacuity witnesses for the premises (1.6) | `scripts/witness-check.sh` |
 | `xspec/headline-theorems.txt` | 144 | `lean/Spec` equals an independent transcription (1.7); a separate Lean project | `scripts/xspec/check-axioms.sh` |
 
-The README states 412 and 88 (82 + 6); `scripts/check-readme-counts.py` fails if they drift from the lists. By name, the 412 include
-30 `*_exact` (18 for the one-shot functions, 12 for prepared keys), 37 `*_div_iff`, 37 `*_partial`, 40 containing `prepared`, 38
+The README states 415 and 89 (83 + 6); `scripts/check-readme-counts.py` fails if they drift from the lists. By name, the 415 include
+30 `*_exact` (18 for the one-shot functions, 12 for prepared keys), 37 `*_div_iff`, 38 `*_partial`, 40 containing `prepared`, 38
 containing `correct`, 33 `Corr.*` and 32 naming one of the two optional checks of 1.4, that is containing `well_formed`,
 `WellFormed`, `SkWF`, `pk_from_sk`, `pk_check` or `skConsistent` (the `Proofs.SkWellFormed` and `Proofs.PkFromSk` sections of the
 list hold 35 names, generic helper lemmas included). A name can be in several of
@@ -121,8 +121,8 @@ of `.github/`, `scripts/` and those files).
 
 **1.9 The `zeroize` build.** With `--features zeroize`, `src/` is extracted a second time, into `lean/ImplZ` (namespace `ImplZ`),
 with the types of `lean/Impl`: the extraction refuses to write `lean/ImplZ` unless the zeroize build's `Types.lean` equals the
-default one up to the namespace and the module of the six key types. `lean/ProofsZ` proves each of the 551 definitions of
-`lean/ImplZ` equal to the default build's definition of the same function (493 by generated proofs, 58 by hand). The hand-proved
+default one up to the namespace and the module of the six key types. `lean/ProofsZ` proves each of the 554 definitions of
+`lean/ImplZ` equal to the default build's definition of the same function (496 by generated proofs, 58 by hand). The hand-proved
 ones are the functions where the builds differ:
 - the wipes, which return `ok` and whose results nothing reads;
 - the `_into` and in-place variants the zeroize build calls instead of the by-value functions, so that a wipe can reach every
@@ -131,7 +131,7 @@ ones are the functions where the builds differ:
   `matrix_vector_ntt_into` equal theirs;
 - the `api` wrappers of the stack clearing, which the extraction sees as the call of their shim (below).
 
-With these equalities the 412 headline theorems carry over to the zeroize build: 303 are restated about `ImplZ` and proved
+With these equalities the 415 headline theorems carry over to the zeroize build: 306 are restated about `ImplZ` and proved
 from the equalities, 108 are about the spec only and hold as they are, and one, `compute_t_spec`, is about a function the zeroize
 build does not have and is replaced by `compute_t_into_spec`. So the zeroize `api` functions are panic-free and equal to the spec,
 with the same theorems as the default ones (1.1 to 1.5), on the same three axioms. `scripts/check-zeroize-headlines.py` checks
@@ -223,7 +223,7 @@ None of this is proof. "Differential" means two implementations agreed on the sa
 | Proof mutation testing | 29 semantic mutants of `src`: each breaks the Lean build at the spec theorem of the mutated function. `cargo test` missed 5; regression tests now kill four. **The harness is not committed; this cannot be re-run** |
 | 4-way verify against the scalar functions (`tests/keccak4_long.rs`, `fast_verify*.rs`, `verify_arith.rs`) | more than 150,000 whole permutation states; ACVP sigVer, Wycheproof and random valid, corrupted and wrong-length inputs, all sets; run in the default build and with `-C target-feature=+avx2`. Tests the compilation of the proved source (section 3, item 3); not part of the proof |
 | zeroize (`tests/zeroize.rs`) | stack scans below `keygen`, `pk_from_sk`, `signing_key`, `sign`, `sign_prepared` and single Sign attempts for residue of secrets, and since c53ee71 `sample_in_ball`'s sign bits (a regression test for the wipe that LLVM 22 deleted; it fails under nearcore's profile on rustc 1.95.0 without the barrier of `src/wipe.rs`). Release builds pass 31 of 31 on x86_64 Linux (rustc 1.99.1, and nearcore's profile on 1.95.0) and aarch64 macOS. At dev opt-level 1, 28 of 31: the 3 `sample_in_ball` scans find a register-allocator copy (Z-1). At opt-level 0, with the stack clearing of the `api` wrappers, 19 of 31 pass on x86_64 Linux; the 12 scans of a piece of a Sign attempt, called directly, fail (Z-1) |
-| Stack clearing (`zeroize`; `tests/zeroize_stack.rs`, `tools/stack/clear/`) | Needle-free: zero-paint a 1 MiB window, call each of the 24 cleared `api` functions, read the window back. In the sweeps on c53ee71 (the table is the one derived from them and the earlier runs; the merge 481ad85 changes only verify, which is not wrapped), 864 calls in 36 builds on x86_64 Linux and 816 in 34 builds on aarch64 macOS (codegen units 1 to 256, opt-level 0, 1, 3, s and z, incremental, thin and fat LTO, nearcore's profile on 1.95.0) left 0 nonzero bytes in the region the uncleared call used, below its top 64 bytes; the smallest slack was 17,432 bytes against the 16 KiB margin. After the merge 481ad85, the 36 Linux builds were swept again: 864 calls, 0 nonzero bytes, smallest slack 17,480 bytes. The static walk (10 builds) and 48 lone-wrapper LTO binaries pass `check-bound.py` with sound walks. A measured envelope, not a proof (section 5) |
+| Stack clearing (`zeroize`; `tests/zeroize_stack.rs`, `tools/stack/clear/`) | Needle-free: zero-paint a 1 MiB window, call each of the 24 cleared `api` functions, read the window back. In the sweeps of 2026-12-04 with the current table (the table is derived from them and from a first full pass of every build with the previous table; the merge left it unchanged), 864 calls in 36 builds on x86_64 Linux and 816 in 34 builds on aarch64 macOS (codegen units 1 to 256, opt-level 0, 1, 3, s and z, incremental, thin and fat LTO, nearcore's profile on 1.95.0) left 0 nonzero bytes in the region the uncleared call used, below its top 64 bytes; the smallest slack was 17,344 bytes against the 16 KiB margin. The static walk (10 builds) and 48 lone-wrapper LTO binaries pass `check-bound.py` with sound walks (smallest slack 16,544 bytes). A measured envelope, not a proof (section 5) |
 | Rust CI (`scripts/ci.sh`) | default, `zeroize` (with the stack-clearing residue scan in six builds and in nearcore's profile, the wrapper inventory and the table derivation) and AVX2-target-feature runs; thumbv7em; wasm32; MSRV 1.86; nearcore's release profile on 1.95.0; `cargo deny`; macOS arm64 default and release-zeroize suites. Last green on GitHub at `d28ede8` (2026-11-11), `lean` job included |
 
 The harnesses were not themselves reviewed; their sensitivity was checked by planting bugs, as the rows say. Performance is a
@@ -242,7 +242,9 @@ Verify handles only public data, so it has no probes; the property matters for K
 The latest full sweep is at tree 1d8b5c5. Since then, `src/` has changed beyond comments only in `zeroize`-gated code (1d104f4, and
 b53758e: the wipes as a zero assignment plus `zeroize`, and the stack-clearing `api` wrappers; c53ee71: an optimization barrier in
 each wipe) and in verify's arithmetic (fa5df5c on main, merged here at 481ad85: one Montgomery reduction per coefficient in
-verify's matrix-vector row, on public data that no probe reaches). Two address-masked comparisons, not verdicts, carry the sweep's default-build verdicts to the c53ee71 source. For each of the ten default-build cells, the 7b5485d
+verify's matrix-vector row, on public data that no probe reaches), and in KeyGen, `pk_from_sk` and Sign's key half, which now
+run the 4-way ExpandA through the out-of-line `expand_a_hat_into`, with `small_reduce` behind a RISC-V-only barrier in
+`mod_plus_minus` (aa6d889, 8fe32a9). Two address-masked comparisons, not verdicts, carry the sweep's default-build verdicts to the c53ee71 source. For each of the ten default-build cells, the 7b5485d
 driver is identical, function by function, to the 1d8b5c5 driver, and the rebuilt 1d8b5c5 drivers have the SHA-256 of the ELFs
 the sweep analyzed (`checkct/results/sweep-7b5485d/`). The c53ee71 driver is in turn identical, function by function, to the
 rebuilt 7b5485d driver, which has the hash recorded there (`checkct/results/zeroize-stack-c53ee71/`, as
@@ -252,31 +254,39 @@ secure / expected insecure, no `unknown` or `error`. The merge 481ad85 changes c
 `src/verify_arith.rs`. Built from it, the driver of every cell above is byte-identical to the c53ee71 one, except that of the
 `ZEROIZE=1` `default` cell, whose code and data are byte-identical and whose symbol table differs only in the names of five
 local constants. Every c53ee71 driver rebuilt there has a SHA-256 recorded in `checkct/results/zeroize-stack-c53ee71/`
-(`checkct/results/zeroize-verify-mont-481ad85/`; a comparison of compiled files, not a verdict). Since 481ad85, `src/` has
-changed only in comments <!-- ct-sweep-claim: 481ad8543864b782f998c011981a0f00a94abf1b -->
-(the `ct-sweep-claim` repository check compares it with `checkct/results/zeroize-verify-mont-481ad85/src-code.json` on every pull
-request; it covers `src/` only; the comparisons and reruns above were built with the `Cargo.toml` and `Cargo.lock` of c53ee71,
-which 481ad85 does not change). The sweep's probes are the secret-touching steps of KeyGen
+(`checkct/results/zeroize-verify-mont-481ad85/`; a comparison of compiled files, not a verdict). For the 4-way ExpandA,
+`checkct/results/expanda-x4-v2/` builds every cell's driver from main's b3a6444, whose drivers have the 481ad85 hashes, and
+from this source. It reruns every probe that reaches a function whose code changed (a call-graph comparison of the two
+drivers), plus the zeroize-only and whole-function probes, with the sweep's settings; the others keep their verdicts. In
+every cell, every probe has the verdict it had or a better one (riscv32imac's positive control `control_prepared_branch_44`
+now needs a 2 h run alone to report its leak). Since f0d1edb, `src/` has
+changed only in comments <!-- ct-sweep-claim: f0d1edba8b38ab442c416b35d628337b7fe4529b -->
+(the `ct-sweep-claim` repository check compares it with `checkct/results/expanda-x4-v2/src-code.json` on every pull
+request; it covers `src/` only; the reruns for the 4-way ExpandA were built with this tree's `Cargo.toml` and `Cargo.lock`,
+which differ from c53ee71's only in comments). The sweep's probes are the secret-touching steps of KeyGen
 and Sign (`checkct/README.md`) on x86_64 (`default`, `nearcore`, `nearcore-novec`, `nearcore-exact`, `nearcore-exact-novec`, and
 `ZEROIZE=1` builds), thumbv7em, riscv32imac and AArch64 without NEON. Secure / expected insecure: 109/5 of 114 probes on x86_64
-`default`, 108/5 of 113 on `nearcore`, `nearcore-novec` and `nearcore-exact-novec`, 110/4 of 114 on thumbv7em; riscv32imac 101/6 with 7
-`unknown`; AArch64 100/3 with 13 `unknown` (116 probes, two of them censuses). **No entrypoint probe ended `insecure` unexpectedly or
+`default`, 108/5 of 113 on `nearcore`, `nearcore-novec` and `nearcore-exact-novec`, 110/4 of 114 on thumbv7em, 108/6 of 114 on riscv32imac (the seven
+`unknown` there at 1d8b5c5 are now `secure`); AArch64 100/3 with 13 `unknown` (116 probes, two of them censuses). **No entrypoint probe ended `insecure` unexpectedly or
 `error`.** The expected-insecure probes are the rejection samplers (they branch on their public accept test) and the positive
-controls. Limits:
+controls. On riscv32imac, the signing loop's `hint_step` and `response` verdicts depend on the barrier: without it the compiler
+turns `small_reduce`'s select into a branch and BINSEC ends `unknown` (`checkct/results/expanda-x4-v2/`, section 3). Limits:
 
 - **Whole Sign has no constant-time verdict.** The whole-Sign censuses report only the public `sample_in_ball` accept branch, are cut at
-  the NTT under nearcore's exact build, or ended `error` after being killed at the 160 GB memory cap (thumbv7em, riscv32imac, one x86_64
-  profile). Sign is covered by its secret-touching pieces, and the glue between steps by code reading only.
+  a VEX instruction under nearcore's exact build (with the 4-way ExpandA, the internal census in the 4-way Keccak of its KeyGen
+  setup), end `unknown` on AArch64, or have no verdict after being killed at a memory cap (thumbv7em, riscv32imac and x86_64
+  `nearcore-exact-novec` at 160 GB; with the 4-way ExpandA, x86_64 `nearcore`'s prepared census, at 160 GB on the earlier
+  branch and not rerun, and riscv32imac's internal census at 32 GB, not rerun larger; `checkct/results/expanda-x4-v2/` section 4). Sign is covered by its secret-touching pieces, and the glue between steps by code reading only.
 - **`unknown` is no verdict.** Under `nearcore-exact` (nearcore's release profile for the crate in isolation, rustc 1.95.0; not nearcore's
-  binary) 49 of 113 probes are `unknown`: 48 are cut at AVX/VEX instructions that BINSEC 0.11.3 cannot lift (T-9), and one
-(`prepare_sk_1x1_65`) is an unresolved pending-path stall with no instruction cut. So there is no verdict for the NTT,
+  binary) 49 of 113 probes are `unknown`: 46 are cut at AVX/VEX instructions that BINSEC 0.11.3 cannot lift (T-9), and three
+(`prepare_sk_1x1_65`, `prepare_sk_44`, `signing_key_44`) are unresolved pending-path stalls with no instruction cut. So there is no verdict for the NTT,
   `hint_step` and `response` in that build, and the `-novec` result is about a different binary. In builds with AVX2 target features, and in
   AArch64 builds with NEON, the probes that contain vector code cannot be lifted (so macOS and Apple Silicon builds have no coverage). A
-  few riscv32imac and AArch64 probes are solver stalls.
+  few AArch64 probes are solver stalls; riscv32imac has none left at this source.
 - ExpandS is covered only through its per-nibble helper: a probe of the whole of it stops at its public accept test. Verdicts hold
   for the builds measured; the sweep binaries are built without `zeroize`.
-- **`zeroize` builds** (`checkct/results/zeroize-stack-c53ee71/`): two x86_64 cells (`default`, `nearcore-exact-novec`), rerun in
-  full on the c53ee71 source with the probes of the zeroize-only code: 122/11 of 133 and 121/11 of 132 secure / expected
+- **`zeroize` builds** (`checkct/results/zeroize-stack-c53ee71/`, and with the 4-way ExpandA `checkct/results/expanda-x4-v2/`):
+  two x86_64 cells (`default`, `nearcore-exact-novec`), rerun on each source with the probes of the zeroize-only code: 122/11 of 133 and 121/11 of 132 secure / expected
   insecure, no verdict changed from the b53758e runs (`checkct/results/zeroize-stack-b53758e/`) or the 40a875f runs
   (`checkct/results/zeroize-probes-40a875f/`). `compute_t_into`,
   `vec_power2round_into`, `Shake::wipe`, the byte-array `Zeroize` and the `wipe_poly`, `wipe_vec` and `wipe_hint` of `src/wipe.rs`
@@ -295,7 +305,7 @@ controls. Limits:
   consequence.
 - **The stack-clearing `api` wrappers** (`src/api_cleared.rs`): in the zeroize cells, the probes that enter through `api` run
   them, so `sk_is_well_formed_{44,65,87}` and `signing_key_{44,65,87}` cover the shim, the `black_box` of the result and the
-  whole `zeroize_stack::<N>` (N from 28,672 to 520,192 bytes); all six are secure in both cells. The other wrappers have no
+  whole `zeroize_stack::<N>` (N from 24,576 to 438,272 bytes); all six are secure in both cells. The other wrappers have no
   verdict: `keygen_44`'s probe stops at ExpandA, before its clearing, and `keygen_65/87`, `sign_*`, `sign_internal_*`,
   `sign_prepared_*`, `sign_internal_prepared_*` and `pk_from_sk_*` have no probe.
 
@@ -306,8 +316,8 @@ Three real leaks were found and fixed (CT-1, CT-2, CT-3). The sweep tables, reru
 - **Object code.** The theorems are about source semantics; rustc/LLVM output is trusted (section 3, item 3). Every Rust line reachable
   from the verify entry points is in an extracted function (`scripts/reachable-defs.sh`); its compilation is not proved.
 - **Stack exhaustion and out-of-memory** are not modeled. Worst-case stack is measured (`tools/stack/`; release, x86_64; ML-DSA-44 / 65 /
-  87, KB): Sign 99 / 140 / 209, Verify 64 / 90 / 132, KeyGen 64 / 98 / 143; `verifying_key_*` 50 / 74 / 111, `signing_key_*` 59 / 98 /
-  164, `verify_prepared_*` 31 / 38 / 50, plus the 20.5–81 KB key object in the caller's frame. The 4-way verify uses more stack than the
+  87, KB): Sign 96 / 139 / 201, Verify 64 / 90 / 132, KeyGen 62 / 96 / 144; `verifying_key_*` 50 / 74 / 111, `signing_key_*` 53 / 77 /
+  116, `verify_prepared_*` 31 / 38 / 50, plus the 20.5–81 KB key object in the caller's frame. The 4-way verify uses more stack than the
   scalar one did.
 - **That the spec returns a result.** Only the ML-DSA-44 instance of 1.6 has a witness. **Termination** is probabilistic (1.2).
 - **Crate-private internals** exposed by the `internals` feature can panic (E-1); without it the public surface is `api` only and every
@@ -323,8 +333,8 @@ Three real leaks were found and fixed (CT-1, CT-2, CT-3). The sweep tables, reru
     function has a frame size; no indirect call, recursion or cycle).
   - *Measured* for every other build, including every stable-toolchain and every macOS build: N_f is the deepest depth of f
     over the builds in `tools/stack/clear/depths.tsv` (painted or walked) plus 192 bytes, rounded up to 4 KiB, plus 16 KiB.
-    A build outside that envelope is not covered, and depth differs a lot between builds (at opt-level 1, `sign_87` takes 201
-    KB with one or two codegen units and 291 KB with four or more). PR CI rescans six builds on Linux and macOS and nearcore's
+    A build outside that envelope is not covered, and depth differs a lot between builds (at opt-level 1, `sign_87` takes 202
+    KB with one codegen unit and 235 KB with eight or more; 206 KB in release and 273 KB at opt-level z, x86_64 Linux). PR CI rescans six builds on Linux and macOS and nearcore's
     profile; the weekly workflow rescans the rest.
 
   Not covered: registers (general-purpose, SIMD and flags, which can hold the last secret-derived values at return); the

@@ -1,0 +1,78 @@
+# bench label: xab-new-avx2
+# build: opt-level=3 debug_assertions=false target_cpu_native_flag=[-Ctarget-feature=+sse2,+ssse3,+sse4.1,+sse4.2,+popcnt,+fma,+bmi1,+bmi2,+lzcnt,+movbe,+pclmulqdq -Cforce-unwind-tables=y -Ctarget-feature=+avx,+avx2]
+# cpu: AMD EPYC 9B14 (reported 2599.994 MHz)
+# cpus_allowed: 1
+# running on cpu: 1
+# loadavg: 2.92 3.08 4.00 3/842 2881060
+# steal jiffies: 0 of 586415130
+# measured core clock: 3.40 GHz (dependent add chain)
+# avx2: true
+# inputs: 256 messages of 64 bytes, empty ctx, 64 keygen seeds, one key pair per set; rounds=7 lat_passes=3
+ROW	label	set	op	impl	median_ns	mean_ns	min_ns	max_ns	call_p10	call_p50	call_p90	call_p99	rounds	reps	n
+ROW	xab-new-avx2	44	keygen	ours	39267.8	39281.7	39248.2	39355.9	38074.0	38975.0	40194.0	50103.3	7	48	64
+ROW	xab-new-avx2	44	keygen	aws-lc-rs	23978.3	23980.5	23971.5	23993.8	22733.0	23780.0	23920.0	32430.3	7	79	64
+ROW	xab-new-avx2	44	sign-det	ours	198315.5	198450.6	198251.8	199191.3	71230.0	145720.0	392046.0	737789.2	7	3	256
+ROW	xab-new-avx2	44	sign-hedged	ours	188062.4	188051.7	187908.5	188137.9	71190.0	146090.0	322949.0	741323.1	7	3	256
+ROW	xab-new-avx2	44	verify	ours	25395.7	25397.5	25370.4	25431.6	24950.0	25010.0	25331.0	33958.6	7	19	256
+ROW	xab-new-avx2	44	verify	ours+prepared-vk	9390.1	9388.7	9379.2	9402.2	9220.0	9260.0	9320.0	15034.1	7	50	256
+ROW	xab-new-avx2	44	verify	aws-lc-rs	22438.6	22433.0	22408.8	22455.1	22010.0	22070.0	22230.0	31079.1	7	21	256
+ROW	xab-new-avx2	44	verifying-key	ours+verifying-key	16389.1	16387.9	16380.4	16393.3	16110.0	16150.0	16190.0	23929.5	7	29	256
+# steal jiffies during run: 0 of 61216
+# loadavg at end: 2.93 3.08 3.99 3/842 2881280
+# measured core clock at end: 3.40 GHz
+ROW	xab-new-avx2	44	pk-from-sk	ours	34152.0	34158.7	34131.7	34207.3	33317.0	33695.0	35358.0	43599.7	7	217	16
+ROW	xab-new-avx2	44	signing-key	ours	21278.2	21275.2	21262.2	21284.6	20930.0	20970.0	21049.0	28380.7	7	328	16
+ROW	xab-new-avx2	44	keygen	aws-lc-rs-x	24230.1	24232.8	24224.9	24248.5	23001.0	24020.0	24160.0	31956.0	7	78	64
+ROW	xab-new-avx2	44	verify	aws-lc-rs-x	22449.8	22448.9	22433.0	22460.0	22070.0	22130.0	22320.0	30699.8	7	21	256
+# bench label: xab-new-avx2
+# build: opt-level=3 debug_assertions=false target_cpu_native_flag=[-Ctarget-feature=+sse2,+ssse3,+sse4.1,+sse4.2,+popcnt,+fma,+bmi1,+bmi2,+lzcnt,+movbe,+pclmulqdq -Cforce-unwind-tables=y -Ctarget-feature=+avx,+avx2]
+# cpu: AMD EPYC 9B14 (reported 2599.994 MHz)
+# cpus_allowed: 1
+# running on cpu: 1
+# loadavg: 2.94 3.08 3.98 3/842 2881420
+# steal jiffies: 0 of 586539533
+# measured core clock: 3.40 GHz (dependent add chain)
+# avx2: true
+# inputs: 256 messages of 64 bytes, empty ctx, 64 keygen seeds, one key pair per set; rounds=7 lat_passes=3
+ROW	label	set	op	impl	median_ns	mean_ns	min_ns	max_ns	call_p10	call_p50	call_p90	call_p99	rounds	reps	n
+ROW	xab-new-avx2	65	keygen	ours	94273.2	94260.7	94206.9	94291.8	92370.0	93015.0	99611.0	108807.9	7	20	64
+ROW	xab-new-avx2	65	keygen	aws-lc-rs	41498.4	41504.2	41467.6	41538.4	40760.0	40860.0	41347.0	52000.2	7	46	64
+ROW	xab-new-avx2	65	sign-det	ours	311376.0	311621.8	310898.5	313182.5	108710.0	250255.0	580493.0	1122827.2	7	2	256
+ROW	xab-new-avx2	65	sign-hedged	ours	301223.7	301243.8	301119.4	301365.8	108867.0	208475.0	596894.0	1121196.5	7	2	256
+ROW	xab-new-avx2	65	verify	ours	38001.7	38000.9	37977.4	38015.6	37350.0	37420.0	38310.0	47173.3	7	13	256
+ROW	xab-new-avx2	65	verify	ours+prepared-vk	10880.1	10878.2	10869.9	10885.1	10680.0	10720.0	10780.0	16792.6	7	43	256
+ROW	xab-new-avx2	65	verify	aws-lc-rs	36915.0	36930.4	36838.0	37045.5	36150.0	36230.0	36948.0	45679.0	7	13	256
+ROW	xab-new-avx2	65	verifying-key	ours+verifying-key	27797.3	27793.3	27775.5	27813.0	27330.0	27380.0	27470.0	36529.7	7	17	256
+# steal jiffies during run: 0 of 63958
+# loadavg at end: 2.96 3.07 3.96 3/842 2881646
+# measured core clock at end: 3.40 GHz
+ROW	xab-new-avx2	65	pk-from-sk	ours	51617.5	51632.1	51587.5	51691.3	50507.0	50855.0	52412.0	59088.9	7	145	16
+ROW	xab-new-avx2	65	signing-key	ours	37794.4	37828.5	37759.2	37909.3	36982.0	37465.0	39211.0	45466.5	7	196	16
+ROW	xab-new-avx2	65	keygen	aws-lc-rs-x	41390.1	41389.4	41359.9	41406.6	40650.0	40740.0	40970.0	49930.3	7	46	64
+ROW	xab-new-avx2	65	verify	aws-lc-rs-x	36501.1	36502.1	36480.7	36529.6	35840.0	35930.0	36939.0	44939.7	7	13	256
+# bench label: xab-new-avx2
+# build: opt-level=3 debug_assertions=false target_cpu_native_flag=[-Ctarget-feature=+sse2,+ssse3,+sse4.1,+sse4.2,+popcnt,+fma,+bmi1,+bmi2,+lzcnt,+movbe,+pclmulqdq -Cforce-unwind-tables=y -Ctarget-feature=+avx,+avx2]
+# cpu: AMD EPYC 9B14 (reported 2599.994 MHz)
+# cpus_allowed: 1
+# running on cpu: 1
+# loadavg: 2.96 3.07 3.96 3/842 2881786
+# steal jiffies: 0 of 586667399
+# measured core clock: 3.40 GHz (dependent add chain)
+# avx2: true
+# inputs: 256 messages of 64 bytes, empty ctx, 64 keygen seeds, one key pair per set; rounds=7 lat_passes=3
+ROW	label	set	op	impl	median_ns	mean_ns	min_ns	max_ns	call_p10	call_p50	call_p90	call_p99	rounds	reps	n
+ROW	xab-new-avx2	87	keygen	ours	97446.2	97432.8	97368.7	97454.1	95168.0	96235.0	103041.0	114930.0	7	20	64
+ROW	xab-new-avx2	87	keygen	aws-lc-rs	63158.6	63166.0	63114.8	63202.0	61411.0	62380.0	66699.0	71617.0	7	30	64
+ROW	xab-new-avx2	87	sign-det	ours	359058.2	359088.5	359020.0	359216.3	152540.0	284865.0	616351.0	1328728.1	7	2	256
+ROW	xab-new-avx2	87	sign-hedged	ours	319258.5	319294.1	319098.8	319510.6	152300.0	229220.0	558798.0	1129980.4	7	2	256
+ROW	xab-new-avx2	87	verify	ours	60076.1	60082.6	60053.8	60119.7	59030.0	59140.0	63598.0	68176.4	7	8	256
+ROW	xab-new-avx2	87	verify	ours+prepared-vk	14478.3	14479.1	14473.8	14489.5	14200.0	14260.0	14350.0	22173.2	7	33	256
+ROW	xab-new-avx2	87	verify	aws-lc-rs	56308.4	56315.9	56290.8	56336.7	55210.0	55360.0	59495.0	66649.7	7	9	256
+ROW	xab-new-avx2	87	verifying-key	ours+verifying-key	46328.5	46325.3	46292.1	46339.6	45590.0	45655.0	46755.0	56059.4	7	11	256
+# steal jiffies during run: 0 of 67569
+# loadavg at end: 2.97 3.07 3.94 3/842 2882020
+# measured core clock at end: 3.40 GHz
+ROW	xab-new-avx2	87	pk-from-sk	ours	78823.1	78836.3	78777.0	78905.4	77242.0	77585.0	84283.0	87235.0	7	95	16
+ROW	xab-new-avx2	87	signing-key	ours	60129.7	60135.6	60087.8	60165.3	58957.0	59175.0	63230.0	68357.1	7	125	16
+ROW	xab-new-avx2	87	keygen	aws-lc-rs-x	64434.0	64437.5	64396.8	64506.7	62410.0	63595.0	68417.0	73919.0	7	30	64
+ROW	xab-new-avx2	87	verify	aws-lc-rs-x	57064.6	57055.8	57022.8	57108.2	56030.0	56170.0	60829.0	66493.3	7	9	256

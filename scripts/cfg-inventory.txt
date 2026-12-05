@@ -678,8 +678,8 @@ file: src/sampling.rs
 form: cfg_attr
 cfg: not(feature="internals")
 attrs: allow(dead_code)
-count: 2
-why: attribute-only (lint): items used only by tests and fuzzing (`internals`) are not dead code there.
+count: 1
+why: attribute-only (lint): `expand_a_x4` (by value) has no library caller; tests, fuzzing and the proofs (`expand_a_x4_eq`) use it under `internals`.
 
 file: src/sampling.rs
 form: cfg_attr

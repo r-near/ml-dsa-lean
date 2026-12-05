@@ -226,7 +226,6 @@ fn entry_x4(first: usize, l: usize, n: usize) -> usize {
 /// Algorithm 32 ExpandA(ρ) written into `a` (every entry is overwritten), four entries per call of the 4-way
 /// sampler: the entries are taken in the flattened order `e = r * L + s`, in groups of four; a last group with fewer
 /// than four real entries repeats the last entry.
-#[cfg_attr(not(feature = "internals"), allow(dead_code))]
 #[inline(always)]
 pub fn expand_a_into_x4<const K: usize, const L: usize>(rho: &[u8; 32], a: &mut [[[u32; 256]; L]; K]) {
     expand_a_from_x4::<K, L>(rho, a, 0)
@@ -258,6 +257,17 @@ pub fn expand_a_from_x4<const K: usize, const L: usize>(
         a[e3 / L][e3 % L] = polys[3];
         first += 4;
     }
+}
+
+/// Algorithm 32 ExpandA(ρ) with the 4-way sampler, written into `a` (every entry is overwritten): `expand_a_into_x4`
+/// in a frame of its own. KeyGen, `pk_from_sk` and Sign's key half call this. Out of line, as the scalar `expand_a`
+/// they called before was: the sampler's scratch then lies below the caller's frame only while it runs (not in the
+/// caller's frame for the rest of KeyGen), and it overwrites the dead frames the caller's earlier calls left there.
+/// Inlined into `prepare_sk_into`, it did not, and at opt-level 0 a copy of the last row of t̂0 stayed in them
+/// (`stack_residue_signing_key` for ML-DSA-44 and 65, `tests/zeroize.rs`).
+#[inline(never)]
+pub fn expand_a_hat_into<const K: usize, const L: usize>(rho: &[u8; 32], a: &mut [[[u32; 256]; L]; K]) {
+    expand_a_into_x4::<K, L>(rho, a)
 }
 
 /// Algorithm 32 ExpandA(ρ) with the 4-way sampler, returned by value (`expand_a_into_x4` on a zero matrix).

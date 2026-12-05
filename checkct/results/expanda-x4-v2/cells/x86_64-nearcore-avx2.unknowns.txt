@@ -1,0 +1,66 @@
+
+driver::extra::compute_t_44  unknown
+   stat: pending paths                    0
+   stat: visited instructions (unrolled)  170168
+   stat: [checkct:info] 40104 / 40104 control flow checks pass
+   cut   0x2437cd  vinsertps $0x70,%xmm0,%xmm13,%xmm13   [src/ntt.rs:110]   in driver::ntt::ntt_layer::<8, 16>
+
+driver::extra::compute_t_65  unknown
+   stat: pending paths                    0
+   stat: visited instructions (unrolled)  287880
+   stat: [checkct:info] 68569 / 68569 control flow checks pass
+   cut   0x2437cd  vinsertps $0x70,%xmm0,%xmm13,%xmm13   [src/ntt.rs:110]   in driver::ntt::ntt_layer::<8, 16>
+
+driver::extra::matrix_vector_ntt_44  unknown
+   stat: pending paths                    0
+   stat: visited instructions (unrolled)  139466
+   stat: [checkct:info] 34022 / 34022 control flow checks pass
+   cut   0x2068b9  vpermpd $0xd8,%ymm2,%ymm2   [src/field.rs:65]   in driver::field::mont_reduce
+
+driver::extra::matrix_vector_ntt_65  unknown
+   stat: pending paths                    0
+   stat: visited instructions (unrolled)  242756
+   stat: [checkct:info] 59400 / 59400 control flow checks pass
+   cut   0x208799  vpermpd $0xd8,%ymm2,%ymm2   [src/field.rs:65]   in driver::field::mont_reduce
+
+driver::probes::ntt  unknown
+   stat: pending paths                    0
+   stat: visited instructions (unrolled)  9229
+   stat: [checkct:info] 1566 / 1566 control flow checks pass
+   cut   0x2437cd  vinsertps $0x70,%xmm0,%xmm13,%xmm13   [src/ntt.rs:110]   in driver::ntt::ntt_layer::<8, 16>
+
+driver::signing::hint_step_44  unknown
+   stat: pending paths                    0
+   stat: visited instructions (unrolled)  66357
+   stat: [checkct:info] 15609 / 15609 control flow checks pass
+   cut   0x20ad79  vpermpd $0xd8,%ymm3,%ymm3   [src/field.rs:65]   in driver::field::mont_reduce
+
+driver::signing::hint_step_65  unknown
+   stat: pending paths                    0
+   stat: visited instructions (unrolled)  96302
+   stat: [checkct:info] 22881 / 22881 control flow checks pass
+   cut   0x20b279  vpermpd $0xd8,%ymm3,%ymm3   [src/field.rs:65]   in driver::field::mont_reduce
+
+driver::signing::hint_step_87  unknown
+   stat: pending paths                    0
+   stat: visited instructions (unrolled)  126258
+   stat: [checkct:info] 30153 / 30153 control flow checks pass
+   cut   0x20b9b9  vpermpd $0xd8,%ymm3,%ymm3   [src/field.rs:65]   in driver::field::mont_reduce
+
+driver::signing::response_44  unknown
+   stat: pending paths                    0
+   stat: visited instructions (unrolled)  126624
+   stat: [checkct:info] 30322 / 30322 control flow checks pass
+   cut   0x20ad79  vpermpd $0xd8,%ymm3,%ymm3   [src/field.rs:65]   in driver::field::mont_reduce
+
+driver::signing::response_65  unknown
+   stat: pending paths                    0
+   stat: visited instructions (unrolled)  170332
+   stat: [checkct:info] 40100 / 40100 control flow checks pass
+   cut   0x2900b7  vpermpd $0xd8,%ymm3,%ymm3   [src/field.rs:65]   in driver::field::mont_reduce
+
+driver::signing::response_87  unknown
+   stat: pending paths                    0
+   stat: visited instructions (unrolled)  229872
+   stat: [checkct:info] 54265 / 54265 control flow checks pass
+   cut   0x293347  vpermpd $0xd8,%ymm3,%ymm3   [src/field.rs:65]   in driver::field::mont_reduce

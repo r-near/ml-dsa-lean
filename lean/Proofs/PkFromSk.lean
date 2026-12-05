@@ -432,7 +432,8 @@ theorem pk_from_sk_spec {ip : Impl.params.Params} {K L : Usize} {sp : Spec.Param
       rw [skConsistentR_exhausted sp (bytes sk) F ρ Kk trs S₁ S₂ T₀ hwf' hdd hE] at hs
       cases hs
     · rw [skConsistentR_some sp (bytes sk) F ρ Kk trs S₁ S₂ T₀ A hwf' hdd hE] at hs
-      refine WP.spec_bind (expand_a_spec sp K L hv.K_eq hv.L_eq dec.rho A F (by rw [hρ]; exact hE)) ?_
+      refine WP.spec_bind (expand_a_hat_into_spec sp K L hv.K_eq hv.L_eq hstd.ell_pos hstd.k_le_8 hstd.kl_lt dec.rho A F
+        (by rw [hρ]; exact hE) _) ?_
       intro ahat hahat
       refine WP.spec_mono (pk_check_spec hp ahat A hahat dec S₁ S₂ T₀ hs1 hs2 ht0 hT0r pk hpk) ?_
       rintro r ⟨hr0, hr1, hr2⟩
@@ -490,7 +491,8 @@ theorem pk_from_sk_dspec {ip : Impl.params.Params} {K L : Usize} {sp : Spec.Para
       exact this
     rw [hdd] at hρ htr hs1 hs2 ht0
     simp only at hρ htr hs1 hs2 ht0
-    refine WP.dspec_bind' (expand_a_partial sp K L hv.K_eq hv.L_eq dec.rho) ?_
+    refine WP.dspec_bind' (expand_a_hat_into_partial sp K L hv.K_eq hv.L_eq hstd.ell_pos hstd.k_le_8 hstd.kl_lt
+      dec.rho _) ?_
     rintro ahat ⟨A, F, hE, hahat⟩
     rw [hρ] at hE
     refine WP.dspec_mono' (WP.spec_dspec _ _ _

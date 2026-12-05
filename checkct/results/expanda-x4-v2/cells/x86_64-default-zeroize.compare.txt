@@ -1,0 +1,80 @@
+COUNTS   compute_t_into_1x1: secure   old: 0 65366 7450/7450; new: 0 65372 7450/7450
+COUNTS   compute_t_into_44: secure   old: 0 453346 64521/64521; new: 0 452809 64004/64004
+COUNTS   compute_t_into_65: secure   old: 0 750807 111301/111301; new: 0 750013 110528/110528
+COUNTS   compute_t_into_87: secure   old: 0 1260783 192592/192592; new: 0 1259734 191563/191563
+COUNTS   control_prepared_branch_44: insecure   old: 0 1028526 83788/83789; new: 0 669263 55181/55182
+COUNTS   control_prepared_index_44: insecure   old: 0 1022591 81848/81848; new: 0 663346 53244/53244
+COUNTS   expand_mask_44: secure   old: 0 188720 11306/11306; new: 0 188760 11311/11311
+COUNTS   expand_mask_65: secure   old: 0 241014 14935/14935; new: 0 241053 14941/14941
+COUNTS   expand_mask_87: secure   old: 0 336806 20777/20777; new: 0 336857 20785/20785
+COUNTS   expand_s_into_44: insecure   old: 4 7203 294/296; new: 4 7205 294/296
+COUNTS   expand_s_into_65: insecure   old: 13 7295 319/321; new: 13 7335 319/321
+COUNTS   expand_s_into_87: insecure   old: 4 7200 303/305; new: 4 9244 2238/2240
+COUNTS   hint_step_1_44: secure   old: 0 76152 6378/6378; new: 0 76144 6377/6377
+COUNTS   hint_step_1_65: secure   old: 0 76152 6378/6378; new: 0 76144 6377/6377
+COUNTS   prepare_sk_1x1_44: secure   old: 0 133765 15705/15705; new: 0 175242 15601/15601
+COUNTS   prepare_sk_1x1_65: secure   old: 0 143927 19145/19145; new: 0 185404 19041/19041
+COUNTS   prepare_sk_44: secure   old: 0 1022581 81848/81848; new: 0 663336 53244/53244
+COUNTS   prepare_sk_65: secure   old: 0 1784534 138660/138660; new: 0 1155429 86690/86690
+COUNTS   prepare_sk_87: secure   old: 0 3080370 219189/219189; new: 0 1835742 129351/129351
+COUNTS   response_1x1_44: secure   old: 0 105777 12007/12007; new: 0 106317 12533/12533
+COUNTS   response_1x1_65: secure   old: 0 105777 12007/12007; new: 0 106317 12533/12533
+COUNTS   response_44: secure   old: 0 401725 46290/46290; new: 0 401635 46280/46280
+COUNTS   response_65: secure   old: 0 556691 64867/64867; new: 0 556563 64853/64853
+COUNTS   response_87: secure   old: 0 754122 88031/88031; new: 0 754030 88021/88021
+COUNTS   sample_in_ball_44: insecure   old: 7 7100 274/275; new: 6 7097 273/274
+COUNTS   sample_in_ball_65: insecure   old: 7 7150 286/287; new: 7 7161 287/288
+COUNTS   sample_in_ball_87: insecure   old: 8 7214 300/301; new: 9 7239 303/304
+COUNTS   signing_key_44: secure   old: 0 1063699 118684/118684; new: 0 700800 86500/86500
+COUNTS   signing_key_65: secure   old: 0 1849748 197851/197851; new: 0 1211551 136907/136907
+COUNTS   signing_key_87: secure   old: 0 3177572 308329/308329; new: 0 1922588 208222/208222
+COUNTS   sk_is_well_formed_44: secure   old: 0 76164 20183/20183; new: 0 75650 19671/19671
+COUNTS   sk_is_well_formed_65: secure   old: 0 113018 28767/28767; new: 0 111990 27743/27743
+COUNTS   sk_is_well_formed_87: secure   old: 0 141178 35936/35936; new: 0 139615 34391/34391
+COUNTS   split_prepare_sk_44_col: secure   old: 0 417739 41999/41999; new: 0 327367 34328/34328
+COUNTS   split_prepare_sk_44_row: secure   old: 0 339184 32415/32415; new: 0 248822 24750/24750
+COUNTS   split_prepare_sk_65_col: secure   old: 0 618873 62671/62671; new: 0 527340 52807/52807
+COUNTS   split_prepare_sk_65_row: secure   old: 0 419500 41460/41460; new: 0 372562 34331/34331
+COUNTS   split_prepare_sk_87_2x1: secure   old: 0 243800 30347/30347; new: 0 240688 27278/27278
+COUNTS   split_prepare_sk_87_4x1: secure   old: 0 432341 47255/47255; new: 0 341969 39584/39584
+COUNTS   split_prepare_sk_87_6x1: secure   old: 0 620915 64167/64167; new: 0 529382 54303/54303
+COUNTS   split_prepare_sk_87_7x1: secure   old: 0 715299 72640/72640; new: 0 579179 60042/60042
+COUNTS   split_prepare_sk_87_col: secure   old: 0 809569 81094/81094; new: 0 628880 65768/65768
+COUNTS   split_prepare_sk_87_row: secure   old: 0 559139 53750/53750; new: 0 422979 41151/41151
+COUNTS   wipe_hint_8: secure   old: 0 16537 5140/5140; new: 0 16546 5141/5141
+COUNTS   wipe_poly: secure   old: 0 7605 1583/1583; new: 0 7767 1717/1717
+COUNTS   wipe_vec_8: secure   old: 0 63500 15461/15461; new: 0 63516 15462/15462
+ONLY-OLD barrett_reduce: secure
+ONLY-OLD coeff_from_half_byte_eta2: secure
+ONLY-OLD coeff_from_half_byte_eta4: secure
+ONLY-OLD ct_lt_mask: secure
+ONLY-OLD ct_select: secure
+ONLY-OLD decompose_44: secure
+ONLY-OLD decompose_65_87: secure
+ONLY-OLD field_mont_reduce: secure
+ONLY-OLD field_mul: secure
+ONLY-OLD field_mul_mont: secure
+ONLY-OLD field_mul_shoup: secure
+ONLY-OLD field_neg: secure
+ONLY-OLD field_small_reduce: secure
+ONLY-OLD field_sub: secure
+ONLY-OLD high_bits_44: secure
+ONLY-OLD high_bits_65_87: secure
+ONLY-OLD infinity_norm: secure
+ONLY-OLD keygen_seed_hash: secure
+ONLY-OLD low_bits_44: secure
+ONLY-OLD low_bits_65_87: secure
+ONLY-OLD make_hint_44: secure
+ONLY-OLD make_hint_65_87: secure
+ONLY-OLD power2round: secure
+ONLY-OLD rej_bounded_poly_eta2: insecure
+ONLY-OLD rej_bounded_poly_eta4: insecure
+ONLY-OLD shake_wipe: secure
+ONLY-OLD sign_rho_pp_hash: secure
+ONLY-OLD split_ntt_vec_into_1: secure
+ONLY-OLD split_vec_power2round_1: secure
+ONLY-OLD split_vec_power2round_2: secure
+ONLY-OLD split_vec_power2round_3: secure
+ONLY-OLD zeroize_u8_66: secure
+ONLY-OLD zeroize_u8_8: secure
+100 probes in both: 54 identical in verdict and counts, 46 same verdict with different counts, 0 different verdict; only in old 33, only in new 0

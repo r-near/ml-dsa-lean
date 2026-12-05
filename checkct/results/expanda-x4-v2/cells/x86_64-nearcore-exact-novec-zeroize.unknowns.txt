@@ -1,0 +1,200 @@
+
+driver::extra::rej_bounded_poly_eta2  insecure
+   leak  0x2642ef  jne    264310 <driver::sampling::rej_bounded_poly+0x210>   [src/sampling.rs:517]   in driver::sampling::coeff_from_half_byte
+   leak  0x2642f6  jne    264340 <driver::sampling::rej_bounded_poly+0x240>   [src/sampling.rs:517]   in driver::sampling::coeff_from_half_byte
+   stat: pending paths                    4
+   stat: visited instructions (unrolled)  5470
+   stat: [checkct:info] 321 / 323 control flow checks pass
+
+driver::extra::rej_bounded_poly_eta4  error
+   leak  0x26424f  jbe    264260 <driver::sampling::rej_bounded_poly+0x160>   [src/sampling.rs:520]   in driver::sampling::coeff_from_half_byte
+   leak  0x264253  jbe    264278 <driver::sampling::rej_bounded_poly+0x178>   [src/sampling.rs:520]   in driver::sampling::coeff_from_half_byte
+
+driver::extra::sk_is_well_formed_44  secure
+   stat: pending paths                    0
+   stat: visited instructions (unrolled)  85372
+   stat: [checkct:info] 19457 / 19457 control flow checks pass
+
+driver::extra::sk_is_well_formed_65  secure
+   stat: pending paths                    0
+   stat: visited instructions (unrolled)  122141
+   stat: [checkct:info] 27035 / 27035 control flow checks pass
+
+driver::extra::sk_is_well_formed_87  secure
+   stat: pending paths                    0
+   stat: visited instructions (unrolled)  157865
+   stat: [checkct:info] 33983 / 33983 control flow checks pass
+
+driver::keygen::zeroize_probes::compute_t_into_1x1  secure
+   stat: pending paths                    0
+   stat: visited instructions (unrolled)  88951
+   stat: [checkct:info] 8614 / 8614 control flow checks pass
+
+driver::keygen::zeroize_probes::compute_t_into_44  secure
+   stat: pending paths                    0
+   stat: visited instructions (unrolled)  562083
+   stat: [checkct:info] 71241 / 71241 control flow checks pass
+
+driver::keygen::zeroize_probes::compute_t_into_65  secure
+   stat: pending paths                    0
+   stat: visited instructions (unrolled)  902422
+   stat: [checkct:info] 120606 / 120606 control flow checks pass
+
+driver::keygen::zeroize_probes::compute_t_into_87  secure
+   stat: pending paths                    0
+   stat: visited instructions (unrolled)  1479404
+   stat: [checkct:info] 206266 / 206266 control flow checks pass
+
+driver::prepared::control_prepared_branch_44  insecure
+   leak  0x263c4e  jne    263c59 <driver::prepared::control_prepared_branch_44+0xc9>   [checkct/driver/src/prepared.rs:76]   in driver::prepared::control_prepared_branch_fn
+   stat: pending paths                    1
+   stat: visited instructions (unrolled)  885502
+   stat: [checkct:info] 58980 / 58981 control flow checks pass
+
+driver::prepared::control_prepared_index_44  insecure
+   leak  0x263b47  mov    0xca60(%rsp,%rax,4),%eax   [checkct/driver/src/prepared.rs:96]   in driver::prepared::control_prepared_index_fn
+   stat: pending paths                    0
+   stat: visited instructions (unrolled)  890846
+   stat: [checkct:info] 60725 / 60725 control flow checks pass
+
+driver::prepared::prepare_sk_1x1_44  secure
+   stat: pending paths                    0
+   stat: visited instructions (unrolled)  235600
+   stat: [checkct:info] 17390 / 17390 control flow checks pass
+
+driver::prepared::prepare_sk_1x1_65  secure
+   stat: pending paths                    0
+   stat: visited instructions (unrolled)  245504
+   stat: [checkct:info] 20830 / 20830 control flow checks pass
+
+driver::prepared::prepare_sk_44  secure
+   stat: pending paths                    0
+   stat: visited instructions (unrolled)  890836
+   stat: [checkct:info] 60725 / 60725 control flow checks pass
+
+driver::prepared::prepare_sk_65  secure
+   stat: pending paths                    0
+   stat: visited instructions (unrolled)  1544321
+   stat: [checkct:info] 97597 / 97597 control flow checks pass
+
+driver::prepared::prepare_sk_87  secure
+   stat: pending paths                    0
+   stat: visited instructions (unrolled)  2452026
+   stat: [checkct:info] 145250 / 145250 control flow checks pass
+
+driver::prepared::signing_key_44  secure
+   stat: pending paths                    0
+   stat: visited instructions (unrolled)  927723
+   stat: [checkct:info] 93789 / 93789 control flow checks pass
+
+driver::prepared::signing_key_65  secure
+   stat: pending paths                    0
+   stat: visited instructions (unrolled)  1599630
+   stat: [checkct:info] 147543 / 147543 control flow checks pass
+
+driver::prepared::signing_key_87  secure
+   stat: pending paths                    0
+   stat: visited instructions (unrolled)  2537771
+   stat: [checkct:info] 223754 / 223754 control flow checks pass
+
+driver::signing::hint_step_44  secure
+   stat: pending paths                    0
+   stat: visited instructions (unrolled)  309699
+   stat: [checkct:info] 25032 / 25032 control flow checks pass
+
+driver::signing::hint_step_65  error
+
+driver::signing::hint_step_87  error
+
+driver::signing::response_87  secure
+   stat: pending paths                    0
+   stat: visited instructions (unrolled)  942996
+   stat: [checkct:info] 97652 / 97652 control flow checks pass
+
+driver::split::split_prepare_sk_44_col  secure
+   stat: pending paths                    0
+   stat: visited instructions (unrolled)  459283
+   stat: [checkct:info] 39700 / 39700 control flow checks pass
+
+driver::split::split_prepare_sk_44_row  secure
+   stat: pending paths                    0
+   stat: visited instructions (unrolled)  337931
+   stat: [checkct:info] 27917 / 27917 control flow checks pass
+
+driver::split::split_prepare_sk_65_col  secure
+   stat: pending paths                    0
+   stat: visited instructions (unrolled)  737909
+   stat: [checkct:info] 61672 / 61672 control flow checks pass
+
+driver::split::split_prepare_sk_65_row  secure
+   stat: pending paths                    0
+   stat: visited instructions (unrolled)  496878
+   stat: [checkct:info] 38046 / 38046 control flow checks pass
+
+driver::split::split_prepare_sk_87_2x1  secure
+   stat: pending paths                    0
+   stat: visited instructions (unrolled)  322172
+   stat: [checkct:info] 29648 / 29648 control flow checks pass
+
+driver::split::split_prepare_sk_87_4x1  secure
+   stat: pending paths                    0
+   stat: visited instructions (unrolled)  473885
+   stat: [checkct:info] 44956 / 44956 control flow checks pass
+
+driver::split::split_prepare_sk_87_6x1  secure
+   stat: pending paths                    0
+   stat: visited instructions (unrolled)  740847
+   stat: [checkct:info] 63168 / 63168 control flow checks pass
+
+driver::split::split_prepare_sk_87_7x1  secure
+   stat: pending paths                    0
+   stat: visited instructions (unrolled)  804565
+   stat: [checkct:info] 68425 / 68425 control flow checks pass
+
+driver::split::split_prepare_sk_87_col  secure
+   stat: pending paths                    0
+   stat: visited instructions (unrolled)  877641
+   stat: [checkct:info] 75328 / 75328 control flow checks pass
+
+driver::split::split_prepare_sk_87_row  secure
+   stat: pending paths                    0
+   stat: visited instructions (unrolled)  567340
+   stat: [checkct:info] 46298 / 46298 control flow checks pass
+
+driver::zeroize_probes::expand_s_into_44  error
+   leak  0x2642ef  jne    264310 <driver::sampling::rej_bounded_poly+0x210>   [src/sampling.rs:517]   in driver::sampling::coeff_from_half_byte
+
+driver::zeroize_probes::expand_s_into_65  insecure
+   leak  0x26424f  jbe    264260 <driver::sampling::rej_bounded_poly+0x160>   [src/sampling.rs:520]   in driver::sampling::coeff_from_half_byte
+   leak  0x264253  jbe    264278 <driver::sampling::rej_bounded_poly+0x178>   [src/sampling.rs:520]   in driver::sampling::coeff_from_half_byte
+   stat: pending paths                    10
+   stat: visited instructions (unrolled)  5647
+   stat: [checkct:info] 343 / 345 control flow checks pass
+
+driver::zeroize_probes::expand_s_into_87  insecure
+   leak  0x2642ef  jne    264310 <driver::sampling::rej_bounded_poly+0x210>   [src/sampling.rs:517]   in driver::sampling::coeff_from_half_byte
+   leak  0x2642f6  jne    264340 <driver::sampling::rej_bounded_poly+0x240>   [src/sampling.rs:517]   in driver::sampling::coeff_from_half_byte
+   stat: pending paths                    3
+   stat: visited instructions (unrolled)  6548
+   stat: [checkct:info] 1357 / 1359 control flow checks pass
+
+driver::zeroize_probes::sample_in_ball_44  insecure
+   leak  0x263eeb  jae    263ea0 <driver::sampling::sample_in_ball+0x140>   [src/sampling.rs:36]   in driver::sampling::sample_in_ball
+   leak  0x263f37  jae    263ea0 <driver::sampling::sample_in_ball+0x140>   [src/sampling.rs:36]   in driver::sampling::sample_in_ball
+   stat: pending paths                    5
+   stat: visited instructions (unrolled)  5356
+   stat: [checkct:info] 284 / 286 control flow checks pass
+
+driver::zeroize_probes::sample_in_ball_65  insecure
+   leak  0x263eeb  jae    263ea0 <driver::sampling::sample_in_ball+0x140>   [src/sampling.rs:36]   in driver::sampling::sample_in_ball
+   leak  0x263f37  jae    263ea0 <driver::sampling::sample_in_ball+0x140>   [src/sampling.rs:36]   in driver::sampling::sample_in_ball
+   stat: pending paths                    4
+   stat: visited instructions (unrolled)  5397
+   stat: [checkct:info] 298 / 300 control flow checks pass
+
+driver::zeroize_probes::sample_in_ball_87  insecure
+   leak  0x263eeb  jae    263ea0 <driver::sampling::sample_in_ball+0x140>   [src/sampling.rs:36]   in driver::sampling::sample_in_ball
+   leak  0x263f37  jae    263ea0 <driver::sampling::sample_in_ball+0x140>   [src/sampling.rs:36]   in driver::sampling::sample_in_ball
+   stat: pending paths                    5
+   stat: visited instructions (unrolled)  5464
+   stat: [checkct:info] 316 / 318 control flow checks pass

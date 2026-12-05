@@ -1,0 +1,135 @@
+diff --git a/src/field.rs b/src/field.rs
+index 078d1f7..6e9a2cd 100644
+--- a/src/field.rs
++++ b/src/field.rs
+@@ -95,6 +95,15 @@ fn barrier_u32(x: u32) -> u32 {
+     x
+ }
+ 
++/// `small_reduce` with its mask behind `barrier_u32` (so the identity on every target but RISC-V, where it keeps LLVM from
++/// turning the select into a branch). For the secret values of `mod_plus_minus`: there riscv32imac lowered `small_reduce`'s
++/// select to a branch (`add; bltu; add`) when its 16-CGU split changed, and BINSEC stalled on it (`hint_step_*`,
++/// `response_*`; checkct/README.md). Requires x < 2q; equal to `small_reduce` (`Proofs.small_reduce_barrier_eq`).
++pub fn small_reduce_barrier(x: u32) -> u32 {
++    let mask = 0u32.wrapping_sub((x >= Q) as u32);
++    x.wrapping_sub(Q & barrier_u32(mask))
++}
++
+ /// All-ones if `a < b`, else zero. Requires a, b < 2^63.
+ pub fn ct_lt_mask(a: u64, b: u64) -> u64 {
+     0u64.wrapping_sub(barrier_u64(a.wrapping_sub(b) >> 63))
+diff --git a/src/keygen.rs b/src/keygen.rs
+index 504ec12..38debce 100644
+--- a/src/keygen.rs
++++ b/src/keygen.rs
+@@ -9,7 +9,7 @@ use crate::ntt::ntt_vec;
+ use crate::ntt::{matrix_vector_ntt_into, ntt_inverse_in_place, ntt_vec_into};
+ use crate::params::Params;
+ use crate::rounding::poly_power2round;
+-use crate::sampling::expand_a;
++use crate::sampling::expand_a_hat_into;
+ #[cfg(not(feature = "zeroize"))]
+ use crate::sampling::expand_s;
+ #[cfg(feature = "zeroize")]
+@@ -160,8 +160,10 @@ pub fn keygen_internal<const K: usize, const L: usize>(p: &Params, xi: &[u8; 32]
+         rho_prime[i] = expanded[32 + i];
+         i += 1;
+     }
+-    // 3: Â ← ExpandA(ρ)
+-    let a_hat = expand_a::<K, L>(&rho);
++    // 3: Â ← ExpandA(ρ), four entries per pass of the 4-way Keccak (`expand_a_hat_into`, proved equal to `expand_a`),
++    // written into `a_hat` (a by-value result would be a second Â-sized temporary on this frame)
++    let mut a_hat = [[[0u32; 256]; L]; K];
++    expand_a_hat_into::<K, L>(&rho, &mut a_hat);
+     // 4: (s1, s2) ← ExpandS(ρ′)
+     #[cfg(not(feature = "zeroize"))]
+     let (s1, s2) = expand_s::<K, L>(p, &rho_prime);
+@@ -304,8 +306,9 @@ pub fn pk_from_sk<const K: usize, const L: usize>(p: &Params, sk: &[u8], pk: &mu
+         t0: [[0; 256]; K],
+     };
+     sk_decode_into::<K, L>(p, sk, &mut dec);
+-    // 3: Â ← ExpandA(ρ)
+-    let a_hat = expand_a::<K, L>(&dec.rho);
++    // 3: Â ← ExpandA(ρ) (the 4-way `expand_a_hat_into`, as in `keygen_internal`)
++    let mut a_hat = [[[0u32; 256]; L]; K];
++    expand_a_hat_into::<K, L>(&dec.rho, &mut a_hat);
+     let ok = pk_check::<K, L>(&a_hat, &dec, pk);
+     #[cfg(feature = "zeroize")]
+     wipe_decoded::<K, L>(&mut dec);
+diff --git a/src/rounding.rs b/src/rounding.rs
+index a572fff..985a189 100644
+--- a/src/rounding.rs
++++ b/src/rounding.rs
+@@ -1,7 +1,7 @@
+ //! FIPS 204 §7.4: Power2Round, Decompose, HighBits, LowBits, MakeHint (Algorithms 35–39),
+ //! UseHint (Alg 40), and the infinity norm. Values are canonical in Z_q; a "signed" result r stands for r mod± q.
+ 
+-use crate::field::{Q, ct_lt_mask, ct_select, opaque_u32, small_reduce, sub};
++use crate::field::{Q, ct_lt_mask, ct_select, opaque_u32, small_reduce_barrier, sub};
+ use crate::params::Params;
+ 
+ /// Barrett reduction x mod m for x < q (upstream `BarrettReduce::reduce`).
+@@ -21,7 +21,7 @@ fn reduce_mod(x: u32, m: u32, shift: u32, mult: u64) -> u32 {
+ fn mod_plus_minus(r: u32, m: u32, shift: u32, mult: u64) -> u32 {
+     let raw = reduce_mod(r, m, shift, mult);
+     let lower = !ct_lt_mask((m >> 1) as u64, raw as u64) as u32; // all-ones iff raw <= m/2
+-    ct_select(small_reduce(raw.wrapping_add(Q).wrapping_sub(m)), raw, lower)
++    ct_select(small_reduce_barrier(raw.wrapping_add(Q).wrapping_sub(m)), raw, lower)
+ }
+ 
+ /// Algorithm 35 Power2Round(r): returns (r1, r0) with r = r1·2^13 + r0.
+diff --git a/src/sampling.rs b/src/sampling.rs
+index 20f9cb1..e41e24b 100644
+--- a/src/sampling.rs
++++ b/src/sampling.rs
+@@ -226,7 +226,6 @@ fn entry_x4(first: usize, l: usize, n: usize) -> usize {
+ /// Algorithm 32 ExpandA(ρ) written into `a` (every entry is overwritten), four entries per call of the 4-way
+ /// sampler: the entries are taken in the flattened order `e = r * L + s`, in groups of four; a last group with fewer
+ /// than four real entries repeats the last entry.
+-#[cfg_attr(not(feature = "internals"), allow(dead_code))]
+ #[inline(always)]
+ pub fn expand_a_into_x4<const K: usize, const L: usize>(rho: &[u8; 32], a: &mut [[[u32; 256]; L]; K]) {
+     expand_a_from_x4::<K, L>(rho, a, 0)
+@@ -260,6 +259,17 @@ pub fn expand_a_from_x4<const K: usize, const L: usize>(
+     }
+ }
+ 
++/// Algorithm 32 ExpandA(ρ) with the 4-way sampler, written into `a` (every entry is overwritten): `expand_a_into_x4`
++/// in a frame of its own. KeyGen, `pk_from_sk` and Sign's key half call this. Out of line, as the scalar `expand_a`
++/// they called before was: the sampler's scratch then lies below the caller's frame only while it runs (not in the
++/// caller's frame for the rest of KeyGen), and it overwrites the dead frames the caller's earlier calls left there.
++/// Inlined into `prepare_sk_into`, it did not, and at opt-level 0 a copy of the last row of t̂0 stayed in them
++/// (`stack_residue_signing_key` for ML-DSA-44 and 65, `tests/zeroize.rs`).
++#[inline(never)]
++pub fn expand_a_hat_into<const K: usize, const L: usize>(rho: &[u8; 32], a: &mut [[[u32; 256]; L]; K]) {
++    expand_a_into_x4::<K, L>(rho, a)
++}
++
+ /// Algorithm 32 ExpandA(ρ) with the 4-way sampler, returned by value (`expand_a_into_x4` on a zero matrix).
+ #[cfg_attr(not(feature = "internals"), allow(dead_code))]
+ #[inline(always)]
+diff --git a/src/sign.rs b/src/sign.rs
+index fc0259f..18beae2 100644
+--- a/src/sign.rs
++++ b/src/sign.rs
+@@ -16,7 +16,7 @@ use crate::ntt::{ntt_vec_into, scalar_vector_ntt_inverse_into, sub_poly};
+ use crate::ntt::ntt_vec;
+ use crate::params::Params;
+ use crate::rounding::{make_hint, poly_high_bits, poly_low_bits, vec_infinity_norm};
+-use crate::sampling::{expand_a, expand_mask, sample_in_ball};
++use crate::sampling::{expand_a_hat_into, expand_mask, sample_in_ball};
+ #[cfg(feature = "zeroize")]
+ use crate::wipe::{wipe_bytes, wipe_hint, wipe_poly, wipe_vec};
+ 
+@@ -450,8 +450,9 @@ pub fn prepare_sk_into<const K: usize, const L: usize>(p: &Params, sk: &[u8], ou
+     ntt_vec_into(&key.s1, &mut out.s1_hat);
+     ntt_vec_into(&key.s2, &mut out.s2_hat);
+     ntt_vec_into(&key.t0, &mut out.t0_hat);
+-    // 5: Â ← ExpandA(ρ)
+-    out.a_hat = expand_a::<K, L>(&key.rho);
++    // 5: Â ← ExpandA(ρ), written straight into `out` by the 4-way sampler (`expand_a_hat_into`, proved equal to
++    // `expand_a`), so there is no by-value Â temporary to copy
++    expand_a_hat_into::<K, L>(&key.rho, &mut out.a_hat);
+     out.key = key.key;
+     out.tr = key.tr;
+     #[cfg(feature = "zeroize")]

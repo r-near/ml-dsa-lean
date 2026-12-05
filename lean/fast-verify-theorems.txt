@@ -32,6 +32,7 @@ Proofs.ReprMat.unique
 Proofs.rustM_eq_of_partial
 Proofs.expand_a_x4_eq
 Proofs.expand_a_x4_eq_std
+Proofs.expand_a_into_x4_eq
 # tr = H(pk, 64) in the fourth lane of the first 4-way ExpandA groups (docs/assurance-history.md 1.9, "tr in the fourth lane"):
 # the sponge schedule of SHAKE256 by blocks (HS, blkT, Wb, xor17), the lane helpers of the extracted code, the four-lane
 # group sampler with the lane-3 absorb (total and partial), the group loop, the scalar finish and the whole function.
