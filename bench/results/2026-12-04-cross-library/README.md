@@ -1,9 +1,15 @@
 # Cross-library ML-DSA benchmark, 2026-12-04
 
-The raw results behind [BENCHMARKS.md](../../../BENCHMARKS.md). The harness is [`bench/xlib`](../../xlib/README.md).
-ml-dsa-lean is main at 41a4e35, which is tag v0.3.0, used as a path dependency.
+The raw results behind the first version of [BENCHMARKS.md](../../../BENCHMARKS.md). The harness is
+[`bench/xlib`](../../xlib/README.md). ml-dsa-lean is main at 41a4e35, which is tag v0.3.0, used as a path dependency.
 
-## `linux/`: the published x86_64 numbers
+**Superseded by [`../2026-12-05-build-flags/`](../2026-12-05-build-flags/README.md).** Every timing process here built
+every library's cells, including an aws-lc-rs key pair, whose AVX2 assembly left the upper ymm state dirty before any
+cell ran. The `release` rows were therefore timed in the slow legacy-SSE state (ours about 1.4 times slower than in a
+clean thread); the VEX variants were not affected. The current `xtable.py check` rejects these files, because they have
+no upper-state record ("output from before the guard"); the `XTABLE CHECK OK` below is from the harness of that day.
+
+## `linux/`: the x86_64 numbers published on December 4
 
 - **Machine.** AMD EPYC 9B14 (Zen 4), a cloud VM shared with other jobs. Ubuntu 24.04.5, Linux 7.0, rustc 1.99.1, gcc 13.3.0.
 - **Build.** `xb.sh build OUT` builds `release`, `nearcore` and `nearcore-avx2` (`cksum.txt`, `rustc.txt`).

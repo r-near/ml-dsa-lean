@@ -244,12 +244,16 @@ def control(d, variant):
     print(f"control {variant}: worst {worst:.2f}%; {dropped} of {total} cell-passes dropped by the round and contention filters")
 
 
+DIRTY = (1 << 2) | (1 << 6)  # XINUSE: YMM_Hi128, ZMM_Hi256
+
+
 def blocks(text):
-    """Split one out-*.tsv into its processes: (lines, ROW keys (set, op, impl)). Each process starts with its header."""
+    """Split one out-*.tsv into its processes: (lines, ROW keys (set, op, impl), ROW fields in order). Each process
+    starts with its header."""
     out, cur = [], None
     for line in text.splitlines():
         if line.startswith("# xbench label:"):
-            cur = ([], set())
+            cur = ([], set(), [])
             out.append(cur)
         if cur is None:
             continue
@@ -257,7 +261,36 @@ def blocks(text):
         f = line.split("\t")
         if f[0] == "ROW" and f[1] != "label":
             cur[1].add((int(f[2]), f[3], f[4]))
+            cur[2].append(f)
     return out
+
+
+def upper_state(name, i, lines, rows, selfdirty):
+    """The upper-state guard for one timing process; returns a list of failures."""
+    vex = [l.split(":", 1)[1].strip() for l in lines if l.startswith("# vex build:")]
+    if not vex:
+        return [f"{name}: process {i} has no upper-state record (output from before the guard)"]
+    if vex[0] == "true":
+        return []
+    if any(len(f) < 20 for f in rows):
+        return [f"{name}: process {i} has ROW lines without xinuse_start / xinuse_end"]
+    if all(f[18] == "NA" for f in rows):
+        return []  # the CPU or architecture cannot report XINUSE (aarch64)
+    # A cell may start dirty only if an earlier cell of the same implementation (base name, before any "+") dirtied the
+    # state and it has stayed dirty since: then the slow state is that implementation's own doing.
+    bad, dirtier = [], None
+    for j, f in enumerate(rows):
+        start, end = int(f[18], 16) & DIRTY, int(f[19], 16) & DIRTY
+        base = f[4].split("+")[0]
+        if start and dirtier != base:
+            where = ("first cell" if j == 0 else "after a cell that ended clean" if dirtier is None
+                     else f"after {dirtier}'s cells left it dirty")
+            bad.append(f"{name}: process {i}: ML-DSA-{f[2]} {f[4]} {f[3]} started with the upper state dirty ({f[18]}, {where}); "
+                       "setup or other code dirtied it, so a non-VEX build was timed in the slow state")
+        if end and not start:
+            selfdirty.add(base)
+        dirtier = (base if not start else dirtier) if end else None
+    return bad
 
 
 def check(d, variants):
@@ -268,14 +301,20 @@ def check(d, variants):
       - if the pass ends with xb.sh's "# PASS DONE impls=..." marker (written only after every implementation process
         succeeded), the implementations timed are exactly those it lists; the marker must then be in every pass;
       - every pass has the same set of cells (set, operation, implementation) as the variant's other passes, so a pass
-        cut off after some of its processes fails even without the marker."""
+        cut off after some of its processes fails even without the marker;
+      - the upper-state guard (bench/xlib/src/upper.rs): every timing process records whether its build is VEX and the
+        XINUSE bitmap at the start and end of each cell. In a non-VEX build, the first cell of every process must start
+        with the upper state clean (no YMM_Hi128 or ZMM_Hi256 bit), and a cell may start dirty only if an earlier cell
+        of the same implementation dirtied it and it stayed dirty since. So only the timed implementation's own code
+        can have dirtied it, never setup, the gate or another library, even in a process that times several. A process
+        without the record (output from before the guard) fails."""
     bad = []
     for v in variants:
         files = sorted(Path(d).glob(f"out-{v}-*.tsv"), key=lambda p: int(p.stem.rsplit("-", 1)[1]))
         files = [p for p in files if re.fullmatch(rf"out-{re.escape(v)}-\d+", p.stem)]
         if not files:
             bad.append(f"{v}: no out files")
-        keys, marked = {}, {}
+        keys, marked, selfdirty = {}, {}, set()
         for p in files:
             text = p.read_text()
             bl = blocks(text)
@@ -284,7 +323,8 @@ def check(d, variants):
                 bad.append(f"{p.name}: the first process is not a passed interop gate")
                 continue
             seen, ks = [], set()
-            for i, (lines, k) in enumerate(bl[1:], 2):
+            for i, (lines, k, rows) in enumerate(bl[1:], 2):
+                bad += upper_state(p.name, i, lines, rows, selfdirty)
                 body = [l for l in lines if l and not l.startswith("# PASS DONE")]
                 if not body or body[-1] != "# TIME DONE":
                     bad.append(f"{p.name}: process {i} did not finish (no TIME DONE at its end)")
@@ -305,6 +345,8 @@ def check(d, variants):
             keys[p.name] = ks
         if any(marked.values()) and not all(marked.values()):
             bad.append(f"{v}: some passes lack the PASS DONE marker: {sorted(n for n, x in marked.items() if not x)}")
+        if selfdirty:
+            print(f"# {v}: implementations whose own cells left the upper state dirty: {', '.join(sorted(selfdirty))}")
         union = set().union(*keys.values()) if keys else set()
         for n, ks in keys.items():
             if ks != union:

@@ -1,41 +1,44 @@
 # Benchmarks: ml-dsa-lean and other ML-DSA libraries
 
 This page compares the speed of ml-dsa-lean 0.3.0 with the ML-DSA libraries a Rust user would likely consider, and lists
-what each library claims about its own assurance. The numbers come from one run on December 4, 2026. The harness is
+what each library claims about its own assurance. The numbers come from one run on December 5, 2026, with the harness
+fixed so that no library's setup code runs in another library's timing process; the December 4 run's no-flags rows were
+measured in a slow CPU state the harness caused ("What changed on December 5" below). The harness is
 [`bench/xlib`](bench/xlib/README.md), and the raw results are in
-[`bench/results/2026-12-04-cross-library/`](bench/results/2026-12-04-cross-library/README.md).
+[`bench/results/2026-12-05-build-flags/`](bench/results/2026-12-05-build-flags/README.md).
 
 ## Short reading
 
 - **Hand-vectorized libraries are faster at keygen and signing.** On x86_64, five libraries ship hand-written AVX2 code and
   pick it at run time: mldsa-native, liboqs, PQClean (through pqcrypto-mldsa), libcrux and AWS-LC (through aws-lc-rs).
-  - **Under nearcore's flags** (no AVX2 at compile time) they take 0.29× to 0.49× of our time for keygen, 0.25× to 0.46×
+  - **Under nearcore's flags** (no AVX2 at compile time) they take 0.29× to 0.49× of our time for keygen, 0.25× to 0.47×
     for signing and 0.55× to 0.71× for verify.
-  - **With AVX2 at compile time** (nearcore's flags plus `+avx,+avx2`) they take 0.36× to 0.67× for keygen and 0.32× to
-    0.59× for signing, and our verify is close to theirs (0.82× to 1.07×).
+  - **With AVX2 at compile time** (nearcore's flags plus `+avx,+avx2`) they take 0.37× to 0.67× for keygen and 0.32× to
+    0.58× for signing, and our verify is close to theirs (0.82× to 1.07×).
 - **Why we are slower.** The crate is `#![forbid(unsafe_code)]`, and the proof is about plain Rust loops. So it has no
   intrinsics, no assembly and no run-time CPU dispatch; its SIMD code is whatever LLVM auto-vectorizes for the target
   features it is built with. Keygen, signing and verify sample the matrix with four Keccak states side by side (0.3.0), and
   verify keeps up once AVX2 is on. The others also run the masks and the NTTs in hand-vectorized code.
 - **Against other portable code** (nearcore's flags, with or without AVX2), ours is ahead.
-  - RustCrypto takes 2.9× to 5.9× our time, fips204 2.2× to 4.9×.
-  - libcrux's portable backend takes 1.1× to 1.8× our time for keygen, 1.2× to 1.4× for signing and 2.0× to 3.0× for
+  - RustCrypto takes 2.8× to 5.8× our time, fips204 2.2× to 4.8×.
+  - libcrux's portable backend takes 1.1× to 1.8× our time for keygen, 1.3× to 1.4× for signing and 2.0× to 3.0× for
     verify.
-  - PQClean's clean C (pqcrypto-mldsa) takes 1.5× to 2.2× our time for keygen, 1.7× to 2.1× for signing and 2.4× to
+  - PQClean's clean C (pqcrypto-mldsa) takes 1.2× to 2.2× our time for keygen, 1.6× to 2.1× for signing and 2.5× to
     3.9× for verify.
-  - mldsa-native's portable C is the one exception: under nearcore's flags it signs in 0.79× to 0.84× of our time and
-    is level at keygen (0.85× to 1.07×), but its verify takes 1.4× to 1.5× ours. With AVX2 at compile time we are level
+  - mldsa-native's portable C is the one exception: under nearcore's flags it signs in 0.80× to 0.85× of our time and
+    is level at keygen (0.82× to 1.06×), but its verify takes 1.4× to 1.5× ours. With AVX2 at compile time we are level
     or ahead.
-- **Default flags hurt us more.** With cargo's defaults on x86_64 (baseline x86-64, SSE2 only), our ML-DSA-65 sign takes
-  791 µs against 387 µs with nearcore's flags, and verify 115 against 58 µs. The C libraries' AVX2 paths are built for AVX2
-  whatever the flags, so in this build they take 0.13× to 0.35× of our time (libcrux's AVX2 backend 0.21× to 0.59×), and
-  libcrux portable, mldsa-native portable and PQClean's clean C sign faster than we do. As a pointer only: in the
-  earlier pilot, one in-process run with just `-Ctarget-feature=+fma` took our sign from 794 to 459 µs
-  ([pilot](bench/results/2026-12-04-cross-library/pilot/README.md)); that was not re-measured here.
-- **Prepared keys.** A caller that keeps a prepared verifying key gets ML-DSA-65 verify in 14.3 µs under nearcore's flags
+- **Default flags cost us more.** With cargo's defaults on x86_64 (baseline x86-64, SSE2 only), our ML-DSA-65 sign takes
+  556 µs against 384 µs with nearcore's flags, and verify 72 against 58 µs. The C libraries' AVX2 paths are built for AVX2
+  whatever the flags, so in this build they take 0.18× to 0.56× of our time (libcrux's AVX2 backend 0.29× to 0.96×).
+  libcrux portable (0.91× to 0.92×) and mldsa-native portable (0.82× to 0.91×) sign faster than we do; PQClean's clean C
+  now signs slower (1.16× to 1.22×). What each target feature is worth for our crate, and which to use, is in the
+  README's [Speed and build flags](README.md#speed-and-build-flags), with the evidence in
+  [`bench/results/2026-12-05-build-flags/research/`](bench/results/2026-12-05-build-flags/research/README.md).
+- **Prepared keys.** A caller that keeps a prepared verifying key gets ML-DSA-65 verify in 14.4 µs under nearcore's flags
   and 10.8 µs with AVX2, about a quarter of our one-shot verify. "Prepared and cached keys" has the details.
 - **aws-lc-rs signing from key bytes pays for a public-key check.** Building its key pair from the secret key recomputes
-  and compares the public key, 33 µs of its 154 µs ML-DSA-65 sign; with the key pair kept, it signs in 120 µs.
+  and compares the public key, 33 µs of its 154 µs ML-DSA-65 sign; with the key pair kept, it signs in 121 µs.
 
 ## Libraries
 
@@ -102,10 +105,19 @@ The full method, with the wrapper audit, is in [`bench/xlib/README.md`](bench/xl
   a caller avoid; [`bench/xlib/README.md`](bench/xlib/README.md#work-the-apis-force-cannot-be-removed) lists it. The ones
   that move numbers: aws-lc-rs sign recomputes the public key (above); RustCrypto keygen also builds its signing and
   verifying precomputations; fips204 keygen converts its NTT-domain key objects back to bytes.
-- **One process per implementation.** Each pass runs the interop gate in its own process, then each implementation in its
-  own fresh process, in an order shuffled per pass. In one shared process, the baseline (SSE2) build of our crate and of
-  fips204 ran in two speed states, up to 1.4× apart, depending on which libraries' AVX2 code had run before
+- **One process per implementation, and only its own setup.** Each pass runs the interop gate in its own process, then
+  each implementation in its own fresh process, in an order shuffled per pass. Each process builds only the cells of the
+  implementation it times. AWS-LC's AVX2 assembly returns without `vzeroupper`, which leaves the upper halves of the ymm
+  registers marked in use; after that, every legacy-SSE instruction in the thread pays a false dependency on Zen 4, and
+  a build without AVX (cargo's defaults) runs about 1.4× slower. Before December 5, every process built every library's
+  cells, including an aws-lc-rs key pair, so the release rows ran in that state
   ([why](bench/xlib/README.md#process-state-why-one-process-per-implementation)).
+- **Upper-state guard.** The harness reads the CPU's in-use register state (XINUSE, `xgetbv` with ECX = 1) at the start
+  and end of every timed cell, and `xtable.py check` rejects a non-VEX build's pass in which a cell started with the
+  upper state dirty when no earlier cell of the same implementation had dirtied it. Run with the old eager setup
+  (`--eager-setup`, a diagnostic switch of the harness), every release process fails the check; the fixed harness passes
+  it ([evidence](bench/results/2026-12-05-build-flags/README.md#guard-the-guard-catches-the-old-setup-and-passes-the-fixed-one)).
+  In this run, only aws-lc-rs's own cells left the state dirty.
 - **Placement and contention.** On Linux each build variant runs on its own idle physical core, under `taskset` and
   `setarch -R`. Around every cell the harness records how busy the core's hyper-thread sibling was and the core's steal
   time. A deliberate load on the sibling slows cells by 1.31× to 1.66×. Other jobs on the shared machine did the same on
@@ -117,10 +129,11 @@ The full method, with the wrapper audit, is in [`bench/xlib/README.md`](bench/xl
   paired passes (both the cell and ours kept). As in the
   [zeroize-fix run](bench/results/2026-12-03-zeroize-fix/README.md), a cell is reported only with at least 3 kept passes
   and a spread (min to max over passes) of at most 3% (5% for †); otherwise it reads "not resolved" ("n/r" in the
-  ratio tables). A ratio must pass the same rule on its own paired passes, or it reads "n/r". The control is aws-lc-rs keygen and verify, the same C code in every variant: its spread was at most
-  1.0% under nearcore's flags, 1.7% with AVX2 and 3.7% in the default build. That 3.7% cell (ML-DSA-44 verify) would
-  itself fail the 3% bound; the other release control cells are at most 1.2%. So in the release build, ML-DSA-44
-  differences of a few percent are within the noise.
+  ratio tables). A ratio must pass the same rule on its own paired passes, or it reads "n/r". The control is aws-lc-rs
+  keygen and verify, the same library and source in every variant (its C is compiled with each variant's flags; the
+  control compares passes within a variant): its spread was at most 0.8% in the default build, 1.6% with AVX2
+  and 2.8% under nearcore's flags (one cell, ML-DSA-44 verify; the others are at most 0.4%). Of 1218 cell-passes per
+  variant, the filters dropped 29 (release), 43 (nearcore) and 32 (nearcore-avx2).
 
 ## Machines and builds
 
@@ -137,11 +150,11 @@ The full method, with the wrapper audit, is in [`bench/xlib/README.md`](bench/xl
 | `nearcore-avx2` (x86_64) | the same | nearcore's, plus `-Ctarget-feature=+avx,+avx2` |
 | `release` | cargo's `release` (opt-level 3, 16 codegen units, no LTO) | none |
 
-How these flags reach the C libraries: `cc` passes `-Ctarget-feature` on to PQClean and mldsa-native as `-m` flags;
-liboqs and AWS-LC are built by CMake in Release mode with their own flags. The AVX2 code of every C library and libcrux's
-AVX2 backend is compiled for AVX2 whatever the flags (with its own `-mavx2` or `target_feature`) and picked at run time.
-The profile still matters to the Rust code around it: libcrux's AVX2 keygen takes 66 µs in the release build and 41 µs
-under nearcore's profile.
+How these flags reach the C libraries: `cc` passes `-Ctarget-feature` on to PQClean and mldsa-native as `-m` flags, and
+AWS-LC's C follows them too (its SSE4 and VEX instruction counts rise with `+sse4.1` and `+avx`); liboqs is built by
+CMake in Release mode with its own flags. The AVX2 code of every C library and libcrux's AVX2 backend is compiled for
+AVX2 whatever the flags (with its own `-mavx2` or `target_feature`) and picked at run time. The profile still matters to
+the Rust code around it: libcrux's AVX2 keygen takes 66 µs in the release build and 40 µs under nearcore's profile.
 
 ## Results, x86_64
 
@@ -153,90 +166,111 @@ the row.
 
 | ML-DSA-65, µs (× ours) | keygen | sign | verify | spread |
 |---|---|---|---|---|
-| ours | 117.7 | 386.7; fresh rnd 387.5 † | 57.7 | 0.3% |
-| rustcrypto | 344.5 (2.93×) | 1336 (3.46×) | 223.7 (3.88×) | 1.4% |
-| fips204 | 313.5 (2.67×) | 866.8 (2.24×) | 179.5 (3.11×) | 1.8% |
-| libcrux-portable | 134.4 (1.14×) | 517.9 (1.34×) | 126.9 (2.20×) | 1.5% |
-| libcrux-avx2 | 40.7 (0.35×) | 125.7 (0.33×) | 41.1 (0.71×) | 1.9% |
-| pqcrypto-clean | not resolved (7 passes, spread 4.4%) | not resolved (7 passes, spread 7.1%) † | 145.1 (2.52×) | 7.1% |
-| pqcrypto-avx2 | 35.8 (0.30×) | 99.7 (0.26×) † | 35.8 (0.62×) | 2.6% |
-| liboqs-avx2 | 40.9 (0.35×) | 101.0 (0.26×) | 40.2 (0.70×) | 0.9% |
-| mldsa-native-portable | 99.5 (0.85×) | 305.6 (0.79×) | 88.3 (1.53×) | 0.9% |
-| mldsa-native-avx2 | 34.7 (0.29×) | 97.3 (0.25×) | 34.7 (0.60×) | 2.8% |
-| aws-lc-rs | 42.1 (0.36×) | 153.7 (0.40×) † | 36.5 (0.63×) | 0.9% |
+| ours | 120.9 | 383.5; fresh rnd 385.5 † | 57.7 | 1.0% |
+| rustcrypto | 341.9 (2.83×) | 1332 (3.47×) | 223.1 (3.87×) | 0.5% |
+| fips204 | 313.4 (2.59×) | 865.2 (2.25×) | 178.6 (3.10×) | 0.2% |
+| libcrux-portable | 134.6 (1.11×) | 516.6 (1.35×) | 126.9 (2.20×) | 0.3% |
+| libcrux-avx2 | 40.1 (0.33×) | 125.4 (0.33×) | 41.1 (0.71×) | 1.1% |
+| pqcrypto-clean | 148.9 (1.23×) | 616.3 (1.60×) † | 146.1 (2.53×) | 1.8% |
+| pqcrypto-avx2 | 35.7 (0.30×) | 100.2 (0.26×) † | 35.9 (0.62×) | 1.0% |
+| liboqs-avx2 | 40.9 (0.34×) | 100.9 (0.26×) | 39.9 (0.69×) | 0.5% |
+| mldsa-native-portable | 99.2 (0.82×) | 305.8 (0.80×) | 87.8 (1.52×) | 0.2% |
+| mldsa-native-avx2 | 34.8 (0.29×) | 96.9 (0.25×) | 34.4 (0.60×) | 1.0% |
+| aws-lc-rs | 42.9 (0.35×) | 154.1 (0.40×) † | 36.9 (0.64×) | 1.0% |
 
 | time / ours time | keygen 44 / 65 / 87 | sign 44 / 65 / 87 | verify 44 / 65 / 87 |
 |---|---|---|---|
-| rustcrypto | 4.30 / 2.93 / 3.73 | 3.43 / 3.46 / 3.37 | 3.79 / 3.88 / 3.61 |
-| fips204 | 3.72 / 2.67 / 3.30 | 2.23 / 2.24 / 2.24 | 2.92 / 3.11 / 3.05 |
-| libcrux-portable | 1.32 / 1.14 / 1.45 | 1.32 / 1.34 / 1.38 | 1.96 / 2.20 / 2.14 |
-| libcrux-avx2 | 0.44 / 0.35 / 0.47 | 0.34 / 0.33 / 0.35 | 0.67 / 0.71 / 0.68 |
-| pqcrypto-clean | 1.60 / n/r / 1.64 | 1.67† / n/r / 1.67† | 2.42 / 2.52 / 2.47 |
-| pqcrypto-avx2 | 0.41 / 0.30 / 0.42 | 0.26† / 0.26† / 0.26† | n/r / 0.62 / 0.59 |
-| liboqs-avx2 | 0.45 / 0.35 / 0.49 | 0.27 / 0.26 / 0.28 | 0.62 / 0.70 / 0.67 |
-| mldsa-native-portable | 0.99 / 0.85 / 1.07 | 0.84 / 0.79 / 0.84 | 1.44 / 1.53 / 1.52 |
+| rustcrypto | 4.27 / 2.83 / 3.69 | 3.40 / 3.47 / 3.39 | 3.80 / 3.87 / 3.61 |
+| fips204 | 3.68 / 2.59 / 3.25 | 2.22 / 2.25 / 2.26 | 2.92 / 3.10 / 3.04 |
+| libcrux-portable | 1.31 / 1.11 / 1.43 | 1.31 / 1.35 / 1.39 | 1.96 / 2.20 / 2.15 |
+| libcrux-avx2 | 0.44 / 0.33 / 0.47 | 0.34 / 0.33 / 0.36 | 0.66 / 0.71 / 0.68 |
+| pqcrypto-clean | 1.60 / 1.23 / 1.64 | 1.70† / 1.60† / 1.69† | 2.45 / 2.53 / 2.50 |
+| pqcrypto-avx2 | 0.40 / 0.30 / 0.42 | 0.26† / 0.26† / 0.26† | 0.58 / 0.62 / 0.59 |
+| liboqs-avx2 | 0.45 / 0.34 / 0.49 | 0.26 / 0.26 / 0.28 | 0.61 / 0.69 / 0.68 |
+| mldsa-native-portable | 0.98 / 0.82 / 1.06 | 0.84 / 0.80 / 0.85 | 1.44 / 1.52 / 1.52 |
 | mldsa-native-avx2 | 0.39 / 0.29 / 0.41 | 0.27 / 0.25 / 0.26 | 0.55 / 0.60 / 0.57 |
-| aws-lc-rs | 0.48 / 0.36 / 0.49 | 0.43† / 0.40† / 0.46† | 0.58 / 0.63 / 0.60 |
+| aws-lc-rs | 0.48 / 0.35 / 0.48 | 0.43† / 0.40† / 0.47† | 0.59 / 0.64 / 0.61 |
 
 ### nearcore's flags plus `+avx,+avx2`
 
 | ML-DSA-65, µs (× ours) | keygen | sign | verify | spread |
 |---|---|---|---|---|
-| ours | 95.4 | 306.3; fresh rnd 308.7 † | 38.1 | 0.2% |
-| rustcrypto | 342.3 (3.59×) | 1340 (4.37×) | 223.7 (5.87×) | 1.0% |
-| fips204 | 310.0 (3.25×) | 844.1 (2.75×) | 177.2 (4.65×) | 0.4% |
-| libcrux-portable | 123.1 (1.29×) | 396.2 (1.29×) | 114.7 (3.01×) | 2.8% |
-| libcrux-avx2 | 40.2 (0.42×) | not resolved (4 passes, spread 3.1%) | 40.6 (1.07×) | 3.1% |
-| pqcrypto-clean | 145.2 (1.52×) | 602.5 (1.97×) † | 142.2 (3.73×) | 3.0% |
-| pqcrypto-avx2 | 35.6 (0.37×) | 99.3 (0.32×) † | 35.7 (0.94×) | 1.4% |
-| liboqs-avx2 | 41.0 (0.43×) | 100.9 (0.33×) | 39.9 (1.05×) | 0.7% |
-| mldsa-native-portable | 99.0 (1.04×) | 312.8 (1.02×) | 88.6 (2.32×) | 0.3% |
-| mldsa-native-avx2 | 34.7 (0.36×) | 97.0 (0.32×) | 34.4 (0.90×) | 0.9% |
-| aws-lc-rs | 41.8 (0.44×) | 151.8 (0.49×) † | 36.1 (0.95×) | 1.2% |
+| ours | 95.1 | 307.3; fresh rnd 308.0 † | 38.2 | 0.5% |
+| rustcrypto | 341.5 (3.59×) | 1337 (4.35×) | 223.1 (5.84×) | 0.5% |
+| fips204 | 307.5 (3.23×) | 845.4 (2.75×) | 177.0 (4.64×) | 0.4% |
+| libcrux-portable | 129.3 (1.36×) | 395.3 (1.28×) | 113.8 (2.98×) | 0.4% |
+| libcrux-avx2 | 40.2 (0.42×) | 126.0 (0.41×) | 40.8 (1.07×) | 2.5% |
+| pqcrypto-clean | 144.6 (1.52×) | not resolved (7 passes, spread 5.3%) † | 142.0 (3.72×) | 5.3% |
+| pqcrypto-avx2 | 35.7 (0.37×) | 99.6 (0.32×) † | 35.8 (0.94×) | 0.9% |
+| liboqs-avx2 | 40.9 (0.43×) | 101.3 (0.33×) | 40.0 (1.05×) | 1.0% |
+| mldsa-native-portable | 99.1 (1.04×) | 313.8 (1.02×) | 88.9 (2.33×) | 0.7% |
+| mldsa-native-avx2 | 34.8 (0.37×) | 97.0 (0.32×) | 34.4 (0.90×) | 1.3% |
+| aws-lc-rs | 42.5 (0.45×) | 152.6 (0.50×) † | 36.7 (0.96×) | 1.5% |
 
 | time / ours time | keygen 44 / 65 / 87 | sign 44 / 65 / 87 | verify 44 / 65 / 87 |
 |---|---|---|---|
-| rustcrypto | 5.57 / 3.59 / 5.05 | 4.14 / 4.37 / 4.36 | 5.71 / 5.87 / 5.69 |
-| fips204 | 4.93 / 3.25 / 4.43 | 2.63 / 2.75 / n/r | 4.41 / 4.65 / 4.81 |
-| libcrux-portable | 1.55 / 1.29 / 1.81 | 1.24 / 1.29 / 1.37 | 2.65 / 3.01 / 3.04 |
-| libcrux-avx2 | n/r / 0.42 / 0.62 | 0.40 / n/r / 0.45 | 0.98 / 1.07 / n/r |
-| pqcrypto-clean | 2.03 / 1.52 / 2.22 | 1.95† / 1.97† / 2.14† | 3.51 / 3.73 / 3.92 |
-| pqcrypto-avx2 | 0.52 / 0.37 / 0.57 | 0.32† / 0.32† / 0.34† | n/r / 0.94 / 0.93 |
-| liboqs-avx2 | 0.58 / 0.43 / 0.67 | 0.32 / 0.33 / 0.36 | 0.92 / 1.05 / 1.07 |
-| mldsa-native-portable | 1.30 / 1.04 / 1.46 | 1.04 / 1.02 / 1.11 | 2.18 / 2.32 / 2.42 |
-| mldsa-native-avx2 | 0.50 / 0.36 / 0.57 | 0.32 / 0.32 / 0.33 | 0.82 / 0.90 / 0.91 |
-| aws-lc-rs | 0.61 / 0.44 / 0.65 | 0.52† / 0.49† / 0.59† | 0.87 / 0.95 / 0.94 |
+| rustcrypto | 5.03 / 3.59 / 5.09 | 4.17 / 4.35 / 4.38 | 5.71 / 5.84 / 5.70 |
+| fips204 | 4.44 / 3.23 / 4.47 | 2.63 / 2.75 / 2.84 | 4.41 / 4.64 / 4.80 |
+| libcrux-portable | 1.43 / 1.36 / 1.82 | 1.26 / 1.28 / 1.38 | 2.65 / 2.98 / 3.04 |
+| libcrux-avx2 | 0.51 / 0.42 / 0.63 | 0.40 / 0.41 / 0.45 | n/r / 1.07 / n/r |
+| pqcrypto-clean | 1.83 / 1.52 / 2.24 | 1.95† / n/r / 2.09† | 3.51 / 3.72 / 3.92 |
+| pqcrypto-avx2 | 0.48 / 0.37 / 0.57 | 0.32† / 0.32† / 0.33† | n/r / 0.94 / 0.93 |
+| liboqs-avx2 | 0.53 / 0.43 / 0.67 | 0.32 / 0.33 / 0.36 | 0.92 / 1.05 / 1.07 |
+| mldsa-native-portable | 1.17 / 1.04 / 1.46 | 1.05 / 1.02 / 1.11 | 2.19 / 2.33 / 2.43 |
+| mldsa-native-avx2 | 0.46 / 0.37 / 0.56 | 0.33 / 0.32 / 0.33 | 0.82 / 0.90 / 0.91 |
+| aws-lc-rs | 0.56 / 0.45 / 0.66 | 0.53† / 0.50† / 0.58† | 0.88 / 0.96 / 0.95 |
 
 ### cargo's release profile, no RUSTFLAGS (baseline x86-64)
 
 | ML-DSA-65, µs (× ours) | keygen | sign | verify | spread |
 |---|---|---|---|---|
-| ours | 167.5 | 791.2; fresh rnd 796.9 † | 115.3 | 1.1% |
-| rustcrypto | 358.5 (2.14×) | 1404 (1.77×) | 248.8 (2.16×) | 0.6% |
-| fips204 | 330.9 (1.98×) | 778.7 (0.98×) | 183.7 (1.59×) | 0.4% |
-| libcrux-portable | 142.3 (0.85×) | 522.5 (0.66×) | 131.7 (1.14×) | 0.4% |
-| libcrux-avx2 | 65.6 (0.39×) | 163.1 (0.21×) | 68.4 (0.59×) | 0.6% |
-| pqcrypto-clean | 159.9 (0.95×) | 662.4 (0.83×) † | 158.3 (1.37×) | 3.6% |
-| pqcrypto-avx2 | 36.5 (0.22×) | not resolved (4 passes, spread 7.4%) † | 37.1 (0.32×) | 7.4% |
-| liboqs-avx2 | 40.9 (0.24×) | 100.8 (0.13×) | 40.2 (0.35×) | 0.2% |
-| mldsa-native-portable | 123.3 (0.74×) | 479.7 (0.61×) | 117.6 (1.02×) | 0.5% |
-| mldsa-native-avx2 | 36.0 (0.21×) | 101.0 (0.13×) | not resolved (6 passes, spread 3.3%) | 3.3% |
-| aws-lc-rs | 44.5 (0.27×) | 168.4 (0.21×) † | 38.1 (0.33×) | 0.9% |
+| ours | 127.8 | 556.4; fresh rnd 557.7 † | 71.6 | 0.2% |
+| rustcrypto | 355.4 (2.78×) | 1364 (2.45×) | 245.1 (3.42×) | 0.6% |
+| fips204 | 289.1 (2.26×) | 662.4 (1.19×) | 171.2 (2.39×) | 0.4% |
+| libcrux-portable | 140.8 (1.10×) | 507.7 (0.91×) | 130.0 (1.81×) | 0.8% |
+| libcrux-avx2 | 65.5 (0.51×) | 163.0 (0.29×) | 68.3 (0.95×) | 0.7% |
+| pqcrypto-clean | 159.6 (1.25×) | 646.2 (1.16×) † | 157.9 (2.21×) | 2.8% |
+| pqcrypto-avx2 | 36.6 (0.29×) | 103.4 (0.19×) † | 37.0 (0.52×) | 1.7% |
+| liboqs-avx2 | 41.0 (0.32×) | 100.8 (0.18×) | 40.0 (0.56×) | 0.6% |
+| mldsa-native-portable | 121.2 (0.95×) | 469.7 (0.84×) | 116.4 (1.63×) | 0.4% |
+| mldsa-native-avx2 | 36.0 (0.28×) | 101.0 (0.18×) | 36.1 (0.50×) | 0.7% |
+| aws-lc-rs | 43.9 (0.34×) | 166.1 (0.30×) † | 37.6 (0.53×) | 1.3% |
 
 | time / ours time | keygen 44 / 65 / 87 | sign 44 / 65 / 87 | verify 44 / 65 / 87 |
 |---|---|---|---|
-| rustcrypto | 2.45 / 2.14 / 2.11 | 1.82 / 1.77 / 1.77 | 2.10 / 2.16 / 2.05 |
-| fips204 | 2.30 / 1.98 / 1.92 | 1.07 / 0.98 / 0.98 | 1.52 / 1.59 / 1.59 |
-| libcrux-portable | 0.79 / 0.85 / 0.84 | 0.67 / 0.66 / 0.68 | 1.02 / 1.14 / 1.12 |
-| libcrux-avx2 | 0.38 / 0.39 / 0.42 | 0.21 / 0.21 / 0.23 | 0.53 / 0.59 / 0.58 |
-| pqcrypto-clean | 0.95 / 0.95 / 0.97 | 0.87† / 0.83† / n/r | n/r / 1.37 / 1.34 |
-| pqcrypto-avx2 | 0.23 / 0.22 / 0.23 | 0.14† / n/r / n/r | 0.30 / 0.32 / 0.30 |
-| liboqs-avx2 | 0.25 / 0.24 / 0.27 | 0.13 / 0.13 / 0.13 | 0.31 / 0.35 / 0.34 |
-| mldsa-native-portable | 0.72 / 0.74 / 0.73 | 0.65 / 0.61 / 0.60 | 0.99 / 1.02 / 1.00 |
-| mldsa-native-avx2 | 0.23 / 0.21 / 0.23 | 0.14 / 0.13 / 0.13 | 0.29 / n/r / 0.29 |
-| aws-lc-rs | 0.28 / 0.27 / 0.28 | 0.24† / 0.21† / n/r | n/r / 0.33 / 0.32 |
+| rustcrypto | 3.29 / 2.78 / 2.91 | 2.55 / 2.45 / 2.40 | 3.28 / 3.42 / 3.32 |
+| fips204 | 2.63 / 2.26 / 2.38 | 1.25 / 1.19 / 1.18 | 2.17 / 2.39 / 2.45 |
+| libcrux-portable | 1.06 / 1.10 / 1.16 | 0.92 / 0.91 / 0.92 | 1.59 / 1.81 / 1.82 |
+| libcrux-avx2 | 0.52 / 0.51 / 0.65 | 0.30 / 0.29 / 0.32 | 0.83 / 0.95 / 0.96 |
+| pqcrypto-clean | 1.29 / 1.25 / 1.35 | 1.22† / 1.16† / 1.20† | 2.02 / 2.21 / 2.21 |
+| pqcrypto-avx2 | 0.32 / 0.29 / 0.33 | 0.19† / 0.19† / 0.18† | 0.48 / 0.52 / 0.50 |
+| liboqs-avx2 | 0.35 / 0.32 / 0.37 | 0.19 / 0.18 / 0.19 | 0.49 / 0.56 / 0.56 |
+| mldsa-native-portable | 0.97 / 0.95 / 1.01 | 0.91 / 0.84 / 0.82 | 1.54 / 1.63 / 1.63 |
+| mldsa-native-avx2 | 0.31 / 0.28 / 0.32 | 0.20 / 0.18 / 0.18 | 0.45 / 0.50 / 0.49 |
+| aws-lc-rs | 0.38 / 0.34 / 0.38 | 0.34† / 0.30† / 0.33† | 0.49 / 0.53 / 0.51 |
 
-In this variant one control cell, aws-lc-rs ML-DSA-44 verify, has a 3.7% spread, over the 3% bound (see Method).
+## What changed on December 5
+
+The December 4 run built every library's cells, including an aws-lc-rs key pair, in every timing process. In the
+`release` build that left the upper ymm state dirty before any cell ran, so all legacy-SSE code was timed in the slow
+state; how much that cost each library depends on how much of its time goes to SSE instructions. The rerun builds only the timed implementation's cells, and the guard above confirms the state was clean. The
+library code, versions, machine and acceptance rule are unchanged. Published numbers that moved, `release` build:
+
+- **ours:** 24% to 42% faster on every cell. ML-DSA-65 keygen 167.5 → 127.8 µs, sign 791.2 → 556.4 µs, verify 115.3 →
+  71.6 µs; the prepared verifying key 33.3 → 21.5 µs. Every "× ours" ratio in the release tables rises accordingly.
+- **fips204:** 5% to 19% faster (ML-DSA-65 keygen 330.9 → 289.1, sign 778.7 → 662.4, verify 183.7 → 171.2 µs).
+- **RustCrypto and libcrux portable:** sign up to 3.3% faster; other cells within 3%.
+- **Every other cell** (the C libraries, portable and AVX2, and libcrux's AVX2 backend): within 3.2%, except libcrux's
+  AVX2 ML-DSA-87 keygen, 103.3 → 114.1 µs (+10.5%).
+- **Newly resolved:** pqcrypto-avx2 ML-DSA-65 sign (103.4 µs), mldsa-native-avx2 ML-DSA-65 verify (36.1 µs), and seven
+  ML-DSA-44, ML-DSA-87 and prepared-key cells.
+
+The VEX builds (`nearcore`, `nearcore-avx2`) were rerun with the same harness and every cell that resolved both times is
+within 3% of December 4, except three: under nearcore's profile, our ML-DSA-87 signing-key build, 104.2 → 91.5 µs; with
+AVX2, our ML-DSA-44 keygen, 40.0 → 44.1 µs, and libcrux portable's ML-DSA-65 keygen, 123.1 → 129.3 µs. For ML-DSA-65,
+PQClean's clean C keygen and sign under nearcore's profile and libcrux's AVX2 sign with AVX2 now resolve (148.9, 616.3
+and 126.0 µs), and PQClean's clean C sign with AVX2 no longer does (spread 5.3%); a few ML-DSA-44 and ML-DSA-87 cells
+changed status the same way. The upper-state effect does not apply to VEX code, so these are run-to-run differences.
 
 ## Results, aarch64 macOS
 
@@ -254,23 +288,23 @@ every call.
 
 | ML-DSA-65 cell | operation | nearcore, µs (relative) | nearcore + AVX2 | release |
 |---|---|---|---|---|
-| ours, prepared verifying key | verify | 14.3 (0.25×) | 10.8 (0.28×) | 33.3 (0.29×) |
-| ours, building the verifying key | build | 43.9 | 27.8 | 82.5 |
-| ours, prepared signing key | sign, rnd = 0 | 325.1 (0.84×) | 268.0 (0.87×) | 682.7 (0.86×) |
-| ours, prepared signing key | sign, fresh rnd † | 325.7 (0.84×) | 264.1 (0.86×) | not resolved |
-| ours, building the signing key | build | 56.3 | 37.4 | 111.2 |
-| RustCrypto, cached verifying key | verify | 125.2 (2.17×) | 125.0 (3.28×) | 139.6 (1.21×) |
-| RustCrypto, cached signing key | sign, rnd = 0 | 1183.5 (3.06×) | 1187.4 (3.88×) | 1234.7 (1.56×) |
-| RustCrypto, keygen to a seed only | keygen | 311.6 (2.65×) | 310.2 (3.25×) | 329.2 (1.97×) |
-| fips204, cached verifying key | verify | 149.6 (2.59×) | 149.6 (3.93×) | 155.3 (1.35×) |
-| fips204, cached signing key | sign, rnd = 0 | 811.3 (2.10×) | 788.8 (2.57×) | 728.3 (0.92×) |
-| aws-lc-rs, building the key pair from sk bytes | build | 32.6 | 32.2 | 34.6 |
-| aws-lc-rs, kept key pair | sign, own randomness † | 119.8 (0.31×) | 119.1 (0.38×) | not resolved |
-| aws-lc-rs, keygen without exporting sk | keygen | 41.8 (0.36×) | 41.1 (0.43×) | 43.8 (0.26×) |
+| ours, prepared verifying key | verify | 14.4 (0.25×) | 10.8 (0.28×) | 21.5 (0.30×) |
+| ours, building the verifying key | build | 43.7 | 27.7 | 50.3 |
+| ours, prepared signing key | sign, rnd = 0 | 329.7 (0.86×) | 269.5 (0.88×) | 495.0 (0.89×) |
+| ours, prepared signing key | sign, fresh rnd † | 329.5 (0.85×) | 264.9 (0.86×) | 495.4 (0.89×) |
+| ours, building the signing key | build | 56.0 | 38.2 | 65.9 |
+| RustCrypto, cached verifying key | verify | 124.8 (2.16×) | 124.9 (3.27×) | 135.9 (1.90×) |
+| RustCrypto, cached signing key | sign, rnd = 0 | 1180 (3.08×) | 1191 (3.87×) | 1196 (2.15×) |
+| RustCrypto, keygen to a seed only | keygen | 310.6 (2.57×) | 310.0 (3.26×) | 327.8 (2.56×) |
+| fips204, cached verifying key | verify | 149.0 (2.58×) | 149.3 (3.91×) | 145.8 (2.04×) |
+| fips204, cached signing key | sign, rnd = 0 | 810.1 (2.11×) | 788.0 (2.57×) | 617.9 (1.11×) |
+| aws-lc-rs, building the key pair from sk bytes | build | 33.1 | 32.6 | 34.1 |
+| aws-lc-rs, kept key pair | sign, own randomness † | 120.7 (0.31×) | 120.4 (0.39×) | 131.8 (0.24×) |
+| aws-lc-rs, keygen without exporting sk | keygen | 41.8 (0.35×) | 41.7 (0.44×) | 43.2 (0.34×) |
 
 libcrux, pqcrypto-mldsa, liboqs and mldsa-native take the key as bytes on every call and have no prepared form.
 The aws-lc-rs key-pair build is what its one-shot sign repeats on every call. Per-set tables:
-`python3 -I bench/xlib/xtable.py time bench/results/2026-12-04-cross-library/linux VARIANT`.
+`python3 -I bench/xlib/xtable.py time bench/results/2026-12-05-build-flags/linux VARIANT`.
 
 ## Peak stack (x86_64, nearcore's profile and flags)
 
@@ -298,12 +332,13 @@ their figures are stack only. Each cell is ML-DSA-44 / 65 / 87; KB = 1000 bytes.
 
 Our one-shot verify uses 90 KB for ML-DSA-65, more than every library here except fips204: the 4-way verify keeps four
 Keccak states and its whole chain in one frame. With a prepared key it uses 37 KB. The other variants are in the results
-directory.
+directory. The December 5 build gives the same table as December 4.
 
 ## Binary size (x86_64)
 
 How much a stripped binary grows when it adds ML-DSA-65 keygen, sign and verify through each library
-(`bench/xlib/src/bin/size-*.rs`). The baseline is a stripped binary that does none of it: 292 KB with nearcore's profile,
+(`bench/xlib/src/bin/size-*.rs`), from the December 4 build
+([`size-*.tsv`](bench/results/2026-12-04-cross-library/README.md)); the library code has not changed since. The baseline is a stripped binary that does none of it: 292 KB with nearcore's profile,
 339 KB with cargo's release profile.
 
 | library | added, nearcore's profile (KB) | added, release profile (KB) |
@@ -325,7 +360,7 @@ On a Linux x86_64 machine with cmake, clang (for bindgen) and a C compiler, from
     cd bench/xlib
     bash xb.sh build OUT && bash xb.sh run OUT 7 && bash xb.sh stack OUT
     bash xb.sh size OUT nearcore && bash xb.sh size OUT release
-    python3 -I xtable.py check OUT release nearcore nearcore-avx2
+    python3 -I xtable.py check OUT release nearcore nearcore-avx2    # completeness and the upper-state guard
     python3 -I xtable.py control OUT nearcore     # the aws-lc-rs control and dropped passes
     python3 -I xtable.py doc OUT nearcore 65      # the tables above; also nearcore-avx2, release
     python3 -I xtable.py time OUT nearcore        # every cell, every set, with the prepared-key extras

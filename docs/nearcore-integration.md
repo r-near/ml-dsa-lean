@@ -200,8 +200,9 @@ already on the stack when verification starts. For `ml_dsa_verify` those include
   and in release. A nearcore test run in its dev profile would not show the stack-residue results.
 - x86_64 target features: `+sse2,+ssse3,+sse4.1,+sse4.2,+popcnt,+fma,+bmi1,+bmi2,+lzcnt,+movbe,+pclmulqdq`, plus
   `-Cforce-unwind-tables=y` (`.cargo/config.toml:9`; the profiling config adds frame pointers). **There is no `avx` or `avx2`**
-  in that list (LLVM may enable AVX through `+fma`; it does not enable AVX2). Verify runs the 4-way Keccak in every build, and what the compiler makes of it depends on
-  those flags: under nearcore's flags as they stand it is 128-bit (SSE2) code, which takes ML-DSA-65 one-shot verify 57.9 µs against 88.4 µs for the scalar functions (`docs/assurance-history.md` §5,
+  in that list, but `+fma` turns on AVX in LLVM (and with it SSE4.2 and VEX encoding); it does not turn on AVX2. The crate has no FMA instruction to use:
+  its machine code under `+fma` is identical to that under `+avx` (`bench/results/2026-12-05-build-flags/research/`). Verify runs the 4-way Keccak in every build, and what the compiler makes of it depends on
+  those flags: under nearcore's flags as they stand the integer arithmetic is 128-bit VEX code and only the Keccak's bitwise steps use 256-bit registers, which takes ML-DSA-65 one-shot verify 57.9 µs against 88.4 µs for the scalar functions (`docs/assurance-history.md` §5,
   Benchmarks; `bench/results/2026-11-09-p12.md`). The 38.4 µs figure needs AVX2 at compile time: nearcore would add `-C target-feature=+avx,+avx2` or
   `-C target-cpu=x86-64-v3` to its target features, and the binary would then require a CPU with AVX2. **This document does not claim that nearcore's current feature floor
   (FMA, BMI1/2, MOVBE and the others) guarantees AVX2 on the machines that run nearcore**, so changing the flags is nearcore's decision after it knows its validator hardware.
@@ -210,6 +211,14 @@ already on the stack when verification starts. For `ml_dsa_verify` those include
   the ordinary compiler trust (`docs/assurance.md` §1.5, §3, §5). Because nothing depends on the CPU at run time, two validators run the same compiled code for the same input as long as
   they run the same build; `scripts/ci.sh` runs the tests under nearcore's flags (`nearcore-test`), with AVX2 target features added (`nearcore-test-avx2`), and checks that
   the 4-way permutation is 256-bit code in the latter (`avx2-inlining`). The CT results for the `nearcore` profile do not cover nearcore's exact build (`docs/assurance.md` §4.1).
+- What the flags are worth (README.md, "Speed and build flags", from `bench/results/2026-12-05-build-flags/`): against no
+  flags, nearcore's flags take ML-DSA-65 sign from 556 to 385 µs and verify from 72 to 58 µs under nearcore's profile.
+  They already include the VEX gain (through `+fma`) and the BMI1/BMI2 gain in Keccak, so AVX2 is the one choice left
+  (sign 306 µs, verify 38 µs, and an AVX2-only binary). `-C target-cpu=x86-64-v2` should not be used: its tuning turns
+  Keccak's rotates into `shldq`, which is slow on Zen 4. A build of this crate without AVX (no flags) runs about 1.4
+  times slower in a thread where AVX code has returned without `vzeroupper`, as aws-lc's AVX2 assembly does; nearcore's
+  flags are immune, because they make all the crate's vector code VEX. Constant-time coverage: BINSEC cannot lift VEX, so
+  `nearcore-exact` has 49 of 113 probes `unknown` (`docs/assurance.md` §4.1), and an `+avx2` build has NTT probes only.
 - Toolchain: `rust-toolchain.toml:12` pins 1.95.0 with a comment not to bump past 1.87-era wasm behavior for contract
   developers (:6–10); workspace `rust-version = "1.95.0"`, edition 2024 (`Cargo.toml:4–5`). Our `rust-version` is 1.86
   (set by the old `avx2` feature's safe `#[target_feature]` functions, which are gone, and kept because CI builds with it;
@@ -337,8 +346,8 @@ never cheaper than not caching. Options: (a) no cache, one-shot `verify_65` only
 - Re-measure verify time and the two gas parameters on one machine for both backends, including the worst-case signature
   shape nearcore's own benches probe (`core/crypto/benches/ml_dsa_worst_case.rs`); our numbers (section 6) used the benchmark
   inputs (256 messages of 64 bytes), not worst-case shapes.
-- Whether to build with AVX2 target features (`-C target-feature=+avx,+avx2`): it is the difference between 57.9 and 38.4 µs for ML-DSA-65 one-shot verify, and the binary then requires AVX2 on
-  every machine that runs it. Nothing is detected at run time any more.
+- Whether to build with AVX2 target features (`-C target-feature=+avx,+avx2`): it is the difference between 57.9 and 38.4 µs for ML-DSA-65 one-shot verify (and 385 and 306 µs for sign), and the binary then requires AVX2 on
+  every machine that runs it. Nothing is detected at run time any more. nearcore's flags already give the VEX and BMI gains, so this is the only flag decision with a measured effect; `x86-64-v2` is slower than nearcore's flags and should not be used.
 - Frames above the call on the real threads (section 3), and whether any signature check runs on a reduced stack.
 - If nearcore keeps aws-lc for 65 and wants 44 or 87: aws-lc-rs 1.18.2 supports all three sets, so adding sets does not
   require this crate. (A source comment in aws-lc-rs, `src/pqdsa/signature.rs:125–126`, reads "# FIPS" / "Approved for all

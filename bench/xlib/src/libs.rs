@@ -432,8 +432,12 @@ macro_rules! set {
                 SetData { seeds, msgs, rnd_h, pk: pk.to_vec(), sk: sk.to_vec(), sig_det }
             }
 
-            /// All timed cells: the one-shot comparison (impl names without '+') and the extras (impl names with '+').
-            pub fn cells<'a>(d: &'a SetData) -> Vec<Cell<'a>> {
+            /// The timed cells: the one-shot comparison (impl names without '+') and the extras (impl names with '+').
+            /// Only the cells whose impl name `keep` accepts are built, so a process that times one implementation runs no
+            /// other library's setup code (bench/xlib/README.md, "Upper register state"). aws-lc-rs's cached key pair is
+            /// built on first use unless `eager` (the old behavior, kept as a diagnostic: its setup runs aws-lc's AVX2
+            /// assembly, which returns without `vzeroupper`).
+            pub fn cells<'a>(d: &'a SetData, keep: &dyn Fn(&str) -> bool, eager: bool) -> Vec<Cell<'a>> {
                 let mut c: Vec<Cell<'a>> = vec![];
                 let pk: &'a Pk = d.pk.as_slice().try_into().unwrap();
                 let sk: &'a Sk = d.sk.as_slice().try_into().unwrap();
@@ -442,6 +446,9 @@ macro_rules! set {
 
                 // One-shot, bytes in and bytes out, for the libraries that take seed and rnd from the caller.
                 for (name, kg, sg, vf) in seeded() {
+                    if !keep(name) {
+                        continue;
+                    }
                     cell(&mut c, name, "keygen", true, NSEED, move |i| kgtag(kg(&d.seeds[i])));
                     cell(&mut c, name, "sign-det", true, NMSG, move |i| tag(&sg(sk, &d.msgs[i], CTX, &ZERO)));
                     cell(&mut c, name, "sign-hedged", true, NMSG, move |i| tag(&sg(sk, &d.msgs[i], CTX, &d.rnd_h[i])));
@@ -451,38 +458,48 @@ macro_rules! set {
                 // against the libraries that draw rnd from the OS inside the call. The number of attempts of the rejection loop
                 // is then random, with the same distribution for every library; the fixed-input cells above instead run the
                 // same attempts in every library.
-                {
+                if keep("ours") {
                     let mut r = Rng::new("sign-rng", $lvl);
                     cell(&mut c, "ours", "sign-rng", false, NMSG, move |i| tag(&ours_sign(sk, &d.msgs[i], CTX, &r.bytes())));
                 }
                 // pqcrypto-mldsa: keygen and signing use the OS RNG inside the call (getrandom), so the outputs are not
                 // comparable.
-                {
-                    let n = pqcrypto_simd();
+                let n = pqcrypto_simd();
+                if keep(n) {
                     cell(&mut c, n, "keygen", false, NSEED, move |_| kgtag(pqd_keygen()));
                     cell(&mut c, n, "sign-rng", false, NMSG, move |i| tag(&pqd_sign(sk, &d.msgs[i], CTX)));
                     cell(&mut c, n, "verify", true, NMSG, move |i| pqd_verify(pk, &d.msgs[i], CTX, sig(i)) as u64);
+                }
+                if keep("pqcrypto-clean") {
                     cell(&mut c, "pqcrypto-clean", "keygen", false, NSEED, move |_| kgtag(pqc_keygen()));
                     cell(&mut c, "pqcrypto-clean", "sign-rng", false, NMSG, move |i| tag(&pqc_sign(sk, &d.msgs[i], CTX)));
                     cell(&mut c, "pqcrypto-clean", "verify", true, NMSG, move |i| pqc_verify(pk, &d.msgs[i], CTX, sig(i)) as u64);
                 }
                 // aws-lc-rs: keygen from the seed, exporting the expanded secret key like everyone else; hedged signing only.
-                cell(&mut c, "aws-lc-rs", "keygen", true, NSEED, move |i| kgtag(aws_keygen(&d.seeds[i])));
-                cell(&mut c, "aws-lc-rs", "sign-rng", false, NMSG, move |i| tag(&aws_sign(sk, &d.msgs[i])));
-                cell(&mut c, "aws-lc-rs", "verify", true, NMSG, move |i| aws_verify(pk, &d.msgs[i], sig(i)) as u64);
+                if keep("aws-lc-rs") {
+                    cell(&mut c, "aws-lc-rs", "keygen", true, NSEED, move |i| kgtag(aws_keygen(&d.seeds[i])));
+                    cell(&mut c, "aws-lc-rs", "sign-rng", false, NMSG, move |i| tag(&aws_sign(sk, &d.msgs[i])));
+                    cell(&mut c, "aws-lc-rs", "verify", true, NMSG, move |i| aws_verify(pk, &d.msgs[i], sig(i)) as u64);
+                }
 
                 // ---- extras: decoded/prepared key objects built once, outside the timed call -------------------------
-                cell(&mut c, "ours+verifying-key", "build-vk", false, NMSG, move |_| {
-                    std::hint::black_box(api::$vkf(std::hint::black_box(pk)));
-                    1
-                });
-                cell(&mut c, "ours+signing-key", "build-sk", false, NMSG, move |_| {
-                    std::hint::black_box(api::$skf(std::hint::black_box(sk)));
-                    1
-                });
-                {
+                if keep("ours+verifying-key") {
+                    cell(&mut c, "ours+verifying-key", "build-vk", false, NMSG, move |_| {
+                        std::hint::black_box(api::$vkf(std::hint::black_box(pk)));
+                        1
+                    });
+                }
+                if keep("ours+signing-key") {
+                    cell(&mut c, "ours+signing-key", "build-sk", false, NMSG, move |_| {
+                        std::hint::black_box(api::$skf(std::hint::black_box(sk)));
+                        1
+                    });
+                }
+                if keep("ours+prepared-vk") {
                     let vk = Box::new(api::$vkf(pk));
                     cell(&mut c, "ours+prepared-vk", "verify", true, NMSG, move |i| api::$vpf(&vk, &d.msgs[i], CTX, sig(i)) as u64);
+                }
+                if keep("ours+prepared-sk") {
                     let ssk = Box::new(api::$skf(sk));
                     let ssk2 = Box::new(api::$skf(sk));
                     cell(&mut c, "ours+prepared-sk", "sign-det", true, NMSG, move |i| tag(&api::$spf(&ssk, &d.msgs[i], CTX, &ZERO).unwrap()));
@@ -491,38 +508,52 @@ macro_rules! set {
                     let mut r = Rng::new("sign-rng-prepared", $lvl);
                     cell(&mut c, "ours+prepared-sk", "sign-rng", false, NMSG, move |i| tag(&api::$spf(&ssk3, &d.msgs[i], CTX, &r.bytes()).unwrap()));
                 }
-                {
-                    let (e1, e2, vk) = (rc_esk(sk), rc_esk(sk), rc_vk(pk));
+                if keep("rustcrypto+cached-sk") {
+                    let (e1, e2) = (rc_esk(sk), rc_esk(sk));
                     cell(&mut c, "rustcrypto+cached-sk", "sign-det", true, NMSG, move |i| tag(rc_sign_with(&e1, &d.msgs[i], CTX, &ZERO).as_slice()));
                     cell(&mut c, "rustcrypto+cached-sk", "sign-hedged", true, NMSG, move |i| tag(rc_sign_with(&e2, &d.msgs[i], CTX, &d.rnd_h[i]).as_slice()));
+                }
+                if keep("rustcrypto+cached-vk") {
+                    let vk = rc_vk(pk);
                     cell(&mut c, "rustcrypto+cached-vk", "verify", true, NMSG, move |i| rc_verify_with(&vk, &d.msgs[i], CTX, sig(i)) as u64);
+                }
+                if keep("rustcrypto+seed-only") {
                     // the seed form RustCrypto recommends: keygen without encoding the expanded secret key
                     cell(&mut c, "rustcrypto+seed-only", "keygen", false, NSEED, move |i| {
                         let k = ml_dsa::SigningKey::<$P>::from_seed(&ml_dsa::Seed::from(d.seeds[i]));
                         tag(rc_pk_of(&k).encode().as_slice())
                     });
                 }
-                {
+                if keep("fips204+cached-sk") {
                     let k1 = fips204::$f::PrivateKey::try_from_bytes(*sk).unwrap();
                     let k2 = fips204::$f::PrivateKey::try_from_bytes(*sk).unwrap();
-                    let kv = fips204::$f::PublicKey::try_from_bytes(*pk).unwrap();
                     cell(&mut c, "fips204+cached-sk", "sign-det", true, NMSG, move |i| tag(&k1.try_sign_with_seed(&ZERO, &d.msgs[i], CTX).unwrap()));
                     cell(&mut c, "fips204+cached-sk", "sign-hedged", true, NMSG, move |i| tag(&k2.try_sign_with_seed(&d.rnd_h[i], &d.msgs[i], CTX).unwrap()));
+                }
+                if keep("fips204+cached-vk") {
+                    let kv = fips204::$f::PublicKey::try_from_bytes(*pk).unwrap();
                     cell(&mut c, "fips204+cached-vk", "verify", true, NMSG, move |i| kv.verify(&d.msgs[i], sig(i), CTX) as u64);
                 }
-                {
+                if keep("aws-lc-rs+key-pair") {
                     // aws-lc-rs's one-shot sign builds the key pair from the raw secret key on every call, and that runs
                     // mldsa-native's pk_from_sk (recompute and check the public key); this cell times that step alone.
                     cell(&mut c, "aws-lc-rs+key-pair", "build-sk", false, NMSG, move |_| {
                         std::hint::black_box(aws_lc_rs::signature::PqdsaKeyPair::from_raw_private_key(&$AS, std::hint::black_box(sk)).unwrap());
                         1
                     });
-                    let kp = aws_lc_rs::signature::PqdsaKeyPair::from_raw_private_key(&$AS, sk).unwrap();
+                }
+                if keep("aws-lc-rs+cached-sk") {
+                    let new_kp = move || aws_lc_rs::signature::PqdsaKeyPair::from_raw_private_key(&$AS, sk).unwrap();
+                    // built on the first (warm-up) call, not here: building it runs aws-lc's AVX2 assembly
+                    let mut kp = if eager { Some(new_kp()) } else { None };
                     cell(&mut c, "aws-lc-rs+cached-sk", "sign-rng", false, NMSG, move |i| {
+                        let kp = kp.get_or_insert_with(new_kp);
                         let mut s = [0u8; $SIG];
                         assert_eq!(kp.sign(&d.msgs[i], &mut s).unwrap(), $SIG);
                         tag(&s)
                     });
+                }
+                if keep("aws-lc-rs+no-sk-export") {
                     cell(&mut c, "aws-lc-rs+no-sk-export", "keygen", false, NSEED, move |i| {
                         use aws_lc_rs::signature::KeyPair;
                         let kp = aws_lc_rs::signature::PqdsaKeyPair::from_seed(&$AS, &d.seeds[i]).unwrap();

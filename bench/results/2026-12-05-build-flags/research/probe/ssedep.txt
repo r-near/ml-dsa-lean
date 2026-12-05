@@ -1,0 +1,41 @@
+## order: f z d z y Z
+fresh process                                clock 3.39 GHz | cycles/pair: legacy movdqa+pmuludq 0.50, legacy pshufd+pmuludq 0.50, VEX 0.50 | dependent pmuludq 2.99
+after vzeroupper                             clock 3.40 GHz | cycles/pair: legacy movdqa+pmuludq 0.50, legacy pshufd+pmuludq 0.50, VEX 0.50 | dependent pmuludq 3.00
+after vpaddd ymm3 (dirty upper, no vzeroupper) clock 3.40 GHz | cycles/pair: legacy movdqa+pmuludq 4.00, legacy pshufd+pmuludq 4.00, VEX 0.50 | dependent pmuludq 3.00
+after vzeroupper                             clock 3.39 GHz | cycles/pair: legacy movdqa+pmuludq 0.50, legacy pshufd+pmuludq 0.50, VEX 0.50 | dependent pmuludq 2.99
+after vpaddd ymm1 (dirty upper of xmm1)      clock 3.40 GHz | cycles/pair: legacy movdqa+pmuludq 4.00, legacy pshufd+pmuludq 4.00, VEX 0.50 | dependent pmuludq 3.00
+after vzeroall                               clock 3.39 GHz | cycles/pair: legacy movdqa+pmuludq 0.50, legacy pshufd+pmuludq 0.50, VEX 0.50 | dependent pmuludq 2.99
+## order: f x X
+fresh process                                clock 3.38 GHz | cycles/pair: legacy movdqa+pmuludq 0.50, legacy pshufd+pmuludq 0.50, VEX 0.50 | dependent pmuludq 2.98
+after pxor xmm1,xmm1 (legacy zero idiom)     clock 3.39 GHz | cycles/pair: legacy movdqa+pmuludq 0.50, legacy pshufd+pmuludq 0.50, VEX 0.50 | dependent pmuludq 2.99
+after vpxor xmm1 (VEX zero, clears upper)    clock 3.40 GHz | cycles/pair: legacy movdqa+pmuludq 0.50, legacy pshufd+pmuludq 0.50, VEX 0.50 | dependent pmuludq 3.00
+## order: f e z
+fresh process                                clock 3.38 GHz | cycles/pair: legacy movdqa+pmuludq 0.50, legacy pshufd+pmuludq 0.50, VEX 0.50 | dependent pmuludq 2.98
+after vpaddd zmm1 (AVX-512, dirty)           clock 3.40 GHz | cycles/pair: legacy movdqa+pmuludq 4.13, legacy pshufd+pmuludq 4.07, VEX 0.50 | dependent pmuludq 3.00
+after vzeroupper                             clock 3.40 GHz | cycles/pair: legacy movdqa+pmuludq 0.50, legacy pshufd+pmuludq 0.50, VEX 0.50 | dependent pmuludq 3.00
+## order: f h z
+fresh process                                clock 3.39 GHz | cycles/pair: legacy movdqa+pmuludq 0.50, legacy pshufd+pmuludq 0.50, VEX 0.50 | dependent pmuludq 2.99
+after vpaddd ymm16 (EVEX, upper bank, no vzeroupper) clock 3.40 GHz | cycles/pair: legacy movdqa+pmuludq 0.50, legacy pshufd+pmuludq 0.50, VEX 0.50 | dependent pmuludq 3.00
+after vzeroupper                             clock 3.40 GHz | cycles/pair: legacy movdqa+pmuludq 0.50, legacy pshufd+pmuludq 0.50, VEX 0.50 | dependent pmuludq 3.00
+## order: f H z
+fresh process                                clock 3.38 GHz | cycles/pair: legacy movdqa+pmuludq 0.50, legacy pshufd+pmuludq 0.50, VEX 0.50 | dependent pmuludq 2.98
+after vmovdqu64 xmm0->xmm17 (EVEX xmm write) clock 3.39 GHz | cycles/pair: legacy movdqa+pmuludq 0.50, legacy pshufd+pmuludq 0.50, VEX 0.50 | dependent pmuludq 2.99
+after vzeroupper                             clock 3.38 GHz | cycles/pair: legacy movdqa+pmuludq 0.50, legacy pshufd+pmuludq 0.50, VEX 0.50 | dependent pmuludq 2.98
+## order: f m z s z
+fresh process                                clock 3.36 GHz | cycles/pair: legacy movdqa+pmuludq 0.50, legacy pshufd+pmuludq 0.49, VEX 0.50 | dependent pmuludq 2.97
+after glibc memcpy 4096 B                    clock 3.39 GHz | cycles/pair: legacy movdqa+pmuludq 0.50, legacy pshufd+pmuludq 0.50, VEX 0.50 | dependent pmuludq 2.99
+after vzeroupper                             clock 3.39 GHz | cycles/pair: legacy movdqa+pmuludq 0.50, legacy pshufd+pmuludq 0.50, VEX 0.50 | dependent pmuludq 3.00
+after glibc memset 4096 B                    clock 3.40 GHz | cycles/pair: legacy movdqa+pmuludq 0.50, legacy pshufd+pmuludq 0.50, VEX 0.50 | dependent pmuludq 2.99
+after vzeroupper                             clock 3.40 GHz | cycles/pair: legacy movdqa+pmuludq 0.50, legacy pshufd+pmuludq 0.50, VEX 0.50 | dependent pmuludq 3.00
+## order: f L
+fresh process                                clock 3.38 GHz | cycles/pair: legacy movdqa+pmuludq 0.50, legacy pshufd+pmuludq 0.50, VEX 0.50 | dependent pmuludq 2.98
+  t=  0.000s xinuse before 0xa2 after 0xa2, 0.52 cycles/pair
+no vzeroupper: 135795 slices of 1M pairs in 20 s, 0 ended with XINUSE bit 2 set, 0 slow (> 2 cycles/pair)
+## order: d L
+after vpaddd ymm3 (dirty upper, no vzeroupper) clock 3.38 GHz | cycles/pair: legacy movdqa+pmuludq 3.98, legacy pshufd+pmuludq 3.98, VEX 0.50 | dependent pmuludq 2.98
+  t=  0.001s xinuse before 0xa6 after 0xa6, 4.00 cycles/pair
+no vzeroupper: 17006 slices of 1M pairs in 20 s, 17006 ended with XINUSE bit 2 set, 17006 slow (> 2 cycles/pair)
+## order: f V
+fresh process                                clock 3.39 GHz | cycles/pair: legacy movdqa+pmuludq 0.50, legacy pshufd+pmuludq 0.50, VEX 0.50 | dependent pmuludq 2.99
+  t=  0.000s xinuse before 0xa2 after 0xa2, 0.49 cycles/pair
+with vzeroupper per slice: 135868 slices of 1M pairs in 20 s, 0 ended with XINUSE bit 2 set, 0 slow (> 2 cycles/pair)

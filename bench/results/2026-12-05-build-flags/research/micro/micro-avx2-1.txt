@@ -1,0 +1,318 @@
+# micro: stepwise costs of ml-dsa-lean
+# cpu: AMD EPYC 9B14 (reported 2599.998 MHz)
+# cpus_allowed: 1
+# running on cpu: 1
+# loadavg: 1.27 2.60 6.58 1/961 224363
+# steal jiffies: 0 of 17905391
+# measured core clock: 3.40 GHz (dependent add chain)
+# avx2: true
+# build opt-level=3 rustflags=[-Ctarget-feature=+avx2]
+MICRO	-	keccak_f1600 (one permutation)	356.4
+MICRO	-	shake128 absorb 34 B + finalize (1 permutation)	372.5
+MICRO	-	... + squeeze 168 B in one call	389.1
+MICRO	-	... + squeeze 168 B as 56 calls of 3 B (the RejNTTPoly pattern)	696.1
+MICRO	-	shake128 34 B in, 840 B out in one call (5 permutations)	1883.0
+MICRO	-	rej_ntt_poly	2431.4
+MICRO	-	libcrux-sha3 portable shake128, 34 B in, 840 B out	1745.3
+MICRO	-	libcrux-sha3 AVX2 4-way shake128, 4 x (34 B in, 840 B out)	2327.8
+MICRO	-	keccak crate 0.2.2 f1600 (one permutation)	365.3
+MICRO	-	shake256 66 B in, 136 B out in one call (2 permutations)	387.9
+MICRO	-	rej_bounded_poly (eta 2)	801.8
+MICRO	-	rej_bounded_poly (eta 4)	1254.1
+MICRO	-	shake256 absorb 2592 B + finalize (20 permutations)	7394.2
+MICRO	-	ntt (one poly)	533.6
+MICRO	-	ntt_inverse (one poly)	578.4
+MICRO	-	multiply_ntt (one poly)	114.5
+MICRO	-	add_poly (one poly)	25.9
+MICRO	-	w1_encode (ML-DSA-65 shape, 6 polys, incl. building the input)	1741.2
+CAND	crate ntt (Barrett u128, canonical)	529	1.00
+CAND	ntt: canonical u32, Montgomery multiply by zeta*R, add/sub still reduce	1876	3.55
+CAND	ntt: lazy signed i32, no add/sub reduction (output in (-9q, 9q))	426	0.81
+CAND	ntt: lazy signed i32 + normalize to [0, q) (drop-in for the crate's ntt)	454	0.86
+CAND	crate ntt_inverse	575	1.00
+CAND	ntt_inverse: lazy signed i32 + normalize (drop-in)	497	0.86
+CAND	crate multiply_ntt	115	1.00
+CAND	multiply_ntt: two Montgomery reductions (canonical in and out)	165	1.43
+CAND	multiply_ntt: one Montgomery reduction, result carries 2^-32 (signed i32)	76	0.66
+API	44	verify	25830	ns per call (public api function)
+REPLICA	44	verify	68280	ns per call (sum of timed steps)
+STEP	44	verify	pkDecode	527	0.8%
+STEP	44	verify	sigDecode	1007	1.5%
+STEP	44	verify	ExpandA	39368	57.7%
+STEP	44	verify	H(pk)	3771	5.5%
+STEP	44	verify	H(tr,M')	415	0.6%
+STEP	44	verify	SampleInBall	492	0.7%
+STEP	44	verify	NTT(z)	2229	3.3%
+STEP	44	verify	A.z (matrix-vector)	2695	3.9%
+STEP	44	verify	NTT(c)	552	0.8%
+STEP	44	verify	NTT(t1*2^13)	2299	3.4%
+STEP	44	verify	c.t1 and subtract	677	1.0%
+STEP	44	verify	NTT^-1	2366	3.5%
+STEP	44	verify	UseHint	4688	6.9%
+STEP	44	verify	w1Encode	1431	2.1%
+STEP	44	verify	H(mu,w1)	2649	3.9%
+STEP	44	verify	norm and compare	3115	4.6%
+PREP	44	verify	A-hat cached	28430	ns per call
+PREP	44	verify	A-hat, t1-hat, tr cached	21876	ns per call
+ATTEMPTS	44	sign-det	4.574	mean attempts per sign over 256 messages
+API	44	sign-det	224749	ns per call (public api function)
+REPLICA	44	sign-det	250517	ns per call (sum of timed steps)
+STEP	44	sign-det	skDecode	4005	1.6%
+STEP	44	sign-det	NTT(s1,s2,t0)	6832	2.7%
+STEP	44	sign-det	ExpandA	39410	15.7%
+STEP	44	sign-det	H(tr,M')	441	0.2%
+STEP	44	sign-det	H(K,rnd,mu)	414	0.2%
+STEP	44	sign-det	ExpandMask	45048	18.0%
+STEP	44	sign-det	NTT(y)	10336	4.1%
+STEP	44	sign-det	A.y (matrix-vector)	11295	4.5%
+STEP	44	sign-det	NTT^-1(w)	10952	4.4%
+STEP	44	sign-det	HighBits(w)	14663	5.9%
+STEP	44	sign-det	w1Encode	6613	2.6%
+STEP	44	sign-det	H(mu,w1)	12158	4.9%
+STEP	44	sign-det	SampleInBall	2264	0.9%
+STEP	44	sign-det	NTT(c)	2587	1.0%
+STEP	44	sign-det	c.s1, NTT^-1	12410	5.0%
+STEP	44	sign-det	c.s2, NTT^-1	12803	5.1%
+STEP	44	sign-det	z=y+cs1, w-cs2	1991	0.8%
+STEP	44	sign-det	LowBits(w-cs2)	16208	6.5%
+STEP	44	sign-det	norms	25372	10.1%
+STEP	44	sign-det	c.t0, NTT^-1	2825	1.1%
+STEP	44	sign-det	MakeHint	8183	3.3%
+STEP	44	sign-det	sigEncode	3706	1.5%
+ATTEMPTS	44	sign-hedged	4.285	mean attempts per sign over 256 messages
+API	44	sign-hedged	212833	ns per call (public api function)
+REPLICA	44	sign-hedged	238934	ns per call (sum of timed steps)
+STEP	44	sign-hedged	skDecode	4073	1.7%
+STEP	44	sign-hedged	NTT(s1,s2,t0)	6712	2.8%
+STEP	44	sign-hedged	ExpandA	39646	16.6%
+STEP	44	sign-hedged	H(tr,M')	444	0.2%
+STEP	44	sign-hedged	H(K,rnd,mu)	428	0.2%
+STEP	44	sign-hedged	ExpandMask	41936	17.6%
+STEP	44	sign-hedged	NTT(y)	9747	4.1%
+STEP	44	sign-hedged	A.y (matrix-vector)	10721	4.5%
+STEP	44	sign-hedged	NTT^-1(w)	10222	4.3%
+STEP	44	sign-hedged	HighBits(w)	13760	5.8%
+STEP	44	sign-hedged	w1Encode	6121	2.6%
+STEP	44	sign-hedged	H(mu,w1)	11326	4.7%
+STEP	44	sign-hedged	SampleInBall	2127	0.9%
+STEP	44	sign-hedged	NTT(c)	2481	1.0%
+STEP	44	sign-hedged	c.s1, NTT^-1	11592	4.9%
+STEP	44	sign-hedged	c.s2, NTT^-1	12078	5.1%
+STEP	44	sign-hedged	z=y+cs1, w-cs2	1929	0.8%
+STEP	44	sign-hedged	LowBits(w-cs2)	15134	6.3%
+STEP	44	sign-hedged	norms	23817	10.0%
+STEP	44	sign-hedged	c.t0, NTT^-1	2807	1.2%
+STEP	44	sign-hedged	MakeHint	8203	3.4%
+STEP	44	sign-hedged	sigEncode	3631	1.5%
+API	44	keygen	44336	ns per call (public api function)
+REPLICA	44	keygen	66647	ns per call (sum of timed steps)
+STEP	44	keygen	H(xi) -> rho, rho', K	413	0.6%
+STEP	44	keygen	ExpandA	39373	59.1%
+STEP	44	keygen	ExpandS	9138	13.7%
+STEP	44	keygen	NTT(s1)	2210	3.3%
+STEP	44	keygen	A.s1 (matrix-vector)	2510	3.8%
+STEP	44	keygen	NTT^-1, + s2	2390	3.6%
+STEP	44	keygen	Power2Round	710	1.1%
+STEP	44	keygen	pkEncode	2015	3.0%
+STEP	44	keygen	H(pk)	3856	5.8%
+STEP	44	keygen	skEncode	4031	6.0%
+MICRO	44	expand_a	39363
+MICRO	44	expand_mask	9639
+MICRO	44	expand_s	8617
+MICRO	44	matrix_vector_ntt	2477
+MICRO	44	ntt_vec (L polys)	2183
+MICRO	44	sample_in_ball	428
+MICRO	44	pk_decode	486
+MICRO	44	sig_decode	808
+MICRO	44	sk_decode	3905
+MICRO	44	poly_use_hint (one poly)	1004
+MICRO	44	poly_high_bits (one poly)	786
+MICRO	44	poly_low_bits (one poly)	853
+API	65	verify	38866	ns per call (public api function)
+REPLICA	65	verify	113210	ns per call (sum of timed steps)
+STEP	65	verify	pkDecode	832	0.7%
+STEP	65	verify	sigDecode	1057	0.9%
+STEP	65	verify	ExpandA	74025	65.4%
+STEP	65	verify	H(pk)	5602	4.9%
+STEP	65	verify	H(tr,M')	414	0.4%
+STEP	65	verify	SampleInBall	523	0.5%
+STEP	65	verify	NTT(z)	2753	2.4%
+STEP	65	verify	A.z (matrix-vector)	4674	4.1%
+STEP	65	verify	NTT(c)	549	0.5%
+STEP	65	verify	NTT(t1*2^13)	3436	3.0%
+STEP	65	verify	c.t1 and subtract	1004	0.9%
+STEP	65	verify	NTT^-1	3538	3.1%
+STEP	65	verify	UseHint	6525	5.8%
+STEP	65	verify	w1Encode	1703	1.5%
+STEP	65	verify	H(mu,w1)	2673	2.4%
+STEP	65	verify	norm and compare	3901	3.4%
+PREP	65	verify	A-hat cached	39052	ns per call
+PREP	65	verify	A-hat, t1-hat, tr cached	29154	ns per call
+ATTEMPTS	65	sign-det	5.152	mean attempts per sign over 256 messages
+API	65	sign-det	341414	ns per call (public api function)
+REPLICA	65	sign-det	394842	ns per call (sum of timed steps)
+STEP	65	sign-det	skDecode	6176	1.6%
+STEP	65	sign-det	NTT(s1,s2,t0)	9438	2.4%
+STEP	65	sign-det	ExpandA	74090	18.8%
+STEP	65	sign-det	H(tr,M')	473	0.1%
+STEP	65	sign-det	H(K,rnd,mu)	418	0.1%
+STEP	65	sign-det	ExpandMask	64389	16.3%
+STEP	65	sign-det	NTT(y)	14495	3.7%
+STEP	65	sign-det	A.y (matrix-vector)	24046	6.1%
+STEP	65	sign-det	NTT^-1(w)	18357	4.6%
+STEP	65	sign-det	HighBits(w)	24867	6.3%
+STEP	65	sign-det	w1Encode	8696	2.2%
+STEP	65	sign-det	H(mu,w1)	13709	3.5%
+STEP	65	sign-det	SampleInBall	2891	0.7%
+STEP	65	sign-det	NTT(c)	2933	0.7%
+STEP	65	sign-det	c.s1, NTT^-1	17464	4.4%
+STEP	65	sign-det	c.s2, NTT^-1	21619	5.5%
+STEP	65	sign-det	z=y+cs1, w-cs2	3438	0.9%
+STEP	65	sign-det	LowBits(w-cs2)	27300	6.9%
+STEP	65	sign-det	norms	39261	9.9%
+STEP	65	sign-det	c.t0, NTT^-1	4303	1.1%
+STEP	65	sign-det	MakeHint	12435	3.1%
+STEP	65	sign-det	sigEncode	4044	1.0%
+ATTEMPTS	65	sign-hedged	4.953	mean attempts per sign over 256 messages
+API	65	sign-hedged	331249	ns per call (public api function)
+REPLICA	65	sign-hedged	384545	ns per call (sum of timed steps)
+STEP	65	sign-hedged	skDecode	6093	1.6%
+STEP	65	sign-hedged	NTT(s1,s2,t0)	9633	2.5%
+STEP	65	sign-hedged	ExpandA	74034	19.3%
+STEP	65	sign-hedged	H(tr,M')	451	0.1%
+STEP	65	sign-hedged	H(K,rnd,mu)	417	0.1%
+STEP	65	sign-hedged	ExpandMask	62077	16.1%
+STEP	65	sign-hedged	NTT(y)	13909	3.6%
+STEP	65	sign-hedged	A.y (matrix-vector)	23479	6.1%
+STEP	65	sign-hedged	NTT^-1(w)	17722	4.6%
+STEP	65	sign-hedged	HighBits(w)	23934	6.2%
+STEP	65	sign-hedged	w1Encode	8221	2.1%
+STEP	65	sign-hedged	H(mu,w1)	13219	3.4%
+STEP	65	sign-hedged	SampleInBall	2650	0.7%
+STEP	65	sign-hedged	NTT(c)	2859	0.7%
+STEP	65	sign-hedged	c.s1, NTT^-1	16917	4.4%
+STEP	65	sign-hedged	c.s2, NTT^-1	20827	5.4%
+STEP	65	sign-hedged	z=y+cs1, w-cs2	3258	0.8%
+STEP	65	sign-hedged	LowBits(w-cs2)	25953	6.7%
+STEP	65	sign-hedged	norms	37981	9.9%
+STEP	65	sign-hedged	c.t0, NTT^-1	4460	1.2%
+STEP	65	sign-hedged	MakeHint	12462	3.2%
+STEP	65	sign-hedged	sigEncode	3991	1.0%
+API	65	keygen	82665	ns per call (public api function)
+REPLICA	65	keygen	130790	ns per call (sum of timed steps)
+STEP	65	keygen	H(xi) -> rho, rho', K	420	0.3%
+STEP	65	keygen	ExpandA	73899	56.5%
+STEP	65	keygen	ExpandS	28708	21.9%
+STEP	65	keygen	NTT(s1)	2756	2.1%
+STEP	65	keygen	A.s1 (matrix-vector)	5182	4.0%
+STEP	65	keygen	NTT^-1, + s2	3638	2.8%
+STEP	65	keygen	Power2Round	1197	0.9%
+STEP	65	keygen	pkEncode	3085	2.4%
+STEP	65	keygen	H(pk)	5668	4.3%
+STEP	65	keygen	skEncode	6237	4.8%
+MICRO	65	expand_a	73878
+MICRO	65	expand_mask	12318
+MICRO	65	expand_s	14276
+MICRO	65	matrix_vector_ntt	4600
+MICRO	65	ntt_vec (L polys)	2730
+MICRO	65	sample_in_ball	447
+MICRO	65	pk_decode	731
+MICRO	65	sig_decode	901
+MICRO	65	sk_decode	5844
+MICRO	65	poly_use_hint (one poly)	1003
+MICRO	65	poly_high_bits (one poly)	786
+MICRO	65	poly_low_bits (one poly)	854
+API	87	verify	61190	ns per call (public api function)
+REPLICA	87	verify	192901	ns per call (sum of timed steps)
+STEP	87	verify	pkDecode	1130	0.6%
+STEP	87	verify	sigDecode	1439	0.7%
+STEP	87	verify	ExpandA	138225	71.7%
+STEP	87	verify	H(pk)	7476	3.9%
+STEP	87	verify	H(tr,M')	421	0.2%
+STEP	87	verify	SampleInBall	582	0.3%
+STEP	87	verify	NTT(z)	3829	2.0%
+STEP	87	verify	A.z (matrix-vector)	8677	4.5%
+STEP	87	verify	NTT(c)	579	0.3%
+STEP	87	verify	NTT(t1*2^13)	4573	2.4%
+STEP	87	verify	c.t1 and subtract	1326	0.7%
+STEP	87	verify	NTT^-1	4708	2.4%
+STEP	87	verify	UseHint	8833	4.6%
+STEP	87	verify	w1Encode	2256	1.2%
+STEP	87	verify	H(mu,w1)	3402	1.8%
+STEP	87	verify	norm and compare	5447	2.8%
+PREP	87	verify	A-hat cached	54544	ns per call
+PREP	87	verify	A-hat, t1-hat, tr cached	41295	ns per call
+ATTEMPTS	87	sign-det	4.113	mean attempts per sign over 256 messages
+API	87	sign-det	406010	ns per call (public api function)
+REPLICA	87	sign-det	507730	ns per call (sum of timed steps)
+STEP	87	sign-det	skDecode	7754	1.5%
+STEP	87	sign-det	NTT(s1,s2,t0)	12915	2.5%
+STEP	87	sign-det	ExpandA	138665	27.3%
+STEP	87	sign-det	H(tr,M')	478	0.1%
+STEP	87	sign-det	H(K,rnd,mu)	429	0.1%
+STEP	87	sign-det	ExpandMask	70771	13.9%
+STEP	87	sign-det	NTT(y)	16093	3.2%
+STEP	87	sign-det	A.y (matrix-vector)	37737	7.4%
+STEP	87	sign-det	NTT^-1(w)	19869	3.9%
+STEP	87	sign-det	HighBits(w)	26471	5.2%
+STEP	87	sign-det	w1Encode	9394	1.9%
+STEP	87	sign-det	H(mu,w1)	14047	2.8%
+STEP	87	sign-det	SampleInBall	2436	0.5%
+STEP	87	sign-det	NTT(c)	2335	0.5%
+STEP	87	sign-det	c.s1, NTT^-1	19459	3.8%
+STEP	87	sign-det	c.s2, NTT^-1	23104	4.6%
+STEP	87	sign-det	z=y+cs1, w-cs2	3941	0.8%
+STEP	87	sign-det	LowBits(w-cs2)	28855	5.7%
+STEP	87	sign-det	norms	45151	8.9%
+STEP	87	sign-det	c.t0, NTT^-1	5781	1.1%
+STEP	87	sign-det	MakeHint	16601	3.3%
+STEP	87	sign-det	sigEncode	5443	1.1%
+ATTEMPTS	87	sign-hedged	3.512	mean attempts per sign over 256 messages
+API	87	sign-hedged	360295	ns per call (public api function)
+REPLICA	87	sign-hedged	461785	ns per call (sum of timed steps)
+STEP	87	sign-hedged	skDecode	7862	1.7%
+STEP	87	sign-hedged	NTT(s1,s2,t0)	12750	2.8%
+STEP	87	sign-hedged	ExpandA	138261	29.9%
+STEP	87	sign-hedged	H(tr,M')	444	0.1%
+STEP	87	sign-hedged	H(K,rnd,mu)	434	0.1%
+STEP	87	sign-hedged	ExpandMask	60544	13.1%
+STEP	87	sign-hedged	NTT(y)	13595	2.9%
+STEP	87	sign-hedged	A.y (matrix-vector)	32128	7.0%
+STEP	87	sign-hedged	NTT^-1(w)	16775	3.6%
+STEP	87	sign-hedged	HighBits(w)	22779	4.9%
+STEP	87	sign-hedged	w1Encode	7925	1.7%
+STEP	87	sign-hedged	H(mu,w1)	12139	2.6%
+STEP	87	sign-hedged	SampleInBall	2033	0.4%
+STEP	87	sign-hedged	NTT(c)	2059	0.4%
+STEP	87	sign-hedged	c.s1, NTT^-1	17021	3.7%
+STEP	87	sign-hedged	c.s2, NTT^-1	19622	4.2%
+STEP	87	sign-hedged	z=y+cs1, w-cs2	3347	0.7%
+STEP	87	sign-hedged	LowBits(w-cs2)	24826	5.4%
+STEP	87	sign-hedged	norms	39568	8.6%
+STEP	87	sign-hedged	c.t0, NTT^-1	5682	1.2%
+STEP	87	sign-hedged	MakeHint	16543	3.6%
+STEP	87	sign-hedged	sigEncode	5446	1.2%
+API	87	keygen	99088	ns per call (public api function)
+REPLICA	87	keygen	193725	ns per call (sum of timed steps)
+STEP	87	keygen	H(xi) -> rho, rho', K	531	0.3%
+STEP	87	keygen	ExpandA	138070	71.3%
+STEP	87	keygen	ExpandS	17230	8.9%
+STEP	87	keygen	NTT(s1)	3761	1.9%
+STEP	87	keygen	A.s1 (matrix-vector)	8783	4.5%
+STEP	87	keygen	NTT^-1, + s2	4720	2.4%
+STEP	87	keygen	Power2Round	1394	0.7%
+STEP	87	keygen	pkEncode	3868	2.0%
+STEP	87	keygen	H(pk)	7662	4.0%
+STEP	87	keygen	skEncode	7705	4.0%
+MICRO	87	expand_a	138055
+MICRO	87	expand_mask	17206
+MICRO	87	expand_s	15220
+MICRO	87	matrix_vector_ntt	8518
+MICRO	87	ntt_vec (L polys)	3728
+MICRO	87	sample_in_ball	467
+MICRO	87	pk_decode	1208
+MICRO	87	sig_decode	1331
+MICRO	87	sk_decode	7729
+MICRO	87	poly_use_hint (one poly)	1006
+MICRO	87	poly_high_bits (one poly)	786
+MICRO	87	poly_low_bits (one poly)	854
