@@ -8,12 +8,14 @@
 //!   --round-secs S (0.12) --warm-secs S (0.3) --label TEXT --shuffle SEED (cell order within a set; 0 keeps the fixed order)
 #![allow(deprecated)]
 
+mod common;
 mod libs;
+mod mn;
 mod oqsrng;
 mod stack;
 
 use libs::*;
-use ml_dsa_bench::{measure, Rng};
+use crate::common::{measure, Rng};
 use std::collections::HashMap;
 use std::process::Command;
 
@@ -39,7 +41,7 @@ fn header(label: &str) {
     println!("# rustc: {}", env!("XB_RUSTC"));
     println!("# versions: {}", env!("XB_VERSIONS"));
     if cfg!(target_os = "linux") {
-        for l in ml_dsa_bench::sysinfo() {
+        for l in crate::common::sysinfo() {
             println!("# {l}");
         }
     } else {
@@ -48,11 +50,17 @@ fn header(label: &str) {
         println!("# loadavg: {}", load());
     }
     println!(
-        "# backends picked at run time: {}, {}, {}, mldsa-native avx2 {}",
+        "# backends picked at run time: {}, {}, {}, mldsa-native {}",
         libcrux_simd(),
         pqcrypto_simd(),
         liboqs_name(),
-        if have_mldsa_native_avx2() { "yes" } else { "no (portable only)" }
+        if have_mldsa_native_avx2() {
+            "portable + avx2"
+        } else if cfg!(xb_mn_neon) {
+            "portable + neon"
+        } else {
+            "portable only"
+        }
     );
 }
 
@@ -75,13 +83,38 @@ fn main() {
     let cmd = args.get(1).map(|s| s.as_str()).unwrap_or("");
     let sets: Vec<u32> = opt("--sets").map(|s| s.split(',').map(|x| x.parse().unwrap()).collect()).unwrap_or(vec![44, 65, 87]);
     let label = opt("--label").unwrap_or_default();
-    if !matches!(cmd, "interop" | "time" | "stack") {
-        eprintln!("usage: xbench interop|time|stack [options] (see the source header)");
+    if !matches!(cmd, "interop" | "time" | "stack" | "impls") {
+        eprintln!("usage: xbench interop|time|stack|impls [options] (see the source header)");
         std::process::exit(2);
+    }
+    if cmd == "impls" {
+        // the implementations this binary times on this machine, one per line (xb.sh runs each in its own process)
+        let d = s65::build();
+        let mut names: Vec<String> = vec![];
+        for c in s65::cells(&d) {
+            let base = c.imp.split('+').next().unwrap().to_string();
+            if !names.contains(&base) {
+                names.push(base);
+            }
+        }
+        println!("{}", names.join("\n"));
+        return;
     }
     oqsrng::init();
     header(&label);
-    gate(&sets);
+    // --skip-gate: no interop gate in this process. xb.sh runs the gate in its own process on the same binary first, so
+    // that the gate's calls into every library (AVX2 code included) do not change the CPU state the cells run in; on its
+    // own, a skipped gate leaves no INTEROP OK line and `xtable.py check` rejects the output. --heap-pad N (diagnostic)
+    // leaks N bytes before the inputs are built, which shifts their heap addresses.
+    if cmd == "time" && args.iter().any(|a| a == "--skip-gate") {
+        println!("# no interop gate in this process");
+    } else {
+        gate(&sets);
+    }
+    if let Some(n) = opt("--heap-pad").map(|s| s.parse::<usize>().unwrap()) {
+        println!("# heap pad: {n} bytes");
+        std::hint::black_box(Box::leak(vec![0u8; n].into_boxed_slice()));
+    }
     match cmd {
         "interop" => {}
         "time" => time(&args, &sets, &label),
@@ -112,8 +145,12 @@ fn time(args: &[String], sets: &[u32], label: &str) {
     let warm_secs: f64 = opt("--warm-secs").map(|s| s.parse().unwrap()).unwrap_or(0.3);
     let shuffle: u64 = opt("--shuffle").map(|s| s.parse().unwrap()).unwrap_or(0);
     let only = opt("--only");
+    // --exclusive: time only the cells --only names (ours too only if named), so one process runs one implementation
+    let exclusive = args.iter().any(|a| a == "--exclusive");
     println!("# inputs: {NMSG} messages of {MSG_LEN} bytes, empty context, {NSEED} keygen seeds, one key pair per set; rounds={rounds} lat_passes={lat} round_secs={round_secs} warm_secs={warm_secs} shuffle={shuffle}");
-    println!("ROW\tlabel\tset\top\timpl\tmedian_ns\tmean_ns\tmin_ns\tmax_ns\tcall_p10\tcall_p50\tcall_p90\tcall_p99\trounds\treps\tn");
+    let mon = Monitor::new();
+    println!("# contention monitor: {}", mon.describe());
+    println!("ROW\tlabel\tset\top\timpl\tmedian_ns\tmean_ns\tmin_ns\tmax_ns\tcall_p10\tcall_p50\tcall_p90\tcall_p99\trounds\treps\tn\tsibling_busy_pct\tsteal_jiffies");
     for &set in sets {
         let d = match set {
             44 => s44::build(),
@@ -125,7 +162,7 @@ fn time(args: &[String], sets: &[u32], label: &str) {
             65 => s65::cells(&d),
             _ => s87::cells(&d),
         };
-        // ours first in each op (the reference outputs), then the rest in a per-set shuffled order
+        // every cell, ours included, in a per-set shuffled order; outputs are compared with ours after the loop
         if shuffle != 0 {
             let mut r = Rng::new("shuffle", shuffle ^ set as u64);
             for i in (1..cells.len()).rev() {
@@ -133,34 +170,109 @@ fn time(args: &[String], sets: &[u32], label: &str) {
                 cells.swap(i, j);
             }
         }
-        cells.sort_by_key(|c| c.imp != "ours");
-        let mut expect: HashMap<&'static str, Vec<u64>> = HashMap::new();
+        let mut outs: HashMap<&'static str, Vec<(String, Vec<u64>)>> = HashMap::new();
         for c in cells.iter_mut() {
             let name = format!("{} {}", c.imp, c.op);
             if let Some(o) = &only {
-                if c.imp != "ours" && !o.split(',').any(|p| name.contains(p)) {
+                let base = c.imp.split('+').next().unwrap();
+                let named = if exclusive { o.split(',').any(|p| p == base) } else { o.split(',').any(|p| name.contains(p)) };
+                if (exclusive || c.imp != "ours") && !named {
                     continue;
                 }
             }
             // fresh randomness every call: longer rounds, so each round averages over more rejection-loop attempts
             let rs = if c.op == "sign-rng" { round_secs * 4.0 } else { round_secs };
+            let before = mon.snap();
             let (st, out) = measure(c.n, rounds, lat, warm_secs, rs, &mut *c.f);
+            let (sib_busy, steal) = mon.since(&before);
             if c.compare {
-                match expect.get(c.op) {
-                    None => {
-                        assert_eq!(c.imp.split('+').next(), Some("ours"), "the first compared cell of {} must be ours", c.op);
-                        expect.insert(c.op, out);
-                    }
-                    Some(e) => assert!(*e == out, "ML-DSA-{set} {}: {} disagrees with ours", c.op, c.imp),
-                }
+                outs.entry(c.op).or_default().push((c.imp.clone(), out));
             }
             println!(
-                "ROW\t{label}\t{set}\t{}\t{}\t{:.1}\t{:.1}\t{:.1}\t{:.1}\t{:.1}\t{:.1}\t{:.1}\t{:.1}\t{}\t{}\t{}",
-                c.op, c.imp, st.median, st.mean, st.min, st.max, st.p10, st.p50, st.p90, st.p99, st.rounds, st.reps, c.n
+                "ROW\t{label}\t{set}\t{}\t{}\t{:.1}\t{:.1}\t{:.1}\t{:.1}\t{:.1}\t{:.1}\t{:.1}\t{:.1}\t{}\t{}\t{}\t{:.1}\t{}",
+                c.op, c.imp, st.median, st.mean, st.min, st.max, st.p10, st.p50, st.p90, st.p99, st.rounds, st.reps, c.n, sib_busy, steal
             );
             eprintln!("ML-DSA-{set} {name}: {:.1} us", st.median / 1e3);
+        }
+        for (op, v) in &outs {
+            // without ours in this process (--exclusive), the gate has already compared the outputs
+            let Some((_, reference)) = v.iter().find(|(imp, _)| imp == "ours") else { continue };
+            for (imp, out) in v {
+                assert!(out == reference, "ML-DSA-{set} {op}: {imp} disagrees with ours");
+            }
         }
     }
     println!("# loadavg at end: {}", load());
     println!("# TIME DONE");
+}
+
+/// Contention on the core a cell runs on (Linux): how busy its hyper-thread sibling was, and the core's steal time, from
+/// /proc/stat before and after the cell. The process is pinned to one CPU (`taskset`), so both are well defined. A busy
+/// sibling shares the core's execution units and slows a cell by up to about 1.5x for seconds at a time, every round
+/// alike, which the within-pass round filter cannot see. Elsewhere both read as NaN / 0.
+struct Monitor {
+    cpu: Option<usize>,
+    sibling: Option<usize>,
+}
+
+struct Snap {
+    sib: Option<(u64, u64)>,
+    steal: Option<u64>,
+}
+
+fn proc_stat_cpu(cpu: usize) -> Option<Vec<u64>> {
+    let s = std::fs::read_to_string("/proc/stat").ok()?;
+    let name = format!("cpu{cpu} ");
+    let line = s.lines().find(|l| l.starts_with(&name))?;
+    Some(line.split_whitespace().skip(1).filter_map(|x| x.parse().ok()).collect())
+}
+
+impl Monitor {
+    fn new() -> Monitor {
+        let cpu = std::fs::read_to_string("/proc/self/stat")
+            .ok()
+            .and_then(|s| s.rsplit(')').next().and_then(|a| a.split_whitespace().nth(36)).and_then(|x| x.parse().ok()));
+        let sibling = cpu.and_then(|c: usize| {
+            let l = std::fs::read_to_string(format!("/sys/devices/system/cpu/cpu{c}/topology/thread_siblings_list")).ok()?;
+            let mut all = vec![];
+            for part in l.trim().split(',') {
+                match part.split_once('-') {
+                    Some((a, b)) => all.extend(a.parse::<usize>().ok()?..=b.parse::<usize>().ok()?),
+                    None => all.push(part.parse().ok()?),
+                }
+            }
+            all.into_iter().find(|&x| x != c)
+        });
+        Monitor { cpu, sibling }
+    }
+    fn describe(&self) -> String {
+        match (self.cpu, self.sibling) {
+            (Some(c), Some(s)) => format!("cpu {c}, hyper-thread sibling {s}"),
+            (Some(c), None) => format!("cpu {c}, no sibling found"),
+            _ => "not available".into(),
+        }
+    }
+    fn snap(&self) -> Snap {
+        // busy = user + nice + system + irq + softirq + steal; total = all fields
+        let sib = self.sibling.and_then(proc_stat_cpu).map(|v| {
+            let total: u64 = v.iter().sum();
+            let idle = v.get(3).copied().unwrap_or(0) + v.get(4).copied().unwrap_or(0);
+            (total - idle, total)
+        });
+        let steal = self.cpu.and_then(proc_stat_cpu).and_then(|v| v.get(7).copied());
+        Snap { sib, steal }
+    }
+    /// (sibling busy %, steal jiffies on our cpu) since `a`.
+    fn since(&self, a: &Snap) -> (f64, u64) {
+        let b = self.snap();
+        let sib = match (a.sib, b.sib) {
+            (Some((b0, t0)), Some((b1, t1))) if t1 > t0 => (b1 - b0) as f64 / (t1 - t0) as f64 * 100.0,
+            _ => f64::NAN,
+        };
+        let steal = match (a.steal, b.steal) {
+            (Some(x), Some(y)) => y.saturating_sub(x),
+            _ => 0,
+        };
+        (sib, steal)
+    }
 }

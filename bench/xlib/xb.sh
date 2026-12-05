@@ -4,18 +4,20 @@
 #   xb.sh run OUT PASSES [VAR...]   interop gate, then PASSES timing passes of each variant. Linux: each variant on its own idle
 #                                   physical core, all variants at once, under `env -i ... setarch -R taskset` (fixed stack
 #                                   offset, ASLR off); macOS: variants one after the other, the order rotated each pass, unpinned.
-#                                   Every pass shuffles the cell order (--shuffle PASS). Per-pass TSVs: OUT/out-VARIANT-PASS.tsv
+#                                   Each pass runs the gate in its own process, then each implementation in its own process,
+#                                   in a shuffled order, cells shuffled too (--shuffle PASS). Per-pass TSVs: OUT/out-VARIANT-PASS.tsv
 #   xb.sh stack OUT [VAR...]        peak stack of every operation (OUT/stack-VARIANT.tsv)
 #   xb.sh size OUT [VAR]            binary-size contribution of each library for ML-DSA-65 (OUT/size-VAR.tsv; default nearcore)
-# Variants. Linux x86_64: release (cargo's release profile, no RUSTFLAGS), v3 (release, -Ctarget-cpu=x86-64-v3) and nearcore
-# (nearcore's [profile.release] and its x86_64 RUSTFLAGS). macOS aarch64: release and nearcore (no RUSTFLAGS).
+# Variants. Linux x86_64: release (cargo's release profile, no RUSTFLAGS), nearcore (nearcore's [profile.release] and its
+# x86_64 RUSTFLAGS) and nearcore-avx2 (the same plus -Ctarget-feature=+avx,+avx2); v3 (release, -Ctarget-cpu=x86-64-v3)
+# can be named explicitly. macOS aarch64: release and nearcore (no RUSTFLAGS).
 # TIME_ARGS overrides the timing options (default: --rounds 7 --round-secs 0.12 --warm-secs 0.3 --lat 1).
 set -o pipefail
 cd "$(dirname "$0")" || exit 1
 NC="-Ctarget-feature=+sse2,+ssse3,+sse4.1,+sse4.2,+popcnt,+fma,+bmi1,+bmi2,+lzcnt,+movbe,+pclmulqdq -Cforce-unwind-tables=y"
 TIME_ARGS=${TIME_ARGS:---rounds 7 --round-secs 0.12 --warm-secs 0.3 --lat 1}
 load() { if [ -r /proc/loadavg ]; then cut -d' ' -f1-3 /proc/loadavg; else sysctl -n vm.loadavg; fi; }
-if [ "$(uname -s)" = Linux ]; then ALL="release v3 nearcore"; else ALL="release nearcore"; fi
+if [ "$(uname -s)" = Linux ]; then ALL="release nearcore nearcore-avx2"; else ALL="release nearcore"; fi
 pick() { # json bin dest
   python3 - "$1" "$2" "$3" <<'PY'
 import json, shutil, sys
@@ -35,8 +37,21 @@ variant() { # name -> sets PROFILE and RF
     release) PROFILE=release; RF="" ;;
     v3) PROFILE=release; RF="-Ctarget-cpu=x86-64-v3" ;;
     nearcore) PROFILE=nearcore; RF=""; [ "$(uname -s)" = Linux ] && RF="$NC" ;;
+    nearcore-avx2) PROFILE=nearcore; RF="$NC -Ctarget-feature=+avx,+avx2" ;;
     *) echo "unknown variant $1"; exit 2 ;;
   esac
+}
+# One pass of one variant: the interop gate in its own process, then every implementation in its own process (in an order
+# shuffled per pass), all appended to OUT/out-VARIANT-PASS.tsv. One process per implementation, because on x86_64 the
+# baseline (SSE2) Rust builds run in two speed states depending on which other libraries' code ran earlier in the process
+# (bench/results/2026-11-06.md, "Process state"); a fresh process is the state a program using one library is in.
+onepass() { # variant pass [command prefix...]
+  local v=$1 p=$2; shift 2
+  local f="$OUT/out-$v-$p.tsv"
+  "$@" "$OUT/xbench-$v" interop --label "$v" >"$f" 2>/dev/null || return 1
+  for imp in $("$OUT/xbench-$v" impls | python3 -c "import random,sys; l=sys.stdin.read().split(); random.Random($p).shuffle(l); print(' '.join(l))"); do
+    "$@" "$OUT/xbench-$v" time --label "$v" --shuffle "$p" --skip-gate --exclusive --only "$imp" $TIME_ARGS >>"$f" 2>/dev/null || return 1
+  done
 }
 case "$1" in
 build)
@@ -80,7 +95,7 @@ PY
       (
         for p in $(seq "$PASSES"); do
           echo "== $v pass $p cpu $cpu $(date -u +%T) load $(load)"
-          env -i PATH="$PATH" setarch -R taskset -c "$cpu" "$OUT/xbench-$v" time --label "$v" --shuffle "$p" $TIME_ARGS >"$OUT/out-$v-$p.tsv" 2>/dev/null || { echo "FAILED $v pass $p"; exit 1; }
+          onepass "$v" "$p" env -i PATH="$PATH" setarch -R taskset -c "$cpu" || { echo "FAILED $v pass $p"; exit 1; }
           grep -E "INTEROP OK|TIME DONE" "$OUT/out-$v-$p.tsv" | tr '\n' ' '; echo
         done
       ) &
@@ -94,7 +109,7 @@ PY
       for k in $(seq 0 $((n - 1))); do
         v=${names[$(( (k + p) % n ))]}
         echo "== $v pass $p $(date -u +%T) load $(load)"
-        "$OUT/xbench-$v" time --label "$v" --shuffle "$p" $TIME_ARGS >"$OUT/out-$v-$p.tsv" 2>/dev/null || { echo "XB RUN FAILED $v pass $p"; exit 1; }
+        onepass "$v" "$p" || { echo "XB RUN FAILED $v pass $p"; exit 1; }
         grep -E "INTEROP OK|TIME DONE" "$OUT/out-$v-$p.tsv" | tr '\n' ' '; echo
       done
     done

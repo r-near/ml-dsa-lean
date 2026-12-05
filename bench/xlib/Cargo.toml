@@ -13,14 +13,9 @@ path = "src/main.rs"
 # The crate under test (public `api` only).
 ml-dsa-lean = { path = "../.." }
 
-# bench/'s library: the timing loop (`measure`), the input PRNG, the output fingerprint and mldsa-native v2.0.0 (built by
-# crosscheck's build.rs: portable C everywhere, AVX2 on x86_64 Linux).
-ml-dsa-bench = { path = ".." }
-
 # The libraries compared, at their newest crates.io releases on 2026-12-04, pinned exactly.
 # RustCrypto ml-dsa: its default `alloc` (key objects boxed on the heap; `SigningKey::from_seed` also builds the
-# `VerifyingKey`), without the other defaults, getrandom and pkcs8, which do not change the code timed here. Without it the
-# build would be mixed anyway: `module-lattice/alloc` comes on through feature unification with crosscheck's ml-dsa.
+# `VerifyingKey`), without the other defaults, getrandom and pkcs8, which do not change the code timed here.
 ml-dsa = { version = "=0.1.2", default-features = false, features = ["alloc"] }
 # libcrux-ml-dsa: the portable backend everywhere; its SIMD backends are added per target below, and its top-level functions
 # pick one at run time (AVX2 on x86_64 when the CPU has it, the "neon" backend on aarch64).
@@ -33,14 +28,18 @@ pqcrypto-traits = "=0.3.5"
 # liboqs 0.13.0 through its sys crate (the `oqs` crate's FFI layer): only ML-DSA, built from the vendored source with its own
 # SHA-3 (no OpenSSL), OQS_DIST_BUILD (run-time CPU dispatch between the pq-crystals ref and avx2 code).
 oqs-sys = { version = "=0.11.0", default-features = false, features = ["ml_dsa", "vendored"] }
-# aws-lc-rs at the version nearcore and the main crate's tests pin (aws-lc-sys 0.46.0), default features.
-aws-lc-rs = "=1.18.2"
+# aws-lc-rs, current release (nearcore and the main crate's tests pin 1.18.2), default features.
+aws-lc-rs = "=1.19.0"
 
 [target.'cfg(target_arch = "x86_64")'.dependencies]
 libcrux-ml-dsa = { version = "=0.0.12", default-features = false, features = ["simd256"] }
 
 [target.'cfg(target_arch = "aarch64")'.dependencies]
 libcrux-ml-dsa = { version = "=0.0.12", default-features = false, features = ["simd128"] }
+
+[build-dependencies]
+# Builds the vendored mldsa-native v2.1.0 (build.rs); the same cc the C crates above use.
+cc = "=1.13.0"
 
 # Own workspace: not a member of the main crate's workspace, and separate from bench/'s (its pins follow crosscheck/).
 [workspace]

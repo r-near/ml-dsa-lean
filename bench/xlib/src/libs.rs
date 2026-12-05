@@ -8,7 +8,7 @@
 #![allow(deprecated)]
 
 use crate::oqsrng;
-use ml_dsa_bench::{mld, tag, Rng};
+use crate::common::{tag, Rng};
 use ml_dsa_lean::api;
 
 pub const NMSG: usize = 256;
@@ -46,7 +46,7 @@ pub struct SetData {
 pub fn libcrux_simd() -> &'static str {
     if cfg!(target_arch = "aarch64") {
         "libcrux-neon"
-    } else if ml_dsa_bench::avx2() {
+    } else if crate::common::avx2() {
         "libcrux-avx2"
     } else {
         "libcrux-portable-dispatched"
@@ -57,18 +57,18 @@ pub fn libcrux_simd() -> &'static str {
 pub fn pqcrypto_simd() -> &'static str {
     if cfg!(target_arch = "aarch64") {
         "pqcrypto-aarch64"
-    } else if ml_dsa_bench::avx2() {
+    } else if crate::common::avx2() {
         "pqcrypto-avx2"
     } else {
         "pqcrypto-clean-dispatched"
     }
 }
 
-/// liboqs (OQS_DIST_BUILD) runs the pq-crystals avx2 code when the CPU has AVX2, BMI2 and POPCNT, else the ref code.
+/// liboqs (OQS_DIST_BUILD) runs the pq-crystals avx2 code when the CPU has AVX2 and POPCNT, else the ref code.
 pub fn liboqs_name() -> &'static str {
     #[cfg(target_arch = "x86_64")]
     {
-        if std::is_x86_feature_detected!("avx2") && std::is_x86_feature_detected!("bmi2") && std::is_x86_feature_detected!("popcnt") {
+        if std::is_x86_feature_detected!("avx2") && std::is_x86_feature_detected!("popcnt") {
             return "liboqs-avx2";
         }
     }
@@ -76,7 +76,26 @@ pub fn liboqs_name() -> &'static str {
 }
 
 pub fn have_mldsa_native_avx2() -> bool {
-    cfg!(all(target_arch = "x86_64", target_os = "linux")) && ml_dsa_bench::avx2()
+    cfg!(xb_mn_avx2) && crate::common::avx2()
+}
+
+/// One mldsa-native backend's keygen, sign and verify on fixed-size arrays (module `crate::mn::$m`).
+macro_rules! mn_backend {
+    ($kg:ident, $sg:ident, $vf:ident, $m:ident, $lvl:expr, $PK:expr, $SK:expr, $SIG:expr) => {
+        pub fn $kg(s: &[u8; 32]) -> (Pk, Sk) {
+            let (mut pk, mut sk) = ([0u8; $PK], [0u8; $SK]);
+            assert_eq!(crate::mn::$m::keygen($lvl, &mut pk, &mut sk, s), 0);
+            (pk, sk)
+        }
+        pub fn $sg(sk: &Sk, m: &[u8], ctx: &[u8], rnd: &[u8; 32]) -> Sig {
+            let mut sig = [0u8; $SIG];
+            assert_eq!(crate::mn::$m::sign($lvl, &mut sig, m, ctx, rnd, sk), 0);
+            sig
+        }
+        pub fn $vf(pk: &Pk, m: &[u8], ctx: &[u8], sig: &Sig) -> bool {
+            crate::mn::$m::verify($lvl, sig, m, ctx, pk) == 0
+        }
+    };
 }
 
 /// Interop failures panic with this prefix; the gate prints INTEROP OK only when every check passed.
@@ -245,38 +264,12 @@ macro_rules! set {
                 oqsrng::ok(unsafe { oqs_sys::sig::$ovf(m.as_ptr(), m.len(), sig.as_ptr(), sig.len(), ctx.as_ptr(), ctx.len(), pk.as_ptr()) })
             }
 
-            // ---- mldsa-native v2.0.0 (crosscheck's build) -------------------------------------------------------------
-            pub fn mnp_keygen(s: &[u8; 32]) -> (Pk, Sk) {
-                let (mut pk, mut sk) = ([0u8; $PK], [0u8; $SK]);
-                assert_eq!(unsafe { mld::portable::xc_p_keypair_internal($lvl, pk.as_mut_ptr(), sk.as_mut_ptr(), s.as_ptr()) }, 0);
-                (pk, sk)
-            }
-            pub fn mnp_sign(sk: &Sk, m: &[u8], ctx: &[u8], rnd: &[u8; 32]) -> Sig {
-                let mut sig = [0u8; $SIG];
-                let rc = unsafe { mld::portable::xc_p_signature($lvl, sig.as_mut_ptr(), m.as_ptr(), m.len(), ctx.as_ptr(), ctx.len(), rnd.as_ptr(), sk.as_ptr()) };
-                assert_eq!(rc, 0);
-                sig
-            }
-            pub fn mnp_verify(pk: &Pk, m: &[u8], ctx: &[u8], sig: &Sig) -> bool {
-                unsafe { mld::portable::xc_p_verify($lvl, sig.as_ptr(), m.as_ptr(), m.len(), ctx.as_ptr(), ctx.len(), pk.as_ptr()) == 0 }
-            }
-            #[cfg(all(target_arch = "x86_64", target_os = "linux"))]
-            pub fn mna_keygen(s: &[u8; 32]) -> (Pk, Sk) {
-                let (mut pk, mut sk) = ([0u8; $PK], [0u8; $SK]);
-                assert_eq!(unsafe { mld::avx2::xc_a_keypair_internal($lvl, pk.as_mut_ptr(), sk.as_mut_ptr(), s.as_ptr()) }, 0);
-                (pk, sk)
-            }
-            #[cfg(all(target_arch = "x86_64", target_os = "linux"))]
-            pub fn mna_sign(sk: &Sk, m: &[u8], ctx: &[u8], rnd: &[u8; 32]) -> Sig {
-                let mut sig = [0u8; $SIG];
-                let rc = unsafe { mld::avx2::xc_a_signature($lvl, sig.as_mut_ptr(), m.as_ptr(), m.len(), ctx.as_ptr(), ctx.len(), rnd.as_ptr(), sk.as_ptr()) };
-                assert_eq!(rc, 0);
-                sig
-            }
-            #[cfg(all(target_arch = "x86_64", target_os = "linux"))]
-            pub fn mna_verify(pk: &Pk, m: &[u8], ctx: &[u8], sig: &Sig) -> bool {
-                unsafe { mld::avx2::xc_a_verify($lvl, sig.as_ptr(), m.as_ptr(), m.len(), ctx.as_ptr(), ctx.len(), pk.as_ptr()) == 0 }
-            }
+            // ---- mldsa-native v2.1.0 (vendored, build.rs): portable everywhere, AVX2 on x86_64 Linux, NEON on aarch64 -----
+            mn_backend!(mnp_keygen, mnp_sign, mnp_verify, portable, $lvl, $PK, $SK, $SIG);
+            #[cfg(xb_mn_avx2)]
+            mn_backend!(mna_keygen, mna_sign, mna_verify, avx2, $lvl, $PK, $SK, $SIG);
+            #[cfg(xb_mn_neon)]
+            mn_backend!(mnn_keygen, mnn_sign, mnn_verify, neon, $lvl, $PK, $SK, $SIG);
 
             // ---- aws-lc-rs: no context parameter (empty context only); signing draws from its own RNG ----------------
             pub fn aws_keygen(s: &[u8; 32]) -> (Pk, Sk) {
@@ -312,10 +305,12 @@ macro_rules! set {
                     (liboqs_name(), oqs_keygen, oqs_sign, oqs_verify),
                     ("mldsa-native-portable", mnp_keygen, mnp_sign, mnp_verify),
                 ];
-                #[cfg(all(target_arch = "x86_64", target_os = "linux"))]
+                #[cfg(xb_mn_avx2)]
                 if have_mldsa_native_avx2() {
                     v.push(("mldsa-native-avx2", mna_keygen, mna_sign, mna_verify));
                 }
+                #[cfg(xb_mn_neon)]
+                v.push(("mldsa-native-neon", mnn_keygen, mnn_sign, mnn_verify));
                 v
             }
 
@@ -463,14 +458,10 @@ macro_rules! set {
                 // pqcrypto-mldsa: keygen and signing use the OS RNG inside the call (getrandom), so the outputs are not
                 // comparable.
                 {
-                    let lsk = pqm::SecretKey::from_bytes(sk).unwrap();
-                    let lpk = pqm::PublicKey::from_bytes(pk).unwrap();
                     let n = pqcrypto_simd();
                     cell(&mut c, n, "keygen", false, NSEED, move |_| kgtag(pqd_keygen()));
-                    cell(&mut c, n, "sign-rng", false, NMSG, move |i| tag(pqm::detached_sign_ctx(&d.msgs[i], CTX, &lsk).as_bytes()));
-                    cell(&mut c, n, "verify", true, NMSG, move |i| {
-                        pqm::verify_detached_signature_ctx(&pqm::DetachedSignature::from_bytes(sig(i)).unwrap(), &d.msgs[i], CTX, &lpk).is_ok() as u64
-                    });
+                    cell(&mut c, n, "sign-rng", false, NMSG, move |i| tag(&pqd_sign(sk, &d.msgs[i], CTX)));
+                    cell(&mut c, n, "verify", true, NMSG, move |i| pqd_verify(pk, &d.msgs[i], CTX, sig(i)) as u64);
                     cell(&mut c, "pqcrypto-clean", "keygen", false, NSEED, move |_| kgtag(pqc_keygen()));
                     cell(&mut c, "pqcrypto-clean", "sign-rng", false, NMSG, move |i| tag(&pqc_sign(sk, &d.msgs[i], CTX)));
                     cell(&mut c, "pqcrypto-clean", "verify", true, NMSG, move |i| pqc_verify(pk, &d.msgs[i], CTX, sig(i)) as u64);
@@ -520,6 +511,12 @@ macro_rules! set {
                     cell(&mut c, "fips204+cached-vk", "verify", true, NMSG, move |i| kv.verify(&d.msgs[i], sig(i), CTX) as u64);
                 }
                 {
+                    // aws-lc-rs's one-shot sign builds the key pair from the raw secret key on every call, and that runs
+                    // mldsa-native's pk_from_sk (recompute and check the public key); this cell times that step alone.
+                    cell(&mut c, "aws-lc-rs+key-pair", "build-sk", false, NMSG, move |_| {
+                        std::hint::black_box(aws_lc_rs::signature::PqdsaKeyPair::from_raw_private_key(&$AS, std::hint::black_box(sk)).unwrap());
+                        1
+                    });
                     let kp = aws_lc_rs::signature::PqdsaKeyPair::from_raw_private_key(&$AS, sk).unwrap();
                     cell(&mut c, "aws-lc-rs+cached-sk", "sign-rng", false, NMSG, move |i| {
                         let mut s = [0u8; $SIG];
@@ -552,17 +549,17 @@ macro_rules! set {
                 let n = pqcrypto_simd().to_string();
                 v.push((n.clone(), "keygen", Box::new(|| { std::hint::black_box(pqd_keygen()); })));
                 let m2 = m.clone();
-                v.push((n.clone(), "sign-hedged", Box::new(move || { std::hint::black_box(pqd_sign(std::hint::black_box(&sk), &m2, CTX)); })));
+                v.push((n.clone(), "sign-rng", Box::new(move || { std::hint::black_box(pqd_sign(std::hint::black_box(&sk), &m2, CTX)); })));
                 let m3 = m.clone();
                 v.push((n, "verify", Box::new(move || { assert!(pqd_verify(std::hint::black_box(&pk), &m3, CTX, &sig)); })));
                 v.push(("pqcrypto-clean".into(), "keygen", Box::new(|| { std::hint::black_box(pqc_keygen()); })));
                 let m2 = m.clone();
-                v.push(("pqcrypto-clean".into(), "sign-hedged", Box::new(move || { std::hint::black_box(pqc_sign(std::hint::black_box(&sk), &m2, CTX)); })));
+                v.push(("pqcrypto-clean".into(), "sign-rng", Box::new(move || { std::hint::black_box(pqc_sign(std::hint::black_box(&sk), &m2, CTX)); })));
                 let m3 = m.clone();
                 v.push(("pqcrypto-clean".into(), "verify", Box::new(move || { assert!(pqc_verify(std::hint::black_box(&pk), &m3, CTX, &sig)); })));
                 v.push(("aws-lc-rs".into(), "keygen", Box::new(move || { std::hint::black_box(aws_keygen(std::hint::black_box(&seed))); })));
                 let m2 = m.clone();
-                v.push(("aws-lc-rs".into(), "sign-hedged", Box::new(move || { std::hint::black_box(aws_sign(std::hint::black_box(&sk), &m2)); })));
+                v.push(("aws-lc-rs".into(), "sign-rng", Box::new(move || { std::hint::black_box(aws_sign(std::hint::black_box(&sk), &m2)); })));
                 let m3 = m.clone();
                 v.push(("aws-lc-rs".into(), "verify", Box::new(move || { assert!(aws_verify(std::hint::black_box(&pk), &m3, &sig)); })));
                 // ours, prepared keys: building them and using them

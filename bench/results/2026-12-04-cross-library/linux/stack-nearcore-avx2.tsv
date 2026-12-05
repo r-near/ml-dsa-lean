@@ -1,0 +1,129 @@
+# xbench label: nearcore-avx2
+# build: profile=nearcore opt-level=3 target=x86_64-unknown-linux-gnu rustflags='-Ctarget-feature=+sse2,+ssse3,+sse4.1,+sse4.2,+popcnt,+fma,+bmi1,+bmi2,+lzcnt,+movbe,+pclmulqdq -Cforce-unwind-tables=y -Ctarget-feature=+avx,+avx2' debug_assertions=false
+# rustc: rustc 1.99.1 (58cf8f9c3 2026-10-13)
+# versions: aws-lc-rs 1.19.0, aws-lc-sys 0.47.0, cc 1.13.0, cmake 0.1.58, fips204 0.5.0, libcrux-ml-dsa 0.0.12, ml-dsa 0.1.2, ml-dsa-lean 0.3.0, oqs-sys 0.11.0+liboqs-0.13.0, pqcrypto-mldsa 0.1.2, mldsa-native 2.1.0 (vendored)
+# cpu: AMD EPYC 9B14 (reported 2599.994 MHz)
+# cpus_allowed: 0-59
+# running on cpu: 4
+# loadavg: 8.17 6.38 5.99 2/1218 2350324
+# steal jiffies: 0 of 817066249
+# measured core clock: 3.40 GHz (dependent add chain)
+# avx2: true
+# backends picked at run time: libcrux-avx2, pqcrypto-avx2, liboqs-avx2, mldsa-native portable + avx2
+# interop ML-DSA-44: 1432 checks passed; byte-identical keygen and signatures (rnd = 0 and given rnd, |ctx| 0/1/255): rustcrypto, libcrux-portable, libcrux-avx2, fips204, liboqs-avx2, mldsa-native-portable, mldsa-native-avx2, aws-lc-rs (keygen; empty ctx only); cross-verify incl. pqcrypto-avx2 and pqcrypto-clean (keys and signatures from their own RNG) and aws-lc-rs (hedged, own RNG)
+# interop ML-DSA-65: 1432 checks passed; byte-identical keygen and signatures (rnd = 0 and given rnd, |ctx| 0/1/255): rustcrypto, libcrux-portable, libcrux-avx2, fips204, liboqs-avx2, mldsa-native-portable, mldsa-native-avx2, aws-lc-rs (keygen; empty ctx only); cross-verify incl. pqcrypto-avx2 and pqcrypto-clean (keys and signatures from their own RNG) and aws-lc-rs (hedged, own RNG)
+# interop ML-DSA-87: 1432 checks passed; byte-identical keygen and signatures (rnd = 0 and given rnd, |ctx| 0/1/255): rustcrypto, libcrux-portable, libcrux-avx2, fips204, liboqs-avx2, mldsa-native-portable, mldsa-native-avx2, aws-lc-rs (keygen; empty ctx only); cross-verify incl. pqcrypto-avx2 and pqcrypto-clean (keys and signatures from their own RNG) and aws-lc-rs (hedged, own RNG)
+# INTEROP OK sets=[44, 65, 87]
+STACK	label	set	op	impl	bytes
+STACK	nearcore-avx2	44	keygen	ours	59224
+STACK	nearcore-avx2	44	sign-det	ours	84904
+STACK	nearcore-avx2	44	verify	ours	61144
+STACK	nearcore-avx2	44	keygen	rustcrypto	89656
+STACK	nearcore-avx2	44	sign-det	rustcrypto	96376
+STACK	nearcore-avx2	44	verify	rustcrypto	50696
+STACK	nearcore-avx2	44	keygen	libcrux-portable	52104
+STACK	nearcore-avx2	44	sign-det	libcrux-portable	86088
+STACK	nearcore-avx2	44	verify	libcrux-portable	44472
+STACK	nearcore-avx2	44	keygen	libcrux-avx2	51800
+STACK	nearcore-avx2	44	sign-det	libcrux-avx2	86552
+STACK	nearcore-avx2	44	verify	libcrux-avx2	42744
+STACK	nearcore-avx2	44	keygen	fips204	106464
+STACK	nearcore-avx2	44	sign-det	fips204	119496
+STACK	nearcore-avx2	44	verify	fips204	87312
+STACK	nearcore-avx2	44	keygen	liboqs-avx2	31584
+STACK	nearcore-avx2	44	sign-det	liboqs-avx2	54272
+STACK	nearcore-avx2	44	verify	liboqs-avx2	21856
+STACK	nearcore-avx2	44	keygen	mldsa-native-portable	36152
+STACK	nearcore-avx2	44	sign-det	mldsa-native-portable	55736
+STACK	nearcore-avx2	44	verify	mldsa-native-portable	30392
+STACK	nearcore-avx2	44	keygen	mldsa-native-avx2	36672
+STACK	nearcore-avx2	44	sign-det	mldsa-native-avx2	56160
+STACK	nearcore-avx2	44	verify	mldsa-native-avx2	30848
+STACK	nearcore-avx2	44	keygen	pqcrypto-avx2	32456
+STACK	nearcore-avx2	44	sign-rng	pqcrypto-avx2	58632
+STACK	nearcore-avx2	44	verify	pqcrypto-avx2	25064
+STACK	nearcore-avx2	44	keygen	pqcrypto-clean	47752
+STACK	nearcore-avx2	44	sign-rng	pqcrypto-clean	57272
+STACK	nearcore-avx2	44	verify	pqcrypto-clean	36584
+STACK	nearcore-avx2	44	keygen	aws-lc-rs	37248
+STACK	nearcore-avx2	44	sign-rng	aws-lc-rs	56704
+STACK	nearcore-avx2	44	verify	aws-lc-rs	31616
+STACK	nearcore-avx2	44	build-vk	ours+verifying-key	70840
+STACK	nearcore-avx2	44	build-sk	ours+signing-key	82056
+STACK	nearcore-avx2	44	verify	ours+prepared-vk	28632
+STACK	nearcore-avx2	44	sign-det	ours+prepared-sk	55816
+STACK	nearcore-avx2	65	keygen	ours	102360
+STACK	nearcore-avx2	65	sign-det	ours	125096
+STACK	nearcore-avx2	65	verify	ours	87288
+STACK	nearcore-avx2	65	keygen	rustcrypto	126328
+STACK	nearcore-avx2	65	sign-det	rustcrypto	140024
+STACK	nearcore-avx2	65	verify	rustcrypto	67144
+STACK	nearcore-avx2	65	keygen	libcrux-portable	76792
+STACK	nearcore-avx2	65	sign-det	libcrux-portable	123512
+STACK	nearcore-avx2	65	verify	libcrux-portable	63928
+STACK	nearcore-avx2	65	keygen	libcrux-avx2	76600
+STACK	nearcore-avx2	65	sign-det	libcrux-avx2	128056
+STACK	nearcore-avx2	65	verify	libcrux-avx2	62968
+STACK	nearcore-avx2	65	keygen	fips204	159968
+STACK	nearcore-avx2	65	sign-det	fips204	176872
+STACK	nearcore-avx2	65	verify	fips204	131344
+STACK	nearcore-avx2	65	keygen	liboqs-avx2	40960
+STACK	nearcore-avx2	65	sign-det	liboqs-avx2	85888
+STACK	nearcore-avx2	65	verify	liboqs-avx2	24960
+STACK	nearcore-avx2	65	keygen	mldsa-native-portable	56920
+STACK	nearcore-avx2	65	sign-det	mldsa-native-portable	81720
+STACK	nearcore-avx2	65	verify	mldsa-native-portable	46968
+STACK	nearcore-avx2	65	keygen	mldsa-native-avx2	57344
+STACK	nearcore-avx2	65	sign-det	mldsa-native-avx2	82144
+STACK	nearcore-avx2	65	verify	mldsa-native-avx2	47360
+STACK	nearcore-avx2	65	keygen	pqcrypto-avx2	42472
+STACK	nearcore-avx2	65	sign-rng	pqcrypto-avx2	92616
+STACK	nearcore-avx2	65	verify	pqcrypto-avx2	29672
+STACK	nearcore-avx2	65	keygen	pqcrypto-clean	75144
+STACK	nearcore-avx2	65	sign-rng	pqcrypto-clean	86696
+STACK	nearcore-avx2	65	verify	pqcrypto-clean	58120
+STACK	nearcore-avx2	65	keygen	aws-lc-rs	57984
+STACK	nearcore-avx2	65	sign-rng	aws-lc-rs	84544
+STACK	nearcore-avx2	65	verify	aws-lc-rs	48256
+STACK	nearcore-avx2	65	build-vk	ours+verifying-key	111928
+STACK	nearcore-avx2	65	build-sk	ours+signing-key	126120
+STACK	nearcore-avx2	65	verify	ours+prepared-vk	35256
+STACK	nearcore-avx2	65	sign-det	ours+prepared-sk	76552
+STACK	nearcore-avx2	87	keygen	ours	144712
+STACK	nearcore-avx2	87	sign-det	ours	182064
+STACK	nearcore-avx2	87	verify	ours	126712
+STACK	nearcore-avx2	87	keygen	rustcrypto	162744
+STACK	nearcore-avx2	87	sign-det	rustcrypto	181576
+STACK	nearcore-avx2	87	verify	rustcrypto	73496
+STACK	nearcore-avx2	87	keygen	libcrux-portable	114648
+STACK	nearcore-avx2	87	sign-det	libcrux-portable	178696
+STACK	nearcore-avx2	87	verify	libcrux-portable	96728
+STACK	nearcore-avx2	87	keygen	libcrux-avx2	114392
+STACK	nearcore-avx2	87	sign-det	libcrux-avx2	179224
+STACK	nearcore-avx2	87	verify	libcrux-avx2	96024
+STACK	nearcore-avx2	87	keygen	fips204	243376
+STACK	nearcore-avx2	87	sign-det	fips204	268168
+STACK	nearcore-avx2	87	verify	fips204	204048
+STACK	nearcore-avx2	87	keygen	liboqs-avx2	52160
+STACK	nearcore-avx2	87	sign-det	liboqs-avx2	122304
+STACK	nearcore-avx2	87	verify	liboqs-avx2	31360
+STACK	nearcore-avx2	87	keygen	mldsa-native-portable	87544
+STACK	nearcore-avx2	87	sign-det	mldsa-native-portable	122328
+STACK	nearcore-avx2	87	verify	mldsa-native-portable	74808
+STACK	nearcore-avx2	87	keygen	mldsa-native-avx2	87936
+STACK	nearcore-avx2	87	sign-det	mldsa-native-avx2	122784
+STACK	nearcore-avx2	87	verify	mldsa-native-avx2	75200
+STACK	nearcore-avx2	87	keygen	pqcrypto-avx2	54312
+STACK	nearcore-avx2	87	sign-rng	pqcrypto-avx2	131176
+STACK	nearcore-avx2	87	verify	pqcrypto-avx2	38056
+STACK	nearcore-avx2	87	keygen	pqcrypto-clean	115656
+STACK	nearcore-avx2	87	sign-rng	pqcrypto-clean	132344
+STACK	nearcore-avx2	87	verify	pqcrypto-clean	93224
+STACK	nearcore-avx2	87	keygen	aws-lc-rs	89088
+STACK	nearcore-avx2	87	sign-rng	aws-lc-rs	124160
+STACK	nearcore-avx2	87	verify	aws-lc-rs	76032
+STACK	nearcore-avx2	87	build-vk	ours+verifying-key	167848
+STACK	nearcore-avx2	87	build-sk	ours+signing-key	197800
+STACK	nearcore-avx2	87	verify	ours+prepared-vk	44984
+STACK	nearcore-avx2	87	sign-det	ours+prepared-sk	100752
+# STACK DONE

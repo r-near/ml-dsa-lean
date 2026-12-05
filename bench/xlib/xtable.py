@@ -4,13 +4,22 @@
 Usage: xtable.py time DIR VARIANT [SET...]     comparison and extras tables for one variant (sets default 44 65 87)
        xtable.py doc DIR VARIANT SET           the BENCHMARKS.md tables: µs and ratio for SET, ratios for all sets
        xtable.py stack DIR VARIANT             peak stack per operation, KB
+       xtable.py control DIR VARIANT           the aws-lc-rs control and the number of dropped cell-passes
        xtable.py check DIR VARIANT...          every out-*.tsv has INTEROP OK and TIME DONE; prints XTABLE CHECK OK
 
 Statistic per cell (set, operation, implementation): each pass gives one median over its rounds. A pass is dropped for a
-cell when its own rounds differ by more than CLEAN (3%; 10% for sign-rng, whose rounds average a random number of attempts):
-another job disturbed it. The table shows the median over the kept passes (microseconds) and, as "x ours", the median over
-the passes of the per-pass ratio to ours (same binary, same pass, so drift between passes cancels). spread is the min-to-max
-range of the kept per-pass medians as a percentage of their median; n is the number of kept passes.
+cell when
+  - its own rounds differ by more than CLEAN (3%; 10% for sign-rng, whose rounds average a random number of attempts), or
+  - the core's hyper-thread sibling was more than SIB_MAX (5%) busy during the cell, or the core had steal time
+    (xbench's contention monitor; another job shared the core, which slows every round alike for seconds).
+The table shows the median over the kept passes (microseconds) and, as "x ours", the median over the passes of the
+per-pass ratio to ours (same binary, same pass, so drift between passes cancels). spread is the min-to-max range of the
+kept per-pass medians as a percentage of their median; n is the number of kept passes.
+
+Acceptance (as in bench/results/2026-12-03-zeroize-fix): a cell is resolved only with at least MIN_PASSES (3) kept passes
+and a spread of at most SPREAD_MAX (3%; 5% for sign-rng). The control is aws-lc-rs keygen and verify: the same C code in
+every variant and pass, so their spread is the noise floor of the run (`control` prints it). Unresolved cells print as
+"not resolved".
 """
 import os
 import re
@@ -19,11 +28,15 @@ import sys
 from pathlib import Path
 
 CLEAN = {"sign-rng": 0.10}
+SIB_MAX = 5.0
+MIN_PASSES = 3
+SPREAD_MAX = {"sign-rng": 5.0}
 MAIN = ["ours", "rustcrypto", "fips204", "libcrux-portable", "libcrux-avx2", "libcrux-neon", "pqcrypto-clean",
-        "pqcrypto-avx2", "pqcrypto-aarch64", "liboqs-ref", "liboqs-avx2", "mldsa-native-portable", "mldsa-native-avx2",
+        "pqcrypto-avx2", "pqcrypto-aarch64", "liboqs-ref", "liboqs-avx2", "mldsa-native-portable", "mldsa-native-avx2", "mldsa-native-neon",
         "aws-lc-rs"]
 EXTRA = ["ours+prepared-vk", "ours+verifying-key", "ours+prepared-sk", "ours+signing-key", "rustcrypto+cached-vk",
-         "rustcrypto+cached-sk", "rustcrypto+seed-only", "fips204+cached-vk", "fips204+cached-sk", "aws-lc-rs+cached-sk",
+         "rustcrypto+cached-sk", "rustcrypto+seed-only", "fips204+cached-vk", "fips204+cached-sk", "aws-lc-rs+key-pair",
+         "aws-lc-rs+cached-sk",
          "aws-lc-rs+no-sk-export"]
 # XT_NOFILTER=1 keeps every pass (for runs on a loaded machine, whose tables are then only a check that the harness runs).
 NOFILTER = os.environ.get("XT_NOFILTER") == "1"
@@ -46,7 +59,10 @@ def load(d, variant):
                 continue
             st, op, imp = int(f[2]), f[3], f[4]
             med, lo, hi = float(f[5]), float(f[7]), float(f[8])
-            clean = NOFILTER or (hi - lo) / lo <= CLEAN.get(op, 0.03)
+            sib = float(f[16]) if len(f) > 16 and f[16] != "NaN" else 0.0
+            steal = int(f[17]) if len(f) > 17 else 0
+            quiet = sib == sib and sib <= SIB_MAX and steal == 0
+            clean = NOFILTER or ((hi - lo) / lo <= CLEAN.get(op, 0.03) and quiet)
             cells.setdefault((st, op, imp), {})[k] = (med / 1000, clean)
     return cells
 
@@ -70,12 +86,18 @@ def stat(cells, key, ref=None):
     return (med, ratio, spread, len(kept))
 
 
-def fmt(s, with_ratio=True):
+def resolved(s, op):
+    return s is not None and s[0] != "n/a" and s[3] >= MIN_PASSES and s[2] <= SPREAD_MAX.get(op, 3.0)
+
+
+def fmt(s, with_ratio=True, op=None):
     if s is None:
         return "–"
     med, ratio, spread, n = s
     if med == "n/a":
-        return "n/a (no clean pass)"
+        return "not resolved (no clean pass)"
+    if op is not None and not resolved(s, op):
+        return f"not resolved ({n} pass{'' if n == 1 else 'es'}, spread {spread:.1f}%)"
     out = f"{med:.1f}" if med < 1000 else f"{med:.0f}"
     if with_ratio and ratio is not None:
         out += f" ({ratio:.2f}×)"
@@ -96,7 +118,7 @@ def time_tables(d, variant, sets):
                 if s and s[2] is not None:
                     spreads.append(s[2])
                     ns.append(s[3])
-                row.append(fmt(s, imp != "ours"))
+                row.append(fmt(s, imp != "ours", op))
             sp = f"{max(spreads):.1f}%" if spreads else "–"
             n = f"{min(ns)}" if ns else "0"
             print(f"| {imp} | " + " | ".join(row) + f" | {sp} | {n} |")
@@ -109,8 +131,9 @@ def time_tables(d, variant, sets):
                     continue
                 ref = (st, REF_OP.get(op, op), "ours")
                 s = stat(cells, key, ref)
-                if s[0] == "n/a":
-                    rows.append(f"| {imp} | {op} | n/a | | | |")
+                if s[0] == "n/a" or not resolved(s, op):
+                    why = "no clean pass" if s[0] == "n/a" else f"{s[3]} pass{'' if s[3] == 1 else 'es'}, spread {s[2]:.1f}%"
+                    rows.append(f"| {imp} | {op} | not resolved ({why}) | | | |")
                     continue
                 ratio = f"{s[1]:.2f}×" if s[1] is not None else "–"
                 rows.append(f"| {imp} | {op} | {s[0]:.1f} | {ratio} (one-shot ours {REF_OP.get(op, op)}) | {s[2]:.1f}% | {s[3]} |")
@@ -140,12 +163,12 @@ def doc_tables(d, variant, main_set):
         s, mark = sign_stat(cells, main_set, imp)
         v = stat(cells, (main_set, "verify", imp), (main_set, "verify", "ours"))
         sp = max([x[2] for x in (k, s, v) if x and x[2] is not None] or [float("nan")])
-        cols = [fmt(x, imp != "ours") for x in (k, s, v)]
+        cols = [fmt(x, imp != "ours", op) for x, op in ((k, "keygen"), (s, "sign-rng" if mark else "sign-det"), (v, "verify"))]
         cols[1] += mark
         if imp == "ours" and mark == "":
             r = stat(cells, (main_set, "sign-rng", imp))
             if r and r[0] != "n/a":
-                cols[1] += f"; fresh rnd {r[0]:.1f} †"
+                cols[1] += f"; fresh rnd {r[0]:.1f} †" if resolved(r, "sign-rng") else "; fresh rnd not resolved †"
         print(f"| {imp} | " + " | ".join(cols) + f" | {sp:.1f}% |")
     print("\n| time / ours time | keygen 44 / 65 / 87 | sign 44 / 65 / 87 | verify 44 / 65 / 87 |")
     print("|---|---|---|---|")
@@ -160,7 +183,15 @@ def doc_tables(d, variant, main_set):
                     s, mark = sign_stat(cells, st, imp)
                 else:
                     s, mark = stat(cells, (st, op, imp), (st, op, "ours")), ""
-                vals.append("–" if not s or s[1] is None else f"{s[1]:.2f}{mark.strip() and '†'}")
+                rop = "sign-rng" if mark else ("sign-det" if op == "sign" else op)
+                if not s:
+                    vals.append("–")
+                elif s[1] is None:
+                    vals.append("n/r")  # no pass where both this cell and ours were kept
+                elif not resolved(s, rop):
+                    vals.append("n/r")
+                else:
+                    vals.append(f"{s[1]:.2f}{mark.strip() and '†'}")
             cols.append(" / ".join(vals))
         print(f"| {imp} | " + " | ".join(cols) + " |")
 
@@ -181,13 +212,28 @@ def stack_table(d, variant):
     print("|---|---|---|---|---|")
     for imp in order:
         cols = []
-        for ops in (["keygen"], ["sign-det", "sign-hedged"], ["verify"], ["build-vk", "build-sk"]):
+        for ops in (["keygen"], ["sign-det", "sign-hedged", "sign-rng"], ["verify"], ["build-vk", "build-sk"]):
             vals = []
             for st in (44, 65, 87):
                 v = next((rows[(imp, st, op)] for op in ops if (imp, st, op) in rows), None)
                 vals.append("–" if v is None else f"{v / 1000:.1f}")
             cols.append(" / ".join(vals) if any(x != "–" for x in vals) else "–")
         print(f"| {imp} | " + " | ".join(cols) + " |")
+
+
+def control(d, variant):
+    """The aws-lc-rs control (spread of keygen and verify over the kept passes) and how many cell-passes each filter dropped."""
+    cells = load(d, variant)
+    worst = 0.0
+    for st in (44, 65, 87):
+        for op in ("keygen", "verify"):
+            s = stat(cells, (st, op, "aws-lc-rs"))
+            if s and s[0] != "n/a":
+                worst = max(worst, s[2])
+                print(f"control {variant} ML-DSA-{st} aws-lc-rs {op}: spread {s[2]:.2f}% over {s[3]} passes")
+    total = sum(len(v) for v in cells.values())
+    dropped = sum(1 for v in cells.values() for (_, ok) in v.values() if not ok)
+    print(f"control {variant}: worst {worst:.2f}%; {dropped} of {total} cell-passes dropped by the round and contention filters")
 
 
 def check(d, variants):
@@ -214,6 +260,8 @@ def main(a):
         doc_tables(a[2], a[3], int(a[4]))
     elif len(a) == 4 and a[1] == "stack":
         stack_table(a[2], a[3])
+    elif len(a) == 4 and a[1] == "control":
+        control(a[2], a[3])
     elif len(a) >= 4 and a[1] == "check":
         return check(a[2], a[3:])
     else:
