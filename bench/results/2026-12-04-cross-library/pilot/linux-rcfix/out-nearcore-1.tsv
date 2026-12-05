@@ -1,0 +1,59 @@
+# xbench label: nearcore
+# build: profile=nearcore opt-level=3 target=x86_64-unknown-linux-gnu rustflags='-Ctarget-feature=+sse2,+ssse3,+sse4.1,+sse4.2,+popcnt,+fma,+bmi1,+bmi2,+lzcnt,+movbe,+pclmulqdq -Cforce-unwind-tables=y' debug_assertions=false
+# rustc: rustc 1.99.1 (58cf8f9c3 2026-10-13)
+# versions: aws-lc-rs 1.18.2, aws-lc-sys 0.46.0, cc 1.13.0, cmake 0.1.58, fips204 0.5.0, libcrux-ml-dsa 0.0.11, libcrux-ml-dsa 0.0.12, ml-dsa 0.1.1 (git, crosscheck's pin), ml-dsa 0.1.2, ml-dsa-lean 0.2.2, oqs-sys 0.11.0+liboqs-0.13.0, pqcrypto-mldsa 0.1.2
+# cpu: AMD EPYC 9B14 (reported 2599.994 MHz)
+# cpus_allowed: 6
+# running on cpu: 6
+# loadavg: 2.45 5.71 13.41 3/910 2276935
+# steal jiffies: 0 of 530455447
+# measured core clock: 3.41 GHz (dependent add chain)
+# avx2: true
+# backends picked at run time: libcrux-avx2, pqcrypto-avx2, liboqs-avx2, mldsa-native avx2 yes
+# interop ML-DSA-44: 1432 checks passed; byte-identical keygen and signatures (rnd = 0 and given rnd, |ctx| 0/1/255): rustcrypto, libcrux-portable, libcrux-avx2, fips204, liboqs-avx2, mldsa-native-portable, mldsa-native-avx2, aws-lc-rs (keygen; empty ctx only); cross-verify incl. pqcrypto-avx2 and pqcrypto-clean (keys and signatures from their own RNG) and aws-lc-rs (hedged, own RNG)
+# interop ML-DSA-65: 1432 checks passed; byte-identical keygen and signatures (rnd = 0 and given rnd, |ctx| 0/1/255): rustcrypto, libcrux-portable, libcrux-avx2, fips204, liboqs-avx2, mldsa-native-portable, mldsa-native-avx2, aws-lc-rs (keygen; empty ctx only); cross-verify incl. pqcrypto-avx2 and pqcrypto-clean (keys and signatures from their own RNG) and aws-lc-rs (hedged, own RNG)
+# interop ML-DSA-87: 1432 checks passed; byte-identical keygen and signatures (rnd = 0 and given rnd, |ctx| 0/1/255): rustcrypto, libcrux-portable, libcrux-avx2, fips204, liboqs-avx2, mldsa-native-portable, mldsa-native-avx2, aws-lc-rs (keygen; empty ctx only); cross-verify incl. pqcrypto-avx2 and pqcrypto-clean (keys and signatures from their own RNG) and aws-lc-rs (hedged, own RNG)
+# INTEROP OK sets=[44, 65, 87]
+# inputs: 256 messages of 64 bytes, empty context, 64 keygen seeds, one key pair per set; rounds=5 lat_passes=1 round_secs=0.1 warm_secs=0.2 shuffle=1
+ROW	label	set	op	impl	median_ns	mean_ns	min_ns	max_ns	call_p10	call_p50	call_p90	call_p99	rounds	reps	n
+ROW	nearcore	44	sign-det	ours	261760.1	261767.7	261498.8	262027.9	108070.0	201110.0	498729.5	847211.5	5	2	256
+ROW	nearcore	44	sign-rng	ours	247800.9	247925.6	244044.7	254483.3	107250.0	217725.0	495520.0	1060061.9	5	7	256
+ROW	nearcore	44	keygen	ours	68098.9	68107.7	68068.9	68190.4	66458.0	67245.0	70850.0	75191.8	5	23	64
+ROW	nearcore	44	sign-hedged	ours	249632.6	249630.8	249482.3	249722.5	108210.0	198080.0	406105.0	850909.5	5	2	256
+ROW	nearcore	44	verify	ours	38499.5	38509.7	38456.3	38590.9	37810.0	37890.0	38735.0	46554.0	5	11	256
+ROW	nearcore	44	keygen	rustcrypto+seed-only	199441.6	199417.9	199331.9	199490.3	196002.0	197115.0	205088.0	210287.6	5	8	64
+ROW	nearcore	44	verify	rustcrypto+cached-vk	88841.3	88864.5	88811.4	88957.2	87420.0	87640.0	93035.0	96574.5	5	5	256
+ROW	nearcore	44	sign-hedged	rustcrypto+cached-sk	699634.5	699588.4	699241.7	699831.5	216900.0	512380.0	1245770.0	2758613.5	5	1	256
+ROW	nearcore	44	keygen	rustcrypto	222417.3	222481.7	222305.1	222711.1	218879.0	220225.0	228474.3	241966.7	5	8	64
+ROW	nearcore	44	sign-det	rustcrypto	837314.6	837222.4	836790.6	837461.0	311115.0	611840.0	1636865.0	2865573.5	5	1	256
+ROW	nearcore	44	verify	rustcrypto	147068.0	147061.0	147000.1	147124.8	144519.5	145024.5	152864.5	154747.5	5	3	256
+ROW	nearcore	44	sign-det	rustcrypto+cached-sk	742013.4	742001.2	741815.4	742218.2	214640.0	515965.0	1547315.0	2765232.0	5	1	256
+ROW	nearcore	44	sign-hedged	rustcrypto	794557.9	794314.8	793594.3	795044.9	310850.0	610320.0	1340965.0	2864661.5	5	1	256
+ROW	nearcore	65	verify	ours	57782.6	57897.1	57742.5	58392.0	56770.0	56865.0	60935.0	67413.5	5	7	256
+ROW	nearcore	65	sign-det	ours	416257.7	416227.9	416004.4	416351.9	169375.0	342345.0	729645.0	1388151.5	5	1	256
+ROW	nearcore	65	sign-rng	ours	415957.3	415568.9	406819.1	424947.7	169395.0	339910.0	769835.0	1194406.0	5	4	256
+ROW	nearcore	65	sign-hedged	ours	404340.6	404301.6	404181.2	404393.2	170060.0	293810.0	761620.0	1410689.5	5	1	256
+ROW	nearcore	65	keygen	ours	146915.2	146900.8	146817.2	146992.8	144018.0	144885.0	152724.0	158911.2	5	11	64
+ROW	nearcore	65	sign-hedged	rustcrypto	1293927.5	1294682.7	1293493.0	1298486.3	462230.0	887555.0	2578710.0	4883286.5	5	1	256
+ROW	nearcore	65	verify	rustcrypto	222834.9	222890.4	222792.1	223063.1	219430.0	220890.0	228360.0	235665.5	5	2	256
+ROW	nearcore	65	keygen	rustcrypto	342449.1	342504.7	342158.9	342853.5	337390.0	342215.0	346650.0	352586.6	5	5	64
+ROW	nearcore	65	verify	rustcrypto+cached-vk	125072.7	125073.0	125034.5	125120.9	123050.0	123420.0	131280.0	133554.0	5	4	256
+ROW	nearcore	65	sign-hedged	rustcrypto+cached-sk	1141720.7	1141628.9	1141322.7	1141855.3	308785.0	734375.0	2424965.0	4733664.5	5	1	256
+ROW	nearcore	65	sign-det	rustcrypto	1335488.5	1335361.2	1333906.1	1336069.0	458360.0	1085780.0	2455985.0	4767808.5	5	1	256
+ROW	nearcore	65	keygen	rustcrypto+seed-only	310609.8	310565.3	310328.7	310675.1	305670.0	310735.0	314946.0	327708.6	5	6	64
+ROW	nearcore	65	sign-det	rustcrypto+cached-sk	1184031.5	1184079.1	1183734.9	1184644.3	307025.0	936020.0	2412545.0	4610300.5	5	1	256
+ROW	nearcore	87	verify	ours	94742.5	94747.2	94702.4	94802.0	93200.0	93360.0	99985.0	103105.5	5	5	256
+ROW	nearcore	87	sign-hedged	ours	477568.5	477749.1	477498.3	478160.9	264240.0	356940.0	779530.0	1475900.5	5	1	256
+ROW	nearcore	87	sign-det	ours	528792.1	528858.9	528727.7	529049.9	267960.0	436515.0	856380.0	1741822.0	5	1	256
+ROW	nearcore	87	sign-rng	ours	505161.6	506964.2	491802.1	521880.5	261320.0	425975.0	914480.0	1328260.5	5	3	256
+ROW	nearcore	87	keygen	ours	191423.5	191411.4	191332.7	191469.0	188080.0	189320.0	197722.0	202606.6	5	9	64
+ROW	nearcore	87	sign-hedged	rustcrypto	1391079.3	1391294.2	1390819.7	1391950.0	653570.0	954835.0	2424160.0	4885964.5	5	1	256
+ROW	nearcore	87	keygen	rustcrypto	497996.1	498039.3	497740.4	498414.6	490965.0	497345.0	505800.0	513180.1	5	4	64
+ROW	nearcore	87	sign-det	rustcrypto	1568200.7	1568424.0	1567953.4	1569528.4	657190.0	1244560.0	2711090.0	5825632.0	5	1	256
+ROW	nearcore	87	sign-hedged	rustcrypto+cached-sk	1161100.3	1161121.0	1160917.2	1161344.4	419780.0	724795.0	2199050.0	4656962.5	5	1	256
+ROW	nearcore	87	verify	rustcrypto	341007.1	341001.8	340889.5	341085.9	336065.0	339420.0	348945.0	353940.5	5	2	256
+ROW	nearcore	87	verify	rustcrypto+cached-vk	178289.3	178308.3	178242.0	178410.8	175680.0	176150.0	184540.0	186982.5	5	3	256
+ROW	nearcore	87	sign-det	rustcrypto+cached-sk	1339265.1	1339289.7	1339166.4	1339561.5	423590.0	1013075.0	2482125.0	5612194.0	5	1	256
+ROW	nearcore	87	keygen	rustcrypto+seed-only	452359.8	452418.2	452072.7	452830.7	446216.0	450870.0	459901.0	461431.1	5	4	64
+# loadavg at end: 2.82 5.18 12.70
+# TIME DONE

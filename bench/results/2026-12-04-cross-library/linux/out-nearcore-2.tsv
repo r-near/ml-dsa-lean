@@ -1,0 +1,388 @@
+# xbench label: nearcore
+# build: profile=nearcore opt-level=3 target=x86_64-unknown-linux-gnu rustflags='-Ctarget-feature=+sse2,+ssse3,+sse4.1,+sse4.2,+popcnt,+fma,+bmi1,+bmi2,+lzcnt,+movbe,+pclmulqdq -Cforce-unwind-tables=y' debug_assertions=false
+# rustc: rustc 1.99.1 (58cf8f9c3 2026-10-13)
+# versions: aws-lc-rs 1.19.0, aws-lc-sys 0.47.0, cc 1.13.0, cmake 0.1.58, fips204 0.5.0, libcrux-ml-dsa 0.0.12, ml-dsa 0.1.2, ml-dsa-lean 0.3.0, oqs-sys 0.11.0+liboqs-0.13.0, pqcrypto-mldsa 0.1.2, mldsa-native 2.1.0 (vendored)
+# cpu: AMD EPYC 9B14 (reported 2599.994 MHz)
+# cpus_allowed: 12
+# running on cpu: 12
+# loadavg: 5.33 5.26 5.72 6/1962 2452426
+# steal jiffies: 0 of 821569254
+# measured core clock: 3.40 GHz (dependent add chain)
+# avx2: true
+# backends picked at run time: libcrux-avx2, pqcrypto-avx2, liboqs-avx2, mldsa-native portable + avx2
+# interop ML-DSA-44: 1432 checks passed; byte-identical keygen and signatures (rnd = 0 and given rnd, |ctx| 0/1/255): rustcrypto, libcrux-portable, libcrux-avx2, fips204, liboqs-avx2, mldsa-native-portable, mldsa-native-avx2, aws-lc-rs (keygen; empty ctx only); cross-verify incl. pqcrypto-avx2 and pqcrypto-clean (keys and signatures from their own RNG) and aws-lc-rs (hedged, own RNG)
+# interop ML-DSA-65: 1432 checks passed; byte-identical keygen and signatures (rnd = 0 and given rnd, |ctx| 0/1/255): rustcrypto, libcrux-portable, libcrux-avx2, fips204, liboqs-avx2, mldsa-native-portable, mldsa-native-avx2, aws-lc-rs (keygen; empty ctx only); cross-verify incl. pqcrypto-avx2 and pqcrypto-clean (keys and signatures from their own RNG) and aws-lc-rs (hedged, own RNG)
+# interop ML-DSA-87: 1432 checks passed; byte-identical keygen and signatures (rnd = 0 and given rnd, |ctx| 0/1/255): rustcrypto, libcrux-portable, libcrux-avx2, fips204, liboqs-avx2, mldsa-native-portable, mldsa-native-avx2, aws-lc-rs (keygen; empty ctx only); cross-verify incl. pqcrypto-avx2 and pqcrypto-clean (keys and signatures from their own RNG) and aws-lc-rs (hedged, own RNG)
+# INTEROP OK sets=[44, 65, 87]
+# xbench label: nearcore
+# build: profile=nearcore opt-level=3 target=x86_64-unknown-linux-gnu rustflags='-Ctarget-feature=+sse2,+ssse3,+sse4.1,+sse4.2,+popcnt,+fma,+bmi1,+bmi2,+lzcnt,+movbe,+pclmulqdq -Cforce-unwind-tables=y' debug_assertions=false
+# rustc: rustc 1.99.1 (58cf8f9c3 2026-10-13)
+# versions: aws-lc-rs 1.19.0, aws-lc-sys 0.47.0, cc 1.13.0, cmake 0.1.58, fips204 0.5.0, libcrux-ml-dsa 0.0.12, ml-dsa 0.1.2, ml-dsa-lean 0.3.0, oqs-sys 0.11.0+liboqs-0.13.0, pqcrypto-mldsa 0.1.2, mldsa-native 2.1.0 (vendored)
+# cpu: AMD EPYC 9B14 (reported 2599.994 MHz)
+# cpus_allowed: 12
+# running on cpu: 12
+# loadavg: 5.33 5.26 5.72 3/953 2452987
+# steal jiffies: 0 of 821592751
+# measured core clock: 3.40 GHz (dependent add chain)
+# avx2: true
+# backends picked at run time: libcrux-avx2, pqcrypto-avx2, liboqs-avx2, mldsa-native portable + avx2
+# no interop gate in this process
+# inputs: 256 messages of 64 bytes, empty context, 64 keygen seeds, one key pair per set; rounds=7 lat_passes=1 round_secs=0.12 warm_secs=0.3 shuffle=2
+# contention monitor: cpu 12, hyper-thread sibling 42
+ROW	label	set	op	impl	median_ns	mean_ns	min_ns	max_ns	call_p10	call_p50	call_p90	call_p99	rounds	reps	n	sibling_busy_pct	steal_jiffies
+ROW	nearcore	44	sign-hedged	mldsa-native-avx2	62229.8	62224.3	62194.0	62246.9	28920.0	50115.0	100680.0	201147.5	7	8	256	0.0	0
+ROW	nearcore	44	sign-det	mldsa-native-avx2	65349.8	65345.8	65332.5	65353.8	28925.0	51180.0	126860.0	205617.0	7	8	256	0.0	0
+ROW	nearcore	44	verify	mldsa-native-avx2	21181.9	21182.5	21171.7	21189.7	20840.0	20890.0	20995.0	30573.5	7	23	256	0.0	0
+ROW	nearcore	44	keygen	mldsa-native-avx2	20180.1	20179.8	20168.3	20190.1	19893.0	19995.0	20077.0	24942.6	7	93	64	0.0	0
+ROW	nearcore	65	verify	mldsa-native-avx2	34706.0	34704.9	34678.5	34723.2	34190.0	34260.0	34510.0	41834.0	7	14	256	0.0	0
+ROW	nearcore	65	sign-det	mldsa-native-avx2	97141.5	97119.3	96984.0	97169.9	43310.0	78830.0	167815.0	312137.5	7	5	256	0.0	0
+ROW	nearcore	65	keygen	mldsa-native-avx2	34650.1	34658.8	34584.3	34756.2	34106.0	34195.0	34697.0	43387.7	7	54	64	0.0	0
+ROW	nearcore	65	sign-hedged	mldsa-native-avx2	94548.4	94567.8	94487.5	94667.9	43390.0	70230.0	174210.0	310678.0	7	5	256	0.0	0
+ROW	nearcore	87	verify	mldsa-native-avx2	53956.2	53952.0	53924.3	53980.7	53115.0	53220.0	56750.0	62577.0	7	9	256	0.0	0
+ROW	nearcore	87	keygen	mldsa-native-avx2	55376.9	55380.1	55359.7	55402.2	54308.0	54685.5	58205.0	63207.0	7	34	64	0.0	0
+ROW	nearcore	87	sign-det	mldsa-native-avx2	121761.2	121754.8	121687.4	121826.5	67460.0	103745.0	189290.0	374483.0	7	4	256	0.0	0
+ROW	nearcore	87	sign-hedged	mldsa-native-avx2	111287.5	111432.3	111097.3	112118.3	67560.0	91150.0	178855.0	311128.5	7	5	256	0.0	0
+# loadavg at end: 4.67 5.11 5.66
+# TIME DONE
+# xbench label: nearcore
+# build: profile=nearcore opt-level=3 target=x86_64-unknown-linux-gnu rustflags='-Ctarget-feature=+sse2,+ssse3,+sse4.1,+sse4.2,+popcnt,+fma,+bmi1,+bmi2,+lzcnt,+movbe,+pclmulqdq -Cforce-unwind-tables=y' debug_assertions=false
+# rustc: rustc 1.99.1 (58cf8f9c3 2026-10-13)
+# versions: aws-lc-rs 1.19.0, aws-lc-sys 0.47.0, cc 1.13.0, cmake 0.1.58, fips204 0.5.0, libcrux-ml-dsa 0.0.12, ml-dsa 0.1.2, ml-dsa-lean 0.3.0, oqs-sys 0.11.0+liboqs-0.13.0, pqcrypto-mldsa 0.1.2, mldsa-native 2.1.0 (vendored)
+# cpu: AMD EPYC 9B14 (reported 2599.994 MHz)
+# cpus_allowed: 12
+# running on cpu: 12
+# loadavg: 4.67 5.11 5.66 3/940 2453144
+# steal jiffies: 0 of 821699655
+# measured core clock: 3.40 GHz (dependent add chain)
+# avx2: true
+# backends picked at run time: libcrux-avx2, pqcrypto-avx2, liboqs-avx2, mldsa-native portable + avx2
+# no interop gate in this process
+# inputs: 256 messages of 64 bytes, empty context, 64 keygen seeds, one key pair per set; rounds=7 lat_passes=1 round_secs=0.12 warm_secs=0.3 shuffle=2
+# contention monitor: cpu 12, hyper-thread sibling 42
+ROW	label	set	op	impl	median_ns	mean_ns	min_ns	max_ns	call_p10	call_p50	call_p90	call_p99	rounds	reps	n	sibling_busy_pct	steal_jiffies
+ROW	nearcore	44	sign-rng	aws-lc-rs+cached-sk	81685.4	81776.5	80896.3	83426.3	34195.0	70410.0	159185.0	259541.5	7	23	256	0.0	0
+ROW	nearcore	44	keygen	aws-lc-rs+no-sk-export	24233.6	24231.7	24206.1	24251.3	23147.0	24000.0	24090.0	29935.9	7	77	64	0.0	0
+ROW	nearcore	44	build-sk	aws-lc-rs+key-pair	18897.8	18899.6	18886.2	18912.2	18570.0	18610.0	18735.0	26352.0	7	25	256	0.0	0
+ROW	nearcore	44	sign-rng	aws-lc-rs	101996.0	101653.7	100736.4	102374.2	53085.0	92755.0	182680.0	274134.5	7	18	256	0.0	0
+ROW	nearcore	44	keygen	aws-lc-rs	24828.9	24828.3	24814.7	24838.9	23788.0	24635.0	24898.0	32168.8	7	76	64	0.0	0
+ROW	nearcore	44	verify	aws-lc-rs	22467.7	22466.5	22450.2	22484.1	22080.0	22135.0	22305.0	31290.0	7	21	256	0.0	0
+ROW	nearcore	65	verify	aws-lc-rs	36475.1	36499.7	36424.1	36667.0	35830.0	35910.0	36645.0	46133.5	7	13	256	0.0	0
+ROW	nearcore	65	sign-rng	aws-lc-rs	153718.7	153396.6	152344.1	154661.7	82705.0	126365.0	264655.0	368593.5	7	12	256	0.0	0
+ROW	nearcore	65	keygen	aws-lc-rs+no-sk-export	41722.3	41736.5	41687.7	41796.0	41023.0	41090.0	42376.0	49597.3	7	45	64	0.9	0
+ROW	nearcore	65	build-sk	aws-lc-rs+key-pair	32549.2	32557.2	32537.2	32595.6	32020.0	32070.0	32235.0	41495.5	7	15	256	0.0	0
+ROW	nearcore	65	keygen	aws-lc-rs	42115.5	42121.5	42070.1	42232.8	41350.0	41430.0	41520.0	52560.0	7	45	64	0.0	0
+ROW	nearcore	65	sign-rng	aws-lc-rs+cached-sk	121322.3	121915.2	118573.7	126484.9	49295.0	83545.0	200400.0	333591.0	7	16	256	2.1	0
+ROW	nearcore	87	verify	aws-lc-rs	56823.6	56824.8	56792.5	56859.1	55715.0	55870.0	59900.0	66817.5	7	9	256	0.0	0
+ROW	nearcore	87	keygen	aws-lc-rs+no-sk-export	63981.9	63946.0	63855.0	64014.6	61827.0	63020.0	67256.0	79353.2	7	30	64	0.0	0
+ROW	nearcore	87	keygen	aws-lc-rs	65133.0	65128.0	65090.9	65158.1	63194.0	64270.0	68175.0	74610.9	7	29	64	0.0	0
+ROW	nearcore	87	build-sk	aws-lc-rs+key-pair	54435.7	54436.9	54377.6	54553.3	53420.0	53490.0	57495.0	64495.0	7	9	256	0.0	0
+ROW	nearcore	87	sign-rng	aws-lc-rs+cached-sk	151433.8	151139.1	148589.9	152531.2	77540.0	115045.0	246075.0	444732.0	7	13	256	0.0	0
+ROW	nearcore	87	sign-rng	aws-lc-rs	205004.6	204728.3	201988.0	206995.6	130920.0	180390.0	278925.0	495546.0	7	10	256	0.0	0
+# loadavg at end: 3.85 4.84 5.55
+# TIME DONE
+# xbench label: nearcore
+# build: profile=nearcore opt-level=3 target=x86_64-unknown-linux-gnu rustflags='-Ctarget-feature=+sse2,+ssse3,+sse4.1,+sse4.2,+popcnt,+fma,+bmi1,+bmi2,+lzcnt,+movbe,+pclmulqdq -Cforce-unwind-tables=y' debug_assertions=false
+# rustc: rustc 1.99.1 (58cf8f9c3 2026-10-13)
+# versions: aws-lc-rs 1.19.0, aws-lc-sys 0.47.0, cc 1.13.0, cmake 0.1.58, fips204 0.5.0, libcrux-ml-dsa 0.0.12, ml-dsa 0.1.2, ml-dsa-lean 0.3.0, oqs-sys 0.11.0+liboqs-0.13.0, pqcrypto-mldsa 0.1.2, mldsa-native 2.1.0 (vendored)
+# cpu: AMD EPYC 9B14 (reported 2599.994 MHz)
+# cpus_allowed: 12
+# running on cpu: 12
+# loadavg: 3.85 4.84 5.55 4/1014 2454244
+# steal jiffies: 0 of 821941219
+# measured core clock: 3.40 GHz (dependent add chain)
+# avx2: true
+# backends picked at run time: libcrux-avx2, pqcrypto-avx2, liboqs-avx2, mldsa-native portable + avx2
+# no interop gate in this process
+# inputs: 256 messages of 64 bytes, empty context, 64 keygen seeds, one key pair per set; rounds=7 lat_passes=1 round_secs=0.12 warm_secs=0.3 shuffle=2
+# contention monitor: cpu 12, hyper-thread sibling 42
+ROW	label	set	op	impl	median_ns	mean_ns	min_ns	max_ns	call_p10	call_p50	call_p90	call_p99	rounds	reps	n	sibling_busy_pct	steal_jiffies
+ROW	nearcore	44	verify	libcrux-avx2	25707.2	25775.5	25692.3	26025.1	25230.0	25280.0	25570.0	36547.0	7	19	256	0.8	0
+ROW	nearcore	44	keygen	libcrux-avx2	22834.9	22831.8	22823.1	22836.6	22443.0	22575.0	22657.0	29100.0	7	83	64	0.0	0
+ROW	nearcore	44	sign-det	libcrux-avx2	82989.7	83008.6	82952.1	83109.7	34035.0	60915.0	162505.0	267013.0	7	6	256	0.0	0
+ROW	nearcore	44	sign-hedged	libcrux-avx2	79107.8	79262.6	79009.5	80323.4	34000.0	62120.0	128070.0	264996.0	7	6	256	0.0	0
+ROW	nearcore	65	keygen	libcrux-avx2	40763.4	40748.5	40701.7	40774.1	39980.0	40135.0	40407.0	53423.4	7	46	64	0.0	0
+ROW	nearcore	65	verify	libcrux-avx2	41118.5	41133.4	41095.6	41220.7	40390.0	40500.0	41470.0	51822.0	7	12	256	0.0	0
+ROW	nearcore	65	sign-det	libcrux-avx2	125947.2	125926.4	125866.4	125971.4	51885.0	103785.0	221120.0	410753.0	7	4	256	0.0	0
+ROW	nearcore	65	sign-hedged	libcrux-avx2	122294.2	122324.8	122184.2	122438.3	51900.0	89335.0	225595.0	427551.5	7	4	256	0.0	0
+ROW	nearcore	87	keygen	libcrux-avx2	72216.5	74170.2	64456.2	83833.8	62508.0	63015.0	66771.0	71647.6	7	21	64	43.4	0
+ROW	nearcore	87	verify	libcrux-avx2	64869.2	65220.2	64786.0	66082.1	63720.0	63860.0	67845.0	73102.0	7	8	256	0.0	0
+ROW	nearcore	87	sign-hedged	libcrux-avx2	148125.7	148143.1	148073.1	148287.7	81645.0	111480.0	249725.0	465364.0	7	4	256	0.0	0
+ROW	nearcore	87	sign-det	libcrux-avx2	163798.4	163791.2	163671.7	163855.0	81765.0	133015.0	261700.0	546061.5	7	3	256	0.0	0
+# loadavg at end: 4.71 4.97 5.57
+# TIME DONE
+# xbench label: nearcore
+# build: profile=nearcore opt-level=3 target=x86_64-unknown-linux-gnu rustflags='-Ctarget-feature=+sse2,+ssse3,+sse4.1,+sse4.2,+popcnt,+fma,+bmi1,+bmi2,+lzcnt,+movbe,+pclmulqdq -Cforce-unwind-tables=y' debug_assertions=false
+# rustc: rustc 1.99.1 (58cf8f9c3 2026-10-13)
+# versions: aws-lc-rs 1.19.0, aws-lc-sys 0.47.0, cc 1.13.0, cmake 0.1.58, fips204 0.5.0, libcrux-ml-dsa 0.0.12, ml-dsa 0.1.2, ml-dsa-lean 0.3.0, oqs-sys 0.11.0+liboqs-0.13.0, pqcrypto-mldsa 0.1.2, mldsa-native 2.1.0 (vendored)
+# cpu: AMD EPYC 9B14 (reported 2599.994 MHz)
+# cpus_allowed: 12
+# running on cpu: 12
+# loadavg: 4.71 4.97 5.57 4/1106 2457907
+# steal jiffies: 0 of 822048851
+# measured core clock: 3.40 GHz (dependent add chain)
+# avx2: true
+# backends picked at run time: libcrux-avx2, pqcrypto-avx2, liboqs-avx2, mldsa-native portable + avx2
+# no interop gate in this process
+# inputs: 256 messages of 64 bytes, empty context, 64 keygen seeds, one key pair per set; rounds=7 lat_passes=1 round_secs=0.12 warm_secs=0.3 shuffle=2
+# contention monitor: cpu 12, hyper-thread sibling 42
+ROW	label	set	op	impl	median_ns	mean_ns	min_ns	max_ns	call_p10	call_p50	call_p90	call_p99	rounds	reps	n	sibling_busy_pct	steal_jiffies
+ROW	nearcore	44	verify	fips204	113247.7	113305.2	113126.1	113752.9	111145.0	112255.0	149090.0	169923.0	7	5	256	0.7	0
+ROW	nearcore	44	verify	fips204+cached-vk	93838.6	93839.4	93771.6	93955.5	91950.0	92365.0	98140.0	108562.5	7	5	256	0.0	0
+ROW	nearcore	44	sign-hedged	fips204	518453.0	518570.0	517580.3	520075.0	210860.0	399480.0	865275.0	1827794.0	7	1	256	0.0	0
+ROW	nearcore	44	sign-det	fips204+cached-sk	511075.5	510452.7	504085.7	517674.8	172405.0	366320.0	1004940.0	1773034.5	7	1	256	0.6	0
+ROW	nearcore	44	sign-hedged	fips204+cached-sk	477338.9	477408.7	477087.6	477782.2	171730.0	367080.0	822190.0	1774028.5	7	1	256	0.0	0
+ROW	nearcore	44	sign-det	fips204	545669.1	545619.7	545132.1	545932.6	211040.0	406160.0	1045990.0	1816409.0	7	1	256	0.0	0
+ROW	nearcore	44	keygen	fips204	195206.7	194465.8	192718.1	196239.1	189339.0	190520.0	200050.0	207131.9	7	10	64	0.8	0
+ROW	nearcore	65	keygen	fips204	313538.6	313608.5	312920.0	315167.0	307446.0	309570.0	322271.0	328191.2	7	6	64	0.0	0
+ROW	nearcore	65	sign-det	fips204	865506.9	872266.2	864787.7	896021.3	319740.0	704850.0	1564925.0	3008852.0	7	1	256	1.2	0
+ROW	nearcore	65	sign-det	fips204+cached-sk	827373.7	827483.9	817850.2	837412.6	263660.0	653514.5	1569710.0	2956832.5	7	1	256	4.3	0
+ROW	nearcore	65	verify	fips204	179788.6	180010.2	179369.5	180804.3	176200.0	177350.0	252670.0	293655.5	7	3	256	0.7	0
+ROW	nearcore	65	sign-hedged	fips204	839834.9	840580.0	839705.9	843388.4	322590.0	589055.0	1633010.0	3075070.5	7	1	256	5.4	0
+ROW	nearcore	65	sign-hedged	fips204+cached-sk	785209.3	785322.6	785055.0	785816.3	263720.0	536170.0	1581655.0	3021834.5	7	1	256	0.0	0
+ROW	nearcore	65	verify	fips204+cached-vk	149451.9	149450.6	149417.9	149509.9	146695.0	147380.0	156355.0	162451.0	7	4	256	0.0	0
+ROW	nearcore	87	verify	fips204	289317.1	289369.0	289182.7	289646.2	284255.0	286010.0	298400.0	309419.5	7	2	256	0.0	0
+ROW	nearcore	87	keygen	fips204	490072.3	480530.9	441244.2	515442.1	435372.0	449335.0	520332.0	632980.0	7	5	64	6.3	0
+ROW	nearcore	87	sign-hedged	fips204+cached-sk	939243.2	947378.4	896968.4	1041539.8	389785.0	597535.0	1680470.0	3063336.0	7	1	256	14.0	0
+ROW	nearcore	87	sign-det	fips204	1071743.5	1089182.3	1060375.0	1137111.8	477700.0	845085.0	1829410.0	3855497.5	7	1	256	7.8	0
+ROW	nearcore	87	sign-det	fips204+cached-sk	984139.0	987641.6	977785.9	1013285.5	394160.0	766845.0	1698350.0	3649270.5	7	1	256	2.9	0
+ROW	nearcore	87	sign-hedged	fips204	934490.1	934620.3	934337.2	935121.9	466115.0	666220.0	1589630.0	3129663.4	7	1	256	0.0	0
+ROW	nearcore	87	verify	fips204+cached-vk	246585.3	246610.7	246349.3	246934.8	241840.0	243310.0	256930.0	264946.0	7	2	256	0.0	0
+# loadavg at end: 7.45 5.65 5.77
+# TIME DONE
+# xbench label: nearcore
+# build: profile=nearcore opt-level=3 target=x86_64-unknown-linux-gnu rustflags='-Ctarget-feature=+sse2,+ssse3,+sse4.1,+sse4.2,+popcnt,+fma,+bmi1,+bmi2,+lzcnt,+movbe,+pclmulqdq -Cforce-unwind-tables=y' debug_assertions=false
+# rustc: rustc 1.99.1 (58cf8f9c3 2026-10-13)
+# versions: aws-lc-rs 1.19.0, aws-lc-sys 0.47.0, cc 1.13.0, cmake 0.1.58, fips204 0.5.0, libcrux-ml-dsa 0.0.12, ml-dsa 0.1.2, ml-dsa-lean 0.3.0, oqs-sys 0.11.0+liboqs-0.13.0, pqcrypto-mldsa 0.1.2, mldsa-native 2.1.0 (vendored)
+# cpu: AMD EPYC 9B14 (reported 2599.994 MHz)
+# cpus_allowed: 12
+# running on cpu: 12
+# loadavg: 7.45 5.65 5.77 5/1181 2469388
+# steal jiffies: 0 of 822301225
+# measured core clock: 3.40 GHz (dependent add chain)
+# avx2: true
+# backends picked at run time: libcrux-avx2, pqcrypto-avx2, liboqs-avx2, mldsa-native portable + avx2
+# no interop gate in this process
+# inputs: 256 messages of 64 bytes, empty context, 64 keygen seeds, one key pair per set; rounds=7 lat_passes=1 round_secs=0.12 warm_secs=0.3 shuffle=2
+# contention monitor: cpu 12, hyper-thread sibling 42
+ROW	label	set	op	impl	median_ns	mean_ns	min_ns	max_ns	call_p10	call_p50	call_p90	call_p99	rounds	reps	n	sibling_busy_pct	steal_jiffies
+ROW	nearcore	44	verify	libcrux-portable	75685.3	75679.5	75631.9	75726.7	74290.0	74420.0	78945.0	88780.5	7	7	256	0.0	0
+ROW	nearcore	44	sign-det	libcrux-portable	322648.2	322679.6	322598.6	322877.2	119460.0	240675.0	634680.0	1096990.5	7	2	256	0.0	0
+ROW	nearcore	44	sign-hedged	libcrux-portable	306149.2	306220.8	306033.7	306601.0	119650.0	241090.0	518435.0	1093778.5	7	2	256	0.0	0
+ROW	nearcore	44	keygen	libcrux-portable	68324.9	68430.5	68269.2	68866.4	67139.0	68030.0	97169.0	121378.8	7	28	64	0.0	0
+ROW	nearcore	65	verify	libcrux-portable	127041.0	127370.0	126893.1	129114.7	124740.0	125025.0	134035.0	153806.5	7	4	256	0.0	0
+ROW	nearcore	65	keygen	libcrux-portable	134317.4	134324.4	134246.7	134428.6	131692.0	132410.0	140340.0	148521.1	7	14	64	0.0	0
+ROW	nearcore	65	sign-det	libcrux-portable	524670.7	524701.7	519084.1	532127.6	187540.0	420670.0	965535.0	1842560.0	7	1	256	1.9	0
+ROW	nearcore	65	sign-hedged	libcrux-portable	513288.4	512343.4	506732.9	516820.0	190420.0	352620.0	980710.0	1877560.5	7	1	256	1.9	0
+ROW	nearcore	87	verify	libcrux-portable	203557.4	203739.6	203318.0	204485.6	200050.0	200755.0	215080.0	229706.5	7	3	256	0.7	0
+ROW	nearcore	87	sign-det	libcrux-portable	657541.9	657029.2	644292.7	667311.2	287615.0	523185.0	1159700.0	2386413.0	7	1	256	1.6	0
+ROW	nearcore	87	sign-hedged	libcrux-portable	578657.5	579704.0	575141.5	590480.7	284935.0	413195.0	1028865.5	1932180.5	7	1	256	1.8	0
+ROW	nearcore	87	keygen	libcrux-portable	193473.2	193482.0	193292.7	193801.0	189924.0	190880.0	200289.0	213247.7	7	10	64	0.0	0
+# loadavg at end: 6.73 5.60 5.76
+# TIME DONE
+# xbench label: nearcore
+# build: profile=nearcore opt-level=3 target=x86_64-unknown-linux-gnu rustflags='-Ctarget-feature=+sse2,+ssse3,+sse4.1,+sse4.2,+popcnt,+fma,+bmi1,+bmi2,+lzcnt,+movbe,+pclmulqdq -Cforce-unwind-tables=y' debug_assertions=false
+# rustc: rustc 1.99.1 (58cf8f9c3 2026-10-13)
+# versions: aws-lc-rs 1.19.0, aws-lc-sys 0.47.0, cc 1.13.0, cmake 0.1.58, fips204 0.5.0, libcrux-ml-dsa 0.0.12, ml-dsa 0.1.2, ml-dsa-lean 0.3.0, oqs-sys 0.11.0+liboqs-0.13.0, pqcrypto-mldsa 0.1.2, mldsa-native 2.1.0 (vendored)
+# cpu: AMD EPYC 9B14 (reported 2599.994 MHz)
+# cpus_allowed: 12
+# running on cpu: 12
+# loadavg: 6.73 5.60 5.76 4/1082 2471012
+# steal jiffies: 0 of 822425695
+# measured core clock: 3.40 GHz (dependent add chain)
+# avx2: true
+# backends picked at run time: libcrux-avx2, pqcrypto-avx2, liboqs-avx2, mldsa-native portable + avx2
+# no interop gate in this process
+# inputs: 256 messages of 64 bytes, empty context, 64 keygen seeds, one key pair per set; rounds=7 lat_passes=1 round_secs=0.12 warm_secs=0.3 shuffle=2
+# contention monitor: cpu 12, hyper-thread sibling 42
+ROW	label	set	op	impl	median_ns	mean_ns	min_ns	max_ns	call_p10	call_p50	call_p90	call_p99	rounds	reps	n	sibling_busy_pct	steal_jiffies
+ROW	nearcore	44	keygen	pqcrypto-avx2	21147.5	21305.7	21116.1	22012.7	20716.0	20870.0	20970.0	30568.2	7	89	64	0.0	0
+ROW	nearcore	44	sign-rng	pqcrypto-avx2	62128.3	62001.3	61049.4	62514.5	28260.0	49030.0	122030.0	207617.5	7	32	256	0.0	0
+ROW	nearcore	44	verify	pqcrypto-avx2	22185.9	22185.9	22167.7	22207.3	21790.0	21850.0	22000.0	31817.0	7	22	256	0.0	0
+ROW	nearcore	65	keygen	pqcrypto-avx2	35801.0	35798.5	35775.9	35809.1	35153.0	35275.0	35401.0	44904.5	7	53	64	0.0	0
+ROW	nearcore	65	verify	pqcrypto-avx2	35811.5	35819.3	35805.5	35843.7	35180.0	35250.0	35430.0	46360.0	7	14	256	0.0	0
+ROW	nearcore	65	sign-rng	pqcrypto-avx2	99660.2	99685.2	98878.9	100969.7	43710.0	78380.0	185240.0	279380.5	7	19	256	0.0	0
+ROW	nearcore	87	keygen	pqcrypto-avx2	56328.2	56334.6	56266.6	56442.3	55201.0	55535.0	58250.0	67624.3	7	34	64	0.0	0
+ROW	nearcore	87	verify	pqcrypto-avx2	56011.5	56024.9	55963.7	56148.9	55060.0	55170.0	58790.0	65907.0	7	9	256	0.0	0
+ROW	nearcore	87	sign-rng	pqcrypto-avx2	116960.5	116985.6	116212.5	117516.9	66335.0	96995.0	204445.0	332817.5	7	16	256	0.0	0
+# loadavg at end: 5.93 5.51 5.72
+# TIME DONE
+# xbench label: nearcore
+# build: profile=nearcore opt-level=3 target=x86_64-unknown-linux-gnu rustflags='-Ctarget-feature=+sse2,+ssse3,+sse4.1,+sse4.2,+popcnt,+fma,+bmi1,+bmi2,+lzcnt,+movbe,+pclmulqdq -Cforce-unwind-tables=y' debug_assertions=false
+# rustc: rustc 1.99.1 (58cf8f9c3 2026-10-13)
+# versions: aws-lc-rs 1.19.0, aws-lc-sys 0.47.0, cc 1.13.0, cmake 0.1.58, fips204 0.5.0, libcrux-ml-dsa 0.0.12, ml-dsa 0.1.2, ml-dsa-lean 0.3.0, oqs-sys 0.11.0+liboqs-0.13.0, pqcrypto-mldsa 0.1.2, mldsa-native 2.1.0 (vendored)
+# cpu: AMD EPYC 9B14 (reported 2599.994 MHz)
+# cpus_allowed: 12
+# running on cpu: 12
+# loadavg: 5.93 5.51 5.72 3/1632 2473943
+# steal jiffies: 0 of 822555805
+# measured core clock: 3.40 GHz (dependent add chain)
+# avx2: true
+# backends picked at run time: libcrux-avx2, pqcrypto-avx2, liboqs-avx2, mldsa-native portable + avx2
+# no interop gate in this process
+# inputs: 256 messages of 64 bytes, empty context, 64 keygen seeds, one key pair per set; rounds=7 lat_passes=1 round_secs=0.12 warm_secs=0.3 shuffle=2
+# contention monitor: cpu 12, hyper-thread sibling 42
+ROW	label	set	op	impl	median_ns	mean_ns	min_ns	max_ns	call_p10	call_p50	call_p90	call_p99	rounds	reps	n	sibling_busy_pct	steal_jiffies
+ROW	nearcore	44	sign-hedged	mldsa-native-portable	195434.3	195430.3	195288.4	195582.6	88775.0	162580.0	323314.5	631012.0	7	3	256	0.0	0
+ROW	nearcore	44	keygen	mldsa-native-portable	51319.5	51300.9	51228.2	51361.7	49810.0	50645.0	53298.0	61059.4	7	37	64	0.0	0
+ROW	nearcore	44	sign-det	mldsa-native-portable	205941.8	205903.6	205679.7	206268.9	88730.0	163185.0	395005.0	653142.5	7	3	256	0.0	0
+ROW	nearcore	44	verify	mldsa-native-portable	55657.9	55647.9	55592.2	55682.5	54710.0	54850.0	58765.0	66168.5	7	9	256	0.0	0
+ROW	nearcore	65	verify	mldsa-native-portable	88134.1	88134.5	88066.7	88170.5	86700.0	86885.0	91655.0	97793.5	7	6	256	0.0	0
+ROW	nearcore	65	sign-det	mldsa-native-portable	305741.8	305706.5	305555.8	305860.2	130740.0	240810.0	550425.0	1020622.0	7	2	256	0.0	0
+ROW	nearcore	65	keygen	mldsa-native-portable	99579.4	99627.4	99529.9	99959.5	97694.0	98260.0	103082.0	109024.4	7	19	64	0.0	0
+ROW	nearcore	65	sign-hedged	mldsa-native-portable	298145.4	299246.5	297857.5	303499.2	131375.0	220665.0	581265.0	974864.5	7	2	256	0.0	0
+ROW	nearcore	87	keygen	mldsa-native-portable	143682.8	144216.7	142938.2	147052.6	139885.0	140730.0	149000.0	164752.7	7	14	64	0.0	0
+ROW	nearcore	87	sign-det	mldsa-native-portable	398317.4	399596.3	394087.4	410149.7	205605.0	334535.0	635035.0	1278572.0	7	2	256	3.1	0
+ROW	nearcore	87	sign-hedged	mldsa-native-portable	362147.7	361529.1	357589.6	364945.6	205370.0	295135.0	631365.0	1079633.5	7	2	256	1.6	0
+ROW	nearcore	87	verify	mldsa-native-portable	145673.1	146036.9	144656.2	147346.2	142250.0	142595.0	151810.0	196731.5	7	4	256	2.1	0
+# loadavg at end: 5.97 5.54 5.73
+# TIME DONE
+# xbench label: nearcore
+# build: profile=nearcore opt-level=3 target=x86_64-unknown-linux-gnu rustflags='-Ctarget-feature=+sse2,+ssse3,+sse4.1,+sse4.2,+popcnt,+fma,+bmi1,+bmi2,+lzcnt,+movbe,+pclmulqdq -Cforce-unwind-tables=y' debug_assertions=false
+# rustc: rustc 1.99.1 (58cf8f9c3 2026-10-13)
+# versions: aws-lc-rs 1.19.0, aws-lc-sys 0.47.0, cc 1.13.0, cmake 0.1.58, fips204 0.5.0, libcrux-ml-dsa 0.0.12, ml-dsa 0.1.2, ml-dsa-lean 0.3.0, oqs-sys 0.11.0+liboqs-0.13.0, pqcrypto-mldsa 0.1.2, mldsa-native 2.1.0 (vendored)
+# cpu: AMD EPYC 9B14 (reported 2599.994 MHz)
+# cpus_allowed: 12
+# running on cpu: 12
+# loadavg: 5.97 5.54 5.73 11/2277 2477873
+# steal jiffies: 0 of 822679332
+# measured core clock: 3.40 GHz (dependent add chain)
+# avx2: true
+# backends picked at run time: libcrux-avx2, pqcrypto-avx2, liboqs-avx2, mldsa-native portable + avx2
+# no interop gate in this process
+# inputs: 256 messages of 64 bytes, empty context, 64 keygen seeds, one key pair per set; rounds=7 lat_passes=1 round_secs=0.12 warm_secs=0.3 shuffle=2
+# contention monitor: cpu 12, hyper-thread sibling 42
+ROW	label	set	op	impl	median_ns	mean_ns	min_ns	max_ns	call_p10	call_p50	call_p90	call_p99	rounds	reps	n	sibling_busy_pct	steal_jiffies
+ROW	nearcore	44	keygen	liboqs-avx2	23353.1	23359.1	23336.9	23392.2	22960.0	23090.0	23451.0	32553.1	7	81	64	0.0	0
+ROW	nearcore	44	verify	liboqs-avx2	24247.9	24250.0	24227.3	24266.0	23800.0	23900.0	24040.0	32952.0	7	20	256	0.0	0
+ROW	nearcore	44	sign-hedged	liboqs-avx2	62069.2	62076.3	62016.6	62154.3	30000.0	50730.0	98635.0	197337.0	7	8	256	0.0	0
+ROW	nearcore	44	sign-det	liboqs-avx2	65077.1	65045.2	64958.6	65111.1	30010.0	50890.0	122975.0	199892.0	7	8	256	0.0	0
+ROW	nearcore	65	keygen	liboqs-avx2	40890.4	40887.5	40838.8	40931.3	40363.0	40450.0	41037.0	49073.8	7	46	64	0.0	0
+ROW	nearcore	65	sign-hedged	liboqs-avx2	98774.4	99867.5	98759.6	105665.8	47700.0	74240.0	177495.0	319004.0	7	5	256	1.6	0
+ROW	nearcore	65	verify	liboqs-avx2	42320.6	42449.5	41187.7	43539.4	39570.0	40165.0	54450.0	59565.5	7	12	256	12.9	0
+ROW	nearcore	65	sign-det	liboqs-avx2	109292.5	109160.7	105872.8	111952.1	47670.0	85600.0	190510.0	328734.0	7	5	256	13.5	0
+ROW	nearcore	87	verify	liboqs-avx2	66060.4	67033.7	64866.0	70980.7	63040.0	63190.0	67360.0	73930.0	7	7	256	7.0	0
+ROW	nearcore	87	sign-det	liboqs-avx2	135701.7	136236.8	134080.5	139406.1	77160.0	124935.0	212385.0	397896.0	7	4	256	16.1	0
+ROW	nearcore	87	keygen	liboqs-avx2	66177.8	66257.6	65858.3	67091.6	64268.0	64890.0	68657.0	76414.9	7	27	64	2.7	0
+ROW	nearcore	87	sign-hedged	liboqs-avx2	122192.8	123193.2	121178.5	126175.9	77040.0	101935.0	186220.0	322957.5	7	4	256	4.0	0
+# loadavg at end: 5.78 5.51 5.71
+# TIME DONE
+# xbench label: nearcore
+# build: profile=nearcore opt-level=3 target=x86_64-unknown-linux-gnu rustflags='-Ctarget-feature=+sse2,+ssse3,+sse4.1,+sse4.2,+popcnt,+fma,+bmi1,+bmi2,+lzcnt,+movbe,+pclmulqdq -Cforce-unwind-tables=y' debug_assertions=false
+# rustc: rustc 1.99.1 (58cf8f9c3 2026-10-13)
+# versions: aws-lc-rs 1.19.0, aws-lc-sys 0.47.0, cc 1.13.0, cmake 0.1.58, fips204 0.5.0, libcrux-ml-dsa 0.0.12, ml-dsa 0.1.2, ml-dsa-lean 0.3.0, oqs-sys 0.11.0+liboqs-0.13.0, pqcrypto-mldsa 0.1.2, mldsa-native 2.1.0 (vendored)
+# cpu: AMD EPYC 9B14 (reported 2599.994 MHz)
+# cpus_allowed: 12
+# running on cpu: 12
+# loadavg: 5.78 5.51 5.71 15/1622 2482808
+# steal jiffies: 0 of 822786729
+# measured core clock: 3.40 GHz (dependent add chain)
+# avx2: true
+# backends picked at run time: libcrux-avx2, pqcrypto-avx2, liboqs-avx2, mldsa-native portable + avx2
+# no interop gate in this process
+# inputs: 256 messages of 64 bytes, empty context, 64 keygen seeds, one key pair per set; rounds=7 lat_passes=1 round_secs=0.12 warm_secs=0.3 shuffle=2
+# contention monitor: cpu 12, hyper-thread sibling 42
+ROW	label	set	op	impl	median_ns	mean_ns	min_ns	max_ns	call_p10	call_p50	call_p90	call_p99	rounds	reps	n	sibling_busy_pct	steal_jiffies
+ROW	nearcore	44	sign-rng	pqcrypto-clean	392733.8	395538.6	388513.3	405890.4	159310.0	310840.5	730245.0	1356368.0	7	5	256	0.0	0
+ROW	nearcore	44	keygen	pqcrypto-clean	82950.9	82933.9	82837.5	83015.9	81155.0	81945.0	87553.0	91748.2	7	23	64	0.0	0
+ROW	nearcore	44	verify	pqcrypto-clean	93654.4	93657.7	93590.4	93705.4	91950.0	92130.0	97595.0	105581.5	7	6	256	0.0	0
+ROW	nearcore	65	verify	pqcrypto-clean	145566.8	145715.9	145078.6	146890.0	142700.0	143055.0	151800.0	162638.0	7	4	256	0.7	0
+ROW	nearcore	65	sign-rng	pqcrypto-clean	617334.5	621914.5	603190.3	644852.1	236250.0	511570.0	1297205.0	2171956.0	7	4	256	0.4	0
+ROW	nearcore	65	keygen	pqcrypto-clean	149743.0	150481.9	149184.9	152479.7	144870.0	146155.0	158884.0	188270.4	7	13	64	2.5	0
+ROW	nearcore	87	verify	pqcrypto-clean	236094.2	235878.3	234637.5	237042.6	230470.0	231080.0	242560.0	250070.5	7	2	256	0.8	0
+ROW	nearcore	87	sign-rng	pqcrypto-clean	741145.3	739161.2	712541.8	761600.7	352840.0	616315.0	1278490.0	2180269.0	7	3	256	0.0	0
+ROW	nearcore	87	keygen	pqcrypto-clean	219302.1	219321.9	219111.9	219674.7	215214.0	217135.0	225880.0	233833.0	7	9	64	0.0	0
+# loadavg at end: 5.71 5.52 5.71
+# TIME DONE
+# xbench label: nearcore
+# build: profile=nearcore opt-level=3 target=x86_64-unknown-linux-gnu rustflags='-Ctarget-feature=+sse2,+ssse3,+sse4.1,+sse4.2,+popcnt,+fma,+bmi1,+bmi2,+lzcnt,+movbe,+pclmulqdq -Cforce-unwind-tables=y' debug_assertions=false
+# rustc: rustc 1.99.1 (58cf8f9c3 2026-10-13)
+# versions: aws-lc-rs 1.19.0, aws-lc-sys 0.47.0, cc 1.13.0, cmake 0.1.58, fips204 0.5.0, libcrux-ml-dsa 0.0.12, ml-dsa 0.1.2, ml-dsa-lean 0.3.0, oqs-sys 0.11.0+liboqs-0.13.0, pqcrypto-mldsa 0.1.2, mldsa-native 2.1.0 (vendored)
+# cpu: AMD EPYC 9B14 (reported 2599.994 MHz)
+# cpus_allowed: 12
+# running on cpu: 12
+# loadavg: 5.71 5.52 5.71 3/1002 2485118
+# steal jiffies: 0 of 822935727
+# measured core clock: 3.40 GHz (dependent add chain)
+# avx2: true
+# backends picked at run time: libcrux-avx2, pqcrypto-avx2, liboqs-avx2, mldsa-native portable + avx2
+# no interop gate in this process
+# inputs: 256 messages of 64 bytes, empty context, 64 keygen seeds, one key pair per set; rounds=7 lat_passes=1 round_secs=0.12 warm_secs=0.3 shuffle=2
+# contention monitor: cpu 12, hyper-thread sibling 42
+ROW	label	set	op	impl	median_ns	mean_ns	min_ns	max_ns	call_p10	call_p50	call_p90	call_p99	rounds	reps	n	sibling_busy_pct	steal_jiffies
+ROW	nearcore	44	keygen	rustcrypto	222682.2	222703.1	222615.6	222822.2	218587.0	220090.0	232798.0	236108.7	7	9	64	0.0	0
+ROW	nearcore	44	keygen	rustcrypto+seed-only	199165.4	199193.6	199048.3	199363.2	195439.0	196385.0	209918.0	211711.5	7	10	64	0.0	0
+ROW	nearcore	44	verify	rustcrypto+cached-vk	88812.5	88816.2	88801.4	88835.5	87330.0	87510.0	92420.0	100136.0	7	6	256	0.0	0
+ROW	nearcore	44	sign-det	rustcrypto	837637.6	852583.7	837218.1	942785.5	307990.0	612110.0	1640165.0	2860171.4	7	1	256	0.0	0
+ROW	nearcore	44	sign-hedged	rustcrypto	795031.9	795196.6	794520.9	796418.7	307315.0	609275.0	1350905.0	2865637.9	7	1	256	0.0	0
+ROW	nearcore	44	verify	rustcrypto	146511.6	146524.7	146425.8	146662.8	143910.0	144275.0	153160.0	159002.5	7	4	256	0.0	0
+ROW	nearcore	44	sign-det	rustcrypto+cached-sk	742250.0	742365.7	741877.7	742986.4	214100.0	516965.0	1551170.5	2766554.0	7	1	256	0.0	0
+ROW	nearcore	44	sign-hedged	rustcrypto+cached-sk	699130.6	699199.2	698624.6	699533.3	213685.0	518780.0	1250650.5	2764001.4	7	1	256	0.0	0
+ROW	nearcore	65	verify	rustcrypto	223506.7	223729.0	223389.1	225196.8	219775.0	220475.0	231805.0	240640.5	7	3	256	0.0	0
+ROW	nearcore	65	sign-hedged	rustcrypto+cached-sk	1138396.9	1138373.7	1137808.6	1138842.2	305200.0	731945.0	2403275.0	4711701.0	7	1	256	0.0	0
+ROW	nearcore	65	sign-hedged	rustcrypto	1292243.4	1293129.3	1291965.7	1298321.9	461440.0	883845.0	2564895.0	4886458.0	7	1	256	0.0	0
+ROW	nearcore	65	sign-det	rustcrypto	1334857.5	1335068.2	1334663.4	1336014.2	456295.0	1087774.5	2563035.0	4779955.0	7	1	256	0.0	0
+ROW	nearcore	65	keygen	rustcrypto+seed-only	311633.9	311666.3	311570.0	311879.9	306012.0	308035.0	320819.0	325359.8	7	7	64	0.0	0
+ROW	nearcore	65	keygen	rustcrypto	343994.1	344009.2	343729.8	344291.2	338173.0	342065.0	353231.0	358384.4	7	6	64	0.0	0
+ROW	nearcore	65	verify	rustcrypto+cached-vk	125173.2	125181.1	125129.4	125228.3	123010.0	123260.0	132505.0	134299.0	7	4	256	0.0	0
+ROW	nearcore	65	sign-det	rustcrypto+cached-sk	1183306.4	1184040.0	1183133.0	1188488.6	304840.0	936180.0	2309620.0	4595140.0	7	1	256	0.0	0
+ROW	nearcore	87	verify	rustcrypto	342129.4	342099.2	341876.3	342237.0	336360.0	339585.0	351230.0	359652.0	7	2	256	0.0	0
+ROW	nearcore	87	keygen	rustcrypto	498482.7	501675.5	498393.9	520482.4	490328.0	497395.0	506835.0	513896.0	7	4	64	0.0	0
+ROW	nearcore	87	verify	rustcrypto+cached-vk	178706.2	178734.3	178617.1	178920.1	175590.0	176000.0	186140.0	194116.0	7	3	256	0.0	0
+ROW	nearcore	87	sign-hedged	rustcrypto	1395578.3	1395679.8	1395359.1	1396123.7	656065.0	961350.0	2438715.0	4905098.0	7	1	256	0.0	0
+ROW	nearcore	87	keygen	rustcrypto+seed-only	454411.2	454474.9	454295.1	454663.7	447438.0	453020.0	462845.0	477061.4	7	5	64	0.0	0
+ROW	nearcore	87	sign-hedged	rustcrypto+cached-sk	1164720.5	1164620.8	1164274.5	1164910.2	420420.0	727275.0	2197785.0	4693310.5	7	1	256	0.0	0
+ROW	nearcore	87	sign-det	rustcrypto	1573268.4	1573698.4	1572994.2	1575351.3	659705.0	1244270.0	2721190.0	5849041.5	7	1	256	0.0	0
+ROW	nearcore	87	sign-det	rustcrypto+cached-sk	1342886.3	1342990.3	1342361.8	1344152.4	422830.5	1017949.5	2487975.0	5616658.0	7	1	256	0.0	0
+# loadavg at end: 4.87 5.36 5.65
+# TIME DONE
+# xbench label: nearcore
+# build: profile=nearcore opt-level=3 target=x86_64-unknown-linux-gnu rustflags='-Ctarget-feature=+sse2,+ssse3,+sse4.1,+sse4.2,+popcnt,+fma,+bmi1,+bmi2,+lzcnt,+movbe,+pclmulqdq -Cforce-unwind-tables=y' debug_assertions=false
+# rustc: rustc 1.99.1 (58cf8f9c3 2026-10-13)
+# versions: aws-lc-rs 1.19.0, aws-lc-sys 0.47.0, cc 1.13.0, cmake 0.1.58, fips204 0.5.0, libcrux-ml-dsa 0.0.12, ml-dsa 0.1.2, ml-dsa-lean 0.3.0, oqs-sys 0.11.0+liboqs-0.13.0, pqcrypto-mldsa 0.1.2, mldsa-native 2.1.0 (vendored)
+# cpu: AMD EPYC 9B14 (reported 2599.994 MHz)
+# cpus_allowed: 12
+# running on cpu: 12
+# loadavg: 4.87 5.36 5.65 3/998 2486766
+# steal jiffies: 0 of 823270604
+# measured core clock: 3.40 GHz (dependent add chain)
+# avx2: true
+# backends picked at run time: libcrux-avx2, pqcrypto-avx2, liboqs-avx2, mldsa-native portable + avx2
+# no interop gate in this process
+# inputs: 256 messages of 64 bytes, empty context, 64 keygen seeds, one key pair per set; rounds=7 lat_passes=1 round_secs=0.12 warm_secs=0.3 shuffle=2
+# contention monitor: cpu 12, hyper-thread sibling 42
+ROW	label	set	op	impl	median_ns	mean_ns	min_ns	max_ns	call_p10	call_p50	call_p90	call_p99	rounds	reps	n	sibling_busy_pct	steal_jiffies
+ROW	nearcore	44	sign-det	ours+prepared-sk	212825.7	212737.5	212308.6	213040.9	59950.0	150730.0	442045.0	793819.0	7	3	256	0.6	0
+ROW	nearcore	44	sign-hedged	ours	232154.2	232107.1	231943.3	232275.9	91175.0	180860.0	397080.0	823031.0	7	3	256	0.0	0
+ROW	nearcore	44	build-vk	ours+verifying-key	26712.6	26716.9	26696.0	26742.6	26320.0	26350.0	26470.0	36264.5	7	18	256	0.0	0
+ROW	nearcore	44	keygen	ours	51846.2	51848.7	51836.5	51867.5	50233.0	51110.0	53699.0	61889.7	7	37	64	0.0	0
+ROW	nearcore	44	verify	ours+prepared-vk	12069.6	12070.4	12062.3	12083.6	11880.0	11910.0	11965.0	17775.5	7	39	256	0.0	0
+ROW	nearcore	44	sign-rng	ours+prepared-sk	205350.3	204371.5	197808.1	207368.1	59825.0	184870.0	441285.0	756683.0	7	10	256	0.0	0
+ROW	nearcore	44	verify	ours	38641.2	38645.6	38625.9	38686.6	38020.0	38090.0	38860.0	48643.5	7	13	256	0.0	0
+ROW	nearcore	44	sign-rng	ours	235258.5	233706.2	226466.9	237693.2	91310.0	176910.0	438395.0	899218.0	7	9	256	0.0	0
+ROW	nearcore	44	sign-det	ours	244273.6	244280.0	244169.3	244460.2	91105.0	181475.0	475750.0	831155.0	7	2	256	0.0	0
+ROW	nearcore	44	sign-hedged	ours+prepared-sk	200489.9	200511.6	200333.1	200626.0	59775.0	148080.0	358500.0	791985.5	7	3	256	0.0	0
+ROW	nearcore	44	build-sk	ours+signing-key	32161.0	32194.4	32101.1	32312.2	31540.0	31600.0	32090.0	42050.0	7	15	256	0.0	0
+ROW	nearcore	65	sign-hedged	ours+prepared-sk	312999.6	313041.8	312855.6	313208.2	82730.0	203865.0	667390.0	1294863.5	7	2	256	0.0	0
+ROW	nearcore	65	build-vk	ours+verifying-key	43888.5	43891.5	43878.6	43921.7	43190.0	43240.0	44700.0	53200.0	7	11	256	0.0	0
+ROW	nearcore	65	sign-det	ours	386881.0	386886.7	386760.2	387102.0	139445.0	312795.0	696985.0	1340447.5	7	2	256	0.0	0
+ROW	nearcore	65	keygen	ours	117585.5	117580.9	117498.4	117637.4	115413.0	116115.0	124091.0	128921.6	7	16	64	0.0	0
+ROW	nearcore	65	sign-hedged	ours	374940.1	374922.4	374841.0	375014.0	139705.0	263400.0	737070.0	1388865.0	7	2	256	0.0	0
+ROW	nearcore	65	sign-rng	ours+prepared-sk	325572.7	320830.6	311693.7	327418.8	82985.0	256225.0	637365.0	1216656.0	7	6	256	0.0	0
+ROW	nearcore	65	sign-rng	ours	387513.4	387281.8	377419.2	397400.5	139115.0	311720.0	728975.0	1263232.5	7	6	256	0.0	0
+ROW	nearcore	65	sign-det	ours+prepared-sk	324970.7	324943.5	324777.4	325118.7	82700.0	253350.0	642295.0	1270713.0	7	2	256	0.0	0
+ROW	nearcore	65	verify	ours+prepared-vk	14334.4	14335.5	14327.6	14351.7	14100.0	14150.0	14230.0	21773.0	7	33	256	0.0	0
+ROW	nearcore	65	build-sk	ours+signing-key	56348.0	56357.7	56304.6	56414.9	55395.0	55855.0	59655.0	66339.5	7	9	256	0.0	0
+ROW	nearcore	65	verify	ours	57627.8	57625.3	57581.0	57700.6	56660.0	56760.0	61075.0	67744.0	7	9	256	0.0	0
+ROW	nearcore	87	build-sk	ours+signing-key	104067.5	104068.9	103972.1	104171.7	102105.0	102670.0	110095.0	112761.5	7	5	256	0.0	0
+ROW	nearcore	87	sign-rng	ours+prepared-sk	359919.9	360149.3	349543.2	373349.5	115840.0	279055.0	752040.0	1335609.0	7	6	256	0.0	0
+ROW	nearcore	87	build-vk	ours+verifying-key	76012.1	76018.9	75987.2	76070.0	74840.0	74920.0	79555.0	85027.0	7	7	256	0.0	0
+ROW	nearcore	87	sign-rng	ours	444122.5	447040.5	440588.7	464289.3	203595.0	368525.0	798185.0	1405392.5	7	5	256	0.0	0
+ROW	nearcore	87	sign-det	ours	466626.8	466851.1	466483.6	467936.5	206170.0	399505.0	885935.0	1698844.5	7	2	256	1.3	0
+ROW	nearcore	87	verify	ours+prepared-vk	29073.4	25813.2	19835.0	29910.0	19420.0	19470.0	19610.0	30427.5	7	16	256	74.5	0
+ROW	nearcore	87	sign-det	ours+prepared-sk	375518.6	376540.9	375464.5	382590.4	115745.0	281295.0	698410.0	1584065.0	7	2	256	0.0	0
+ROW	nearcore	87	sign-hedged	ours	415716.6	415775.6	415647.6	415936.9	204475.0	299370.0	715480.0	1403078.0	7	2	256	0.0	0
+ROW	nearcore	87	keygen	ours	133840.3	133951.3	133631.0	134662.8	131016.0	132350.0	139258.0	141970.8	7	15	64	0.0	0
+ROW	nearcore	87	sign-hedged	ours+prepared-sk	325934.0	325954.1	325865.8	326061.0	116120.0	208925.0	622305.0	1316225.0	7	2	256	0.0	0
+ROW	nearcore	87	verify	ours	95035.1	95066.7	94983.3	95186.1	93440.0	93580.0	101010.0	107166.5	7	5	256	0.0	0
+# loadavg at end: 4.03 4.96 5.48
+# TIME DONE

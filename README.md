@@ -63,6 +63,9 @@ Requires Rust 1.86 or newer.
 
 ## Speed and build flags
 
+How this compares with RustCrypto `ml-dsa`, libcrux, fips204, PQClean, liboqs, mldsa-native and aws-lc-rs, with the method
+and each library's own assurance claims: [BENCHMARKS.md](https://github.com/r-near/ml-dsa-lean/blob/main/BENCHMARKS.md).
+
 Verify always runs a 4-way code path (four Keccak states side by side, plain Rust, proved equal to the scalar verify in Lean). What the compiler makes of it
 depends on the flags you build with, not on the CPU the binary happens to run on. One-shot verify on an AMD EPYC 9B14 (Zen 4), rustc 1.99.1, µs per call, ML-DSA-44 / 65 / 87:
 

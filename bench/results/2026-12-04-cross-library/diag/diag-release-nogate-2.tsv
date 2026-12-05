@@ -1,0 +1,36 @@
+# xbench label: 
+# build: profile=release opt-level=3 target=x86_64-unknown-linux-gnu rustflags='' debug_assertions=false
+# rustc: rustc 1.99.1 (58cf8f9c3 2026-10-13)
+# versions: aws-lc-rs 1.19.0, aws-lc-sys 0.47.0, cc 1.13.0, cmake 0.1.58, fips204 0.5.0, libcrux-ml-dsa 0.0.12, ml-dsa 0.1.2, ml-dsa-lean 0.3.0, oqs-sys 0.11.0+liboqs-0.13.0, pqcrypto-mldsa 0.1.2, mldsa-native 2.1.0 (vendored)
+# cpu: AMD EPYC 9B14 (reported 2599.994 MHz)
+# cpus_allowed: 1
+# running on cpu: 1
+# loadavg: 1.13 2.19 3.17 1/856 1425132
+# steal jiffies: 0 of 801177638
+# measured core clock: 3.40 GHz (dependent add chain)
+# avx2: true
+# backends picked at run time: libcrux-avx2, pqcrypto-avx2, liboqs-avx2, mldsa-native portable + avx2
+# GATE SKIPPED (diagnostic run)
+# inputs: 256 messages of 64 bytes, empty context, 64 keygen seeds, one key pair per set; rounds=3 lat_passes=0 round_secs=0.1 warm_secs=0.1 shuffle=1
+# contention monitor: cpu 1, hyper-thread sibling 31
+ROW	label	set	op	impl	median_ns	mean_ns	min_ns	max_ns	call_p10	call_p50	call_p90	call_p99	rounds	reps	n	sibling_busy_pct	steal_jiffies
+ROW		65	keygen	ours	166432.1	166396.0	166245.1	166510.8	NaN	NaN	NaN	NaN	3	10	64	0.0	0
+ROW		65	sign-rng	ours+prepared-sk	689768.0	678460.0	632405.7	713206.3	NaN	NaN	NaN	NaN	3	3	256	0.0	0
+ROW		65	verify	ours+prepared-vk	33369.0	33362.7	33345.7	33373.5	NaN	NaN	NaN	NaN	3	12	256	0.0	0
+ROW		65	sign-hedged	fips204+cached-sk	708159.6	707989.8	707543.1	708266.7	NaN	NaN	NaN	NaN	3	1	256	0.0	0
+ROW		65	sign-hedged	ours	765069.5	765188.3	764987.3	765508.2	NaN	NaN	NaN	NaN	3	1	256	0.0	0
+ROW		65	sign-hedged	ours+prepared-sk	654374.0	654435.8	654234.5	654698.8	NaN	NaN	NaN	NaN	3	1	256	0.0	0
+ROW		65	verify	fips204+cached-vk	155509.8	155515.5	155466.3	155570.4	NaN	NaN	NaN	NaN	3	3	256	0.0	0
+ROW		65	verify	fips204	184073.0	184075.1	183973.9	184178.4	NaN	NaN	NaN	NaN	3	3	256	0.0	0
+ROW		65	verify	ours	115613.9	115592.1	115239.9	115922.7	NaN	NaN	NaN	NaN	3	4	256	0.0	0
+ROW		65	build-vk	ours+verifying-key	82630.3	82604.5	82470.5	82712.7	NaN	NaN	NaN	NaN	3	5	256	0.0	0
+ROW		65	sign-hedged	fips204	754786.5	754780.4	754625.4	754929.2	NaN	NaN	NaN	NaN	3	1	256	0.0	0
+ROW		65	sign-det	fips204	776931.4	777103.0	776749.1	777628.6	NaN	NaN	NaN	NaN	3	1	256	0.0	0
+ROW		65	sign-det	fips204+cached-sk	732217.5	731887.4	731089.9	732354.9	NaN	NaN	NaN	NaN	3	1	256	0.0	0
+ROW		65	sign-rng	ours	798082.8	798204.4	786645.9	809884.5	NaN	NaN	NaN	NaN	3	3	256	0.0	0
+ROW		65	build-sk	ours+signing-key	111676.7	111724.5	111471.7	112025.2	NaN	NaN	NaN	NaN	3	4	256	0.0	0
+ROW		65	sign-det	ours	852320.4	856600.3	797804.0	919676.4	NaN	NaN	NaN	NaN	3	1	256	23.4	0
+ROW		65	sign-det	ours+prepared-sk	683361.1	683143.4	682519.3	683549.9	NaN	NaN	NaN	NaN	3	1	256	32.3	0
+ROW		65	keygen	fips204	330506.5	330464.1	330335.6	330550.2	NaN	NaN	NaN	NaN	3	5	64	0.0	0
+# loadavg at end: 1.33 2.16 3.14
+# TIME DONE

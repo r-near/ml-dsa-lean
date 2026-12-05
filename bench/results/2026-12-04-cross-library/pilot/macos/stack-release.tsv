@@ -1,0 +1,116 @@
+# xbench label: release
+# build: profile=release opt-level=3 target=aarch64-apple-darwin rustflags='' debug_assertions=false
+# rustc: rustc 1.98.0 (88d9e12ae 2026-08-18)
+# versions: aws-lc-rs 1.18.2, aws-lc-sys 0.46.0, cc 1.13.0, cmake 0.1.58, fips204 0.5.0, libcrux-ml-dsa 0.0.11, libcrux-ml-dsa 0.0.12, ml-dsa 0.1.1 (git, crosscheck's pin), ml-dsa 0.1.2, ml-dsa-lean 0.2.2, oqs-sys 0.11.0+liboqs-0.13.0, pqcrypto-mldsa 0.1.2
+# cpu: Apple M5 Pro
+# os: macOS 27.0.1
+# loadavg: { 72.57 79.54 69.81 }
+# backends picked at run time: libcrux-neon, pqcrypto-aarch64, liboqs-ref, mldsa-native avx2 no (portable only)
+# interop ML-DSA-44: 1272 checks passed; byte-identical keygen and signatures (rnd = 0 and given rnd, |ctx| 0/1/255): rustcrypto, libcrux-portable, libcrux-neon, fips204, liboqs-ref, mldsa-native-portable, aws-lc-rs (keygen; empty ctx only); cross-verify incl. pqcrypto-aarch64 and pqcrypto-clean (keys and signatures from their own RNG) and aws-lc-rs (hedged, own RNG)
+# interop ML-DSA-65: 1272 checks passed; byte-identical keygen and signatures (rnd = 0 and given rnd, |ctx| 0/1/255): rustcrypto, libcrux-portable, libcrux-neon, fips204, liboqs-ref, mldsa-native-portable, aws-lc-rs (keygen; empty ctx only); cross-verify incl. pqcrypto-aarch64 and pqcrypto-clean (keys and signatures from their own RNG) and aws-lc-rs (hedged, own RNG)
+# interop ML-DSA-87: 1272 checks passed; byte-identical keygen and signatures (rnd = 0 and given rnd, |ctx| 0/1/255): rustcrypto, libcrux-portable, libcrux-neon, fips204, liboqs-ref, mldsa-native-portable, aws-lc-rs (keygen; empty ctx only); cross-verify incl. pqcrypto-aarch64 and pqcrypto-clean (keys and signatures from their own RNG) and aws-lc-rs (hedged, own RNG)
+# INTEROP OK sets=[44, 65, 87]
+STACK	label	set	op	impl	bytes
+STACK	release	44	keygen	ours	68240
+STACK	release	44	sign-det	ours	104576
+STACK	release	44	verify	ours	57072
+STACK	release	44	keygen	rustcrypto	102880
+STACK	release	44	sign-det	rustcrypto	100080
+STACK	release	44	verify	rustcrypto	55360
+STACK	release	44	keygen	libcrux-portable	55936
+STACK	release	44	sign-det	libcrux-portable	90832
+STACK	release	44	verify	libcrux-portable	47184
+STACK	release	44	keygen	libcrux-neon	50992
+STACK	release	44	sign-det	libcrux-neon	82032
+STACK	release	44	verify	libcrux-neon	44112
+STACK	release	44	keygen	fips204	128952
+STACK	release	44	sign-det	fips204	132472
+STACK	release	44	verify	fips204	92992
+STACK	release	44	keygen	liboqs-ref	46464
+STACK	release	44	sign-det	liboqs-ref	57424
+STACK	release	44	verify	liboqs-ref	36720
+STACK	release	44	keygen	mldsa-native-portable	40776
+STACK	release	44	sign-det	mldsa-native-portable	57736
+STACK	release	44	verify	mldsa-native-portable	30344
+STACK	release	44	keygen	pqcrypto-aarch64	51248
+STACK	release	44	sign-hedged	pqcrypto-aarch64	63376
+STACK	release	44	verify	pqcrypto-aarch64	42608
+STACK	release	44	keygen	pqcrypto-clean	47768
+STACK	release	44	sign-hedged	pqcrypto-clean	57256
+STACK	release	44	verify	pqcrypto-clean	36600
+STACK	release	44	keygen	aws-lc-rs	37744
+STACK	release	44	sign-hedged	aws-lc-rs	61264
+STACK	release	44	verify	aws-lc-rs	31664
+STACK	release	44	build-vk	ours+verifying-key	64272
+STACK	release	44	build-sk	ours+signing-key	88128
+STACK	release	44	verify	ours+prepared-vk	31440
+STACK	release	44	sign-det	ours+prepared-sk	59728
+STACK	release	65	keygen	ours	104240
+STACK	release	65	sign-det	ours	147248
+STACK	release	65	verify	ours	82816
+STACK	release	65	keygen	rustcrypto	166880
+STACK	release	65	sign-det	rustcrypto	135328
+STACK	release	65	verify	rustcrypto	63616
+STACK	release	65	keygen	libcrux-portable	82752
+STACK	release	65	sign-det	libcrux-portable	129568
+STACK	release	65	verify	libcrux-portable	68208
+STACK	release	65	keygen	libcrux-neon	77696
+STACK	release	65	sign-det	libcrux-neon	120656
+STACK	release	65	verify	libcrux-neon	65136
+STACK	release	65	keygen	fips204	194552
+STACK	release	65	sign-det	fips204	193608
+STACK	release	65	verify	fips204	139200
+STACK	release	65	keygen	liboqs-ref	73216
+STACK	release	65	sign-det	liboqs-ref	86864
+STACK	release	65	verify	liboqs-ref	58256
+STACK	release	65	keygen	mldsa-native-portable	63880
+STACK	release	65	sign-det	mldsa-native-portable	85384
+STACK	release	65	verify	mldsa-native-portable	46952
+STACK	release	65	keygen	pqcrypto-aarch64	80112
+STACK	release	65	sign-hedged	pqcrypto-aarch64	95744
+STACK	release	65	verify	pqcrypto-aarch64	66304
+STACK	release	65	keygen	pqcrypto-clean	75160
+STACK	release	65	sign-hedged	pqcrypto-clean	86664
+STACK	release	65	verify	pqcrypto-clean	58136
+STACK	release	65	keygen	aws-lc-rs	58992
+STACK	release	65	sign-hedged	aws-lc-rs	89200
+STACK	release	65	verify	aws-lc-rs	48464
+STACK	release	65	build-vk	ours+verifying-key	105296
+STACK	release	65	build-sk	ours+signing-key	146512
+STACK	release	65	verify	ours+prepared-vk	38592
+STACK	release	65	sign-det	ours+prepared-sk	76944
+STACK	release	87	keygen	ours	150352
+STACK	release	87	sign-det	ours	218960
+STACK	release	87	verify	ours	124720
+STACK	release	87	keygen	rustcrypto	220912
+STACK	release	87	sign-det	rustcrypto	178768
+STACK	release	87	verify	rustcrypto	81600
+STACK	release	87	keygen	libcrux-portable	122048
+STACK	release	87	sign-det	libcrux-portable	185904
+STACK	release	87	verify	libcrux-portable	102944
+STACK	release	87	keygen	libcrux-neon	117024
+STACK	release	87	sign-det	libcrux-neon	176976
+STACK	release	87	verify	libcrux-neon	99856
+STACK	release	87	keygen	fips204	289896
+STACK	release	87	sign-det	fips204	289080
+STACK	release	87	verify	fips204	214048
+STACK	release	87	keygen	liboqs-ref	113136
+STACK	release	87	sign-det	liboqs-ref	132544
+STACK	release	87	verify	liboqs-ref	93424
+STACK	release	87	keygen	mldsa-native-portable	95848
+STACK	release	87	sign-det	mldsa-native-portable	123368
+STACK	release	87	verify	mldsa-native-portable	74664
+STACK	release	87	keygen	pqcrypto-aarch64	121488
+STACK	release	87	sign-hedged	pqcrypto-aarch64	143104
+STACK	release	87	verify	pqcrypto-aarch64	104016
+STACK	release	87	keygen	pqcrypto-clean	115720
+STACK	release	87	sign-hedged	pqcrypto-clean	132360
+STACK	release	87	verify	pqcrypto-clean	93288
+STACK	release	87	keygen	aws-lc-rs	89200
+STACK	release	87	sign-hedged	aws-lc-rs	124720
+STACK	release	87	verify	aws-lc-rs	75696
+STACK	release	87	build-vk	ours+verifying-key	170704
+STACK	release	87	build-sk	ours+signing-key	244816
+STACK	release	87	verify	ours+prepared-vk	49840
+STACK	release	87	sign-det	ours+prepared-sk	108384
+# STACK DONE

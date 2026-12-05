@@ -1,0 +1,129 @@
+# xbench label: v3
+# build: profile=release opt-level=3 target=x86_64-unknown-linux-gnu rustflags='-Ctarget-cpu=x86-64-v3' debug_assertions=false
+# rustc: rustc 1.99.1 (58cf8f9c3 2026-10-13)
+# versions: aws-lc-rs 1.18.2, aws-lc-sys 0.46.0, cc 1.13.0, cmake 0.1.58, fips204 0.5.0, libcrux-ml-dsa 0.0.11, libcrux-ml-dsa 0.0.12, ml-dsa 0.1.1 (git, crosscheck's pin), ml-dsa 0.1.2, ml-dsa-lean 0.2.2, oqs-sys 0.11.0+liboqs-0.13.0, pqcrypto-mldsa 0.1.2
+# cpu: AMD EPYC 9B14 (reported 2599.994 MHz)
+# cpus_allowed: 0-59
+# running on cpu: 21
+# loadavg: 6.60 6.77 4.96 7/1034 1650182
+# steal jiffies: 0 of 513597455
+# measured core clock: 3.40 GHz (dependent add chain)
+# avx2: true
+# backends picked at run time: libcrux-avx2, pqcrypto-avx2, liboqs-avx2, mldsa-native avx2 yes
+# interop ML-DSA-44: 1432 checks passed; byte-identical keygen and signatures (rnd = 0 and given rnd, |ctx| 0/1/255): rustcrypto, libcrux-portable, libcrux-avx2, fips204, liboqs-avx2, mldsa-native-portable, mldsa-native-avx2, aws-lc-rs (keygen; empty ctx only); cross-verify incl. pqcrypto-avx2 and pqcrypto-clean (keys and signatures from their own RNG) and aws-lc-rs (hedged, own RNG)
+# interop ML-DSA-65: 1432 checks passed; byte-identical keygen and signatures (rnd = 0 and given rnd, |ctx| 0/1/255): rustcrypto, libcrux-portable, libcrux-avx2, fips204, liboqs-avx2, mldsa-native-portable, mldsa-native-avx2, aws-lc-rs (keygen; empty ctx only); cross-verify incl. pqcrypto-avx2 and pqcrypto-clean (keys and signatures from their own RNG) and aws-lc-rs (hedged, own RNG)
+# interop ML-DSA-87: 1432 checks passed; byte-identical keygen and signatures (rnd = 0 and given rnd, |ctx| 0/1/255): rustcrypto, libcrux-portable, libcrux-avx2, fips204, liboqs-avx2, mldsa-native-portable, mldsa-native-avx2, aws-lc-rs (keygen; empty ctx only); cross-verify incl. pqcrypto-avx2 and pqcrypto-clean (keys and signatures from their own RNG) and aws-lc-rs (hedged, own RNG)
+# INTEROP OK sets=[44, 65, 87]
+STACK	label	set	op	impl	bytes
+STACK	v3	44	keygen	ours	66792
+STACK	v3	44	sign-det	ours	104488
+STACK	v3	44	verify	ours	65400
+STACK	v3	44	keygen	rustcrypto	107992
+STACK	v3	44	sign-det	rustcrypto	100984
+STACK	v3	44	verify	rustcrypto	56360
+STACK	v3	44	keygen	libcrux-portable	54984
+STACK	v3	44	sign-det	libcrux-portable	88600
+STACK	v3	44	verify	libcrux-portable	45992
+STACK	v3	44	keygen	libcrux-avx2	58176
+STACK	v3	44	sign-det	libcrux-avx2	90944
+STACK	v3	44	verify	libcrux-avx2	48032
+STACK	v3	44	keygen	fips204	128944
+STACK	v3	44	sign-det	fips204	137328
+STACK	v3	44	verify	fips204	93384
+STACK	v3	44	keygen	liboqs-avx2	31584
+STACK	v3	44	sign-det	liboqs-avx2	54272
+STACK	v3	44	verify	liboqs-avx2	21856
+STACK	v3	44	keygen	mldsa-native-portable	40232
+STACK	v3	44	sign-det	mldsa-native-portable	57672
+STACK	v3	44	verify	mldsa-native-portable	30344
+STACK	v3	44	keygen	mldsa-native-avx2	40768
+STACK	v3	44	sign-det	mldsa-native-avx2	56416
+STACK	v3	44	verify	mldsa-native-avx2	30848
+STACK	v3	44	keygen	pqcrypto-avx2	35080
+STACK	v3	44	sign-hedged	pqcrypto-avx2	58856
+STACK	v3	44	verify	pqcrypto-avx2	26344
+STACK	v3	44	keygen	pqcrypto-clean	47736
+STACK	v3	44	sign-hedged	pqcrypto-clean	58112
+STACK	v3	44	verify	pqcrypto-clean	36624
+STACK	v3	44	keygen	aws-lc-rs	37312
+STACK	v3	44	sign-hedged	aws-lc-rs	58496
+STACK	v3	44	verify	aws-lc-rs	31552
+STACK	v3	44	build-vk	ours+verifying-key	70888
+STACK	v3	44	build-sk	ours+signing-key	88072
+STACK	v3	44	verify	ours+prepared-vk	32920
+STACK	v3	44	sign-det	ours+prepared-sk	59720
+STACK	v3	65	keygen	ours	102744
+STACK	v3	65	sign-det	ours	147096
+STACK	v3	65	verify	ours	90984
+STACK	v3	65	keygen	rustcrypto	169848
+STACK	v3	65	sign-det	rustcrypto	136184
+STACK	v3	65	verify	rustcrypto	64616
+STACK	v3	65	keygen	libcrux-portable	81800
+STACK	v3	65	sign-det	libcrux-portable	128472
+STACK	v3	65	verify	libcrux-portable	66984
+STACK	v3	65	keygen	libcrux-avx2	84960
+STACK	v3	65	sign-det	libcrux-avx2	129920
+STACK	v3	65	verify	libcrux-avx2	69024
+STACK	v3	65	keygen	fips204	193504
+STACK	v3	65	sign-det	fips204	198384
+STACK	v3	65	verify	fips204	139496
+STACK	v3	65	keygen	liboqs-avx2	40960
+STACK	v3	65	sign-det	liboqs-avx2	85888
+STACK	v3	65	verify	liboqs-avx2	24960
+STACK	v3	65	keygen	mldsa-native-portable	62984
+STACK	v3	65	sign-det	mldsa-native-portable	84680
+STACK	v3	65	verify	mldsa-native-portable	46888
+STACK	v3	65	keygen	mldsa-native-avx2	63456
+STACK	v3	65	sign-det	mldsa-native-avx2	84128
+STACK	v3	65	verify	mldsa-native-avx2	47360
+STACK	v3	65	keygen	pqcrypto-avx2	46568
+STACK	v3	65	sign-hedged	pqcrypto-avx2	93384
+STACK	v3	65	verify	pqcrypto-avx2	31624
+STACK	v3	65	keygen	pqcrypto-clean	75128
+STACK	v3	65	sign-hedged	pqcrypto-clean	86680
+STACK	v3	65	verify	pqcrypto-clean	58104
+STACK	v3	65	keygen	aws-lc-rs	58048
+STACK	v3	65	sign-hedged	aws-lc-rs	85664
+STACK	v3	65	verify	aws-lc-rs	48224
+STACK	v3	65	build-vk	ours+verifying-key	111976
+STACK	v3	65	build-sk	ours+signing-key	146440
+STACK	v3	65	verify	ours+prepared-vk	39944
+STACK	v3	65	sign-det	ours+prepared-sk	76856
+STACK	v3	87	keygen	ours	150248
+STACK	v3	87	sign-det	ours	210648
+STACK	v3	87	verify	ours	132952
+STACK	v3	87	keygen	rustcrypto	216328
+STACK	v3	87	sign-det	rustcrypto	188840
+STACK	v3	87	verify	rustcrypto	82600
+STACK	v3	87	keygen	libcrux-portable	121128
+STACK	v3	87	sign-det	libcrux-portable	184536
+STACK	v3	87	verify	libcrux-portable	101736
+STACK	v3	87	keygen	libcrux-avx2	124320
+STACK	v3	87	sign-det	libcrux-avx2	185920
+STACK	v3	87	verify	libcrux-avx2	104064
+STACK	v3	87	keygen	fips204	289856
+STACK	v3	87	sign-det	fips204	296848
+STACK	v3	87	verify	fips204	214264
+STACK	v3	87	keygen	liboqs-avx2	52160
+STACK	v3	87	sign-det	liboqs-avx2	122304
+STACK	v3	87	verify	liboqs-avx2	31360
+STACK	v3	87	keygen	mldsa-native-portable	95592
+STACK	v3	87	sign-det	mldsa-native-portable	124392
+STACK	v3	87	verify	mldsa-native-portable	74696
+STACK	v3	87	keygen	mldsa-native-avx2	96128
+STACK	v3	87	sign-det	mldsa-native-avx2	123840
+STACK	v3	87	verify	mldsa-native-avx2	75200
+STACK	v3	87	keygen	pqcrypto-avx2	59272
+STACK	v3	87	sign-hedged	pqcrypto-avx2	131528
+STACK	v3	87	verify	pqcrypto-avx2	40616
+STACK	v3	87	keygen	pqcrypto-clean	115640
+STACK	v3	87	sign-hedged	pqcrypto-clean	132328
+STACK	v3	87	verify	pqcrypto-clean	93208
+STACK	v3	87	keygen	aws-lc-rs	89056
+STACK	v3	87	sign-hedged	aws-lc-rs	125248
+STACK	v3	87	verify	aws-lc-rs	75904
+STACK	v3	87	build-vk	ours+verifying-key	177288
+STACK	v3	87	build-sk	ours+signing-key	244744
+STACK	v3	87	verify	ours+prepared-vk	51224
+STACK	v3	87	sign-det	ours+prepared-sk	100184
+# STACK DONE
