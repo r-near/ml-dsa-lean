@@ -85,9 +85,9 @@
 #     check 11 s, exports 17 s + 3 s (3.81 GiB), control 4 runs of 1 s or less, nanoda at 4 threads 287 s (9.67 GiB),
 #     con-ron at 2 jobs 259 s (10.29 GiB). Scaled by 1.27 (the first GitHub run of the `lean` job against the same kind of
 #     container measurement): about 13.4 min added to the `lean` job of ci.yml.
-#   --olean on the build box (not in a container): 98 targets, 6 prefix modules with no constant, 92 lean4lean runs, 16,740
-#     declarations, 2022 s, largest process 9.80 GiB (Proofs.Witnesses, 1019 s).
-#   scripts/kernel-replay-selftest.sh on the box: export group 6 runs, 161 s; olean group 11 runs, 297 s.
+#   --olean in the same container, after scripts/kernel-replay-selftest.sh (both groups, 17 runs, 533 s): 98 targets, 6
+#     prefix modules with no constant, 92 lean4lean runs, 16,740 declarations, 2731 s, largest process 9.77 GiB
+#     (Proofs.Witnesses, 988 s), at most 8.01 GiB anonymous, no out-of-memory kill. On the box without a container: 2022 s.
 #
 # Usage: scripts/kernel-replay-ci.sh [--full-control]
 #        scripts/kernel-replay-ci.sh --olean [--lean-dir DIR]

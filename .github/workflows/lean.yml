@@ -246,13 +246,16 @@ jobs:
   # ProofsZ or SpecTests module or outside the import closure, each rejected by lean4lean; the same theorem in a root
   # module) needs no build and runs first; the export group (each pin of the `lean` job's replay, an export missing a root,
   # an untampered control) runs after the build. Weekly and manual, with the workflow's triggers; not part of ci-ok.
-  # Measured 2026-12-09 on the build machine (not in a container): lean4lean 92 module runs, 16,740 declarations, 2022 s,
-  # largest process 9.80 GB (Proofs.Witnesses, 1019 s); self-tests 297 s (lean4lean group) and 161 s (export group).
+  # Measured 2026-12-09, cold, in a container of this runner's shape (--memory 16g --memory-swap 16g --cpus 4; scripts/
+  # kernel-replay-sim.sh): cold build 1349 s (12.95 GB of anonymous memory at most), self-tests 533 s (both groups, 1.06 GB),
+  # lean4lean 2731 s (92 module runs, 16,740 declarations; largest process Proofs.Witnesses, 988 s and 9.77 GB; at most
+  # 8.01 GB anonymous; no out-of-memory kill). About 77 min in all; scaled by the 1.27 of the `lean` job, about 1 h 40 min
+  # on GitHub with setup.
   kernel-replay-olean:
     name: kernel-replay-olean
     runs-on: ubuntu-latest
-    # Estimate: setup about 5 min, cold build 31-43 min (as in kernel-recheck), self-tests about 10 min, lean4lean about
-    # 45 min; 240 leaves a wide margin. Each lean4lean process is bounded by the script (KR_TIMEOUT, default 7200 s).
+    # About 1 h 40 min estimated (above); 240 leaves a wide margin and still ends a hung job in good time. Each lean4lean
+    # process is bounded by the script (KR_TIMEOUT, default 7200 s).
     timeout-minutes: 240
     steps:
       - name: Check out the repository

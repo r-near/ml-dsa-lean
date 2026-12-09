@@ -35,7 +35,12 @@ rx submit port-kr -- 'set -o pipefail; uptime; RUNNER_TEMP=$HOME/rx/scratch/port
 rx submit port-kr-olean -- 'set -o pipefail; uptime; mkdir -p ~/rx/scratch/port/kr/olean && RUNNER_TEMP=$HOME/rx/scratch/port/kr/olean scripts/kernel-replay-selftest.sh olean; echo "selftest exit $?"; KR_WORK=$HOME/rx/scratch/port/kr/olean/work scripts/kernel-replay-ci.sh --olean; echo "olean exit $?"; uptime'
 rx submit port-kr-c -- 'set -o pipefail; uptime; scripts/kernel-replay-sim.sh --keep setup build export; echo "sim exit $?"; uptime; df -h ~/rx/scratch'
 rx submit port-kr-c -- 'set -o pipefail; uptime; scripts/kernel-replay-sim.sh --keep selftest olean; echo "sim exit $?"; uptime; df -h ~/rx/scratch'
+rx submit port-kr -- 'set -o pipefail; uptime; bash scripts/lean-check.sh && KR_WORK=$HOME/rx/scratch/port/kr/work scripts/kernel-replay-ci.sh; echo "replay exit $?"; uptime; RUNNER_TEMP=$HOME/rx/scratch/port/kr scripts/kernel-replay-selftest.sh export; ...'
 ```
+
+The last command is the final re-run at the head of the port, after the Rust version pin and two more injections (`pin-rust`,
+`gate-mismatch`) were added. The container runs and the first box runs were made before that change, which adds one string
+comparison and doesn't change what the default mode or `--olean` checks.
 
 The `port-kr-olean` tree was built first with `lake build Impl Spec Proofs ImplZ ProofsZ` in the same job name. Build box: 60
 vCPUs, 235 GiB, shared with other jobs.
@@ -46,8 +51,8 @@ vCPUs, 235 GiB, shared with other jobs.
 |---|---|---|---|---|
 | `scripts/lean-check.sh`, then the default mode | steps 641 s summed; the whole job 15 min 6 s with the warm `lean-check.sh` | nanoda 9.71 GiB, con-ron 9.70 GiB (GNU time) | 19.99 → 22.08 | `LEAN CHECK OK: `, then `KERNEL REPLAY OK` |
 | self-test, export group | 161 s, 6 runs | | 19.31 → 17.72 | `KERNEL REPLAY SELF-TEST OK` |
-| self-test, olean group | 297 s, 11 runs | | 19.60 → (next run) | `KERNEL REPLAY SELF-TEST OK` |
-| `--olean` | lean4lean 2022 s | 9.80 GiB (Proofs.Witnesses) | (previous run) → 9.82 | `KERNEL REPLAY OK` |
+| self-test, olean group, then `--olean` in the same job | self-test 297 s, 11 runs; lean4lean 2022 s | 9.80 GiB (Proofs.Witnesses) | 19.60 at the start; 11.61 when `--olean` started; 9.82 at the end | `KERNEL REPLAY SELF-TEST OK`, then `KERNEL REPLAY OK` |
+| final re-run at the head: `lean-check.sh`, the default mode, the export group | nanoda 269 s, con-ron 250 s; self-test 202 s, 8 runs | nanoda 9.54 GiB, con-ron 9.76 GiB | 5.37 → 3.37 (4.38 after the repo checks) | `LEAN CHECK OK: `, `KERNEL REPLAY OK`, `KERNEL REPLAY SELF-TEST OK` |
 
 Default mode, by step: tool builds (con-ron download 15 s, lean4export 6 s, nanoda 16 s), `lake build --no-build` 2 s (`All
 targets up-to-date (3358 jobs)` after the whole `lean-check.sh`, self-tests included), restricted export 15 s (3.89 GiB), control
@@ -98,6 +103,16 @@ The first round's lean4lean scope was the 76 non-root modules of Impl, Spec and 
 non-prefix modules of the five roots' import closure (16,740), the zeroize build included. lean4lean counts one per `addDecl`
 call, so an inductive type with its constructors and recursor is one declaration.
 
+lean4lean at its default fuel still stops on the theorem the first round named, so the raised fuel is still needed (a
+one-off run of the built lean4lean without the `--config` flags, on the `port-kr-olean` tree):
+
+```
+lean4lean found a problem in Proofs.NTTOps:
+at Proofs.ScalarVectorNTT_eq: (kernel) deterministic timeout
+Command exited with non-zero status 1
+7.17 s 1995488 KB
+```
+
 ### Fault injection
 
 Each fault is injected into a real run. The self-test checks the run's last line and that it stopped before the checkers it
@@ -108,9 +123,12 @@ self-test pin-lean4export: KERNEL REPLAY FAIL: lean4export: cannot fetch the pin
 self-test pin-nanoda: KERNEL REPLAY FAIL: nanoda_lib: cannot fetch the pinned commit 7aa17cf6d5aca6a298db935f5a317076db2d1e20 from https://github.com/ammkrn/nanoda_lib
 self-test pin-conron-archive: KERNEL REPLAY FAIL: con-ron archive lean-4.35.0-linux.tar.zst: sha256 7289597a44543246c9227b8cae501767e095ce17f6d448b95fc4a8dc97268f6d does not match the pin 7289597a44543246c9227b8cae501767e095ce17f6d448b95fc4a8dc97268f60
 self-test pin-conron: KERNEL REPLAY FAIL: con-ron: sha256 60f4ca9fb9436c323789fa49aae33af6dcd1b9b54b43a66b461779ce79fd8eec does not match the pin 60f4ca9fb9436c323789fa49aae33af6dcd1b9b54b43a66b461779ce79fd8ee0
+self-test pin-rust: KERNEL REPLAY FAIL: Rust: 'cargo 1.95.0 (f2d3ce0bd 2026-03-21)' is not the pinned version 1.95.1
+self-test gate-mismatch: KERNEL REPLAY FAIL: the names of the run keccak4-theorems-Impl differ from those scripts/check-axioms.sh checked (.lake/axioms-check-keccak4-theorems-Impl.lean)
 self-test missing-root: KERNEL REPLAY FAIL: the restricted export is incomplete or has another axiom
 self-test control-untampered: KERNEL REPLAY FAIL: the control failed: a checker did not accept the clean control or did not reject the tampered one (see above)
-KERNEL REPLAY SELF-TEST OK: export: every injected fault failed the run at the expected point (6 runs)
+self-test time: 202 s, 8 runs
+KERNEL REPLAY SELF-TEST OK: export: every injected fault failed the run at the expected point (8 runs)
 
 self-test pin-lean4lean: KERNEL REPLAY FAIL: lean4lean: cannot fetch the pinned commit ef849dfbd94ab5a6f3ad2793a57b8a1cbe19d920 from https://github.com/digama0/lean4lean
 self-test clean fixture: lean4lean: 5 module runs, checked 5 declarations in total (10 targets of scripts/kernel-recheck.sh; 5 prefix modules with no constant of their own) / KERNEL REPLAY OK
@@ -126,14 +144,21 @@ self-test root: KERNEL REPLAY FAIL: module(s) that are a prefix of other modules
 KERNEL REPLAY SELF-TEST OK: olean: every injected fault failed the run at the expected point (11 runs)
 ```
 
-The missing-root run deletes the export's declaration of the first name of `headline-theorems-zeroize.txt`, so the self-test also
-shows that the zeroize list is in scope. It requires the line `missing root: <that name>` and `roots_missing=1`, and no control or
-checker step. The control-untampered run requires both clean controls accepted, `NOT REJECTED control-tampered-nanoda: rc=0` and
+(The export group is the final re-run at the head, 8 runs; the first box run and the container ran the 6 faults before
+`pin-rust` and `gate-mismatch` existed.) The missing-root run deletes the export's declaration of the first name of
+`headline-theorems-zeroize.txt` that no other list names (`ProofsZ.mul_shoup_spec`), so the self-test also shows that the zeroize
+list is in scope. It requires the line `missing root: <that name>` and `roots_missing=1`, and no control or checker step. The
+gate-mismatch run leaves one name out of the keccak4 run's roots; the comparison with the axiom gate's input file must fail before
+the export. The pin-rust run expects another Rust version than the one cargo reports, and must fail before nanoda is built. The control-untampered run requires both clean controls accepted, `NOT REJECTED control-tampered-nanoda: rc=0` and
 `NOT REJECTED control-tampered-conron: rc=0`, and no step of the long checks. Each pin run requires that no export or checker step
 ran. Each fixture attack requires lean4lean's own `lean4lean found a problem in <module>` and a nonzero status for exactly that
 module. The fixtures are those of `scripts/kernel-recheck.sh --self-test` (an unchecked `False` by `debug.skipKernelTC`, by
 `addDeclCore` without the check, by a macro, by `command_elab`, by a lakefile `-D`, in a ProofsZ module, in a SpecTests module a
 Proofs module imports, and in a built module outside the import closure).
+
+Not injected: an export with an axiom besides the three (the analysis fails on it, the same code path as a missing root), and
+a rejection of the main export by nanoda or con-ron (the verdict uses the same `accept` check whose failure the
+control-untampered run shows from the other side).
 
 ## Container measurement
 
@@ -147,10 +172,22 @@ home. The driver is `scripts/kernel-replay-sim.sh`. Memory is the largest `anon`
 |---|---|---|---|---|
 | build: `lake exe cache get`, then `LEAN_NUM_THREADS=2 lake build Impl Spec Proofs ImplZ ProofsZ` | 1349 s (the build alone 19:53, largest process 10.40 GiB) | 12.95 GiB | 16.50 → 8.22 | `Build completed successfully (3359 jobs)` |
 | default mode (the `lean` job's step) | 632 s | 9.24 GiB | 8.22 → 10.83 | `KERNEL REPLAY OK` |
-| self-tests, both groups | 533 s, 17 runs | 1.06 GiB | 10.41 → 9.70 | `KERNEL REPLAY SELF-TEST OK: export olean` |
+| self-tests, both groups (before `pin-rust` and `gate-mismatch`) | 533 s, 17 runs | 1.06 GiB | 10.41 → 9.70 | `KERNEL REPLAY SELF-TEST OK: export olean` |
+| `--olean` (lean4lean) | 2731 s (lean4lean 2699 s) | 8.01 GiB; largest process 9.77 GiB (Proofs.Witnesses, 988 s) | 9.70 → 11.80 | `KERNEL REPLAY OK` |
 
 The first container (build and default mode) ended with `memory.peak=16.00 GiB` (page cache) and `memory.events: ... oom 0
 oom_kill 0`. Disk after the build: `.elan` 2.8 GB, `.rustup` 585 MB, `.cargo` 42 MB, `lean/.lake` 8.0 GB.
+
+The second container (self-tests and `--olean`, on the same tree) ended with `memory.peak=10.09 GiB` and `memory.events: ... oom 0
+oom_kill 0`. `--olean` in the container:
+
+```
+lean4lean: 92 processes, summed process time 2696 s, largest resident set 9.77 GiB (Proofs.Witnesses)
+lean4lean wall time: 2699 s
+lean4lean: 92 module runs, checked 16740 declarations in total (98 targets of scripts/kernel-recheck.sh; 6 prefix modules with no constant of their own)
+KERNEL REPLAY OK
+PHASE olean rc=0 wall=2731s max_anon=8.01 GiB max_memory.current=10.07 GiB load_end=11.80 9.43 7.10
+```
 
 Default mode in the container, by step (GNU time):
 
@@ -179,3 +216,9 @@ memory.peak=16.00 GiB memory.events: low 0 high 0 max 2497 oom 0 oom_kill 0 oom_
   GiB anonymous, is below the build's 12.95 GiB. The 1.27 factor is an estimate, and no GitHub run has been made yet.
 * **`--olean` and the self-tests: the new weekly job `kernel-replay-olean` of `lean.yml`.** The lean4lean group of the self-test
   runs before the build, then the build, the lean4lean replay, and the export group of the self-test (which needs the build).
+  In the container: build 1349 s, self-tests 533 s, lean4lean 2731 s, about 77 minutes; scaled by 1.27 and with setup, about
+  1 h 40 min on GitHub, inside the job's 240-minute timeout. Each process stays under 10 GiB, one at a time.
+* **Not run on the final tree:** the `repo-checks` steps `cfg-expanded` and `cfg-expanded-selftest` fail on the build box
+  because the box's managed Cargo target directory puts the `cfg-expanded` binary somewhere other than
+  `scripts/cfg-expanded/target/release/`. This port changes none of their inputs. The other 16 steps of that matrix passed
+  with `scripts/ci.sh --strict --only <step>`.
