@@ -1,0 +1,767 @@
+# Proof mutation manifest, read by scripts/mutants/mutants.py (run it with scripts/mutants/run.sh).
+#
+# Each [[mutant]] is one planted bug. The runner copies the built lean/ tree, applies the edits, builds `build` and
+# classifies the result with the kill rule in mutants.py (resource, survived, strong, weak; see the header of run.sh).
+#
+# Fields:
+#   id          short name, used for --only and in the result tables.
+#   origin      "spike-N" (the mutation jobs of the vacuity-audit spike, bench/results/2026-12-08-vacuity-audit.md section 5)
+#               or "history: <category>" (a reconstruction of the uncommitted 29-mutant round of docs/assurance-history.md,
+#               section 4, row "Proof mutation testing", by its category list).
+#   description what the planted bug does.
+#   src         the src/ site the edit corresponds to ("spec" for a mutation of the Lean specification itself). For edits of
+#               lean/Impl/Funs.lean the runner also prints the Source: line of the extracted definition.
+#   build       Lake targets: the module(s) that hold the target theorems (Lake builds their imports first).
+#   targets     the spec theorems of the mutated function, as "File.lean:declaration" (the declaration name as written after
+#               `theorem`/`lemma`). The kill rule needs them: a failure counts as a strong kill only if the first error of a
+#               target module lies inside one of these and is an unprovable goal or a type mismatch.
+#   allow_survive  optional reason; a survivor with a reason does not fail the run (none is allowlisted now).
+#   [[mutant.edit]]
+#     file      path relative to lean/.
+#     scope     optional: the edit is limited to the declaration whose first line starts with this text (up to the next
+#               top-level declaration or doc comment).
+#     search, replace   literal text (TOML strings; a multi-line string is allowed).
+#     count     the exact number of matches expected inside the scope; every match is replaced. A different count means
+#               the mutant is `not-applied`, which voids the run.
+#     role      "mutation" (default) or "companion": a companion edit keeps other text consistent with the mutation (the
+#               `decide +kernel` sanity examples of Spec, or a lemma that only restates the spec, as in the spike's "b"
+#               variants). Companion edits never touch a target theorem.
+
+# ----------------------------------------------------------------------------------------------------------------------
+# The spike's 14 mutants (bench/results/2026-12-08-vacuity-audit.md, section 5). The spike's sed scripts, made literal.
+# An earlier brief counted 13; the spike's job file has 14 (1 1b 2 2b 3 3b 4 5 6 6b 7 8a 8b 8c) plus the control.
+# ----------------------------------------------------------------------------------------------------------------------
+
+[[mutant]]
+id = "s1"
+origin = "spike-1"
+description = "Spec.Verify returns none instead of `some false` for a long ctx and instead of Verify_internal otherwise"
+src = "spec"
+build = ["Proofs.API"]
+targets = ["Proofs/API.lean:verifyAPI_spec", "Proofs/API.lean:verifyAPI_ctx_long",
+  "Proofs/API.lean:_root_.Proofs.verify_44_correct", "Proofs/API.lean:_root_.Proofs.verify_65_correct",
+  "Proofs/API.lean:_root_.Proofs.verify_87_correct", "Proofs/API.lean:_root_.Proofs.verify_44_ctx_long",
+  "Proofs/API.lean:_root_.Proofs.verify_65_ctx_long", "Proofs/API.lean:_root_.Proofs.verify_87_ctx_long"]
+[[mutant.edit]]
+file = "Spec/MLDSA.lean"
+scope = "def Verify (p"
+search = "then return some false                -- 1-3"
+replace = "then return none -- 1-3"
+count = 1
+[[mutant.edit]]
+file = "Spec/MLDSA.lean"
+scope = "def Verify (p"
+search = "return Verify_internal p pk M' σ F                        -- 6"
+replace = "return none -- 6"
+count = 1
+
+[[mutant]]
+id = "s1b"
+origin = "spike-1b"
+description = "as s1, with the spec-restating lemmas Verify_long and Verify_short restated as `= none`"
+src = "spec"
+build = ["Proofs.API"]
+targets = ["Proofs/API.lean:verifyAPI_spec", "Proofs/API.lean:verifyAPI_ctx_long",
+  "Proofs/API.lean:_root_.Proofs.verify_44_correct", "Proofs/API.lean:_root_.Proofs.verify_65_correct",
+  "Proofs/API.lean:_root_.Proofs.verify_87_correct", "Proofs/API.lean:_root_.Proofs.verify_44_ctx_long",
+  "Proofs/API.lean:_root_.Proofs.verify_65_ctx_long", "Proofs/API.lean:_root_.Proofs.verify_87_ctx_long"]
+[[mutant.edit]]
+file = "Spec/MLDSA.lean"
+scope = "def Verify (p"
+search = "then return some false                -- 1-3"
+replace = "then return none -- 1-3"
+count = 1
+[[mutant.edit]]
+file = "Spec/MLDSA.lean"
+scope = "def Verify (p"
+search = "return Verify_internal p pk M' σ F                        -- 6"
+replace = "return none -- 6"
+count = 1
+[[mutant.edit]]
+role = "companion"
+file = "Proofs/API.lean"
+scope = "theorem Verify_long"
+search = "= some false := by"
+replace = "= none := by"
+count = 1
+[[mutant.edit]]
+role = "companion"
+file = "Proofs/API.lean"
+scope = "theorem Verify_short"
+search = "= Spec.Verify_internal sp pk ([0, UInt8.ofNat ctx.length] ++ ctx ++ M) σ F := by"
+replace = "= none := by"
+count = 1
+[[mutant.edit]]
+role = "companion"
+file = "Proofs/API.lean"
+scope = "theorem Verify_short"
+search = "  rw [← mprime_eq]\n"
+replace = "  skip\n"
+count = 1
+
+[[mutant]]
+id = "s2"
+origin = "spike-2"
+description = "Spec.Verify_internal step 13: the verdict negated"
+src = "spec"
+build = ["Proofs.Verify"]
+targets = ["Proofs/Verify.lean:verify_internal_spec", "Proofs/Verify.lean:verify_internal_correct",
+  "Proofs/Verify.lean:verify_internal_correct_of_isSome"]
+[[mutant.edit]]
+file = "Spec/MLDSA.lean"
+search = "return some (decide (‖z‖∞ < p.γ₁ - p.β) && c_tilde == c_tilde')    -- 13"
+replace = "return some (!(decide (‖z‖∞ < p.γ₁ - p.β) && c_tilde == c_tilde'))    -- 13"
+count = 1
+
+[[mutant]]
+id = "s2b"
+origin = "spike-2b"
+description = "as s2, with the spec-restating lemma verify_some restated with the negation"
+src = "spec"
+build = ["Proofs.Verify"]
+targets = ["Proofs/Verify.lean:verify_internal_spec", "Proofs/Verify.lean:verify_internal_correct",
+  "Proofs/Verify.lean:verify_internal_correct_of_isSome"]
+[[mutant.edit]]
+file = "Spec/MLDSA.lean"
+search = "return some (decide (‖z‖∞ < p.γ₁ - p.β) && c_tilde == c_tilde')    -- 13"
+replace = "return some (!(decide (‖z‖∞ < p.γ₁ - p.β) && c_tilde == c_tilde'))    -- 13"
+count = 1
+[[mutant.edit]]
+role = "companion"
+file = "Proofs/Verify.lean"
+scope = "theorem verify_some"
+search = "      b = (decide (‖z‖∞ < sp.γ₁ - sp.β) &&"
+replace = "      b = !(decide (‖z‖∞ < sp.γ₁ - sp.β) &&"
+count = 1
+
+[[mutant]]
+id = "s3"
+origin = "spike-3"
+description = "Spec.Verify_internal step 13: ‖z‖∞ < γ₁ − β becomes ≤"
+src = "spec"
+build = ["Proofs.Verify"]
+targets = ["Proofs/Verify.lean:verify_internal_spec", "Proofs/Verify.lean:verify_internal_correct",
+  "Proofs/Verify.lean:verify_internal_correct_of_isSome"]
+[[mutant.edit]]
+file = "Spec/MLDSA.lean"
+search = "decide (‖z‖∞ < p.γ₁ - p.β)"
+replace = "decide (‖z‖∞ ≤ p.γ₁ - p.β)"
+count = 1
+
+[[mutant]]
+id = "s3b"
+origin = "spike-3b"
+description = "as s3, with the spec-restating lemma verify_some restated with ≤"
+src = "spec"
+build = ["Proofs.Verify"]
+targets = ["Proofs/Verify.lean:verify_internal_spec", "Proofs/Verify.lean:verify_internal_correct",
+  "Proofs/Verify.lean:verify_internal_correct_of_isSome"]
+[[mutant.edit]]
+file = "Spec/MLDSA.lean"
+search = "decide (‖z‖∞ < p.γ₁ - p.β)"
+replace = "decide (‖z‖∞ ≤ p.γ₁ - p.β)"
+count = 1
+[[mutant.edit]]
+role = "companion"
+file = "Proofs/Verify.lean"
+scope = "theorem verify_some"
+search = "      b = (decide (‖z‖∞ < sp.γ₁ - sp.β)"
+replace = "      b = (decide (‖z‖∞ ≤ sp.γ₁ - sp.β)"
+count = 1
+
+[[mutant]]
+id = "s4"
+origin = "spike-4"
+description = "field::mul_shoup: the high word of x·zp taken with >> 31 instead of >> 32"
+src = "src/field.rs: mul_shoup"
+build = ["Proofs.FieldFast"]
+targets = ["Proofs/FieldFast.lean:mul_shoup_spec"]
+[[mutant.edit]]
+file = "Impl/Funs.lean"
+scope = "def field.mul_shoup"
+search = "i2 >>> 32#i32"
+replace = "i2 >>> 31#i32"
+count = 1
+
+[[mutant]]
+id = "s5"
+origin = "spike-5"
+description = "Spec parameter ML_DSA_65.ω: 55 becomes 56 (the Rust constant stays 55)"
+src = "spec"
+build = ["Proofs.Repr"]
+targets = ["Proofs/Repr.lean:ML_DSA_65_spec", "Proofs/Repr.lean:ML_DSA_65_valid"]
+[[mutant.edit]]
+file = "Spec/Params.lean"
+search = "k := 6, ℓ := 5, η := 4, ω := 55 }"
+replace = "k := 6, ℓ := 5, η := 4, ω := 56 }"
+count = 1
+[[mutant.edit]]
+role = "companion"
+file = "Spec/Params.lean"
+search = "ML_DSA_65.sigLen = 3309"
+replace = "ML_DSA_65.sigLen = 3310"
+count = 1
+
+[[mutant]]
+id = "s6"
+origin = "spike-6"
+description = "Spec.kappaBudget: + 1 becomes + 2 (one more spec attempt than the 16-bit counter allows)"
+src = "spec"
+build = ["Proofs.Sign"]
+targets = ["Proofs/Sign.lean:sign_loop_spec", "Proofs/Sign.lean:sign_prepared_core", "Proofs/Sign.lean:sign_internal_core",
+  "Proofs/Sign.lean:sign_internal_spec_some", "Proofs/Sign.lean:exhausted_spec_none", "Proofs/Sign.lean:sign_internal_spec_none"]
+[[mutant.edit]]
+file = "Spec/MLDSA.lean"
+scope = "def kappaBudget"
+search = "/ p.ℓ + 1\n"
+replace = "/ p.ℓ + 2\n"
+count = 1
+[[mutant.edit]]
+role = "companion"
+file = "Spec/MLDSA.lean"
+search = "kappaBudget ML_DSA_44 = 16384 ∧ kappaBudget ML_DSA_65 = 13107 ∧ kappaBudget ML_DSA_87 = 9362"
+replace = "kappaBudget ML_DSA_44 = 16385 ∧ kappaBudget ML_DSA_65 = 13108 ∧ kappaBudget ML_DSA_87 = 9363"
+count = 1
+
+[[mutant]]
+id = "s6b"
+origin = "spike-6b"
+description = "Spec.kappaBudget: + 1 becomes + 0 (the spec gives up one attempt before the Rust loop does)"
+src = "spec"
+build = ["Proofs.Sign"]
+targets = ["Proofs/Sign.lean:sign_loop_spec", "Proofs/Sign.lean:sign_prepared_core", "Proofs/Sign.lean:sign_internal_core",
+  "Proofs/Sign.lean:sign_internal_spec_some", "Proofs/Sign.lean:exhausted_spec_none", "Proofs/Sign.lean:sign_internal_spec_none"]
+[[mutant.edit]]
+file = "Spec/MLDSA.lean"
+scope = "def kappaBudget"
+search = "/ p.ℓ + 1\n"
+replace = "/ p.ℓ + 0\n"
+count = 1
+[[mutant.edit]]
+role = "companion"
+file = "Spec/MLDSA.lean"
+search = "kappaBudget ML_DSA_44 = 16384 ∧ kappaBudget ML_DSA_65 = 13107 ∧ kappaBudget ML_DSA_87 = 9362"
+replace = "kappaBudget ML_DSA_44 = 16383 ∧ kappaBudget ML_DSA_65 = 13106 ∧ kappaBudget ML_DSA_87 = 9361"
+count = 1
+
+[[mutant]]
+id = "s7"
+origin = "spike-7"
+description = "verify_arith::reduce_lazy: x >> 23 becomes x >> 24"
+src = "src/verify_arith.rs: reduce_lazy"
+build = ["Proofs.NTTPub"]
+targets = ["Proofs/NTTPub.lean:reduce_lazy_spec", "Proofs/NTTPub.lean:reduce_loop", "Proofs/NTTPub.lean:ntt_pub_in_place_spec",
+  "Proofs/NTTPub.lean:ntt_pub_spec"]
+[[mutant.edit]]
+file = "Impl/Funs.lean"
+scope = "def verify_arith.reduce_lazy"
+search = "x >>> 23#i32"
+replace = "x >>> 24#i32"
+count = 1
+
+[[mutant]]
+id = "s8a"
+origin = "spike-8a"
+description = "4-way Keccak round loop: the two round constants of a double round swapped"
+src = "src/keccak4.rs: keccak_f1600_x4"
+build = ["Proofs.Keccak4"]
+targets = ["Proofs/Keccak4.lean:keccak_x4_states_loop_spec", "Proofs/Keccak4.lean:keccak_f1600_x4_spec",
+  "Proofs/Keccak4.lean:keccak_f1600_x4_eq_scalar"]
+[[mutant.edit]]
+file = "Impl/Funs.lean"
+scope = "def keccak4.keccak_f1600_x4_loop0_loop0.body"
+search = "keccak4.lane_rounds2 s i i1 i3\n"
+replace = "keccak4.lane_rounds2 s i i3 i1\n"
+count = 1
+
+[[mutant]]
+id = "s8b"
+origin = "spike-8b"
+description = "scalar Keccak round: the round constant XORed with 2 before iota"
+src = "src/keccak.rs: keccak_f1600"
+build = ["Proofs.KeccakPerm"]
+targets = ["Proofs/KeccakPerm.lean:keccak_f1600_spec"]
+[[mutant.edit]]
+file = "Impl/Funs.lean"
+scope = "def keccak.keccak_f1600_loop0.body"
+search = "    let i ← Array.index_usize keccak.RC round\n"
+replace = "    let i ← Array.index_usize keccak.RC round\n    let i ← lift (i ^^^ 2#u64)\n"
+count = 1
+
+[[mutant]]
+id = "s8c"
+origin = "spike-8c"
+description = "Keccak round-constant table keccak::RC: entry 8 (138) becomes 139"
+src = "src/keccak.rs: RC"
+build = ["Proofs.KeccakPerm"]
+targets = ["Proofs/KeccakPerm.lean:RC_eq", "Proofs/KeccakPerm.lean:RC_idx", "Proofs/KeccakPerm.lean:keccak_f1600_spec"]
+[[mutant.edit]]
+file = "Impl/Funs.lean"
+scope = "def keccak.RC "
+search = " 138#u64, 136#u64,"
+replace = " 139#u64, 136#u64,"
+count = 1
+
+# ----------------------------------------------------------------------------------------------------------------------
+# Reconstructions of the historical round, by category. The five that `cargo test` missed then come first (h01 to h06;
+# h01 and h02 are both the λ/4-byte c̃ compare). The original 29 were not recorded one by one, so these are new mutants of
+# the same categories, not copies of the old ones.
+# ----------------------------------------------------------------------------------------------------------------------
+
+[[mutant]]
+id = "h01"
+origin = "history: c̃ compare (prefix_eq)"
+description = "verify::prefix_eq: the compare loop starts at byte 1, so the first byte of c̃ is never compared"
+src = "src/verify.rs: prefix_eq"
+build = ["Proofs.Steps"]
+targets = ["Proofs/Steps.lean:prefix_eq_spec", "Proofs/Steps.lean:prefix_eq_loop_spec"]
+[[mutant.edit]]
+file = "Impl/Funs.lean"
+scope = "def verify.prefix_eq"
+search = "verify.prefix_eq_loop a b len 0#u8 0#usize"
+replace = "verify.prefix_eq_loop a b len 0#u8 1#usize"
+count = 1
+
+[[mutant]]
+id = "h02"
+origin = "history: c̃ compare (prefix_eq)"
+description = "verify::verify_core: c̃ compared on 32 bytes instead of λ/4 (the same for ML-DSA-44, short for 65 and 87)"
+src = "src/verify.rs: verify_core, prefix_eq(c_tilde, &c_tilde_prime, p.c_tilde_len)"
+build = ["Proofs.Verify"]
+targets = ["Proofs/Verify.lean:verify_core_spec", "Proofs/Verify.lean:verify_decoded_spec", "Proofs/Verify.lean:verify_internal_spec"]
+[[mutant.edit]]
+file = "Impl/Funs.lean"
+scope = "def verify.verify_core"
+search = "verify.prefix_eq c_tilde c_tilde_prime1 p.c_tilde_len"
+replace = "verify.prefix_eq c_tilde c_tilde_prime1 32#usize"
+count = 1
+
+[[mutant]]
+id = "h03"
+origin = "history: norm bounds (infinity_norm)"
+description = "rounding::infinity_norm: the wrap threshold q >> 1 becomes (q >> 1) + 1 (written as 8380419 >> 1, the same shape)"
+src = "src/rounding.rs: infinity_norm"
+build = ["Proofs.Repr"]
+targets = ["Proofs/Repr.lean:infinity_norm_spec", "Proofs/Repr.lean:infinity_norm_repr"]
+[[mutant.edit]]
+file = "Impl/Funs.lean"
+scope = "def rounding.infinity_norm"
+search = "let i ← field.Q >>> 1#i32"
+replace = "let i ← 8380419#u32 >>> 1#i32"
+count = 1
+
+[[mutant]]
+id = "h04"
+origin = "history: hint checks (count > ω)"
+description = "encode::hint_bit_unpack: the check that a row count byte is at most ω dropped"
+src = "src/encode.rs: hint_bit_unpack, `if end > p.omega`"
+build = ["Proofs.Hint"]
+targets = ["Proofs/Hint.lean:hint_bit_unpack_rows_loop_spec", "Proofs/Hint.lean:hint_bit_unpack_rows_spec",
+  "Proofs/Hint.lean:hint_bit_unpack_spec"]
+[[mutant.edit]]
+file = "Impl/Funs.lean"
+scope = "def encode.hint_bit_unpack_rows_loop.body"
+search = "if «end» > p.omega"
+replace = "if «end» > 255#usize"
+count = 1
+
+[[mutant]]
+id = "h05"
+origin = "history: norm bounds (Verify ‖z‖∞ <)"
+description = "rounding::vec_norm_lt_pub (Verify's ‖z‖∞ < γ₁ − β): a coefficient at exactly the bound is accepted"
+src = "src/rounding.rs: vec_norm_lt_pub"
+build = ["Proofs.VerifyArith"]
+targets = ["Proofs/VerifyArith.lean:norm_row_loop", "Proofs/VerifyArith.lean:norm_loop", "Proofs/VerifyArith.lean:vec_norm_lt_pub_spec"]
+[[mutant.edit]]
+file = "Impl/Funs.lean"
+scope = "def rounding.vec_norm_lt_pub_loop0_loop0.body"
+search = "(¬ ((x < bound) || (x > i1)))"
+replace = "(¬ ((x <= bound) || (x >= i1)))"
+count = 1
+
+[[mutant]]
+id = "h06"
+origin = "history: κ budget"
+description = "sign::more_attempts: κ + ℓ − 1 <= 0xFFFF becomes <, which skips the last attempt"
+src = "src/sign.rs: more_attempts"
+build = ["Proofs.Sign"]
+targets = ["Proofs/Sign.lean:more_attempts_spec", "Proofs/Sign.lean:sign_loop_spec"]
+[[mutant.edit]]
+file = "Impl/Funs.lean"
+scope = "def sign.more_attempts"
+search = "ok (i2 <= 65535#u32)"
+replace = "ok (i2 < 65535#u32)"
+count = 1
+
+[[mutant]]
+id = "h07"
+origin = "history: hint checks (increasing positions)"
+description = "encode::hint_bit_unpack: positions within a row must be strictly increasing; >= becomes >, so a repeat is accepted"
+src = "src/encode.rs: hint_bit_unpack_row"
+build = ["Proofs.Hint"]
+targets = ["Proofs/Hint.lean:hint_bit_unpack_row_loop_spec", "Proofs/Hint.lean:hint_bit_unpack_row_spec",
+  "Proofs/Hint.lean:hint_bit_unpack_rows_loop_spec", "Proofs/Hint.lean:hint_bit_unpack_spec"]
+[[mutant.edit]]
+file = "Impl/Funs.lean"
+scope = "def encode.hint_bit_unpack_row_loop.body"
+search = "if i1 >= i2"
+replace = "if i1 > i2"
+count = 1
+
+[[mutant]]
+id = "h08"
+origin = "history: hint checks (zero padding)"
+description = "encode::hint_bit_unpack: a padding byte of 1 is accepted (the zero-padding check weakened)"
+src = "src/encode.rs: hint_bit_unpack_padding"
+build = ["Proofs.Hint"]
+targets = ["Proofs/Hint.lean:hint_bit_unpack_padding_loop_spec", "Proofs/Hint.lean:hint_bit_unpack_padding_spec",
+  "Proofs/Hint.lean:hint_bit_unpack_spec"]
+[[mutant.edit]]
+file = "Impl/Funs.lean"
+scope = "def encode.hint_bit_unpack_padding_loop.body"
+search = "if i != 0#u8"
+replace = "if i > 1#u8"
+count = 1
+
+[[mutant]]
+id = "h09"
+origin = "history: rounding edge cases (Decompose)"
+description = "rounding::decompose: the r⁺ − r₀ = q − 1 edge case keeps r₀ instead of r₀ − 1"
+src = "src/rounding.rs: decompose"
+build = ["Proofs.Rounding"]
+targets = ["Proofs/Rounding.lean:decompose_44", "Proofs/Rounding.lean:decompose_65", "Proofs/Rounding.lean:decompose_spec"]
+[[mutant.edit]]
+file = "Impl/Funs.lean"
+scope = "def rounding.decompose"
+search = "let i10 ← field.sub r0 1#u32"
+replace = "let i10 ← field.sub r0 0#u32"
+count = 1
+
+[[mutant]]
+id = "h10"
+origin = "history: rounding edge cases (UseHint, r₀ > 0)"
+description = "rounding::low_is_positive (UseHint's r₀ > 0): < becomes <=, so r₀ = (q − 1)/2 + 1 counts as positive"
+src = "src/rounding.rs: low_is_positive"
+build = ["Proofs.Rounding"]
+targets = ["Proofs/Rounding.lean:low_is_positive_spec"]
+[[mutant.edit]]
+file = "Impl/Funs.lean"
+scope = "def rounding.low_is_positive"
+search = "ok (i < i1)"
+replace = "ok (i <= i1)"
+count = 1
+
+[[mutant]]
+id = "h11"
+origin = "history: rounding edge cases (UseHint wrap)"
+description = "rounding::use_hint_g88: r₁ + 1 at r₁ = 43 wraps to 1 instead of 0"
+src = "src/rounding.rs: use_hint_g88"
+build = ["Proofs.Rounding"]
+targets = ["Proofs/Rounding.lean:use_hint_g88_spec"]
+[[mutant.edit]]
+file = "Impl/Funs.lean"
+scope = "def rounding.use_hint_g88"
+search = "if r11 = 43#u32\n      then ok 0#u32"
+replace = "if r11 = 43#u32\n      then ok 1#u32"
+count = 1
+
+[[mutant]]
+id = "h12"
+origin = "history: hint checks (MakeHint)"
+description = "rounding::make_hint: the hint is set when the high bits agree instead of when they differ"
+src = "src/rounding.rs: make_hint"
+build = ["Proofs.Rounding"]
+targets = ["Proofs/Rounding.lean:make_hint_spec"]
+[[mutant.edit]]
+file = "Impl/Funs.lean"
+scope = "def rounding.make_hint"
+search = "ok (r1 != v1)"
+replace = "ok (r1 = v1)"
+count = 1
+
+[[mutant]]
+id = "h13"
+origin = "history: rounding edge cases (Power2Round)"
+description = "rounding::power2round: r₁ = (r − r₀) >> 12 instead of >> d = 13"
+src = "src/rounding.rs: power2round"
+build = ["Proofs.Rounding"]
+targets = ["Proofs/Rounding.lean:power2round_spec"]
+[[mutant.edit]]
+file = "Impl/Funs.lean"
+scope = "def rounding.power2round"
+search = "let r1 ← i1 >>> 13#i32"
+replace = "let r1 ← i1 >>> 12#i32"
+count = 1
+
+[[mutant]]
+id = "h14"
+origin = "history: NTT⁻¹ layers and scale"
+description = "ntt::ntt_inverse_layer: the butterfly difference t − w[j + len] becomes w[j + len] − t"
+src = "src/ntt.rs: ntt_inverse_layer"
+build = ["Proofs.NTTInverse"]
+targets = ["Proofs/NTTInverse.lean:inner_loop_inv", "Proofs/NTTInverse.lean:outer_loop_inv", "Proofs/NTTInverse.lean:layer_inv_spec",
+  "Proofs/NTTInverse.lean:ntt_inverse_body_mut_spec", "Proofs/NTTInverse.lean:ntt_inverse_spec"]
+[[mutant.edit]]
+file = "Impl/Funs.lean"
+scope = "def ntt.ntt_inverse_layer_loop0_loop0.body"
+search = "let i5 ← field.sub t i4"
+replace = "let i5 ← field.sub i4 t"
+count = 1
+
+[[mutant]]
+id = "h15"
+origin = "history: NTT⁻¹ layers and scale"
+description = "ntt::ntt_inverse: the final scale factor 256⁻¹ mod q (8347681) becomes 8347680 (its Shoup constant unchanged)"
+src = "src/ntt.rs: ntt_inverse_body_mut, final scaling loop"
+build = ["Proofs.NTTInverse"]
+targets = ["Proofs/NTTInverse.lean:scale_loop", "Proofs/NTTInverse.lean:ntt_inverse_body_mut_spec", "Proofs/NTTInverse.lean:ntt_inverse_spec"]
+[[mutant.edit]]
+file = "Impl/Funs.lean"
+scope = "def ntt.ntt_inverse_body_mut_loop.body"
+search = "field.mul_shoup 8347681#u32 ntt.F_SHOUP i"
+replace = "field.mul_shoup 8347680#u32 ntt.F_SHOUP i"
+count = 1
+
+[[mutant]]
+id = "h16"
+origin = "history: NTT⁻¹ layers and scale"
+description = "ntt::ntt_inverse_body_mut: the second layer runs on the input, so the first layer's result is dropped"
+src = "src/ntt.rs: ntt_inverse_body_mut"
+build = ["Proofs.NTTInverse"]
+targets = ["Proofs/NTTInverse.lean:ntt_inverse_body_mut_spec", "Proofs/NTTInverse.lean:ntt_inverse_spec"]
+[[mutant.edit]]
+file = "Impl/Funs.lean"
+scope = "def ntt.ntt_inverse_body_mut\n"
+search = "ntt.ntt_inverse_layer 2#usize 64#usize w1 m"
+replace = "ntt.ntt_inverse_layer 2#usize 64#usize w m"
+count = 1
+
+[[mutant]]
+id = "h17"
+origin = "history: NTT⁻¹ layers and scale"
+description = "verify_arith::ntt_inverse_pub_in_place (verify-only NTT⁻¹): the first lazy layer's result is dropped"
+src = "src/verify_arith.rs: ntt_inverse_pub_in_place"
+build = ["Proofs.NTTPub"]
+targets = ["Proofs/NTTPub.lean:ntt_inverse_pub_in_place_spec", "Proofs/NTTPub.lean:ntt_inverse_pub_spec"]
+[[mutant.edit]]
+file = "Impl/Funs.lean"
+scope = "def verify_arith.ntt_inverse_pub_in_place\n"
+search = "verify_arith.ntt_inverse_lazy_layer 2#usize 64#usize w1 m i"
+replace = "verify_arith.ntt_inverse_lazy_layer 2#usize 64#usize w m i"
+count = 1
+
+[[mutant]]
+id = "h18"
+origin = "history: sampler indices (RejNTTPoly)"
+description = "sampling::rej_ntt_poly: the candidate is built from bytes (b1, b0, b2) instead of (b0, b1, b2)"
+src = "src/sampling.rs: rej_ntt_poly, coeff_from_three_bytes(s[0], s[1], s[2])"
+build = ["Proofs.SampleA"]
+targets = ["Proofs/SampleA.lean:rej_body_spec", "Proofs/SampleA.lean:rej_loop_spec", "Proofs/SampleA.lean:rej_ntt_poly_spec_aux",
+  "Proofs/SampleA.lean:rej_ntt_poly_spec"]
+# The first design of h18 (coeff_from_three_bytes: mask 0x7F becomes 0xFF) hit the heartbeat limit in
+# coeff_from_three_bytes_spec on both attempts (Proofs/Coeff.lean:102:38, `(deterministic) timeout at whnf`): a
+# deterministic resource result, so it was replaced by this same-shape edit (bench/results/2026-12-08-mutants.md).
+[[mutant.edit]]
+file = "Impl/Funs.lean"
+scope = "def sampling.rej_ntt_poly_loop.body"
+search = "sampling.coeff_from_three_bytes i i1 i2"
+replace = "sampling.coeff_from_three_bytes i1 i i2"
+count = 1
+
+[[mutant]]
+id = "h19"
+origin = "history: sampler indices (CoeffFromThreeBytes)"
+description = "sampling::coeff_from_three_bytes: z < q becomes z <= q, so z = q is accepted"
+src = "src/sampling.rs: coeff_from_three_bytes"
+build = ["Proofs.Coeff"]
+targets = ["Proofs/Coeff.lean:coeff_from_three_bytes_spec"]
+[[mutant.edit]]
+file = "Impl/Funs.lean"
+scope = "def sampling.coeff_from_three_bytes"
+search = "if z < field.Q"
+replace = "if z <= field.Q"
+count = 1
+
+[[mutant]]
+id = "h20"
+origin = "history: sampler indices (CoeffFromHalfByte)"
+description = "sampling::coeff_from_half_byte, η = 4: b < 9 becomes b < 10"
+src = "src/sampling.rs: coeff_from_half_byte"
+build = ["Proofs.Coeff"]
+targets = ["Proofs/Coeff.lean:coeff_from_half_byte_spec"]
+[[mutant.edit]]
+file = "Impl/Funs.lean"
+scope = "def sampling.coeff_from_half_byte"
+search = "if b < 9#u8"
+replace = "if b < 10#u8"
+count = 1
+
+[[mutant]]
+id = "h21"
+origin = "history: sampler indices (SampleInBall)"
+description = "sampling::sample_in_ball: the rejection j > i becomes j >= i, so j = i is rejected"
+src = "src/sampling.rs: sample_in_ball"
+build = ["Proofs.SampleBall"]
+targets = ["Proofs/SampleBall.lean:inner_loop_spec", "Proofs/SampleBall.lean:outer_loop_spec", "Proofs/SampleBall.lean:sample_in_ball_spec"]
+[[mutant.edit]]
+file = "Impl/Funs.lean"
+scope = "def sampling.sample_in_ball_loop1_loop0.body"
+search = "if i2 > i\n"
+replace = "if i2 >= i\n"
+count = 1
+
+[[mutant]]
+id = "h22"
+origin = "history: seeds and hash inputs (ExpandA)"
+description = "sampling::expand_a: the seed bytes ρ ‖ s ‖ r become ρ ‖ r ‖ s (row and column index swapped)"
+src = "src/sampling.rs: expand_a"
+build = ["Proofs.SampleA"]
+targets = ["Proofs/SampleA.lean:inner_body_spec", "Proofs/SampleA.lean:inner_loop_spec", "Proofs/SampleA.lean:outer_body_spec",
+  "Proofs/SampleA.lean:expand_a_loop0_spec", "Proofs/SampleA.lean:expand_a_spec_aux", "Proofs/SampleA.lean:expand_a_spec"]
+[[mutant.edit]]
+file = "Impl/Funs.lean"
+scope = "def sampling.expand_a_loop0_loop0.body"
+search = "let i ← lift (UScalar.cast .U8 s)\n    let seed2 ← Array.update seed1 32#usize i\n    let i1 ← lift (UScalar.cast .U8 r)\n"
+replace = "let i ← lift (UScalar.cast .U8 r)\n    let seed2 ← Array.update seed1 32#usize i\n    let i1 ← lift (UScalar.cast .U8 s)\n"
+count = 1
+
+[[mutant]]
+id = "h23"
+origin = "history: seeds and hash inputs (ExpandMask)"
+description = "sampling::expand_mask: the 16-bit nonce absorbed big-endian instead of little-endian"
+src = "src/sampling.rs: expand_mask"
+build = ["Proofs.ExpandMask"]
+targets = ["Proofs/ExpandMask.lean:mask_loop", "Proofs/ExpandMask.lean:expand_mask_spec"]
+[[mutant.edit]]
+file = "Impl/Funs.lean"
+scope = "def sampling.expand_mask_loop0.body"
+search = "Array.make 2#usize [ i2, i4 ]"
+replace = "Array.make 2#usize [ i4, i2 ]"
+count = 1
+
+[[mutant]]
+id = "h24"
+origin = "history: seeds and hash inputs (KeyGen tr)"
+description = "keygen::keygen_internal: tr = H(pk) hashes one byte less of pk"
+src = "src/keygen.rs: keygen_internal, tr"
+build = ["Proofs.KeyGen"]
+targets = ["Proofs/KeyGen.lean:keygen_internal_spec"]
+[[mutant.edit]]
+file = "Impl/Funs.lean"
+scope = "def keygen.keygen_internal\n"
+search = "let i3 ← 32#usize + i2"
+replace = "let i3 ← 31#usize + i2"
+count = 1
+
+[[mutant]]
+id = "h25"
+origin = "history: seeds and hash inputs (KeyGen seed split)"
+description = "keygen::keygen_internal: K taken from bytes 64..96 of H(ξ ‖ k ‖ ℓ) instead of 96..128"
+src = "src/keygen.rs: keygen_internal, seed split"
+build = ["Proofs.KeyGen"]
+targets = ["Proofs/KeyGen.lean:loop0_spec", "Proofs/KeyGen.lean:keygen_internal_spec"]
+[[mutant.edit]]
+file = "Impl/Funs.lean"
+scope = "def keygen.keygen_internal_loop0.body"
+search = "let i2 ← 96#usize + i"
+replace = "let i2 ← 64#usize + i"
+count = 1
+
+[[mutant]]
+id = "h26"
+origin = "history: seeds and hash inputs (μ)"
+description = "verify::hash_mu: μ = H(tr ‖ M′) absorbs the ctx prefix a second time instead of M"
+src = "src/verify.rs: hash_mu"
+build = ["Proofs.Verify"]
+targets = ["Proofs/Verify.lean:hash_mu_spec"]
+[[mutant.edit]]
+file = "Impl/Funs.lean"
+scope = "def verify.hash_mu"
+search = "let hash3 ← keccak.Shake.absorb hash2 m\n"
+replace = "let hash3 ← keccak.Shake.absorb hash2 m_prefix\n"
+count = 1
+
+[[mutant]]
+id = "h27"
+origin = "history: seeds and hash inputs (ρ″)"
+description = "sign::sign_prepared_internal: ρ″ = H(K ‖ rnd ‖ μ) absorbs K a second time instead of rnd"
+src = "src/sign.rs: sign_prepared_internal, rho_pp"
+build = ["Proofs.Sign"]
+targets = ["Proofs/Sign.lean:sign_prepared_core", "Proofs/Sign.lean:sign_internal_core", "Proofs/Sign.lean:sign_internal_spec_some",
+  "Proofs/Sign.lean:sign_internal_spec_none"]
+[[mutant.edit]]
+file = "Impl/Funs.lean"
+scope = "def sign.sign_prepared_internal\n"
+search = "let h6 ← keccak.Shake.absorb h5 s4\n"
+replace = "let h6 ← keccak.Shake.absorb h5 s3\n"
+count = 1
+
+[[mutant]]
+id = "h28"
+origin = "history: ctx and length guards (ctx)"
+description = "api::ctx_prefix: |ctx| > 255 becomes > 256, so a 256-byte context is accepted"
+src = "src/api.rs: ctx_prefix"
+build = ["Proofs.Steps"]
+targets = ["Proofs/Steps.lean:ctx_prefix_spec", "Proofs/Steps.lean:ctx_prefix_loop_spec"]
+[[mutant.edit]]
+file = "Impl/Funs.lean"
+scope = "def api.ctx_prefix\n"
+search = "if i > 255#usize"
+replace = "if i > 256#usize"
+count = 1
+
+[[mutant]]
+id = "h29"
+origin = "history: ctx and length guards (σ length)"
+description = "verify::verify_internal_x4: the σ length check != becomes <, so a longer σ is decoded"
+src = "src/verify.rs: verify_internal_x4"
+build = ["Proofs.FastVerifyCore"]
+targets = ["Proofs/FastVerifyCore.lean:verify_internal_x4_eq"]
+[[mutant.edit]]
+file = "Impl/Funs.lean"
+scope = "def verify.verify_internal_x4"
+search = "if i2 != i3"
+replace = "if i2 < i3"
+count = 1
+
+[[mutant]]
+id = "h30"
+origin = "history: parameter constants"
+description = "params::ML_DSA_44: τ = 39 becomes 40"
+src = "src/params.rs: ML_DSA_44"
+build = ["Proofs.Repr"]
+targets = ["Proofs/Repr.lean:ML_DSA_44_spec", "Proofs/Repr.lean:ML_DSA_44_valid"]
+[[mutant.edit]]
+file = "Impl/Funs.lean"
+scope = "def params.ML_DSA_44"
+search = "tau := 39#usize"
+replace = "tau := 40#usize"
+count = 1
+
+[[mutant]]
+id = "h31"
+origin = "history: parameter constants"
+description = "params::ML_DSA_65: β = 196 becomes 195"
+src = "src/params.rs: ML_DSA_65"
+build = ["Proofs.Repr"]
+targets = ["Proofs/Repr.lean:ML_DSA_65_spec", "Proofs/Repr.lean:ML_DSA_65_valid"]
+[[mutant.edit]]
+file = "Impl/Funs.lean"
+scope = "def params.ML_DSA_65"
+search = "beta := 196#u32"
+replace = "beta := 195#u32"
+count = 1
+
+[[mutant]]
+id = "h32"
+origin = "history: κ budget"
+description = "sign::sign_prepared_internal loop: κ advances by 1 instead of ℓ after a rejected attempt"
+src = "src/sign.rs: sign_prepared_internal, kappa += L"
+build = ["Proofs.Sign"]
+targets = ["Proofs/Sign.lean:sign_loop_spec"]
+[[mutant.edit]]
+file = "Impl/Funs.lean"
+scope = "def sign.sign_prepared_internal_loop.body"
+search = "let kappa1 ← kappa + i1"
+replace = "let kappa1 ← kappa + 1#u32"
+count = 1

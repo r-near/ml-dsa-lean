@@ -1,0 +1,35 @@
+# Spike job vacuity-mut-8a (control: vacuity-mut-0): the grep -n excerpt of its build log as saved by the spike, diff and paths removed.
+Some required targets logged failures:
+- Proofs.Keccak4
+error: build failed
+exit=1
+6:✖ [1713/1713] Building Proofs.Keccak4 (129s)
+8:error: Proofs/Keccak4.lean:292:6: unsolved goals
+40:error: Lean exited with code 1
+43:error: build failed
+error: Proofs/Keccak4.lean:292:6: unsolved goals
+case pos
+s : St4
+r : Usize
+hr : ↑r + 1 < 24
+sc : St4
+i : Usize
+h1 : ↑i ≤ 4
+h2 : ∀ j < 4, pj sc j = if j < ↑i then Keccak.Rnd (Keccak.Rnd (pj s j) ↑r) (↑r + 1) else pj s j
+hi : i < 4#usize
+hi4 : ↑i < 4
+_✝³ : [> let PUnit.unit ← keccak.RC.index_usize r <]
+i1 : ↑r < keccak.RC.length
+x✝¹ : U64
+i1_post2 : x✝¹ = (↑keccak.RC)[↑r]
+i2 : Usize
+_✝² : [> let i2 ← r + 1#usize <]
+i2_post : ↑i2 = ↑r + 1
+_✝¹ : [> let PUnit.unit ← keccak.RC.index_usize i2 <]
+i3 : ↑i2 < keccak.RC.length
+x✝ : U64
+i3_post2 : x✝ = (↑keccak.RC)[↑i2]
+s1 : Std.Array (Std.Array U64 4#usize) 25#usize
+_✝ : [> let s1 ← keccak4.lane_rounds2 sc i x✝ x✝¹ <]
+s1_post : ∀ j < 4, pj s1 j = if j = ↑i then RndC (RndC (pj sc j) (toU64 x✝)) (toU64 x✝¹) else pj sc j
+i4 : Usize

@@ -1,0 +1,10 @@
+# Spike job vacuity-mut-4 (control: vacuity-mut-0): the grep -n excerpt of its build log as saved by the spike, diff and paths removed.
+Some required targets logged failures:
+- Proofs.FieldFast
+error: build failed
+exit=1
+3:✖ [1705/1705] Building Proofs.FieldFast (3.5s)
+5:error: Proofs/FieldFast.lean:75:12: omega could not prove the goal:
+30:error: Proofs/FieldFast.lean:75:12: omega could not prove the goal:
+60:error: Lean exited with code 1
+63:error: build failed
