@@ -41,3 +41,6 @@ s8c	syn-decide-false.log	1	strong		decide proved RC_eq false
 s8c	syn-decide-stuck.log	1	weak		decide did not reduce
 h29	syn-rfl.log	1	weak		rfl failure in the target verify_internal_x4_eq: not defeq is not false
 h28	syn-scalar-tac.log	1	strong		scalar_tac (preprocess; omega) fails inside ctx_prefix_spec
+h07	syn-heartbeat-and-goal.log	1	resource		heartbeat limit in a target next to an unsolved goal there: a limit voids the result
+h07	syn-oom-and-goal.log	137	resource		exit code 137 with an unsolved goal in a target: an OOM kill is never a kill
+h07	syn-maxrecdepth.log	1	resource		maxRecDepth inside a target

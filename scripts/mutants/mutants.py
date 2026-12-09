@@ -194,6 +194,19 @@ GOAL = re.compile(r"unsolved goals|type mismatch|omega could not prove the goal|
 
 DECIDE_FALSE = re.compile(r"(?:proved|evaluated) that the proposition")
 
+# Faults the self-test must catch (MUTANTS_INJECT=<name>; scripts/mutants/run.sh --self-test must then print
+# "MUTANTS SELF-TEST FAIL"). Each breaks one clause of the kill rule or of the verdict:
+#   ignore-targets   no declaration counts as a target (strong kills read as weak).
+#   resource-kill    the resource clause is skipped: a heartbeat, recursion, OOM or timeout error is classified like any
+#                    other error (so a limit hit in a target can read as a kill).
+#   shape-strong     every message counts as an unprovable goal (a proof-script break in a target reads as strong).
+#   survivor-killed  a clean build is classified weak instead of survived.
+#   no-ill-typed     the ill-typed clause is skipped (an error in the mutated file itself reads as a kill).
+#   survivor-ok      the verdict ignores survivors.     resource-ok   the verdict ignores resource results.
+INJECTIONS = ("ignore-targets", "resource-kill", "shape-strong", "survivor-killed", "no-ill-typed", "survivor-ok",
+              "resource-ok")
+INJECT = ""
+
 
 def goal_failure(e: "LeanError") -> bool:
     """An unprovable goal or a type mismatch, judged on the first line of the message only (a `motive is not type
@@ -201,6 +214,8 @@ def goal_failure(e: "LeanError") -> bool:
     a later line: only `Tactic `decide` proved that the proposition ... is false` (the instance reduced to `isFalse`)
     counts. `Tactic `decide` failed for proposition ... did not reduce to isTrue or isFalse` does not: it says the
     reduction got stuck, not that the proposition is false (Lean v4.31.0, src/lean/Lean/Elab/Tactic/Decide.lean)."""
+    if INJECT == "shape-strong":
+        return True
     if e.head.lower().startswith("tactic `decide`") or e.head.lower().startswith("tactic 'decide'"):
         return bool(DECIDE_FALSE.search(e.block))
     return bool(GOAL.search(e.head))
@@ -281,11 +296,10 @@ class Verdict:
     note: str = ""
 
 
-def classify(m: Mutant, log: str, rc: int, timed_out: bool, root: Path, reached: dict[str, bool],
-             ignore_targets: bool = False) -> Verdict:
+def classify(m: Mutant, log: str, rc: int, timed_out: bool, root: Path, reached: dict[str, bool]) -> Verdict:
     errs, other, failed = parse_log(log, root)
     tset: dict[str, set[str]] = {}
-    for f, n in ([] if ignore_targets else m.targets):
+    for f, n in ([] if INJECT == "ignore-targets" else m.targets):
         tset.setdefault(f, set()).add(n)
     tfiles = {f for f, _ in m.targets}
 
@@ -305,7 +319,7 @@ def classify(m: Mutant, log: str, rc: int, timed_out: bool, root: Path, reached:
 
     # 1. Resource: never a kill.
     res = [e for e in errs if RESOURCE.search(e.head)] + [o for o in other if RESOURCE.search(o)]
-    if timed_out or rc in (124, 137) or res:
+    if INJECT != "resource-kill" and (timed_out or rc in (124, 137) or res):
         why = "timeout" if timed_out else (f"exit {rc}" if rc in (124, 137) else "")
         if res:
             r0 = res[0]
@@ -315,12 +329,14 @@ def classify(m: Mutant, log: str, rc: int, timed_out: bool, root: Path, reached:
     # a companion edit). That is a broken mutant, not a kill; it voids the run like `not-applied`.
     mfiles = {e.file for e in m.edits if e.role == "mutation"}
     own = [e for e in errs if e.file in mfiles]
-    if own:
+    if own and INJECT != "no-ill-typed":
         e = min(own, key=lambda x: (x.line, x.col))
         return Verdict("ill-typed", module_of(e.file), reach, fmt(e), enclosing_decl(root / e.file, e.line), "no",
                        "the mutated file itself fails to elaborate")
     # 2. Survived.
     if rc == 0 and not errs:
+        if INJECT == "survivor-killed":
+            return Verdict("weak", "", reach, note="injected fault")
         return Verdict("survived", "", reach)
     if not errs:
         return Verdict("resource", first_mod, reach, (other[0] if other else f"exit {rc}")[:160],
@@ -429,7 +445,7 @@ def run_one(m: Mutant, args, outdir: Path) -> Result:
                 rc = 137
         timed_out = rc == 124 or (rc == 137 and build_s >= args.timeout)
         reached = {f: olean_newer(lean, module_of(f), stamp) for f, _ in m.targets}
-        v = classify(m, log, rc, timed_out, lean, reached, ignore_targets=args.inject == "ignore-targets")
+        v = classify(m, log, rc, timed_out, lean, reached)
         log_path.write_text(f"# mutant {m.id} ({m.origin}): {m.description}\n# build: lake build {' '.join(m.build)}\n"
                             f"# exit {rc}, {build_s:.1f} s\n{diff}\n{log}")
         return Result(m, v, rc, build_s, time.time() - t0, maxrss, srcl)
@@ -557,24 +573,31 @@ def cmd_run(args) -> int:
     print(f"MUTANTS DONE: {n['strong']} strong, {n['weak']} weak, {n['survived']} survived, {n['resource']} resource, "
           f"{n['not-applied']} not-applied, {n['ill-typed']} ill-typed ({len(ordered)} mutants, control ok, {wall:.0f} s wall, "
           f"-j {args.jobs})")
+    lines, ok = verdict_lines(ordered)
+    for ln in lines:
+        print(ln)
+    return 0 if ok else 1
+
+
+def verdict_lines(ordered: list[Result]) -> tuple[list[str], bool]:
+    """The closing lines of a run after MUTANTS DONE, and whether the run passed: "MUTANTS OK" only if every mutant applied
+    and elaborated, none is left with a resource result and none survived (except with `allow_survive`)."""
     survivors = [r.m.id for r in ordered if r.v.cls == "survived" and not r.m.allow_survive]
     allowed = [f"{r.m.id} ({r.m.allow_survive})" for r in ordered if r.v.cls == "survived" and r.m.allow_survive]
+    of = lambda c: [r.m.id for r in ordered if r.v.cls == c]  # noqa: E731
     bad = []
-    if survivors:
+    if survivors and INJECT != "survivor-ok":
         bad.append("survived: " + " ".join(survivors))
-    if n["not-applied"]:
-        bad.append("not applied: " + " ".join(r.m.id for r in ordered if r.v.cls == "not-applied"))
-    if n["ill-typed"]:
-        bad.append("ill-typed: " + " ".join(r.m.id for r in ordered if r.v.cls == "ill-typed"))
-    if n["resource"]:
-        bad.append("resource (no result): " + " ".join(r.m.id for r in ordered if r.v.cls == "resource"))
-    if allowed:
-        print("allowlisted survivors: " + "; ".join(allowed))
+    if of("not-applied"):
+        bad.append("not applied: " + " ".join(of("not-applied")))
+    if of("ill-typed"):
+        bad.append("ill-typed: " + " ".join(of("ill-typed")))
+    if of("resource") and INJECT != "resource-ok":
+        bad.append("resource (no result): " + " ".join(of("resource")))
+    out = ["allowlisted survivors: " + "; ".join(allowed)] if allowed else []
     if bad:
-        print("MUTANTS FAIL: " + "; ".join(bad))
-        return 1
-    print("MUTANTS OK")
-    return 0
+        return out + ["MUTANTS FAIL: " + "; ".join(bad)], False
+    return out + ["MUTANTS OK"], True
 
 
 def cmd_check(args) -> int:
@@ -636,8 +659,9 @@ def cmd_self_test(args) -> int:
             total += 1
             m = ms[mid]
             root = Path(td) / f"{mid}-{logname}"
-            for d in ("Impl", "Spec", "Proofs"):
-                shutil.copytree(args.tree / d, root / d)
+            for d in ("Impl", "ImplZ", "Spec", "Proofs", "ProofsZ"):
+                if (args.tree / d).is_dir():
+                    shutil.copytree(args.tree / d, root / d)
             probs, _ = apply_edits(root, m.edits, write=True)
             if probs:
                 print(f"{mid}: edits do not apply: {probs}")
@@ -645,14 +669,47 @@ def cmd_self_test(args) -> int:
                 continue
             log = (HERE / "selftest" / logname).read_text()
             rc = int(rc_s)
-            v = classify(m, log, rc, rc == 124, root, {}, ignore_targets=args.inject == "ignore-targets")
+            v = classify(m, log, rc, rc == 124, root, {})
             ok = v.cls == expect
             fails += 0 if ok else 1
             print(f"{'ok  ' if ok else 'FAIL'} {mid:5} {logname:22} expected {expect:9} got {v.cls:9} {v.first_error} [{v.decl}]")
-    if fails:
-        print(f"MUTANTS SELF-TEST FAIL: {fails} of {total} logs misclassified")
+    # The verdict: a run with a survivor, a resource result, an ill-typed or a not-applied mutant must fail; one where every
+    # mutant is killed (strong or weak) must pass.
+    any_m = next(iter(ms.values()))
+    vcases = [("all killed", ["strong", "weak"], True), ("a survivor", ["strong", "survived"], False),
+              ("a resource result", ["weak", "resource"], False), ("ill-typed", ["strong", "ill-typed"], False),
+              ("not applied", ["weak", "not-applied"], False)]
+    vfails = 0
+    for name, classes, want in vcases:
+        _, got = verdict_lines([Result(any_m, Verdict(c)) for c in classes])
+        ok = got == want
+        vfails += 0 if ok else 1
+        print(f"{'ok  ' if ok else 'FAIL'} verdict: {name:18} expected {'OK' if want else 'FAIL':4} got {'OK' if got else 'FAIL'}")
+    if fails or vfails:
+        print(f"MUTANTS SELF-TEST FAIL: {fails} of {total} logs misclassified, {vfails} of {len(vcases)} verdicts wrong"
+              + (f" (MUTANTS_INJECT={INJECT})" if INJECT else ""))
         return 1
-    print(f"MUTANTS SELF-TEST OK: {total} logs classified as expected")
+    print(f"MUTANTS SELF-TEST OK: {total} logs classified as expected, {len(vcases)} verdicts as expected")
+    return 0
+
+
+def cmd_fault_test(args) -> int:
+    """Run the self-test once per fault of INJECTIONS, each in its own process: every fault must make it print
+    "MUTANTS SELF-TEST FAIL" and exit 1. A self-test that a fault cannot fail does not test that clause."""
+    missed = []
+    for f in INJECTIONS:
+        env = dict(os.environ, MUTANTS_INJECT=f)
+        p = subprocess.run([sys.executable, "-I", str(Path(__file__).resolve()), "--self-test", "--tree", str(args.tree),
+                            "--manifest", str(args.manifest)], env=env, capture_output=True, text=True)
+        tail = [ln for ln in p.stdout.splitlines() if "SELF-TEST" in ln]
+        caught = p.returncode == 1 and bool(tail) and tail[-1].startswith("MUTANTS SELF-TEST FAIL")
+        print(f"{'ok  ' if caught else 'MISS'} fault {f:16} exit {p.returncode}: {tail[-1] if tail else p.stderr.strip()[-160:]}")
+        if not caught:
+            missed.append(f)
+    if missed:
+        print(f"MUTANTS FAULT-TEST FAIL: the self-test passes with {' '.join(missed)}")
+        return 1
+    print(f"MUTANTS FAULT-TEST OK: each of the {len(INJECTIONS)} injected faults makes the self-test fail")
     return 0
 
 
@@ -670,13 +727,21 @@ def main() -> int:
     ap.add_argument("--keep", action="store_true", help="keep the scratch copies")
     ap.add_argument("--check", action="store_true", help="validate the manifest only (no build)")
     ap.add_argument("--self-test", action="store_true", help="classifier self-test on saved logs (no build)")
+    ap.add_argument("--fault-test", action="store_true", help="the self-test under each injected fault must fail")
     ap.add_argument("--list", action="store_true", help="list the mutants")
     ap.add_argument("-v", "--verbose", action="store_true")
     args = ap.parse_args()
     args.tree = args.tree.resolve()
     args.out = (args.out or args.tree / ".lake" / "mutants" / "out").resolve()
     args.scratch = (args.scratch or args.tree / ".lake" / "mutants" / "scratch").resolve()
-    args.inject = os.environ.get("MUTANTS_INJECT", "")
+    global INJECT
+    INJECT = os.environ.get("MUTANTS_INJECT", "")
+    if INJECT and INJECT not in INJECTIONS:
+        print(f"MUTANTS_INJECT={INJECT}: unknown fault (one of {', '.join(INJECTIONS)})")
+        return 2
+    if INJECT and not args.self_test:
+        print(f"MUTANTS_INJECT={INJECT} is for --self-test only")
+        return 2
     if args.list:
         for m in load_manifest(args.manifest):
             print(f"{m.id:5} {m.origin:45} {' '.join(m.build):24} {m.description}")
@@ -685,6 +750,8 @@ def main() -> int:
         return cmd_check(args)
     if args.self_test:
         return cmd_self_test(args)
+    if args.fault_test:
+        return cmd_fault_test(args)
     return cmd_run(args)
 
 
