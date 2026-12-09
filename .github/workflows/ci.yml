@@ -279,8 +279,9 @@ jobs:
   lean:
     name: lean
     runs-on: ubuntu-latest
-    # Cold build measured at 1455 to 2048 s (see LEAN_NUM_THREADS); setup adds about 5 min. 170 min leaves a wide margin
-    # under the 6 h hard limit and still ends a hung job in good time. lean-check.sh bounds `lake build` itself (7200 s).
+    # Cold build measured at 1455 to 2048 s (see LEAN_NUM_THREADS); setup adds about 5 min and the kernel replay step about
+    # 13.4 min (632 s in a 16 GB container, scaled by 1.27). 170 min leaves a wide margin under the 6 h hard limit and still
+    # ends a hung job in good time. lean-check.sh bounds `lake build` itself (7200 s).
     timeout-minutes: 170
     permissions:
       contents: read # check out the repository (the job uses no secrets and writes nothing)
@@ -365,6 +366,32 @@ jobs:
           sampler=$!
           trap 'kill "$sampler" 2>/dev/null || true' EXIT
           scripts/lean-check.sh
+
+      # Independent kernel replay of what the axiom gate checks (scripts/kernel-replay-ci.sh; bench/results/
+      # 2026-12-09-kernel-replay.md). On the lean/ tree the step above built: one lean4export export of the 1,983 names that
+      # scripts/check-axioms.sh checks in lean-check.sh's four runs (the extracted defs of lean/Impl and lean/ImplZ, the three
+      # default lists and headline-theorems-zeroize.txt; the script reads the runs from lean-check.sh and compares each with
+      # the axiom gate's own input file) and their dependencies, 28,180 declarations. First a tampered control: a small
+      # export with Proofs.add_spec's proof replaced must be rejected by both checkers (and its clean copy accepted), else
+      # the step fails at once. Then nanoda (built from source at a pinned commit) and con-ron --verified (the Lean v4.35.0
+      # release binary, pinned by sha256), one after the other, each with only propext, Classical.choice and Quot.sound.
+      # The last line is "KERNEL REPLAY OK" only if all of that holds; a pin mismatch fails the step before any checker.
+      # Rust: ubuntu-latest ships rustup; the script installs the pinned toolchain (1.95.0, minimal profile) and builds nanoda
+      # with `cargo +1.95.0 build --release --locked` from a fresh clone; zstd comes from the extraction-tools step. Nothing
+      # is cached between runs. The fault injections (scripts/kernel-replay-selftest.sh) run weekly in lean.yml.
+      # Measured 2026-12-09, cold, in a container of this runner's shape (--memory 16g --memory-swap 16g --cpus 4) after a
+      # cold build: 632 s (tool builds 33 s, exports 20 s, control 2 s, nanoda at 4 threads 287 s and 9.67 GB, con-ron at 2 jobs
+      # 259 s and 10.29 GB), at most 9.24 GB of anonymous memory, no out-of-memory kill. Scaled by the 1.27 of the first
+      # GitHub run of this job, about 13.4 min added. If a run dies with exit code 137, set KR_NANODA_THREADS=2 and
+      # KR_CONRON_JOBS=1.
+      - name: scripts/kernel-replay-ci.sh
+        run: |
+          set -euo pipefail
+          ( while sleep 30; do echo "mem: $(free -m | awk '/^Mem:/ {print "used " $3 " MB, available " $7 " MB"}') | disk: $(df -h / | awk 'NR==2 {print $4 " free"}')"; done ) &
+          sampler=$!
+          trap 'kill "$sampler" 2>/dev/null || true' EXIT
+          KR_WORK="$RUNNER_TEMP/kernel-replay" scripts/kernel-replay-ci.sh 2>&1 | tee "$RUNNER_TEMP/kernel-replay.log"
+          [ "$(tail -n 1 "$RUNNER_TEMP/kernel-replay.log")" = "KERNEL REPLAY OK" ]
 
       - name: Report disk and memory at the end
         if: always()
