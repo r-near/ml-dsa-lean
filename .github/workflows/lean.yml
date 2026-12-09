@@ -4,6 +4,7 @@ name: Lean
 # cross-check build (scripts/xspec/build.sh and its axiom gate), as independent jobs, and the slow gate self-tests that PR CI
 # runs only when a pull request changes their inputs (the statement-pin and no-decls self-tests, in the kernel-recheck job
 # after its build; the cfg-expanded attack self-test, as its own job). Manual or weekly, on the free ubuntu-latest runner.
+# The proof mutation harness (scripts/mutants/run.sh) is the job `mutants`, weekly and manual like the others; see its header.
 #
 # WHERE THE LEAN PROOFS RUN
 #   The proof gate (scripts/lean-check.sh), with the extraction tools, the re-extractions compared with lean/Impl and lean/ImplZ and the
@@ -310,3 +311,85 @@ jobs:
 
       - name: Run scripts/ci.sh --only cfg-expanded-selftest
         run: bash scripts/ci.sh --strict --only cfg-expanded-selftest
+
+  # THE PROOF MUTATION HARNESS (scripts/mutants/run.sh; bench/results/2026-12-09-mutants.md)
+  #   Plants each bug of scripts/mutants/mutants.toml (49: the vacuity spike's 14, 32 reconstructions of the historical
+  #   round and 3 added for code main gained later) in a scratch copy of the built tree, builds the modules that hold the
+  #   spec theorems of the mutated function, and classifies each failure (strong, weak, survived, resource, ill-typed; kill
+  #   rule in the header of run.sh). Prints "MUTANTS OK" only if the control builds, every mutant applies and elaborates, no
+  #   resource result remains and no mutant survives. Before it, the manifest check, the classifier self-test and the fault
+  #   test (each injected fault must fail the self-test) run without a build.
+  #   Measured on the stale base of the first run (404a0ca, 46 mutants) in a container like this runner (16 GB cap, swap
+  #   off, --cpus 4), on a tree built outside it, at -j 1 and LEAN_NUM_THREADS=2: 3888 s, cgroup memory.peak 14.6 GB (page
+  #   cache included), largest process 10.7 GB resident, oom_kill 0. 14.6 GB is too close to the 16 GB cap, so this job
+  #   builds one `lean` process at a time (-j 1 --threads 1): the peak is then about the largest process. On this base the
+  #   container measurement (scripts/mutants/measure-cold.sh, the whole job cold) is pending, so the time is not measured.
+  #   Estimate from measured inputs: the mutants at two threads 3888 s x 4517/3511 (summed builds of the 49 mutants on main
+  #   against the 46 on 404a0ca, both on the build box) x 1.27 (the first GitHub run of the `lean` job against the
+  #   container) = about 1 h 46 min; one thread adds an unmeasured factor, at most 2 (3 h 32 min); then the cold build of
+  #   the default targets (33 min 44 s for the lean-check.sh step of ci.yml on GitHub) and about 5 min of setup.
+  mutants:
+    name: mutants
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read # check out the repository (the job uses no secrets and writes nothing)
+    # At most about 4 h 11 min estimated (above); 330 min stays under the 6 h hard limit and still ends a hung job. Each
+    # mutant build is bounded by the harness itself (--timeout, 5400 s by default).
+    timeout-minutes: 330
+    env:
+      # The cold build of the default targets: two `lean` processes at a time, as in the `lean` job of ci.yml (12.5 GB at
+      # most there). The mutant builds override it with --threads 1. An exit code 137 is a memory kill, not a result: the
+      # harness counts it as `resource`, reruns it once, and fails the run if it persists.
+      LEAN_NUM_THREADS: "2"
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Free disk space
+        run: |
+          set -euo pipefail
+          echo "before:"; df -h /
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL /usr/local/share/boost
+          echo "after:"; df -h /
+          free -g
+
+      - name: Set up Lean
+        uses: ./.github/actions/setup-lean
+
+      # No build: every edit matches its expected count and every target theorem exists; the classifier gives the expected
+      # class on the saved and synthetic logs and the expected verdicts; each injected fault makes that self-test fail.
+      # Prints "MUTANTS CHECK OK", "MUTANTS SELF-TEST OK" and "MUTANTS FAULT-TEST OK".
+      - name: Check the manifest and the classifier
+        run: |
+          set -euo pipefail
+          scripts/mutants/run.sh --check
+          scripts/mutants/run.sh --self-test
+          scripts/mutants/run.sh --fault-test
+
+      - name: Build the default Lean targets (cold)
+        working-directory: lean
+        run: |
+          set -euo pipefail
+          # As in scripts/lean-check.sh: best effort, a miss only means Mathlib builds from source (the tail shows it).
+          lake exe cache get 2>&1 | tail -5 || true
+          timeout 7200 lake build 2>&1 | tail -20
+
+      - name: scripts/mutants/run.sh
+        run: |
+          set -euo pipefail
+          ( while sleep 60; do echo "mem: $(free -m | awk '/^Mem:/ {print "used " $3 " MB, available " $7 " MB"}') | disk: $(df -h / | awk 'NR==2 {print $4 " free"}')"; done ) &
+          sampler=$!
+          trap 'kill "$sampler" 2>/dev/null || true' EXIT
+          scripts/mutants/run.sh -j 1 --threads 1 --out "$RUNNER_TEMP/mutants-out" --scratch "$RUNNER_TEMP/mutants-scratch"
+
+      - name: Results table
+        if: always()
+        run: |
+          if [ -f "$RUNNER_TEMP/mutants-out/results.md" ]; then
+            cat "$RUNNER_TEMP/mutants-out/results.md"
+            cat "$RUNNER_TEMP/mutants-out/results.md" >> "$GITHUB_STEP_SUMMARY"
+          fi
+          df -h /
+          free -g
