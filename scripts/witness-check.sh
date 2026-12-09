@@ -5,12 +5,15 @@
 # targets are built too). Exit 0 only if all pass and the default roots stay free of the witnesses.
 # Usage: scripts/witness-check.sh [Module ...]   one module per parameter set: Proofs.TopWitness44 (the default; it imports the
 #        ML-DSA-44 chain of Proofs.TopWitnessCorrect), Proofs.TopWitness65, Proofs.TopWitness87, or several at once.
+# Scope: one input per parameter set; KeyGen and Sign are witnessed for ML-DSA-44 only; `Exhausted` has no witness (see
+# bench/results/2026-12-08-witnesses-65-87.md, section 7); the Rust-side results come from the `*_exact` theorems' spec-to-Rust
+# direction, not from an independent run of the Rust.
 # The kernel evaluations are the cost, and they are split into small pieces (scripts/gen-witness-stages.py), so each set fits
 # the free 4 vCPU / 16 GB `ubuntu-latest` runner. Measured cold in an Ubuntu 24.04 container with `--memory 16g --memory-swap 16g`,
-# `--cpus 4` and 4 pinned cores, LEAN_NUM_THREADS=1, anonymous memory of the container sampled every 2 s (2026-12-08; the times
-# are up to the no-declarations scan, which failed on the unbuilt lean/Proofs/Vacuity modules of 4a4cc51, see
-# bench/results/2026-12-08-witnesses-65-87.md): Proofs.TopWitness44 7164 s, 10.0 GB; Proofs.TopWitness65 6793 s, 10.5 GB;
-# Proofs.TopWitness87 9323 s, 11.6 GB. The three in one run would exceed GitHub's 6 h job limit, so .github/workflows/lean.yml
+# `--cpus 4` and 4 pinned cores, LEAN_NUM_THREADS=1, fresh elan and Lake directories (only `lake exe cache get`), anonymous
+# memory of the container sampled every 2 s, whole run including setup (2026-12-09, bench/results/2026-12-09-witnesses.md):
+# Proofs.TopWitness44 7301 s, 10.0 GB; Proofs.TopWitness65 7041 s, 10.7 GB; Proofs.TopWitness87 9922 s, 12.0 GB; each ended
+# with WITNESS CHECK OK and no OOM kill. The three in one run would exceed GitHub's 6 h job limit, so .github/workflows/lean.yml
 # runs one job per set. Earlier, for the 44 chain alone (2026-11-12): LEAN_NUM_THREADS=1 8195 s, 10.2 GB; LEAN_NUM_THREADS=2
 # 7187 s, 12.9 GB. Before the split it needed about 46 GB (24 GB for the largest declaration). Run it as a long background job
 # (.github/workflows/lean.yml runs it weekly and on manual dispatch).

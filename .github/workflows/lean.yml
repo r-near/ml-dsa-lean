@@ -53,9 +53,14 @@ name: Lean
 #   built at a time and a second thread buys 12 %. The job uses 1, which leaves about 4 GB for the runner itself.
 #   Before the split the largest module, Proofs.TopWitnessMisc, was 45.8 GB resident (43.4 GB anonymous) in a 64 GB container,
 #   and a 40 GB container killed it (exit code 137); the next ones were 27 GB (Ni, Nc3) and 24 GB (Sign).
-#   The ML-DSA-65 and 87 chains (2026-12-08, same container, one set per run, up to the no-declarations scan): 44 7164 s and
-#   10.0 GB, 65 6793 s and 10.5 GB, 87 9323 s and 11.6 GB of anonymous memory at most (bench/results/2026-12-08-witnesses-65-87.md).
-#   Together they would exceed the 6 h job limit, so the job is a matrix with one set per runner.
+#   One set per run (2026-12-09, same container shape, cold, LEAN_NUM_THREADS=1, the whole run with setup, each ending with
+#   `WITNESS CHECK OK` and no OOM kill; bench/results/2026-12-09-witnesses.md): Proofs.TopWitness44 7301 s and 10.0 GB,
+#   Proofs.TopWitness65 7041 s and 10.7 GB, Proofs.TopWitness87 9922 s and 12.0 GB of anonymous memory at most. Scaled by 1.27
+#   (the ratio of the `lean` job) plus setup, about 2 h 40 min, 2 h 35 min and 3 h 35 min on GitHub. Together they would
+#   exceed the 6 h job limit, so the job is a matrix with one set per runner.
+#   Scope: one input per parameter set; KeyGen and Sign are witnessed for ML-DSA-44 only; `Exhausted` (every signing attempt
+#   rejected) has no witness and cannot get one at kernel cost (bench/results/2026-12-08-witnesses-65-87.md, section 7); the
+#   Rust-side results come from the spec-to-Rust direction of the `*_exact` theorems, not from an independent run of the Rust.
 #   Every run is a cold build: nothing is cached between runs. Public repositories pay nothing for `ubuntu-latest`.
 #   Optional override: set the repository variable LEAN_WITNESS_RUNNER (Settings > Secrets and variables > Actions >
 #   Variables) to the label of another runner, for example a larger hosted one, and the job runs there instead.
@@ -103,8 +108,8 @@ jobs:
             module: Proofs.TopWitness65
           - set: ML-DSA-87
             module: Proofs.TopWitness87
-    # Cold build measured at 6793 to 9323 s per set (see above); setup adds about 3 min. 300 min leaves a margin under
-    # the 6 h hard limit and still ends a hung job in good time. The script bounds each `lake build` itself (18000 s).
+    # Measured at 7041 to 9922 s per set in the container (see above), about 3 h 35 min on GitHub for the longest (87). 300 min
+    # leaves a margin under the 6 h hard limit and still ends a hung job in good time. The script bounds each `lake build` itself (18000 s).
     timeout-minutes: 300
     env:
       # Parallelism of the Lean task pool, and with it the number of `lean` processes Lake runs at once. Measured in the
