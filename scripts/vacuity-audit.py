@@ -10,8 +10,9 @@ Usage: python3 -I scripts/vacuity-audit.py AUDIT_JSONL [--witnessed FILE] [--wit
        python3 -I scripts/vacuity-audit.py --witness-file-self-test
        python3 -I scripts/vacuity-audit.py --weekly WITNESS_JSONL ... --expected-ok FILE (scripts/vacuity-weekly.sh)
        python3 -I scripts/vacuity-audit.py --weekly-self-test
-GATE OPTIONS: --lean-dir DIR (where the list files are; default lean), --lists F ... (default the three lists),
-  --allow FILE (scripts/vacuity-audit.trivial), --witnessed FILE, --expected-ok FILE, --fixture-list FILE.
+GATE OPTIONS: --lean-dir DIR (where the list files are; default lean), --lists F ... (default the four lists),
+  --allow FILE (scripts/vacuity-audit.trivial), --witnessed FILE, --expected-ok FILE, --fixture-list FILE,
+  --witness-list FILE (default lean/witness-theorems.txt: the weekly kernel witnesses a --witnessed line may credit).
 
 Statement classes (by the binder telescope of the statement, no unfolding):
   A   no hypothesis at all, top level or inside a conjunct of the conclusion;
@@ -37,7 +38,9 @@ import tempfile
 from collections import Counter, defaultdict
 
 STD_AXIOMS = {"propext", "Classical.choice", "Quot.sound"}
-DEFAULT_LISTS = ["headline-theorems.txt", "fast-verify-theorems.txt", "keccak4-theorems.txt"]
+# The default build's three lists and the zeroize build's (lean/ImplZ, lean/ProofsZ). A name in more than one list is analyzed
+# once, under the first list that names it (scripts/vacuity-audit.lean, `listedNames`).
+DEFAULT_LISTS = ["headline-theorems.txt", "fast-verify-theorems.txt", "keccak4-theorems.txt", "headline-theorems-zeroize.txt"]
 # The conclusion flags the gate checks (scripts/vacuity-audit.lean), top level and per conjunct `conj<i>:<flag>`.
 TOP_FLAGS = ("isTrue", "reflEq", "defeqHyp", "closesTrivial", "closesSimpAllOnly", "closesOmega")
 CONJ_FLAGS = ("postTrivial", "postIgnoresResult")
@@ -56,7 +59,7 @@ BOUND_HEADS = {"LT.lt", "LE.le", "Ne", "Not", "GT.gt", "GE.ge"}
 def hyp_shape(h):
     head, consts = h["head"], set(h["consts"])
     if h["resultEq"] or head in RESULT_HEADS:
-        if any(c.startswith("Impl.") for c in consts) and not any(c.startswith("Spec.") for c in consts):
+        if any(c.startswith(("Impl.", "ImplZ.")) for c in consts) and not any(c.startswith("Spec.") for c in consts):
             return "result:rust"
         if head == "Proofs.Sign.Exhausted":
             return "result:exhausted"
@@ -254,8 +257,11 @@ def row_flags(r):
 
 
 
-def gate(lines, list_paths, allow_path, witnessed_path=None, expected_ok_path=None):
-    """Returns (failures, warnings, summary). `lines` are the lines of scripts/vacuity-audit.sh's output."""
+def gate(lines, list_paths, allow_path, witnessed_path=None, expected_ok_path=None, witness_list_path=None):
+    """Returns (failures, warnings, summary). `lines` are the lines of scripts/vacuity-audit.sh's output. A weekly kernel
+    witness (`Proofs.TopWitness*`) that `witnessed_path` credits must be named in `witness_list_path` (lean/witness-theorems.txt,
+    whose names scripts/witness-check.sh builds and checks for standard axioms); the Proofs.Vacuity ones are checked by
+    scripts/vacuity-witness-files.sh."""
     fail, warn = [], []
     entries = []
     for lp in list_paths:
@@ -279,7 +285,8 @@ def gate(lines, list_paths, allow_path, witnessed_path=None, expected_ok_path=No
         fail.append("no VACDONE line: the Lean run did not finish")
     elif done != len(rows):
         fail.append(f"VACDONE says {done} statements but there are {len(rows)} VAC lines")
-    if len(rows) != len(entries) or set(got) != want:
+    # each distinct listed name exactly once (a name in two lists is analyzed under the first)
+    if len(rows) != len(want) or len(set(got)) != len(got) or set(got) != want:
         fail.append(f"analyzed count {len(rows)} ({len(set(got))} distinct) differs from the lists: {len(entries)} entries, "
                     f"{len(want)} distinct names; not analyzed: {sorted(want - set(got))[:10]}, "
                     f"not listed: {sorted(set(got) - want)[:10]}")
@@ -318,6 +325,13 @@ def gate(lines, list_paths, allow_path, witnessed_path=None, expected_ok_path=No
             fail.append(f"stale allowlist entry {n} {x}: the probes no longer raise it")
     # warnings: class C statements with no witness of any kind
     witnessed = read_witnessed(witnessed_path)
+    if witness_list_path:
+        weekly_names = set(read_list(witness_list_path)) if os.path.exists(witness_list_path) else set()
+        for t, ws in sorted(witnessed.items()):
+            for w in ws:
+                if w.startswith("Proofs.TopWitness") and w not in weekly_names:
+                    fail.append(f"{os.path.basename(witnessed_path)} credits {t} to {w}, which "
+                                f"{os.path.basename(witness_list_path)} does not name (no weekly check covers it)")
     auto_ok = read_names(expected_ok_path)
     n_c, c_unw = 0, []
     for r in rows:
@@ -355,13 +369,14 @@ def gate_opts(args):
             i += 1
     return dict(lists=lists, allow=opt("--allow", "scripts/vacuity-audit.trivial"),
                 witnessed=opt("--witnessed", "scripts/vacuity-audit.witnessed"),
-                expected_ok=opt("--expected-ok", "scripts/vacuity-expected-ok.txt"), fixture_list=opt("--fixture-list"))
+                expected_ok=opt("--expected-ok", "scripts/vacuity-expected-ok.txt"), fixture_list=opt("--fixture-list"),
+                witness_list=opt("--witness-list", os.path.join(lean_dir, "witness-theorems.txt")))
 
 
 def run_gate(args):
     o = gate_opts(args)
     fail, warn, summary = gate(open(args[1], encoding="utf-8").read().splitlines(), o["lists"], o["allow"], o["witnessed"],
-                               o["expected_ok"])
+                               o["expected_ok"], o["witness_list"])
     for w in warn:
         print(f"VACUITY GATE WARN: {w}")
     for f in fail:
@@ -411,9 +426,9 @@ def run_gate_self_test(args):
                 f.write("\n".join(lines) + "\n")
             return path
 
-        def case(name, lines, lists, allow, expect):
+        def case(name, lines, lists, allow, expect, witnessed=None):
             ran[0] += 1
-            fail, _, _ = gate(lines, lists, allow, o["witnessed"], o["expected_ok"])
+            fail, _, _ = gate(lines, lists, allow, witnessed or o["witnessed"], o["expected_ok"], o["witness_list"])
             hit = [f for f in fail if expect in f]
             if not fail:
                 bad.append(f"{name}: the gate passed")
@@ -422,7 +437,7 @@ def run_gate_self_test(args):
             else:
                 print(f"VACUITY SELF-TEST: {name}: the gate fails: {hit[0][:200]}")
 
-        fail, _, summary = gate(clean, o["lists"], o["allow"], o["witnessed"], o["expected_ok"])
+        fail, _, summary = gate(clean, o["lists"], o["allow"], o["witnessed"], o["expected_ok"], o["witness_list"])
         if fail:
             bad.append(f"clean: the gate fails on the clean run: {fail[:3]}")
         else:
@@ -469,8 +484,12 @@ def run_gate_self_test(args):
         case("no VACDONE", body, o["lists"], o["allow"], "no VACDONE")
         # 7. a VACERR line
         case("VACERR", clean + ["VACERR Proofs.ntt_correct injected error"], o["lists"], o["allow"], "VACERR: Proofs.ntt_correct")
-    if ran[0] != 10:
-        bad.append(f"{ran[0]} fault cases ran, expected 10 (a fixture line or a clean line was not found)")
+        # 8. a weekly witness that lean/witness-theorems.txt does not name
+        w1 = write("witnessed1", open(o["witnessed"], encoding="utf-8").read().splitlines()
+                   + ["Proofs.verify_65_correct Proofs.TopWitness65.no_such_witness"])
+        case("uncovered weekly witness", clean, o["lists"], o["allow"], "Proofs.TopWitness65.no_such_witness", witnessed=w1)
+    if ran[0] != 11:
+        bad.append(f"{ran[0]} fault cases ran, expected 11 (a fixture line or a clean line was not found)")
     if bad:
         for b in bad:
             print(f"VACUITY SELF-TEST FAIL: {b}")

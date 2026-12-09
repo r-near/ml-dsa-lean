@@ -1,0 +1,8 @@
+# Fixture list for the self-test of scripts/vacuity-gate.sh (VACUITY_LISTS). Not a theorem list.
+# Two trivially true fixture theorems (declared in scripts/vacuity-fixture.lean):
+VacuityFixture.trivial_hyp
+VacuityFixture.trivial_true
+# A name that does not exist (VACMISSING):
+VacuityFixture.does_not_exist
+# A real statement whose probes the self-test forces to time out (VACUITY_FORCE_TIMEOUT):
+Proofs.mul_shoup_spec

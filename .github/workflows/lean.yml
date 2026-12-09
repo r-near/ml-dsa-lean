@@ -5,6 +5,7 @@ name: Lean
 # runs only when a pull request changes their inputs (the statement-pin and no-decls self-tests, in the kernel-recheck job
 # after its build; the cfg-expanded attack self-test, as its own job). Manual or weekly, on the free ubuntu-latest runner.
 # The proof mutation harness (scripts/mutants/run.sh) is the job `mutants`, weekly and manual like the others; see its header.
+# Also the weekly vacuity witnesses (job vacuity-weekly, scripts/vacuity-weekly.sh; its header has its measurements).
 #
 # WHERE THE LEAN PROOFS RUN
 #   The proof gate (scripts/lean-check.sh), with the extraction tools, the re-extractions compared with lean/Impl and lean/ImplZ and the
@@ -493,3 +494,82 @@ jobs:
           fi
           df -h /
           free -g
+
+  # The weekly vacuity witnesses (scripts/vacuity-weekly.sh; bench/results/2026-12-08-vacuity-audit.md, "CI gates";
+  # bench/results/2026-12-09-vacuity.md): the automatic witness generator over the four theorem lists (the zeroize build's
+  # included; scripts/vacuity-audit.sh --witness, in SHARDS shards run one after the other) must give `VACWIT ok`, with only
+  # the three standard axioms, for every name of scripts/vacuity-expected-ok.txt, and lean/Proofs/Vacuity/PreparedKeys.lean
+  # must build with its six axiom lines; then scripts/check-no-decls.sh --vacuity-built scans the environment with the three
+  # Proofs.Vacuity modules built. The PR part of the audit (inventory, conclusion probes, Outcomes.lean, MixedBounds.lean)
+  # runs in ci.yml's `lean` job through scripts/lean-check.sh. Not part of ci-ok.
+  #   Measured on 2026-12-09 natively on the build box (LEAN_NUM_THREADS=2, no container; load 3 to 21 on 60 vCPUs, other jobs
+  #   running): the three shards 371 s, 345 s and 617 s (531 statements with a hypothesis: 218 ok, 285 fail, 28 crash; largest
+  #   `lean` process 12.7 GB resident), `VACUITY WEEKLY WITNESSES OK: 218 of 218 expected-ok statements ok`; PreparedKeys.lean
+  #   2280 s and 13.0 GB resident (its own build); the whole script with PreparedKeys already built 1355 s. With the cold build
+  #   (ci.yml's `lean` job spends about 34 min in it on this runner) that is about 1 h 35 min, about 2 h with the factor of 1.27
+  #   the `lean` job showed between a container and GitHub; the container measurement of this base is still to be taken
+  #   (bench/results/2026-12-09-vacuity.md has the command). The 2026-12-08 container numbers
+  #   (16 GB, 4 CPUs, three lists): shards 341 to 446 s, PreparedKeys 2385 s and 9.4 GB anonymous memory, oom_kill 0.
+  #   300 min leaves a wide margin under the 6 h limit.
+  # Memory: each `lean` process maps about 11.2 GiB of address space it never touches with LEAN_NUM_THREADS=2 (the imported
+  # .olean files), so the generator's `ulimit -v` of 26 GiB bounds a process at about 14.8 GiB resident, and it starts a fresh
+  # process after any statement that leaves more than 6 GiB resident. A statement that exceeds the cap is recorded as a crash
+  # and the run resumes after it; the 28 known ones are skipped (scripts/vacuity-audit.skip), and none of them is in the
+  # expected-ok list.
+  vacuity-weekly:
+    name: vacuity-weekly
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    permissions:
+      contents: read # check out the repository (the job uses no secrets and writes nothing)
+    env:
+      # Two `lean` processes at a time, as in ci.yml's `lean` job.
+      LEAN_NUM_THREADS: "2"
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      # Same step as the other jobs: margin against a smaller image, not a need.
+      - name: Free disk space
+        run: |
+          set -euo pipefail
+          echo "before:"; df -h /
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL /usr/local/share/boost
+          echo "after:"; df -h /
+          free -g
+
+      - name: Set up Lean
+        uses: ./.github/actions/setup-lean
+
+      # The default targets of both builds (the vacuity scripts elaborate their drivers with `lake env lean` against them and
+      # build lean/Proofs/Vacuity/ themselves). Fails on a build error or a `sorry`.
+      - name: Build Impl Spec Proofs ImplZ ProofsZ
+        working-directory: lean
+        run: |
+          set -euo pipefail
+          mkdir -p .lake
+          # Best effort, as in scripts/lean-check.sh: without the cache Mathlib is built from source, which only costs time.
+          lake exe cache get || true
+          timeout 7200 lake build Impl Spec Proofs ImplZ ProofsZ 2>&1 | tee .lake/vacuity-weekly-build.log | tail -40
+          if grep -nE "(^|[^a-z])error:|declaration uses 'sorry'" .lake/vacuity-weekly-build.log; then exit 1; fi
+
+      # Prints "VACUITY WEEKLY OK: " only if every shard ran to its end, the expected-ok names are ok with standard axioms,
+      # PreparedKeys.lean builds with its six axiom lines, and the no-declarations scan passes with it built.
+      - name: scripts/vacuity-weekly.sh
+        run: |
+          set -euo pipefail
+          # Log memory every 30 s so a kill by the out-of-memory killer shows how close the run was.
+          ( while sleep 30; do echo "mem: $(free -m | awk '/^Mem:/ {print "used " $3 " MB, available " $7 " MB"}') | disk: $(df -h / | awk 'NR==2 {print $4 " free"}')"; done ) &
+          sampler=$!
+          trap 'kill "$sampler" 2>/dev/null || true' EXIT
+          scripts/vacuity-weekly.sh 2>&1 | tee "$RUNNER_TEMP/vacuity-weekly.log"
+          tail -n 1 "$RUNNER_TEMP/vacuity-weekly.log" | grep -q '^VACUITY WEEKLY OK: '
+
+      - name: Report disk and memory at the end
+        if: always()
+        run: |
+          df -h /
+          free -g
+          du -sh lean/.lake "$HOME/.elan" 2>/dev/null || true
