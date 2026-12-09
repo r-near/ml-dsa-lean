@@ -272,7 +272,7 @@ Every proved result assumes items 1 to 4, and the hardware that runs the binary.
    commit). First, a tampered control export must be rejected by both, by their rejection messages. Weekly, the kernel re-check
    (`scripts/kernel-recheck.sh`, Lean's own `leanchecker` replay) replays the constants of every built workspace module, and
    lean4lean, a kernel written in Lean, replays every declaration of the same modules from their `.olean` files, internal
-   auxiliary constants included (`lean.yml`, job `kernel-replay-olean`; 16,740 declarations in 92 module runs when measured).
+   auxiliary constants included (`lean.yml`, job `kernel-replay-olean`; 16,766 declarations in 94 module runs over 100 targets).
    None of them rejects a declaration (`bench/results/2026-12-09-kernel-replay.md`). Not re-checked: the `Proofs.TopWitness*`
    modules (built only by the witness check), `Proofs.Vacuity.PreparedKeys` (built only by the weekly vacuity job), and the
    imported Mathlib and Aeneas `.olean` files beyond the declarations the export reaches (`lake exe cache get` downloads

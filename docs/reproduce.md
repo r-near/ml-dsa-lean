@@ -279,8 +279,8 @@ nanoda (built from source at a pinned commit) and by con-ron `--verified` (the b
 sha256). First a tampered control export must be rejected by both, and its clean copy accepted. It ends with `KERNEL REPLAY OK`.
 In a container with the free runner's limits it took 632 s after the build, at most 9.24 GiB of anonymous memory; the `lean` job
 of `.github/workflows/ci.yml` runs it on every pull request after `lean-check.sh`. `--olean` replays every declaration of the
-modules `scripts/kernel-recheck.sh --targets` names with lean4lean, a kernel written in Lean (2731 s in the same container,
-16,740 declarations in 92 module runs); it runs weekly (`.github/workflows/lean.yml`, job `kernel-replay-olean`), with the self-test.
+modules `scripts/kernel-recheck.sh --targets` names with lean4lean, a kernel written in Lean (16,766 declarations in 94 module
+runs over 100 targets; 2731 s in the same container before the two vacuity modules joined the targets); it runs weekly (`.github/workflows/lean.yml`, job `kernel-replay-olean`), with the self-test.
 The trusted base that remains is in assurance.md, section 3, item 4. Measurements: `bench/results/2026-12-09-kernel-replay.md`.
 
 ### 2.3c The weekly vacuity witnesses: `scripts/vacuity-weekly.sh`
