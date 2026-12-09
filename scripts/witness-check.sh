@@ -95,14 +95,16 @@ if [ "$rc" -ne 0 ]; then echo "WITNESS CHECK FAIL: lake build of the default tar
 if grep -nE "(^|[^a-z])error:|declaration uses 'sorry'" .lake/witness-default-build.log; then
   echo "WITNESS CHECK FAIL: errors or sorry in the build log of the default targets"; exit 1
 fi
-# With every TopWitness module built (all parameter sets in one run), no module is excused (--all-built). A run for one
-# parameter set builds only its chain: its modules get the environment scan, and the other sets' TopWitness modules, which
-# their own runs scan, get the parse scan only (the default mode, which excuses ^Proofs.TopWitness; scripts/check-no-decls.sh
-# names them).
+# With every TopWitness module built (all parameter sets in one run), no TopWitness module is excused (--all-built, which
+# excuses only the three named Proofs.Vacuity modules). A run for one parameter set builds only its chain: its modules get the
+# environment scan, and the other sets' TopWitness modules, which their own runs scan, get the parse scan only (the default
+# mode; scripts/check-no-decls.sh names them). Every other module must still be built: the two PR-gate Vacuity witness files
+# are built here for the default mode, which excuses only Proofs.Vacuity.PreparedKeys of them.
 NODECLS=--all-built
 for f in Proofs/TopWitness*.lean; do
   [ -f ".lake/build/lib/lean/${f%.lean}.olean" ] || NODECLS=
 done
 cd ..
+scripts/vacuity-witness-files.sh Proofs/Vacuity/Outcomes.lean Proofs/Vacuity/MixedBounds.lean
 scripts/check-no-decls.sh $NODECLS
 echo "WITNESS CHECK OK: $*"
