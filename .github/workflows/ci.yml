@@ -97,7 +97,8 @@ jobs:
   # pre-filter of the no-declarations scan, the cfg inventory of src/ and its rustc-expansion backing (with its attack
   # self-test; these two need the extraction nightly, installed below), the stack-clearing inventory and bound table, the
   # Cargo.toml manifest policy, the self-tests of the release path (package gate and release guard), the Lake configuration
-  # policy, the vendored xspec copy of lean/Spec, the README and docs/assurance.md theorem counts, the constant-time sweep
+  # policy, the vendored xspec copy of lean/Spec, on a pull request the Spec-Change trailer for a change to the statement pins
+  # (spec-trailer, with its self-test), the README and docs/assurance.md theorem counts, the constant-time sweep
   # claim of the docs, and the self-test of the ci.sh/lean-check.sh feature-independence flag (see the header of scripts/ci.sh).
   # cfg-expanded-selftest (about 140 s) runs on a pull request only when it changes a path the attack self-test depends on
   # (scripts/selftest_scope.py: scripts/, .github/, src/, the manifests); on a push to main it always runs, and the weekly
@@ -122,6 +123,10 @@ jobs:
           - release-path-selftest
           - lake-config
           - xspec-sync
+          # On a pull request: a change to lean/statement-pins.txt needs a `Spec-Change:` trailer in the range
+          # (scripts/check-spec-trailer.sh). On a push to main it passes as a no-op, so ci-ok never sees it skipped.
+          - spec-trailer
+          - spec-trailer-selftest
           - readme-counts
           - assurance-counts
           - ct-sweep-claim
@@ -131,8 +136,10 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-          # On a pull request: the merge commit and its two parents, which scripts/selftest_scope.py diffs.
-          fetch-depth: ${{ matrix.step == 'cfg-expanded-selftest' && 2 || 1 }}
+          # On a pull request: the merge commit and its two parents, which scripts/selftest_scope.py diffs. spec-trailer reads
+          # the commit messages of base..head, so it needs the full history (0; written as the `||` fallback because 0 is
+          # falsy in an expression).
+          fetch-depth: ${{ matrix.step == 'cfg-expanded-selftest' && 2 || matrix.step != 'spec-trailer' && 1 || 0 }}
 
       - name: Decide whether the attack self-test runs
         id: scope
@@ -153,6 +160,10 @@ jobs:
         if: steps.scope.outputs.run != 'false'
         env:
           STEP: ${{ matrix.step }}
+          # Used by spec-trailer only; empty on a push.
+          SPEC_EVENT: ${{ github.event_name }}
+          SPEC_BASE: ${{ github.event.pull_request.base.sha }}
+          SPEC_HEAD: ${{ github.event.pull_request.head.sha }}
         run: bash scripts/ci.sh --strict --only "$STEP"
 
       - name: Not run (no change to what the attack self-test depends on)
