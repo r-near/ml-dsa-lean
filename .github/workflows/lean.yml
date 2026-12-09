@@ -1,9 +1,9 @@
 name: Lean
 
-# The kernel witnesses (scripts/witness-check.sh) and the kernel re-check of the build (scripts/kernel-recheck.sh), as two
-# independent jobs, and the slow gate self-tests that PR CI runs only when a pull request changes their inputs (the statement-pin
-# and no-decls self-tests, in the kernel-recheck job after its build; the cfg-expanded attack self-test, as its own job). Manual or
-# weekly, on the free ubuntu-latest runner.
+# The kernel witnesses (scripts/witness-check.sh), the kernel re-check of the build (scripts/kernel-recheck.sh) and the xspec
+# cross-check build (scripts/xspec/build.sh and its axiom gate), as independent jobs, and the slow gate self-tests that PR CI
+# runs only when a pull request changes their inputs (the statement-pin and no-decls self-tests, in the kernel-recheck job
+# after its build; the cfg-expanded attack self-test, as its own job). Manual or weekly, on the free ubuntu-latest runner.
 #
 # WHERE THE LEAN PROOFS RUN
 #   The proof gate (scripts/lean-check.sh), with the extraction tools, the re-extractions compared with lean/Impl and lean/ImplZ and the
@@ -230,6 +230,63 @@ jobs:
           df -h /
           free -g
           du -sh lean/.lake "$HOME/.elan" 2>/dev/null || true
+
+  # The xspec cross-check (xspec/, Lean v4.34.0 and its own Mathlib v4.34.0): builds the vendored Spec, ocaml-pq and the
+  # equivalence proofs (scripts/xspec/setup.sh, scripts/xspec/build.sh XSpec), then the axiom gate over the 144 names of
+  # xspec/headline-theorems.txt (scripts/xspec/check-axioms.sh, "AXIOM GATE OK"). Weekly and on dispatch, with the
+  # workflow's triggers; not part of ci-ok. (Every pull request and push already checks, in the repo-checks job of ci.yml,
+  # that xspec/Spec* is byte-identical to lean/Spec*.)
+  # Measured cold on 2026-12-08 (bench/results/2026-12-08-statement-lock.md) in an Ubuntu 24.04 container with
+  # `--memory 16g --memory-swap 16g --cpus 4` (this runner's shape), fresh HOME (elan, the v4.34.0 toolchain, the Mathlib
+  # cache and ocaml-pq all fetched or built from nothing), on a build machine busy with other jobs (load 13 at the start,
+  # 8 at the end): 716 s in all (setup 567 s, of which most is the Mathlib cache download; build 137 s; axiom gate 10 s);
+  # at most 7.4 GB of anonymous memory (cgroup memory.stat, sampled every 10 s), largest process 10.1 GB resident (mapped
+  # .olean files included), no out-of-memory event; disk 12.4 GB (toolchain 3.4 GB, Lake packages 8.8 GB, build 0.2 GB).
+  # So it fits the 6 h and 16 GB of the free runner with a wide margin; the disk step below is margin, as in the other jobs.
+  xspec:
+    name: xspec
+    runs-on: ubuntu-latest
+    # About 12 min measured (above); 90 min still ends a hung job in good time.
+    timeout-minutes: 90
+    permissions:
+      contents: read # check out the repository (the job uses no secrets and writes nothing)
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Free disk space
+        run: |
+          set -euo pipefail
+          echo "before:"; df -h /
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL /usr/local/share/boost
+          echo "after:"; df -h /
+          free -g
+
+      # elan only; it installs the toolchain of xspec/lean-toolchain (v4.34.0) on first use.
+      - name: Set up Lean
+        uses: ./.github/actions/setup-lean
+
+      - name: Build and check xspec
+        env:
+          # Lake packages of xspec (scripts/xspec/env.sh links xspec/.lake/packages to it).
+          XSPEC_WORK: ${{ runner.temp }}/xspec-work
+        run: |
+          set -euo pipefail
+          bash scripts/xspec/sync-ours.sh
+          bash scripts/xspec/setup.sh all
+          bash scripts/xspec/build.sh XSpec
+          bash scripts/xspec/check-axioms.sh
+
+      - name: Report disk and memory at the end
+        if: always()
+        env:
+          XSPEC_WORK: ${{ runner.temp }}/xspec-work
+        run: |
+          df -h /
+          free -g
+          du -sh "$XSPEC_WORK" "$HOME/.elan" xspec/.lake/build 2>/dev/null || true
 
   # The cfg-expanded attack self-test (scripts/cfg_expanded_gate.py --self-test, about 140 s), which the repo-checks job of
   # ci.yml runs on a pull request only when it changes scripts/, .github/, src/ or the manifests (scripts/selftest_scope.py).
