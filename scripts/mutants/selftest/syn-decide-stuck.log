@@ -1,0 +1,8 @@
+✖ [1712/1713] Building Proofs.KeccakPerm (8.2s)
+error: Proofs/KeccakPerm.lean:35:2: Tactic `decide` failed for proposition
+  ∀ (k : Fin 24), P k
+because its `Decidable` instance
+  inst
+did not reduce to `isTrue` or `isFalse`.
+error: Lean exited with code 1
+error: build failed

@@ -20,22 +20,32 @@
 # (scripts/ci.sh's repo checks, where no Lean build exists). It is not part of the default run, which has the parse scan.
 # Scope. A source file with no built .olean cannot be scanned by the Lean half. Every module of the five directories and
 # the roots must be built, with these exceptions, which are named in the output and left to the parse scan:
-#   * the TopWitness* modules (UNBUILT_OK below): built only by scripts/witness-check.sh, which runs this script with
-#     --all-built after building them, so there the environment scan covers them too. In scripts/lean-check.sh's run the
-#     scope of the environment scan is every module except those; the parse scan covers all of them;
+#   * the TopWitness* modules: built only by scripts/witness-check.sh, which runs this script after building them (with
+#     --all-built when it built every set, in the default mode for a one-set run, where the other sets' modules stay
+#     excused), so there the environment scan covers the modules it built;
+#   * Proofs.Vacuity.PreparedKeys (tens of minutes of kernel evaluation): built only by the weekly vacuity run, which runs
+#     this script with --vacuity-built after building the three Proofs.Vacuity modules. The other two, Proofs.Vacuity.Outcomes
+#     and Proofs.Vacuity.MixedBounds, are built by scripts/lean-check.sh and scripts/witness-check.sh (through
+#     scripts/vacuity-witness-files.sh) before they run this script, so its environment scan covers them;
 #   * Impl.FunsExternal_Template while it is byte-identical to FunsExternal (nothing imports the template), and the same for
 #     ImplZ.
+# So each excused module gets the environment scan in the job that builds it, and the parse scan covers all of them. Which of
+# them a run excuses (one pattern per mode, UNBUILT_OK below; the Vacuity modules are named one by one, so a new file under
+# Proofs/Vacuity/ is excused by no mode until it is added here, and the self-test checks each pattern against named modules):
+#   default          (scripts/lean-check.sh)    the TopWitness* modules and Proofs.Vacuity.PreparedKeys;
+#   --all-built      (scripts/witness-check.sh) only the three named Proofs.Vacuity modules, which that job need not build;
+#   --vacuity-built  (the weekly vacuity run)   only the TopWitness* modules.
 # Any other module without a built .olean (a file nobody imports, such as a stray Proofs/Unbuilt.lean) is a failure: it
-# would be skipped by the environment scan, so either import it from the root or delete it. With --all-built nothing is
-# excused.
+# would be skipped by the environment scan, so either import it from the root or delete it.
 # Needs the Lean libraries built (scripts/lean-check.sh builds them first), except --prefilter.
-# Usage: scripts/check-no-decls.sh [--all-built] [--env-only|--text-only|--prefilter]
+# Usage: scripts/check-no-decls.sh [--all-built|--vacuity-built] [--env-only|--text-only|--prefilter]
 #        scripts/check-no-decls.sh --self-test    injects declarations into a scanned directory and builds a fixture tree with a
 #                                                 compiled root module holding an axiom and an unbuilt module holding a
 #                                                 `partial def` (each must fail the environment scan), then runs ONE parse
 #                                                 scan over the real tree (must be clean), that fixture tree, the audit's hole
 #                                                 files (scripts/lean/parse-fixtures/), and no_decls_text.py's self-test
-#                                                 cases, each with its expected finding
+#                                                 cases, each with its expected finding; and each mode's excusal
+#                                                 pattern against named modules it must and must not excuse
 # The last line is `NO-DECLS GATE OK` (or `no-decls self-test OK: ...`) only on success.
 set -uo pipefail
 SCRIPTS="$(cd "$(dirname "$0")" && pwd)"
@@ -43,21 +53,25 @@ cd "$SCRIPTS/../lean" || exit 1
 export PATH="$HOME/.elan/bin:$PATH"
 mkdir -p .lake
 DIRS=(Impl Spec Proofs ImplZ ProofsZ)
-# Modules that may stay unbuilt (named in the output, parse scan only); everything else must have an .olean.
-UNBUILT_OK='^Proofs\.TopWitness'
+# Modules that may stay unbuilt (named in the output, parse scan only); everything else must have an .olean. One pattern per
+# mode (see the header); the Vacuity modules are listed by name.
+OK_DEFAULT='^Proofs\.(TopWitness|Vacuity\.PreparedKeys$)'
+OK_ALL_BUILT='^Proofs\.Vacuity\.(Outcomes|MixedBounds|PreparedKeys)$'
+OK_VACUITY_BUILT='^Proofs\.TopWitness'
+UNBUILT_OK="$OK_DEFAULT"
 EXCEPTIONS="$SCRIPTS/lean/parse-exceptions/exceptions.tsv"
 FIXTURES="$SCRIPTS/lean/parse-fixtures"
 BASE=.
 MODE=all
-ALL_BUILT=0
 for a in "$@"; do
   case "$a" in
-    --all-built) ALL_BUILT=1 ;;
+    --all-built) UNBUILT_OK="$OK_ALL_BUILT" ;;
+    --vacuity-built) UNBUILT_OK="$OK_VACUITY_BUILT" ;;
     --env-only) MODE=env ;;
     --text-only) MODE=text ;;
     --prefilter) MODE=prefilter ;;
     --self-test) MODE=self-test ;;
-    *) echo "usage: $0 [--all-built] [--env-only|--text-only|--prefilter|--self-test]" >&2; exit 2 ;;
+    *) echo "usage: $0 [--all-built|--vacuity-built] [--env-only|--text-only|--prefilter|--self-test]" >&2; exit 2 ;;
   esac
 done
 
@@ -91,7 +105,7 @@ env_scan() {
     # FunsExternal it adds no constant the scan has not seen.
     elif [ "$m" = Impl.FunsExternal_Template ] && cmp -s "$BASE/Impl/FunsExternal.lean" "$BASE/Impl/FunsExternal_Template.lean"; then :
     elif [ "$m" = ImplZ.FunsExternal_Template ] && cmp -s "$BASE/ImplZ/FunsExternal.lean" "$BASE/ImplZ/FunsExternal_Template.lean"; then :
-    elif [ "$ALL_BUILT" -eq 0 ] && [[ "$m" =~ $UNBUILT_OK ]]; then excused+=("$m")
+    elif [[ "$m" =~ $UNBUILT_OK ]]; then excused+=("$m")
     else unbuilt+=("$m"); fi
   done
   if [ "${#unbuilt[@]}" -gt 0 ]; then
@@ -99,7 +113,7 @@ env_scan() {
     return 1
   fi
   if [ "${#excused[@]}" -gt 0 ]; then
-    echo "note: ${#excused[@]} allowed unbuilt module(s) (built only by scripts/witness-check.sh, which scans them with --all-built) get the parse scan only: ${excused[*]}"
+    echo "note: ${#excused[@]} allowed unbuilt module(s) get the parse scan only here (TopWitness*: built and scanned by scripts/witness-check.sh; Proofs.Vacuity.*: by the weekly vacuity run with --vacuity-built, Outcomes and MixedBounds also by scripts/lean-check.sh): ${excused[*]}"
   fi
   rm -f "$out"
   { echo 'import Lean'; for m in "${built[@]}"; do echo "import $m"; done; cat "$SCRIPTS/lean/NoDecls.lean"; } > "$drv"
@@ -315,8 +329,21 @@ print(f'parse-scan self-test: {len(files)} files in one process, {n_bad} expecte
 sys.exit(1 if errs else 0)
 PY
   cleanup; trap - EXIT
+  # Each mode's excusal pattern, against named modules: (pattern, label, modules it must excuse, modules it must not).
+  pat_check() {
+    local pat="$1" label="$2" yes="$3" no="$4" m
+    for m in $yes; do [[ "$m" =~ $pat ]] || { echo "SELF-TEST FAIL ($label): $m is not excused"; rc=1; }; done
+    for m in $no; do [[ "$m" =~ $pat ]] && { echo "SELF-TEST FAIL ($label): $m would be excused from the environment scan"; rc=1; }; done
+    return 0
+  }
+  pat_check "$OK_DEFAULT" default "Proofs.TopWitnessCorrect Proofs.TopWitness65 Proofs.Vacuity.PreparedKeys" \
+    "Proofs.Vacuity.Outcomes Proofs.Vacuity.MixedBounds Proofs.Vacuity.PreparedKeysX Proofs.Vacuity.New Proofs.Unbuilt Impl.Funs Spec.Sign ProofsZ.Eq ImplZ.Funs"
+  pat_check "$OK_ALL_BUILT" --all-built "Proofs.Vacuity.Outcomes Proofs.Vacuity.MixedBounds Proofs.Vacuity.PreparedKeys" \
+    "Proofs.TopWitnessCorrect Proofs.TopWitness65 Proofs.Vacuity.New Proofs.Vacuity.PreparedKeysX Proofs.Unbuilt Impl.Funs Spec.Sign ProofsZ.Eq"
+  pat_check "$OK_VACUITY_BUILT" --vacuity-built "Proofs.TopWitnessCorrect Proofs.TopWitnessKA Proofs.TopWitness87" \
+    "Proofs.Vacuity.Outcomes Proofs.Vacuity.MixedBounds Proofs.Vacuity.PreparedKeys Proofs.Unbuilt Impl.Funs Spec.Sign ProofsZ.Eq"
   [ "$rc" -eq 0 ] || exit 1
-  echo "no-decls self-test OK: the Lean scan reported axiom, opaque, implemented_by, extern, sorry and native_decide in an injected Impl module and an axiom in a compiled root module (Proofs and ProofsZ), and refused an unbuilt module; one parse scan found the clean tree clean (every exception used) and each hole fixture, each no_decls_text.py bad case, the fixture root and unbuilt modules and a stale exception, and passed every clean case"
+  echo "no-decls self-test OK: the Lean scan reported axiom, opaque, implemented_by, extern, sorry and native_decide in an injected Impl module and an axiom in a compiled root module (Proofs and ProofsZ), and refused an unbuilt module; one parse scan found the clean tree clean (every exception used) and each hole fixture, each no_decls_text.py bad case, the fixture root and unbuilt modules and a stale exception, and passed every clean case; and each mode (default, --all-built, --vacuity-built) excuses exactly its named modules"
   exit 0
 fi
 

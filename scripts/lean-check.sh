@@ -71,6 +71,18 @@ else
 fi
 require_ok "API THEOREMS SELF-TEST OK" python3 -I scripts/check-api-theorems.py --self-test
 require_ok "LAKE CONFIG SELF-TEST OK" python3 -I scripts/check-lake-config.py --self-test
+# The vacuity gate (bench/results/2026-12-08-vacuity-audit.md, "CI gates"; bench/results/2026-12-09-vacuity.md): the
+# inventory and conclusion probes over the four theorem lists (the zeroize build's included) against the allowlist
+# scripts/vacuity-audit.trivial (no new trivial conclusion, no unknown probe answer, no stale entry), then its self-test: a
+# Lean run on fixture theorems and each fault injected into the gate's clean output must fail the gate with its own reason.
+require_ok "VACUITY GATE OK" scripts/vacuity-gate.sh
+require_ok "VACUITY SELF-TEST OK" scripts/vacuity-gate.sh --self-test
+# The hand-written vacuity witnesses lean/Proofs/Vacuity/Outcomes.lean and MixedBounds.lean (concrete inputs on which the
+# hypotheses of listed theorems hold together; bench/results/2026-12-08-vacuity-audit.md), built as module targets (standard
+# axioms only, every `#print axioms` of the file in scripts/vacuity-witness-files.txt), and a check that no default build root
+# imports a Proofs.Vacuity module. Before check-no-decls.sh: building the two modules gives them the .olean files its
+# environment scan needs (its default mode excuses only Proofs.Vacuity.PreparedKeys, which the weekly vacuity run builds).
+require_ok "VACUITY WITNESS FILES OK" scripts/vacuity-witness-files.sh Proofs/Vacuity/Outcomes.lean Proofs/Vacuity/MixedBounds.lean
 # The whole environment, not only the dependencies of the names above: no axiom, opaque, sorry, admit, native_decide,
 # implemented_by or extern anywhere in lean/Impl, lean/Spec, lean/Proofs, lean/ImplZ, lean/ProofsZ (environment scan), and none
 # of those nor any kernel-bypass construct in their sources (parse scan, TopWitness included). The self-test injects each into an Impl module and

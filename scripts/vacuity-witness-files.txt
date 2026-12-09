@@ -1,0 +1,25 @@
+# Manifest of the hand-written vacuity witnesses (scripts/vacuity-witness-files.sh): `<file, relative to lean/> <declaration>`.
+# Each declaration must be declared in the file, have a `#print axioms` line there, and print only propext,
+# Classical.choice and Quot.sound. Every `#print axioms` of the file must be listed here, and every witness of the file that
+# scripts/vacuity-audit.witnessed names must be too.
+# PR gate (about 3 s each after the build):
+Proofs/Vacuity/Outcomes.lean Proofs.Vacuity.verify_44_false_outcome
+Proofs/Vacuity/Outcomes.lean Proofs.Vacuity.verify_65_false_outcome
+Proofs/Vacuity/Outcomes.lean Proofs.Vacuity.verify_87_false_outcome
+Proofs/Vacuity/Outcomes.lean Proofs.Vacuity.sign_44_none_outcome
+Proofs/Vacuity/Outcomes.lean Proofs.Vacuity.sign_65_none_outcome
+Proofs/Vacuity/Outcomes.lean Proofs.Vacuity.sign_87_none_outcome
+Proofs/Vacuity/MixedBounds.lean Proofs.Vacuity.Mixed.expand_a_x4_eq_87
+Proofs/Vacuity/MixedBounds.lean Proofs.Vacuity.Mixed.expand_a_x4_eq_44
+Proofs/Vacuity/MixedBounds.lean Proofs.Vacuity.Mixed.lazy_layer_first
+Proofs/Vacuity/MixedBounds.lean Proofs.Vacuity.Mixed.shake_stream_edge
+Proofs/Vacuity/MixedBounds.lean Proofs.Vacuity.Mixed.blkT_getD_full_edge
+Proofs/Vacuity/MixedBounds.lean Proofs.Vacuity.Mixed.tr_groups_ok_edge
+# Weekly (scripts/vacuity-weekly.sh): the prepared-key premise for all three sets, which scripts/vacuity-audit.py credits to
+# every theorem whose only hypothesis is `api.verifying_key_NN pk = ok vk` or `api.signing_key_NN sk = ok ssk`.
+Proofs/Vacuity/PreparedKeys.lean Proofs.Vacuity.verifying_key_44_ok
+Proofs/Vacuity/PreparedKeys.lean Proofs.Vacuity.signing_key_44_ok
+Proofs/Vacuity/PreparedKeys.lean Proofs.Vacuity.verifying_key_65_ok
+Proofs/Vacuity/PreparedKeys.lean Proofs.Vacuity.signing_key_65_ok
+Proofs/Vacuity/PreparedKeys.lean Proofs.Vacuity.verifying_key_87_ok
+Proofs/Vacuity/PreparedKeys.lean Proofs.Vacuity.signing_key_87_ok

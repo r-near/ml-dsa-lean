@@ -22,7 +22,8 @@
 # nearcore-build, nearcore-test, nearcore-test-avx2, nearcore-test-zeroize, nearcore-test-stack-clear, wasm32, wasm32-zeroize,
 # diff-awslc, fuzz-<target> (one per target in fuzz/fuzz_targets), deny, lockfiles, extract-hash, axiom-gate-selftest,
 # no-decls-text, cfg-inventory, cfg-expanded, cfg-expanded-selftest, stack-clear-inventory, manifest-policy, release-path-selftest,
-# lake-config, xspec-sync, readme-counts, assurance-counts, ct-sweep-claim, ci-selftest, feature-independence (with --lean), lean.
+# lake-config, xspec-sync, spec-trailer, spec-trailer-selftest, readme-counts, assurance-counts, ct-sweep-claim, ci-selftest,
+# feature-independence (with --lean), lean.
 # Only with --only (weekly, .github/workflows/stack-clear.yml): stack-clear-static, stack-clear-lone, stack-clear-sweep.
 #
 # The stack-clear steps (feature `zeroize`: the stack region of each secret-handling api call is cleared after it;
@@ -97,6 +98,13 @@
 #                         override in .github/ or scripts/.
 #   xspec-sync            scripts/xspec/sync-ours.sh: the vendored copy of the spec under xspec/ (the independent
 #                         transcription's comparison input, assurance 1.7) is byte-identical to lean/Spec.
+#   spec-trailer          on a pull request (SPEC_EVENT=pull_request, SPEC_BASE and SPEC_HEAD the base and head commits; the
+#                         checkout needs the full history): if lean/statement-pins.txt (or lean/statement-pins-witness.txt) changed,
+#                         a commit of the range must carry a trailer `Spec-Change: initial|tightening|weakening|refactor`, and no
+#                         commit may carry another value (scripts/check-spec-trailer.sh; a `weakening` needs the maintainer's
+#                         approval in review). With no range and any other event (a push to main, a local run) it passes as a
+#                         no-op and says so; on a pull request a missing SPEC_BASE or SPEC_HEAD fails.
+#   spec-trailer-selftest scripts/check-spec-trailer.sh --self-test, in temporary git repositories.
 #   readme-counts         the theorem counts in README.md against the theorem lists (scripts/check-readme-counts.py).
 #   assurance-counts      the counts of section 1 of docs/assurance.md (the size of each theorem list in its table, and the
 #                         per-kind counts of the headline list "by name") against the lists (scripts/check-readme-counts.py
@@ -167,7 +175,8 @@ done
 KNOWN_STEPS=(test-default test-zeroize test-zeroize-release test-stack-clear test-avx2 avx2-inlining thumbv7em msrv-1.86 nearcore-build
              nearcore-test nearcore-test-avx2 nearcore-test-zeroize nearcore-test-stack-clear wasm32 wasm32-zeroize diff-awslc deny lockfiles
              extract-hash axiom-gate-selftest no-decls-text cfg-inventory cfg-expanded cfg-expanded-selftest stack-clear-inventory
-             manifest-policy release-path-selftest lake-config xspec-sync readme-counts assurance-counts ct-sweep-claim ci-selftest
+             manifest-policy release-path-selftest lake-config xspec-sync spec-trailer spec-trailer-selftest readme-counts assurance-counts
+             ct-sweep-claim ci-selftest
              stack-clear-static stack-clear-lone stack-clear-sweep feature-independence lean)
 for f in fuzz/fuzz_targets/*.rs; do KNOWN_STEPS+=("fuzz-$(basename "$f" .rs)"); done
 if [ -n "$ONLY" ]; then
@@ -457,6 +466,17 @@ step_lake_config() {
     gate_ok "LAKE CONFIG SELF-TEST OK" python3 -I scripts/check-lake-config.py --self-test
 }
 step_xspec_sync() { gate_ok "vendored Spec is identical to lean/Spec" bash scripts/xspec/sync-ours.sh; }
+step_spec_trailer() {
+  if [ -z "${SPEC_BASE:-}" ] && [ -z "${SPEC_HEAD:-}" ] && [ "${SPEC_EVENT:-}" != pull_request ]; then
+    echo "spec-trailer: no pull request range (SPEC_BASE and SPEC_HEAD unset, event '${SPEC_EVENT:-none}'), so nothing to check: passes as a no-op"
+    return 0
+  fi
+  if [ -z "${SPEC_BASE:-}" ] || [ -z "${SPEC_HEAD:-}" ]; then
+    echo "SPEC TRAILER FAIL: SPEC_BASE='${SPEC_BASE:-}' SPEC_HEAD='${SPEC_HEAD:-}': both are needed on a pull request"; return 1
+  fi
+  gate_ok "SPEC TRAILER OK:" bash scripts/check-spec-trailer.sh "$SPEC_BASE" "$SPEC_HEAD"
+}
+step_spec_trailer_selftest() { gate_ok "SPEC TRAILER SELF-TEST OK" bash scripts/check-spec-trailer.sh --self-test; }
 step_stack_clear_inventory() { python3 -I tools/stack/clear/inventory.py && python3 -I tools/stack/clear/derive-bounds.py --check; }
 # Weekly (only with --only): need Linux and the tools/stack nightly with rust-src, plus llvm-tools from the floating nightly.
 step_stack_clear_static() { bash tools/stack/clear/static-bound.sh; }
@@ -524,6 +544,8 @@ run_step manifest-policy step_manifest_policy
 run_step release-path-selftest step_release_path_selftest
 run_step lake-config step_lake_config
 run_step xspec-sync step_xspec_sync
+run_step spec-trailer step_spec_trailer
+run_step spec-trailer-selftest step_spec_trailer_selftest
 run_step readme-counts step_readme_counts
 run_step assurance-counts step_assurance_counts
 run_step ct-sweep-claim step_ct_sweep_claim

@@ -15,8 +15,10 @@ name: CI
 # kernel checks (Proofs.SampleS, Proofs.SkWellFormed, Proofs.Witnesses), no module peaks above 10.6 GB.
 #
 # Heavy checks are elsewhere:
-#   - The kernel witnesses (scripts/witness-check.sh, about 2.3 h in a 16 GB container, an estimated 2.9 h on GitHub, 10 GB): .github/workflows/lean.yml, manual or
-#     weekly, also on ubuntu-latest; too slow for every pull request, so not part of ci-ok.
+#   - The kernel witnesses (scripts/witness-check.sh, one parameter set per job: about 2 h to 2 h 45 min each in a 16 GB
+#     container, an estimated 2 h 35 min to 3 h 35 min on GitHub, at most 12 GB of anonymous memory): .github/workflows/
+#     lean.yml, manual or weekly, also on ubuntu-latest; too slow for every pull request, so not part of ci-ok. So are the
+#     weekly vacuity witnesses, the proof mutation harness, lean4lean's replay and the xspec build there.
 #   - The BINSEC constant-time harness (checkct/): manual, far too heavy for CI.
 #   - The stack-clearing bound checks (static walk, lone-wrapper LTO builds, the full codegen sweep): .github/workflows/
 #     stack-clear.yml, weekly or manual.
@@ -97,7 +99,8 @@ jobs:
   # pre-filter of the no-declarations scan, the cfg inventory of src/ and its rustc-expansion backing (with its attack
   # self-test; these two need the extraction nightly, installed below), the stack-clearing inventory and bound table, the
   # Cargo.toml manifest policy, the self-tests of the release path (package gate and release guard), the Lake configuration
-  # policy, the vendored xspec copy of lean/Spec, the README and docs/assurance.md theorem counts, the constant-time sweep
+  # policy, the vendored xspec copy of lean/Spec, on a pull request the Spec-Change trailer for a change to the statement pins
+  # (spec-trailer, with its self-test), the README and docs/assurance.md theorem counts, the constant-time sweep
   # claim of the docs, and the self-test of the ci.sh/lean-check.sh feature-independence flag (see the header of scripts/ci.sh).
   # cfg-expanded-selftest (about 140 s) runs on a pull request only when it changes a path the attack self-test depends on
   # (scripts/selftest_scope.py: scripts/, .github/, src/, the manifests); on a push to main it always runs, and the weekly
@@ -122,6 +125,10 @@ jobs:
           - release-path-selftest
           - lake-config
           - xspec-sync
+          # On a pull request: a change to lean/statement-pins.txt needs a `Spec-Change:` trailer in the range
+          # (scripts/check-spec-trailer.sh). On a push to main it passes as a no-op, so ci-ok never sees it skipped.
+          - spec-trailer
+          - spec-trailer-selftest
           - readme-counts
           - assurance-counts
           - ct-sweep-claim
@@ -131,8 +138,10 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-          # On a pull request: the merge commit and its two parents, which scripts/selftest_scope.py diffs.
-          fetch-depth: ${{ matrix.step == 'cfg-expanded-selftest' && 2 || 1 }}
+          # On a pull request: the merge commit and its two parents, which scripts/selftest_scope.py diffs. spec-trailer reads
+          # the commit messages of base..head, so it needs the full history (0; written as the `||` fallback because 0 is
+          # falsy in an expression).
+          fetch-depth: ${{ matrix.step == 'cfg-expanded-selftest' && 2 || matrix.step != 'spec-trailer' && 1 || 0 }}
 
       - name: Decide whether the attack self-test runs
         id: scope
@@ -153,6 +162,10 @@ jobs:
         if: steps.scope.outputs.run != 'false'
         env:
           STEP: ${{ matrix.step }}
+          # Used by spec-trailer only; empty on a push.
+          SPEC_EVENT: ${{ github.event_name }}
+          SPEC_BASE: ${{ github.event.pull_request.base.sha }}
+          SPEC_HEAD: ${{ github.event.pull_request.head.sha }}
         run: bash scripts/ci.sh --strict --only "$STEP"
 
       - name: Not run (no change to what the attack self-test depends on)
@@ -268,8 +281,9 @@ jobs:
   lean:
     name: lean
     runs-on: ubuntu-latest
-    # Cold build measured at 1455 to 2048 s (see LEAN_NUM_THREADS); setup adds about 5 min. 170 min leaves a wide margin
-    # under the 6 h hard limit and still ends a hung job in good time. lean-check.sh bounds `lake build` itself (7200 s).
+    # Cold build measured at 1455 to 2048 s (see LEAN_NUM_THREADS); setup adds about 5 min, the vacuity gate in lean-check.sh
+    # about 10 min (474 s in a 16 GB container, scaled by 1.27) and the kernel replay step about 13.4 min (632 s there). 170 min leaves a wide margin under the 6 h hard limit and still
+    # ends a hung job in good time. lean-check.sh bounds `lake build` itself (7200 s).
     timeout-minutes: 170
     permissions:
       contents: read # check out the repository (the job uses no secrets and writes nothing)
@@ -354,6 +368,32 @@ jobs:
           sampler=$!
           trap 'kill "$sampler" 2>/dev/null || true' EXIT
           scripts/lean-check.sh
+
+      # Independent kernel replay of what the axiom gate checks (scripts/kernel-replay-ci.sh; bench/results/
+      # 2026-12-09-kernel-replay.md). On the lean/ tree the step above built: one lean4export export of the 1,983 names that
+      # scripts/check-axioms.sh checks in lean-check.sh's four runs (the extracted defs of lean/Impl and lean/ImplZ, the three
+      # default lists and headline-theorems-zeroize.txt; the script reads the runs from lean-check.sh and compares each with
+      # the axiom gate's own input file) and their dependencies, 28,180 declarations. First a tampered control: a small
+      # export with Proofs.add_spec's proof replaced must be rejected by both checkers (and its clean copy accepted), else
+      # the step fails at once. Then nanoda (built from source at a pinned commit) and con-ron --verified (the Lean v4.35.0
+      # release binary, pinned by sha256), one after the other, each with only propext, Classical.choice and Quot.sound.
+      # The last line is "KERNEL REPLAY OK" only if all of that holds; a pin mismatch fails the step before any checker.
+      # Rust: ubuntu-latest ships rustup; the script installs the pinned toolchain (1.95.0, minimal profile) and builds nanoda
+      # with `cargo +1.95.0 build --release --locked` from a fresh clone; zstd comes from the extraction-tools step. Nothing
+      # is cached between runs. The fault injections (scripts/kernel-replay-selftest.sh) run weekly in lean.yml.
+      # Measured 2026-12-09, cold, in a container of this runner's shape (--memory 16g --memory-swap 16g --cpus 4) after a
+      # cold build: 632 s (tool builds 33 s, exports 20 s, control 2 s, nanoda at 4 threads 287 s and 9.67 GB, con-ron at 2 jobs
+      # 259 s and 10.29 GB), at most 9.24 GB of anonymous memory, no out-of-memory kill. Scaled by the 1.27 of the first
+      # GitHub run of this job, about 13.4 min added. If a run dies with exit code 137, set KR_NANODA_THREADS=2 and
+      # KR_CONRON_JOBS=1.
+      - name: scripts/kernel-replay-ci.sh
+        run: |
+          set -euo pipefail
+          ( while sleep 30; do echo "mem: $(free -m | awk '/^Mem:/ {print "used " $3 " MB, available " $7 " MB"}') | disk: $(df -h / | awk 'NR==2 {print $4 " free"}')"; done ) &
+          sampler=$!
+          trap 'kill "$sampler" 2>/dev/null || true' EXIT
+          KR_WORK="$RUNNER_TEMP/kernel-replay" scripts/kernel-replay-ci.sh 2>&1 | tee "$RUNNER_TEMP/kernel-replay.log"
+          [ "$(tail -n 1 "$RUNNER_TEMP/kernel-replay.log")" = "KERNEL REPLAY OK" ]
 
       - name: Report disk and memory at the end
         if: always()

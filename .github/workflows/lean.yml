@@ -1,9 +1,11 @@
 name: Lean
 
-# The kernel witnesses (scripts/witness-check.sh) and the kernel re-check of the build (scripts/kernel-recheck.sh), as two
-# independent jobs, and the slow gate self-tests that PR CI runs only when a pull request changes their inputs (the statement-pin
-# and no-decls self-tests, in the kernel-recheck job after its build; the cfg-expanded attack self-test, as its own job). Manual or
-# weekly, on the free ubuntu-latest runner.
+# The kernel witnesses (scripts/witness-check.sh), the kernel re-check of the build (scripts/kernel-recheck.sh) and the xspec
+# cross-check build (scripts/xspec/build.sh and its axiom gate), as independent jobs, and the slow gate self-tests that PR CI
+# runs only when a pull request changes their inputs (the statement-pin and no-decls self-tests, in the kernel-recheck job
+# after its build; the cfg-expanded attack self-test, as its own job). Manual or weekly, on the free ubuntu-latest runner.
+# The proof mutation harness (scripts/mutants/run.sh) is the job `mutants`, weekly and manual like the others; see its header.
+# Also the weekly vacuity witnesses (job vacuity-weekly, scripts/vacuity-weekly.sh; its header has its measurements).
 #
 # WHERE THE LEAN PROOFS RUN
 #   The proof gate (scripts/lean-check.sh), with the extraction tools, the re-extractions compared with lean/Impl and lean/ImplZ and the
@@ -34,9 +36,9 @@ name: Lean
 #       at least 3.4 GB available, `lean/.lake` 8.0 GB at the end.
 #
 # THE KERNEL WITNESSES ALSO FIT THE FREE RUNNER (this workflow)
-#   scripts/witness-check.sh builds Proofs.TopWitnessCorrect and the other `Proofs.TopWitness*` modules, which the default
-#   targets do not import, checks the 146 names of lean/witness-theorems.txt for standard axioms, then builds the default
-#   targets and runs the whole-environment scan. It used to need about 46 GB (about 24 GB for the largest declaration), so it
+#   scripts/witness-check.sh builds the `Proofs.TopWitness*` chain of one parameter set (Proofs.TopWitness44, 65 or 87), which
+#   the default targets do not import, checks that set's names in lean/witness-theorems.txt for standard axioms, then builds the
+#   default targets and runs the whole-environment scan. It used to need about 46 GB (about 24 GB for the largest declaration), so it
 #   needed a large runner that was never configured. The heavy kernel evaluations are now checked piece by piece
 #   (scripts/gen-witness-stages.py, Proofs/TopWitnessPieces.lean, Proofs/TopWitnessMid.lean): a forward or inverse NTT as
 #   chained groups of layers, a long SHAKE absorption as chained groups of blocks, each matrix-vector product as one check
@@ -53,6 +55,14 @@ name: Lean
 #   built at a time and a second thread buys 12 %. The job uses 1, which leaves about 4 GB for the runner itself.
 #   Before the split the largest module, Proofs.TopWitnessMisc, was 45.8 GB resident (43.4 GB anonymous) in a 64 GB container,
 #   and a 40 GB container killed it (exit code 137); the next ones were 27 GB (Ni, Nc3) and 24 GB (Sign).
+#   One set per run (2026-12-09, same container shape, cold, LEAN_NUM_THREADS=1, the whole run with setup, each ending with
+#   `WITNESS CHECK OK` and no OOM kill; bench/results/2026-12-09-witnesses.md): Proofs.TopWitness44 7301 s and 10.0 GB,
+#   Proofs.TopWitness65 7041 s and 10.7 GB, Proofs.TopWitness87 9922 s and 12.0 GB of anonymous memory at most. Scaled by 1.27
+#   (the ratio of the `lean` job) plus setup, about 2 h 40 min, 2 h 35 min and 3 h 35 min on GitHub. Together they would
+#   exceed the 6 h job limit, so the job is a matrix with one set per runner.
+#   Scope: one input per parameter set; KeyGen and Sign are witnessed for ML-DSA-44 only; `Exhausted` (every signing attempt
+#   rejected) has no witness and cannot get one at kernel cost (bench/results/2026-12-08-witnesses-65-87.md, section 7); the
+#   Rust-side results come from the spec-to-Rust direction of the `*_exact` theorems, not from an independent run of the Rust.
 #   Every run is a cold build: nothing is cached between runs. Public repositories pay nothing for `ubuntu-latest`.
 #   Optional override: set the repository variable LEAN_WITNESS_RUNNER (Settings > Secrets and variables > Actions >
 #   Variables) to the label of another runner, for example a larger hosted one, and the job runs there instead.
@@ -85,10 +95,23 @@ concurrency:
 
 jobs:
   witness-check:
-    name: witness-check
+    name: witness-check (${{ matrix.set }})
     runs-on: ${{ vars.LEAN_WITNESS_RUNNER || 'ubuntu-latest' }}
-    # Cold build measured at 7187 to 8195 s (see LEAN_NUM_THREADS); setup adds about 3 min. 300 min leaves a wide margin under
-    # the 6 h hard limit and still ends a hung job in good time. The script bounds each `lake build` itself (18000 s).
+    # One job per parameter set: the three chains together would exceed the 6 h limit of one job (bench/results/
+    # 2026-12-08-witnesses-65-87.md). Each job builds its chain and scans its own modules; see scripts/witness-check.sh.
+    strategy:
+      fail-fast: false
+      matrix:
+        set: [ML-DSA-44, ML-DSA-65, ML-DSA-87]
+        include:
+          - set: ML-DSA-44
+            module: Proofs.TopWitness44
+          - set: ML-DSA-65
+            module: Proofs.TopWitness65
+          - set: ML-DSA-87
+            module: Proofs.TopWitness87
+    # Measured at 7041 to 9922 s per set in the container (see above), about 3 h 35 min on GitHub for the longest (87). 300 min
+    # leaves a margin under the 6 h hard limit and still ends a hung job in good time. The script bounds each `lake build` itself (18000 s).
     timeout-minutes: 300
     env:
       # Parallelism of the Lean task pool, and with it the number of `lean` processes Lake runs at once. Measured in the
@@ -115,8 +138,8 @@ jobs:
       - name: Set up Lean
         uses: ./.github/actions/setup-lean
 
-      # Builds Proofs.TopWitnessCorrect (not imported by the default roots), then the axiom gate over
-      # lean/witness-theorems.txt and the no-declarations scan with every module built. Prints "WITNESS CHECK OK: " only if
+      # Builds the matrix module and its chain (not imported by the default roots), then the axiom gate over its blocks of
+      # lean/witness-theorems.txt and the no-declarations scan. Prints "WITNESS CHECK OK: " only if
       # every step passes.
       - name: scripts/witness-check.sh
         run: |
@@ -125,7 +148,7 @@ jobs:
           ( while sleep 30; do echo "mem: $(free -m | awk '/^Mem:/ {print "used " $3 " MB, available " $7 " MB"}') | disk: $(df -h / | awk 'NR==2 {print $4 " free"}')"; done ) &
           sampler=$!
           trap 'kill "$sampler" 2>/dev/null || true' EXIT
-          scripts/witness-check.sh
+          scripts/witness-check.sh "${{ matrix.module }}"
 
       - name: Report disk and memory at the end
         if: always()
@@ -139,12 +162,17 @@ jobs:
   # and ProofsZ read from the .olean files, plus any other built workspace module. The other Lean gates trust that the elaborator's environment was kernel-checked;
   # `debug.skipKernelTC` (set_option, macro or lakefile `-D`) and `addDeclCore (doCheck := false)` break that, and only this
   # job catches it semantically (the parse scan of lean-check.sh rejects the known constructs in the sources). It builds
-  # only the default targets, so the Proofs.TopWitness* modules are not re-checked, and it trusts the Mathlib and Aeneas
-  # .olean files (KR_DEPS=Aeneas adds Aeneas: about 14 more minutes, estimated) and the toolchain's own kernel.
+  # only the default targets and the two PR-gate vacuity witness modules, so the Proofs.TopWitness* modules and
+  # Proofs.Vacuity.PreparedKeys are not re-checked, and it trusts the Mathlib and Aeneas
+  # .olean files (KR_DEPS=Aeneas adds Aeneas: about 14 more minutes, estimated) and the toolchain's own kernel (the
+  # kernel-replay-olean job below replays the same targets with lean4lean, an independent kernel).
   # Measured 2026-12-03 in an Ubuntu 24.04 container (--memory 16g --memory-swap 16g --cpus 4, 4 pinned cores) on a busy
   # build machine, 79 modules: KR_JOBS=1 1453 s (largest process Proofs.Witnesses: 846 s, 10.3 GB resident; no OOM kill);
   # KR_JOBS=2 1128 s, but whether two of the 8-11 GB processes overlap depends on the module order, so the job uses 1.
-  # That measurement predates ImplZ and ProofsZ as roots (19 more modules); the cost with them is not measured yet.
+  # That measurement predates ImplZ and ProofsZ as roots (19 more modules); the cost with them is not measured in a container.
+  # Natively on the build box (2026-12-09, KR_JOBS=1, shared box, load 100 at the job's start) with them and the two vacuity
+  # modules: `KERNEL RECHECK OK: 100 modules`, 22 min 51 s, largest process 10.45 GiB resident; self-test `KERNEL RECHECK
+  # SELF-TEST OK` (bench/results/2026-12-09-port.md, section 2).
   # Self-test 55 s. GitHub estimate (x 1.27, as for the `lean` job): re-check about 31 min, cold build 31-43 min, setup
   # about 5 min.
   kernel-recheck:
@@ -183,8 +211,11 @@ jobs:
           scripts/kernel-recheck.sh --self-test 2>&1 | tee "$RUNNER_TEMP/kernel-recheck-selftest.log"
           tail -n 1 "$RUNNER_TEMP/kernel-recheck-selftest.log" | grep -q '^KERNEL RECHECK SELF-TEST OK: '
 
-      # The default targets only (both builds). A full scripts/lean-check.sh run also needs the extraction tools.
-      - name: Build Impl Spec Proofs ImplZ ProofsZ
+      # The default targets (both builds) and the two PR-gate vacuity witness modules, which scripts/lean-check.sh builds too:
+      # the no-decls self-test below scans the environment in the default mode, which excuses only Proofs.Vacuity.PreparedKeys
+      # of the Proofs.Vacuity modules, and the re-check then covers the two as other built workspace modules. A full
+      # scripts/lean-check.sh run also needs the extraction tools.
+      - name: Build Impl Spec Proofs ImplZ ProofsZ and the PR-gate vacuity witnesses
         id: build
         working-directory: lean
         env:
@@ -193,7 +224,7 @@ jobs:
           set -euo pipefail
           # Best effort, as in scripts/lean-check.sh: without the cache Mathlib is built from source, which only costs time.
           lake exe cache get || true
-          timeout 7200 lake build Impl Spec Proofs ImplZ ProofsZ
+          timeout 7200 lake build Impl Spec Proofs ImplZ ProofsZ Proofs.Vacuity.Outcomes Proofs.Vacuity.MixedBounds
 
       - name: scripts/kernel-recheck.sh
         env:
@@ -231,6 +262,160 @@ jobs:
           free -g
           du -sh lean/.lake "$HOME/.elan" 2>/dev/null || true
 
+  # Independent kernel replay with lean4lean (scripts/kernel-replay-ci.sh --olean; bench/results/2026-12-09-kernel-replay.md).
+  # lean4lean is a Lean kernel written in Lean, by a different author than Lean's C++ kernel, built from source at a pinned
+  # commit. It replays the .olean files of exactly the targets of the kernel-recheck job above (scripts/kernel-recheck.sh
+  # --targets: the import closure of Impl Spec Proofs ImplZ ProofsZ, 98 modules on 2026-12-09), each on top of its
+  # imports, one process at a time, so it also covers the internal auxiliary constants that the export of the `lean` job's
+  # replay (nanoda and con-ron, on every pull request) leaves out. The roots and ProofsZ.Eq are module-name prefixes of
+  # other targets, which lean4lean cannot replay alone; the script fails unless they declare no constant of their own.
+  # lean4lean runs with 100 times its default fuel (10 times for recDepth): at the default it stops on
+  # Proofs.ScalarVectorNTT_eq with a deterministic timeout (checked 2026-12-09); more fuel cannot make a failing check pass.
+  # It does not repeat the leanchecker replay of the kernel-recheck job. The self-tests inject each fault the script must
+  # catch: the lean4lean group (a flipped pin; the kernel-recheck fixtures with an unchecked false theorem in a Proofs,
+  # ProofsZ or SpecTests module or outside the import closure, each rejected by lean4lean; the same theorem in a root
+  # module) needs no build and runs first; the export group (each pin of the `lean` job's replay, an export missing a root,
+  # an untampered control) runs after the build. Weekly and manual, with the workflow's triggers; not part of ci-ok.
+  # Measured 2026-12-09, cold, in a container of this runner's shape (--memory 16g --memory-swap 16g --cpus 4; scripts/
+  # kernel-replay-sim.sh): cold build 1349 s (12.95 GB of anonymous memory at most), self-tests 533 s (both groups, 1.06 GB),
+  # lean4lean 2731 s (92 module runs, 16,740 declarations; largest process Proofs.Witnesses, 988 s and 9.77 GB; at most
+  # 8.01 GB anonymous; no out-of-memory kill). About 77 min in all; scaled by the 1.27 of the `lean` job, about 1 h 40 min
+  # on GitHub with setup.
+  kernel-replay-olean:
+    name: kernel-replay-olean
+    runs-on: ubuntu-latest
+    # About 1 h 40 min estimated (above); 240 leaves a wide margin and still ends a hung job in good time. Each lean4lean
+    # process is bounded by the script (KR_TIMEOUT, default 7200 s).
+    timeout-minutes: 240
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Free disk space
+        run: |
+          set -euo pipefail
+          echo "before:"; df -h /
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL /usr/local/share/boost
+          echo "after:"; df -h /
+          free -g
+
+      - name: Set up Lean
+        uses: ./.github/actions/setup-lean
+
+      # GNU time measures each lean4lean process (scripts/kernel-recheck.sh --targets also requires it); zstd unpacks the
+      # con-ron archive in the export self-tests.
+      - name: Install GNU time and zstd
+        run: |
+          if [ ! -x /usr/bin/time ] || ! command -v zstd >/dev/null; then sudo apt-get update && sudo apt-get install -y time zstd; fi
+          /usr/bin/time --version
+          zstd --version
+
+      # Runs before the build, so a lean4lean that no longer catches the attacks fails within minutes.
+      - name: scripts/kernel-replay-selftest.sh olean
+        run: |
+          set -euo pipefail
+          scripts/kernel-replay-selftest.sh olean 2>&1 | tee "$RUNNER_TEMP/kernel-replay-selftest-olean.log"
+          tail -n 1 "$RUNNER_TEMP/kernel-replay-selftest-olean.log" | grep -q '^KERNEL REPLAY SELF-TEST OK: '
+
+      # The same targets as the kernel-recheck job (both builds and the two PR-gate vacuity witness modules), so lean4lean
+      # replays the same module list.
+      - name: Build Impl Spec Proofs ImplZ ProofsZ and the PR-gate vacuity witnesses
+        id: build
+        working-directory: lean
+        env:
+          LEAN_NUM_THREADS: "2"
+        run: |
+          set -euo pipefail
+          lake exe cache get || true
+          timeout 7200 lake build Impl Spec Proofs ImplZ ProofsZ Proofs.Vacuity.Outcomes Proofs.Vacuity.MixedBounds
+
+      - name: scripts/kernel-replay-ci.sh --olean
+        env:
+          KR_JOBS: "1"
+        run: |
+          set -euo pipefail
+          ( while sleep 60; do echo "mem: $(free -m | awk '/^Mem:/ {print "used " $3 " MB, available " $7 " MB"}')"; done ) &
+          sampler=$!
+          trap 'kill "$sampler" 2>/dev/null || true' EXIT
+          KR_WORK="$RUNNER_TEMP/kernel-replay" scripts/kernel-replay-ci.sh --olean 2>&1 | tee "$RUNNER_TEMP/kernel-replay-olean.log"
+          [ "$(tail -n 1 "$RUNNER_TEMP/kernel-replay-olean.log")" = "KERNEL REPLAY OK" ]
+
+      # The fault injections of the `lean` job's replay (ci.yml); they need the build above. Also when the lean4lean
+      # replay failed.
+      - name: scripts/kernel-replay-selftest.sh export
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+        run: |
+          set -euo pipefail
+          scripts/kernel-replay-selftest.sh export 2>&1 | tee "$RUNNER_TEMP/kernel-replay-selftest-export.log"
+          tail -n 1 "$RUNNER_TEMP/kernel-replay-selftest-export.log" | grep -q '^KERNEL REPLAY SELF-TEST OK: '
+
+      - name: Report disk and memory at the end
+        if: always()
+        run: |
+          df -h /
+          free -g
+          du -sh lean/.lake "$HOME/.elan" 2>/dev/null || true
+
+  # The xspec cross-check (xspec/, Lean v4.34.0 and its own Mathlib v4.34.0): builds the vendored Spec, ocaml-pq and the
+  # equivalence proofs (scripts/xspec/setup.sh, scripts/xspec/build.sh XSpec), then the axiom gate over the 144 names of
+  # xspec/headline-theorems.txt (scripts/xspec/check-axioms.sh, "AXIOM GATE OK"). Weekly and on dispatch, with the
+  # workflow's triggers; not part of ci-ok. (Every pull request and push already checks, in the repo-checks job of ci.yml,
+  # that xspec/Spec* is byte-identical to lean/Spec*.)
+  # Measured cold on 2026-12-09 on main 93606d7 plus this job (bench/results/2026-12-09-port.md; scripts/xspec/measure-cold.sh)
+  # in an Ubuntu 24.04 container with `--memory 16g --memory-swap 16g --cpus 4` (this runner's shape), fresh HOME (elan, the
+  # v4.34.0 toolchain, the Mathlib cache and ocaml-pq all fetched or built from nothing), box load 0.0 at the start and 8.7 at
+  # the end: 689 s in all (setup 554 s, of which most is the Mathlib cache download and ocaml-pq; build 123 s; axiom gate 11 s,
+  # `checked: 144 ... AXIOM GATE OK`); at most 8.3 GiB of anonymous memory (cgroup memory.stat, sampled every 10 s), largest
+  # process 10.0 GiB resident (mapped .olean files included), oom_kill 0; disk 12.4 GB (toolchain 3.4 GB, Lake packages
+  # 8.8 GB, build 0.2 GB). The first measurement (2026-12-08, stale base 404a0ca) was 716 s and 7.4 GB.
+  # So it fits the 6 h and 16 GB of the free runner with a wide margin; the disk step below is margin, as in the other jobs.
+  xspec:
+    name: xspec
+    runs-on: ubuntu-latest
+    # About 12 min measured (above); 90 min still ends a hung job in good time.
+    timeout-minutes: 90
+    permissions:
+      contents: read # check out the repository (the job uses no secrets and writes nothing)
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Free disk space
+        run: |
+          set -euo pipefail
+          echo "before:"; df -h /
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL /usr/local/share/boost
+          echo "after:"; df -h /
+          free -g
+
+      # elan only; it installs the toolchain of xspec/lean-toolchain (v4.34.0) on first use.
+      - name: Set up Lean
+        uses: ./.github/actions/setup-lean
+
+      - name: Build and check xspec
+        env:
+          # Lake packages of xspec (scripts/xspec/env.sh links xspec/.lake/packages to it).
+          XSPEC_WORK: ${{ runner.temp }}/xspec-work
+        run: |
+          set -euo pipefail
+          bash scripts/xspec/sync-ours.sh
+          bash scripts/xspec/setup.sh all
+          bash scripts/xspec/build.sh XSpec
+          bash scripts/xspec/check-axioms.sh
+
+      - name: Report disk and memory at the end
+        if: always()
+        env:
+          XSPEC_WORK: ${{ runner.temp }}/xspec-work
+        run: |
+          df -h /
+          free -g
+          du -sh "$XSPEC_WORK" "$HOME/.elan" xspec/.lake/build 2>/dev/null || true
+
   # The cfg-expanded attack self-test (scripts/cfg_expanded_gate.py --self-test, about 140 s), which the repo-checks job of
   # ci.yml runs on a pull request only when it changes scripts/, .github/, src/ or the manifests (scripts/selftest_scope.py).
   # Same toolchain as there: the extraction nightly with the expansion targets.
@@ -252,3 +437,167 @@ jobs:
 
       - name: Run scripts/ci.sh --only cfg-expanded-selftest
         run: bash scripts/ci.sh --strict --only cfg-expanded-selftest
+
+  # THE PROOF MUTATION HARNESS (scripts/mutants/run.sh; bench/results/2026-12-09-mutants.md)
+  #   Plants each bug of scripts/mutants/mutants.toml (49: the vacuity spike's 14, 32 reconstructions of the historical
+  #   round and 3 added for code main gained later) in a scratch copy of the built tree, builds the modules that hold the
+  #   spec theorems of the mutated function, and classifies each failure (strong, weak, survived, resource, ill-typed; kill
+  #   rule in the header of run.sh). Prints "MUTANTS OK" only if the control builds, every mutant applies and elaborates, no
+  #   resource result remains and no mutant survives. Before it, the manifest check, the classifier self-test and the fault
+  #   test (each injected fault must fail the self-test) run without a build.
+  #   Measured on the stale base of the first run (404a0ca, 46 mutants) in a container like this runner (16 GB cap, swap
+  #   off, --cpus 4), on a tree built outside it, at -j 1 and LEAN_NUM_THREADS=2: 3888 s, cgroup memory.peak 14.6 GB (page
+  #   cache included), largest process 10.7 GB resident, oom_kill 0. 14.6 GB is too close to the 16 GB cap, so this job
+  #   builds one `lean` process at a time (-j 1 --threads 1): the peak is then about the largest process.
+  #   Measured on this base (2026-12-09, 49 mutants) with scripts/mutants/measure-cold.sh, the whole job cold in the same
+  #   container shape (fresh HOME and elan, `lake exe cache get`, then everything below): 8346 s in all (cache 148 s, build
+  #   at LEAN_NUM_THREADS=2 1177 s, the three gates 9 s, run.sh -j 1 --threads 1 7011 s), `MUTANTS DONE: 25 strong, 24
+  #   weak, 0 survived`, `MUTANTS OK`. Anonymous memory at most 12.88 GiB (in the build, two processes); in the mutant
+  #   phase the largest `lean` process was 10.22 GiB resident (h32); cgroup memory.peak 16.00 GiB (page cache), oom_kill 0.
+  #   The box was shared (load 2.8 at the start, 64 to 83 at the end). Scaled by 1.27 (the first GitHub run of the `lean`
+  #   job against the container) plus about 5 min of setup: about 3 h on GitHub. Not run on GitHub yet.
+  mutants:
+    name: mutants
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read # check out the repository (the job uses no secrets and writes nothing)
+    # About 3 h estimated (above); 330 min stays under the 6 h hard limit and still ends a hung job. Each
+    # mutant build is bounded by the harness itself (--timeout, 5400 s by default).
+    timeout-minutes: 330
+    env:
+      # The cold build of the default targets: two `lean` processes at a time, as in the `lean` job of ci.yml (12.5 GB at
+      # most there). The mutant builds override it with --threads 1. An exit code 137 is a memory kill, not a result: the
+      # harness counts it as `resource`, reruns it once, and fails the run if it persists.
+      LEAN_NUM_THREADS: "2"
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Free disk space
+        run: |
+          set -euo pipefail
+          echo "before:"; df -h /
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL /usr/local/share/boost
+          echo "after:"; df -h /
+          free -g
+
+      - name: Set up Lean
+        uses: ./.github/actions/setup-lean
+
+      # No build: every edit matches its expected count and every target theorem exists; the classifier gives the expected
+      # class on the saved and synthetic logs and the expected verdicts; each injected fault makes that self-test fail.
+      # Prints "MUTANTS CHECK OK", "MUTANTS SELF-TEST OK" and "MUTANTS FAULT-TEST OK".
+      - name: Check the manifest and the classifier
+        run: |
+          set -euo pipefail
+          scripts/mutants/run.sh --check
+          scripts/mutants/run.sh --self-test
+          scripts/mutants/run.sh --fault-test
+
+      - name: Build the default Lean targets (cold)
+        working-directory: lean
+        run: |
+          set -euo pipefail
+          # As in scripts/lean-check.sh: best effort, a miss only means Mathlib builds from source (the tail shows it).
+          lake exe cache get 2>&1 | tail -5 || true
+          timeout 7200 lake build 2>&1 | tail -20
+
+      - name: scripts/mutants/run.sh
+        run: |
+          set -euo pipefail
+          ( while sleep 60; do echo "mem: $(free -m | awk '/^Mem:/ {print "used " $3 " MB, available " $7 " MB"}') | disk: $(df -h / | awk 'NR==2 {print $4 " free"}')"; done ) &
+          sampler=$!
+          trap 'kill "$sampler" 2>/dev/null || true' EXIT
+          scripts/mutants/run.sh -j 1 --threads 1 --out "$RUNNER_TEMP/mutants-out" --scratch "$RUNNER_TEMP/mutants-scratch"
+
+      - name: Results table
+        if: always()
+        run: |
+          if [ -f "$RUNNER_TEMP/mutants-out/results.md" ]; then
+            cat "$RUNNER_TEMP/mutants-out/results.md"
+            cat "$RUNNER_TEMP/mutants-out/results.md" >> "$GITHUB_STEP_SUMMARY"
+          fi
+          df -h /
+          free -g
+
+  # The weekly vacuity witnesses (scripts/vacuity-weekly.sh; bench/results/2026-12-08-vacuity-audit.md, "CI gates";
+  # bench/results/2026-12-09-vacuity.md): the automatic witness generator over the four theorem lists (the zeroize build's
+  # included; scripts/vacuity-audit.sh --witness, in SHARDS shards run one after the other) must give `VACWIT ok`, with only
+  # the three standard axioms, for every name of scripts/vacuity-expected-ok.txt, and lean/Proofs/Vacuity/PreparedKeys.lean
+  # must build with its six axiom lines; then scripts/check-no-decls.sh --vacuity-built scans the environment with the three
+  # Proofs.Vacuity modules built. The PR part of the audit (inventory, conclusion probes, Outcomes.lean, MixedBounds.lean)
+  # runs in ci.yml's `lean` job through scripts/lean-check.sh. Not part of ci-ok.
+  #   Measured on 2026-12-09 natively on the build box (LEAN_NUM_THREADS=2, no container; load 3 to 21 on 60 vCPUs, other jobs
+  #   running): the three shards 371 s, 345 s and 617 s (531 statements with a hypothesis: 218 ok, 285 fail, 28 crash; largest
+  #   `lean` process 12.7 GB resident), `VACUITY WEEKLY WITNESSES OK: 218 of 218 expected-ok statements ok`; PreparedKeys.lean
+  #   2280 s and 13.0 GB resident (its own build); the whole script with PreparedKeys already built 1355 s.
+  #   In a container of this runner's shape (16 GB, swap off, 4 CPUs) on a built tree (2026-12-09, after the witness port):
+  #   the self-test and the three shards 1466 s, then PreparedKeys (2213 s) and the no-decls scan 2246 s, 3712 s in all, at
+  #   most 9.15 GiB of anonymous memory, largest process 12.6 GiB resident, oom_kill 0, VACUITY WEEKLY OK. With the cold
+  #   build (ci.yml's `lean` job spends about 34 min in it on this runner), setup and the factor of 1.27 the `lean` job showed
+  #   between a container and GitHub: about 2 h on GitHub. Not run on GitHub yet.
+  #   300 min leaves a wide margin under the 6 h limit.
+  # Memory: each `lean` process maps about 11.2 GiB of address space it never touches with LEAN_NUM_THREADS=2 (the imported
+  # .olean files), so the generator's `ulimit -v` of 26 GiB bounds a process at about 14.8 GiB resident, and it starts a fresh
+  # process after any statement that leaves more than 6 GiB resident. A statement that exceeds the cap is recorded as a crash
+  # and the run resumes after it; the 28 known ones are skipped (scripts/vacuity-audit.skip), and none of them is in the
+  # expected-ok list.
+  vacuity-weekly:
+    name: vacuity-weekly
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    permissions:
+      contents: read # check out the repository (the job uses no secrets and writes nothing)
+    env:
+      # Two `lean` processes at a time, as in ci.yml's `lean` job.
+      LEAN_NUM_THREADS: "2"
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      # Same step as the other jobs: margin against a smaller image, not a need.
+      - name: Free disk space
+        run: |
+          set -euo pipefail
+          echo "before:"; df -h /
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL /usr/local/share/boost
+          echo "after:"; df -h /
+          free -g
+
+      - name: Set up Lean
+        uses: ./.github/actions/setup-lean
+
+      # The default targets of both builds (the vacuity scripts elaborate their drivers with `lake env lean` against them and
+      # build lean/Proofs/Vacuity/ themselves). Fails on a build error or a `sorry`.
+      - name: Build Impl Spec Proofs ImplZ ProofsZ
+        working-directory: lean
+        run: |
+          set -euo pipefail
+          mkdir -p .lake
+          # Best effort, as in scripts/lean-check.sh: without the cache Mathlib is built from source, which only costs time.
+          lake exe cache get || true
+          timeout 7200 lake build Impl Spec Proofs ImplZ ProofsZ 2>&1 | tee .lake/vacuity-weekly-build.log | tail -40
+          if grep -nE "(^|[^a-z])error:|declaration uses 'sorry'" .lake/vacuity-weekly-build.log; then exit 1; fi
+
+      # Prints "VACUITY WEEKLY OK: " only if every shard ran to its end, the expected-ok names are ok with standard axioms,
+      # PreparedKeys.lean builds with its six axiom lines, and the no-declarations scan passes with it built.
+      - name: scripts/vacuity-weekly.sh
+        run: |
+          set -euo pipefail
+          # Log memory every 30 s so a kill by the out-of-memory killer shows how close the run was.
+          ( while sleep 30; do echo "mem: $(free -m | awk '/^Mem:/ {print "used " $3 " MB, available " $7 " MB"}') | disk: $(df -h / | awk 'NR==2 {print $4 " free"}')"; done ) &
+          sampler=$!
+          trap 'kill "$sampler" 2>/dev/null || true' EXIT
+          scripts/vacuity-weekly.sh 2>&1 | tee "$RUNNER_TEMP/vacuity-weekly.log"
+          tail -n 1 "$RUNNER_TEMP/vacuity-weekly.log" | grep -q '^VACUITY WEEKLY OK: '
+
+      - name: Report disk and memory at the end
+        if: always()
+        run: |
+          df -h /
+          free -g
+          du -sh lean/.lake "$HOME/.elan" 2>/dev/null || true

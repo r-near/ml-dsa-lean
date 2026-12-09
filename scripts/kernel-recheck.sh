@@ -19,7 +19,8 @@
 # last line is `KERNEL RECHECK OK: <n> modules` only if every target replayed; callers accept that line, not the exit code.
 #
 # Not covered: the Lake packages outside KR_DEPS and the toolchain (the replay uses the same C++ kernel that elaborated the
-# proofs, so a kernel bug is not caught; lean4lean or another external checker would be needed for that); what the
+# proofs, so a kernel bug is not caught here; the weekly job kernel-replay-olean of .github/workflows/lean.yml replays the same
+# targets, read with --targets, with lean4lean, an independent kernel written in Lean: scripts/kernel-replay-ci.sh --olean); what the
 # theorems state (a valid proof of a weakened statement replays fine); and the link between the sources and the .olean
 # files rests on Lake's trace files (`--no-build`), so run it on a fresh build, as the weekly workflow does. Modules that are
 # not built are not checked: after `lake build Impl Spec Proofs ImplZ ProofsZ` that leaves out the Proofs.TopWitness* modules
@@ -38,6 +39,10 @@
 # A single `leanchecker` process over all modules replays them at once and needed more than 170 GB.
 #
 # Usage: [KR_JOBS=N] [KR_DEPS="Prefix ..."] [KR_TIMEOUT=seconds per module] scripts/kernel-recheck.sh [--lean-dir DIR]
+#        scripts/kernel-recheck.sh --targets [--lean-dir DIR]   runs every check above up to the target list, prints one
+#                                                `TARGET <module>` line per target and `TARGETS END <n>` last, and replays
+#                                                nothing (scripts/kernel-replay-ci.sh --olean replays the same targets
+#                                                with lean4lean, an independent kernel written in Lean)
 #        scripts/kernel-recheck.sh --self-test   builds a small fixture workspace (scripts/lean/kernel-recheck-fixtures)
 #                                                with each attack in turn and fails unless each is caught and named
 # --lean-dir points the check at another Lake workspace with the same root names (the self-test's fixtures).
@@ -54,8 +59,9 @@ MODE=check
 while [ $# -gt 0 ]; do
   case "$1" in
     --self-test) MODE=self-test ;;
-    --lean-dir) [ $# -ge 2 ] || { echo "usage: $0 [--lean-dir DIR] | --self-test" >&2; exit 2; }; LEAN_DIR="$2"; shift ;;
-    *) echo "usage: $0 [--lean-dir DIR] | --self-test" >&2; exit 2 ;;
+    --targets) MODE=targets ;;
+    --lean-dir) [ $# -ge 2 ] || { echo "usage: $0 [--targets] [--lean-dir DIR] | --self-test" >&2; exit 2; }; LEAN_DIR="$2"; shift ;;
+    *) echo "usage: $0 [--targets] [--lean-dir DIR] | --self-test" >&2; exit 2 ;;
   esac
   shift
 done
@@ -145,6 +151,11 @@ recheck() {
     [[ "$m" =~ ^[A-Za-z_][A-Za-z0-9_]*(\.[A-Za-z_][A-Za-z0-9_]*)*$ ]] || fail "unexpected module name '$m'"
   done
   echo "kernel re-check: ${#targets[@]} modules (import closure of ${ROOTS[*]}: ${#closure[@]}; other built workspace modules: ${#extras[@]}; KR_DEPS modules: ${#selected[@]}), $KR_JOBS at a time"
+  if [ "$MODE" = targets ]; then
+    printf 'TARGET %s\n' "${targets[@]}"
+    echo "TARGETS END ${#targets[@]}"
+    exit 0
+  fi
 
   export KR_DIR KR_TIMEOUT REPLAY
   export -f check_one
@@ -186,7 +197,7 @@ recheck() {
   exit 0
 }
 
-if [ "$MODE" = check ]; then recheck; fi
+if [ "$MODE" = check ] || [ "$MODE" = targets ]; then recheck; fi
 
 # --self-test: build the fixture workspace in a temporary directory, then run this script on it once per case.
 TOOLCHAIN="$SCRIPTS/../lean/lean-toolchain"

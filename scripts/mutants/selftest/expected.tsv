@@ -1,0 +1,47 @@
+# Classifier self-test (scripts/mutants/run.sh --self-test). Columns: mutant id, log file, build exit code, the class the
+# classifier must give, the spike's verdict (bench/results/2026-12-08-vacuity-audit.md, section 5) where there is one, note.
+# The spike called a break "semantic" or "at the target" (here: strong) or "breaks a lemma that restates ..." or "proof
+# script only" (here: weak). Three spike logs are classified differently from the spike's reading, on purpose:
+#   s6b  the spike read the goal of kappaBudget_cap (2^16 < B·ℓ + ℓ, false for + 0) and called it semantic. kappaBudget_cap
+#        is a fact about the spec's own budget, not a Rust-versus-spec theorem, so it is not a target; the classifier
+#        cannot tell s6b's false goal from s6's true-but-unproved one (both `omega could not prove the goal` at the same
+#        line), and it says weak for both.
+#   s8b  the spike read the log as a proof-script break (the inserted statement shifts the generated hypothesis names).
+#        The error is `Application type mismatch` inside keccak_f1600_spec, a target, which the kill rule counts as strong.
+#        This is the limit of a text rule: a type mismatch from a renamed hypothesis looks like one from a false goal.
+#   s8c  the saved log has only ``Tactic `decide` failed for proposition``, which in Lean v4.31.0 is the message for an
+#        instance that did not reduce, not for a false proposition (that one is ``proved that the proposition ... is
+#        false``). The classifier says weak. The full message of the rerun decides (bench/results/2026-12-08-mutants.md).
+s1	spike-s1.log	1	weak	weak (restating lemma)	Verify_long restates Spec.Verify
+s1b	spike-s1b.log	1	strong	strong (semantic)	first error API.lean:347 is in verifyAPI_spec
+s2	spike-s2.log	1	weak	weak (restating lemma)	verify_some restates the formula
+s2b	spike-s2b.log	1	strong	strong (semantic)	verify_internal_spec
+s3	spike-s3.log	1	weak	weak (restating lemma)	verify_some
+s3b	spike-s3b.log	1	strong	strong (semantic)	verify_internal_spec
+s4	spike-s4.log	1	strong	strong (at the target)	mul_shoup_spec
+s5	spike-s5.log	1	strong	strong (semantic)	ML_DSA_65_spec, decide proved it false
+s6	spike-s6.log	1	weak	weak (proof script only)	kappaBudget_cap is not a target
+s6b	spike-s6b.log	1	weak	strong (semantic)	DIFFERENCE, see header
+s7	spike-s7.log	1	strong	strong (at the target)	reduce_lazy_spec
+s8a	spike-s8a.log	1	strong	strong (semantic)	keccak_x4_states_loop_spec
+s8b	spike-s8b.log	1	strong	weak (proof script only)	DIFFERENCE, see header
+s8c	spike-s8c.log	1	weak	strong (semantic)	DIFFERENCE, see header
+h07	syn-strong-at-target.log	1	strong		unsolved goals inside hint_bit_unpack_row_loop_spec
+h07	syn-shape-at-target.log	1	weak		simp made no progress inside a target
+h07	syn-motive-at-target.log	1	weak		motive message quoting an inner type mismatch
+h07	syn-goal-outside-targets.log	1	weak		first error of the target module in rowLoop_succ (not a target)
+h07	syn-upstream-module.log	1	weak		target module not reached
+h07	syn-ill-typed.log	1	ill-typed		error in the mutated file itself
+h07	syn-heartbeats.log	1	resource		heartbeat limit inside a target
+h07	syn-oom.log	1	resource		exit code 137 from Lean
+h07	syn-timeout.log	124	resource		timeout(1) killed the build
+h07	syn-survived.log	0	survived		build succeeded
+h07	syn-no-position.log	1	resource		failure without a positional error
+s8c	syn-decide-false.log	1	strong		decide proved RC_eq false
+s8c	syn-decide-stuck.log	1	weak		decide did not reduce
+h29	syn-rfl.log	1	weak		rfl failure in the target verify_internal_x4_eq: not defeq is not false
+h28	syn-scalar-tac.log	1	strong		scalar_tac (preprocess; omega) fails inside ctx_prefix_spec
+h07	syn-heartbeat-and-goal.log	1	resource		heartbeat limit in a target next to an unsolved goal there: a limit voids the result
+h07	syn-oom-and-goal.log	137	resource		exit code 137 with an unsolved goal in a target: an OOM kill is never a kill
+h07	syn-maxrecdepth.log	1	resource		maxRecDepth inside a target
+z1	port-z1.log	1	weak		the real z1 log (job port-mut, trace line dropped): the first error by position is `Not a definitional equality`, a later `Type mismatch` of `rfl` in the same target does not make it strong
