@@ -209,6 +209,819 @@ s += thm("sib_lit", "Spec.SampleInBall Spec.ML_DSA_44 512 Data.ctL = some Cp", "
 files["TopWitnessMisc"] = s + END
 
 
+# ------------------------------------------------------------------------------------------------------------------
+# ML-DSA-65 and ML-DSA-87: Verify, Verify_internal (one valid signature and one with a flipped hint byte) and
+# pk_from_sk, on one NIST ACVP sigGen vector per parameter set (tests/data/acvp/sigGen.json.gz: pk, sk, M, ctx and the
+# expected signature). Modules TopWitnessNN{Data,Mid,Lit,KA,Misc,Nf,Ni} and the assembly TopWitnessNN, for NN = 65, 87.
+#
+# The candidate values (sampled matrix, NTTs, hashes, the values at the piece boundaries) are computed below by a small
+# reference implementation of the FIPS 204 steps involved; the kernel re-derives every one of them, so an error here
+# can only make a witness fail, never pass. The script checks itself: the SHAKE256 outputs of its Keccak against
+# hashlib, the recomputed signature check (c̃′ = c̃), and pk/t₀ recomputed from sk.
+import gzip, hashlib, json
+
+NN_SETS = {
+    # name: (k, l, eta, tau, lam, gamma1, gamma2, omega, ACVP sigGen tcId)
+    "65": (6, 5, 4, 49, 192, 2 ** 19, (8380417 - 1) // 32, 55, 214),
+    "87": (8, 7, 2, 60, 256, 2 ** 19, (8380417 - 1) // 32, 75, 61),
+}
+Q = 8380417
+KECCAK_RC = [0x0000000000000001, 0x0000000000008082, 0x800000000000808A, 0x8000000080008000, 0x000000000000808B,
+             0x0000000080000001, 0x8000000080008081, 0x8000000000008009, 0x000000000000008A, 0x0000000000000088,
+             0x0000000080008009, 0x000000008000000A, 0x000000008000808B, 0x800000000000008B, 0x8000000000008089,
+             0x8000000000008003, 0x8000000000008002, 0x8000000000000080, 0x000000000000800A, 0x800000008000000A,
+             0x8000000080008081, 0x8000000000008080, 0x0000000080000001, 0x8000000080008008]
+KECCAK_ROT = [0, 1, 62, 28, 27, 36, 44, 6, 55, 20, 3, 10, 43, 25, 39, 41, 45, 15, 21, 8, 18, 2, 61, 56, 14]
+M64 = (1 << 64) - 1
+
+def keccak_f(A):
+    A = list(A)
+    for rc in KECCAK_RC:
+        C = [A[x] ^ A[x + 5] ^ A[x + 10] ^ A[x + 15] ^ A[x + 20] for x in range(5)]
+        D = [C[(x - 1) % 5] ^ (((C[(x + 1) % 5] << 1) | (C[(x + 1) % 5] >> 63)) & M64) for x in range(5)]
+        A = [A[i] ^ D[i % 5] for i in range(25)]
+        B = [0] * 25
+        for x in range(5):
+            for y in range(5):
+                v, r = A[x + 5 * y], KECCAK_ROT[x + 5 * y]
+                B[y + 5 * ((2 * x + 3 * y) % 5)] = ((v << r) | (v >> (64 - r))) & M64 if r else v
+        A = [B[x + 5 * y] ^ ((~B[(x + 1) % 5 + 5 * y]) & B[(x + 2) % 5 + 5 * y]) for y in range(5) for x in range(5)]
+        A[0] ^= rc
+    return A
+
+def pad101(r, m):
+    m = bytes(m)
+    k = r - len(m) % r
+    return m + (bytes([0x9F]) if k == 1 else bytes([0x1F]) + bytes(k - 2) + bytes([0x80]))
+
+def absorb_states(m, cuts):
+    """The SHAKE256 state after the blocks 0..c-1 of pad101 136 m, for each c in cuts; and the number of blocks."""
+    P = pad101(136, m)
+    n = len(P) // 136
+    S, out = [0] * 25, {}
+    for t in range(n):
+        blk = P[136 * t:136 * t + 136]
+        S = keccak_f([S[i] ^ (int.from_bytes(blk[8 * i:8 * i + 8], "little") if 8 * i < 136 else 0) for i in range(25)])
+        if t + 1 in cuts:
+            out[t + 1] = S
+    return out, n
+
+def shake256(m, d): return list(hashlib.shake_256(bytes(m)).digest(d))
+def shake128(m, d): return list(hashlib.shake_128(bytes(m)).digest(d))
+
+def bitrev8(m): return int(f"{m:08b}"[::-1], 2)
+ZETA = [pow(1753, bitrev8(k), Q) for k in range(256)]
+
+def ntt_layer(ln, w, m):
+    w, start = list(w), 0
+    for _ in range(256 // (2 * ln)):
+        m += 1
+        z = ZETA[m]
+        for j in range(start, start + ln):
+            t = z * w[j + ln] % Q
+            w[j + ln] = (w[j] - t) % Q
+            w[j] = (w[j] + t) % Q
+        start += 2 * ln
+    return w, m
+
+def inv_layer(ln, w, m):
+    w, start = list(w), 0
+    for _ in range(256 // (2 * ln)):
+        m -= 1
+        z = (-ZETA[m]) % Q
+        for j in range(start, start + ln):
+            t = w[j]
+            w[j] = (t + w[j + ln]) % Q
+            w[j + ln] = (t - w[j + ln]) % Q
+            w[j + ln] = z * w[j + ln] % Q
+        start += 2 * ln
+    return w, m
+
+def ntt_cuts(w):
+    """NTT(w) and the polynomials after the layers 0..c-1 for c in FWD_CUTS."""
+    w, m, mid = [x % Q for x in w], 0, {}
+    for t in range(8):
+        w, m = ntt_layer(128 >> t, w, m)
+        if t + 1 in FWD_CUTS:
+            mid[t + 1] = w
+    return w, mid
+
+def intt_cuts(w):
+    w, m, mid = [x % Q for x in w], 256, {}
+    for t in range(8):
+        w, m = inv_layer(1 << t, w, m)
+        if t + 1 in INV_CUTS:
+            mid[t + 1] = w
+    return [8347681 * x % Q for x in w], mid
+
+def unpack(v, c):
+    N = int.from_bytes(bytes(v), "little")
+    return [(N >> (c * i)) & ((1 << c) - 1) for i in range(256)]
+
+def pack(coeffs, c):
+    return list(sum(x << (c * i) for i, x in enumerate(coeffs)).to_bytes(32 * c, "little"))
+
+def bitlen(a): return a.bit_length()
+
+def modpm(m, a):
+    r = m % a
+    return r - a if r > a // 2 else r
+
+def decompose(r, g2):
+    r0 = modpm(r, 2 * g2)
+    if r - r0 == Q - 1:
+        return 0, r0 - 1
+    return (r - r0) // (2 * g2), r0
+
+def use_hint(h, r, g2):
+    m = (Q - 1) // (2 * g2)
+    r1, r0 = decompose(r, g2)
+    if h and r0 > 0:
+        return (r1 + 1) % m
+    if h and r0 <= 0:
+        return (r1 - 1) % m
+    return r1
+
+def power2round(r):
+    r0 = modpm(r, 2 ** 13)
+    return (r - r0) // 2 ** 13, r0
+
+def rej_ntt(seed):
+    s = shake128(seed, 3 * 512)
+    a = []
+    for t in range(512):
+        if len(a) >= 256:
+            break
+        b0, b1, b2 = s[3 * t:3 * t + 3]
+        z = 65536 * (b2 & 127) + 256 * b1 + b0
+        if z < Q:
+            a.append(z)
+    assert len(a) == 256, "RejNTTPoly needs more fuel than 512"
+    return a
+
+def sample_in_ball(ct, tau):
+    s = shake256(ct, 8 + 512)
+    h = [(s[i // 8] >> (i % 8)) & 1 for i in range(64)]
+    c, pos = [0] * 256, 8
+    for i in range(256 - tau, 256):
+        j = s[pos]; pos += 1
+        while j > i:
+            j = s[pos]; pos += 1
+        c[i] = c[j]
+        c[j] = -1 if h[i + tau - 256] else 1
+    return c
+
+def hint_unpack(y, k, omega):
+    h, idx = [[False] * 256 for _ in range(k)], 0
+    for i in range(k):
+        yi = y[omega + i]
+        assert idx <= yi <= omega
+        first = idx
+        while idx < yi:
+            if idx > first:
+                assert y[idx - 1] < y[idx]
+            h[i][y[idx]] = True
+            idx += 1
+    assert all(y[i] == 0 for i in range(idx, omega))
+    return h
+
+def hint_pack(h, k, omega):
+    y, idx = [0] * (omega + k), 0
+    for i in range(k):
+        for j in range(256):
+            if h[i][j]:
+                y[idx] = j; idx += 1
+        y[omega + i] = idx
+    return y
+
+def nn_values(NN):
+    k, l, eta, tau, lam, g1, g2, omega, tc = NN_SETS[NN]
+    d = json.load(gzip.open("../tests/data/acvp/sigGen.json.gz", "rt"))
+    case = grp = None
+    for g in d["testGroups"]:
+        for t in g["tests"]:
+            if t["tcId"] == tc:
+                case, grp = t, g
+    assert grp["parameterSet"] == f"ML-DSA-{NN}" and grp["signatureInterface"] == "external" and grp["preHash"] == "pure"
+    V = {"tc": tc, "group": grp["tgId"], "det": grp["deterministic"]}
+    pk, sk, sig = (list(bytes.fromhex(case[x])) for x in ("pk", "sk", "signature"))
+    M, ctx = list(bytes.fromhex(case["message"])), list(bytes.fromhex(case.get("context") or ""))
+    Mp = [0, len(ctx)] + ctx + M
+    V.update(pk=pk, sk=sk, sig=sig, M=M, ctx=ctx, Mp=Mp)
+    # pkDecode
+    rho = pk[:32]
+    t1 = [unpack(pk[32 + 320 * i:32 + 320 * (i + 1)], 10) for i in range(k)]
+    assert rho + sum((pack(t1[i], 10) for i in range(k)), []) == pk
+    # sigDecode
+    cl = lam // 4
+    ct = sig[:cl]
+    z = [[g1 - x for x in unpack(sig[cl + 640 * i:cl + 640 * (i + 1)], 20)] for i in range(l)]
+    y = sig[cl + 640 * l:]
+    h = hint_unpack(y, k, omega)
+    assert ct + sum((pack([g1 - x for x in z[i]], 20) for i in range(l)), []) + hint_pack(h, k, omega) == sig
+    V.update(rho=rho, t1=t1, ct=ct, z=z, h=h)
+    # ExpandA
+    A = [[rej_ntt(rho + [s, r]) for s in range(l)] for r in range(k)]
+    V["A"] = A
+    # hashes
+    tr = shake256(pk, 64)
+    mu = shake256(tr + Mp, 64)
+    c = sample_in_ball(ct, tau)
+    V.update(tr=tr, mu=mu, c=c)
+    nttc = {}
+    def ntt_named(tag, w):
+        r, mid = ntt_cuts(w)
+        nttc[tag] = mid
+        return r
+    def intt_named(tag, w):
+        r, mid = intt_cuts(w)
+        nttc[tag] = mid
+        return r
+    V["nttc"] = nttc
+    zh = [ntt_named(f"z_{i}", z[i]) for i in range(l)]
+    ch = ntt_named("c", c)
+    t1d = [[x * 2 ** 13 % Q for x in t1[i]] for i in range(k)]
+    t1dh = [ntt_named(f"t1d_{i}", t1d[i]) for i in range(k)]
+    mv = [[sum(A[i][j][n] * zh[j][n] for j in range(l)) % Q for n in range(256)] for i in range(k)]
+    dd = [[(mv[i][n] - ch[n] * t1dh[i][n]) % Q for n in range(256)] for i in range(k)]
+    wa = [intt_named(f"dd_{i}", dd[i]) for i in range(k)]
+    w1 = [[use_hint(h[i][n], wa[i][n], g2) for n in range(256)] for i in range(k)]
+    w1b = sum((pack(w1[i], 4) for i in range(k)), [])
+    ctp = shake256(mu + w1b, cl)
+    znorm = max(abs(x) for zi in z for x in zi)
+    assert ctp == ct and znorm < g1 - tau * eta, "the ACVP signature does not verify under this reference"
+    V.update(zh=zh, ch=ch, t1d=t1d, t1dh=t1dh, mv=mv, dd=dd, wa=wa, w1=w1, w1b=w1b)
+    # One flipped hint byte (bit 0 of an index byte) that still decodes, so that Verify reaches the comparison of
+    # c̃ with c̃′ (step 13) and fails there.
+    bad = None
+    idx_lists = [[j for j in range(256) if h[i][j]] for i in range(k)]
+    pos = 0
+    for i in range(k):
+        L = idx_lists[i]
+        for t, v in enumerate(L):
+            v2 = v ^ 1
+            lo = L[t - 1] if t > 0 else -1
+            hi = L[t + 1] if t + 1 < len(L) else 256
+            if lo < v2 < hi and bad is None:
+                bad = (i, pos, v, v2)
+            pos += 1
+    assert bad is not None
+    bi, bpos, bv, bv2 = bad
+    sigb = list(sig)
+    sigb[cl + 640 * l + bpos] = bv2
+    hb = hint_unpack(sigb[cl + 640 * l:], k, omega)
+    assert sum(1 for i in range(k) for j in range(256) if hb[i][j] != h[i][j]) == 2
+    w1bad = [[use_hint(hb[i][n], wa[i][n], g2) for n in range(256)] for i in range(k)]
+    w1bb = sum((pack(w1bad[i], 4) for i in range(k)), [])
+    ctb = shake256(mu + w1bb, cl)
+    assert ctb != ct and w1bad != w1
+    V.update(sigb=sigb, hb=hb, w1bad=w1bad, w1bb=w1bb, ctb=ctb, badpos=cl + 640 * l + bpos, badval=bv2, badold=bv,
+             badpoly=bi)
+    # pk_from_sk: skDecode, then t = NTT⁻¹(Â ∘ NTT(s₁)) + s₂ and Power2Round
+    ce = bitlen(2 * eta)
+    assert sk[:32] == rho
+    K, trs = sk[32:64], sk[64:128]
+    off = 128
+    s1 = [[eta - x for x in unpack(sk[off + 32 * ce * i:off + 32 * ce * (i + 1)], ce)] for i in range(l)]
+    off += 32 * ce * l
+    s2 = [[eta - x for x in unpack(sk[off + 32 * ce * i:off + 32 * ce * (i + 1)], ce)] for i in range(k)]
+    off += 32 * ce * k
+    t0 = [[4096 - x for x in unpack(sk[off + 32 * 13 * i:off + 32 * 13 * (i + 1)], 13)] for i in range(k)]
+    assert off + 32 * 13 * k == len(sk) and trs == tr
+    assert all(-eta <= x <= eta for p in s1 + s2 for x in p)
+    s1h = [ntt_named(f"s1_{i}", s1[i]) for i in range(l)]
+    mv2 = [[sum(A[i][j][n] * s1h[j][n] for j in range(l)) % Q for n in range(256)] for i in range(k)]
+    tt = []
+    for i in range(k):
+        w = intt_named(f"t_{i}", mv2[i])
+        tt.append([(w[n] + s2[i][n]) % Q for n in range(256)])
+    p2 = [[power2round(x) for x in tt[i]] for i in range(k)]
+    assert [[a for a, _ in p2[i]] for i in range(k)] == t1 and [[b for _, b in p2[i]] for i in range(k)] == t0
+    V.update(K=K, s1=s1, s2=s2, t0=t0, s1h=s1h, mv2=mv2, tt=tt)
+    # Keccak states at the cuts of the long hashes (checked against hashlib)
+    V["sponges"] = {}
+    for tag, m, dd_, out in [("tr", pk, 64, tr), ("mu", tr + Mp, 64, mu), ("ct", mu + w1b, cl, ct),
+                             ("ctb", mu + w1bb, cl, ctb)]:
+        n = len(pad101(136, m)) // 136
+        cuts = list(range(3, n, 3))
+        st, n2 = absorb_states(m, set(cuts))
+        assert n2 == n
+        # recompute the output from the last state with our Keccak and compare with hashlib
+        S = absorb_states(m, {n})[0][n]
+        o = []
+        while len(o) < dd_:
+            o += list(b"".join(x.to_bytes(8, "little") for x in S)[:136])
+            S = keccak_f(S)
+        assert o[:dd_] == out, tag
+        V["sponges"][tag] = (n, cuts, st)
+    return V
+
+def L(xs): return "[" + ", ".join(str(x) for x in xs) + "]"
+def LB(xs): return "[" + ", ".join("true" if x else "false" for x in xs) + "]"
+
+def gen_nn(NN):
+    k, l, eta, tau, lam, g1, g2, omega, tc = NN_SETS[NN]
+    V = nn_values(NN)
+    P = f"Spec.ML_DSA_{NN}"
+    pkLen, skLen, sigLen = len(V["pk"]), len(V["sk"]), len(V["sig"])
+    T = f"TopWitness{NN}"
+    out = {}
+    gen = GEN
+    src = (f"NIST ACVP sigGen vector tcId {V['tc']} (test group {V['group']}: ML-DSA-{NN}, external interface, pure, "
+           f"{'deterministic' if V['det'] else 'hedged'}), from `tests/data/acvp/sigGen.json.gz`")
+    # Data
+    s = gen + f"import Proofs.TopWitnessGen\n\n/-! The inputs and candidate values of the ML-DSA-{NN} witness: {src}.\nCandidate values only: the kernel re-derives each one. -/\n\nnamespace Proofs.{T}.D\n\n"
+    def dl(name, ty, val): return f"def {name} : {ty} := {val}\n\n"
+    for nm in ["pk", "sk", "sig", "M", "ctx", "Mp", "rho", "K", "tr", "mu", "ct", "w1b", "sigb", "w1bb", "ctb"]:
+        s += dl(nm + "L", "List UInt8", L(V[nm]))
+    for r in range(k):
+        for t in range(l):
+            s += dl(f"a_{r}_{t}", "List Nat", L(V["A"][r][t]))
+    for nm, ty, n in [("t1", "Int", k), ("z", "Int", l), ("zh", "Nat", l), ("t1d", "Nat", k), ("t1dh", "Nat", k),
+                      ("mv", "Nat", k), ("dd", "Nat", k), ("wa", "Nat", k), ("w1", "Int", k), ("w1bad", "Int", k),
+                      ("s1", "Int", l), ("s2", "Int", k), ("t0", "Int", k), ("s1h", "Nat", l), ("mv2", "Nat", k),
+                      ("tt", "Nat", k)]:
+        for i in range(n):
+            s += dl(f"{nm}_{i}", f"List {ty}", L(V[nm][i]))
+    for nm in ["h", "hb"]:
+        for i in range(k):
+            s += dl(f"{nm}_{i}", "List Bool", LB(V[nm][i]))
+    s += dl("cL", "List Int", L(V["c"])) + dl("ch", "List Nat", L(V["ch"]))
+    out[T + "Data"] = s + f"end Proofs.{T}.D\n"
+    # Mid
+    s = gen + f"import Proofs.TopWitnessGen\n\n/-! The values at the piece boundaries of the ML-DSA-{NN} witness (NTT layers, Keccak states). Candidate\nvalues only: the kernel re-derives each one. -/\n\nnamespace Proofs.{T}.MD\n\n"
+    for tag, mid in V["nttc"].items():
+        for c, w in sorted(mid.items()):
+            if c == 8 and tag.split("_")[0] in ("z", "c", "t1d", "s1"):
+                continue
+            pre = "nf" if tag.split("_")[0] in ("z", "c", "t1d", "s1") else "ni"
+            s += dl(f"{pre}_{tag}_c{c}", "List Nat", L(w))
+    for tag, (n, cuts, st) in V["sponges"].items():
+        for c in cuts:
+            s += dl(f"h_{tag}_c{c}", "List Nat", L(st[c]))
+    out[T + "Mid"] = s + f"end Proofs.{T}.MD\n"
+    # Lit
+    def vec(xs): return "⟨#[" + ", ".join(xs) + "], rfl⟩"
+    s = gen + f"import Proofs.{T}Data\n\n/-! The literals of the ML-DSA-{NN} witness as vectors. -/\n\nopen Spec\n\nnamespace Proofs\nnamespace {T}\nopen Proofs.TopWitness\n\n"
+    s += f"def Av : Vector (Vector Poly {P}.ℓ) {P}.k :=\n  " + vec([vec([f"Pl D.a_{r}_{t}" for t in range(l)]) for r in range(k)]) + "\n\n"
+    vecs = [("T1v", "RPoly", "k", "Rl", "t1"), ("Zv", "RPoly", "ℓ", "Rl", "z"), ("Hv", "HintPoly", "k", "Bl", "h"),
+            ("HBv", "HintPoly", "k", "Bl", "hb"), ("Zhv", "Poly", "ℓ", "Pl", "zh"), ("T1dv", "Poly", "k", "Pl", "t1d"),
+            ("T1dhv", "Poly", "k", "Pl", "t1dh"), ("MVv", "Poly", "k", "Pl", "mv"), ("DDv", "Poly", "k", "Pl", "dd"),
+            ("WAv", "Poly", "k", "Pl", "wa"), ("W1v", "RPoly", "k", "Rl", "w1"), ("W1Bv", "RPoly", "k", "Rl", "w1bad"),
+            ("S1v", "RPoly", "ℓ", "Rl", "s1"), ("S2v", "RPoly", "k", "Rl", "s2"), ("T0v", "RPoly", "k", "Rl", "t0"),
+            ("S1hv", "Poly", "ℓ", "Pl", "s1h"), ("MV2v", "Poly", "k", "Pl", "mv2"), ("Tv", "Poly", "k", "Pl", "tt")]
+    for nm, ty, dim, ctor, dn in vecs:
+        n = k if dim == "k" else l
+        s += f"def {nm} : Vector {ty} {P}.{dim} := " + vec([f"{ctor} D.{dn}_{i}" for i in range(n)]) + "\n\n"
+    s += "def Cp : RPoly := Rl D.cL\n\n"
+    out[T + "Lit"] = s + f"end {T}\nend Proofs\n"
+    # stage modules
+    def hdr2(mods, doc):
+        return (gen + "".join(f"import {m}\n" for m in mods) + f"\n/-!\n{doc}\n-/\n\nopen Spec\n\nnamespace Proofs\nnamespace {T}\n"
+                "open Proofs.TopWitness\n\n")
+    END2 = f"end {T}\nend Proofs\n"
+    def fwd(name, X, tag, R, what):
+        b = [0] + FWD_CUTS + [8]
+        txt, pn = "", []
+        for j in range(len(b) - 1):
+            a, c = b[j], b[j + 1]
+            inp = f"({X}, 0)" if a == 0 else f"(Pl MD.nf_{tag}_c{a}, {2 ** a - 1})"
+            st = (f"(fwdLayers {a} 8 {inp}).1 = {R}" if c == 8 else f"fwdLayers {a} {c} {inp} = (Pl MD.nf_{tag}_c{c}, {2 ** c - 1})")
+            txt += thm(f"{name}_p{j + 1}", st, f"Layers {a} to {c - 1} of the forward NTT of {what}.")
+            pn.append(f"{name}_p{j + 1}")
+        splits = [f"fwdLayers_split {b[j]} {b[j + 1]} 8 (by omega) (by omega) _" for j in range(len(b) - 2)]
+        pf = ["rw [NTT_eq_fwdLayers]", "rw [" + ", ".join(splits) + "]", "rw [" + ", ".join(pn[:-1]) + "]", f"exact {pn[-1]}"]
+        return txt + thm_with(name, f"NTT {X} = {R}", f"`NTT` of {what}.", pf)
+    def inv(name, X, tag, R, what, tail=""):
+        b = [0] + INV_CUTS
+        txt, pn = "", []
+        for j in range(len(b) - 1):
+            a, c = b[j], b[j + 1]
+            inp = f"({X}, 256)" if a == 0 else f"(Pl MD.ni_{tag}_c{a}, {256 >> a})"
+            txt += thm(f"{name}_p{j + 1}", f"invLayers {a} {c} {inp} = (Pl MD.ni_{tag}_c{c}, {256 >> c})",
+                       f"Layers {a} to {c - 1} of the inverse NTT of {what}.")
+            pn.append(f"{name}_p{j + 1}")
+        txt += thm(f"{name}_p{len(b)}", f"invScale (Pl MD.ni_{tag}_c8){tail} = {R}",
+                   f"The scaling by `256⁻¹` of the inverse NTT of {what}" + (", and the sum." if tail else "."))
+        pn.append(f"{name}_p{len(b)}")
+        splits = [f"invLayers_split {b[j]} {b[j + 1]} 8 (by omega) (by omega) _" for j in range(len(b) - 2)]
+        pf = ["rw [NTTInv_eq_invLayers]", "rw [" + ", ".join(splits) + "]", "rw [" + ", ".join(pn[:-1]) + "]", f"exact {pn[-1]}"]
+        return txt + thm_with(name, f"NTTInv {X}{tail} = {R}", f"`NTTInv` of {what}" + (" plus `s₂`." if tail else "."), pf)
+    def sponge2(name, M, dexpr, tag, outv, what):
+        n, cuts, st = V["sponges"][tag]
+        Pd = f"(Keccak.pad101 136 {M})"
+        b = [0] + cuts
+        txt, pn = "", []
+        for j in range(len(b)):
+            a = b[j]
+            c = b[j + 1] if j + 1 < len(b) else n
+            inp = "Keccak.zeroState" if a == 0 else f"(stOf MD.h_{tag}_c{a})"
+            if j + 1 < len(b):
+                stt = f"absorbFrom 136 {Pd} {a} {c - a} {inp} = stOf MD.h_{tag}_c{c}"
+            else:
+                stt = f"Keccak.squeeze 136 ({dexpr}) (absorbFrom 136 {Pd} {a} {c - a} {inp}) = {outv}"
+            txt += thm(f"{name}_p{j + 1}", stt, f"Blocks {a} to {c - 1} of the absorption in {what}" +
+                       (", then the squeeze." if j + 1 == len(b) else "."))
+            pn.append(f"{name}_p{j + 1}")
+        pf = [f"rw [H_eq_absorbFrom {M} ({dexpr}) {n} (by decide +kernel)]"]
+        if cuts:
+            cutrw = ", ".join(f"absorbFrom_cut _ _ _ {b[j - 1]} {b[j] - b[j - 1]} {n - b[j]} {n - b[j - 1]} {b[j]} (by omega) (by omega)"
+                              for j in range(1, len(b)))
+            pf += ["rw [" + cutrw + "]", "rw [" + ", ".join(pn[:-1]) + "]"]
+        pf += [f"exact {pn[-1]}"]
+        return txt + thm_with(name, f"Spec.H {M} ({dexpr}) = {outv}", f"{what}.", pf)
+
+    # KA
+    s = hdr2([f"Proofs.{T}Lit", "Proofs.TopWitnessGen"],
+             f"# `RejNTTPoly` on the {k * l} seeds of `ExpandA` (ML-DSA-{NN}, `ρ` of the ACVP public key)\n\n"
+             "One kernel evaluation each; `D.a_r_s` are candidates that the kernel checks.")
+    for r in range(k):
+        for t in range(l):
+            s += thm_with(f"rejA_{r}_{t}", f"Spec.RejNTTPoly 512 (SampleA.pSeed D.rhoL {r} {t}) = some (Pl D.a_{r}_{t})",
+                          f"Entry `({r}, {t})` of `Â`.",
+                          "by sorry" if dev else "opt_eq_Pl_of_vals _ _ (by decide +kernel) (by decide +kernel)")
+    out[T + "KA"] = s + END2
+    # Misc (imports KA only to order the heavy modules one after another)
+    s = hdr2([f"Proofs.{T}KA", f"Proofs.{T}Mid"],
+             f"# Cheaper kernel stage lemmas of the ML-DSA-{NN} witness: codecs, bounds, hashes, `SampleInBall`, the\n"
+             "matrix-vector products row by row, `UseHint`, `Power2Round`")
+    s += thm("pk_enc", f"pkEncodeF {P} D.rhoL T1v = D.pkL", "The public key is `pkEncode(ρ, t₁)` (fast packing).")
+    s += thm("t1_rng", f"∀ (i : Nat) (hi : i < {P}.k) (j : Nat) (hj : j < 256), 0 ≤ T1v[i][j] ∧ T1v[i][j] < 2 ^ 10", "`t₁` has 10-bit coefficients.")
+    # The encoders are checked one block at a time: as one `decide` the secret key took about 9 GB more than its blocks
+    # (ML-DSA-87: 17.2 GB high-water mark against 8.6 GB).
+    def blk(what, n, f):
+        return f"((List.range' 0 {P}.{n}).map fun i => packBytes ({what}) (fun j => ({f}).toNat)).flatten"
+    ctLen, zLen = lam // 4, l * 32 * (2 * g1 - 1).bit_length()
+    assert ctLen + zLen + omega + k == sigLen
+    s += thm("sig_z", f"{blk(f'bitlen ({P}.γ₁ - 1 + {P}.γ₁)', 'ℓ', f'({P}.γ₁ : Int) - (Zv[i]!)[j]!')} = (D.sigL.drop {ctLen}).take {zLen}",
+             "The `z` block of the signature.")
+    s += thm("sig_h", f"HintBitPack {P} Hv = D.sigL.drop {ctLen + zLen}", "The hint block of the signature.")
+    s += thm("sigb_h", f"HintBitPack {P} HBv = D.sigbL.drop {ctLen + zLen}", "The hint block of the modified signature.")
+    s += thm_with("sig_enc", f"sigEncodeF {P} D.ctL Zv Hv = D.sigL", "The signature is `sigEncode(c̃, z, h)` (fast packing).",
+                  ["unfold sigEncodeF", "rw [sig_z, sig_h]", "decide +kernel"])
+    s += thm_with("sigb_enc", f"sigEncodeF {P} D.ctL Zv HBv = D.sigbL", "The modified signature is `sigEncode(c̃, z, h′)`.",
+                  ["unfold sigEncodeF", "rw [sig_z, sigb_h]", "decide +kernel"])
+    s += thm("sigb_eq", f"D.sigbL = D.sigL.set {V['badpos']} {V['badval']}",
+             f"The modified signature differs from the valid one in byte {V['badpos']} only (a hint index, {V['badold']} → {V['badval']}).")
+    s += thm("z_rng", f"∀ (i : Nat) (hi : i < {P}.ℓ) (j : Nat) (hj : j < 256), -(({P}.γ₁ : Int) - 1) ≤ Zv[i][j] ∧ Zv[i][j] ≤ {P}.γ₁", "The range of `z`.")
+    s += thm("hw", f"HintWeight Hv ≤ {P}.ω", "The weight of `h`.")
+    s += thm("hwb", f"HintWeight HBv ≤ {P}.ω", "The weight of `h′`.")
+    s += thm("znorm", f"‖Zv‖∞ < {P}.γ₁ - {P}.β", "`‖z‖∞ < γ₁ − β` (Algorithm 8, step 13).")
+    s += thm("mp_eq", "[0, UInt8.ofNat D.ctxL.length] ++ D.ctxL ++ D.ML = D.MpL", "`M′ = 0 ‖ |ctx| ‖ ctx ‖ M`.")
+    sLen = 32 * (2 * eta).bit_length()
+    assert 128 + (l + k) * sLen + k * 32 * 13 == skLen
+    s += thm("sk_s1", f"{blk(f'bitlen ({P}.η + {P}.η)', 'ℓ', f'({P}.η : Int) - (S1v[i]!)[j]!')} = (D.skL.drop 128).take {l * sLen}",
+             "The `s₁` block of the secret key.")
+    s += thm("sk_s2", f"{blk(f'bitlen ({P}.η + {P}.η)', 'k', f'({P}.η : Int) - (S2v[i]!)[j]!')} = (D.skL.drop {128 + l * sLen}).take {k * sLen}",
+             "The `s₂` block of the secret key.")
+    s += thm("sk_t0", f"{blk(f'bitlen (2 ^ ({P}.d - 1) - 1 + 2 ^ ({P}.d - 1))', 'k', f'((2 ^ ({P}.d - 1) : Nat) : Int) - (T0v[i]!)[j]!')} = "
+             f"D.skL.drop {128 + (l + k) * sLen}", "The `t₀` block of the secret key.")
+    s += thm_with("sk_enc", f"skEncodeF {P} D.rhoL D.KL D.trL S1v S2v T0v = D.skL", "The secret key is `skEncode` of its parts (fast packing).",
+                  ["unfold skEncodeF", "rw [sk_s1, sk_s2, sk_t0]", "decide +kernel"])
+    s += thm("s1_rng", f"∀ (i : Nat) (hi : i < {P}.ℓ) (j : Nat) (hj : j < 256), -({P}.η : Int) ≤ S1v[i][j] ∧ S1v[i][j] ≤ {P}.η", "`s₁` within `[−η, η]`.")
+    s += thm("s2_rng", f"∀ (i : Nat) (hi : i < {P}.k) (j : Nat) (hj : j < 256), -({P}.η : Int) ≤ S2v[i][j] ∧ S2v[i][j] ≤ {P}.η", "`s₂` within `[−η, η]`.")
+    s += thm("t0_rng", f"∀ (i : Nat) (hi : i < {P}.k) (j : Nat) (hj : j < 256), -4095 ≤ T0v[i][j] ∧ T0v[i][j] ≤ 4096", "The range of `t₀`.")
+    s += sponge2("tr_lit", "D.pkL", "64", "tr", "D.trL", "`tr = H(pk, 64)`")
+    s += sponge2("mu_lit", "(D.trL ++ D.MpL)", "64", "mu", "D.muL", "`μ = H(tr ‖ M′, 64)`")
+    s += thm("sib", f"Spec.SampleInBall {P} 512 D.ctL = some Cp", "`c = SampleInBall(c̃)`.")
+    for i in range(k):
+        s += thm(f"t1d_{i}", f"(RPoly.toZq (Rl D.t1_{i})).map (· * (2 ^ {P}.d : Zq)) = Pl D.t1d_{i}", f"`t₁[{i}] ⋅ 2^d`.")
+    def rowproof(ai, xs):
+        return ["show rowP ([" + ", ".join(ai) + "].map Pl) ([" + ", ".join(xs) + "].map Pl) = _",
+                "rw [rowP_Pl _ _ (by decide +kernel)]", "exact congrArg Pl (by decide +kernel)"]
+    for i in range(k):
+        s += thm_with(f"mv_row_{i}", f"mvRow Av Zhv {i} = Pl D.mv_{i}", f"Row {i} of `Â ∘ NTT(z)`.",
+                      rowproof([f"D.a_{i}_{j}" for j in range(l)], [f"D.zh_{j}" for j in range(l)]))
+    for i in range(k):
+        s += thm_with(f"mv2_row_{i}", f"mvRow Av S1hv {i} = Pl D.mv2_{i}", f"Row {i} of `Â ∘ NTT(s₁)`.",
+                      rowproof([f"D.a_{i}_{j}" for j in range(l)], [f"D.s1h_{j}" for j in range(l)]))
+    for i in range(k):
+        s += thm_with(f"dd_{i}", f"Pl D.mv_{i} - Vector.zipWith (· * ·) (Pl D.ch) (Pl D.t1dh_{i}) = Pl D.dd_{i}",
+                      f"Row {i} of `Â ∘ NTT(z) − NTT(c) ∘ NTT(t₁ ⋅ 2^d)`.",
+                      ["rw [Pl_mul _ _ (by decide +kernel) (by decide +kernel), Pl_sub _ _ (by decide +kernel) (by decide +kernel)]",
+                       "exact congrArg Pl (by decide +kernel)"])
+    for i in range(k):
+        s += thm(f"uh_{i}", f"Vector.zipWith (UseHint {P}) (Bl D.h_{i}) (Pl D.wa_{i}) = Rl D.w1_{i}", f"`UseHint` on row {i}.")
+    for i in range(k):
+        s += thm(f"uhb_{i}", f"Vector.zipWith (UseHint {P}) (Bl D.hb_{i}) (Pl D.wa_{i}) = Rl D.w1bad_{i}", f"`UseHint` with `h′` on row {i}.")
+    s += thm("w1b", f"w1EncodeF {P} W1v = D.w1bL", "`w1Encode(w′₁)`.")
+    s += thm("w1bb", f"w1EncodeF {P} W1Bv = D.w1bbL", "`w1Encode` with `h′`.")
+    s += sponge2("ct_lit", "(D.muL ++ D.w1bL)", f"{P}.lam / 4", "ct", "D.ctL", "`c̃′ = H(μ ‖ w1Encode(w′₁), λ/4)` equals `c̃`")
+    s += sponge2("ctb_lit", "(D.muL ++ D.w1bbL)", f"{P}.lam / 4", "ctb", "D.ctbL", "`c̃′` with `h′`")
+    s += thm("ct_ne", "(D.ctL == D.ctbL) = false", "With `h′`, `c̃′ ≠ c̃`.")
+    for i in range(k):
+        s += thm(f"p2r_{i}", f"((Pl D.tt_{i}).map (fun x => (Power2Round {P} x).1), (Pl D.tt_{i}).map (fun x => (Power2Round {P} x).2)) = (Rl D.t1_{i}, Rl D.t0_{i})",
+                 f"`Power2Round` of `t[{i}]`: the `t₁` of the public key and the `t₀` of the secret key.")
+    out[T + "Misc"] = s + END2
+    # Nf
+    s = hdr2([f"Proofs.{T}Misc", f"Proofs.{T}Mid"], f"# Forward NTTs of the ML-DSA-{NN} witness: `NTT(z)`, `NTT(c)`, `NTT(t₁ ⋅ 2^d)`, `NTT(s₁)`\n\n"
+             "Each `NTT` is checked in four pieces of two layers (`MD.nf_*` are the polynomials between the pieces).")
+    for i in range(l):
+        s += fwd(f"nttF_z_{i}", f"(RPoly.toZq (Rl D.z_{i}))", f"z_{i}", f"Pl D.zh_{i}", f"`z[{i}]`")
+    s += fwd("nttF_c", "(RPoly.toZq Cp)", "c", "Pl D.ch", "`c`")
+    for i in range(k):
+        s += fwd(f"nttF_t1d_{i}", f"(Pl D.t1d_{i})", f"t1d_{i}", f"Pl D.t1dh_{i}", f"`t₁[{i}] ⋅ 2^d`")
+    for i in range(l):
+        s += fwd(f"nttF_s1_{i}", f"(RPoly.toZq (Rl D.s1_{i}))", f"s1_{i}", f"Pl D.s1h_{i}", f"`s₁[{i}]`")
+    out[T + "Nf"] = s + END2
+    # Ni
+    s = hdr2([f"Proofs.{T}Nf", f"Proofs.{T}Mid"], f"# Inverse NTTs of the ML-DSA-{NN} witness: `w′_Approx` (Verify step 9) and `t` (from `sk`)\n\n"
+             "Each `NTTInv` is checked in five pieces: four of two layers and the scaling by `256⁻¹`.")
+    for i in range(k):
+        s += inv(f"nttI_dd_{i}", f"(Pl D.dd_{i})", f"dd_{i}", f"Pl D.wa_{i}", f"row {i} of `Â ∘ NTT(z) − NTT(c) ∘ NTT(t₁ ⋅ 2^d)`")
+    for i in range(k):
+        s += inv(f"nttI_t_{i}", f"(Pl D.mv2_{i})", f"t_{i}", f"Pl D.tt_{i}", f"row {i} of `Â ∘ NTT(s₁)`",
+                 tail=f" + RPoly.toZq (Rl D.s2_{i})")
+    out[T + "Ni"] = s + END2
+    out[T] = gen_nn_top(NN, V, P, T, k, l, pkLen, skLen, sigLen, src)
+    return out
+
+def gen_nn_top(NN, V, P, T, k, l, pkLen, skLen, sigLen, src):
+    """The assembly module: rewrites with the stage lemmas only (no kernel evaluation of its own)."""
+    def ext(stmt, lemmas, n, pre=None, name=None, doc=""):
+        lines = ["apply Vector.ext", "intro i hi", f"have hn : i < {n} := hi"]
+        if pre:
+            lines.append(pre)
+        lines += ["interval_cases i", "exacts [" + ", ".join(lemmas) + "]"]
+        return f"/-- {doc} -/\ntheorem {name} : {stmt} := by\n" + "\n".join("  " + x for x in lines) + "\n\n"
+    s = GEN + f"""import Proofs.{T}Ni
+
+/-!
+# Non-vacuity witnesses for ML-DSA-{NN}: `verify_{NN}`, `verify_internal_{NN}` (accept and reject) and `pk_from_sk_{NN}`
+
+Input: the {src}. It carries a key pair `(pk, sk)`, a message `M`, a context `ctx` and the expected signature `σ`.
+
+* `verify_internal_lit`: `Spec.Verify_internal` returns `some true` on `(pk, M′, σ)` with `M′ = 0 ‖ |ctx| ‖ ctx ‖ M`,
+  so `Spec.Verify` returns `some true` on `(pk, M, σ, ctx)` (`verify_lit`). This runs Algorithm 8 to the end: `pkDecode`,
+  `sigDecode`, `ExpandA` ({k * l} `RejNTTPoly`), `tr`, `μ`, `SampleInBall`, `w′_Approx`, `UseHint`, `w1Encode` and the
+  comparison `c̃ = c̃′`, each through a kernel stage lemma of `{T}KA`, `Misc`, `Nf` or `Ni`.
+* `verify_internal_bad_lit`, `verify_bad_lit`: with one hint byte of `σ` changed (`sigb_eq`; the result still decodes),
+  the spec returns `some false`, at the comparison `c̃ = c̃′` (step 13) and not at an early exit.
+* `skConsistentR_lit`: `skConsistentR` (the specification of `pk_from_sk`) returns `some (some pk)` on `sk`.
+* `verify_{NN}_nonvacuous`, `verify_internal_{NN}_nonvacuous`, `verify_{NN}_rejects`, `verify_internal_{NN}_rejects`,
+  `pk_from_sk_{NN}_nonvacuous`: the same inputs as Rust byte arrays, with the result of the extracted `api.*` call. The
+  Rust results come from part (b) of `verify_{NN}_exact`, `verify_internal_{NN}_exact` and `pk_from_sk_{NN}_exact`; they
+  show that those theorems' hypotheses hold on the main path, they are not an independent evaluation of the Rust.
+-/
+
+open Aeneas Aeneas.Std RustM
+open Spec
+open Impl
+set_option maxRecDepth 100000
+set_option maxHeartbeats 4000000
+
+namespace Proofs
+namespace {T}
+open Proofs.TopWitness
+
+theorem expandA_lit : Spec.ExpandA {P} 512 D.rhoL = some Av := by
+  apply expandA_of_entries
+  intro r hr s hs
+  have h1 : r < {k} := hr
+  have h2 : s < {l} := hs
+  interval_cases r <;> interval_cases s
+  exacts [{", ".join(f"rejA_{r}_{t}" for r in range(k) for t in range(l))}]
+
+theorem pkDecode_lit : Spec.pkDecode {P} D.pkL = (D.rhoL, T1v) := by
+  rw [← pk_enc, ← pkEncode_fast]
+  exact Corr.pkDecode_pkEncode {P} rfl D.rhoL (by decide +kernel) T1v t1_rng
+
+theorem sigDecode_lit : Spec.sigDecode {P} D.sigL = some (D.ctL, Zv, Hv) := by
+  rw [← sig_enc, ← sigEncode_fast]
+  exact Corr.sigDecode_sigEncode {P} (Or.inr rfl) (by decide) D.ctL (by decide +kernel) Zv Hv z_rng hw
+
+theorem sigDecode_bad_lit : Spec.sigDecode {P} D.sigbL = some (D.ctL, Zv, HBv) := by
+  rw [← sigb_enc, ← sigEncode_fast]
+  exact Corr.sigDecode_sigEncode {P} (Or.inr rfl) (by decide) D.ctL (by decide +kernel) Zv HBv z_rng hwb
+
+"""
+    s += ext("Spec.NTTVec (Zv.map RPoly.toZq) = Zhv", [f"nttF_z_{i}" for i in range(l)], l,
+             "simp only [Spec.NTTVec, Vector.getElem_map]", "ntt_z_lit", "`NTT(z)`.")
+    s += ext(f"(T1v.map RPoly.toZq).map (·.map (· * (2 ^ {P}.d : Zq))) = T1dv", [f"t1d_{i}" for i in range(k)], k,
+             "simp only [Vector.getElem_map]", "t1d_lit", "`t₁ ⋅ 2^d`.")
+    s += ext("Spec.NTTVec T1dv = T1dhv", [f"nttF_t1d_{i}" for i in range(k)], k,
+             "simp only [Spec.NTTVec, Vector.getElem_map]", "ntt_t1d_lit", "`NTT(t₁ ⋅ 2^d)`.")
+    s += f"""theorem mv_lit : Spec.MatrixVectorNTT Av Zhv = MVv := by
+  rw [MatrixVectorNTT_fast, MatrixVectorNTTF_rows]
+  apply Vector.ext
+  intro i hi
+  have hn : i < {k} := hi
+  simp only [Vector.getElem_ofFn]
+  interval_cases i
+  exacts [{", ".join(f"mv_row_{i}" for i in range(k))}]
+
+theorem mv2_lit : Spec.MatrixVectorNTT Av S1hv = MV2v := by
+  rw [MatrixVectorNTT_fast, MatrixVectorNTTF_rows]
+  apply Vector.ext
+  intro i hi
+  have hn : i < {k} := hi
+  simp only [Vector.getElem_ofFn]
+  interval_cases i
+  exacts [{", ".join(f"mv2_row_{i}" for i in range(k))}]
+
+theorem dd_lit : Spec.MatrixVectorNTT Av Zhv - Spec.ScalarVectorNTT (Pl D.ch) T1dhv = DDv := by
+  rw [mv_lit, ScalarVectorNTT_fast]
+  apply Vector.ext
+  intro i hi
+  have hn : i < {k} := hi
+  show (Vector.zipWith (· - ·) MVv (T1dhv.map (fun p => Vector.zipWith (· * ·) (Pl D.ch) p)))[i] = DDv[i]
+  rw [Vector.getElem_zipWith, Vector.getElem_map]
+  interval_cases i
+  exacts [{", ".join(f"dd_{i}" for i in range(k))}]
+
+"""
+    s += ext("Spec.NTTInvVec DDv = WAv", [f"nttI_dd_{i}" for i in range(k)], k,
+             "simp only [Spec.NTTInvVec, Vector.getElem_map]", "intt_dd_lit", "`w′_Approx`.")
+    s += ext(f"Spec.UseHintVec {P} Hv WAv = W1v", [f"uh_{i}" for i in range(k)], k,
+             "simp only [Spec.UseHintVec, Vector.getElem_zipWith]", "uh_lit", "`w′₁ = UseHint(h, w′_Approx)`.")
+    s += ext(f"Spec.UseHintVec {P} HBv WAv = W1Bv", [f"uhb_{i}" for i in range(k)], k,
+             "simp only [Spec.UseHintVec, Vector.getElem_zipWith]", "uhb_lit", "`UseHint(h′, w′_Approx)`.")
+    s += ext("Spec.NTTVec (S1v.map RPoly.toZq) = S1hv", [f"nttF_s1_{i}" for i in range(l)], l,
+             "simp only [Spec.NTTVec, Vector.getElem_map]", "ntt_s1_lit", "`NTT(s₁)`.")
+    s += f"""theorem tvec_lit : Spec.NTTInvVec (Spec.MatrixVectorNTT Av (Spec.NTTVec (S1v.map RPoly.toZq))) + S2v.map RPoly.toZq = Tv := by
+  rw [ntt_s1_lit, mv2_lit]
+  apply Vector.ext
+  intro i hi
+  have hn : i < {k} := hi
+  show (Vector.zipWith (· + ·) (Spec.NTTInvVec MV2v) (S2v.map RPoly.toZq))[i] = Tv[i]
+  simp only [Vector.getElem_zipWith, Spec.NTTInvVec, Vector.getElem_map]
+  interval_cases i
+  exacts [{", ".join(f"nttI_t_{i}" for i in range(k))}]
+
+theorem p2r_lit : Spec.Power2RoundVec {P} Tv = (T1v, T0v) := by
+  unfold Spec.Power2RoundVec
+  refine Prod.ext ?_ ?_
+  · apply Vector.ext
+    intro i hi
+    have hn : i < {k} := hi
+    simp only [Vector.getElem_map]
+    interval_cases i
+    exacts [{", ".join(f"congrArg Prod.fst p2r_{i}" for i in range(k))}]
+  · apply Vector.ext
+    intro i hi
+    have hn : i < {k} := hi
+    simp only [Vector.getElem_map]
+    interval_cases i
+    exacts [{", ".join(f"congrArg Prod.snd p2r_{i}" for i in range(k))}]
+
+theorem wApprox_lit : Verify.wApprox {P} Av Zv T1v Cp = WAv := by
+  unfold Verify.wApprox
+  rw [ntt_z_lit, t1d_lit, ntt_t1d_lit, nttF_c, dd_lit, intt_dd_lit]
+
+theorem cTildePrime_lit : Verify.cTildePrime {P} D.pkL D.MpL W1v = D.ctL := by
+  unfold Verify.cTildePrime
+  rw [tr_lit, mu_lit, w1Encode_fast, w1b, ct_lit]
+
+theorem cTildePrime_bad_lit : Verify.cTildePrime {P} D.pkL D.MpL W1Bv = D.ctbL := by
+  unfold Verify.cTildePrime
+  rw [tr_lit, mu_lit, w1Encode_fast, w1bb, ctb_lit]
+
+theorem pkLen_lit : D.pkL.length = {P}.pkLen := by decide +kernel
+theorem sigLen_lit : D.sigL.length = {P}.sigLen := by decide +kernel
+theorem sigbLen_lit : D.sigbL.length = {P}.sigLen := by decide +kernel
+
+/-- `Verify_internal` on a signature that decodes to `(c̃, z, h)`, with the sampled `Â = Av` and `c = Cp`: the verdict
+of step 13, `‖z‖∞ < γ₁ − β ∧ c̃ = c̃′`. -/
+theorem verify_internal_of (σ : List UInt8) (hσ : σ.length = {P}.sigLen) (h : Vector HintPoly {P}.k)
+    (hsd : Spec.sigDecode {P} σ = some (D.ctL, Zv, h)) :
+    Spec.Verify_internal {P} D.pkL D.MpL σ {{}} =
+      some (decide (‖Zv‖∞ < {P}.γ₁ - {P}.β) &&
+        D.ctL == Verify.cTildePrime {P} D.pkL D.MpL (Spec.UseHintVec {P} h WAv)) := by
+  have hsome : (Spec.Verify_internal {P} D.pkL D.MpL σ {{}}).isSome = true := by
+    rw [Verify.verify_isSome_iff _ _ _ _ _ pkLen_lit hσ]
+    intro c' z h' hsd'
+    rw [hsd] at hsd'
+    have hc : D.ctL = c' := (Prod.mk.inj (Option.some.inj hsd')).1
+    subst hc
+    rw [pkDecode_lit]
+    exact ⟨by rw [show ({{}} : Spec.Fuel).rejNTT = 512 from rfl, expandA_lit]; rfl,
+      by rw [show ({{}} : Spec.Fuel).sampleInBall = 512 from rfl, sib]; rfl⟩
+  obtain ⟨b, hb⟩ := Option.isSome_iff_exists.mp hsome
+  obtain ⟨A, c, hA, hC, hbv⟩ := Verify.verify_some _ _ _ _ _ b pkLen_lit hσ D.ctL Zv h hsd hb
+  simp only [pkDecode_lit] at hA hbv
+  have hA' : A = Av := Option.some.inj (hA.symm.trans expandA_lit)
+  have hc' : c = Cp := Option.some.inj (hC.symm.trans sib)
+  subst hA' hc'
+  rw [hb, hbv, wApprox_lit]
+
+theorem verify_internal_lit : Spec.Verify_internal {P} D.pkL D.MpL D.sigL {{}} = some true := by
+  rw [verify_internal_of D.sigL sigLen_lit Hv sigDecode_lit, uh_lit, cTildePrime_lit, decide_eq_true znorm]
+  simp
+
+theorem verify_internal_bad_lit : Spec.Verify_internal {P} D.pkL D.MpL D.sigbL {{}} = some false := by
+  rw [verify_internal_of D.sigbL sigbLen_lit HBv sigDecode_bad_lit, uhb_lit, cTildePrime_bad_lit, ct_ne]
+  simp
+
+theorem verify_lit : Spec.Verify {P} D.pkL D.ML D.sigL D.ctxL {{}} = some true := by
+  rw [API.Verify_short _ _ _ _ _ _ (by decide +kernel), mp_eq]
+  exact verify_internal_lit
+
+theorem verify_bad_lit : Spec.Verify {P} D.pkL D.ML D.sigbL D.ctxL {{}} = some false := by
+  rw [API.Verify_short _ _ _ _ _ _ (by decide +kernel), mp_eq]
+  exact verify_internal_bad_lit
+
+theorem skDecode_lit : Spec.skDecode {P} D.skL = (D.rhoL, D.KL, D.trL, S1v, S2v, T0v) := by
+  rw [← sk_enc, ← skEncode_fast]
+  exact Corr.skDecode_skEncode {P} rfl D.rhoL D.KL D.trL (by decide +kernel) (by decide +kernel) (by decide +kernel)
+    S1v S2v T0v s1_rng s2_rng t0_rng
+
+theorem skWellFormed_lit : skWellFormed {P} D.skL = true := by
+  rw [skWellFormed_eq_true_iff]
+  unfold SkWF
+  rw [skDecode_lit]
+  exact ⟨fun i hi j hj => s1_rng i hi j hj, fun i hi j hj => s2_rng i hi j hj⟩
+
+/-- **`skConsistentR` (the specification of `pk_from_sk`) returns the public key** on the ACVP secret key. -/
+theorem skConsistentR_lit : skConsistentR {P} D.skL 512 = some (some D.pkL) := by
+  rw [skConsistentR_of _ _ _ _ _ _ _ _ _ _ skWellFormed_lit skDecode_lit expandA_lit, tvec_lit, p2r_lit]
+  dsimp only
+  rw [pkEncode_fast, pk_enc, tr_lit]
+  simp
+
+theorem len_le_usize (l : List UInt8) (n : Nat) (h : l.length = n) (hn : n ≤ 4294967295) : l.length ≤ Usize.max := by
+  have := Usize.cMax_bound_concrete.1
+  omega
+
+/-- **`verify_{NN}` accepts the ACVP signature**: the spec's `Verify` returns `some true` and the extracted
+`api.verify_{NN}` returns `ok true` (by part (b) of `verify_{NN}_exact`). -/
+theorem verify_{NN}_nonvacuous :
+    ∃ (pk : Array U8 {pkLen}#usize) (m ctx : Slice U8) (sig : Array U8 {sigLen}#usize),
+      bytesA pk = D.pkL ∧ bytes m = D.ML ∧ bytes ctx = D.ctxL ∧ bytesA sig = D.sigL ∧
+      Spec.Verify {P} (bytesA pk) (bytes m) (bytesA sig) (bytes ctx) {{}} = some true ∧
+      api.verify_{NN} pk m ctx sig = ok true := by
+  obtain ⟨pk, hpk⟩ := exists_arrayA_g (n := {pkLen}#usize) D.pkL (by decide +kernel)
+  obtain ⟨sig, hsig⟩ := exists_arrayA_g (n := {sigLen}#usize) D.sigL (by decide +kernel)
+  obtain ⟨m, hm⟩ := exists_slice_g D.ML (len_le_usize _ {len(V['M'])} (by decide +kernel) (by norm_num))
+  obtain ⟨ctx, hctx⟩ := exists_slice_g D.ctxL (len_le_usize _ {len(V['ctx'])} (by decide +kernel) (by norm_num))
+  have hs : Spec.Verify {P} (bytesA pk) (bytes m) (bytesA sig) (bytes ctx) {{}} = some true := by
+    rw [hpk, hm, hctx, hsig]; exact verify_lit
+  exact ⟨pk, m, ctx, sig, hpk, hm, hctx, hsig, hs, (verify_{NN}_exact pk m ctx sig).2.1 {{}} true hs⟩
+
+/-- **`verify_{NN}` rejects the signature with one hint byte changed** (`sigb_eq`): the spec's `Verify` returns
+`some false`, at the comparison of `c̃` with `c̃′`, and `api.verify_{NN}` returns `ok false`. -/
+theorem verify_{NN}_rejects :
+    ∃ (pk : Array U8 {pkLen}#usize) (m ctx : Slice U8) (sig : Array U8 {sigLen}#usize),
+      bytesA pk = D.pkL ∧ bytes m = D.ML ∧ bytes ctx = D.ctxL ∧ bytesA sig = D.sigbL ∧
+      Spec.Verify {P} (bytesA pk) (bytes m) (bytesA sig) (bytes ctx) {{}} = some false ∧
+      api.verify_{NN} pk m ctx sig = ok false := by
+  obtain ⟨pk, hpk⟩ := exists_arrayA_g (n := {pkLen}#usize) D.pkL (by decide +kernel)
+  obtain ⟨sig, hsig⟩ := exists_arrayA_g (n := {sigLen}#usize) D.sigbL (by decide +kernel)
+  obtain ⟨m, hm⟩ := exists_slice_g D.ML (len_le_usize _ {len(V['M'])} (by decide +kernel) (by norm_num))
+  obtain ⟨ctx, hctx⟩ := exists_slice_g D.ctxL (len_le_usize _ {len(V['ctx'])} (by decide +kernel) (by norm_num))
+  have hs : Spec.Verify {P} (bytesA pk) (bytes m) (bytesA sig) (bytes ctx) {{}} = some false := by
+    rw [hpk, hm, hctx, hsig]; exact verify_bad_lit
+  exact ⟨pk, m, ctx, sig, hpk, hm, hctx, hsig, hs, (verify_{NN}_exact pk m ctx sig).2.1 {{}} false hs⟩
+
+/-- **`verify_internal_{NN}` accepts the ACVP signature on `M′ = 0 ‖ |ctx| ‖ ctx ‖ M`.** -/
+theorem verify_internal_{NN}_nonvacuous :
+    ∃ (pk : Array U8 {pkLen}#usize) (m : Slice U8) (sig : Array U8 {sigLen}#usize),
+      bytesA pk = D.pkL ∧ bytes m = D.MpL ∧ bytesA sig = D.sigL ∧
+      Spec.Verify_internal {P} (bytesA pk) (bytes m) (bytesA sig) {{}} = some true ∧
+      api.verify_internal_{NN} pk m sig = ok true := by
+  obtain ⟨pk, hpk⟩ := exists_arrayA_g (n := {pkLen}#usize) D.pkL (by decide +kernel)
+  obtain ⟨sig, hsig⟩ := exists_arrayA_g (n := {sigLen}#usize) D.sigL (by decide +kernel)
+  obtain ⟨m, hm⟩ := exists_slice_g D.MpL (len_le_usize _ {len(V['Mp'])} (by decide +kernel) (by norm_num))
+  have hs : Spec.Verify_internal {P} (bytesA pk) (bytes m) (bytesA sig) {{}} = some true := by
+    rw [hpk, hm, hsig]; exact verify_internal_lit
+  exact ⟨pk, m, sig, hpk, hm, hsig, hs, (verify_internal_{NN}_exact pk m sig).2.1 {{}} true hs⟩
+
+/-- **`verify_internal_{NN}` rejects the signature with one hint byte changed.** -/
+theorem verify_internal_{NN}_rejects :
+    ∃ (pk : Array U8 {pkLen}#usize) (m : Slice U8) (sig : Array U8 {sigLen}#usize),
+      bytesA pk = D.pkL ∧ bytes m = D.MpL ∧ bytesA sig = D.sigbL ∧
+      Spec.Verify_internal {P} (bytesA pk) (bytes m) (bytesA sig) {{}} = some false ∧
+      api.verify_internal_{NN} pk m sig = ok false := by
+  obtain ⟨pk, hpk⟩ := exists_arrayA_g (n := {pkLen}#usize) D.pkL (by decide +kernel)
+  obtain ⟨sig, hsig⟩ := exists_arrayA_g (n := {sigLen}#usize) D.sigbL (by decide +kernel)
+  obtain ⟨m, hm⟩ := exists_slice_g D.MpL (len_le_usize _ {len(V['Mp'])} (by decide +kernel) (by norm_num))
+  have hs : Spec.Verify_internal {P} (bytesA pk) (bytes m) (bytesA sig) {{}} = some false := by
+    rw [hpk, hm, hsig]; exact verify_internal_bad_lit
+  exact ⟨pk, m, sig, hpk, hm, hsig, hs, (verify_internal_{NN}_exact pk m sig).2.1 {{}} false hs⟩
+
+/-- **`pk_from_sk_{NN}` returns the public key of the ACVP secret key**: `skConsistentR` returns `some (some pk)`, and
+the extracted `api.pk_from_sk_{NN}` returns `ok (some pk')` with the bytes of `pk` (by part (b) of
+`pk_from_sk_{NN}_exact`). -/
+theorem pk_from_sk_{NN}_nonvacuous :
+    ∃ (sk : Array U8 {skLen}#usize) (pk' : Array U8 {pkLen}#usize),
+      bytesA sk = D.skL ∧ skConsistentR {P} (bytesA sk) 512 = some (some D.pkL) ∧
+      api.pk_from_sk_{NN} sk = ok (some pk') ∧ bytesA pk' = D.pkL := by
+  obtain ⟨sk, hsk⟩ := exists_arrayA_g (n := {skLen}#usize) D.skL (by decide +kernel)
+  have hs : skConsistentR {P} (bytesA sk) 512 = some (some D.pkL) := by rw [hsk]; exact skConsistentR_lit
+  obtain ⟨r, hr, hmap⟩ := (pk_from_sk_{NN}_exact sk).2.1 512 _ hs
+  cases r with
+  | none => cases hmap
+  | some pk' => exact ⟨sk, pk', hsk, hs, hr, Option.some.inj hmap⟩
+
+end {T}
+end Proofs
+"""
+    return s
+
+
+for _nn in NN_SETS:
+    files.update(gen_nn(_nn))
+
+
 if check:
     with tempfile.TemporaryDirectory() as tmp:
         bad = []

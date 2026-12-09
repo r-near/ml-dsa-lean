@@ -36,9 +36,9 @@ name: Lean
 #       at least 3.4 GB available, `lean/.lake` 8.0 GB at the end.
 #
 # THE KERNEL WITNESSES ALSO FIT THE FREE RUNNER (this workflow)
-#   scripts/witness-check.sh builds Proofs.TopWitnessCorrect and the other `Proofs.TopWitness*` modules, which the default
-#   targets do not import, checks the 146 names of lean/witness-theorems.txt for standard axioms, then builds the default
-#   targets and runs the whole-environment scan. It used to need about 46 GB (about 24 GB for the largest declaration), so it
+#   scripts/witness-check.sh builds the `Proofs.TopWitness*` chain of one parameter set (Proofs.TopWitness44, 65 or 87), which
+#   the default targets do not import, checks that set's names in lean/witness-theorems.txt for standard axioms, then builds the
+#   default targets and runs the whole-environment scan. It used to need about 46 GB (about 24 GB for the largest declaration), so it
 #   needed a large runner that was never configured. The heavy kernel evaluations are now checked piece by piece
 #   (scripts/gen-witness-stages.py, Proofs/TopWitnessPieces.lean, Proofs/TopWitnessMid.lean): a forward or inverse NTT as
 #   chained groups of layers, a long SHAKE absorption as chained groups of blocks, each matrix-vector product as one check
@@ -55,6 +55,14 @@ name: Lean
 #   built at a time and a second thread buys 12 %. The job uses 1, which leaves about 4 GB for the runner itself.
 #   Before the split the largest module, Proofs.TopWitnessMisc, was 45.8 GB resident (43.4 GB anonymous) in a 64 GB container,
 #   and a 40 GB container killed it (exit code 137); the next ones were 27 GB (Ni, Nc3) and 24 GB (Sign).
+#   One set per run (2026-12-09, same container shape, cold, LEAN_NUM_THREADS=1, the whole run with setup, each ending with
+#   `WITNESS CHECK OK` and no OOM kill; bench/results/2026-12-09-witnesses.md): Proofs.TopWitness44 7301 s and 10.0 GB,
+#   Proofs.TopWitness65 7041 s and 10.7 GB, Proofs.TopWitness87 9922 s and 12.0 GB of anonymous memory at most. Scaled by 1.27
+#   (the ratio of the `lean` job) plus setup, about 2 h 40 min, 2 h 35 min and 3 h 35 min on GitHub. Together they would
+#   exceed the 6 h job limit, so the job is a matrix with one set per runner.
+#   Scope: one input per parameter set; KeyGen and Sign are witnessed for ML-DSA-44 only; `Exhausted` (every signing attempt
+#   rejected) has no witness and cannot get one at kernel cost (bench/results/2026-12-08-witnesses-65-87.md, section 7); the
+#   Rust-side results come from the spec-to-Rust direction of the `*_exact` theorems, not from an independent run of the Rust.
 #   Every run is a cold build: nothing is cached between runs. Public repositories pay nothing for `ubuntu-latest`.
 #   Optional override: set the repository variable LEAN_WITNESS_RUNNER (Settings > Secrets and variables > Actions >
 #   Variables) to the label of another runner, for example a larger hosted one, and the job runs there instead.
@@ -87,10 +95,23 @@ concurrency:
 
 jobs:
   witness-check:
-    name: witness-check
+    name: witness-check (${{ matrix.set }})
     runs-on: ${{ vars.LEAN_WITNESS_RUNNER || 'ubuntu-latest' }}
-    # Cold build measured at 7187 to 8195 s (see LEAN_NUM_THREADS); setup adds about 3 min. 300 min leaves a wide margin under
-    # the 6 h hard limit and still ends a hung job in good time. The script bounds each `lake build` itself (18000 s).
+    # One job per parameter set: the three chains together would exceed the 6 h limit of one job (bench/results/
+    # 2026-12-08-witnesses-65-87.md). Each job builds its chain and scans its own modules; see scripts/witness-check.sh.
+    strategy:
+      fail-fast: false
+      matrix:
+        set: [ML-DSA-44, ML-DSA-65, ML-DSA-87]
+        include:
+          - set: ML-DSA-44
+            module: Proofs.TopWitness44
+          - set: ML-DSA-65
+            module: Proofs.TopWitness65
+          - set: ML-DSA-87
+            module: Proofs.TopWitness87
+    # Measured at 7041 to 9922 s per set in the container (see above), about 3 h 35 min on GitHub for the longest (87). 300 min
+    # leaves a margin under the 6 h hard limit and still ends a hung job in good time. The script bounds each `lake build` itself (18000 s).
     timeout-minutes: 300
     env:
       # Parallelism of the Lean task pool, and with it the number of `lean` processes Lake runs at once. Measured in the
@@ -117,8 +138,8 @@ jobs:
       - name: Set up Lean
         uses: ./.github/actions/setup-lean
 
-      # Builds Proofs.TopWitnessCorrect (not imported by the default roots), then the axiom gate over
-      # lean/witness-theorems.txt and the no-declarations scan with every module built. Prints "WITNESS CHECK OK: " only if
+      # Builds the matrix module and its chain (not imported by the default roots), then the axiom gate over its blocks of
+      # lean/witness-theorems.txt and the no-declarations scan. Prints "WITNESS CHECK OK: " only if
       # every step passes.
       - name: scripts/witness-check.sh
         run: |
@@ -127,7 +148,7 @@ jobs:
           ( while sleep 30; do echo "mem: $(free -m | awk '/^Mem:/ {print "used " $3 " MB, available " $7 " MB"}') | disk: $(df -h / | awk 'NR==2 {print $4 " free"}')"; done ) &
           sampler=$!
           trap 'kill "$sampler" 2>/dev/null || true' EXIT
-          scripts/witness-check.sh
+          scripts/witness-check.sh "${{ matrix.module }}"
 
       - name: Report disk and memory at the end
         if: always()
