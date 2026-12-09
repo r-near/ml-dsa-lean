@@ -7,6 +7,55 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+No change to the code, the public API or any theorem statement. The changes are new checks, new witness theorems, CI jobs and
+docs.
+
+### Added
+
+- **Witnesses for ML-DSA-65 and 87.** On one NIST ACVP sigGen vector per set (tcId 214 and 61), kernel-checked instances
+  where `Spec.Verify` and `Spec.Verify_internal` return `some true` and `api.verify_NN`, `api.verify_internal_NN` return
+  `ok true`, and, with one hint byte of the signature changed, `some false` / `ok false` at the `c̃` comparison; and where
+  `api.pk_from_sk_NN` returns the vector's public key. For ML-DSA-44, `verify_internal_44` and `pk_from_sk_44` on the existing
+  KeyGen/Sign input. The Rust results follow from the spec-to-Rust direction of the `*_exact` theorems, not from running the
+  Rust. One input per set; KeyGen and Sign stay witnessed for ML-DSA-44 only, and `Exhausted` has no witness and cannot get
+  one at kernel cost (`docs/assurance.md` section 1.6). `lean/witness-theorems.txt` now has 536 names.
+- **Per-set witness jobs.** `scripts/witness-check.sh` takes the modules of one or more parameter sets
+  (`Proofs.TopWitness44`, `65`, `87`) and checks only their blocks of the list. The weekly `witness-check` job of `lean.yml`
+  is now a matrix of three jobs, one per set (cold in a 16 GB container: about 2 h 02 min, 1 h 57 min and 2 h 45 min).
+- **`Spec-Change` trailer.** On pull requests, a change to `lean/statement-pins.txt` needs a commit with a trailer
+  `Spec-Change: initial|tightening|weakening|refactor` (`scripts/check-spec-trailer.sh`, `scripts/ci.sh` steps
+  `spec-trailer` and `spec-trailer-selftest`). A `weakening` needs the maintainer's explicit approval in review
+  (`docs/assurance.md` section 1.8).
+- **Vacuity gate.** On every pull request, `scripts/lean-check.sh` runs the inventory and conclusion probes over the four
+  theorem lists, the zeroize build's included (935 names; `scripts/vacuity-gate.sh`, allowlist `scripts/vacuity-audit.trivial`,
+  and its self-test). It fails on a new trivially true conclusion, a probe that runs out of budget, a name it cannot analyze, or
+  a witness credit the witness list does not back. It also builds the hand-written witnesses
+  `lean/Proofs/Vacuity/Outcomes.lean` and `MixedBounds.lean` and checks their axioms. 197 of the 332 statements with a
+  hypothesis in the default lists, and 76 of the 199 in the zeroize list only, have a kernel-checked instance where all their
+  hypotheses hold at once.
+- **Independent kernel replay.** The `lean` job of `ci.yml` now runs `scripts/kernel-replay-ci.sh`. The 1,983 names the axiom
+  gates check, both builds, with every dependency (28,180 declarations), are re-checked by nanoda 0.4.33, built from source at
+  a pinned commit, and by con-ron `--verified` from the Lean v4.35.0 release, pinned by sha256. A tampered control must be
+  rejected by both first. Pinned fetches fail closed.
+- **New weekly jobs** in `lean.yml`, on the free runner, also on manual dispatch:
+  - `kernel-replay-olean`: lean4lean replays every module of the kernel re-check's targets from its `.olean`, with the
+    replay's fault injections;
+  - `vacuity-weekly`: the automatic joint-hypothesis witnesses (the 218 names of `scripts/vacuity-expected-ok.txt` must be
+    found again) and `PreparedKeys.lean`;
+  - `mutants`: the proof mutation harness;
+  - `xspec`: the xspec build and its axiom gate.
+- **Proof mutation harness.** `scripts/mutants/` holds a manifest of 49 mutants of `lean/Impl`, `lean/ImplZ` and `lean/Spec`,
+  a runner, and a classifier with a self-test and a fault test. The run on this tree: 25 strong kills, 24 weak, 0 survivors.
+
+### Changed
+
+- The weekly kernel re-check (`scripts/kernel-recheck.sh`) also builds and replays `Proofs.Vacuity.Outcomes` and
+  `MixedBounds`, and `scripts/kernel-recheck.sh --targets` prints its target list.
+- `scripts/check-no-decls.sh` excuses unbuilt modules per mode (default, `--all-built`, `--vacuity-built`), each by its own
+  pattern with a self-test.
+
+None of the new CI jobs or steps has run on GitHub yet; their times are container measurements and estimates.
+
 ## [0.3.0](https://github.com/r-near/ml-dsa-lean/compare/v0.2.2...v0.3.0) - 2026-12-05
 
 No public API change. Outputs (keys, signatures, verdicts) are identical to 0.2.2.

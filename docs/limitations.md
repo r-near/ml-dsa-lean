@@ -19,8 +19,10 @@ their `_internal` variants and `api::pk_from_sk_NN`, and with no unproved premis
 This is partial correctness plus absence of panics. For honestly generated keys, a separate theorem shows that Verify
 accepts what Sign produces (its premises are named in [assurance.md](assurance.md)). The prepared-key functions are proved
 equal to the one-shot ones. The theorems are checked with only the standard Lean axioms (`propext`, `Classical.choice`,
-`Quot.sound`). `scripts/witness-check.sh` kernel-checks instances showing the premises are satisfiable, for one ML-DSA-44
-input.
+`Quot.sound`). `scripts/witness-check.sh` kernel-checks instances showing the premises are satisfiable, for one input per
+parameter set: Verify, Verify_internal and `pk_from_sk` on ML-DSA-44, 65 and 87, KeyGen and Sign on ML-DSA-44 only. Every pull
+request also re-checks the proved names and all their dependencies with two independent checkers (nanoda and con-ron), so a
+bug in Lean's kernel alone would not invalidate the result ([assurance.md](assurance.md) section 3, item 4).
 
 ## What the proof does not say
 
@@ -34,10 +36,21 @@ input.
   has been cross-checked against test vectors and against ocaml-pq's independent transcription (proved equal in `xspec/`,
   with the qualifiers in [assurance.md](assurance.md) section 1.7: their Sign loop stops after 821 attempts, their key import
   rejects inconsistent keys that FIPS 204 accepts, and some directions assume their rejection samplers terminate).
+- **The theorem statements have to be read.** A proof shows a statement holds, not that it is the right statement. The
+  statements and the definitions they reach are pinned by `lean/statement-pins.txt`, and a pull request that changes the pins
+  must say so in a `Spec-Change:` trailer (a weakening needs the maintainer's approval), so a change cannot go in unnoticed.
+  Whether a statement is the right one stays with review. Of the 332 statements with hypotheses in the default theorem lists,
+  197 have a kernel-checked instance where all hypotheses hold at once; the other 135 have none, and neither do the 36
+  prepared-key theorems of the `zeroize` build. For KeyGen and Sign on ML-DSA-65 and 87, the antecedents of the `*_exact`
+  theorems have no main-path witness (Sign's only on the |ctx| > 255 early exit), and the exhausted-Sign case (`Exhausted`)
+  has no witness on any set ([assurance.md](assurance.md) sections 1.6 and 1.8).
+- **The Lean kernel is still trusted, in a narrower way**: that the independent checkers do not all share one bug, that
+  `lean4export` exports the environment faithfully, Lean's `.olean` loader, and the type theory itself. con-ron comes from the
+  Lean FRO, which also maintains Lean, and is pinned only by its sha256.
 - **The `zeroize` build is proved, but only for what a value model can say.** It is extracted on its own (`lean/ImplZ`), and
   every definition is proved equal to the default build's, the `_into` variants included (`keygen::compute_t_into`,
   `keygen::vec_power2round_into`, `sampling::expand_s_into`, the in-place NTTs). So its `api` functions carry the same
-  theorems (536 names, `lean/headline-theorems-zeroize.txt`; [assurance.md](assurance.md) section 1.9). Each wipe function is
+  theorems (539 names, `lean/headline-theorems-zeroize.txt`; [assurance.md](assurance.md) section 1.9). Each wipe function is
   proved to return its buffers all zero, and the extracted bodies show where they are called. Outside the extraction
   (`cfg(not(miri))`), and changing no value: the optimization barrier and the volatile writes after each wipe, the `Drop` impl of the prepared signing key
   (Aeneas has no `Drop`), and the stack clear of the `api` wrappers. **Not a theorem:** that no copy of a secret stays in a

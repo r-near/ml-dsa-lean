@@ -12,7 +12,7 @@
 # .github/actions/setup-lean, which pins the elan release and checks its SHA-256. The Lean toolchain itself is the one
 # xspec/lean-toolchain names in both.
 # Measured on 2026-12-09 on main 93606d7 (bench/results/2026-12-09-port.md): 689 s in all (setup 554 s, build 123 s, axiom
-# gate 11 s), at most 8.3 GB anonymous memory, largest process 10.0 GB resident, oom_kill 0, 12.4 GB of disk; box load 0.0 at
+# gate 11 s), at most 8.3 GiB anonymous memory, largest process 10.0 GiB resident, oom_kill 0, 12.4 GB of disk; box load 0.0 at
 # the start, 8.7 at the end. `checked: 144 ... AXIOM GATE OK`, tracked xspec files unchanged. (First measured 2026-12-08 on
 # the stale base 404a0ca: 716 s, 7.4 GB.)
 set -euo pipefail

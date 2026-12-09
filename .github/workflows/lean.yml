@@ -162,13 +162,17 @@ jobs:
   # and ProofsZ read from the .olean files, plus any other built workspace module. The other Lean gates trust that the elaborator's environment was kernel-checked;
   # `debug.skipKernelTC` (set_option, macro or lakefile `-D`) and `addDeclCore (doCheck := false)` break that, and only this
   # job catches it semantically (the parse scan of lean-check.sh rejects the known constructs in the sources). It builds
-  # only the default targets, so the Proofs.TopWitness* modules are not re-checked, and it trusts the Mathlib and Aeneas
+  # only the default targets and the two PR-gate vacuity witness modules, so the Proofs.TopWitness* modules and
+  # Proofs.Vacuity.PreparedKeys are not re-checked, and it trusts the Mathlib and Aeneas
   # .olean files (KR_DEPS=Aeneas adds Aeneas: about 14 more minutes, estimated) and the toolchain's own kernel (the
   # kernel-replay-olean job below replays the same targets with lean4lean, an independent kernel).
   # Measured 2026-12-03 in an Ubuntu 24.04 container (--memory 16g --memory-swap 16g --cpus 4, 4 pinned cores) on a busy
   # build machine, 79 modules: KR_JOBS=1 1453 s (largest process Proofs.Witnesses: 846 s, 10.3 GB resident; no OOM kill);
   # KR_JOBS=2 1128 s, but whether two of the 8-11 GB processes overlap depends on the module order, so the job uses 1.
-  # That measurement predates ImplZ and ProofsZ as roots (19 more modules); the cost with them is not measured yet.
+  # That measurement predates ImplZ and ProofsZ as roots (19 more modules); the cost with them is not measured in a container.
+  # Natively on the build box (2026-12-09, KR_JOBS=1, shared box, load 100 at the job's start) with them and the two vacuity
+  # modules: `KERNEL RECHECK OK: 100 modules`, 22 min 51 s, largest process 10.45 GiB resident; self-test `KERNEL RECHECK
+  # SELF-TEST OK` (bench/results/2026-12-09-port.md, section 2).
   # Self-test 55 s. GitHub estimate (x 1.27, as for the `lean` job): re-check about 31 min, cold build 31-43 min, setup
   # about 5 min.
   kernel-recheck:
@@ -363,8 +367,8 @@ jobs:
   # in an Ubuntu 24.04 container with `--memory 16g --memory-swap 16g --cpus 4` (this runner's shape), fresh HOME (elan, the
   # v4.34.0 toolchain, the Mathlib cache and ocaml-pq all fetched or built from nothing), box load 0.0 at the start and 8.7 at
   # the end: 689 s in all (setup 554 s, of which most is the Mathlib cache download and ocaml-pq; build 123 s; axiom gate 11 s,
-  # `checked: 144 ... AXIOM GATE OK`); at most 8.3 GB of anonymous memory (cgroup memory.stat, sampled every 10 s), largest
-  # process 10.0 GB resident (mapped .olean files included), oom_kill 0; disk 12.4 GB (toolchain 3.4 GB, Lake packages
+  # `checked: 144 ... AXIOM GATE OK`); at most 8.3 GiB of anonymous memory (cgroup memory.stat, sampled every 10 s), largest
+  # process 10.0 GiB resident (mapped .olean files included), oom_kill 0; disk 12.4 GB (toolchain 3.4 GB, Lake packages
   # 8.8 GB, build 0.2 GB). The first measurement (2026-12-08, stale base 404a0ca) was 716 s and 7.4 GB.
   # So it fits the 6 h and 16 GB of the free runner with a wide margin; the disk step below is margin, as in the other jobs.
   xspec:
@@ -528,11 +532,12 @@ jobs:
   #   Measured on 2026-12-09 natively on the build box (LEAN_NUM_THREADS=2, no container; load 3 to 21 on 60 vCPUs, other jobs
   #   running): the three shards 371 s, 345 s and 617 s (531 statements with a hypothesis: 218 ok, 285 fail, 28 crash; largest
   #   `lean` process 12.7 GB resident), `VACUITY WEEKLY WITNESSES OK: 218 of 218 expected-ok statements ok`; PreparedKeys.lean
-  #   2280 s and 13.0 GB resident (its own build); the whole script with PreparedKeys already built 1355 s. With the cold build
-  #   (ci.yml's `lean` job spends about 34 min in it on this runner) that is about 1 h 35 min, about 2 h with the factor of 1.27
-  #   the `lean` job showed between a container and GitHub; the container measurement of this base is still to be taken
-  #   (bench/results/2026-12-09-vacuity.md has the command). The 2026-12-08 container numbers
-  #   (16 GB, 4 CPUs, three lists): shards 341 to 446 s, PreparedKeys 2385 s and 9.4 GB anonymous memory, oom_kill 0.
+  #   2280 s and 13.0 GB resident (its own build); the whole script with PreparedKeys already built 1355 s.
+  #   In a container of this runner's shape (16 GB, swap off, 4 CPUs) on a built tree (2026-12-09, after the witness port):
+  #   the self-test and the three shards 1466 s, then PreparedKeys (2213 s) and the no-decls scan 2246 s, 3712 s in all, at
+  #   most 9.15 GiB of anonymous memory, largest process 12.6 GiB resident, oom_kill 0, VACUITY WEEKLY OK. With the cold
+  #   build (ci.yml's `lean` job spends about 34 min in it on this runner), setup and the factor of 1.27 the `lean` job showed
+  #   between a container and GitHub: about 2 h on GitHub. Not run on GitHub yet.
   #   300 min leaves a wide margin under the 6 h limit.
   # Memory: each `lean` process maps about 11.2 GiB of address space it never touches with LEAN_NUM_THREADS=2 (the imported
   # .olean files), so the generator's `ulimit -v` of 26 GiB bounds a process at about 14.8 GiB resident, and it starts a fresh

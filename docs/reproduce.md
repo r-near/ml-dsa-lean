@@ -3,8 +3,9 @@
 Nearly everything claimed in the [README](../README.md) and [assurance.md](assurance.md) can be re-run from this repository.
 This page gives the commands. What cannot be re-run from here:
 
-- The proof mutation testing (29 mutants of `src`, assurance.md section 4): the harness that generated and ran the mutants is
-  not committed. Only the regression tests it led to (`tests/mutants.rs`, the `prefix_eq` unit test in `src/verify.rs`) are.
+- The individual mutants of the first round of proof mutation testing (29 mutants of `src`): they were not recorded. The
+  committed harness (section 2.3d) re-runs 49 mutants that reconstruct its categories and cover code added since, and the
+  regression tests that round led to (`tests/mutants.rs`, the `prefix_eq` unit test in `src/verify.rs`) are committed too.
 - The notes of the third internal review of `lean/Spec` against the FIPS PDFs (assurance.md, section 3, item 1): they are not committed.
   The Lean tests, the VCVio differential and the other cross-checks it relied on can be re-run (section 2.4).
 - Earlier logs and notes. The raw results of the latest constant-time sweep (`checkct/results/sweep-1d8b5c5/`), of its follow-up
@@ -145,7 +146,7 @@ on a nonzero Lake exit, on any `error:` or `declaration uses 'sorry'` in the ful
 `lean/headline-theorems.txt` and fails if any is not one of `propext`, `Classical.choice`, `Quot.sound`. `lean-check.sh` then runs
 the same gate over `lean/keccak4-theorems.txt` and `lean/fast-verify-theorems.txt` (the 4-way Keccak, sampler, ExpandA and verify
 theorems, assurance.md section 1.5; `scripts/check-axioms.sh --list FILE --no-impl` runs one list). A `sorry` would
-show up as `sorryAx` and `native_decide` as an extra axiom, so both fail the check. That gate looks only at the dependencies of the names it is given, so `lean-check.sh` also runs `scripts/check-no-decls.sh`, which fails on any `axiom`, `opaque`, `sorry`, `admit`, `native_decide`, `implemented_by` or `extern` declared anywhere in `lean/Impl`, `lean/Spec` or `lean/Proofs` (a parse of every source file with Lean's own parser against allowlists, `TopWitness` included, which also rejects the kernel-bypass constructs such as `set_option debug.skipKernelTC`, `run_tac`, `#eval` and `elab`, and a walk over the Lean environment's constants of those modules), and `scripts/check-no-decls.sh --self-test`, which injects each of them into an `Impl` module and requires the scan to report it. `witness-check.sh` repeats the scan with the `TopWitness` modules built (`--all-built`). `lean-check.sh` also runs `scripts/check-lake-config.py` before the build, then after the axiom gates `scripts/statement-pin.sh`, which compares the kernel type of every theorem in the headline, keccak4 and fast-verify lists, and of the Spec/Proofs definitions it reaches, with `lean/statement-pins.txt` (a change fails and prints the new statement; after review, `scripts/statement-pin.sh --update` rewrites the pins), and `scripts/check-api-theorems.py`, which requires every `pub fn` of `src/api.rs` to appear in the kernel type of one of those theorems (exceptions, with a reason each, in `scripts/api-theorems-exceptions.txt`; none today). Each of these gates has a self-test that `lean-check.sh` runs too (in PR CI the statement-pin and no-decls self-tests only when the
+show up as `sorryAx` and `native_decide` as an extra axiom, so both fail the check. That gate looks only at the dependencies of the names it is given, so `lean-check.sh` also runs `scripts/check-no-decls.sh`, which fails on any `axiom`, `opaque`, `sorry`, `admit`, `native_decide`, `implemented_by` or `extern` declared anywhere in `lean/Impl`, `lean/Spec` or `lean/Proofs` (a parse of every source file with Lean's own parser against allowlists, `TopWitness` included, which also rejects the kernel-bypass constructs such as `set_option debug.skipKernelTC`, `run_tac`, `#eval` and `elab`, and a walk over the Lean environment's constants of those modules), and `scripts/check-no-decls.sh --self-test`, which injects each of them into an `Impl` module and requires the scan to report it. `witness-check.sh` repeats the scan with its parameter set's `TopWitness` modules built (with every set built in one run, `--all-built`). `lean-check.sh` also runs `scripts/check-lake-config.py` before the build, then after the axiom gates `scripts/statement-pin.sh`, which compares the kernel type of every theorem in the headline, keccak4 and fast-verify lists, and of the Spec/Proofs definitions it reaches, with `lean/statement-pins.txt` (a change fails and prints the new statement; after review, `scripts/statement-pin.sh --update` rewrites the pins), and `scripts/check-api-theorems.py`, which requires every `pub fn` of `src/api.rs` to appear in the kernel type of one of those theorems (exceptions, with a reason each, in `scripts/api-theorems-exceptions.txt`; none today). Each of these gates has a self-test that `lean-check.sh` runs too (in PR CI the statement-pin and no-decls self-tests only when the
 pull request changes their inputs, see above), and every gate must end with its OK line, not only exit 0. The axiom gate prints the declaration count
 on its `defs/theorems to check:` and `checked:` lines (the count depends on the tree; assurance-history.md section 0 has the recorded one); success ends with `LEAN CHECK OK` and does not
 repeat it. Pass module names to build less, for example
@@ -159,6 +160,14 @@ runner; `ci-ok` needs it, so it is a required check). The job does what sections
 `python3 -I scripts/extract_hash.py check`, `scripts/extract.py` into an empty directory with `diff -r` against `lean/Impl`, then
 `scripts/lean-check.sh`. It sets `LEAN_NUM_THREADS=2` and deletes preinstalled software (dotnet, Android, GHC, CodeQL, Boost) for disk margin
 (the documented runner disk is 14 GB free; the first GitHub run saw 88 GB free). In a container with the runner's limits (16 GB, 4 cores) a cold build took 1596 s with `LEAN_NUM_THREADS=2` (peak 12.7 GB) and 2048 s with one thread (9.1 GB); the first GitHub run (2026-11-11) took 36 min 47 s for the whole job, at most 12.5 GB used and at least 3.4 GB available. On a machine with less than about 16 GB of RAM set `LEAN_NUM_THREADS=1`.
+
+Before the no-declarations scan, `lean-check.sh` also runs the vacuity gate (assurance.md section 1.6): `scripts/vacuity-gate.sh`
+lists the hypotheses of every statement in the four theorem lists, probes whether each conclusion is trivially true, and fails
+on a flag, a probe timeout or an unanalyzable name that `scripts/vacuity-audit.trivial` does not allow (`VACUITY GATE OK`; about
+8 min on the built tree in a container with the free runner's limits, 4.1 GiB resident at most); `scripts/vacuity-gate.sh --self-test` injects 11 faults into a fixture and requires each to fail
+(`VACUITY SELF-TEST OK`); and `scripts/vacuity-witness-files.sh` builds the hand-written witnesses
+`lean/Proofs/Vacuity/Outcomes.lean` and `MixedBounds.lean` and checks their axioms (`VACUITY WITNESS FILES OK`). In CI the `lean`
+job then runs the independent kernel replay of section 2.3b.
 
 To read the statements the gate covers, start with the `*_exact` theorems: `lean/Proofs/PartialAPI.lean` (Verify),
 `PartialKeyGen.lean`, `PartialSign.lean` and `PkFromSk.lean` (names in assurance.md, section 1.1). The specification they refer to is
@@ -216,17 +225,23 @@ given) and `axioms_summary` (the `checked ...` lines of the gate log).
 ### 2.3 The witness check: `scripts/witness-check.sh`
 
 ```sh
-bash scripts/witness-check.sh
+bash scripts/witness-check.sh Proofs.TopWitness44   # or Proofs.TopWitness65, Proofs.TopWitness87, or several in one run
 ```
 
-This builds `Proofs.TopWitnessCorrect`, which the default build does not import, and checks the 146 names in
-`lean/witness-theorems.txt` for standard axioms only. The kernel evaluations are the cost, and they are checked piece by piece: measured cold in a container with a 16 GB cap and 4 cores,
-about 2 h 17 min with `LEAN_NUM_THREADS=1` (at most 10.2 GB of anonymous memory) and 2 h 00 min with 2 (12.9 GB). The largest
-single process was 13.5 GB resident, about 3.5 GB of it memory-mapped imports; the cgroup's usage reaches the 16 GB cap
-because the page cache fills it, and the kernel reclaims that cache without killing anything. It ends
-with `WITNESS CHECK OK: Proofs.TopWitnessCorrect`. If the kernel is killed (exit 137), the machine ran out of memory; rerun with
-`LEAN_NUM_THREADS=1`. This script does not run on pull requests: it is manual or weekly (`.github/workflows/lean.yml`, on the free
-`ubuntu-latest` runner), because it takes over two hours.
+This builds the witness chain of one parameter set, which the default build does not import, and checks the names of the blocks
+of `lean/witness-theorems.txt` whose imports were built for standard axioms only (536 names in all: the ML-DSA-44 chain, its
+`verify_internal_44` and `pk_from_sk_44` extras, and the ML-DSA-65 and 87 chains; assurance.md section 1.6). The stage modules
+are generated by `scripts/gen-witness-stages.py`, and the first step regenerates them and fails on any difference. The kernel
+evaluations are the cost, and they are checked piece by piece: measured cold in a container with a 16 GB cap and 4 cores at
+`LEAN_NUM_THREADS=1`, setup included, 7301 s for ML-DSA-44, 7041 s for 65 and 9922 s for 87, with at most 10.0, 10.7 and 12.0 GB
+of anonymous memory (`bench/results/2026-12-09-witnesses.md`). The largest single process was 12.7 to 14.2 GiB resident, part
+of it memory-mapped imports; the cgroup's usage reaches the 16 GB cap because the page cache fills it, and the kernel reclaims
+that cache without killing anything. Each run ends with `WITNESS CHECK OK: <modules>`, after the no-declarations scan. If the
+kernel is killed (exit 137), the machine ran out of memory; rerun with `LEAN_NUM_THREADS=1`. This script does not run on pull
+requests: it is manual or weekly (`.github/workflows/lean.yml`, job `witness-check`, one matrix entry per set on the free
+`ubuntu-latest` runner), because each set takes about two to three hours. Scope: one input per parameter set; KeyGen and Sign
+are witnessed for ML-DSA-44 only; `Exhausted` has no witness; the Rust-side results come from the `*_exact` theorems'
+spec-to-Rust direction, not from running the Rust.
 
 ### 2.3a The kernel re-check: `scripts/kernel-recheck.sh`
 
@@ -246,12 +261,65 @@ macro, or a lakefile `-D`), with `addDeclCore (doCheck := false)` and with a `co
 `SpecTests` module used by a `Proofs` module, and requires each to fail. Measured in a container with 16 GB and 4 cores at `KR_JOBS=1`:
 1453 s for 79 modules, largest process 10.3 GB (`Proofs.Witnesses`, 846 s), before the zeroize build's roots were added (the closure is now 98 modules; not re-measured). It does not cover the `TopWitness` modules (not built by
 the default targets), the imported Mathlib and Aeneas `.olean` files (`KR_DEPS=Aeneas` adds Aeneas's 225 modules), or the kernel itself.
-It runs weekly and on dispatch (`.github/workflows/lean.yml`, job `kernel-recheck`), not on pull requests.
+It runs weekly and on dispatch (`.github/workflows/lean.yml`, job `kernel-recheck`, which also builds the vacuity witness modules
+`Proofs.Vacuity.Outcomes` and `MixedBounds`, so they are replayed too), not on pull requests.
+
+### 2.3b Independent kernel replay: `scripts/kernel-replay-ci.sh`
+
+```sh
+bash scripts/lean-check.sh                                  # or build the five roots
+KR_WORK=/some/dir bash scripts/kernel-replay-ci.sh          # nanoda and con-ron; KR_WORK outside the checkout
+KR_WORK=/some/dir bash scripts/kernel-replay-ci.sh --olean  # lean4lean, per module (Linux; needs GNU time)
+bash scripts/kernel-replay-selftest.sh                      # the fault injections (export and olean groups)
+```
+
+The default mode exports, with `lean4export`, the 1,983 names that `scripts/check-axioms.sh` checks in `lean-check.sh` (the
+extracted defs of both builds and the four theorem lists) and their transitive dependencies, and has the export re-checked by
+nanoda (built from source at a pinned commit) and by con-ron `--verified` (the binary of the Lean v4.35.0 release, pinned by
+sha256). First a tampered control export must be rejected by both, and its clean copy accepted. It ends with `KERNEL REPLAY OK`.
+In a container with the free runner's limits it took 632 s after the build, at most 9.24 GiB of anonymous memory; the `lean` job
+of `.github/workflows/ci.yml` runs it on every pull request after `lean-check.sh`. `--olean` replays every declaration of the
+modules `scripts/kernel-recheck.sh --targets` names with lean4lean, a kernel written in Lean (2731 s in the same container,
+16,740 declarations in 92 module runs); it runs weekly (`.github/workflows/lean.yml`, job `kernel-replay-olean`), with the self-test.
+The trusted base that remains is in assurance.md, section 3, item 4. Measurements: `bench/results/2026-12-09-kernel-replay.md`.
+
+### 2.3c The weekly vacuity witnesses: `scripts/vacuity-weekly.sh`
+
+```sh
+bash scripts/lean-check.sh                   # or build the five roots
+bash scripts/vacuity-weekly.sh               # ends with VACUITY WEEKLY OK
+```
+
+The automatic witness generator runs over every statement with a hypothesis in the four theorem lists, in shards, and must find
+a witness with only the standard axioms for each name of `scripts/vacuity-expected-ok.txt` (218); then
+`lean/Proofs/Vacuity/PreparedKeys.lean`, the prepared-key witnesses, must build with standard axioms (about 38 min alone), and the
+no-declarations scan runs with the three vacuity modules built. On a built tree in a container with the free runner's limits:
+the shards 1466 s (self-test included), then PreparedKeys and the scan 2246 s, at most 9.2 GiB of anonymous memory, about
+62 min in all (`VACUITY WEEKLY OK`). It runs weekly and on dispatch
+(`.github/workflows/lean.yml`, job `vacuity-weekly`). Measurements: `bench/results/2026-12-09-vacuity.md`.
+
+### 2.3d Proof mutation testing: `scripts/mutants/run.sh`
+
+```sh
+scripts/mutants/run.sh --check && scripts/mutants/run.sh --self-test && scripts/mutants/run.sh --fault-test   # no build needed
+(cd lean && lake build) && scripts/mutants/run.sh -j 1 --threads 1                                            # ends with MUTANTS OK
+```
+
+Each mutant of `scripts/mutants/mutants.toml` (49) is planted in a scratch copy of the built tree, the modules holding the spec
+theorems of the mutated function are rebuilt, and the first error is classified as strong, weak, survived, resource or
+ill-typed (the kill rule is in the header of `run.sh`). `MUTANTS OK` needs a clean control, every mutant applied and
+elaborated, no resource result and no survivor. On this tree: `MUTANTS DONE: 25 strong, 24 weak, 0 survived, 0 resource, 0
+not-applied, 0 ill-typed`. Cold in a container with the free runner's limits, the whole job (cache, build at
+`LEAN_NUM_THREADS=2`, the gates and the mutants one process at a time) took 8346 s, at most 12.88 GiB of anonymous memory
+(`scripts/mutants/measure-cold.sh`; `bench/results/2026-12-09-mutants.md`). Use `-j` above 1 only with about 11 GB per job. It
+runs weekly and on dispatch (`.github/workflows/lean.yml`, job `mutants`).
 
 ### 2.4 Cross-checks of the specification
 
 - `scripts/xspec/check-axioms.sh` (after `scripts/xspec/setup.sh` and `scripts/xspec/build.sh`; Lean and Mathlib v4.34.0
   in a separate project; dependencies go under `~/xspec-work`, `XSPEC_WORK` overrides): the proof that `lean/Spec` equals ocaml-pq's transcription. See `xspec/README.md`.
+  It runs weekly and on dispatch (`.github/workflows/lean.yml`, job `xspec`); cold in a container with the free runner's limits,
+  setup, build and gate took 689 s, at most 8.3 GiB of anonymous memory (`scripts/xspec/measure-cold.sh`).
 - `scripts/xspec/run-diff.sh all`: executable differential against ocaml-pq (after `scripts/xspec/setup.sh` and
   `scripts/xspec/build.sh`).
 - `bash scripts/diff-vcvio/setup-vcvio.sh` once (clones and builds VCVio, the other project), then

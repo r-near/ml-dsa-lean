@@ -25,8 +25,10 @@ into `lean/Impl` and modeled there (`RustM` = `ok`, `fail` or `div`).
 | `lean/keccak4-theorems.txt` | 6 | the 4-way Keccak-f[1600] equals four scalar permutations | `scripts/lean-check.sh` |
 | `lean/fast-verify-theorems.txt` | 83 | the 4-way SHAKE128 sampler, ExpandA and Verify body against their scalar counterparts (1.5) | `scripts/lean-check.sh` |
 | `lean/headline-theorems-zeroize.txt` | 539 | the same API theorems for the `zeroize` build, the equalities that carry them over, and the wipe theorems (1.9) | `scripts/lean-check.sh` |
-| `lean/witness-theorems.txt` | 146 | non-vacuity witnesses for the premises (1.6) | `scripts/witness-check.sh` |
-| `xspec/headline-theorems.txt` | 144 | `lean/Spec` equals an independent transcription (1.7); a separate Lean project | `scripts/xspec/check-axioms.sh` |
+| `lean/witness-theorems.txt` | 536 | non-vacuity witnesses for the premises (1.6), in blocks by parameter set, each with its `import` lines | `scripts/witness-check.sh` (weekly, one `lean.yml` job per parameter set) |
+| `xspec/headline-theorems.txt` | 144 | `lean/Spec` equals an independent transcription (1.7); a separate Lean project | `scripts/xspec/check-axioms.sh` (weekly, `lean.yml` job `xspec`) |
+| `scripts/vacuity-audit.trivial` | 69 entries (36 conclusion flags on 32 names, 43 probe timeouts on 37 names) | the allowlist of the conclusion probes over the four lists above it (1.6) | `scripts/vacuity-gate.sh` (in `scripts/lean-check.sh`) |
+| `scripts/vacuity-expected-ok.txt` | 218 | statements whose automatic joint-hypothesis witness must be found again, with standard axioms only (1.6) | `scripts/vacuity-weekly.sh` (weekly, `lean.yml` job `vacuity-weekly`) |
 
 The README states 415 and 89 (83 + 6); `scripts/check-readme-counts.py` fails if they drift from the lists. By name, the 415 include
 30 `*_exact` (18 for the one-shot functions, 12 for prepared keys), 37 `*_div_iff`, 38 `*_partial`, 40 containing `prepared`, 38
@@ -39,8 +41,9 @@ this paragraph or in the table drifts from the lists.
 
 **1.1 The `*_exact` theorems.** For NN ∈ {44, 65, 87}, every value of the argument types and no unproved premise, `verify_NN`,
 `verify_internal_NN`, `keygen_NN`, `sign_NN`, `sign_internal_NN` and `pk_from_sk_NN` each have a three-part theorem: (a) the Rust never
-returns `fail` (no panic, overflow or out-of-bounds access in the Aeneas model); (b) if it returns `ok r`, the spec returns the
-matching result at some fuel; (c) if the spec returns a result at any fuel, the Rust returns it as `ok`. The result is the verdict
+returns `fail` (no panic, overflow or out-of-bounds access in the Aeneas model); (b) if the spec returns a result at any fuel, the
+Rust returns it as `ok`; (c) if the Rust returns `ok r`, the spec returns the matching result at some fuel (the order of the
+conjuncts in the Lean statements). The result is the verdict
 for Verify, the key pair for KeyGen, the signature for Sign and the optional public key for `pk_from_sk`. The API takes fixed-size
 arrays, so a wrong length cannot occur. `sign_NN` returns `none` exactly when |ctx| > 255 or the spec's `Exhausted` holds (all κ
 attempts rejected; the Rust's cap κ + ℓ ≤ 2¹⁶ is the spec's `kappaBudget`). "Fuel" makes the FIPS rejection-sampling loops total in
@@ -78,10 +81,68 @@ empty whitelist). That LLVM vectorizes the permutation is a performance property
 
 **1.6 Witnesses.** `Params.Std` is kernel-checked for 44/65/87. For ML-DSA-44, ξ = 0..31, rnd = 0³², M = [0], ctx = [] and the
 default fuel, the hypotheses of `correct_44` hold on a kernel-checked instance with `api.verify_44 = ok true`
-(`Proofs.TopWitnessCorrect.correct_44_nonvacuous`). **One parameter set and one input only**; `Exhausted` has no witness. The kernel
-checks each heavy evaluation piece by piece, so the check fits GitHub's free runner: cold, in a 16 GB, 4-core container, it takes
-about 2 h 17 min and at most 10.2 GB of anonymous memory at `LEAN_NUM_THREADS=1`. Because of that time it runs weekly and on manual
-dispatch on `ubuntu-latest` (`.github/workflows/lean.yml`), not on pull requests, and it is not part of `ci-ok`.
+(`Proofs.TopWitnessCorrect.correct_44_nonvacuous`); from it, `api.verify_internal_44` returns `ok true` on `M′ = 0 ‖ 0 ‖ M` and
+`api.pk_from_sk_44` returns `ok (some pk)` on the KeyGen key (`Proofs/TopWitness44.lean`). For ML-DSA-65 and 87, on one NIST ACVP
+sigGen vector each (`tests/data/acvp/sigGen.json.gz`, tcId 214 and 61), `Spec.Verify` and `Spec.Verify_internal` return `some true`
+and `api.verify_NN`, `api.verify_internal_NN` return `ok true`; with one hint byte of the signature changed, both return
+`some false` / `ok false` at the `c̃` comparison (FIPS 204 Algorithm 8, step 13), not at an early exit; and on the vector's secret
+key `skConsistentR` returns the vector's public key and `api.pk_from_sk_NN` returns `ok (some pk)` with those bytes
+(`Proofs/TopWitness65.lean`, `Proofs/TopWitness87.lean`). The Rust results follow from part (b) of the `*_exact` theorems (spec
+result implies Rust `ok`, 1.1): they show that those theorems' premises hold on the main path, not that the Rust was run. **One
+input per parameter set**; KeyGen and Sign are witnessed for ML-DSA-44 only. `Exhausted` (all κ signing attempts rejected) has no
+witness and cannot get one: every attempt is decided by hash outputs, so a witness must evaluate all of the budget's 16384, 13107
+or 9362 attempts (44, 65, 87), and one attempt costs about 3000 s in the kernel (the accepted attempt of the ML-DSA-44 witness),
+about 1.6 years on one core for ML-DSA-44 alone (`bench/results/2026-12-08-witnesses-65-87.md`, section 7). The kernel checks each
+heavy evaluation piece by piece, so each parameter set fits GitHub's free runner: cold, in a 16 GB, 4-core container at
+`LEAN_NUM_THREADS=1`, setup included, about 2 h 02 min for ML-DSA-44 (7301 s), 1 h 57 min for 65 (7041 s) and 2 h 45 min for 87
+(9922 s), with at most 10.0, 10.7 and 12.0 GB of anonymous memory, each ending with `WITNESS CHECK OK`
+(`bench/results/2026-12-09-witnesses.md`). Because of that time they run weekly and on manual dispatch, as three parallel jobs on
+`ubuntu-latest` (the `witness-check` matrix of `.github/workflows/lean.yml`), not on pull requests, and they are not part of
+`ci-ok`. The per-set matrix has not run on GitHub yet.
+
+In addition, `scripts/vacuity-audit.sh` lists the hypotheses of every statement in the first four lists of the table above (935
+distinct names: the 504 of the headline, keccak4 and fast-verify lists and the 431 of the zeroize list that are not in them) and
+probes whether its conclusion is trivially true (`True`, `a = a`, defeq to a hypothesis, closed by `trivial`, `simp_all only []`
+or `omega`, or a `spec` postcondition that is trivial or ignores the result). On every pull request (`scripts/vacuity-gate.sh` in
+`scripts/lean-check.sh`), the gate fails on a new flagged conclusion, a probe that runs out of budget, a listed name the audit
+cannot analyze, or a witness credit for a `Proofs.TopWitness*` name that `lean/witness-theorems.txt` does not list, unless
+`scripts/vacuity-audit.trivial` allows that exact flag with a reason. Today it allows 36 flags on 32 statements, each a
+definitional fact stated on purpose: the definitional `verify_internal_x4_NN_eq` (their content is in `verifyInternalX4API_eq`
+and `verify_internal_x4_eq`), the concrete `k_le_8_NN` and `f_mont_zq`, four termination lemmas whose `spec` postcondition is
+`True` (`spec` is total correctness, so they are not trivial), `small_reduce_barrier_eq` in both builds, eight zeroize equalities
+whose two sides unfold to the same body, and the 11 wipe theorems of 1.9 (each extracted wipe is `ok` of an all-zero array, so
+those theorems state the wipe's model and say nothing about the compiled stores). It also allows 43 probe timeouts on 37
+statements about large concrete computations or large bodies, which therefore have no probe verdict. Of the 531 statements with
+a hypothesis, 273 have a kernel-checked instance where all hypotheses hold at once, 197 of the 332 in the default lists
+and 76 of the 199 in the zeroize list only:
+
+* 218 found automatically, re-checked weekly (`scripts/vacuity-weekly.sh`, `lean.yml` job `vacuity-weekly`): the generator must
+  find each name of `scripts/vacuity-expected-ok.txt` again, with only the standard axioms;
+* 41 hand-written in `lean/Proofs/Vacuity/`: 5 in `MixedBounds.lean` (bounds that interact), checked on every pull request, and 36
+  through `PreparedKeys.lean` (the prepared-key premise `verifying_key_NN pk = ok vk` / `signing_key_NN sk = ok ssk` for all three
+  sets; about 38 min), checked weekly. `Outcomes.lean` (the |ctx| > 255 early exit for all three sets) is checked on every pull
+  request; its statements also have automatic witnesses;
+* 14 more: 12 from this section's witnesses (`correct_44`, `keygen_44_correct`, `sign_44_correct_some`, `verify_44_correct`,
+  `verify_internal_44_correct`, `pk_from_sk_44_total`, and `verify_NN_correct`, `verify_internal_NN_correct` and
+  `pk_from_sk_NN_total` for 65 and 87; `scripts/vacuity-audit.witnessed`) and the in-list `rej_ntt_poly_premise_satisfiable`
+  for `rej_ntt_poly_spec` in both builds.
+
+In the default lists the other 135 have no joint instance: 33 lemmas are only shown to be used by a premise-free `*_exact`
+proof (which does not show the use is live); 6 have input preconditions only, which the generator could not instantiate; 96 assume
+that a spec sampler, KeyGen, Sign, Verify or the sponge returns a result (for the samplers, KeyGen and Sign only the ML-DSA-44
+input above is witnessed, and those that assume `Exhausted` have no witness). **The 36 prepared-key theorems of the zeroize build
+(`ProofsZ.*_prepared_*`) have no witness:** their premise is about `ImplZ.api_raw.verifying_key_NN` (or `signing_key_NN`), which
+the zeroize equations `ZEq.api_raw.*` make a rewrite of the default build's witnessed premise, but that transfer is not written.
+The other 87 zeroize statements without one have hypotheses of the same kinds (22 input preconditions only, 65 on another
+computation's result); this section's witnesses are credited to the default build's names only. A class C statement (a
+hypothesis on another computation's result) without a witness is a warning, not a failure. **The `*_exact` theorems have no
+top-level premise, but parts (b) and (c) are implications.** Their antecedents have kernel-checked instances on the main path, for
+one input per set, for `verify_NN` and `verify_internal_NN` (`ok true` on 44, 65 and 87; `ok false` at the `c̃` comparison on 65
+and 87), `pk_from_sk_NN` (`ok (some pk)` on 44, 65 and 87), and `keygen_44` and `sign_44`. **For KeyGen and Sign on ML-DSA-65
+and 87 there is no main-path instance**; `sign_NN` has one only on its |ctx| > 255 early exit, as has `verify_44`'s `ok false`. A
+witness shows a theorem is not vacuous, not that its hypotheses are as weak as they should be; that stays with review of the
+statements, which the statement pin of 1.8 holds fixed. Evidence: `bench/results/2026-12-09-vacuity.md`,
+`bench/results/2026-12-09-witnesses.md`, and for the method `bench/results/2026-12-08-vacuity-audit.md`.
 
 **1.7 The spec against an independent transcription.** `xspec/` vendors `lean/Spec` byte-identically and proves it equal to
 ocaml-pq's Lean transcription (142 equivalence theorems and 2 kernel known-answer tests; standard axioms only). Qualifiers: their Sign
@@ -97,7 +158,8 @@ request `scripts/ci.sh` checks the digest of the extraction inputs (`src/`, `Car
 `scripts/lean-check.sh` (the Lake configuration against reviewed values, full build, axiom gates, the statement pin, the API-theorem
 gate, a parse of every Lean source (`lean/ImplZ` and `lean/ProofsZ` included) with Lean's own parser against allowlists and a scan of the Lean environment for `axiom`, `opaque`,
 `sorry`, `implemented_by`, `extern` and `native_decide`, reachability of every verify function, cfg inventory, README counts, feature
-independence). The statement pin (`lean/statement-pins.txt`) fixes the kernel type of every theorem in the headline, keccak4 and
+independence, the vacuity gate and the witness files of 1.6), then the independent kernel replay of section 3, item 4
+(`scripts/kernel-replay-ci.sh`). The statement pin (`lean/statement-pins.txt`) fixes the kernel type of every theorem in the headline, keccak4 and
 fast-verify lists and of the Spec/Proofs definitions it reaches, so a weakened statement fails even though it still has a proof; the
 API-theorem gate requires every `pub fn` of `src/api.rs` to appear in the kernel type of one of those theorems. Both cover the
 `zeroize` build too (1.9): the statement pin fixes the theorems of `lean/headline-theorems-zeroize.txt` and the ProofsZ definitions
@@ -114,10 +176,19 @@ with `zeroize` with `lean/ImplZ`'s and the other 40 with `lean/Impl`'s, and ever
 self-test on the audit's attack fixtures (the slow ones, cfg-expanded's and the statement pin's and no-decls scan's, run on a pull
 request only when it changes their inputs, and always on pushes to main and weekly; `scripts/selftest_scope.py`). The `release` job of `release-plz.yml` publishes only a commit whose own `ci-ok` passed, and
 checks before and after `cargo publish` that the package is the recorded extraction input. A weekly job re-runs the kernel over every
-built workspace module (`scripts/kernel-recheck.sh`, `leanchecker`'s replay; roots `Impl`, `Spec`, `Proofs`, `ImplZ`, `ProofsZ`). These catch accidental drift and tampering inside
+built workspace module (`scripts/kernel-recheck.sh`, `leanchecker`'s replay; roots `Impl`, `Spec`, `Proofs`, `ImplZ`, `ProofsZ`, and
+the vacuity witness modules `Proofs.Vacuity.Outcomes` and `MixedBounds`). These catch accidental drift and tampering inside
 generated or cached files; they cannot stop someone who can change the workflows, the scripts or a reviewed pin file
 (`lean/statement-pins.txt`, `scripts/cfg-inventory.txt`, `scripts/cfg-expanded-baseline.json`) in a commit (that is covered by review
 of `.github/`, `scripts/` and those files).
+
+A pull request that changes `lean/statement-pins.txt` (or `lean/statement-pins-witness.txt`, once that file is committed) must
+also declare the change: a commit in its range must carry the trailer `Spec-Change: initial`, `tightening`, `weakening` or
+`refactor`, no commit may carry the trailer with another value, and CI fails otherwise (`scripts/check-spec-trailer.sh`, step
+`spec-trailer` of `scripts/ci.sh`, in the `repo-checks` job of `ci.yml`; a no-op on a push). **A `weakening`, a change to a
+statement or definition that proves less, needs the maintainer's explicit approval in review before it merges; the trailer
+declares the change but does not approve it.** A squash merge must keep the trailer in the squashed message. The pin makes a
+change visible; it does not say whether a statement is the right one, which stays with review.
 
 **1.9 The `zeroize` build.** With `--features zeroize`, `src/` is extracted a second time, into `lean/ImplZ` (namespace `ImplZ`),
 with the types of `lean/Impl`: the extraction refuses to write `lean/ImplZ` unless the zeroize build's `Types.lean` equals the
@@ -189,12 +260,30 @@ Every proved result assumes items 1 to 4, and the hardware that runs the binary.
    semantics, not object code. The compiled code differs from the proved code by the barriers of item 2, and `black_box` is trusted to
    be the identity on values; in the `zeroize` build also by the code of 1.9, where `zeroize::optimization_barrier`, like
    `black_box`, is trusted to change no value.
-4. **The Lean kernel**, with `propext`, `Classical.choice` and `Quot.sound`, and the toolchain around it. Pull-request CI trusts that the
-   elaborator handed every declaration to the kernel: the parse scan rejects the constructs known to skip it (`debug.skipKernelTC`,
-   `run_tac`, `#eval`, `elab`, `addDeclCore`, ...) and the Lake check rejects lakefile options such as `moreLeanArgs`, but only the
-   weekly kernel re-check (`scripts/kernel-recheck.sh`) replays the workspace's constants through the kernel. It does not cover the
-   `Proofs.TopWitness*` modules (built only by the witness check), the imported Mathlib and Aeneas `.olean` files (`lake exe cache get`
-   downloads Mathlib's; `KR_DEPS=Aeneas` adds Aeneas), or a bug in the kernel itself, which elaborated the proofs too.
+4. **The Lean kernel**, with `propext`, `Classical.choice` and `Quot.sound`, and the toolchain around it, but a soundness bug in
+   Lean's kernel alone no longer invalidates the results. Pull-request CI trusts that the elaborator handed every declaration to
+   the kernel: the parse scan rejects the constructs known to skip it (`debug.skipKernelTC`, `run_tac`, `#eval`, `elab`,
+   `addDeclCore`, ...) and the Lake check rejects lakefile options such as `moreLeanArgs`. Then, on every pull request (`ci.yml`,
+   job `lean`, `scripts/kernel-replay-ci.sh`), the 1,983 names the axiom gate checks (the extracted defs of `lean/Impl/Funs.lean`
+   and `lean/ImplZ/Funs.lean` and the four theorem lists of section 1) and their transitive dependencies, those in Mathlib,
+   Aeneas and core included, a `lean4export` export of 28,180 declarations with no other axiom, are re-checked by two other
+   checkers: nanoda 0.4.33, built from source at a pinned commit, and con-ron `--verified`, the binary of the Lean v4.35.0
+   release, which comes from the Lean FRO and is pinned only by sha256 (archive and binary; the binary records no source
+   commit). First, a tampered control export must be rejected by both, by their rejection messages. Weekly, the kernel re-check
+   (`scripts/kernel-recheck.sh`, Lean's own `leanchecker` replay) replays the constants of every built workspace module, and
+   lean4lean, a kernel written in Lean, replays every declaration of the same modules from their `.olean` files, internal
+   auxiliary constants included (`lean.yml`, job `kernel-replay-olean`; 16,740 declarations in 92 module runs when measured).
+   None of them rejects a declaration (`bench/results/2026-12-09-kernel-replay.md`). Not re-checked: the `Proofs.TopWitness*`
+   modules (built only by the witness check), `Proofs.Vacuity.PreparedKeys` (built only by the weekly vacuity job), and the
+   imported Mathlib and Aeneas `.olean` files beyond the declarations the export reaches (`lake exe cache get` downloads
+   Mathlib's; `KR_DEPS=Aeneas` adds Aeneas to the weekly re-check). What remains trusted: that these kernels don't all share
+   the same bug, that `lean4export` (which runs inside Lean) exports the environment faithfully, Lean's `.olean` loader (for
+   lean4lean and leanchecker), and the type theory itself, which all of them implement. Replay shows that the proofs check, not
+   that the statements say what we want (1.8). The pull-request replay step, the `spec-trailer` steps of 1.8, and the weekly
+   jobs of this item, of 1.6 (the per-set `witness-check` matrix and `vacuity-weekly`), of 1.7 (`xspec`) and of the mutation
+   row of section 4 (`mutants`) were measured in containers with the free runner's limits (16 GB, 4 CPUs) or on the build
+   machine or locally, but have not run on GitHub yet; their GitHub times are estimates (the container time × 1.27, the ratio the first
+   GitHub run of the `lean` job showed).
 
 A build with AVX2 target features needs a CPU with AVX2; that is a deployment requirement and no theorem depends on it. The `Drop` wipe,
 the barrier and volatile writes after each wipe and the stack clear of the `zeroize` build are outside the extraction; 1.9 says why none of them
@@ -220,7 +309,7 @@ None of this is proof. "Differential" means two implementations agreed on the sa
 | libcrux-ml-dsa 0.0.11, mldsa-native v2.0.0, RustCrypto (`crosscheck/`) | 0 disagreements, 0 crashes: 1.05M keygens and 1.5M signatures byte-identical; 15.4M verify cases; 3.66M `verify_xdiff` and 195k `sign_xdiff` fuzz executions |
 | Differential fuzzing against RustCrypto (`fuzz/`) | about 50 minutes per target, 0 crashes, 0 disagreements (`verify_diff` 12.1M executions, `sign_diff` 787k, `decode_roundtrip` 1.1M). A removed `count > ω` check was not found in 180 s; the κ-exhaustion path was never reached. CI runs each target for 60 s |
 | Extracted Lean against native Rust (`scripts/impl-eval.sh`) | 345,360 cases, 100% agreement, 4 injected bugs detected (section 3, item 2) |
-| Proof mutation testing | 29 semantic mutants of `src`: each breaks the Lean build at the spec theorem of the mutated function. `cargo test` missed 5; regression tests now kill four. **The harness is not committed; this cannot be re-run** |
+| Proof mutation testing (`scripts/mutants/run.sh`, manifest `scripts/mutants/mutants.toml`; weekly, `lean.yml` job `mutants`) | 49 mutants of the extracted Rust (`lean/Impl`, and `lean/ImplZ` for one; the Aeneas images of `src/`) and of the spec: the vacuity spike's 14; 32 reconstructions of the categories of the historical round of 29 (rounding edges, hint checks, norm bounds, NTT⁻¹ layers and scale, sampler indices, seeds and hash inputs, κ budget, ctx and length guards, parameter constants), whose individual mutants were not recorded; and 3 for code added since (the 4-way ExpandA's seed bytes, the fused Montgomery verify row, a zeroize KeyGen wipe). Every one breaks the build, 0 survive (`MUTANTS DONE: 25 strong, 24 weak, 0 survived, 0 resource, 0 not-applied, 0 ill-typed`, `MUTANTS OK`, with the same class and first error per mutant on the build box and cold in a 16 GB / 4-CPU container, where the whole job took 2 h 19 min). Strong: the first error is an unprovable goal or type mismatch inside a spec theorem of the mutated function (a mechanical rule: it disagrees with the spike's hand classification on 3 of its 14 logs, s8b counted strong and s6b, s8c weak); weak: the first failure is a tactic breaking on goal shape or a declaration outside those theorems; a resource limit never counts. The 3 new mutants are killed weak only. Reconstructions of the five bugs `cargo test` missed are killed (two strong, four weak across six mutants); regression tests (`tests/mutants.rs`, the `prefix_eq` unit test in `src/verify.rs`) now kill four of the five. A kill shows the statement is sensitive to the change, not that its hypotheses are satisfiable (1.6) (`bench/results/2026-12-09-mutants.md`; the first run, on an older base, `bench/results/2026-12-08-mutants.md`) |
 | 4-way verify against the scalar functions (`tests/keccak4_long.rs`, `fast_verify*.rs`, `verify_arith.rs`) | more than 150,000 whole permutation states; ACVP sigVer, Wycheproof and random valid, corrupted and wrong-length inputs, all sets; run in the default build and with `-C target-feature=+avx2`. Tests the compilation of the proved source (section 3, item 3); not part of the proof |
 | zeroize (`tests/zeroize.rs`) | stack scans below `keygen`, `pk_from_sk`, `signing_key`, `sign`, `sign_prepared` and single Sign attempts for residue of secrets, and since c53ee71 `sample_in_ball`'s sign bits (a regression test for the wipe that LLVM 22 deleted; it fails under nearcore's profile on rustc 1.95.0 without the barrier of `src/wipe.rs`). Release builds pass 31 of 31 on x86_64 Linux (rustc 1.99.1, and nearcore's profile on 1.95.0) and aarch64 macOS. At dev opt-level 1, 28 of 31: the 3 `sample_in_ball` scans find a register-allocator copy (Z-1). At opt-level 0, with the stack clearing of the `api` wrappers, 19 of 31 pass on x86_64 Linux; the 12 scans of a piece of a Sign attempt, called directly, fail (Z-1) |
 | Stack clearing (`zeroize`; `tests/zeroize_stack.rs`, `tools/stack/clear/`) | Needle-free: zero-paint a 1 MiB window, call each of the 24 cleared `api` functions, read the window back. In the sweeps of 2026-12-04 with the current table (the table is derived from them and from a first full pass of every build with the previous table; the merge left it unchanged), 864 calls in 36 builds on x86_64 Linux and 816 in 34 builds on aarch64 macOS (codegen units 1 to 256, opt-level 0, 1, 3, s and z, incremental, thin and fat LTO, nearcore's profile on 1.95.0) left 0 nonzero bytes in the region the uncleared call used, below its top 64 bytes; the smallest slack was 17,344 bytes against the 16 KiB margin. The static walk (10 builds) and 48 lone-wrapper LTO binaries pass `check-bound.py` with sound walks (smallest slack 16,544 bytes). A measured envelope, not a proof (section 5) |
@@ -319,7 +408,12 @@ Three real leaks were found and fixed (CT-1, CT-2, CT-3). The sweep tables, reru
   87, KB): Sign 96 / 139 / 201, Verify 64 / 90 / 132, KeyGen 62 / 96 / 144; `verifying_key_*` 50 / 74 / 111, `signing_key_*` 53 / 77 /
   116, `verify_prepared_*` 31 / 38 / 50, plus the 20.5–81 KB key object in the caller's frame. The 4-way verify uses more stack than the
   scalar one did.
-- **That the spec returns a result.** Only the ML-DSA-44 instance of 1.6 has a witness. **Termination** is probabilistic (1.2).
+- **That the spec returns a result.** Witnessed for one input per parameter set (1.6): Verify, Verify_internal and `pk_from_sk` on
+  ML-DSA-44, 65 and 87, KeyGen and Sign on ML-DSA-44 only; `Exhausted` has no witness and cannot get one at kernel cost.
+  **Termination** is probabilistic (1.2).
+- **Satisfiable hypotheses everywhere.** 135 of the 332 statements with a hypothesis in the default lists, and 123 of the 199 in the
+  zeroize list only, have no kernel-checked instance where all their hypotheses hold at once, among them the 36 prepared-key
+  theorems of the zeroize build (1.6). The vacuity gate's conclusion probes cover all 935 names.
 - **Crate-private internals** exposed by the `internals` feature can panic (E-1); without it the public surface is `api` only and every
   `api` function has a theorem. Cargo unifies features, so enabling `internals` anywhere in a dependency graph exposes them.
 - **The dead stack under `zeroize`.** The zeroize build is proved (1.9), but what stays in memory is not something the model
@@ -371,11 +465,16 @@ Paths are relative to the repository root; [reproduce.md](reproduce.md) has the 
 
 | Claim | Command |
 |---|---|
-| 1.1–1.5: all headline, keccak4 and fast-verify theorems on standard axioms; no declared `axiom`/`opaque`/`sorry`/`native_decide`; reachability; feature independence | `bash scripts/lean-check.sh` (ends with `LEAN CHECK OK`) |
-| 1.6: the witnesses (about 2 h 17 min, 10.2 GB) | `bash scripts/witness-check.sh` |
+| 1.1–1.5: all headline, keccak4 and fast-verify theorems on standard axioms; no declared `axiom`/`opaque`/`sorry`/`native_decide`; reachability; feature independence; the vacuity gate (1.6) | `bash scripts/lean-check.sh` (ends with `LEAN CHECK OK`; it prints `VACUITY GATE OK`, `VACUITY SELF-TEST OK` and `VACUITY WITNESS FILES OK` on the way) |
+| 1.6: the witnesses, one parameter set per run (cold in a 16 GB, 4-core container with setup: about 2 h 02 min for 44, 1 h 57 min for 65, 2 h 45 min for 87; at most 12.0 GB of anonymous memory) | `bash scripts/witness-check.sh Proofs.TopWitnessNN` (NN = 44, 65 or 87, or several modules in one run; ends with `WITNESS CHECK OK`) |
+| 1.6: the automatic and prepared-key witnesses (about 62 min after the build in a 16 GB container: three shards in 1466 s, then PreparedKeys 2213 s; at most 9.2 GiB of anonymous memory) | `bash scripts/vacuity-weekly.sh` (ends with `VACUITY WEEKLY OK`) |
+| 1.8: a change to the statement pins carries a `Spec-Change:` trailer | `bash scripts/check-spec-trailer.sh BASE HEAD` (`--self-test` for its fixtures) |
+| 3, item 4: the export of the axiom gate's names re-checked by nanoda and con-ron, with a tampered control (about 11 min after the build in a 16 GB container) | `KR_WORK=DIR bash scripts/kernel-replay-ci.sh` (ends with `KERNEL REPLAY OK`; `KR_WORK` outside the checkout) |
+| 3, item 4: lean4lean per module (about 46 min after the build in a 16 GB container); Lean's own replay | `KR_WORK=DIR bash scripts/kernel-replay-ci.sh --olean`; `bash scripts/kernel-recheck.sh`; the fault injections: `bash scripts/kernel-replay-selftest.sh` |
+| 4: proof mutation testing (cold in a 16 GB container, about 2 h 19 min with the build, at `-j 1 --threads 1`) | `bash scripts/mutants/run.sh` (ends with `MUTANTS OK`; `--check`, `--self-test` and `--fault-test` check the manifest and the classifier) |
 | 1.8: `lean/Impl` is the extraction of `src/` | `python3 -I scripts/extract_hash.py check`; `python3 scripts/extract.py --out DIR` on an empty `DIR`, then `diff -r lean/Impl DIR` |
 | 1.5: the extraction is the same under AVX2 target features; the 4-way permutation is 256-bit code with them (performance only) | `bash scripts/check-feature-independence.sh`; `bash scripts/check-avx2-inlining.sh` |
-| 1.7: spec against ocaml-pq | `scripts/xspec/check-axioms.sh` and `scripts/xspec/run-diff.sh all` (after `scripts/xspec/setup.sh`, `build.sh`) |
+| 1.7: spec against ocaml-pq (about 11.5 min cold in a 16 GB container, 8.3 GiB of anonymous memory) | `scripts/xspec/check-axioms.sh` and `scripts/xspec/run-diff.sh all` (after `scripts/xspec/setup.sh`, `build.sh`) |
 | 3, item 1: spec against VCVio, ACVP and Wycheproof | `scripts/diff-vcvio/run.sh all` (after `setup-vcvio.sh`); in `lean/`, `lake build spec-acvp && .lake/build/bin/spec-acvp`; `python3 -I scripts/gen-lean-wycheproof.py`, then in `lean/` `lake build spec-wycheproof && .lake/build/bin/spec-wycheproof` |
 | 3, item 2: extracted Lean against native Rust | `scripts/impl-eval.sh lean`, `scripts/impl-eval.sh rs`, `scripts/impl-eval.sh compare` |
 | 4: ACVP, Wycheproof, RustCrypto and aws-lc-rs differentials; 4-way verify tests | `cargo test --release` (a debug `cargo test` divides the bulk aws-lc-rs differential counts by 100 unless `AWSLC_DIFF_FULL=1`, so it is smoke coverage only; the full differential alone: `cargo test --release --test awslc_diff -- --nocapture`); on an AVX2 machine also `RUSTFLAGS="-C target-feature=+avx2" ML_DSA_REQUIRE_AVX2=1 cargo test` |
