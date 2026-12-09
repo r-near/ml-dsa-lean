@@ -11,10 +11,14 @@
 #     --out DIR       tables and logs (default lean/.lake/mutants/out);  --scratch DIR  the copies (default lean/.lake/mutants/scratch)
 #   scripts/mutants/run.sh --check            check the manifest against the tree (every edit matches its count, every build
 #                                             module and target theorem exists); no build. Prints "MUTANTS CHECK OK".
-#   scripts/mutants/run.sh --self-test        classify the spike's 14 saved logs and 15 synthetic ones (scripts/mutants/selftest)
-#                                             against their expected classes; no build. Prints "MUTANTS SELF-TEST OK".
-#                                             MUTANTS_INJECT=ignore-targets (the fault: the target lists are ignored) must
-#                                             make it print "MUTANTS SELF-TEST FAIL".
+#   scripts/mutants/run.sh --self-test        classify the spike's 14 saved logs and 18 synthetic ones (scripts/mutants/selftest)
+#                                             against their expected classes, and check the verdict on five sets of results
+#                                             (a survivor, a resource, an ill-typed or a not-applied mutant must fail the
+#                                             run); no build. Prints "MUTANTS SELF-TEST OK".
+#   scripts/mutants/run.sh --fault-test       run the self-test once per injected fault (MUTANTS_INJECT, listed in
+#                                             mutants.py: ignore-targets, resource-kill, shape-strong, survivor-killed,
+#                                             no-ill-typed, survivor-ok, resource-ok); each must make it print
+#                                             "MUTANTS SELF-TEST FAIL". Prints "MUTANTS FAULT-TEST OK".
 #   scripts/mutants/run.sh --list             list the mutants.
 #
 # WHAT ONE MUTANT RUN DOES
@@ -59,22 +63,23 @@
 #   per mutant in <out>/<id>.log.
 #
 # MEASUREMENTS AND WHERE TO RUN IT
-#   Recorded in bench/results/2026-12-08-mutants.md. Both runs used a tree whose default targets were already built.
-#   - Build box (60 vCPU, 235 GB, busy with other jobs, load 10 to 13): `-j 4 --threads 2`, control and 46 mutants in
-#     1051 s of wall time (3511 s of builds summed). The largest `lean` process was 10.7 GB resident. Verdict:
-#       MUTANTS DONE: 25 strong, 21 weak, 0 survived, 0 resource, 0 not-applied, 0 ill-typed (46 mutants, control ok, 1051 s wall, -j 4)
-#       MUTANTS OK
-#   - Container like a free GitHub runner (ci-sim:24.04, --memory 16g --memory-swap 16g --cpus 4): `-j 1 --threads 2`,
-#     3888 s (1 h 05 min), the same verdict and the same class, first error and declaration for every mutant. cgroup
-#     memory.peak 14.6 GB (page cache included), largest process 10.7 GB resident, oom_kill 0. The longest mutant was
-#     h29 (362 s).
-#   On GitHub (ubuntu-latest) this is about 2 h with the cold build of the default targets: the `mutants` job of
-#   .github/workflows/lean.yml runs it weekly and by hand. Four mutants at once need about 4 x 10.7 GB, so use -j above 1
-#   only on a machine with that much memory.
+#   On main (bench/results/2026-12-09-mutants.md), build box (60 vCPU, 235 GB, busy with other jobs, load 21.6 at the
+#   start and 12.5 at the end), on a tree whose default targets the same job had just built: `-j 4 --threads 2`, control
+#   and 49 mutants in 1206 s of wall time (4517 s of builds summed; the longest, h29, 338 s). The largest process was
+#   10 733 288 kB resident (h29). Verdict:
+#     MUTANTS DONE: 25 strong, 24 weak, 0 survived, 0 resource, 0 not-applied, 0 ill-typed (49 mutants, control ok, 1206 s wall, -j 4)
+#     MUTANTS OK
+#   The first runs, on the stale base 404a0ca with 46 mutants (bench/results/2026-12-08-mutants.md), gave the same class
+#   and declaration for each of those 46 (h17's declaration renamed with its function) and, in a container like a free
+#   GitHub runner (ci-sim:24.04, --memory 16g --memory-swap 16g --cpus 4) at `-j 1 --threads 2`, 3888 s, cgroup
+#   memory.peak 14.6 GB (page cache included), largest process 10.7 GB, oom_kill 0. That peak is too close to the runner's
+#   16 GB, so the weekly `mutants` job of .github/workflows/lean.yml runs `-j 1 --threads 1`; the container measurement of
+#   that job on main (scripts/mutants/measure-cold.sh) is pending. Four mutants at once need about 4 x 10.7 GB, so use -j
+#   above 1 only on a machine with that much memory.
 #
-#   On the build box (with the Lean tree already built, e.g. by scripts/lean-check.sh):
-#     rx submit mutants -- 'set -o pipefail; scripts/mutants/run.sh -j 4 --threads 2 \
-#         --scratch ~/rx/scratch/mutants/copies --out ~/rx/scratch/mutants/out'
+#   On the build box, building the tree in the same job (each rx job has its own snapshot):
+#     rx submit mutants -- 'set -o pipefail; (cd lean && (lake exe cache get || true) && lake build) && \
+#         scripts/mutants/run.sh -j 4 --threads 2 --scratch ~/rx/scratch/mutants/copies --out ~/rx/scratch/mutants/out'
 #     timeout 570 rx wait mutants | tail -50
 set -euo pipefail
 exec python3 -I "$(dirname "$0")/mutants.py" "$@"
