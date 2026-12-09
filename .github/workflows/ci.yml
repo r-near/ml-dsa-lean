@@ -281,8 +281,8 @@ jobs:
   lean:
     name: lean
     runs-on: ubuntu-latest
-    # Cold build measured at 1455 to 2048 s (see LEAN_NUM_THREADS); setup adds about 5 min and the kernel replay step about
-    # 13.4 min (632 s in a 16 GB container, scaled by 1.27). 170 min leaves a wide margin under the 6 h hard limit and still
+    # Cold build measured at 1455 to 2048 s (see LEAN_NUM_THREADS); setup adds about 5 min, the vacuity gate in lean-check.sh
+    # about 10 min (474 s in a 16 GB container, scaled by 1.27) and the kernel replay step about 13.4 min (632 s there). 170 min leaves a wide margin under the 6 h hard limit and still
     # ends a hung job in good time. lean-check.sh bounds `lake build` itself (7200 s).
     timeout-minutes: 170
     permissions:

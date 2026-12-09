@@ -259,7 +259,8 @@ or incomplete module list, a build that is not up to date with the sources, and 
 `KERNEL RECHECK OK: <n> modules`. The self-test builds small modules that close `False` with `debug.skipKernelTC` (by `set_option`, a
 macro, or a lakefile `-D`), with `addDeclCore (doCheck := false)` and with a `command_elab` attribute, and an unchecked theorem in a
 `SpecTests` module used by a `Proofs` module, and requires each to fail. Measured in a container with 16 GB and 4 cores at `KR_JOBS=1`:
-1453 s for 79 modules, largest process 10.3 GB (`Proofs.Witnesses`, 846 s), before the zeroize build's roots were added (the closure is now 98 modules; not re-measured). It does not cover the `TopWitness` modules (not built by
+1453 s for 79 modules, largest process 10.3 GB (`Proofs.Witnesses`, 846 s), before the zeroize build's roots were added. With them and the two vacuity modules, 100 modules: 22 min 51 s natively on a
+shared build machine at `KR_JOBS=1`, largest process 10.45 GiB (not re-measured in a container). It does not cover the `TopWitness` modules (not built by
 the default targets), the imported Mathlib and Aeneas `.olean` files (`KR_DEPS=Aeneas` adds Aeneas's 225 modules), or the kernel itself.
 It runs weekly and on dispatch (`.github/workflows/lean.yml`, job `kernel-recheck`, which also builds the vacuity witness modules
 `Proofs.Vacuity.Outcomes` and `MixedBounds`, so they are replayed too), not on pull requests.

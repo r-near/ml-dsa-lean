@@ -276,7 +276,8 @@ Every proved result assumes items 1 to 4, and the hardware that runs the binary.
    None of them rejects a declaration (`bench/results/2026-12-09-kernel-replay.md`). Not re-checked: the `Proofs.TopWitness*`
    modules (built only by the witness check), `Proofs.Vacuity.PreparedKeys` (built only by the weekly vacuity job), and the
    imported Mathlib and Aeneas `.olean` files beyond the declarations the export reaches (`lake exe cache get` downloads
-   Mathlib's; `KR_DEPS=Aeneas` adds Aeneas to the weekly re-check). What remains trusted: that these kernels don't all share
+   Mathlib's; `KR_DEPS=Aeneas` adds Aeneas to the weekly re-check), and the separate `xspec/` project of 1.7, whose 144 theorems
+only Lean's own kernel checks. What remains trusted: that these kernels don't all share
    the same bug, that `lean4export` (which runs inside Lean) exports the environment faithfully, Lean's `.olean` loader (for
    lean4lean and leanchecker), and the type theory itself, which all of them implement. Replay shows that the proofs check, not
    that the statements say what we want (1.8). The pull-request replay step, the `spec-trailer` steps of 1.8, and the weekly
