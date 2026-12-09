@@ -1,22 +1,11 @@
 # Hand-written or weekly witnesses for hypotheses of listed theorems: `<theorem> <witness>` (read by scripts/vacuity-audit.py).
-# Weekly (scripts/witness-check.sh, lean/witness-theorems.txt; ML-DSA-44, one input):
+# Weekly (scripts/witness-check.sh, lean/witness-theorems.txt; ML-DSA-44, one input). Only witnesses that exist on this tree
+# are named: the ML-DSA-44 verify_internal and pk_from_sk witnesses and the ML-DSA-65/87 ones (TopWitness65, TopWitness87)
+# come with the port of those witness chains, which adds their lines here.
 Proofs.correct_44 Proofs.TopWitness.correct_44_nonvacuous
 Proofs.sign_44_correct_some Proofs.TopWitness.correct_44_nonvacuous
 Proofs.verify_44_correct Proofs.TopWitness.correct_44_nonvacuous
 Proofs.keygen_44_correct Proofs.TopWitness.keygen_44_nonvacuous
-Proofs.verify_internal_44_correct Proofs.TopWitness.verify_internal_44_nonvacuous
-Proofs.pk_from_sk_44_total Proofs.TopWitness.pk_from_sk_44_nonvacuous
-# Weekly, ML-DSA-65 and ML-DSA-87 (one ACVP sigGen vector each; `b = true` and, with one signature byte changed, `b = false`):
-Proofs.verify_65_correct Proofs.TopWitness65.verify_65_nonvacuous
-Proofs.verify_65_correct Proofs.TopWitness65.verify_65_rejects
-Proofs.verify_internal_65_correct Proofs.TopWitness65.verify_internal_65_nonvacuous
-Proofs.verify_internal_65_correct Proofs.TopWitness65.verify_internal_65_rejects
-Proofs.pk_from_sk_65_total Proofs.TopWitness65.pk_from_sk_65_nonvacuous
-Proofs.verify_87_correct Proofs.TopWitness87.verify_87_nonvacuous
-Proofs.verify_87_correct Proofs.TopWitness87.verify_87_rejects
-Proofs.verify_internal_87_correct Proofs.TopWitness87.verify_internal_87_nonvacuous
-Proofs.verify_internal_87_correct Proofs.TopWitness87.verify_internal_87_rejects
-Proofs.pk_from_sk_87_total Proofs.TopWitness87.pk_from_sk_87_nonvacuous
 # lean/Proofs/Vacuity/Outcomes.lean (all three sets; the |ctx| > 255 early exit):
 Proofs.verify_44_ctx_long Proofs.Vacuity.verify_44_false_outcome
 Proofs.verify_65_ctx_long Proofs.Vacuity.verify_65_false_outcome

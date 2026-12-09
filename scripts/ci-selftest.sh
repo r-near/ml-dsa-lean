@@ -45,6 +45,7 @@ mktree() {
   stub_sh check-no-decls.sh "NO-DECLS GATE OK" "no-decls self-test OK (stub)"
   stub_sh statement-pin.sh "STATEMENT PIN OK: (stub)" "STATEMENT PIN SELF-TEST OK (stub)"
   stub_sh vacuity-witness-files.sh "VACUITY WITNESS FILES OK: (stub)" "VACUITY WITNESS FILES OK: (stub)"
+  stub_sh vacuity-gate.sh "VACUITY GATE OK: (stub)" "VACUITY SELF-TEST OK: (stub)"
   stub_py check-api-theorems.py "API THEOREMS OK: (stub)" "API THEOREMS SELF-TEST OK (stub)"
   stub_py check-lake-config.py "LAKE CONFIG OK (stub)" "LAKE CONFIG SELF-TEST OK (stub)"
   # The check under test: records each run, and fails when FI_RC says so.

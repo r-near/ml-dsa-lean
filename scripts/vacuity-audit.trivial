@@ -1,0 +1,97 @@
+# Allowlist of the conclusion probes (scripts/vacuity-gate.sh; bench/results/2026-12-08-vacuity-audit.md, section 4;
+# rebuilt on 2026-12-09 from a run with an empty allowlist over the four lists, bench/results/2026-12-09-vacuity.md).
+# One entry per statement: `<name> <flags> <reason>`, where <flags> is the comma-separated set of flags the probes raise on
+# it, exactly (`isTrue`, `reflEq`, `defeqHyp`, `closesTrivial`, `closesSimpAllOnly`, `closesOmega`, `conj<i>:postTrivial`,
+# `conj<i>:postIgnoresResult`, or `timeout:<probe>` for a probe that ran out of budget). The gate fails on a flag that is not
+# listed here and on an entry or flag the probes no longer raise (stale). A reason is required.
+#
+# V-1: `api.verify_internal_NN` is by definition the 4-way call it is compared with; the content is in verifyInternalX4API_eq
+# and verify_internal_x4_eq.
+Proofs.verify_internal_x4_44_eq closesTrivial V-1: definitional unfolding (rfl), kept in the list as a named identity
+Proofs.verify_internal_x4_65_eq closesTrivial V-1: definitional unfolding (rfl), kept in the list as a named identity
+Proofs.verify_internal_x4_87_eq closesTrivial V-1: definitional unfolding (rfl), kept in the list as a named identity
+# Concrete facts about a parameter set, proved by `decide`: intended.
+Proofs.k_le_8_44 closesTrivial concrete fact ML_DSA_44.k ≤ 8, closed by decide; the bound the 4-way ExpandA needs
+Proofs.k_le_8_65 closesTrivial concrete fact ML_DSA_65.k ≤ 8, closed by decide; the bound the 4-way ExpandA needs
+Proofs.k_le_8_87 closesTrivial concrete fact ML_DSA_87.k ≤ 8, closed by decide; the bound the 4-way ExpandA needs
+Proofs.f_mont_zq closesTrivial concrete fact (2³² : Zq) · 8347681 = 16382, proved by decide; the scaling constant of the fused Montgomery inverse NTT
+# Definitional facts about the extracted code: the two sides unfold to the same body, so `rfl` (inside `trivial`) closes them.
+# Their content is a fact about the extraction, which later proofs use as a rewrite.
+Proofs.small_reduce_barrier_eq closesTrivial the extracted barrier_u32 is `ok x`, so small_reduce_barrier unfolds to small_reduce; the theorem records that the barrier is a no-op in the model
+ProofsZ.small_reduce_barrier_eq closesTrivial zeroize build's copy of Proofs.small_reduce_barrier_eq (ImplZ.field.barrier_u32 is `ok x` too)
+ProofsZ.ntt_eq_in_place closesTrivial default build: ntt and ntt_in_place unfold to the same dispatch body; a rewrite for the zeroize equations
+ProofsZ.ntt_inverse_eq_in_place closesTrivial default build: ntt_inverse and ntt_inverse_in_place unfold to the same body; a rewrite for the zeroize equations
+ProofsZ.ntt_vec_into_eq closesTrivial default build: ntt_vec_into v out unfolds to ntt_vec v (out is overwritten); a rewrite for the zeroize equations
+ProofsZ.matrix_vector_ntt_into_eq closesTrivial default build: matrix_vector_ntt_into unfolds to matrix_vector_ntt (out is overwritten); a rewrite for the zeroize equations
+ProofsZ.response_eq closesTrivial default build: response is by definition response_into on zero buffers; a rewrite for the zeroize equations
+ZEq.api_raw.ctx_prefix closesTrivial zeroize equation for a function the zeroize feature does not change: both extractions have the same body
+ZEq.api_raw.ctx_prefix_loop closesTrivial zeroize equation for a function the zeroize feature does not change: both extractions have the same body
+ZEq.api_raw.ctx_prefix_loop.body closesTrivial zeroize equation for a function the zeroize feature does not change: both extractions have the same body
+# The wipes of the zeroize build (lean/ProofsZ/Wipe): each extracted wipe is `ok` of an all-zero array, so the statement that
+# it returns an all-zero buffer holds by unfolding. That is the intended content (the model of the wipe); what the compiler
+# does with the stores is outside the model.
+ProofsZ.Wipe.wipe_bytes closesTrivial the extracted wipe is `ok (Array.repeat N 0)`; the theorem states the wipe's model
+ProofsZ.Wipe.wipe_poly closesTrivial the extracted wipe is `ok` of an all-zero array; the theorem states the wipe's model
+ProofsZ.Wipe.wipe_vec closesTrivial the extracted wipe is `ok` of an all-zero array; the theorem states the wipe's model
+ProofsZ.Wipe.wipe_hint closesTrivial the extracted wipe is `ok` of an all-zero array; the theorem states the wipe's model
+ProofsZ.Wipe.shake_wipe closesTrivial the extracted wipe is `ok` of a zero state with the same rate; the theorem states the wipe's model
+ProofsZ.Wipe.wipe_rho_pp closesTrivial the extracted wipe is `ok` of an all-zero array; the theorem states the wipe's model
+ProofsZ.Wipe.keygen_wipe_keygen closesTrivial the extracted wipe is `ok` of all-zero arrays; the theorem states the wipe's model
+ProofsZ.Wipe.keygen_wipe_decoded closesTrivial the extracted wipe is `ok` of all-zero arrays; the theorem states the wipe's model
+ProofsZ.Wipe.sign_wipe_decoded closesTrivial the extracted wipe is `ok` of all-zero arrays; the theorem states the wipe's model
+ProofsZ.Wipe.sign_wipe_attempt closesTrivial the extracted wipe is `ok` of all-zero arrays; the theorem states the wipe's model
+ProofsZ.Wipe.sign_wipe_prepared_sk closesTrivial the extracted wipe is `ok` of all-zero arrays; the theorem states the wipe's model
+# Termination lemmas: `spec x (fun _ => True)` is total correctness (`fail` and `div` give False), so the content is that
+# `x` returns `ok`; the postcondition is True by design.
+Proofs.expand_a_x4_term conj0:postTrivial,conj0:postIgnoresResult termination lemma: spec with postcondition True says the 4-way ExpandA returns ok
+Proofs.expand_a_from_x4_term conj0:postTrivial,conj0:postIgnoresResult termination lemma: spec with postcondition True says the call returns ok
+Proofs.expand_a_tr_into_x4_term conj0:postTrivial,conj0:postIgnoresResult termination lemma: spec with postcondition True says the call returns ok
+Proofs.tr_groups_ok conj0:postTrivial,conj0:postIgnoresResult termination lemma: spec with postcondition True says the group loop returns ok
+#
+# Probe timeouts: the probe ran out of its heartbeat budget (200 million for `trivial` and the postcondition probe, ten times
+# the spike's), so its answer is unknown. Each of these conclusions is an equation between, or a postcondition about, a large
+# concrete computation (a Keccak permutation, a Keccak round, the NTT, a 2560-byte key check), and the probe's `rfl`/`decide`
+# (inside `trivial`) or `simp_all` works on that computation. None of the 17 probes that a tenfold budget resolved raised a flag.
+# `trivial`/`decide` unfolds a closed computation:
+Proofs.Corr.NTTInv_MultiplyNTT timeout:closesTrivial decide unfolds NTTInv (MultiplyNTT (NTT a) (NTT b)) on a 256-coefficient polynomial
+Proofs.RndC_eq timeout:closesTrivial decide unfolds one Keccak-f round on a symbolic state
+Proofs.HS_succ timeout:closesTrivial rfl/decide unfolds the SHAKE absorption HS M (t + 1), a Keccak permutation per block
+Proofs.absorb_pad34 timeout:closesTrivial rfl/decide unfolds absorb 168 over pad101, a Keccak permutation per block
+Proofs.xorBlock_eq_xor17 timeout:closesTrivial rfl/decide unfolds xorBlock over a 168-byte block (25 lanes)
+Proofs.keccak_step_lanes timeout:closesTrivial rfl/decide unfolds KeccakF1600^[b + 1] on a padded 4-lane state
+Proofs.skWellFormed_zero_44 timeout:closesTrivial a closed fact about a 2560-byte key: decide evaluates skWellFormed on it
+Proofs.skWellFormed_bad_44 timeout:closesTrivial a closed fact about a 2560-byte key: decide evaluates skWellFormed on it
+Proofs.skConsistent_bad_44 timeout:closesTrivial decide evaluates skConsistent on a 2560-byte key
+Proofs.f_mont_shoup_eq timeout:closesTrivial decide on F_MONT_SHOUP = F_MONT·2³²/q: two irreducible U32 constants of lean/Impl; the proof unfolds them by hand
+Proofs.scaleFM_eq timeout:closesTrivial rfl/decide unfolds a 256-step fold of scaleFM over a symbolic polynomial
+# Zeroize equations whose two sides are large bodies (lean/ProofsZ/Eq, Into, Defs): `rfl` inside `trivial` unfolds both and
+# runs out of budget. Each pins a zeroize-build function (or transferred definition) to its default-build counterpart.
+ZDef.API.signAPI timeout:closesTrivial transferred definition equals the original (zeroize_def_eq%): rfl unfolds the whole signing API
+ZDef.APIInternal.signInternalAPI timeout:closesTrivial transferred definition equals the original (zeroize_def_eq%): rfl unfolds the whole internal signing API
+ZEq.rounding.poly_power2round_into timeout:closesTrivial poly_power2round_into of the zeroize build equals poly_power2round: rfl unfolds both loops
+ZEq.sampling.expand_s_into timeout:closesTrivial expand_s_into of the zeroize build equals expand_s: rfl unfolds both samplers
+ZInto.sign.hint_step timeout:closesTrivial the zeroize build's hint_step_into on zero buffers equals hint_step: rfl unfolds both
+ZInto.sign.response timeout:closesTrivial the zeroize build's response_into on zero buffers equals response: rfl unfolds both
+# The postcondition probe (`∀ r, p r` by trivial, simp_all or omega) unfolds the computation the postcondition names; each
+# postcondition pins the result to it, so it is not true of every r:
+Proofs.keccak_f1600_spec timeout:conj0:postTrivial postcondition toLanes r = KeccakF1600 (toLanes a): simp_all unfolds the permutation
+Proofs.keccak_f1600_x4_spec timeout:conj0:postTrivial postcondition pj s' i = KeccakF1600 (pj s i) for each lane: simp_all unfolds the permutation
+Proofs.keccak_x4_states_loop_spec timeout:conj0:postTrivial postcondition pins each lane to two Keccak rounds: simp_all unfolds them
+Proofs.lane_rounds2_spec timeout:conj0:postTrivial postcondition pins lane i to two Keccak rounds (RndC): simp_all unfolds them
+Proofs.round25_spec timeout:conj0:postTrivial postcondition toLanes o = RndC (toLanes a) rc: simp_all unfolds the round
+Proofs.lane3_state_spec timeout:conj0:postTrivial postcondition toLanes s = pj st 3 on a 4-lane Keccak state: out of budget
+Proofs.init_state_x4_spec timeout:conj0:postTrivial postcondition pins each lane to padSt of its seed (a padded 168-byte block): out of budget
+Proofs.sk_is_well_formed_44_correct timeout:conj0:postTrivial postcondition r = skWellFormed ML_DSA_44 (bytesA sk): simp_all unfolds the key check
+Proofs.sk_is_well_formed_65_correct timeout:conj0:postTrivial postcondition r = skWellFormed ML_DSA_65 (bytesA sk): simp_all unfolds the key check
+Proofs.sk_is_well_formed_87_correct timeout:conj0:postTrivial postcondition r = skWellFormed ML_DSA_87 (bytesA sk): simp_all unfolds the key check
+ProofsZ.keccak_f1600_spec timeout:conj0:postTrivial zeroize build's copy of Proofs.keccak_f1600_spec: simp_all unfolds the permutation
+ProofsZ.sk_is_well_formed_44_correct timeout:conj0:postTrivial zeroize build's copy of Proofs.sk_is_well_formed_44_correct: simp_all unfolds the key check
+ProofsZ.sk_is_well_formed_65_correct timeout:conj0:postTrivial zeroize build's copy of Proofs.sk_is_well_formed_65_correct: simp_all unfolds the key check
+ProofsZ.sk_is_well_formed_87_correct timeout:conj0:postTrivial zeroize build's copy of Proofs.sk_is_well_formed_87_correct: simp_all unfolds the key check
+# Both probes on pk_from_sk_NN_total (hypothesis: the spec's pk_from_sk result is o; conclusion: the Rust returns it):
+Proofs.pk_from_sk_44_total timeout:closesTrivial,timeout:conj0:postTrivial postcondition Option.map bytesA r = o, o the spec result: both probes ran out of budget on the key derivation
+Proofs.pk_from_sk_65_total timeout:closesTrivial,timeout:conj0:postTrivial postcondition Option.map bytesA r = o, o the spec result: both probes ran out of budget on the key derivation
+Proofs.pk_from_sk_87_total timeout:closesTrivial,timeout:conj0:postTrivial postcondition Option.map bytesA r = o, o the spec result: both probes ran out of budget on the key derivation
+ProofsZ.pk_from_sk_44_total timeout:closesTrivial,timeout:conj0:postTrivial zeroize build's copy of Proofs.pk_from_sk_44_total: both probes ran out of budget on the key derivation
+ProofsZ.pk_from_sk_65_total timeout:closesTrivial,timeout:conj0:postTrivial zeroize build's copy of Proofs.pk_from_sk_65_total: both probes ran out of budget on the key derivation
+ProofsZ.pk_from_sk_87_total timeout:closesTrivial,timeout:conj0:postTrivial zeroize build's copy of Proofs.pk_from_sk_87_total: both probes ran out of budget on the key derivation
