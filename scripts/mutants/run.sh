@@ -74,8 +74,10 @@
 #   and declaration for each of those 46 (h17's declaration renamed with its function) and, in a container like a free
 #   GitHub runner (ci-sim:24.04, --memory 16g --memory-swap 16g --cpus 4) at `-j 1 --threads 2`, 3888 s, cgroup
 #   memory.peak 14.6 GB (page cache included), largest process 10.7 GB, oom_kill 0. That peak is too close to the runner's
-#   16 GB, so the weekly `mutants` job of .github/workflows/lean.yml runs `-j 1 --threads 1`; the container measurement of
-#   that job on main (scripts/mutants/measure-cold.sh) is pending. Four mutants at once need about 4 x 10.7 GB, so use -j
+#   16 GB, so the weekly `mutants` job of .github/workflows/lean.yml runs `-j 1 --threads 1`. That job, cold in the same
+#   container on main (scripts/mutants/measure-cold.sh, 2026-12-09): 8346 s in all, the mutants 7011 s, anonymous memory at
+#   most 12.88 GiB (in the build), largest mutant process 10.22 GiB (h32), oom_kill 0, MUTANTS OK with the same 25/24/0.
+#   Four mutants at once need about 4 x 10.7 GB, so use -j
 #   above 1 only on a machine with that much memory.
 #
 #   On the build box, building the tree in the same job (each rx job has its own snapshot):

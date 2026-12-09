@@ -15,8 +15,10 @@ name: CI
 # kernel checks (Proofs.SampleS, Proofs.SkWellFormed, Proofs.Witnesses), no module peaks above 10.6 GB.
 #
 # Heavy checks are elsewhere:
-#   - The kernel witnesses (scripts/witness-check.sh, about 2.3 h in a 16 GB container, an estimated 2.9 h on GitHub, 10 GB): .github/workflows/lean.yml, manual or
-#     weekly, also on ubuntu-latest; too slow for every pull request, so not part of ci-ok.
+#   - The kernel witnesses (scripts/witness-check.sh, one parameter set per job: about 2 h to 2 h 45 min each in a 16 GB
+#     container, an estimated 2 h 35 min to 3 h 35 min on GitHub, at most 12 GB of anonymous memory): .github/workflows/
+#     lean.yml, manual or weekly, also on ubuntu-latest; too slow for every pull request, so not part of ci-ok. So are the
+#     weekly vacuity witnesses, the proof mutation harness, lean4lean's replay and the xspec build there.
 #   - The BINSEC constant-time harness (checkct/): manual, far too heavy for CI.
 #   - The stack-clearing bound checks (static walk, lone-wrapper LTO builds, the full codegen sweep): .github/workflows/
 #     stack-clear.yml, weekly or manual.

@@ -444,18 +444,20 @@ jobs:
   #   Measured on the stale base of the first run (404a0ca, 46 mutants) in a container like this runner (16 GB cap, swap
   #   off, --cpus 4), on a tree built outside it, at -j 1 and LEAN_NUM_THREADS=2: 3888 s, cgroup memory.peak 14.6 GB (page
   #   cache included), largest process 10.7 GB resident, oom_kill 0. 14.6 GB is too close to the 16 GB cap, so this job
-  #   builds one `lean` process at a time (-j 1 --threads 1): the peak is then about the largest process. On this base the
-  #   container measurement (scripts/mutants/measure-cold.sh, the whole job cold) is pending, so the time is not measured.
-  #   Estimate from measured inputs: the mutants at two threads 3888 s x 4517/3511 (summed builds of the 49 mutants on main
-  #   against the 46 on 404a0ca, both on the build box) x 1.27 (the first GitHub run of the `lean` job against the
-  #   container) = about 1 h 46 min; one thread adds an unmeasured factor, at most 2 (3 h 32 min); then the cold build of
-  #   the default targets (33 min 44 s for the lean-check.sh step of ci.yml on GitHub) and about 5 min of setup.
+  #   builds one `lean` process at a time (-j 1 --threads 1): the peak is then about the largest process.
+  #   Measured on this base (2026-12-09, 49 mutants) with scripts/mutants/measure-cold.sh, the whole job cold in the same
+  #   container shape (fresh HOME and elan, `lake exe cache get`, then everything below): 8346 s in all (cache 148 s, build
+  #   at LEAN_NUM_THREADS=2 1177 s, the three gates 9 s, run.sh -j 1 --threads 1 7011 s), `MUTANTS DONE: 25 strong, 24
+  #   weak, 0 survived`, `MUTANTS OK`. Anonymous memory at most 12.88 GiB (in the build, two processes); in the mutant
+  #   phase the largest `lean` process was 10.22 GiB resident (h32); cgroup memory.peak 16.00 GiB (page cache), oom_kill 0.
+  #   The box was shared (load 2.8 at the start, 64 to 83 at the end). Scaled by 1.27 (the first GitHub run of the `lean`
+  #   job against the container) plus about 5 min of setup: about 3 h on GitHub. Not run on GitHub yet.
   mutants:
     name: mutants
     runs-on: ubuntu-latest
     permissions:
       contents: read # check out the repository (the job uses no secrets and writes nothing)
-    # At most about 4 h 11 min estimated (above); 330 min stays under the 6 h hard limit and still ends a hung job. Each
+    # About 3 h estimated (above); 330 min stays under the 6 h hard limit and still ends a hung job. Each
     # mutant build is bounded by the harness itself (--timeout, 5400 s by default).
     timeout-minutes: 330
     env:
