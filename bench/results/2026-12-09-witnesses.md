@@ -3,7 +3,8 @@
 The witnesses of `bench/results/2026-12-08-witnesses-65-87.md` (verify, verify_internal accept and reject, and pk_from_sk on
 ML-DSA-65 and 87; verify_internal_44 and pk_from_sk_44), ported from the stale base 404a0ca onto main at e3eb2be (93606d7 plus
 the Spec-Change trailer gate and the weekly xspec job) with the vacuity seam of 432899c merged, and re-run there. Branch
-`assurance/port-wit`; the runs used the tree of 6610be3 (the later commits change comments and the results files only).
+`assurance/port-wit`; the 44 and 65 runs used the tree of 6610be3 and the 87 run that of 91bb3be (the same code plus the ported 2026-12-08 results
+file); the later commits change comments and the results files only.
 
 **Short answer.** Each parameter set passes `scripts/witness-check.sh` cold in a runner-shaped container, under 6 h and 16 GB:
 
