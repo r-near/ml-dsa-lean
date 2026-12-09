@@ -72,6 +72,18 @@
 #      processes at once in --olean mode, default 1; the largest is about 10 GB), KR_TIMEOUT (seconds per lean4lean process,
 #      default 7200).
 #
+# Measurements (bench/results/2026-12-09-kernel-replay.md), 2026-12-09:
+#   default mode, cold, in a container shaped like the free runner (docker --memory 16g --memory-swap 16g --cpus 4, Ubuntu
+#     24.04, fresh elan, Lake packages, rustup and cargo home; scripts/kernel-replay-sim.sh) after a cold build of the five
+#     roots (1349 s, at most 12.95 GiB anonymous): 632 s, at most 9.24 GiB anonymous, no out-of-memory kill. 4 runs of
+#     scripts/check-axioms.sh, 1,983 roots, 28,180 declarations (27,084 records). By step: tool builds 33 s, `--no-build`
+#     check 11 s, exports 17 s + 3 s (3.81 GiB), control 4 runs of 1 s or less, nanoda at 4 threads 287 s (9.67 GiB),
+#     con-ron at 2 jobs 259 s (10.29 GiB). Scaled by 1.27 (the first GitHub run of the `lean` job against the same kind of
+#     container measurement): about 13.4 min added to the `lean` job of ci.yml.
+#   --olean on the build box (not in a container): 98 targets, 6 prefix modules with no constant, 92 lean4lean runs, 16,740
+#     declarations, 2022 s, largest process 9.80 GiB (Proofs.Witnesses, 1019 s).
+#   scripts/kernel-replay-selftest.sh on the box: export group 6 runs, 161 s; olean group 11 runs, 297 s.
+#
 # Usage: scripts/kernel-replay-ci.sh [--full-control]
 #        scripts/kernel-replay-ci.sh --olean [--lean-dir DIR]
 set -euo pipefail
