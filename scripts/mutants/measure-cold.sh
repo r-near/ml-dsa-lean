@@ -9,7 +9,7 @@
 # LEAN_NUM_THREADS=2, run.sh --check, --self-test and --fault-test, then run.sh -j 1 --threads 1. Prints wall time and
 # peak memory per phase (GNU time: largest process; cgroup: memory.peak, which counts page cache, and the largest sampled
 # `anon` of memory.stat, which does not), the oom counters, the verdict lines and the disk used. Delete WORKDIR afterwards.
-# The docker command, with the job settings of the brief (rx job and container both named port-mut-c):
+# On the build box, with the rx job and the container both named port-mut-c:
 #   rx submit port-mut-c -- 'set -o pipefail; bash scripts/mutants/measure-cold.sh ~/rx/scratch/port/mut/cold port-mut-c'
 # which runs
 #   docker run --rm --name port-mut-c --memory 16g --memory-swap 16g --cpus 4 --user "$(id -u):$(id -g)" \
@@ -21,7 +21,6 @@ NAME="${2:-mutants-cold}"
 root="$(cd "$(dirname "$0")/../.." && pwd)"
 rm -rf "$W"; mkdir -p "$W/tree/lean" "$W/home"
 cp -a "$root/scripts" "$W/tree/"
-cp -a "$root/.github" "$W/tree/"
 ( cd "$root/lean" && tar --exclude=./.lake -cf - . ) | ( cd "$W/tree/lean" && tar -xf - )
 cat > "$W/run.sh" <<'EOF'
 set -euo pipefail
@@ -45,9 +44,10 @@ ELAN_VERSION=v4.2.4
 ELAN_SHA256=42b94d4244e8353142c456ec0e4ca6528fd898a6c604d4059f494e706e431f63
 phase elan bash -c "set -euo pipefail; t=\$(mktemp -d); curl -fsSL --retry 3 -o \$t/elan.tar.gz https://github.com/leanprover/elan/releases/download/$ELAN_VERSION/elan-x86_64-unknown-linux-gnu.tar.gz; echo '$ELAN_SHA256  '\$t/elan.tar.gz | sha256sum -c -; tar -xzf \$t/elan.tar.gz -C \$t; \$t/elan-init -y --default-toolchain none --no-modify-path >/dev/null; \$HOME/.elan/bin/elan --version"
 export PATH="$HOME/.elan/bin:$PATH"
-phase cache bash -c 'cd lean && lake exe cache get 2>&1 | tail -5'
-phase build env LEAN_NUM_THREADS=2 bash -c 'cd lean && timeout 7200 lake build 2>&1 | tail -20'
-phase gates bash -c 'scripts/mutants/run.sh --check && scripts/mutants/run.sh --self-test | tail -3 && scripts/mutants/run.sh --fault-test'
+# Best effort, as in the job: a miss only means Mathlib builds from source (the build phase shows it).
+phase cache bash -c 'cd lean && { lake exe cache get 2>&1 | tail -5 || true; }'
+phase build env LEAN_NUM_THREADS=2 bash -c 'set -o pipefail; cd lean && timeout 7200 lake build 2>&1 | tail -20'
+phase gates bash -c 'set -o pipefail; scripts/mutants/run.sh --check && scripts/mutants/run.sh --self-test | tail -3 && scripts/mutants/run.sh --fault-test'
 rc=0
 phase mutants scripts/mutants/run.sh -j 1 --threads 1 --out /w/out --scratch /w/scratch || rc=$?
 kill "$sampler" 2>/dev/null || true

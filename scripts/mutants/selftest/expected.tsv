@@ -44,3 +44,4 @@ h28	syn-scalar-tac.log	1	strong		scalar_tac (preprocess; omega) fails inside ctx
 h07	syn-heartbeat-and-goal.log	1	resource		heartbeat limit in a target next to an unsolved goal there: a limit voids the result
 h07	syn-oom-and-goal.log	137	resource		exit code 137 with an unsolved goal in a target: an OOM kill is never a kill
 h07	syn-maxrecdepth.log	1	resource		maxRecDepth inside a target
+z1	port-z1.log	1	weak		the real z1 log (job port-mut, trace line dropped): the first error by position is `Not a definitional equality`, a later `Type mismatch` of `rfl` in the same target does not make it strong

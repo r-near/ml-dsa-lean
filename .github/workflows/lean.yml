@@ -322,15 +322,17 @@ jobs:
   #   off, --cpus 4), on a tree built outside it, at -j 1 and LEAN_NUM_THREADS=2: 3888 s, cgroup memory.peak 14.6 GB (page
   #   cache included), largest process 10.7 GB resident, oom_kill 0. 14.6 GB is too close to the 16 GB cap, so this job
   #   builds one `lean` process at a time (-j 1 --threads 1): the peak is then about the largest process. On this base the
-  #   container measurement (scripts/mutants/measure-cold.sh, the whole job cold) is pending; until it is in, the time is
-  #   an estimate: the cold build of the default targets (33 min 44 s for the lean-check.sh step of ci.yml on GitHub), then
-  #   the mutants at one thread, about 1.5 h to 2 h scaled by the 1.27 of the first GitHub run of the `lean` job.
+  #   container measurement (scripts/mutants/measure-cold.sh, the whole job cold) is pending, so the time is not measured.
+  #   Estimate from measured inputs: the mutants at two threads 3888 s x 4517/3511 (summed builds of the 49 mutants on main
+  #   against the 46 on 404a0ca, both on the build box) x 1.27 (the first GitHub run of the `lean` job against the
+  #   container) = about 1 h 46 min; one thread adds an unmeasured factor, at most 2 (3 h 32 min); then the cold build of
+  #   the default targets (33 min 44 s for the lean-check.sh step of ci.yml on GitHub) and about 5 min of setup.
   mutants:
     name: mutants
     runs-on: ubuntu-latest
     permissions:
       contents: read # check out the repository (the job uses no secrets and writes nothing)
-    # About 2.5 h expected (see above); 330 min leaves a margin under the 6 h hard limit and still ends a hung job. Each
+    # At most about 4 h 11 min estimated (above); 330 min stays under the 6 h hard limit and still ends a hung job. Each
     # mutant build is bounded by the harness itself (--timeout, 5400 s by default).
     timeout-minutes: 330
     env:

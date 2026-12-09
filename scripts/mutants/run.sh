@@ -11,7 +11,8 @@
 #     --out DIR       tables and logs (default lean/.lake/mutants/out);  --scratch DIR  the copies (default lean/.lake/mutants/scratch)
 #   scripts/mutants/run.sh --check            check the manifest against the tree (every edit matches its count, every build
 #                                             module and target theorem exists); no build. Prints "MUTANTS CHECK OK".
-#   scripts/mutants/run.sh --self-test        classify the spike's 14 saved logs and 18 synthetic ones (scripts/mutants/selftest)
+#   scripts/mutants/run.sh --self-test        classify the spike's 14 saved logs, 18 synthetic ones and z1's log of the run on
+#                                             main (scripts/mutants/selftest)
 #                                             against their expected classes, and check the verdict on five sets of results
 #                                             (a survivor, a resource, an ill-typed or a not-applied mutant must fail the
 #                                             run); no build. Prints "MUTANTS SELF-TEST OK".
