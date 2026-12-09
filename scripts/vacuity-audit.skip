@@ -1,0 +1,34 @@
+# Statements whose automatic witness attempt exhausts memory; scripts/vacuity-audit.sh --witness reports them as crashes
+# without trying (VACUITY_SKIP_SEED=scripts/vacuity-audit.skip). Rebuilt on 2026-12-09 (bench/results/2026-12-09-vacuity.md)
+# from a run with no seed, one `lean` process per statement, LEAN_NUM_THREADS=2, address-space cap 36 GiB (about 25 GiB
+# resident): exactly these 28 crashed (`out of memory`, or exit 134 when Lean aborts on it). The first 18 are the names of the
+# 2026-12-08 list (bench/results/2026-12-08-vacuity-audit.md), all still crashing; the other 10 are their zeroize-build copies.
+Proofs.PartialSampleS.ExpandS_mono
+Proofs.SampleA.ExpandA_mono
+Proofs.expandA_ent
+Proofs.expand_a_spec_valid
+Proofs.expand_s_spec
+Proofs.keccak_step_lanes
+Proofs.keygen_of_samplers
+Proofs.pk_from_sk_44_total
+Proofs.pk_from_sk_65_total
+Proofs.pk_from_sk_87_total
+Proofs.rej_x4_body_spec
+Proofs.rej_x4_loop_spec
+Proofs.skConsistent_sound
+Proofs.Verify.prepare_vk_spec
+Proofs.Sign.prepare_sk_spec
+Proofs.sign_prepared_partial
+Proofs.pk_from_sk_spec
+Proofs.verify_decoded_partial
+# The zeroize build's copies (lean/headline-theorems-zeroize.txt) of statements above:
+ProofsZ.expand_a_spec_valid
+ProofsZ.expand_s_spec
+ProofsZ.pk_from_sk_spec
+ProofsZ.pk_from_sk_44_total
+ProofsZ.pk_from_sk_65_total
+ProofsZ.pk_from_sk_87_total
+ProofsZ.Verify.prepare_vk_spec
+ProofsZ.verify_decoded_partial
+ProofsZ.Sign.prepare_sk_spec
+ProofsZ.sign_prepared_partial
