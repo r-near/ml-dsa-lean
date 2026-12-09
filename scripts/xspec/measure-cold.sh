@@ -11,9 +11,10 @@
 # only; it installs whatever elan release is current), while the `xspec` job of .github/workflows/lean.yml uses
 # .github/actions/setup-lean, which pins the elan release and checks its SHA-256. The Lean toolchain itself is the one
 # xspec/lean-toolchain names in both.
-# Measured on 2026-12-08 (bench/results/2026-12-08-statement-lock.md, section 3): 716 s in all (setup 567 s, build 137 s,
-# axiom gate 10 s), at most 7.4 GB anonymous memory, largest process 10.1 GB resident, no out-of-memory event, 12.4 GB of
-# disk; box load 13 at the start, 8 at the end. `checked: 144 ... AXIOM GATE OK`, tracked xspec files unchanged.
+# Measured on 2026-12-09 on main 93606d7 (bench/results/2026-12-09-port.md): 689 s in all (setup 554 s, build 123 s, axiom
+# gate 11 s), at most 8.3 GB anonymous memory, largest process 10.0 GB resident, oom_kill 0, 12.4 GB of disk; box load 0.0 at
+# the start, 8.7 at the end. `checked: 144 ... AXIOM GATE OK`, tracked xspec files unchanged. (First measured 2026-12-08 on
+# the stale base 404a0ca: 716 s, 7.4 GB.)
 set -euo pipefail
 W="${1:?usage: measure-cold.sh WORKDIR [CONTAINER_NAME]}"
 NAME="${2:-xspec-cold}"
