@@ -8,7 +8,8 @@
 #                 lean4export at a pinned commit (git fetch of the exact SHA, `git rev-parse HEAD` checked, its lean-toolchain
 #                 must equal lean/lean-toolchain), built with `lake build`;
 #                 nanoda_lib at a pinned commit (same check), built with `cargo +$KR_RUST_TOOLCHAIN build --release --locked`
-#                 (rustup installs that toolchain when rustup is present, as on ubuntu-latest);
+#                 (rustup installs that toolchain when rustup is present, as on ubuntu-latest; without rustup the plain
+#                 `cargo` is used); either way `cargo --version` must name exactly that version, or the run fails;
 #                 con-ron, the binary of the Lean v4.35.0 release: the release archive is downloaded directly, its sha256
 #                 checked against the pin (the same value GitHub's release API lists as the asset digest), and the extracted
 #                 bin/con-ron checked against a second pin (also the one elan installs for the Lean v4.35.0
@@ -49,7 +50,8 @@
 #   roots) cannot be replayed alone: such a module must declare no constant of its own (scripts/kernel-replay/
 #   OwnConstants.lean), else the run fails. Every other target is replayed on top of its imports, one process per module,
 #   KR_JOBS at a time, with 100 times lean4lean's default fuel (10 times for recDepth): at the default fuel it stops on
-#   Proofs.ScalarVectorNTT_eq with "(kernel) deterministic timeout". Fuel only bounds the work, so more fuel cannot make a
+#   Proofs.ScalarVectorNTT_eq with "(kernel) deterministic timeout" (2026-12-08, and again on 2026-12-09 on this base, after
+#   7 s). Fuel only bounds the work, so more fuel cannot make a
 #   failing check pass. A module passes only with exit 0 and lean4lean's "checked N declarations" line.
 #   --lean-dir DIR points this mode at another Lake workspace with the same root names (scripts/kernel-replay-selftest.sh
 #   uses the fixtures of scripts/lean/kernel-recheck-fixtures).
@@ -60,8 +62,11 @@
 # Fault injection (scripts/kernel-replay-selftest.sh runs each one and checks the FAIL line). KR_SELFTEST=
 #   pin-lean4export | pin-nanoda | pin-conron-archive | pin-conron | pin-lean4lean   flips the last hex digit of that pin;
 #                       the run must fail on the mismatch before any export or checker;
-#   missing-root        deletes the declaration of one root (the first name of headline-theorems-zeroize.txt) from the
-#                       export before it is analyzed; the run must fail on the missing root;
+#   pin-rust            flips the last digit of the Rust version `cargo --version` must report; same;
+#   gate-mismatch       leaves out the last name of the keccak4-theorems.txt run (needs its axiom-gate input file
+#                       lean/.lake/axioms-check-keccak4-theorems-Impl.lean); the run must fail on the comparison with it;
+#   missing-root        deletes the declaration of one root (the first name of headline-theorems-zeroize.txt that no other
+#                       run names) from the export before it is analyzed; the run must fail on the missing root;
 #   control-untampered  the "tampered" control is a byte copy of the clean one; the run must fail because the checkers
 #                       accept it.
 #   Any run with KR_SELFTEST set fails, even if every check passed.
@@ -119,6 +124,7 @@ CONRON_URL=https://github.com/leanprover/lean4/releases/download/v4.35.0/lean-4.
 CONRON_ARCHIVE_SHA256=7289597a44543246c9227b8cae501767e095ce17f6d448b95fc4a8dc97268f6d   # 594,481,375 bytes
 CONRON_SHA256=60f4ca9fb9436c323789fa49aae33af6dcd1b9b54b43a66b461779ce79fd8eec           # bin/con-ron in that archive
 RUST_TOOLCHAIN="${KR_RUST_TOOLCHAIN:-1.95.0}"
+RUST_PIN="$RUST_TOOLCHAIN"   # the version `cargo --version` must report
 NANODA_THREADS="${KR_NANODA_THREADS:-4}"
 CONRON_JOBS="${KR_CONRON_JOBS:-2}"
 JOBS="${KR_JOBS:-1}"
@@ -135,7 +141,8 @@ case "$MODE:$SELFTEST" in
   export:pin-nanoda) NANODA_REV=$(flip "$NANODA_REV") ;;
   export:pin-conron-archive) CONRON_ARCHIVE_SHA256=$(flip "$CONRON_ARCHIVE_SHA256") ;;
   export:pin-conron) CONRON_SHA256=$(flip "$CONRON_SHA256") ;;
-  export:missing-root|export:control-untampered) ;;
+  export:pin-rust) RUST_PIN=$(flip "$RUST_PIN") ;;
+  export:missing-root|export:control-untampered|export:gate-mismatch) ;;
   olean:pin-lean4lean) LEAN4LEAN_REV=$(flip "$LEAN4LEAN_REV") ;;
   *) fail "KR_SELFTEST=$SELFTEST is not a fault of the $MODE mode" ;;
 esac
@@ -216,7 +223,9 @@ if [ "$MODE" = export ]; then
   else
     CARGO=(cargo)
   fi
-  echo "cargo: $("${CARGO[@]}" --version)"
+  cargo_version=$("${CARGO[@]}" --version) || fail "cargo does not run"
+  [[ "$cargo_version" == "cargo $RUST_PIN "* ]] || fail "Rust: '$cargo_version' is not the pinned version $RUST_PIN"
+  echo "Rust: '$cargo_version' is the pinned version"
   (cd "$T/nanoda_lib" && step build-nanoda "${CARGO[@]}" build --release --locked) || fail "nanoda did not build"
   NA_TARGET=$(cd "$T/nanoda_lib" && "${CARGO[@]}" metadata --format-version 1 --no-deps | python3 -I -c 'import json,sys; print(json.load(sys.stdin)["target_directory"])')
   NANODA="$NA_TARGET/release/nanoda_bin"
@@ -254,7 +263,7 @@ for line in sys.stdin:
     print(lst, impl, d)
 ' > "$O/runs.txt" || fail "could not read the scripts/check-axioms.sh runs of scripts/lean-check.sh"
   [ -s "$O/runs.txt" ] || fail "no scripts/check-axioms.sh run found in scripts/lean-check.sh"
-  : > "$O/roots-all.txt"; : > "$O/imports.txt"
+  : > "$O/all-roots.txt"; : > "$O/imports.txt"
   cd "$LEAN_DIR"
   while read -r list impl dir; do
     [ -f "$list" ] || fail "list $list (a scripts/check-axioms.sh run of lean-check.sh) does not exist"
@@ -266,6 +275,11 @@ for line in sys.stdin:
       fi
       grep -vE '^(import |#|[[:space:]]*$)' "$list" | awk '{print $1}'
     } > "$O/roots-$tag.txt"
+    if [ "$SELFTEST" = gate-mismatch ] && [ "$tag" = keccak4-theorems-Impl ]; then
+      echo "self-test: leaving out the last name of the run $tag ($(tail -n 1 "$O/roots-$tag.txt"))"
+      sed -i '$d' "$O/roots-$tag.txt"
+      [ -f ".lake/axioms-check-$tag.lean" ] || fail "self-test: gate-mismatch needs .lake/axioms-check-$tag.lean (run scripts/check-axioms.sh --list keccak4-theorems.txt --no-impl)"
+    fi
     { [ "$impl" = 1 ] && echo "$dir.Funs"; grep -E '^import ' "$list" | awk '{print $2}'; } >> "$O/imports.txt" || true
     n_def=0; [ "$impl" = 1 ] && n_def=$(grep -c "^$dir\." "$O/roots-$tag.txt" || true)
     n_all=$(wc -l < "$O/roots-$tag.txt")
@@ -283,9 +297,9 @@ for line in sys.stdin:
       gate_note="no $gate to compare with (scripts/lean-check.sh did not run in this tree)"
     fi
     echo "axiom-gate run $tag: $n_all names ($n_def extracted defs); $gate_note"
-    cat "$O/roots-$tag.txt" >> "$O/roots-all.txt"
+    cat "$O/roots-$tag.txt" >> "$O/all-roots.txt"
   done < "$O/runs.txt"
-  sort -u "$O/roots-all.txt" > "$O/roots.txt"
+  sort -u "$O/all-roots.txt" > "$O/roots.txt"
   IMPORTS=$(awk '!seen[$0]++' "$O/imports.txt" | tr '\n' ' ')
   n_roots=$(wc -l < "$O/roots.txt")
   echo "roots: $n_roots distinct names from $(wc -l < "$O/runs.txt") axiom-gate runs; imports ($(wc -w <<< "$IMPORTS")): $IMPORTS"
@@ -354,7 +368,12 @@ PY
   step export-restricted bash -c "lake env '$LE' $IMPORTS -- \$(cat '$O/roots.txt') > '$O/restricted.ndjson'" || fail "lean4export failed"
   echo "restricted export: $(wc -c < "$O/restricted.ndjson") bytes, sha256 $(sha256sum "$O/restricted.ndjson" | cut -d' ' -f1)"
   if [ "$SELFTEST" = missing-root ]; then
-    victim=$(grep -vE '^(import |#|[[:space:]]*$)' headline-theorems-zeroize.txt | awk 'NR==1{print $1}')
+    # The first name of the zeroize build's list that no other run names, so the run shows that list is in scope.
+    zl="$O/roots-headline-theorems-zeroize-ImplZ.txt"
+    [ -f "$zl" ] || fail "self-test: no run of headline-theorems-zeroize.txt with ImplZ in scripts/lean-check.sh"
+    victim=$(for f in "$O"/roots-*.txt; do [ "$f" = "$zl" ] || cat "$f"; done \
+      | awk 'FNR == NR { other[$0] = 1; next } !($0 in other) && $0 !~ /^ImplZ\./ { print; exit }' - "$zl")
+    [ -n "$victim" ] || fail "self-test: every name of headline-theorems-zeroize.txt is also in another run"
     drop_decl "$O/restricted.ndjson" "$victim" || fail "self-test: could not delete the declaration of $victim"
   fi
   analyze "$O/restricted.ndjson" "$O/roots.txt" restricted || fail "the restricted export is incomplete or has another axiom"

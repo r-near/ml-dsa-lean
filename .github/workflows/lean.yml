@@ -239,7 +239,8 @@ jobs:
   # imports, one process at a time, so it also covers the internal auxiliary constants that the export of the `lean` job's
   # replay (nanoda and con-ron, on every pull request) leaves out. The roots and ProofsZ.Eq are module-name prefixes of
   # other targets, which lean4lean cannot replay alone; the script fails unless they declare no constant of their own.
-  # lean4lean runs with 100 times its default fuel (10 times for recDepth); more fuel cannot make a failing check pass.
+  # lean4lean runs with 100 times its default fuel (10 times for recDepth): at the default it stops on
+  # Proofs.ScalarVectorNTT_eq with a deterministic timeout (checked 2026-12-09); more fuel cannot make a failing check pass.
   # It does not repeat the leanchecker replay of the kernel-recheck job. The self-tests inject each fault the script must
   # catch: the lean4lean group (a flipped pin; the kernel-recheck fixtures with an unchecked false theorem in a Proofs,
   # ProofsZ or SpecTests module or outside the import closure, each rejected by lean4lean; the same theorem in a root

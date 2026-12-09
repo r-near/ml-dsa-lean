@@ -3,9 +3,12 @@
 # "KERNEL REPLAY FAIL: ..." last line (the exit code alone is not accepted), at the expected point.
 #
 # Group `export` (needs lean/ built: scripts/lean-check.sh or `lake build Impl Spec Proofs ImplZ ProofsZ`):
-#   pin-lean4export, pin-nanoda, pin-conron-archive, pin-conron   a flipped pin fails before any export or checker;
-#   missing-root        an export without one root's declaration (the first name of headline-theorems-zeroize.txt) fails
-#                       before any checker, naming the root;
+#   pin-lean4export, pin-nanoda, pin-conron-archive, pin-conron, pin-rust   a flipped pin fails before any export or
+#                       checker;
+#   gate-mismatch       a root list that lacks one name of the axiom gate's keccak4 run fails on the comparison with the
+#                       gate's input file, before any export (the file is made with scripts/check-axioms.sh if missing);
+#   missing-root        an export without one root's declaration (the first name of headline-theorems-zeroize.txt that no
+#                       other list names) fails before any checker, naming the root;
 #   control-untampered  a "tampered" control that is a copy of the clean one is accepted by both checkers, so the run
 #                       fails at the control, before the long checks.
 # Group `olean` (needs no build of lean/; uses the fixture workspace of scripts/kernel-recheck.sh's self-test,
@@ -70,10 +73,26 @@ for g in "${GROUPS_[@]}"; do
     run pin-conron pin-conron
     expect_fail pin-conron "con-ron: sha256 [0-9a-f]{64} does not match the pin [0-9a-f]{64}$" \
       "con-ron archive lean-4\.35\.0-linux\.tar\.zst: sha256 [0-9a-f]{64} matches the pin" -- "$NO_CHECKER"
-    victim=$(grep -vE '^(import |#|[[:space:]]*$)' "$SCRIPTS/../lean/headline-theorems-zeroize.txt" | awk 'NR==1{print $1}')
+    run pin-rust pin-rust
+    expect_fail pin-rust "Rust: 'cargo [0-9.]+ .*' is not the pinned version [0-9.]+$" -- "$NO_CHECKER" '^=== step build-nanoda'
+    gate="$SCRIPTS/../lean/.lake/axioms-check-keccak4-theorems-Impl.lean"
+    if [ ! -f "$gate" ]; then
+      "$SCRIPTS/check-axioms.sh" --list keccak4-theorems.txt --no-impl > "$TMP/gate.out" 2>&1 \
+        || { cat "$TMP/gate.out"; bad "gate-mismatch: scripts/check-axioms.sh --list keccak4-theorems.txt --no-impl failed"; }
+    fi
+    run gate-mismatch gate-mismatch
+    expect_fail gate-mismatch "the names of the run keccak4-theorems-Impl differ from those scripts/check-axioms\.sh checked " \
+      "^> Proofs\." -- "$NO_CHECKER"
     run missing-root missing-root
+    victim=$(sed -n 's/^self-test: deleted the declaration of \([^ ]*\) (line .*/\1/p' "$TMP/missing-root.out")
     expect_fail missing-root "the restricted export is incomplete or has another axiom$" \
       "^  missing root: ${victim//./\\.}$" "roots_missing=1 " -- '^=== step (export-control|control|nanoda|conron)'
+    # The deleted root is a name of the zeroize build's list that no other list names.
+    lean_dir="$SCRIPTS/../lean"
+    if [ -z "$victim" ] || ! grep -qE "^${victim//./\\.}([[:space:]]|$)" "$lean_dir/headline-theorems-zeroize.txt" \
+       || grep -qE "^${victim//./\\.}([[:space:]]|$)" "$lean_dir/headline-theorems.txt" "$lean_dir/keccak4-theorems.txt" "$lean_dir/fast-verify-theorems.txt"; then
+      bad "missing-root: the deleted root '$victim' is not a name of headline-theorems-zeroize.txt alone"
+    fi
     run control-untampered control-untampered
     expect_fail control-untampered "the control failed" "^NOT REJECTED control-tampered-nanoda: rc=0 " \
       "^NOT REJECTED control-tampered-conron: rc=0 " "^PASS control-clean-nanoda: " "^PASS control-clean-conron: " \
