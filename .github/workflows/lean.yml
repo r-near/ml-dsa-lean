@@ -185,8 +185,11 @@ jobs:
           scripts/kernel-recheck.sh --self-test 2>&1 | tee "$RUNNER_TEMP/kernel-recheck-selftest.log"
           tail -n 1 "$RUNNER_TEMP/kernel-recheck-selftest.log" | grep -q '^KERNEL RECHECK SELF-TEST OK: '
 
-      # The default targets only (both builds). A full scripts/lean-check.sh run also needs the extraction tools.
-      - name: Build Impl Spec Proofs ImplZ ProofsZ
+      # The default targets (both builds) and the two PR-gate vacuity witness modules, which scripts/lean-check.sh builds too:
+      # the no-decls self-test below scans the environment in the default mode, which excuses only Proofs.Vacuity.PreparedKeys
+      # of the Proofs.Vacuity modules, and the re-check then covers the two as other built workspace modules. A full
+      # scripts/lean-check.sh run also needs the extraction tools.
+      - name: Build Impl Spec Proofs ImplZ ProofsZ and the PR-gate vacuity witnesses
         id: build
         working-directory: lean
         env:
@@ -195,7 +198,7 @@ jobs:
           set -euo pipefail
           # Best effort, as in scripts/lean-check.sh: without the cache Mathlib is built from source, which only costs time.
           lake exe cache get || true
-          timeout 7200 lake build Impl Spec Proofs ImplZ ProofsZ
+          timeout 7200 lake build Impl Spec Proofs ImplZ ProofsZ Proofs.Vacuity.Outcomes Proofs.Vacuity.MixedBounds
 
       - name: scripts/kernel-recheck.sh
         env:
@@ -290,8 +293,9 @@ jobs:
           scripts/kernel-replay-selftest.sh olean 2>&1 | tee "$RUNNER_TEMP/kernel-replay-selftest-olean.log"
           tail -n 1 "$RUNNER_TEMP/kernel-replay-selftest-olean.log" | grep -q '^KERNEL REPLAY SELF-TEST OK: '
 
-      # The default targets only (both builds), as in the kernel-recheck job.
-      - name: Build Impl Spec Proofs ImplZ ProofsZ
+      # The same targets as the kernel-recheck job (both builds and the two PR-gate vacuity witness modules), so lean4lean
+      # replays the same module list.
+      - name: Build Impl Spec Proofs ImplZ ProofsZ and the PR-gate vacuity witnesses
         id: build
         working-directory: lean
         env:
@@ -299,7 +303,7 @@ jobs:
         run: |
           set -euo pipefail
           lake exe cache get || true
-          timeout 7200 lake build Impl Spec Proofs ImplZ ProofsZ
+          timeout 7200 lake build Impl Spec Proofs ImplZ ProofsZ Proofs.Vacuity.Outcomes Proofs.Vacuity.MixedBounds
 
       - name: scripts/kernel-replay-ci.sh --olean
         env:
