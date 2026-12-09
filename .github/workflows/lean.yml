@@ -236,12 +236,13 @@ jobs:
   # xspec/headline-theorems.txt (scripts/xspec/check-axioms.sh, "AXIOM GATE OK"). Weekly and on dispatch, with the
   # workflow's triggers; not part of ci-ok. (Every pull request and push already checks, in the repo-checks job of ci.yml,
   # that xspec/Spec* is byte-identical to lean/Spec*.)
-  # Measured cold on 2026-12-08 (bench/results/2026-12-08-statement-lock.md) in an Ubuntu 24.04 container with
-  # `--memory 16g --memory-swap 16g --cpus 4` (this runner's shape), fresh HOME (elan, the v4.34.0 toolchain, the Mathlib
-  # cache and ocaml-pq all fetched or built from nothing), on a build machine busy with other jobs (load 13 at the start,
-  # 8 at the end): 716 s in all (setup 567 s, of which most is the Mathlib cache download; build 137 s; axiom gate 10 s);
-  # at most 7.4 GB of anonymous memory (cgroup memory.stat, sampled every 10 s), largest process 10.1 GB resident (mapped
-  # .olean files included), no out-of-memory event; disk 12.4 GB (toolchain 3.4 GB, Lake packages 8.8 GB, build 0.2 GB).
+  # Measured cold on 2026-12-09 on main 93606d7 plus this job (bench/results/2026-12-09-port.md; scripts/xspec/measure-cold.sh)
+  # in an Ubuntu 24.04 container with `--memory 16g --memory-swap 16g --cpus 4` (this runner's shape), fresh HOME (elan, the
+  # v4.34.0 toolchain, the Mathlib cache and ocaml-pq all fetched or built from nothing), box load 0.0 at the start and 8.7 at
+  # the end: 689 s in all (setup 554 s, of which most is the Mathlib cache download and ocaml-pq; build 123 s; axiom gate 11 s,
+  # `checked: 144 ... AXIOM GATE OK`); at most 8.3 GB of anonymous memory (cgroup memory.stat, sampled every 10 s), largest
+  # process 10.0 GB resident (mapped .olean files included), oom_kill 0; disk 12.4 GB (toolchain 3.4 GB, Lake packages
+  # 8.8 GB, build 0.2 GB). The first measurement (2026-12-08, stale base 404a0ca) was 716 s and 7.4 GB.
   # So it fits the 6 h and 16 GB of the free runner with a wide margin; the disk step below is margin, as in the other jobs.
   xspec:
     name: xspec
