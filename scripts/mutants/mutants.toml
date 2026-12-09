@@ -7,7 +7,8 @@
 #   id          short name, used for --only and in the result tables.
 #   origin      "spike-N" (the mutation jobs of the vacuity-audit spike, bench/results/2026-12-08-vacuity-audit.md section 5)
 #               or "history: <category>" (a reconstruction of the uncommitted 29-mutant round of docs/assurance-history.md,
-#               section 4, row "Proof mutation testing", by its category list).
+#               section 4, row "Proof mutation testing", by its category list) or "port: <category>" (added when the harness
+#               was ported to main, for code main added after the first run; bench/results/2026-12-09-mutants.md).
 #   description what the planted bug does.
 #   src         the src/ site the edit corresponds to ("spec" for a mutation of the Lean specification itself). For edits of
 #               lean/Impl/Funs.lean the runner also prints the Source: line of the extracted definition.
@@ -539,13 +540,16 @@ count = 1
 [[mutant]]
 id = "h17"
 origin = "history: NTT⁻¹ layers and scale"
-description = "verify_arith::ntt_inverse_pub_in_place (verify-only NTT⁻¹): the first lazy layer's result is dropped"
-src = "src/verify_arith.rs: ntt_inverse_pub_in_place"
+description = "verify_arith::ntt_inverse_mont_pub_in_place (verify-only NTT⁻¹): the first lazy layer's result is dropped"
+src = "src/verify_arith.rs: ntt_inverse_mont_pub_in_place"
 build = ["Proofs.NTTPub"]
-targets = ["Proofs/NTTPub.lean:ntt_inverse_pub_in_place_spec", "Proofs/NTTPub.lean:ntt_inverse_pub_spec"]
+targets = ["Proofs/NTTPub.lean:ntt_inverse_mont_pub_in_place_spec", "Proofs/NTTPub.lean:ntt_inverse_mont_pub_spec"]
+# Rewritten for main: the fused Montgomery verify (#18) renamed ntt_inverse_pub_in_place to ntt_inverse_mont_pub_in_place
+# (the final scale is now F_MONT, so the result stays in the Montgomery domain) and its spec theorems with it. The layer
+# chain the edit hits is unchanged; the edit is the source's, in the renamed function.
 [[mutant.edit]]
 file = "Impl/Funs.lean"
-scope = "def verify_arith.ntt_inverse_pub_in_place\n"
+scope = "def verify_arith.ntt_inverse_mont_pub_in_place\n"
 search = "verify_arith.ntt_inverse_lazy_layer 2#usize 64#usize w1 m i"
 replace = "verify_arith.ntt_inverse_lazy_layer 2#usize 64#usize w m i"
 count = 1
@@ -764,4 +768,61 @@ file = "Impl/Funs.lean"
 scope = "def sign.sign_prepared_internal_loop.body"
 search = "let kappa1 ← kappa + i1"
 replace = "let kappa1 ← kappa + 1#u32"
+count = 1
+
+# ----------------------------------------------------------------------------------------------------------------------
+# Added on the port to main (bench/results/2026-12-09-mutants.md): the same kinds of bug, planted in the code that main
+# added after the source run, so the new code paths have a mutant each.
+# ----------------------------------------------------------------------------------------------------------------------
+
+[[mutant]]
+id = "h22x4"
+origin = "port: seeds and hash inputs (ExpandA, 4-way)"
+description = "sampling::expand_a_from_x4 (the 4-way ExpandA of KeyGen, Sign and pk_from_sk): lane 0 gets the row and column seed bytes swapped"
+src = "src/sampling.rs: expand_a_from_x4"
+build = ["Proofs.ExpandA4"]
+targets = ["Proofs/ExpandA4.lean:x4_body_partial", "Proofs/ExpandA4.lean:x4_loop_partial",
+  "Proofs/ExpandA4.lean:expand_a_into_x4_partial", "Proofs/ExpandA4.lean:expand_a_x4_partial",
+  "Proofs/ExpandA4.lean:expand_a_x4_eq", "Proofs/ExpandA4.lean:expand_a_into_x4_eq",
+  "Proofs/ExpandA4.lean:expand_a_hat_into_spec", "Proofs/ExpandA4.lean:expand_a_hat_into_partial"]
+# h22 mutates the scalar sampling::expand_a, which on main only verify::prepare_vk calls; KeyGen, pk_from_sk and Sign's
+# key half run the 4-way expand_a_hat_into (#21). This is h22's bug in that path, in one lane of four.
+[[mutant.edit]]
+file = "Impl/Funs.lean"
+scope = "def sampling.expand_a_from_x4_loop.body"
+search = "(Array.make 4#usize [ i1, i3, i5, i7 ])\n        (Array.make 4#usize [ i9, i11, i13, i15 ])"
+replace = "(Array.make 4#usize [ i9, i3, i5, i7 ])\n        (Array.make 4#usize [ i1, i11, i13, i15 ])"
+count = 1
+
+[[mutant]]
+id = "h33"
+origin = "port: verify arithmetic (fused Montgomery row)"
+description = "verify_arith::mac_row_mont_pub (Verify's w′ row, fused Montgomery): Q² − c·t becomes Q² + c·t, so the row is Az + ct instead of Az − ct"
+src = "src/verify_arith.rs: mac_row_mont_pub"
+build = ["Proofs.VerifyArith"]
+targets = ["Proofs/VerifyArith.lean:mac_row_mont_loop", "Proofs/VerifyArith.lean:mac_row_mont_pub_spec",
+  "Proofs/VerifyArith.lean:mac_row_mont_pub_spec_mv"]
+# The fused Montgomery verify (#18) replaced the verify arithmetic the source's h05, s7 and h17 hit with this row; the bug
+# is the sign flip of h14, in the new code.
+[[mutant.edit]]
+file = "Impl/Funs.lean"
+scope = "def verify_arith.mac_row_mont_pub_loop0.body"
+search = "let s ← lift (core.num.U64.wrapping_sub i5 i4)"
+replace = "let s ← lift (core.num.U64.wrapping_add i5 i4)"
+count = 1
+
+[[mutant]]
+id = "z1"
+origin = "port: zeroize wipes"
+description = "keygen::wipe_keygen in the zeroize build: t0 is returned as it was instead of wiped"
+src = "src/keygen.rs: wipe_keygen (feature zeroize)"
+build = ["ProofsZ.Wipe"]
+targets = ["ProofsZ/Wipe.lean:keygen_wipe_keygen"]
+# The zeroize build (#20) is a second extraction (lean/ImplZ) with its own proofs (lean/ProofsZ). Its Eq layer is generated
+# and proves each ImplZ function equal to its Impl counterpart; the wipes have no counterpart and are proved here.
+[[mutant.edit]]
+file = "ImplZ/Funs.lean"
+scope = "def keygen.wipe_keygen"
+search = "ok (expanded1, rho_prime1, key1, s11, s21, t01, t1)"
+replace = "ok (expanded1, rho_prime1, key1, s11, s21, t0, t1)"
 count = 1
